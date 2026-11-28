@@ -1,6 +1,6 @@
 # Censored likelihood array contracts
 
-The C/Python interface exposes 110 methods across 55 native censored families.
+The C/Python interface exposes 160 methods across 80 native censored families.
 Each family has log-likelihood and negative log-likelihood (`nnlf`) methods.
 
 | Group | Families (C/Python spelling) |
@@ -17,6 +17,11 @@ Each family has log-likelihood and negative log-likelihood (`nnlf`) methods.
 | Positive shape: power/heavy-tail | `powerlaw`, `fisk`, `lomax`, `pareto`, `loglaplace` |
 | Positive shape: other | `kappa3`, `exponpow`, `powernorm` |
 | Positive shape: bounded/truncated | `genhalflogistic`, `truncexpon`, `bradford` |
+| Student and radial | `t`, `chi2`, `chi`, `nakagami`, `rdist` |
+| Signed/skewed/folded shapes | `skewnorm`, `pearson3`, `genextreme`, `genpareto`, `skewcauchy`, `foldnorm`, `foldcauchy`, `tukeylambda` |
+| Integer and bounded shapes | `kstwo`, `ksone`, `irwinhall`, `triang` |
+| Circular | `vonmises`, `vonmises_line`, `wrapcauchy` |
+| Other one-shape families | `rice`, `exponnorm`, `rel_breitwigner`, `argus`, `alpha` |
 
 The adapters call the existing native log-likelihood and negative log-likelihood
 (`nnlf`) procedures in [censored.f90](../src/censored.f90); their algorithms,
@@ -27,7 +32,7 @@ public names and endpoint behavior are unchanged.
 | Procedure | Array constraints | Empty behavior |
 | --- | --- | --- |
 | Native `make_censored_data` | optional `uncensored(nu)`, `left(nl)`, `right(nr)`, `interval(ni,2)`; independent group lengths | absent or zero-length groups contribute no observations |
-| 110 public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
+| 160 public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
 | Private `pack_censored_samples` | the same five vector shapes; total `nu+nl+nr+ni` must fit the native default integer | copied groups, including empty groups, are local to the call |
 | Native normal/exponential/logistic/Laplace/Cauchy/Rayleigh density, tail and interval callbacks, plus shared `location_scale_z` and Cauchy/Rayleigh distance/hazard helpers | `params(2)` contains location and positive scale | length must be exactly two |
 | Native Weibull PDF, CDF, SF, interval and log-hazard helpers | `params(3)` contains positive shape, location and positive scale | length must be exactly three |
@@ -67,8 +72,9 @@ finite and strictly positive. Normal scale is its standard deviation; exponentia
 scale is its inverse rate. Weibull uses `((x-loc)/scale)**c` as cumulative hazard
 on its support. Lognormal `s` is the standard deviation of `log(x-loc)` and
 `scale` is `exp(mean(log(x-loc)))`. Gamma `a` is its shape and `scale` its inverse
-rate. Beta `a,b` are its shapes and `scale` is its support width. All shape
-parameters are finite and positive. These are the existing native parameterizations.
+rate. Beta `a,b` are its shapes and `scale` is its support width. The Weibull,
+lognormal, gamma and beta shape parameters are finite and positive.
+Other families have the distinct shape domains listed below.
 Logistic uses its standard location/scale convention; Laplace scale is the mean
 absolute deviation about `loc`; Cauchy scale is its half width at half maximum.
 Rayleigh support starts at `loc` and its cumulative hazard is
@@ -189,3 +195,83 @@ numeric types may raise `TypeError`).
 
 The lower-level `api.censored_bridge.<family>_<method>` methods take five input
 vectors and return an `ArrayResult` containing `status` and scalar `value`.
+
+## Remaining one-shape batch limits
+
+These 25 families add 50 methods. Shape arguments are scalar keywords in Python;
+the C ABI passes them by value before `loc,scale`. Native empty-data validation
+preserves every existing parameter and support-representability restriction.
+No numerical domain was expanded by adding these interfaces.
+
+| Family | Python keyword | Existing native shape domain |
+| --- | --- | --- |
+| `t` | `df` | `[2*tiny,1e6]`, or positive infinity (normal limit) |
+| `chi2`, `chi` | `df` | `(0,2e6]`, with rounded `df/2 > 0` |
+| `nakagami` | `nu` | `(0,1e6]`; flat bridge/C scalar is named `nu_shape` to distinguish it from observation count `nu` |
+| `rdist` | `c` | `(0,1e6]`, with rounded `c/2 > 0` |
+| `skewnorm` | `a` | `[-10,10]` |
+| `pearson3` | `skew` | `abs(skew)<1.6e-5` uses normal; otherwise `0.002<=abs(skew)<=2000`; the intervening gap is unsupported |
+| `genextreme` | `c` | `[-100,100]`; zero or `abs(c)>=1e-6` |
+| `genpareto` | `c` | any finite value, including zero |
+| `skewcauchy` | `a` | `(-1,1)` |
+| `foldnorm`, `foldcauchy` | `c` | finite and nonnegative |
+| `tukeylambda` | `lam` | `[-5,5]`; zero or `abs(lam)>=1e-6` |
+| `kstwo`, `irwinhall` | `n` | integer-valued binary64 in `[1,32]` |
+| `ksone` | `n` | integer-valued binary64 in `[1,100]` |
+| `triang` | `c` | `[0,1]`, including endpoint modes |
+| `vonmises`, `vonmises_line` | `kappa` | `[0,100]` |
+| `wrapcauchy` | `c` | `(0,0.99]` |
+| `rice` | `b` | `[0,10]` |
+| `exponnorm` | `k` | `[0.01,100]` |
+| `rel_breitwigner` | `rho` | `[0.1,100]` |
+| `argus` | `chi` | `[1e-6,100]` |
+| `alpha` | `a` | `[1e-6,100]` |
+
+Except for the positive-infinity `t` limit, shape values must be finite.
+`tiny` and `huge` refer to binary64 model bounds. All families require finite
+location and finite positive scale. Additional native restrictions remain:
+
+- `rdist` requires scale at most `huge/2`, finite beta-transformed support,
+  and rounded edges distinguishable from the center.
+- Negative `genpareto` requires a finite positive rounded width `scale/(-c)`
+  and a finite upper edge strictly above `loc`.
+- Positive `tukeylambda` requires normal scale, `abs(loc)/scale<=10`,
+  rounded half-width `scale/lam<=huge/4`, and finite edges distinct from `loc`.
+- `kstwo` requires normal scale at most `huge/2`, `abs(loc)/100<=scale`,
+  a finite upper edge and distinct rounded lower edge/interior knot.
+- `ksone` requires normal scale at most `huge/4`, `abs(loc)/scale<=10`,
+  and a finite upper edge strictly above `loc`.
+- `irwinhall` and the two von Mises names require normal scale and
+  `abs(loc)/scale<=1e4`. With extent `n` or `pi`, respectively, scale is at
+  most `huge/(2*extent)` and `abs(loc)<=huge-scale*extent`.
+- `wrapcauchy` requires normal scale, `abs(loc)/scale<=10`, scale at most
+  `huge/(4*pi)`, and a finite upper edge `loc+2*pi*scale > loc`.
+- `triang` retains the native trapezoid finite-upper-edge restriction.
+
+Censored `vonmises` is a **SciFort extension**: it uses ordinary censoring on
+the fixed affine `[-pi,pi]` branch, exactly as `vonmises_line`, rather than
+wrapping observations or censoring limits. Both names return zero density
+outside that branch. Wrapped Cauchy retains its fixed affine `[0,2*pi]` support.
+
+### Additional native helper shapes
+
+All lengths below are exact. These are private callback contracts, not C buffers.
+Their trailing FORD comments record the required vector sizes.
+
+| Helpers | Parameter layout |
+| --- | --- |
+| `skew_t_*`, `betaprime_*` | `(4)`: shapes `a,b`, location, scale; Student t fixes both shapes to `df/2` |
+| `gamma_power_*` | `(5)`: gamma shape, location, scale, log rate, power |
+| `rdist_*` | `(4)`: two half-shapes, rounded lower edge, full width |
+| Folded, skew-Cauchy, generalized-extreme-value, alpha | `(3)`: shape, location, scale |
+| `pe_*` | `(5)`: skew, location, scale, signed `2/skew`, gamma shape; final two zero in normal branch |
+| `genpareto_*` | `(4)`: shape, location, scale, bounded width (zero for nonnegative shape) |
+| `tl_*` | `(5)`: lambda, location, scale, finite lower/upper edges when lambda is positive |
+| `kw_*` | `(38)`: sample size, location, scale, lower edge, upper edge, interior knot, nodes `(7:22)`, weights `(23:38)` |
+| `ko_*`, `wc_*`, `rb_*` | `(4)`: shape, location, scale, upper edge (KS/wrapped Cauchy) or log density normalizer (Breit-Wigner) |
+| `nm_*` | `(39)`: family, location, scale, shapes `(4:7)`, nodes `(8:23)`, weights `(24:39)`; family 1 is exponnorm, 2 skewnorm, 3 double-Pareto lognormal |
+| `bd_*` | `(40)`: family, location, scale, shapes `(4:7)`, log normalizer `(8)`, nodes `(9:24)`, weights `(25:40)`; family 1 gausshyper, 2 Irwin-Hall, 3 von Mises |
+| `pm_*` | `(7)`: family, location, scale, two component shapes, Poisson mean, transform ratio; Rice fixes family 2, first shape 1, unused second shape 0, mean `b*b/2`, ratio 1 |
+| `ag_*` | `(5)`: chi, location, scale, log half-squared shape, log gamma normalizer |
+| `trapezoid_*` | `(4)`: plateau start/end, location, width; triangular distribution sets both plateau endpoints to `c` |
+| `tt_small_mass` | `(np)`: `np=2` for family 1 (Kolmogorov limit), `np=4` for families 2/3 (wrapped Cauchy/Breit-Wigner) |

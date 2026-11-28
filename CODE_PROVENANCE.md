@@ -13011,3 +13011,15 @@ No upstream implementation, coefficient table, license text or runtime
 dependency was added. The extended validation script retains the previous
 0.75 cases and adds independent Fourier/asymptotic references for the new
 domain, together with SciPy fit cross-checks verified by Fourier integration.
+
+### Remaining one-shape censored interfaces (2026-11-28)
+
+The 25-family additions to `src/c_api/censored_bridge.f90`, their reviewed
+generator policies, Python facade and focused tests are original MIT SciFort
+interface code. They call the existing native implementations in `src/censored.f90`;
+no numerical algorithm, constant, stopping rule or parameter domain is changed.
+Native source changes only document private assumed-shape vector constraints.
+Existing mathematical references, adaptations and notices continue to apply.
+SciPy is used as a separate test oracle; its implementation is not imported.
+The censored von Mises fixed-branch behavior remains a SciFort extension.
+No third-party source, runtime dependency or license text is added.

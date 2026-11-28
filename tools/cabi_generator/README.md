@@ -1087,3 +1087,10 @@ All 110 censored adapter methods retain reviewed explicit lengths and status
 outputs. Native empty-sample parameter validation preserves reciprocal-power and
 bounded-width constraints; the contract lists shape keyword names and packed
 helper layouts, including generalized-normal six-component vectors.
+
+The remaining 25 one-shape censored families add 50 symbols (80 families,
+160 methods total) using the same generator/runtime. Signed, zero, bounded and
+integer shapes retain native parameter validation. Student t permits positive
+infinite degrees of freedom. Nakagami's scalar `nu_shape` avoids collision with
+the exact-observation count `nu`; the high-level Python keyword remains `nu`.
+See the [one-shape limits and helper layouts](../../docs/censored_shapes.md#remaining-one-shape-batch-limits).

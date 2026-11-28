@@ -7,6 +7,44 @@ Source: `src/c_api/censored_bridge.f90`; module: `scifort_censored_bridge`.
 These declared contracts are checked against reviewed C adapter policies.
 They do not prove that the numerical implementation obeys the contract.
 
+## censored_alpha_loglikelihood
+
+Evaluate native alpha censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_alpha_nnlf
+
+Evaluate native alpha censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_anglit_loglikelihood
 
 Evaluate native anglit censored loglikelihood; input groups have independent lengths.
@@ -67,6 +105,44 @@ Evaluate native arcsine censored loglikelihood; input groups have independent le
 ## censored_arcsine_nnlf
 
 Evaluate native arcsine censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_argus_loglikelihood
+
+Evaluate native argus censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_argus_nnlf
+
+Evaluate native argus censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -181,6 +257,82 @@ Evaluate native cauchy censored loglikelihood; input groups have independent len
 ## censored_cauchy_nnlf
 
 Evaluate native cauchy censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_chi2_loglikelihood
+
+Evaluate native chi2 censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_chi2_nnlf
+
+Evaluate native chi2 censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_chi_loglikelihood
+
+Evaluate native chi censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_chi_nnlf
+
+Evaluate native chi censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -387,6 +539,44 @@ Evaluate native exponential censored nnlf; input groups have independent lengths
 | `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
 | `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
 
+## censored_exponnorm_loglikelihood
+
+Evaluate native exponnorm censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_exponnorm_nnlf
+
+Evaluate native exponnorm censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_exponpow_loglikelihood
 
 Evaluate native exponpow censored loglikelihood; input groups have independent lengths.
@@ -501,6 +691,82 @@ Evaluate native fisk censored nnlf; input groups have independent lengths.
 | `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
 | `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
 
+## censored_foldcauchy_loglikelihood
+
+Evaluate native foldcauchy censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_foldcauchy_nnlf
+
+Evaluate native foldcauchy censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_foldnorm_loglikelihood
+
+Evaluate native foldnorm censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_foldnorm_nnlf
+
+Evaluate native foldnorm censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_gamma_loglikelihood
 
 Evaluate native gamma censored loglikelihood; input groups have independent lengths.
@@ -523,6 +789,44 @@ Evaluate native gamma censored loglikelihood; input groups have independent leng
 ## censored_gamma_nnlf
 
 Evaluate native gamma censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_genextreme_loglikelihood
+
+Evaluate native genextreme censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_genextreme_nnlf
+
+Evaluate native genextreme censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -637,6 +941,44 @@ Evaluate native gennorm censored loglikelihood; input groups have independent le
 ## censored_gennorm_nnlf
 
 Evaluate native gennorm censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_genpareto_loglikelihood
+
+Evaluate native genpareto censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_genpareto_nnlf
+
+Evaluate native genpareto censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -1109,6 +1451,44 @@ Evaluate native invweibull censored nnlf; input groups have independent lengths.
 | `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
 | `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
 
+## censored_irwinhall_loglikelihood
+
+Evaluate native irwinhall censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_irwinhall_nnlf
+
+Evaluate native irwinhall censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_kappa3_loglikelihood
 
 Evaluate native kappa3 censored loglikelihood; input groups have independent lengths.
@@ -1131,6 +1511,82 @@ Evaluate native kappa3 censored loglikelihood; input groups have independent len
 ## censored_kappa3_nnlf
 
 Evaluate native kappa3 censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_ksone_loglikelihood
+
+Evaluate native ksone censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_ksone_nnlf
+
+Evaluate native ksone censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_kstwo_loglikelihood
+
+Evaluate native kstwo censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_kstwo_nnlf
+
+Evaluate native kstwo censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -1641,6 +2097,44 @@ Evaluate native moyal censored nnlf; input groups have independent lengths.
 | `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
 | `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
 
+## censored_nakagami_loglikelihood
+
+Evaluate native nakagami censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_nakagami_nnlf
+
+Evaluate native nakagami censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_normal_loglikelihood
 
 Evaluate native normal censored loglikelihood; input groups have independent lengths.
@@ -1701,6 +2195,44 @@ Evaluate native pareto censored loglikelihood; input groups have independent len
 ## censored_pareto_nnlf
 
 Evaluate native pareto censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_pearson3_loglikelihood
+
+Evaluate native pearson3 censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_pearson3_nnlf
+
+Evaluate native pearson3 censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -1831,6 +2363,44 @@ Evaluate native rayleigh censored nnlf; input groups have independent lengths.
 | `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
 | `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
 
+## censored_rdist_loglikelihood
+
+Evaluate native rdist censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_rdist_nnlf
+
+Evaluate native rdist censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_recipinvgauss_loglikelihood
 
 Evaluate native recipinvgauss censored loglikelihood; input groups have independent lengths.
@@ -1853,6 +2423,82 @@ Evaluate native recipinvgauss censored loglikelihood; input groups have independ
 ## censored_recipinvgauss_nnlf
 
 Evaluate native recipinvgauss censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_rel_breitwigner_loglikelihood
+
+Evaluate native rel_breitwigner censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_rel_breitwigner_nnlf
+
+Evaluate native rel_breitwigner censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_rice_loglikelihood
+
+Evaluate native rice censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_rice_nnlf
+
+Evaluate native rice censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -1907,6 +2553,158 @@ Evaluate native semicircular censored nnlf; input groups have independent length
 | `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
 | `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
 
+## censored_skewcauchy_loglikelihood
+
+Evaluate native skewcauchy censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_skewcauchy_nnlf
+
+Evaluate native skewcauchy censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_skewnorm_loglikelihood
+
+Evaluate native skewnorm censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_skewnorm_nnlf
+
+Evaluate native skewnorm censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_t_loglikelihood
+
+Evaluate native t censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_t_nnlf
+
+Evaluate native t censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_triang_loglikelihood
+
+Evaluate native triang censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_triang_nnlf
+
+Evaluate native triang censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_truncexpon_loglikelihood
 
 Evaluate native truncexpon censored loglikelihood; input groups have independent lengths.
@@ -1945,6 +2743,44 @@ Evaluate native truncexpon censored nnlf; input groups have independent lengths.
 | `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
 | `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
 
+## censored_tukeylambda_loglikelihood
+
+Evaluate native tukeylambda censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_tukeylambda_nnlf
+
+Evaluate native tukeylambda censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
 ## censored_uniform_loglikelihood
 
 Evaluate native uniform censored loglikelihood; input groups have independent lengths.
@@ -1967,6 +2803,82 @@ Evaluate native uniform censored loglikelihood; input groups have independent le
 ## censored_uniform_nnlf
 
 Evaluate native uniform censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_vonmises_line_loglikelihood
+
+Evaluate native vonmises_line censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_vonmises_line_nnlf
+
+Evaluate native vonmises_line censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_vonmises_loglikelihood
+
+Evaluate native vonmises censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_vonmises_nnlf
+
+Evaluate native vonmises censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |
@@ -2081,6 +2993,44 @@ Evaluate native weibull_max censored nnlf; input groups have independent lengths
 ## censored_weibull_nnlf
 
 Evaluate native weibull censored nnlf; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_wrapcauchy_loglikelihood
+
+Evaluate native wrapcauchy censored loglikelihood; input groups have independent lengths.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nu` | `size(uncensored)` | 0 |
+| `nl` | `size(left)` | 0 |
+| `nr` | `size(right)` | 0 |
+| `ni` | `size(lower)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `uncensored` | `(:)` | `(nu)` | finite exact observations |
+| `left` | `(:)` | `(nl)` | finite upper censoring limits |
+| `right` | `(:)` | `(nr)` | finite lower censoring limits |
+| `lower` | `(:)` | `(ni)` | ordered interval lower endpoints; equal finite endpoints mean exact observations |
+| `upper` | `(:)` | `(ni)` | interval upper endpoints paired with lower; one infinite endpoint permitted |
+
+## censored_wrapcauchy_nnlf
+
+Evaluate native wrapcauchy censored nnlf; input groups have independent lengths.
 
 | Dimension | Definition | Minimum |
 | --- | --- | ---: |

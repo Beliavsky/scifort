@@ -1,3 +1,14 @@
+## 2026-11-28 - Remaining one-shape censored interfaces
+
+- Add 50 C/Python log-likelihood and NNLF methods for 25 families, bringing
+  censored interface coverage to 80 families and 160 methods.
+- Preserve signed/zero shapes, integer requirements, numerical domain limits,
+  Student t's infinite-df normal limit and fixed-branch von Mises censoring.
+- Document native helper array shapes and parameter layouts, keeping numerical
+  statements and existing public APIs unchanged.
+- Add checked/optimized reference, identity, endpoint, invalid-input, native/C
+  and C11/C++17 interface tests for the batch.
+
 ## 2026-11-28 - Twenty-six positive-shape censored families
 
 - Add 52 C/Python log-likelihood and NNLF methods, bringing censored interfaces
