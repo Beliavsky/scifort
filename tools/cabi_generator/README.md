@@ -1080,3 +1080,10 @@ scalar and status policies; no generator/runtime extension is involved. Bounded
 adapters reuse native empty-data parameter checks rather than duplicating support
 arithmetic. Packed specialist, inverse-Gaussian and compact helper array shapes
 are documented in the shared censored contract.
+
+A further 26-family positive-shape batch adds 52 symbols using one required
+binary64 scalar shape before location/scale, with no generator/runtime changes.
+All 110 censored adapter methods retain reviewed explicit lengths and status
+outputs. Native empty-sample parameter validation preserves reciprocal-power and
+bounded-width constraints; the contract lists shape keyword names and packed
+helper layouts, including generalized-normal six-component vectors.

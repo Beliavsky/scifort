@@ -6200,9 +6200,10 @@ contains
     end function generalized_normal_norm
 
     pure function generalized_normal_power(x, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point at or above location
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, lz
         value = negative_infinity(0.0_dp)
         if (x == params(2)) return
@@ -6210,9 +6211,10 @@ contains
     end function generalized_normal_power
 
     pure subroutine generalized_normal_gamma(ly, params, lp, lq)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: ly !! log powered coordinate, possibly infinite
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp), intent(out) :: lp !! log probability between location and positive observation
         real(dp), intent(out) :: lq !! log positive half-law survival probability
         real(dp) :: y
@@ -6242,9 +6244,10 @@ contains
     end subroutine generalized_normal_gamma
 
     pure subroutine generalized_normal_point(x, params, lp, lq)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point at or above the half-law location
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, normalizer, flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, location, scale, reciprocal power, normalizer, flag
         real(dp), intent(out) :: lp !! log positive half-law CDF
         real(dp), intent(out) :: lq !! log positive half-law SF
         real(dp) :: lz, ly
@@ -6262,9 +6265,10 @@ contains
     end subroutine generalized_normal_point
 
     pure function halfgennorm_lpdf(x, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x < params(2)) return
@@ -6273,9 +6277,10 @@ contains
     end function halfgennorm_lpdf
 
     pure function gennorm_lpdf(x, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, reflected(6)
         reflected = params
         reflected(2) = -params(2)
@@ -6287,9 +6292,10 @@ contains
     end function gennorm_lpdf
 
     pure subroutine generalized_normal_tails(x, params, half, lp, lq)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         logical, intent(in) :: half !! restrict support to the positive half
         real(dp), intent(out) :: lp !! log lower-tail probability
         real(dp), intent(out) :: lq !! log upper-tail probability
@@ -6315,10 +6321,11 @@ contains
     end subroutine generalized_normal_tails
 
     pure function halfgennorm_interval(a, b, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, lo, la, lb, lr, ld, lp, lq, rp, rq, t(3), r(3), correction
         integer :: j
         value = negative_infinity(0.0_dp)
@@ -6360,10 +6367,11 @@ contains
     end function halfgennorm_interval
 
     pure function gennorm_interval(a, b, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, reflected(6), left, right, unused
         reflected = params
         reflected(2) = -params(2)
@@ -6384,33 +6392,37 @@ contains
     end function gennorm_interval
 
     pure function gennorm_lcdf(x, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, unused
         call generalized_normal_tails(x,params,.false.,value,unused)
     end function gennorm_lcdf
 
     pure function gennorm_lsf(x, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, unused
         call generalized_normal_tails(x,params,.false.,unused,value)
     end function gennorm_lsf
 
     pure function halfgennorm_lcdf(x, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, unused
         call generalized_normal_tails(x,params,.true.,value,unused)
     end function halfgennorm_lcdf
 
     pure function halfgennorm_lsf(x, params) result(value)
+        !! size(params) = 6; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! power, location, scale, reciprocal power, log normalizer, overflow flag
+        real(dp), intent(in) :: params(:) !! shape (6); power, loc, scale, reciprocal power, log norm, overflow flag
         real(dp) :: value, unused
         call generalized_normal_tails(x,params,.true.,unused,value)
     end function halfgennorm_lsf
@@ -7102,9 +7114,10 @@ contains
     end function bounded_power_interval
 
     pure subroutine genhalflogistic_coordinates(x, params, lu, lw, nh, lh)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! interior observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, rounded physical width
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, rounded physical width
         real(dp), intent(out) :: lu !! log lower coordinate
         real(dp), intent(out) :: lw !! log upper coordinate
         real(dp), intent(out) :: nh !! negative transformed hazard
@@ -7122,9 +7135,10 @@ contains
     end subroutine genhalflogistic_coordinates
 
     pure function genhalflogistic_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, rounded physical width
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, rounded physical width
         real(dp) :: value, left, right, lu, lw, nh, lh
         call beta_distances(x,[1.0_dp,1.0_dp,params(2),params(3)],left,right)
         value = negative_infinity(0.0_dp)
@@ -7142,9 +7156,10 @@ contains
     end function genhalflogistic_lpdf
 
     pure subroutine genhalflogistic_tails(x, params, lp, lq)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, rounded physical width
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, rounded physical width
         real(dp), intent(out) :: lp !! log lower probability
         real(dp), intent(out) :: lq !! log upper probability
         real(dp) :: left, right, lu, lw, nh, lh
@@ -7166,26 +7181,29 @@ contains
     end subroutine genhalflogistic_tails
 
     pure function genhalflogistic_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, rounded physical width
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, rounded physical width
         real(dp) :: value, unused
         call genhalflogistic_tails(x,params,value,unused)
     end function genhalflogistic_lcdf
 
     pure function genhalflogistic_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, rounded physical width
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, rounded physical width
         real(dp) :: value, unused
         call genhalflogistic_tails(x,params,unused,value)
     end function genhalflogistic_lsf
 
     pure function genhalflogistic_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, location, rounded physical width
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, rounded physical width
         real(dp) :: value, left, right, omitted, delta, lu, lw, nha, nhb, lh
         value = negative_infinity(0.0_dp)
         call beta_distances(b,[1.0_dp,1.0_dp,params(2),params(3)],left,right)
@@ -7324,18 +7342,20 @@ contains
 
     ! Independently integrated public density specifications; see CODE_PROVENANCE.md.
     pure subroutine truncexpon_gaps(x, params, left, right)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, rate scale, rounded width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, location, rate scale, rounded width
         real(dp), intent(out) :: left !! signed distance above lower support edge
         real(dp), intent(out) :: right !! compensated distance below upper support edge
         call beta_distances(x,[1.0_dp,1.0_dp,params(2),params(4)],left,right)
     end subroutine truncexpon_gaps
 
     pure function truncexpon_lpdf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, rate scale, rounded width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, location, rate scale, rounded width
         real(dp) :: value, left, right, cutoff, logcutoff, term, series, v2, gap, unused
         integer :: k
         call truncexpon_gaps(x,params,left,right)
@@ -7367,9 +7387,10 @@ contains
     end function truncexpon_lpdf
 
     pure subroutine truncexpon_tails(x, params, logp, logq)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, rate scale, rounded width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, location, rate scale, rounded width
         real(dp), intent(out) :: logp !! log lower-tail probability
         real(dp), intent(out) :: logq !! log upper-tail probability
         real(dp) :: left, right, normalization
@@ -7396,26 +7417,29 @@ contains
     end subroutine truncexpon_tails
 
     pure function truncexpon_lcdf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, rate scale, rounded width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, location, rate scale, rounded width
         real(dp) :: value, unused
         call truncexpon_tails(x,params,value,unused)
     end function truncexpon_lcdf
 
     pure function truncexpon_lsf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, rate scale, rounded width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, location, rate scale, rounded width
         real(dp) :: value, unused
         call truncexpon_tails(x,params,unused,value)
     end function truncexpon_lsf
 
     pure function truncexpon_interval(a, b, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, location, rate scale, rounded width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, location, rate scale, rounded width
         real(dp) :: value, left, right, omitted
         call truncexpon_gaps(b,params,left,right)
         value = negative_infinity(0.0_dp)
@@ -7579,9 +7603,10 @@ contains
     end function johnsonsb_interval
 
     pure subroutine kappa3_power(x, params, lz, power)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above lower support edge
-        real(dp), intent(in) :: params(:) !! positive shape, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, positive scale
         real(dp), intent(out) :: lz !! log standardized distance, possibly rounded to zero
         real(dp), intent(out) :: power !! shape times log standardized distance
         real(dp) :: z, gap, unused, logr
@@ -7618,9 +7643,10 @@ contains
     end subroutine kappa3_power
 
     pure subroutine kappa3_hazard(x, params, q, logh, nh)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above lower support edge
-        real(dp), intent(in) :: params(:) !! positive shape, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, positive scale
         real(dp), intent(out) :: q !! log(a)-a*log(z), possibly infinite
         real(dp), intent(out) :: logh !! log reversed cumulative hazard
         real(dp), intent(out) :: nh !! negative reversed cumulative hazard
@@ -7638,9 +7664,10 @@ contains
     end subroutine kappa3_hazard
 
     pure function kappa3_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, positive scale
         real(dp) :: value, q, logh, nh, la
         value = negative_infinity(0.0_dp)
         if (x < params(2)) return
@@ -7661,9 +7688,10 @@ contains
     end function kappa3_lpdf
 
     pure function kappa3_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, positive scale
         real(dp) :: value, q, logh
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -7671,9 +7699,10 @@ contains
     end function kappa3_lcdf
 
     pure function kappa3_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, positive scale
         real(dp) :: value, q, logh, nh
         value = 0.0_dp
         if (x <= params(2)) return
@@ -7682,10 +7711,11 @@ contains
     end function kappa3_lsf
 
     pure function kappa3_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, positive scale
         real(dp) :: value, qa, qb, logh, nh, span, delta, diff, u, omitted, d
         value = kappa3_lcdf(b,params)
         if (a <= params(2)) return
@@ -8115,9 +8145,10 @@ contains
     end function signed_exp
 
     pure subroutine fatiguelife_coordinates(x, params, w, v, logjac)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp), intent(out) :: w !! transformed normal coordinate
         real(dp), intent(out) :: v !! log standardized distance
         real(dp), intent(out) :: logjac !! log derivative of the normal coordinate
@@ -8136,9 +8167,10 @@ contains
     end subroutine fatiguelife_coordinates
 
     pure function fatiguelife_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, w, v, logjac
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -8147,9 +8179,10 @@ contains
     end function fatiguelife_lpdf
 
     pure function fatiguelife_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, w, v, logjac
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -8158,9 +8191,10 @@ contains
     end function fatiguelife_lcdf
 
     pure function fatiguelife_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, w, v, logjac
         value = 0.0_dp
         if (x <= params(2)) return
@@ -8169,10 +8203,11 @@ contains
     end function fatiguelife_lsf
 
     pure function fatiguelife_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, wa, wb, va, vb, logjac, logspan, logwidth, omitted
         value = fatiguelife_lcdf(b,params)
         if (a <= params(2)) return
@@ -8507,9 +8542,10 @@ contains
     end function weibull_log_increment
 
     pure function exponpow_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive power shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive power shape, location, scale
         real(dp) :: value, logt, t
         value = negative_infinity(0.0_dp)
         if (x < params(2)) return
@@ -8525,9 +8561,10 @@ contains
     end function exponpow_lpdf
 
     pure function exponpow_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive power shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive power shape, location, scale
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -8535,9 +8572,10 @@ contains
     end function exponpow_lcdf
 
     pure function exponpow_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive power shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive power shape, location, scale
         real(dp) :: value, logt
         value = 0.0_dp
         if (x <= params(2)) return
@@ -8548,10 +8586,11 @@ contains
     end function exponpow_lsf
 
     pure function exponpow_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! positive power shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive power shape, location, scale
         real(dp) :: value, logt, logdelta, omitted
         value = exponpow_lcdf(b,params)
         if (a <= params(2)) return
@@ -8948,9 +8987,10 @@ contains
     end subroutine power_coordinates
 
     pure function powernorm_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! power, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); power, location, positive scale
         real(dp) :: value, z, logz
         call power_coordinates(x,params,z,logz)
         value = log(params(1))+normal_log_hazard(z,logz)-log(params(3)) &
@@ -8958,18 +8998,20 @@ contains
     end function powernorm_lpdf
 
     pure function powernorm_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! power, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); power, location, positive scale
         real(dp) :: value, z, logz
         call power_coordinates(x,params,z,logz)
         value = log_hazard_mass(power_normal_logh(z,logz,params(1)))
     end function powernorm_lcdf
 
     pure function powernorm_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! power, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); power, location, positive scale
         real(dp) :: value, z, logz
         call power_coordinates(x,params,z,logz)
         value = negative_hazard(power_normal_logh(z,logz,params(1)))
@@ -9019,10 +9061,11 @@ contains
     end function power_normal_small_interval
 
     pure function powernorm_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! power, location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); power, location, positive scale
         real(dp) :: value, z, logz, omitted
         call power_coordinates(a,params,z,logz)
         value = power_normal_small_interval(z,logz, &
@@ -9297,9 +9340,10 @@ contains
 
 
     pure function invgamma_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, logy
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -9309,9 +9353,10 @@ contains
     end function invgamma_lpdf
 
     pure function invgamma_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, logy
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -9320,9 +9365,10 @@ contains
     end function invgamma_lcdf
 
     pure function invgamma_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, logy
         value = 0.0_dp
         if (x <= params(2)) return
@@ -9331,10 +9377,11 @@ contains
     end function invgamma_lsf
 
     pure function invgamma_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, location, scale
         real(dp) :: value, logwidth, logq, logy, q, t(3), r(3), correction, omitted
         value = negative_infinity(0.0_dp)
         if (b <= params(2)) return
@@ -9667,9 +9714,10 @@ contains
 
 
     pure function dgamma_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, y, p(3)
         y = x
         p = params
@@ -9681,9 +9729,10 @@ contains
     end function dgamma_lpdf
 
     pure function dgamma_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, y, p(3)
         if (x == params(2)) then
             value = -scifort_log_two
@@ -9700,9 +9749,10 @@ contains
     end function dgamma_lcdf
 
     pure function dgamma_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, y, p(3)
         y = x
         p = params
@@ -9715,10 +9765,11 @@ contains
     end function dgamma_lsf
 
     pure function dgamma_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, p(3), left, right, omitted
         p = [params(1),-params(2),params(3)]
         if (b <= params(2)) then
@@ -9739,9 +9790,10 @@ contains
     end function dgamma_interval
 
     pure function dweibull_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, y, p(3)
         y = x
         p = params
@@ -9753,9 +9805,10 @@ contains
     end function dweibull_lpdf
 
     pure function dweibull_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, y, p(3)
         if (x == params(2)) then
             value = -scifort_log_two
@@ -9772,9 +9825,10 @@ contains
     end function dweibull_lcdf
 
     pure function dweibull_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, y, p(3)
         y = x
         p = params
@@ -9787,10 +9841,11 @@ contains
     end function dweibull_lsf
 
     pure function dweibull_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, p(3), left, right, omitted
         p = [params(1),-params(2),params(3)]
         if (b <= params(2)) then
@@ -9847,9 +9902,10 @@ contains
     end function radial_weibull_lsf
 
     pure function loggamma_left_kernel(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point with standardized coordinate below log(tiny)
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z, product
         ! Retain c*z even if z itself overflows for a very small shape.
         z = location_scale_z(x,params(2:3))
@@ -9869,9 +9925,10 @@ contains
     end function loggamma_left_kernel
 
     pure function loggamma_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z, u, factor, term
         integer :: k
         z = location_scale_z(x,params(2:3))
@@ -9905,9 +9962,10 @@ contains
     end function loggamma_lpdf
 
     pure function loggamma_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z
         z = location_scale_z(x,params(2:3))
         if (z < log(tiny(1.0_dp))) then
@@ -9920,9 +9978,10 @@ contains
     end function loggamma_lcdf
 
     pure function loggamma_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z, logp, u
         z = location_scale_z(x,params(2:3))
         if (z < log(tiny(1.0_dp))) then
@@ -9942,10 +10001,11 @@ contains
     end function loggamma_lsf
 
     pure function loggamma_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z, logwidth, logscaled, d, t(3), r(3), correction, omitted
         z = location_scale_z(a,params(2:3))
         logwidth = log_distance(b,a)
@@ -10279,9 +10339,10 @@ contains
     end function trapezoid_interval
 
     pure function bradford_lpdf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, unused slot, location, width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, unused slot, location, width
         real(dp) :: value, left, right, z, w, lz, lw, lc
         value = negative_infinity(0.0_dp)
         call beta_distances(x,params,left,right)
@@ -10298,9 +10359,10 @@ contains
     end function bradford_lpdf
 
     pure subroutine bradford_tails(x, params, logcdf, logsf)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, unused slot, location, width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, unused slot, location, width
         real(dp), intent(out) :: logcdf !! log lower-tail probability
         real(dp), intent(out) :: logsf !! log upper-tail probability
         real(dp) :: left, right, z, w, lz, lw, lc, ln
@@ -10331,26 +10393,29 @@ contains
     end subroutine bradford_tails
 
     pure function bradford_lcdf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite left-censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, unused slot, location, width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, unused slot, location, width
         real(dp) :: value, unused
         call bradford_tails(x,params,value,unused)
     end function bradford_lcdf
 
     pure function bradford_lsf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite right-censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, unused slot, location, width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, unused slot, location, width
         real(dp) :: value, unused
         call bradford_tails(x,params,unused,value)
     end function bradford_lsf
 
     pure function bradford_interval(a, b, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, unused slot, location, width
+        real(dp), intent(in) :: params(:) !! shape (4); positive shape, unused slot, location, width
         real(dp) :: value, left, right, z, w, lz, lw, lc, ld, omitted
         value = negative_infinity(0.0_dp)
         call beta_distances(b,params,left,right)
@@ -10756,9 +10821,10 @@ contains
     end function hazard_complement
 
     pure subroutine genlogistic_hazard(x, params, z, logh, nh)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp), intent(out) :: z !! standardized coordinate, possibly infinite
         real(dp), intent(out) :: logh !! log(c*softplus(-z)), possibly infinite
         real(dp), intent(out) :: nh !! negative c*softplus(-z), possibly infinite
@@ -10781,36 +10847,40 @@ contains
     end subroutine genlogistic_hazard
 
     pure function genlogistic_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z, logh, nh
         call genlogistic_hazard(x,params,z,logh,nh)
         value = log(params(1))-log(params(3))-log1pexp(z)+nh
     end function genlogistic_lpdf
 
     pure function genlogistic_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z, logh
         call genlogistic_hazard(x,params,z,logh,value)
     end function genlogistic_lcdf
 
     pure function genlogistic_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, z, logh, nh
         call genlogistic_hazard(x,params,z,logh,nh)
         value = hazard_complement(logh,nh)
     end function genlogistic_lsf
 
     pure function genlogistic_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, za, zb, logh, anchor, nh, omitted, ld, delta, lu, diff
         omitted = exp(genlogistic_lcdf(a,params))+exp(genlogistic_lsf(b,params))
         if (omitted <= 0.5_dp) then
@@ -10859,9 +10929,10 @@ contains
     end function log_expm1_from_log
 
     pure subroutine gompertz_hazard(x, params, z, logh, nh)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp), intent(out) :: z !! nonnegative standardized coordinate, possibly infinite
         real(dp), intent(out) :: logh !! log(c*expm1(z)), possibly infinite
         real(dp), intent(out) :: nh !! negative c*expm1(z), possibly negative infinity
@@ -10882,9 +10953,10 @@ contains
     end subroutine gompertz_hazard
 
     pure function gompertz_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, z, logh, nh
         value = negative_infinity(0.0_dp)
         if (x < params(2)) return
@@ -10898,9 +10970,10 @@ contains
     end function gompertz_lpdf
 
     pure function gompertz_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, z, logh, nh
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -10909,9 +10982,10 @@ contains
     end function gompertz_lcdf
 
     pure function gompertz_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, z, logh
         value = 0.0_dp
         if (x <= params(2)) return
@@ -10919,10 +10993,11 @@ contains
     end function gompertz_lsf
 
     pure function gompertz_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, z, logh, anchor, omitted, logwidth
         value = gompertz_lcdf(b,params)
         if (a <= params(2)) return
@@ -10939,9 +11014,10 @@ contains
     end function gompertz_interval
 
     pure function invweibull_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, logh, nh
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -10952,9 +11028,10 @@ contains
     end function invweibull_lpdf
 
     pure function invweibull_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -10962,9 +11039,10 @@ contains
     end function invweibull_lcdf
 
     pure function invweibull_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, logh
         value = 0.0_dp
         if (x <= params(2)) return
@@ -10973,10 +11051,11 @@ contains
     end function invweibull_lsf
 
     pure function invweibull_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, omitted, anchor, logdelta, logh
         value = invweibull_lcdf(b,params)
         if (a <= params(2)) return
@@ -11546,34 +11625,38 @@ contains
     end function burr_interval
 
     pure function burr12_lpdf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_density(x,params,.false.)
     end function burr12_lpdf
 
     pure function burr12_lcdf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_tail(x,params,.false.,.true.)
     end function burr12_lcdf
 
     pure function burr12_lsf(x, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_tail(x,params,.false.,.false.)
     end function burr12_lsf
 
     pure function burr12_interval(a, b, params) result(value)
+        !! size(params) = 4; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_mass(a,b,params,.false.)
     end function burr12_interval
@@ -11607,9 +11690,10 @@ contains
     end function lomax_censored_nnlf
 
     pure function lomax_base(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, z
         z = location_scale_z(x,params(2:3))
         if (ieee_is_finite(z)) then
@@ -11620,9 +11704,10 @@ contains
     end function lomax_base
 
     pure function lomax_negative_hazard(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, base
         base = lomax_base(x,params)
         if (base < tiny(1.0_dp)) then
@@ -11638,9 +11723,10 @@ contains
     end function lomax_negative_hazard
 
     pure function lomax_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x < params(2)) return
@@ -11650,9 +11736,10 @@ contains
     end function lomax_lpdf
 
     pure function lomax_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite left censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, h, base, logh
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -11671,9 +11758,10 @@ contains
     end function lomax_lcdf
 
     pure function lomax_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite right censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value
         value = 0.0_dp
         if (x <= params(2)) return
@@ -11681,10 +11769,11 @@ contains
     end function lomax_lsf
 
     pure function lomax_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, logs, logd, logdenom, logr, logspan
         value = lomax_lcdf(b,params)
         if (a <= params(2)) return
@@ -11726,9 +11815,10 @@ contains
     end function pareto_censored_nnlf
 
     pure function pareto_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, logz
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -11738,9 +11828,10 @@ contains
     end function pareto_lpdf
 
     pure function pareto_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite left censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, logz
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -11757,9 +11848,10 @@ contains
     end function pareto_lcdf
 
     pure function pareto_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite right censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value
         value = 0.0_dp
         if (x <= params(2)) return
@@ -11767,10 +11859,11 @@ contains
     end function pareto_lsf
 
     pure function pareto_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite location, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite location, positive scale
         real(dp) :: value, logr, logspan
         ! Clip intervals crossing the support boundary without forming loc+scale.
         value = pareto_lcdf(b,params)
@@ -11810,9 +11903,10 @@ contains
     end function loglaplace_censored_nnlf
 
     pure function loglaplace_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x < params(2)) return
@@ -11826,9 +11920,10 @@ contains
     end function loglaplace_lpdf
 
     pure function loglaplace_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite left censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, z
         value = negative_infinity(0.0_dp)
         if (x <= params(2)) return
@@ -11841,9 +11936,10 @@ contains
     end function loglaplace_lcdf
 
     pure function loglaplace_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite right censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, z
         value = 0.0_dp
         if (x <= params(2)) return
@@ -11856,10 +11952,11 @@ contains
     end function loglaplace_lsf
 
     pure function loglaplace_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite endpoint, positive scale
         real(dp) :: value, za, zb, logr, logspan, omitted, left, right, large, small
         value = negative_infinity(0.0_dp)
         if (b <= params(2)) return
@@ -11920,9 +12017,10 @@ contains
     end function laplace_asymmetric_censored_nnlf
 
     pure function laplace_asymmetric_log_hazard(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite point on either side of the cusp
-        real(dp), intent(in) :: params(:) !! positive shape, finite cusp, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite cusp, positive scale
         real(dp) :: value, t, logs
         value = negative_infinity(0.0_dp)
         if (x == params(2)) return
@@ -11937,9 +12035,10 @@ contains
     end function laplace_asymmetric_log_hazard
 
     pure function laplace_asymmetric_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite cusp, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite cusp, positive scale
         real(dp) :: value, t
         t = abs(log(params(1)))
         value = negative_hazard(laplace_asymmetric_log_hazard(x,params)) &
@@ -11947,9 +12046,10 @@ contains
     end function laplace_asymmetric_lpdf
 
     pure function laplace_asymmetric_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite cusp, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite cusp, positive scale
         real(dp) :: value, t, logh, left, right, large, small
         t = log(params(1))
         logh = laplace_asymmetric_log_hazard(x,params)
@@ -11972,9 +12072,10 @@ contains
     end function laplace_asymmetric_lcdf
 
     pure function laplace_asymmetric_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite cusp, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite cusp, positive scale
         real(dp) :: value, t, logh, left, right, large, small
         t = log(params(1))
         logh = laplace_asymmetric_log_hazard(x,params)
@@ -11997,10 +12098,11 @@ contains
     end function laplace_asymmetric_lsf
 
     pure function laplace_asymmetric_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! positive shape, finite cusp, positive scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite cusp, positive scale
         real(dp) :: value, t, logs, left, right, large, small, omitted
         t = log(params(1))
         logs = log(params(3))
@@ -12416,9 +12518,10 @@ contains
     end function rayleigh_interval
 
     pure function weibull_max_lpdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive shape, finite upper support endpoint, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite upper support endpoint, scale
         real(dp) :: value, logh
         value = negative_infinity(0.0_dp)
         if (x > params(2)) return
@@ -12432,9 +12535,10 @@ contains
     end function weibull_max_lpdf
 
     pure function weibull_max_lcdf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite upper support endpoint, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite upper support endpoint, scale
         real(dp) :: value
         value = 0.0_dp
         if (x >= params(2)) return
@@ -12442,9 +12546,10 @@ contains
     end function weibull_max_lcdf
 
     pure function weibull_max_lsf(x, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive shape, finite upper support endpoint, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite upper support endpoint, scale
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x >= params(2)) return
@@ -12452,10 +12557,11 @@ contains
     end function weibull_max_lsf
 
     pure function weibull_max_interval(a, b, params) result(value)
+        !! size(params) = 3; packed parameter order is documented below.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! positive shape, finite upper support endpoint, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive shape, finite upper support endpoint, scale
         real(dp) :: value, lower_cdf, upper_cdf
         value = negative_infinity(0.0_dp)
         if (a >= params(2)) return

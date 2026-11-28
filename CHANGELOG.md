@@ -1,3 +1,15 @@
+## 2026-11-28 - Twenty-six positive-shape censored families
+
+- Add 52 C/Python log-likelihood and NNLF methods, bringing censored interfaces
+  to 55 families and 110 methods through the existing generator policies.
+- Preserve native shape/support/representability rules through empty-data
+  parameter validation, including generalized-normal reciprocal powers and
+  generalized half-logistic/truncated-exponential widths.
+- Document positive shape keyword names, inverse-Gaussian `mu_shape`, Erlang's
+  positive noninteger convention, and private helper parameter-vector shapes.
+- Add batch SciPy references, identities, endpoint/invalid-input and narrow-tail
+  checks, direct native/C comparisons and C11/C++17 clients for all 52 symbols.
+
 ## 2026-11-28 - Nineteen-family censored interface batch
 
 - Add 38 C/Python log-likelihood and NNLF methods, completing the native censored

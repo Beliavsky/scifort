@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 58,
+  "generated_symbol_count": 110,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -487,6 +487,166 @@
         "right",
         "lower",
         "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_bradford_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bradford_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_bradford_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bradford_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -803,6 +963,486 @@
         "right",
         "lower",
         "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_dgamma_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dgamma_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_dgamma_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dgamma_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_dweibull_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dweibull_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_dweibull_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dweibull_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_erlang_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_erlang_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_erlang_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_erlang_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -952,6 +1592,486 @@
       "status_argument": "status",
       "symbols": [
         "scifort_exponential_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "b",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_exponpow_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_exponpow_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "b",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_exponpow_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_exponpow_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_fatiguelife_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fatiguelife_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_fatiguelife_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fatiguelife_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_fisk_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fisk_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_fisk_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fisk_censored_nnlf_f64"
       ]
     },
     {
@@ -1121,6 +2241,486 @@
         "right",
         "lower",
         "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_genhalflogistic_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genhalflogistic_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_genhalflogistic_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genhalflogistic_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_genlogistic_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genlogistic_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_genlogistic_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genlogistic_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "beta",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_gennorm_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gennorm_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "beta",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_gennorm_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gennorm_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -1270,6 +2870,166 @@
       "status_argument": "status",
       "symbols": [
         "scifort_gibrat_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_gompertz_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gompertz_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_gompertz_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gompertz_censored_nnlf_f64"
       ]
     },
     {
@@ -1753,6 +3513,166 @@
         "right",
         "lower",
         "upper",
+        "beta",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_halfgennorm_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_halfgennorm_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "beta",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_halfgennorm_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_halfgennorm_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -2227,6 +4147,646 @@
         "right",
         "lower",
         "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_invgamma_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgamma_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_invgamma_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgamma_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "mu_shape",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_invgauss_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgauss_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "mu_shape",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_invgauss_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgauss_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_invweibull_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invweibull_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_invweibull_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invweibull_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_kappa3_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kappa3_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_kappa3_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kappa3_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -2534,6 +5094,166 @@
       "status_argument": "status",
       "symbols": [
         "scifort_landau_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "kappa",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_laplace_asymmetric_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_laplace_asymmetric_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "kappa",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_laplace_asymmetric_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_laplace_asymmetric_censored_nnlf_f64"
       ]
     },
     {
@@ -3017,6 +5737,166 @@
         "right",
         "lower",
         "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_loggamma_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loggamma_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_loggamma_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loggamma_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -3166,6 +6046,166 @@
       "status_argument": "status",
       "symbols": [
         "scifort_logistic_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_loglaplace_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loglaplace_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_loglaplace_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loglaplace_censored_nnlf_f64"
       ]
     },
     {
@@ -3326,6 +6366,166 @@
       "status_argument": "status",
       "symbols": [
         "scifort_lognormal_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_lomax_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lomax_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_lomax_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lomax_censored_nnlf_f64"
       ]
     },
     {
@@ -3809,6 +7009,486 @@
         "right",
         "lower",
         "upper",
+        "b",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_pareto_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pareto_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "b",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_pareto_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pareto_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_powerlaw_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powerlaw_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "a",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_powerlaw_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powerlaw_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_powernorm_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powernorm_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_powernorm_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powernorm_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -3967,6 +7647,166 @@
         "right",
         "lower",
         "upper",
+        "mu_shape",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_recipinvgauss_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_recipinvgauss_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "mu_shape",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_recipinvgauss_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_recipinvgauss_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
         "loc",
         "scale",
         "value",
@@ -4116,6 +7956,166 @@
       "status_argument": "status",
       "symbols": [
         "scifort_semicircular_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "b",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_truncexpon_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncexpon_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "b",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_truncexpon_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncexpon_censored_nnlf_f64"
       ]
     },
     {
@@ -4542,6 +8542,166 @@
       "interface": "explicit_shape_subroutine",
       "native_shape_documentation_review": [],
       "optional_promoted_to_required": [],
+      "procedure": "censored_weibull_max_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_weibull_max_censored_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "censored_weibull_max_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_weibull_max_censored_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "lower",
+        "upper",
+        "c",
+        "loc",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
       "procedure": "censored_weibull_nnlf",
       "shape_contract": {
         "conditions": [],
@@ -4595,7 +8755,7 @@
       ]
     }
   ],
-  "public_api_count": 58,
+  "public_api_count": 110,
   "source": "src/c_api/censored_bridge.f90",
-  "source_sha256": "0ef1e78ec5da987054defadfefe73920a59bc45a78eb1d46709c0b46a6cb76bc"
+  "source_sha256": "29c5b00bec7d39b7810dbb84d9bc302bab7767845423b19522d41bac6bce2a2b"
 }

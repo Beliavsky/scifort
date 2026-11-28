@@ -940,6 +940,214 @@
         "censored_kstwobign_nnlf": {
           "loc": 0.0,
           "scale": 1.0
+        },
+        "censored_erlang_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_erlang_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_invgamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_invgamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_invgauss_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_invgauss_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_recipinvgauss_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_recipinvgauss_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_dgamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_dgamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_dweibull_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_dweibull_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_loggamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_loggamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gennorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gennorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_halfgennorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_halfgennorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_laplace_asymmetric_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_laplace_asymmetric_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_genlogistic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_genlogistic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gompertz_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gompertz_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_invweibull_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_invweibull_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_weibull_max_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_weibull_max_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_fatiguelife_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_fatiguelife_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_powerlaw_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_powerlaw_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_fisk_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_fisk_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_lomax_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_lomax_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_pareto_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_pareto_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_loglaplace_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_loglaplace_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_kappa3_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_kappa3_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_exponpow_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_exponpow_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_powernorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_powernorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_genhalflogistic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_genhalflogistic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_truncexpon_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_truncexpon_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_bradford_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_bradford_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
         }
       }
     }

@@ -1,3 +1,17 @@
+## 2026-11-28 - Positive-shape censored interface batch
+
+The 52 new adapters, reviewed policies, Python methods, shape comments and tests
+are original MIT SciFort interface work. They invoke the existing native
+censored implementations without changing numerical statements or public native
+signatures. No third-party implementation, dependency, license change or new
+numerical approximation was imported. Native empty-data likelihoods validate
+additional parameter restrictions; their existing provenance remains applicable.
+Tests compare installed SciPy public outputs and exact native/C results, use
+related-distribution identities, retain the asymmetric-Laplace mpmath reference
+from `test/test_censored_laplace_asymmetric.f90`, and compare adjacent intervals
+with public log-density plus exact binary64 log-width. Those local approximations
+are test references only; the native interval algorithms are unchanged.
+
 ## 2026-11-28 - Nineteen-family censored interface batch
 
 The 38 additional flat adapters, reviewed policies, Python methods, array-shape

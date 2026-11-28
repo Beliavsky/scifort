@@ -1,6 +1,6 @@
 # Censored likelihood array contracts
 
-The C/Python interface exposes 58 methods across 29 native censored families.
+The C/Python interface exposes 110 methods across 55 native censored families.
 Each family has log-likelihood and negative log-likelihood (`nnlf`) methods.
 
 | Group | Families (C/Python spelling) |
@@ -11,6 +11,12 @@ Each family has log-likelihood and negative log-likelihood (`nnlf`) methods.
 | Extreme-value and heavy-tail | `gumbel_r`, `gumbel_l`, `levy`, `levy_l`, `landau` |
 | Bounded | `uniform`, `arcsine`, `cosine`, `anglit`, `semicircular` |
 | Other location-scale families | `maxwell`, `moyal`, `hypsecant`, `gibrat`, `wald`, `kstwobign` |
+| Positive shape: gamma/inverse-Gaussian | `erlang`, `invgamma`, `invgauss`, `recipinvgauss` |
+| Positive shape: symmetric/generalized | `dgamma`, `dweibull`, `loggamma`, `gennorm`, `halfgennorm`, `laplace_asymmetric` |
+| Positive shape: hazard/lifetime | `genlogistic`, `gompertz`, `invweibull`, `weibull_max`, `fatiguelife` |
+| Positive shape: power/heavy-tail | `powerlaw`, `fisk`, `lomax`, `pareto`, `loglaplace` |
+| Positive shape: other | `kappa3`, `exponpow`, `powernorm` |
+| Positive shape: bounded/truncated | `genhalflogistic`, `truncexpon`, `bradford` |
 
 The adapters call the existing native log-likelihood and negative log-likelihood
 (`nnlf`) procedures in [censored.f90](../src/censored.f90); their algorithms,
@@ -21,7 +27,7 @@ public names and endpoint behavior are unchanged.
 | Procedure | Array constraints | Empty behavior |
 | --- | --- | --- |
 | Native `make_censored_data` | optional `uncensored(nu)`, `left(nl)`, `right(nr)`, `interval(ni,2)`; independent group lengths | absent or zero-length groups contribute no observations |
-| 58 public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
+| 110 public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
 | Private `pack_censored_samples` | the same five vector shapes; total `nu+nl+nr+ni` must fit the native default integer | copied groups, including empty groups, are local to the call |
 | Native normal/exponential/logistic/Laplace/Cauchy/Rayleigh density, tail and interval callbacks, plus shared `location_scale_z` and Cauchy/Rayleigh distance/hazard helpers | `params(2)` contains location and positive scale | length must be exactly two |
 | Native Weibull PDF, CDF, SF, interval and log-hazard helpers | `params(3)` contains positive shape, location and positive scale | length must be exactly three |
@@ -35,6 +41,11 @@ public names and endpoint behavior are unchanged.
 | Native inverse-Gaussian `ig_*` helpers used by Wald | `params(4)` contains positive shape, location, scale, reciprocal direction; Wald fixes shape and direction to 1 | length must be exactly four |
 | Native power-law helpers used by uniform, and arcsine interval helper | `params(4)` contains beta shapes, location and width; uniform fixes shapes to 1, arcsine fixes both to 0.5 | length must be exactly four |
 | Native specialist `sp_*`, `ld_left`, `nt_integral` helpers used by Landau | `p(38)` contains family, location, scale, shapes (4:6), nodes (7:22), weights (23:38) | length must be exactly 38 |
+| Native positive-shape density/tail/interval helpers, including reflected Weibull, inverse gamma, double gamma/Weibull, log gamma, asymmetric Laplace, hazards and lifetime transforms | `params(3)` contains positive shape, location and scale, except generalized half-logistic where slot 3 is the rounded support width | length must be exactly three |
+| Native generalized-normal helpers | `params(6)` contains power, location, scale, reciprocal power, log normalizer, overflow flag | length must be exactly six |
+| Native truncated-exponential helpers | `params(4)` contains positive shape, location, rate scale and rounded width | length must be exactly four |
+| Native Bradford helpers | `params(4)` contains positive shape, unused slot, location and support width | length must be exactly four |
+| Native Burr-XII helpers used by Fisk | `params(4)` contains shapes `c,d`, location and scale; Fisk fixes `d=1` | length must be exactly four |
 | Generic native `censored_loglikelihood` and `tail_interval` | `params(:)` has the length required by the supplied callbacks | no universal parameter-vector length |
 
 See the [generated bridge contracts](censored_bridge_shapes.md) and
@@ -92,6 +103,35 @@ scaled-underflow expansions can yield NaN with status 0. These are not reclassif
 as invalid calls. Stable native interval algorithms are reused, including intervals whose rounded
 CDF values coincide and far-tail intervals.
 
+## Positive-shape batch limits
+
+All 26 newly added shape arguments are finite and strictly positive. Their
+adapters first validate the scalar shape/location/scale, then evaluate the native
+empty-sample log-likelihood to retain every additional native restriction. Valid
+empty samples contribute zero. Rejected native parameter sets give status 2 and
+NaN; a valid call's numerical NaN or infinity retains status 0.
+
+- Generalized-normal powers require a representable finite reciprocal. A native
+  overflow flag for the normalization remains a valid parameter state; it is not
+  converted into a new parameter rejection.
+- Generalized half-logistic stores rounded physical width `scale/c`; it must be
+  finite and yield a finite, distinguishable upper support edge.
+- Truncated exponential stores rounded width `b*scale`; it must be positive,
+  finite and yield a finite, distinguishable upper support edge.
+- Power-law and Bradford retain the native beta-style finite-upper-edge rule,
+  including its existing behavior for a rounded edge equal to `loc`.
+- Erlang retains the native acceptance of positive noninteger `a`; the adapter
+  introduces no integer-only restriction. Its likelihood agrees with gamma.
+- Inverse-Gaussian methods keep the native parameter name `mu_shape`, which is
+  SciPy's `mu` shape parameter. It is a required Python keyword.
+- Pareto's `loc` is a support shift; its lower support edge is `loc+scale`.
+  Maximum Weibull uses `loc` as its upper support endpoint.
+
+Native numerical limitations and endpoint conventions are unchanged. The
+[bridge source](../src/c_api/censored_bridge.f90) delegates these checks to the
+native routines; it does not reimplement their support arithmetic or expand their
+supported numerical regimes.
+
 ## C ABI
 
 Each symbol is named `scifort_<family>_censored_<method>_f64`, with family spellings
@@ -105,11 +145,17 @@ nu, nl, nr, ni, uncensored, left, right, lower, upper,
 
 | Family | Shape parameters in C order | Required Python keywords |
 | --- | --- | --- |
-| All families except the four below | none | none |
+| The 25 location-scale-only families | none | none |
 | Minimum Weibull | `c` | `c` |
 | Lognormal | `s` | `s` |
 | Gamma | `a` | `a` |
 | Beta | `a, b` | `a`, `b` |
+| Erlang, inverse gamma, double gamma, power-law, kappa3 | `a` | `a` |
+| Inverse Gaussian, reciprocal inverse Gaussian | `mu_shape` | `mu_shape` |
+| Generalized normal, half generalized normal | `beta` | `beta` |
+| Asymmetric Laplace | `kappa` | `kappa` |
+| Pareto, exponential-power, truncated exponential | `b` | `b` |
+| Other families in the 26-family positive-shape batch | `c` | `c` |
 
 Counts are nonnegative C `int` values; scalar parameters are `double` values.
 Inputs are explicit-length contiguous binary64 vectors. `value` and `status` are

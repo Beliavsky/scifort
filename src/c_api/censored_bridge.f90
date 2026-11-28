@@ -64,7 +64,59 @@ module scifort_censored_bridge
         native_wald_loglikelihood => wald_censored_loglikelihood, &
         native_wald_nnlf => wald_censored_nnlf, &
         native_kstwobign_loglikelihood => kstwobign_censored_loglikelihood, &
-        native_kstwobign_nnlf => kstwobign_censored_nnlf
+        native_kstwobign_nnlf => kstwobign_censored_nnlf, &
+        native_erlang_loglikelihood => erlang_censored_loglikelihood, &
+        native_erlang_nnlf => erlang_censored_nnlf, &
+        native_invgamma_loglikelihood => invgamma_censored_loglikelihood, &
+        native_invgamma_nnlf => invgamma_censored_nnlf, &
+        native_invgauss_loglikelihood => invgauss_censored_loglikelihood, &
+        native_invgauss_nnlf => invgauss_censored_nnlf, &
+        native_recipinvgauss_loglikelihood => recipinvgauss_censored_loglikelihood, &
+        native_recipinvgauss_nnlf => recipinvgauss_censored_nnlf, &
+        native_dgamma_loglikelihood => dgamma_censored_loglikelihood, &
+        native_dgamma_nnlf => dgamma_censored_nnlf, &
+        native_dweibull_loglikelihood => dweibull_censored_loglikelihood, &
+        native_dweibull_nnlf => dweibull_censored_nnlf, &
+        native_loggamma_loglikelihood => loggamma_censored_loglikelihood, &
+        native_loggamma_nnlf => loggamma_censored_nnlf, &
+        native_gennorm_loglikelihood => gennorm_censored_loglikelihood, &
+        native_gennorm_nnlf => gennorm_censored_nnlf, &
+        native_halfgennorm_loglikelihood => halfgennorm_censored_loglikelihood, &
+        native_halfgennorm_nnlf => halfgennorm_censored_nnlf, &
+        native_laplace_asymmetric_loglikelihood => laplace_asymmetric_censored_loglikelihood, &
+        native_laplace_asymmetric_nnlf => laplace_asymmetric_censored_nnlf, &
+        native_genlogistic_loglikelihood => genlogistic_censored_loglikelihood, &
+        native_genlogistic_nnlf => genlogistic_censored_nnlf, &
+        native_gompertz_loglikelihood => gompertz_censored_loglikelihood, &
+        native_gompertz_nnlf => gompertz_censored_nnlf, &
+        native_invweibull_loglikelihood => invweibull_censored_loglikelihood, &
+        native_invweibull_nnlf => invweibull_censored_nnlf, &
+        native_weibull_max_loglikelihood => weibull_max_censored_loglikelihood, &
+        native_weibull_max_nnlf => weibull_max_censored_nnlf, &
+        native_fatiguelife_loglikelihood => fatiguelife_censored_loglikelihood, &
+        native_fatiguelife_nnlf => fatiguelife_censored_nnlf, &
+        native_powerlaw_loglikelihood => powerlaw_censored_loglikelihood, &
+        native_powerlaw_nnlf => powerlaw_censored_nnlf, &
+        native_fisk_loglikelihood => fisk_censored_loglikelihood, &
+        native_fisk_nnlf => fisk_censored_nnlf, &
+        native_lomax_loglikelihood => lomax_censored_loglikelihood, &
+        native_lomax_nnlf => lomax_censored_nnlf, &
+        native_pareto_loglikelihood => pareto_censored_loglikelihood, &
+        native_pareto_nnlf => pareto_censored_nnlf, &
+        native_loglaplace_loglikelihood => loglaplace_censored_loglikelihood, &
+        native_loglaplace_nnlf => loglaplace_censored_nnlf, &
+        native_kappa3_loglikelihood => kappa3_censored_loglikelihood, &
+        native_kappa3_nnlf => kappa3_censored_nnlf, &
+        native_exponpow_loglikelihood => exponpow_censored_loglikelihood, &
+        native_exponpow_nnlf => exponpow_censored_nnlf, &
+        native_powernorm_loglikelihood => powernorm_censored_loglikelihood, &
+        native_powernorm_nnlf => powernorm_censored_nnlf, &
+        native_genhalflogistic_loglikelihood => genhalflogistic_censored_loglikelihood, &
+        native_genhalflogistic_nnlf => genhalflogistic_censored_nnlf, &
+        native_truncexpon_loglikelihood => truncexpon_censored_loglikelihood, &
+        native_truncexpon_nnlf => truncexpon_censored_nnlf, &
+        native_bradford_loglikelihood => bradford_censored_loglikelihood, &
+        native_bradford_nnlf => bradford_censored_nnlf
     implicit none
     private
     public :: censored_normal_loglikelihood
@@ -125,6 +177,58 @@ module scifort_censored_bridge
     public :: censored_wald_nnlf
     public :: censored_kstwobign_loglikelihood
     public :: censored_kstwobign_nnlf
+    public :: censored_erlang_loglikelihood
+    public :: censored_erlang_nnlf
+    public :: censored_invgamma_loglikelihood
+    public :: censored_invgamma_nnlf
+    public :: censored_invgauss_loglikelihood
+    public :: censored_invgauss_nnlf
+    public :: censored_recipinvgauss_loglikelihood
+    public :: censored_recipinvgauss_nnlf
+    public :: censored_dgamma_loglikelihood
+    public :: censored_dgamma_nnlf
+    public :: censored_dweibull_loglikelihood
+    public :: censored_dweibull_nnlf
+    public :: censored_loggamma_loglikelihood
+    public :: censored_loggamma_nnlf
+    public :: censored_gennorm_loglikelihood
+    public :: censored_gennorm_nnlf
+    public :: censored_halfgennorm_loglikelihood
+    public :: censored_halfgennorm_nnlf
+    public :: censored_laplace_asymmetric_loglikelihood
+    public :: censored_laplace_asymmetric_nnlf
+    public :: censored_genlogistic_loglikelihood
+    public :: censored_genlogistic_nnlf
+    public :: censored_gompertz_loglikelihood
+    public :: censored_gompertz_nnlf
+    public :: censored_invweibull_loglikelihood
+    public :: censored_invweibull_nnlf
+    public :: censored_weibull_max_loglikelihood
+    public :: censored_weibull_max_nnlf
+    public :: censored_fatiguelife_loglikelihood
+    public :: censored_fatiguelife_nnlf
+    public :: censored_powerlaw_loglikelihood
+    public :: censored_powerlaw_nnlf
+    public :: censored_fisk_loglikelihood
+    public :: censored_fisk_nnlf
+    public :: censored_lomax_loglikelihood
+    public :: censored_lomax_nnlf
+    public :: censored_pareto_loglikelihood
+    public :: censored_pareto_nnlf
+    public :: censored_loglaplace_loglikelihood
+    public :: censored_loglaplace_nnlf
+    public :: censored_kappa3_loglikelihood
+    public :: censored_kappa3_nnlf
+    public :: censored_exponpow_loglikelihood
+    public :: censored_exponpow_nnlf
+    public :: censored_powernorm_loglikelihood
+    public :: censored_powernorm_nnlf
+    public :: censored_genhalflogistic_loglikelihood
+    public :: censored_genhalflogistic_nnlf
+    public :: censored_truncexpon_loglikelihood
+    public :: censored_truncexpon_nnlf
+    public :: censored_bradford_loglikelihood
+    public :: censored_bradford_nnlf
 contains
     subroutine censored_normal_loglikelihood(uncensored, left, right, lower, upper, &
             loc, scale, value, status)
@@ -2097,6 +2201,1982 @@ contains
         if (status /= 0) return
         value = native_kstwobign_nnlf(data,loc, scale)
     end subroutine censored_kstwobign_nnlf
+
+    subroutine censored_erlang_loglikelihood(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate erlang log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive erlang shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_erlang_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_erlang_loglikelihood(data,a, loc, scale)
+    end subroutine censored_erlang_loglikelihood
+
+    subroutine censored_erlang_nnlf(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate erlang negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive erlang shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_erlang_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_erlang_nnlf(data,a, loc, scale)
+    end subroutine censored_erlang_nnlf
+
+    subroutine censored_invgamma_loglikelihood(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate invgamma log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive invgamma shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_invgamma_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_invgamma_loglikelihood(data,a, loc, scale)
+    end subroutine censored_invgamma_loglikelihood
+
+    subroutine censored_invgamma_nnlf(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate invgamma negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive invgamma shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_invgamma_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_invgamma_nnlf(data,a, loc, scale)
+    end subroutine censored_invgamma_nnlf
+
+    subroutine censored_invgauss_loglikelihood(uncensored, left, right, lower, upper, &
+            mu_shape, loc, scale, value, status)
+        !! Evaluate invgauss log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: mu_shape !! finite positive invgauss shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(mu_shape)) return
+        if (mu_shape <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_invgauss_loglikelihood(empty,mu_shape,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_invgauss_loglikelihood(data,mu_shape, loc, scale)
+    end subroutine censored_invgauss_loglikelihood
+
+    subroutine censored_invgauss_nnlf(uncensored, left, right, lower, upper, &
+            mu_shape, loc, scale, value, status)
+        !! Evaluate invgauss negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: mu_shape !! finite positive invgauss shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(mu_shape)) return
+        if (mu_shape <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_invgauss_loglikelihood(empty,mu_shape,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_invgauss_nnlf(data,mu_shape, loc, scale)
+    end subroutine censored_invgauss_nnlf
+
+    subroutine censored_recipinvgauss_loglikelihood(uncensored, left, right, lower, upper, &
+            mu_shape, loc, scale, value, status)
+        !! Evaluate recipinvgauss log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: mu_shape !! finite positive recipinvgauss shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(mu_shape)) return
+        if (mu_shape <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_recipinvgauss_loglikelihood(empty,mu_shape,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_recipinvgauss_loglikelihood(data,mu_shape, loc, scale)
+    end subroutine censored_recipinvgauss_loglikelihood
+
+    subroutine censored_recipinvgauss_nnlf(uncensored, left, right, lower, upper, &
+            mu_shape, loc, scale, value, status)
+        !! Evaluate recipinvgauss negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: mu_shape !! finite positive recipinvgauss shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(mu_shape)) return
+        if (mu_shape <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_recipinvgauss_loglikelihood(empty,mu_shape,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_recipinvgauss_nnlf(data,mu_shape, loc, scale)
+    end subroutine censored_recipinvgauss_nnlf
+
+    subroutine censored_dgamma_loglikelihood(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate dgamma log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive dgamma shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_dgamma_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_dgamma_loglikelihood(data,a, loc, scale)
+    end subroutine censored_dgamma_loglikelihood
+
+    subroutine censored_dgamma_nnlf(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate dgamma negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive dgamma shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_dgamma_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_dgamma_nnlf(data,a, loc, scale)
+    end subroutine censored_dgamma_nnlf
+
+    subroutine censored_dweibull_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate dweibull log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive dweibull shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_dweibull_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_dweibull_loglikelihood(data,c, loc, scale)
+    end subroutine censored_dweibull_loglikelihood
+
+    subroutine censored_dweibull_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate dweibull negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive dweibull shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_dweibull_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_dweibull_nnlf(data,c, loc, scale)
+    end subroutine censored_dweibull_nnlf
+
+    subroutine censored_loggamma_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate loggamma log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive loggamma shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_loggamma_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_loggamma_loglikelihood(data,c, loc, scale)
+    end subroutine censored_loggamma_loglikelihood
+
+    subroutine censored_loggamma_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate loggamma negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive loggamma shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_loggamma_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_loggamma_nnlf(data,c, loc, scale)
+    end subroutine censored_loggamma_nnlf
+
+    subroutine censored_gennorm_loglikelihood(uncensored, left, right, lower, upper, &
+            beta, loc, scale, value, status)
+        !! Evaluate gennorm log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: beta !! finite positive gennorm shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(beta)) return
+        if (beta <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_gennorm_loglikelihood(empty,beta,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_gennorm_loglikelihood(data,beta, loc, scale)
+    end subroutine censored_gennorm_loglikelihood
+
+    subroutine censored_gennorm_nnlf(uncensored, left, right, lower, upper, &
+            beta, loc, scale, value, status)
+        !! Evaluate gennorm negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: beta !! finite positive gennorm shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(beta)) return
+        if (beta <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_gennorm_loglikelihood(empty,beta,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_gennorm_nnlf(data,beta, loc, scale)
+    end subroutine censored_gennorm_nnlf
+
+    subroutine censored_halfgennorm_loglikelihood(uncensored, left, right, lower, upper, &
+            beta, loc, scale, value, status)
+        !! Evaluate halfgennorm log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: beta !! finite positive halfgennorm shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(beta)) return
+        if (beta <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_halfgennorm_loglikelihood(empty,beta,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_halfgennorm_loglikelihood(data,beta, loc, scale)
+    end subroutine censored_halfgennorm_loglikelihood
+
+    subroutine censored_halfgennorm_nnlf(uncensored, left, right, lower, upper, &
+            beta, loc, scale, value, status)
+        !! Evaluate halfgennorm negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: beta !! finite positive halfgennorm shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(beta)) return
+        if (beta <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_halfgennorm_loglikelihood(empty,beta,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_halfgennorm_nnlf(data,beta, loc, scale)
+    end subroutine censored_halfgennorm_nnlf
+
+    subroutine censored_laplace_asymmetric_loglikelihood(uncensored, left, right, lower, upper, &
+            kappa, loc, scale, value, status)
+        !! Evaluate laplace_asymmetric log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: kappa !! finite positive laplace_asymmetric shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(kappa)) return
+        if (kappa <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_laplace_asymmetric_loglikelihood(empty,kappa,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_laplace_asymmetric_loglikelihood(data,kappa, loc, scale)
+    end subroutine censored_laplace_asymmetric_loglikelihood
+
+    subroutine censored_laplace_asymmetric_nnlf(uncensored, left, right, lower, upper, &
+            kappa, loc, scale, value, status)
+        !! Evaluate laplace_asymmetric negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: kappa !! finite positive laplace_asymmetric shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(kappa)) return
+        if (kappa <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_laplace_asymmetric_loglikelihood(empty,kappa,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_laplace_asymmetric_nnlf(data,kappa, loc, scale)
+    end subroutine censored_laplace_asymmetric_nnlf
+
+    subroutine censored_genlogistic_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate genlogistic log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive genlogistic shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_genlogistic_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_genlogistic_loglikelihood(data,c, loc, scale)
+    end subroutine censored_genlogistic_loglikelihood
+
+    subroutine censored_genlogistic_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate genlogistic negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive genlogistic shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_genlogistic_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_genlogistic_nnlf(data,c, loc, scale)
+    end subroutine censored_genlogistic_nnlf
+
+    subroutine censored_gompertz_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate gompertz log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive gompertz shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_gompertz_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_gompertz_loglikelihood(data,c, loc, scale)
+    end subroutine censored_gompertz_loglikelihood
+
+    subroutine censored_gompertz_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate gompertz negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive gompertz shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_gompertz_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_gompertz_nnlf(data,c, loc, scale)
+    end subroutine censored_gompertz_nnlf
+
+    subroutine censored_invweibull_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate invweibull log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive invweibull shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_invweibull_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_invweibull_loglikelihood(data,c, loc, scale)
+    end subroutine censored_invweibull_loglikelihood
+
+    subroutine censored_invweibull_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate invweibull negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive invweibull shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_invweibull_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_invweibull_nnlf(data,c, loc, scale)
+    end subroutine censored_invweibull_nnlf
+
+    subroutine censored_weibull_max_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate weibull_max log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive weibull_max shape
+        real(dp), intent(in) :: loc !! finite upper support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_weibull_max_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_weibull_max_loglikelihood(data,c, loc, scale)
+    end subroutine censored_weibull_max_loglikelihood
+
+    subroutine censored_weibull_max_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate weibull_max negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive weibull_max shape
+        real(dp), intent(in) :: loc !! finite upper support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_weibull_max_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_weibull_max_nnlf(data,c, loc, scale)
+    end subroutine censored_weibull_max_nnlf
+
+    subroutine censored_fatiguelife_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate fatiguelife log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive fatiguelife shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_fatiguelife_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_fatiguelife_loglikelihood(data,c, loc, scale)
+    end subroutine censored_fatiguelife_loglikelihood
+
+    subroutine censored_fatiguelife_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate fatiguelife negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive fatiguelife shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_fatiguelife_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_fatiguelife_nnlf(data,c, loc, scale)
+    end subroutine censored_fatiguelife_nnlf
+
+    subroutine censored_powerlaw_loglikelihood(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate powerlaw log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive powerlaw shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_powerlaw_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_powerlaw_loglikelihood(data,a, loc, scale)
+    end subroutine censored_powerlaw_loglikelihood
+
+    subroutine censored_powerlaw_nnlf(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate powerlaw negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive powerlaw shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_powerlaw_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_powerlaw_nnlf(data,a, loc, scale)
+    end subroutine censored_powerlaw_nnlf
+
+    subroutine censored_fisk_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate fisk log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive fisk shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_fisk_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_fisk_loglikelihood(data,c, loc, scale)
+    end subroutine censored_fisk_loglikelihood
+
+    subroutine censored_fisk_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate fisk negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive fisk shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_fisk_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_fisk_nnlf(data,c, loc, scale)
+    end subroutine censored_fisk_nnlf
+
+    subroutine censored_lomax_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate lomax log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive lomax shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_lomax_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_lomax_loglikelihood(data,c, loc, scale)
+    end subroutine censored_lomax_loglikelihood
+
+    subroutine censored_lomax_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate lomax negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive lomax shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_lomax_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_lomax_nnlf(data,c, loc, scale)
+    end subroutine censored_lomax_nnlf
+
+    subroutine censored_pareto_loglikelihood(uncensored, left, right, lower, upper, &
+            b, loc, scale, value, status)
+        !! Evaluate pareto log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: b !! finite positive pareto shape
+        real(dp), intent(in) :: loc !! finite support shift; lower support edge is loc+scale
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(b)) return
+        if (b <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_pareto_loglikelihood(empty,b,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_pareto_loglikelihood(data,b, loc, scale)
+    end subroutine censored_pareto_loglikelihood
+
+    subroutine censored_pareto_nnlf(uncensored, left, right, lower, upper, &
+            b, loc, scale, value, status)
+        !! Evaluate pareto negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: b !! finite positive pareto shape
+        real(dp), intent(in) :: loc !! finite support shift; lower support edge is loc+scale
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(b)) return
+        if (b <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_pareto_loglikelihood(empty,b,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_pareto_nnlf(data,b, loc, scale)
+    end subroutine censored_pareto_nnlf
+
+    subroutine censored_loglaplace_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate loglaplace log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive loglaplace shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_loglaplace_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_loglaplace_loglikelihood(data,c, loc, scale)
+    end subroutine censored_loglaplace_loglikelihood
+
+    subroutine censored_loglaplace_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate loglaplace negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive loglaplace shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_loglaplace_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_loglaplace_nnlf(data,c, loc, scale)
+    end subroutine censored_loglaplace_nnlf
+
+    subroutine censored_kappa3_loglikelihood(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate kappa3 log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive kappa3 shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_kappa3_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_kappa3_loglikelihood(data,a, loc, scale)
+    end subroutine censored_kappa3_loglikelihood
+
+    subroutine censored_kappa3_nnlf(uncensored, left, right, lower, upper, &
+            a, loc, scale, value, status)
+        !! Evaluate kappa3 negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: a !! finite positive kappa3 shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(a)) return
+        if (a <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_kappa3_loglikelihood(empty,a,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_kappa3_nnlf(data,a, loc, scale)
+    end subroutine censored_kappa3_nnlf
+
+    subroutine censored_exponpow_loglikelihood(uncensored, left, right, lower, upper, &
+            b, loc, scale, value, status)
+        !! Evaluate exponpow log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: b !! finite positive exponpow shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(b)) return
+        if (b <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_exponpow_loglikelihood(empty,b,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_exponpow_loglikelihood(data,b, loc, scale)
+    end subroutine censored_exponpow_loglikelihood
+
+    subroutine censored_exponpow_nnlf(uncensored, left, right, lower, upper, &
+            b, loc, scale, value, status)
+        !! Evaluate exponpow negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: b !! finite positive exponpow shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(b)) return
+        if (b <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_exponpow_loglikelihood(empty,b,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_exponpow_nnlf(data,b, loc, scale)
+    end subroutine censored_exponpow_nnlf
+
+    subroutine censored_powernorm_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate powernorm log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive powernorm shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_powernorm_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_powernorm_loglikelihood(data,c, loc, scale)
+    end subroutine censored_powernorm_loglikelihood
+
+    subroutine censored_powernorm_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate powernorm negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive powernorm shape
+        real(dp), intent(in) :: loc !! finite location
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_powernorm_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_powernorm_nnlf(data,c, loc, scale)
+    end subroutine censored_powernorm_nnlf
+
+    subroutine censored_genhalflogistic_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate genhalflogistic log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive genhalflogistic shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_genhalflogistic_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_genhalflogistic_loglikelihood(data,c, loc, scale)
+    end subroutine censored_genhalflogistic_loglikelihood
+
+    subroutine censored_genhalflogistic_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate genhalflogistic negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive genhalflogistic shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_genhalflogistic_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_genhalflogistic_nnlf(data,c, loc, scale)
+    end subroutine censored_genhalflogistic_nnlf
+
+    subroutine censored_truncexpon_loglikelihood(uncensored, left, right, lower, upper, &
+            b, loc, scale, value, status)
+        !! Evaluate truncexpon log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: b !! finite positive truncexpon shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(b)) return
+        if (b <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_truncexpon_loglikelihood(empty,b,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_truncexpon_loglikelihood(data,b, loc, scale)
+    end subroutine censored_truncexpon_loglikelihood
+
+    subroutine censored_truncexpon_nnlf(uncensored, left, right, lower, upper, &
+            b, loc, scale, value, status)
+        !! Evaluate truncexpon negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: b !! finite positive truncexpon shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(b)) return
+        if (b <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_truncexpon_loglikelihood(empty,b,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_truncexpon_nnlf(data,b, loc, scale)
+    end subroutine censored_truncexpon_nnlf
+
+    subroutine censored_bradford_loglikelihood(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate bradford log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive bradford shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_bradford_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_bradford_loglikelihood(data,c, loc, scale)
+    end subroutine censored_bradford_loglikelihood
+
+    subroutine censored_bradford_nnlf(uncensored, left, right, lower, upper, &
+            c, loc, scale, value, status)
+        !! Evaluate bradford negative log likelihood using native endpoint/tail conventions.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(lower)
+        !! size(upper) = ni; corresponding endpoints must be paired.
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! All group lengths are independent; empty groups are permitted.
+        !! Their sum must fit the native default integer kind.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: lower(:) !! shape (ni); interval lower endpoints
+        real(dp), intent(in) :: upper(:) !! shape (ni); interval upper endpoints
+        real(dp), intent(in) :: c !! finite positive bradford shape
+        real(dp), intent(in) :: loc !! finite lower support endpoint
+        real(dp), intent(in) :: scale !! finite positive scale
+        real(dp), intent(out) :: value !! negative log likelihood; NaN for invalid input
+        integer, intent(out) :: status !! 0 evaluated; 1 count/shape; 2 data/parameters
+        type(censored_data) :: data, empty
+
+        value = quiet_nan(0.0_dp)
+        status = 2
+        if (.not. valid_loc_scale(loc,scale)) return
+        if (.not. ieee_is_finite(c)) return
+        if (c <= 0.0_dp) return
+        ! Preserve all native shape/support/representability limits before data entry.
+        if (.not. ieee_is_finite(native_bradford_loglikelihood(empty,c,loc,scale))) return
+        call pack_censored_samples(uncensored,left,right,lower,upper,data,status)
+        if (status /= 0) return
+        value = native_bradford_nnlf(data,c, loc, scale)
+    end subroutine censored_bradford_nnlf
 
     subroutine pack_censored_samples(uncensored, left, right, lower, upper, data, status)
         !! Copy validated groups into a local native object; no storage is retained.
