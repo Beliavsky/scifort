@@ -847,6 +847,1602 @@
       "invalid_status": 1,
       "shape_contract": true,
       "description": "Evaluate native rayleigh censored nnlf; input groups have independent lengths."
+    },
+    "censored_halfnorm_loglikelihood": {
+      "symbol": "scifort_halfnorm_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfnorm censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_halfnorm_nnlf": {
+      "symbol": "scifort_halfnorm_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfnorm censored nnlf; input groups have independent lengths."
+    },
+    "censored_halfcauchy_loglikelihood": {
+      "symbol": "scifort_halfcauchy_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfcauchy censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_halfcauchy_nnlf": {
+      "symbol": "scifort_halfcauchy_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfcauchy censored nnlf; input groups have independent lengths."
+    },
+    "censored_halflogistic_loglikelihood": {
+      "symbol": "scifort_halflogistic_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halflogistic censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_halflogistic_nnlf": {
+      "symbol": "scifort_halflogistic_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halflogistic censored nnlf; input groups have independent lengths."
+    },
+    "censored_gumbel_r_loglikelihood": {
+      "symbol": "scifort_gumbel_r_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_r censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_gumbel_r_nnlf": {
+      "symbol": "scifort_gumbel_r_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_r censored nnlf; input groups have independent lengths."
+    },
+    "censored_gumbel_l_loglikelihood": {
+      "symbol": "scifort_gumbel_l_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_l censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_gumbel_l_nnlf": {
+      "symbol": "scifort_gumbel_l_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_l censored nnlf; input groups have independent lengths."
+    },
+    "censored_levy_loglikelihood": {
+      "symbol": "scifort_levy_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_levy_nnlf": {
+      "symbol": "scifort_levy_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy censored nnlf; input groups have independent lengths."
+    },
+    "censored_levy_l_loglikelihood": {
+      "symbol": "scifort_levy_l_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy_l censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_levy_l_nnlf": {
+      "symbol": "scifort_levy_l_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy_l censored nnlf; input groups have independent lengths."
+    },
+    "censored_landau_loglikelihood": {
+      "symbol": "scifort_landau_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native landau censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_landau_nnlf": {
+      "symbol": "scifort_landau_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native landau censored nnlf; input groups have independent lengths."
+    },
+    "censored_uniform_loglikelihood": {
+      "symbol": "scifort_uniform_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native uniform censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_uniform_nnlf": {
+      "symbol": "scifort_uniform_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native uniform censored nnlf; input groups have independent lengths."
+    },
+    "censored_arcsine_loglikelihood": {
+      "symbol": "scifort_arcsine_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native arcsine censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_arcsine_nnlf": {
+      "symbol": "scifort_arcsine_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native arcsine censored nnlf; input groups have independent lengths."
+    },
+    "censored_cosine_loglikelihood": {
+      "symbol": "scifort_cosine_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native cosine censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_cosine_nnlf": {
+      "symbol": "scifort_cosine_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native cosine censored nnlf; input groups have independent lengths."
+    },
+    "censored_anglit_loglikelihood": {
+      "symbol": "scifort_anglit_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native anglit censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_anglit_nnlf": {
+      "symbol": "scifort_anglit_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native anglit censored nnlf; input groups have independent lengths."
+    },
+    "censored_semicircular_loglikelihood": {
+      "symbol": "scifort_semicircular_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native semicircular censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_semicircular_nnlf": {
+      "symbol": "scifort_semicircular_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native semicircular censored nnlf; input groups have independent lengths."
+    },
+    "censored_maxwell_loglikelihood": {
+      "symbol": "scifort_maxwell_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native maxwell censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_maxwell_nnlf": {
+      "symbol": "scifort_maxwell_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native maxwell censored nnlf; input groups have independent lengths."
+    },
+    "censored_moyal_loglikelihood": {
+      "symbol": "scifort_moyal_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native moyal censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_moyal_nnlf": {
+      "symbol": "scifort_moyal_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native moyal censored nnlf; input groups have independent lengths."
+    },
+    "censored_hypsecant_loglikelihood": {
+      "symbol": "scifort_hypsecant_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native hypsecant censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_hypsecant_nnlf": {
+      "symbol": "scifort_hypsecant_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native hypsecant censored nnlf; input groups have independent lengths."
+    },
+    "censored_gibrat_loglikelihood": {
+      "symbol": "scifort_gibrat_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gibrat censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_gibrat_nnlf": {
+      "symbol": "scifort_gibrat_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gibrat censored nnlf; input groups have independent lengths."
+    },
+    "censored_wald_loglikelihood": {
+      "symbol": "scifort_wald_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wald censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_wald_nnlf": {
+      "symbol": "scifort_wald_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wald censored nnlf; input groups have independent lengths."
+    },
+    "censored_kstwobign_loglikelihood": {
+      "symbol": "scifort_kstwobign_censored_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kstwobign censored loglikelihood; input groups have independent lengths."
+    },
+    "censored_kstwobign_nnlf": {
+      "symbol": "scifort_kstwobign_censored_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "lower": [
+          "ni"
+        ],
+        "upper": [
+          "ni"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kstwobign censored nnlf; input groups have independent lengths."
     }
   },
   "excluded": {},

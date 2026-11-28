@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 309 |
+| exports | 347 |
 | scalar | 88 |
 | bulk | 88 |
-| array_adapters | 143 |
+| array_adapters | 181 |
 | elementwise | 88 |
-| python | 231 |
+| python | 269 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -29,24 +29,62 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_cauchy | cauchy_pdf | scifort_cauchy_pdf_f64 | scifort_cauchy_pdf_vec_f64 |  | scifort_cauchy_pdf_elementwise_f64 | cauchy.pdf |
 | scifort_cauchy | cauchy_ppf | scifort_cauchy_ppf_f64 | scifort_cauchy_ppf_vec_f64 |  | scifort_cauchy_ppf_elementwise_f64 | cauchy.ppf |
 | scifort_cauchy | cauchy_sf | scifort_cauchy_sf_f64 | scifort_cauchy_sf_vec_f64 |  | scifort_cauchy_sf_elementwise_f64 | cauchy.sf |
+| scifort_censored_bridge | censored_anglit_loglikelihood |  |  | scifort_anglit_censored_loglikelihood_f64 |  | censored_bridge.anglit_loglikelihood |
+| scifort_censored_bridge | censored_anglit_nnlf |  |  | scifort_anglit_censored_nnlf_f64 |  | censored_bridge.anglit_nnlf |
+| scifort_censored_bridge | censored_arcsine_loglikelihood |  |  | scifort_arcsine_censored_loglikelihood_f64 |  | censored_bridge.arcsine_loglikelihood |
+| scifort_censored_bridge | censored_arcsine_nnlf |  |  | scifort_arcsine_censored_nnlf_f64 |  | censored_bridge.arcsine_nnlf |
 | scifort_censored_bridge | censored_beta_loglikelihood |  |  | scifort_beta_censored_loglikelihood_f64 |  | censored_bridge.beta_loglikelihood |
 | scifort_censored_bridge | censored_beta_nnlf |  |  | scifort_beta_censored_nnlf_f64 |  | censored_bridge.beta_nnlf |
 | scifort_censored_bridge | censored_cauchy_loglikelihood |  |  | scifort_cauchy_censored_loglikelihood_f64 |  | censored_bridge.cauchy_loglikelihood |
 | scifort_censored_bridge | censored_cauchy_nnlf |  |  | scifort_cauchy_censored_nnlf_f64 |  | censored_bridge.cauchy_nnlf |
+| scifort_censored_bridge | censored_cosine_loglikelihood |  |  | scifort_cosine_censored_loglikelihood_f64 |  | censored_bridge.cosine_loglikelihood |
+| scifort_censored_bridge | censored_cosine_nnlf |  |  | scifort_cosine_censored_nnlf_f64 |  | censored_bridge.cosine_nnlf |
 | scifort_censored_bridge | censored_exponential_loglikelihood |  |  | scifort_exponential_censored_loglikelihood_f64 |  | censored_bridge.exponential_loglikelihood |
 | scifort_censored_bridge | censored_exponential_nnlf |  |  | scifort_exponential_censored_nnlf_f64 |  | censored_bridge.exponential_nnlf |
 | scifort_censored_bridge | censored_gamma_loglikelihood |  |  | scifort_gamma_censored_loglikelihood_f64 |  | censored_bridge.gamma_loglikelihood |
 | scifort_censored_bridge | censored_gamma_nnlf |  |  | scifort_gamma_censored_nnlf_f64 |  | censored_bridge.gamma_nnlf |
+| scifort_censored_bridge | censored_gibrat_loglikelihood |  |  | scifort_gibrat_censored_loglikelihood_f64 |  | censored_bridge.gibrat_loglikelihood |
+| scifort_censored_bridge | censored_gibrat_nnlf |  |  | scifort_gibrat_censored_nnlf_f64 |  | censored_bridge.gibrat_nnlf |
+| scifort_censored_bridge | censored_gumbel_l_loglikelihood |  |  | scifort_gumbel_l_censored_loglikelihood_f64 |  | censored_bridge.gumbel_l_loglikelihood |
+| scifort_censored_bridge | censored_gumbel_l_nnlf |  |  | scifort_gumbel_l_censored_nnlf_f64 |  | censored_bridge.gumbel_l_nnlf |
+| scifort_censored_bridge | censored_gumbel_r_loglikelihood |  |  | scifort_gumbel_r_censored_loglikelihood_f64 |  | censored_bridge.gumbel_r_loglikelihood |
+| scifort_censored_bridge | censored_gumbel_r_nnlf |  |  | scifort_gumbel_r_censored_nnlf_f64 |  | censored_bridge.gumbel_r_nnlf |
+| scifort_censored_bridge | censored_halfcauchy_loglikelihood |  |  | scifort_halfcauchy_censored_loglikelihood_f64 |  | censored_bridge.halfcauchy_loglikelihood |
+| scifort_censored_bridge | censored_halfcauchy_nnlf |  |  | scifort_halfcauchy_censored_nnlf_f64 |  | censored_bridge.halfcauchy_nnlf |
+| scifort_censored_bridge | censored_halflogistic_loglikelihood |  |  | scifort_halflogistic_censored_loglikelihood_f64 |  | censored_bridge.halflogistic_loglikelihood |
+| scifort_censored_bridge | censored_halflogistic_nnlf |  |  | scifort_halflogistic_censored_nnlf_f64 |  | censored_bridge.halflogistic_nnlf |
+| scifort_censored_bridge | censored_halfnorm_loglikelihood |  |  | scifort_halfnorm_censored_loglikelihood_f64 |  | censored_bridge.halfnorm_loglikelihood |
+| scifort_censored_bridge | censored_halfnorm_nnlf |  |  | scifort_halfnorm_censored_nnlf_f64 |  | censored_bridge.halfnorm_nnlf |
+| scifort_censored_bridge | censored_hypsecant_loglikelihood |  |  | scifort_hypsecant_censored_loglikelihood_f64 |  | censored_bridge.hypsecant_loglikelihood |
+| scifort_censored_bridge | censored_hypsecant_nnlf |  |  | scifort_hypsecant_censored_nnlf_f64 |  | censored_bridge.hypsecant_nnlf |
+| scifort_censored_bridge | censored_kstwobign_loglikelihood |  |  | scifort_kstwobign_censored_loglikelihood_f64 |  | censored_bridge.kstwobign_loglikelihood |
+| scifort_censored_bridge | censored_kstwobign_nnlf |  |  | scifort_kstwobign_censored_nnlf_f64 |  | censored_bridge.kstwobign_nnlf |
+| scifort_censored_bridge | censored_landau_loglikelihood |  |  | scifort_landau_censored_loglikelihood_f64 |  | censored_bridge.landau_loglikelihood |
+| scifort_censored_bridge | censored_landau_nnlf |  |  | scifort_landau_censored_nnlf_f64 |  | censored_bridge.landau_nnlf |
 | scifort_censored_bridge | censored_laplace_loglikelihood |  |  | scifort_laplace_censored_loglikelihood_f64 |  | censored_bridge.laplace_loglikelihood |
 | scifort_censored_bridge | censored_laplace_nnlf |  |  | scifort_laplace_censored_nnlf_f64 |  | censored_bridge.laplace_nnlf |
+| scifort_censored_bridge | censored_levy_l_loglikelihood |  |  | scifort_levy_l_censored_loglikelihood_f64 |  | censored_bridge.levy_l_loglikelihood |
+| scifort_censored_bridge | censored_levy_l_nnlf |  |  | scifort_levy_l_censored_nnlf_f64 |  | censored_bridge.levy_l_nnlf |
+| scifort_censored_bridge | censored_levy_loglikelihood |  |  | scifort_levy_censored_loglikelihood_f64 |  | censored_bridge.levy_loglikelihood |
+| scifort_censored_bridge | censored_levy_nnlf |  |  | scifort_levy_censored_nnlf_f64 |  | censored_bridge.levy_nnlf |
 | scifort_censored_bridge | censored_logistic_loglikelihood |  |  | scifort_logistic_censored_loglikelihood_f64 |  | censored_bridge.logistic_loglikelihood |
 | scifort_censored_bridge | censored_logistic_nnlf |  |  | scifort_logistic_censored_nnlf_f64 |  | censored_bridge.logistic_nnlf |
 | scifort_censored_bridge | censored_lognormal_loglikelihood |  |  | scifort_lognormal_censored_loglikelihood_f64 |  | censored_bridge.lognormal_loglikelihood |
 | scifort_censored_bridge | censored_lognormal_nnlf |  |  | scifort_lognormal_censored_nnlf_f64 |  | censored_bridge.lognormal_nnlf |
+| scifort_censored_bridge | censored_maxwell_loglikelihood |  |  | scifort_maxwell_censored_loglikelihood_f64 |  | censored_bridge.maxwell_loglikelihood |
+| scifort_censored_bridge | censored_maxwell_nnlf |  |  | scifort_maxwell_censored_nnlf_f64 |  | censored_bridge.maxwell_nnlf |
+| scifort_censored_bridge | censored_moyal_loglikelihood |  |  | scifort_moyal_censored_loglikelihood_f64 |  | censored_bridge.moyal_loglikelihood |
+| scifort_censored_bridge | censored_moyal_nnlf |  |  | scifort_moyal_censored_nnlf_f64 |  | censored_bridge.moyal_nnlf |
 | scifort_censored_bridge | censored_normal_loglikelihood |  |  | scifort_normal_censored_loglikelihood_f64 |  | censored_bridge.normal_loglikelihood |
 | scifort_censored_bridge | censored_normal_nnlf |  |  | scifort_normal_censored_nnlf_f64 |  | censored_bridge.normal_nnlf |
 | scifort_censored_bridge | censored_rayleigh_loglikelihood |  |  | scifort_rayleigh_censored_loglikelihood_f64 |  | censored_bridge.rayleigh_loglikelihood |
 | scifort_censored_bridge | censored_rayleigh_nnlf |  |  | scifort_rayleigh_censored_nnlf_f64 |  | censored_bridge.rayleigh_nnlf |
+| scifort_censored_bridge | censored_semicircular_loglikelihood |  |  | scifort_semicircular_censored_loglikelihood_f64 |  | censored_bridge.semicircular_loglikelihood |
+| scifort_censored_bridge | censored_semicircular_nnlf |  |  | scifort_semicircular_censored_nnlf_f64 |  | censored_bridge.semicircular_nnlf |
+| scifort_censored_bridge | censored_uniform_loglikelihood |  |  | scifort_uniform_censored_loglikelihood_f64 |  | censored_bridge.uniform_loglikelihood |
+| scifort_censored_bridge | censored_uniform_nnlf |  |  | scifort_uniform_censored_nnlf_f64 |  | censored_bridge.uniform_nnlf |
+| scifort_censored_bridge | censored_wald_loglikelihood |  |  | scifort_wald_censored_loglikelihood_f64 |  | censored_bridge.wald_loglikelihood |
+| scifort_censored_bridge | censored_wald_nnlf |  |  | scifort_wald_censored_nnlf_f64 |  | censored_bridge.wald_nnlf |
 | scifort_censored_bridge | censored_weibull_loglikelihood |  |  | scifort_weibull_censored_loglikelihood_f64 |  | censored_bridge.weibull_loglikelihood |
 | scifort_censored_bridge | censored_weibull_nnlf |  |  | scifort_weibull_censored_nnlf_f64 |  | censored_bridge.weibull_nnlf |
 | scifort_chi2 | chi2_cdf | scifort_chi2_cdf_f64 | scifort_chi2_cdf_vec_f64 |  | scifort_chi2_cdf_elementwise_f64 | chi2.cdf |

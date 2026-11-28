@@ -788,6 +788,158 @@
         "censored_rayleigh_nnlf": {
           "loc": 0.0,
           "scale": 1.0
+        },
+        "censored_halfnorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_halfnorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_halfcauchy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_halfcauchy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_halflogistic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_halflogistic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gumbel_r_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gumbel_r_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gumbel_l_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gumbel_l_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_levy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_levy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_levy_l_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_levy_l_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_landau_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_landau_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_uniform_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_uniform_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_arcsine_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_arcsine_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_cosine_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_cosine_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_anglit_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_anglit_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_semicircular_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_semicircular_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_maxwell_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_maxwell_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_moyal_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_moyal_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_hypsecant_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_hypsecant_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gibrat_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_gibrat_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_wald_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_wald_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_kstwobign_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_kstwobign_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
         }
       }
     }

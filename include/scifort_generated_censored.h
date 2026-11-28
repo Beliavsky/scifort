@@ -16,6 +16,38 @@ extern "C" {
  * Invalid individual values follow the native function's behavior.
  * The status pointer must always be valid. */
 
+/* Evaluate native anglit censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_anglit_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native anglit censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_anglit_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native arcsine censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_arcsine_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native arcsine censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_arcsine_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
 /* Evaluate native beta censored loglikelihood; input groups have independent lengths.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -47,6 +79,22 @@ void scifort_cauchy_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_n
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_cauchy_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native cosine censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_cosine_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native cosine censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_cosine_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
 
 /* Evaluate native exponential censored loglikelihood; input groups have independent lengths.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -80,6 +128,150 @@ void scifort_gamma_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_gamma_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_a, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
 
+/* Evaluate native gibrat censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gibrat_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native gibrat censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gibrat_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native gumbel_l censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gumbel_l_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native gumbel_l censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gumbel_l_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native gumbel_r censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gumbel_r_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native gumbel_r censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gumbel_r_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native halfcauchy censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_halfcauchy_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native halfcauchy censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_halfcauchy_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native halflogistic censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_halflogistic_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native halflogistic censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_halflogistic_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native halfnorm censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_halfnorm_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native halfnorm censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_halfnorm_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native hypsecant censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_hypsecant_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native hypsecant censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_hypsecant_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native kstwobign censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_kstwobign_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native kstwobign censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_kstwobign_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native landau censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_landau_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native landau censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_landau_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
 /* Evaluate native laplace censored loglikelihood; input groups have independent lengths.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -95,6 +287,38 @@ void scifort_laplace_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_laplace_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native levy_l censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_levy_l_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native levy_l censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_levy_l_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native levy censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_levy_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native levy censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_levy_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
 
 /* Evaluate native logistic censored loglikelihood; input groups have independent lengths.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -128,6 +352,38 @@ void scifort_lognormal_censored_loglikelihood_f64(int arg_nu, int arg_nl, int ar
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_lognormal_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_s, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
 
+/* Evaluate native maxwell censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_maxwell_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native maxwell censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_maxwell_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native moyal censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_moyal_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native moyal censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_moyal_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
 /* Evaluate native normal censored loglikelihood; input groups have independent lengths.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -159,6 +415,54 @@ void scifort_rayleigh_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_rayleigh_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native semicircular censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_semicircular_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native semicircular censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_semicircular_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native uniform censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_uniform_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native uniform censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_uniform_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native wald censored loglikelihood; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_wald_censored_loglikelihood_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
+
+/* Evaluate native wald censored nnlf; input groups have independent lengths.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_wald_censored_nnlf_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_lower, const double * arg_upper, double arg_loc, double arg_scale, double * arg_value, int *arg_status);
 
 /* Evaluate native weibull censored loglikelihood; input groups have independent lengths.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.

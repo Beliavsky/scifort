@@ -1,7 +1,17 @@
 # Censored likelihood array contracts
 
-The C/Python family set is normal, exponential, minimum Weibull, lognormal, gamma,
-beta, logistic, Laplace, Cauchy and Rayleigh.
+The C/Python interface exposes 58 methods across 29 native censored families.
+Each family has log-likelihood and negative log-likelihood (`nnlf`) methods.
+
+| Group | Families (C/Python spelling) |
+| --- | --- |
+| Initial location-scale families | `normal`, `exponential`, `logistic`, `laplace`, `cauchy`, `rayleigh` |
+| Families with shape arguments | `weibull`, `lognormal`, `gamma`, `beta` |
+| Half distributions | `halfnorm`, `halfcauchy`, `halflogistic` |
+| Extreme-value and heavy-tail | `gumbel_r`, `gumbel_l`, `levy`, `levy_l`, `landau` |
+| Bounded | `uniform`, `arcsine`, `cosine`, `anglit`, `semicircular` |
+| Other location-scale families | `maxwell`, `moyal`, `hypsecant`, `gibrat`, `wald`, `kstwobign` |
+
 The adapters call the existing native log-likelihood and negative log-likelihood
 (`nnlf`) procedures in [censored.f90](../src/censored.f90); their algorithms,
 public names and endpoint behavior are unchanged.
@@ -11,13 +21,20 @@ public names and endpoint behavior are unchanged.
 | Procedure | Array constraints | Empty behavior |
 | --- | --- | --- |
 | Native `make_censored_data` | optional `uncensored(nu)`, `left(nl)`, `right(nr)`, `interval(ni,2)`; independent group lengths | absent or zero-length groups contribute no observations |
-| Twenty public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
+| 58 public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
 | Private `pack_censored_samples` | the same five vector shapes; total `nu+nl+nr+ni` must fit the native default integer | copied groups, including empty groups, are local to the call |
 | Native normal/exponential/logistic/Laplace/Cauchy/Rayleigh density, tail and interval callbacks, plus shared `location_scale_z` and Cauchy/Rayleigh distance/hazard helpers | `params(2)` contains location and positive scale | length must be exactly two |
 | Native Weibull PDF, CDF, SF, interval and log-hazard helpers | `params(3)` contains positive shape, location and positive scale | length must be exactly three |
 | Native lognormal PDF/CDF/SF, interval, standardization and log-coordinate helpers | `params(3)` contains positive log standard deviation, location and positive scale | length must be exactly three |
 | Native gamma PDF/CDF/SF, interval and scaled-coordinate helpers | `params(3)` contains positive shape, location and positive inverse rate | length must be exactly three |
 | Native beta parameter, distance/coordinate, density, tail and interval helpers | `params(4)` contains positive first/second shapes, location and positive support width | length must be exactly four |
+| Native Maxwell, Moyal, Levy/reflected Levy, hypsecant and half-distribution helpers | `params(2)` contains location and positive scale | length must be exactly two |
+| Native Kolmogorov limiting-law `kt_*` helpers | `p(2)` contains location and positive scale | length must be exactly two |
+| Native shared Gumbel helpers | `params(3)` contains location, positive scale, direction (+1 or -1) | length must be exactly three |
+| Native compact-family helpers | `params(3)` contains family code (1 cosine, 2 anglit, 3 semicircular), center, rounded half-width | length must be exactly three |
+| Native inverse-Gaussian `ig_*` helpers used by Wald | `params(4)` contains positive shape, location, scale, reciprocal direction; Wald fixes shape and direction to 1 | length must be exactly four |
+| Native power-law helpers used by uniform, and arcsine interval helper | `params(4)` contains beta shapes, location and width; uniform fixes shapes to 1, arcsine fixes both to 0.5 | length must be exactly four |
+| Native specialist `sp_*`, `ld_left`, `nt_integral` helpers used by Landau | `p(38)` contains family, location, scale, shapes (4:6), nodes (7:22), weights (23:38) | length must be exactly 38 |
 | Generic native `censored_loglikelihood` and `tail_interval` | `params(:)` has the length required by the supplied callbacks | no universal parameter-vector length |
 
 See the [generated bridge contracts](censored_bridge_shapes.md) and
@@ -48,7 +65,24 @@ Rayleigh support starts at `loc` and its cumulative hazard is
 Beta additionally requires a finite rounded upper support edge: when `loc > 0`,
 `scale <= huge(1.0_dp)-loc`. Violating this native limit returns status 2 even
 for empty observations. No additional upper-edge representability requirement
-is introduced by the wrappers.
+is introduced by the wrappers. Uniform and arcsine use this same finite-upper-edge
+rule; they retain the native acceptance of a rounded upper edge equal to `loc`
+for valid empty samples.
+
+Cosine, anglit and semicircular instead use a rounded half-width `h`:
+`pi*scale`, `(pi/4)*scale` and `scale`, respectively, using the native rounded
+constants and multiplication. Both edges must be finite and distinguishable from
+the center: `h <= huge(1.0_dp)-abs(loc)`, `loc+h > loc`, `loc-h < loc`.
+Cosine first rejects scales whose multiplication by pi would overflow.
+Their adapters validate parameters by evaluating the native empty-data likelihood,
+which is zero for valid parameters. This reuses the native support guards without
+reimplementing endpoint arithmetic. Invalid bounded parameters return status 2
+and NaN even for empty input. Other calls retain the native numerical result.
+
+Gibrat fixes the lognormal shape to one; Wald fixes the inverse-Gaussian shape to
+one. Levy_L and Gumbel_L reflect their corresponding right-sided families.
+The remaining additions have the existing native location/positive-scale
+parameterization and no shape argument at the boundary.
 
 Impossible observations can give log-likelihood `-inf` and NNLF `+inf`. Infinite
 endpoint densities and indeterminate sums retain the native `+inf` or NaN result
@@ -60,9 +94,8 @@ CDF values coincide and far-tail intervals.
 
 ## C ABI
 
-Each symbol is named `scifort_<family>_censored_<method>_f64`, with families
-`normal`, `exponential`, `weibull`, `lognormal`, `gamma`, `beta`, `logistic`,
-`laplace`, `cauchy`, `rayleigh` and methods `loglikelihood`, `nnlf`.
+Each symbol is named `scifort_<family>_censored_<method>_f64`, with family spellings
+listed above and methods `loglikelihood`, `nnlf`.
 Argument order is:
 
 ```text
@@ -72,7 +105,7 @@ nu, nl, nr, ni, uncensored, left, right, lower, upper,
 
 | Family | Shape parameters in C order | Required Python keywords |
 | --- | --- | --- |
-| Normal, exponential, logistic, Laplace, Cauchy, Rayleigh | none | none |
+| All families except the four below | none | none |
 | Minimum Weibull | `c` | `c` |
 | Lognormal | `s` | `s` |
 | Gamma | `a` | `a` |

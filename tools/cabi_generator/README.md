@@ -1073,3 +1073,10 @@ policy without shape parameters. Native private helper vectors and the shared
 location/scale helper require `params(2)`; the generator/runtime and dependency
 graph are unchanged. Their censoring, endpoint and scale conventions are recorded
 in the shared censored contract.
+
+The complete 29-family censored policy now includes all 19 remaining native
+location-scale-only families (38 additional symbols). It uses existing array,
+scalar and status policies; no generator/runtime extension is involved. Bounded
+adapters reuse native empty-data parameter checks rather than duplicating support
+arithmetic. Packed specialist, inverse-Gaussian and compact helper array shapes
+are documented in the shared censored contract.

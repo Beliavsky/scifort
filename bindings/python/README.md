@@ -3152,10 +3152,14 @@ beta_value = api.censored.beta_loglikelihood(
 logistic_value = api.censored.logistic_loglikelihood(
     [-0.5, 0.2], left=[-1.0], right=[1.5])
 rayleigh_nll = api.censored.rayleigh_nnlf([0.5, 1.2], interval=[[1.4, 1.8]])
+halfnormal_nll = api.censored.halfnorm_nnlf([0.2, 0.5], right=[0.8])
+compact_value = api.censored.cosine_loglikelihood(
+    [-0.2, 0.1], interval=[[-0.1, 0.3]], scale=0.7)
+wald_value = api.censored.wald_loglikelihood([0.5, 1.0], left=[0.2])
 ```
 
-Normal, exponential, minimum-Weibull, lognormal, gamma, beta, logistic, Laplace,
-Cauchy and Rayleigh each expose `*_loglikelihood` and
+All 29 families listed in the [censored contract](../../docs/censored_shapes.md)
+expose `*_loglikelihood` and
 `*_nnlf` under `api.censored`, returning scalar floats. Independent input groups
 are copied into a local native `censored_data` object; no handles require cleanup.
 Omitted groups are empty. Location defaults to zero and scale to one; Weibull
@@ -3167,6 +3171,11 @@ gamma scale is its inverse rate and beta scale is its support width. The four
 location-scale additions need no shape keywords: Laplace scale is its mean
 absolute deviation, Cauchy scale its half width at half maximum, and Rayleigh uses
 cumulative hazard `0.5*((x-loc)/scale)**2` on `x >= loc`.
+The latest 19-family batch adds all remaining native censored families taking only
+`loc,scale`, for 58 bound methods in total. Uniform/arcsine preserve native
+finite-upper-edge checks; cosine/anglit/semicircular additionally require support
+edges distinguishable from their center. The bounded adapters reuse native
+empty-data parameter checks. Existing numerical limitations are unchanged.
 
 `interval` has shape `(n_interval,2)`. Equal finite endpoints mean an exact
 observation; one infinite endpoint means one-sided censoring. Reversed endpoints,
@@ -3189,49 +3198,24 @@ Focused validation commands (CMD):
 ```bat
 python -m unittest discover -s bindings/python/tests -p "test_censored*.py" -v
 python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
-python -m unittest discover -s bindings/python/tests -p test_logrank.py -v
-python -m unittest discover -s bindings/python/tests -p test_ecdf.py -v
 build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
 ```
 
-Validation on 2026-11-27: seven new censored-likelihood tests, ten general binding
-tests, seven logrank tests and six ECDF tests passed using checked
-(`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) libraries. Compiler:
-GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental); Python 3.13.3, SciPy 1.15.3,
-NumPy 2.2.6. Both profiles compiled and ran the native/C regression program and
-C11/C++17 clients. The new Python example passed against the checked library.
-The unified consistency check passed for all 172 artifacts. Static comparison
-confirmed that native censored numerical statements/signatures are unchanged;
-Fortran ASCII/line lengths, documentation links and diff whitespace checks passed.
-The full numerical suite was not rerun for these isolated additive interfaces;
-existing native dependencies, generator/runtime implementations and build flags
-are unchanged. Other compilers and platforms were not newly validated.
+Validation on 2026-11-28: all 27 censored-interface tests and ten general binding
+tests passed against checked (`-O0 -g -fcheck=all -fbacktrace`) and optimized
+(`-O3`) libraries. GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental),
+Python 3.13.3, SciPy 1.15.3 and NumPy 2.2.6 were used. The two native/C
+regression programs together cover all 58 methods; C11/C++17 clients exercise
+all 38 new symbols and the existing twenty. References include public SciPy
+outputs, existing specialist tail values, adjacent-interval density checks,
+distribution identities and exact native/C comparisons.
 
-Validation on 2026-11-28: all 13 censored-interface tests (including six new-family
-checks) and ten general binding tests passed against checked and optimized
-libraries with the compiler/Python/SciPy versions listed above. The expanded
-native/C test covers all twelve methods; C11/C++17 clients exercise all six new
-symbols. Tests include mixed/empty/right/left/interval censoring, equal/infinite
-endpoints, scalar shape guards, nonfinite data, strided/read-only aliases,
-lognormal transformation, gamma/exponential and beta reflection identities,
-saved adjacent-endpoint/extreme-tail references, and native numerical NaNs.
-The expanded Python example passed against the checked library. All 172 generated
-artifacts passed the consistency check. Static comparison confirmed unchanged
-native numerical statements/signatures and unchanged 112-file dependency graph.
-The full numerical suite was not rerun for these isolated interface additions;
-other compilers and platforms were not newly validated.
-
-Validation on 2026-11-28 (location-scale additions): all 19 censored-interface
-tests and ten general binding tests passed with checked and optimized libraries
-using GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3,
-SciPy 1.15.3 and NumPy 2.2.6. The expanded native/C regression covers twenty
-methods across ten families; C11/C++17 clients exercise all eight new symbols.
-New checks cover mixed/empty/one-sided/interval censoring, reflection,
-Rayleigh/Weibull identity, support endpoints, strided/read-only aliases,
-invalid data/parameters, raw C output preservation and extreme/narrow/subnormal
-intervals. The expanded README example passed against the checked library.
-All 172 generated artifacts passed consistency checks. Native numerical
-statements/signatures and the 112-file dependency graph are unchanged; ASCII,
-line-length, local-link and whitespace checks passed. The full numerical suite
-was not rerun for these isolated interfaces; other compilers/platforms were not
-newly validated.
+Tests cover independent group lengths, empty samples, equal/infinite endpoints,
+nonfinite data, bounded support guards, strided/read-only aliases, raw C output
+preservation, support endpoints and narrow/extreme intervals. All censored README
+examples passed against the checked library; all 172 generated artifacts passed
+consistency checks. Native numerical statements/signatures, the twenty existing
+adapters and the 112-file dependency graph are unchanged. ASCII, line-length,
+local-link and whitespace checks passed. The full numerical suite was not rerun
+for these isolated additive interfaces. Other compilers/platforms were not newly
+validated.

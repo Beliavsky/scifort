@@ -1,3 +1,16 @@
+## 2026-11-28 - Nineteen-family censored interface batch
+
+- Add 38 C/Python log-likelihood and NNLF methods, completing the native censored
+  families whose only distribution parameters are location and scale.
+- Cover halfnorm, halfcauchy, halflogistic, both Gumbel and Levy directions, Landau,
+  uniform, arcsine, cosine, anglit, semicircular, Maxwell, Moyal, hypsecant, Gibrat,
+  Wald and the Kolmogorov limiting distribution: 29 bound censored families total.
+- Reuse native bounded-support validity checks, retaining distinctions between
+  finite support edges and distinguishable centered support edges.
+- Document native helper parameter layouts, including shared packed quadrature,
+  compact-family and inverse-Gaussian vectors; keep numerical algorithms unchanged.
+- Add batch reference, endpoint, identity, invalid-input, native/C and C/C++ tests.
+
 ## 2026-11-28 - Logistic, Laplace, Cauchy and Rayleigh censored interfaces
 
 - Add eight C/Python log-likelihood and NNLF methods through the existing

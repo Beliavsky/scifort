@@ -5,7 +5,7 @@ from ._runtime import Distribution
 
 
 class CensoredLikelihoods:
-    """Censored likelihoods for ten reviewed distribution families."""
+    """Censored likelihoods for 29 reviewed distribution families."""
 
     def __init__(self, api):
         self._bridge = api.censored_bridge
@@ -151,5 +151,233 @@ class CensoredLikelihoods:
             interval=None, loc=0.0, scale=1.0):
         """Evaluate rayleigh negative log likelihood; empty data contributes zero."""
         return self._evaluate('rayleigh_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def halfnorm_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate halfnorm log likelihood; empty data contributes zero."""
+        return self._evaluate('halfnorm_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def halfnorm_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate halfnorm negative log likelihood; empty data contributes zero."""
+        return self._evaluate('halfnorm_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def halfcauchy_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate halfcauchy log likelihood; empty data contributes zero."""
+        return self._evaluate('halfcauchy_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def halfcauchy_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate halfcauchy negative log likelihood; empty data contributes zero."""
+        return self._evaluate('halfcauchy_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def halflogistic_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate halflogistic log likelihood; empty data contributes zero."""
+        return self._evaluate('halflogistic_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def halflogistic_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate halflogistic negative log likelihood; empty data contributes zero."""
+        return self._evaluate('halflogistic_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def gumbel_r_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate gumbel_r log likelihood; empty data contributes zero."""
+        return self._evaluate('gumbel_r_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def gumbel_r_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate gumbel_r negative log likelihood; empty data contributes zero."""
+        return self._evaluate('gumbel_r_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def gumbel_l_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate gumbel_l log likelihood; empty data contributes zero."""
+        return self._evaluate('gumbel_l_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def gumbel_l_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate gumbel_l negative log likelihood; empty data contributes zero."""
+        return self._evaluate('gumbel_l_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def levy_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate levy log likelihood; empty data contributes zero."""
+        return self._evaluate('levy_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def levy_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate levy negative log likelihood; empty data contributes zero."""
+        return self._evaluate('levy_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def levy_l_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate levy_l log likelihood; empty data contributes zero."""
+        return self._evaluate('levy_l_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def levy_l_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate levy_l negative log likelihood; empty data contributes zero."""
+        return self._evaluate('levy_l_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def landau_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate landau log likelihood; empty data contributes zero."""
+        return self._evaluate('landau_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def landau_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate landau negative log likelihood; empty data contributes zero."""
+        return self._evaluate('landau_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def uniform_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate uniform log likelihood; empty data contributes zero."""
+        return self._evaluate('uniform_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def uniform_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate uniform negative log likelihood; empty data contributes zero."""
+        return self._evaluate('uniform_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def arcsine_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate arcsine log likelihood; empty data contributes zero."""
+        return self._evaluate('arcsine_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def arcsine_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate arcsine negative log likelihood; empty data contributes zero."""
+        return self._evaluate('arcsine_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def cosine_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate cosine log likelihood; empty data contributes zero."""
+        return self._evaluate('cosine_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def cosine_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate cosine negative log likelihood; empty data contributes zero."""
+        return self._evaluate('cosine_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def anglit_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate anglit log likelihood; empty data contributes zero."""
+        return self._evaluate('anglit_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def anglit_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate anglit negative log likelihood; empty data contributes zero."""
+        return self._evaluate('anglit_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def semicircular_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate semicircular log likelihood; empty data contributes zero."""
+        return self._evaluate('semicircular_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def semicircular_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate semicircular negative log likelihood; empty data contributes zero."""
+        return self._evaluate('semicircular_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def maxwell_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate maxwell log likelihood; empty data contributes zero."""
+        return self._evaluate('maxwell_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def maxwell_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate maxwell negative log likelihood; empty data contributes zero."""
+        return self._evaluate('maxwell_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def moyal_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate moyal log likelihood; empty data contributes zero."""
+        return self._evaluate('moyal_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def moyal_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate moyal negative log likelihood; empty data contributes zero."""
+        return self._evaluate('moyal_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def hypsecant_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate hypsecant log likelihood; empty data contributes zero."""
+        return self._evaluate('hypsecant_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def hypsecant_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate hypsecant negative log likelihood; empty data contributes zero."""
+        return self._evaluate('hypsecant_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def gibrat_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate gibrat log likelihood; empty data contributes zero."""
+        return self._evaluate('gibrat_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def gibrat_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate gibrat negative log likelihood; empty data contributes zero."""
+        return self._evaluate('gibrat_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def wald_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate wald log likelihood; empty data contributes zero."""
+        return self._evaluate('wald_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def wald_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate wald negative log likelihood; empty data contributes zero."""
+        return self._evaluate('wald_nnlf', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def kstwobign_loglikelihood(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate kstwobign log likelihood; empty data contributes zero."""
+        return self._evaluate('kstwobign_loglikelihood', uncensored, left, right, interval,
+                              dict(loc=loc, scale=scale))
+
+    def kstwobign_nnlf(self, uncensored=None, *, left=None, right=None,
+            interval=None, loc=0.0, scale=1.0):
+        """Evaluate kstwobign negative log likelihood; empty data contributes zero."""
+        return self._evaluate('kstwobign_nnlf', uncensored, left, right, interval,
                               dict(loc=loc, scale=scale))
 

@@ -1,3 +1,17 @@
+## 2026-11-28 - Nineteen-family censored interface batch
+
+The 38 additional flat adapters, reviewed policies, Python methods, array-shape
+comments and tests are original MIT SciFort interface work. They delegate to the
+existing native censored implementations without changing numerical statements
+or public native signatures. No third-party implementation, dependency, license
+change or new numerical approximation was imported. Bounded parameter guards
+reuse each native family's empty-data likelihood to preserve its exact rules.
+Existing numerical provenance and limitations remain applicable. Tests use
+installed SciPy public density/tail outputs, native/C comparisons, distribution
+identities and saved native specialist references. Adjacent-interval checks use
+the public density times the exact binary64 interval width, with tolerances for
+that local approximation; no numerical algorithm was derived from those checks.
+
 ## 2026-11-28 - Location-scale censored adapters
 
 The additional logistic, Laplace, Cauchy and Rayleigh flat adapters, policies,
