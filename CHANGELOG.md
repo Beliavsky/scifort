@@ -1,3 +1,14 @@
+## 2026-11-28 - Bounded fitting interfaces for twenty families
+
+- Add 40 ordinary/censored C and Python fitting entry points using existing
+  native bounded fits, with caller-owned parameters and scalar diagnostics.
+- Separate adapter errors from native optimizer status, preserving unsuccessful
+  candidates, objective values, iteration/evaluation counts and convergence flags.
+- Document canonical parameter order, native censored-fit restrictions and
+  constrained assumed-shape arrays in shared fitting helpers.
+- Add fixed/free fit, reference optimum, invalid-input, native/C and C11/C++17
+  checks without changing the native optimizer or likelihood implementations.
+
 ## 2026-11-28 - Complete censored likelihood interfaces
 
 - Add 58 C/Python log-likelihood and NNLF methods for the final 29 native

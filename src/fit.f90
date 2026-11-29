@@ -2596,13 +2596,16 @@ contains
 
     subroutine bounded_fit(data, family, lower, upper, result, guess, integral, &
         max_iter, tolerance, censored)
-        real(dp), intent(in) :: data(:) !! observations passed to the family objective
+        !! n_params=size(lower), >=1; upper, guess (when present), integral match.
+        !! n_obs=size(data), >=0; data may be empty when censored observations are supplied.
+        !! Family-specific canonical parameter counts and ordering apply.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); observations passed to the family objective
         integer, intent(in) :: family !! internal distribution identifier
-        real(dp), intent(in) :: lower(:) !! finite lower bounds for every parameter
-        real(dp), intent(in) :: upper(:) !! finite upper bounds for every parameter
+        real(dp), intent(in) :: lower(:) !! shape (n_params); finite lower bounds for every parameter
+        real(dp), intent(in) :: upper(:) !! shape (n_params); finite upper bounds for every parameter
         type(fit_result), intent(out) :: result !! minimizer, objective, and diagnostics
-        real(dp), intent(in), optional :: guess(:) !! starting vector; midpoint when absent
-        logical, intent(in) :: integral(:) !! true for integer-constrained parameters
+        real(dp), intent(in), optional :: guess(:) !! shape (n_params); starting vector; midpoint when absent
+        logical, intent(in) :: integral(:) !! shape (n_params); true for integer-constrained parameters
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
         real(dp), intent(in), optional :: tolerance !! relative convergence tolerance
         type(censored_data), intent(in), optional :: censored !! optional censored observations
@@ -2761,9 +2764,11 @@ contains
     end subroutine bounded_fit
 
     pure function evaluate_family(family, data, params, censored) result(value)
+        !! n_params=size(params), the canonical parameter count for family; n_obs=size(data).
+        !! n_obs>=0; data is ignored when censored is present.
         integer, intent(in) :: family !! internal distribution identifier
-        real(dp), intent(in) :: data(:) !! independent observations
-        real(dp), intent(in) :: params(:) !! candidate parameters in canonical order
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
+        real(dp), intent(in) :: params(:) !! shape (n_params); candidate parameters in canonical order
         type(censored_data), intent(in), optional :: censored !! optional censored observations
         real(dp) :: value
 
@@ -3266,10 +3271,12 @@ contains
     end function evaluate_family
 
     pure subroutine project_point(point, lower, upper, integral)
-        real(dp), intent(inout) :: point(:) !! candidate vector to project in place
-        real(dp), intent(in) :: lower(:) !! effective lower bounds
-        real(dp), intent(in) :: upper(:) !! effective upper bounds
-        logical, intent(in) :: integral(:) !! integer-coordinate mask
+        !! n_params=size(point); lower, upper and integral must have the same length.
+        !! Empty vectors are permitted; there are then no coordinates to project.
+        real(dp), intent(inout) :: point(:) !! shape (n_params); candidate vector to project in place
+        real(dp), intent(in) :: lower(:) !! shape (n_params); effective lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (n_params); effective upper bounds
+        logical, intent(in) :: integral(:) !! shape (n_params); integer-coordinate mask
 
         integer :: i
 
@@ -3281,7 +3288,8 @@ contains
     end subroutine project_point
 
     subroutine normal_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3295,7 +3303,8 @@ contains
             max_iter, tolerance)
     end subroutine normal_fit
     subroutine uniform_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3309,7 +3318,8 @@ contains
             max_iter, tolerance)
     end subroutine uniform_fit
     subroutine exponential_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3323,7 +3333,8 @@ contains
             max_iter, tolerance)
     end subroutine exponential_fit
     subroutine laplace_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3337,7 +3348,8 @@ contains
             max_iter, tolerance)
     end subroutine laplace_fit
     subroutine logistic_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3351,7 +3363,8 @@ contains
             max_iter, tolerance)
     end subroutine logistic_fit
     subroutine cauchy_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3365,7 +3378,8 @@ contains
             max_iter, tolerance)
     end subroutine cauchy_fit
     subroutine rayleigh_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3379,7 +3393,8 @@ contains
             max_iter, tolerance)
     end subroutine rayleigh_fit
     subroutine gamma_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(3) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3421,7 +3436,8 @@ contains
             max_iter, tolerance)
     end subroutine t_fit
     subroutine lognormal_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(3) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3435,7 +3451,8 @@ contains
             max_iter, tolerance)
     end subroutine lognormal_fit
     subroutine weibull_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(3) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3463,7 +3480,8 @@ contains
             max_iter, tolerance)
     end subroutine pareto_fit
     subroutine beta_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! finite lower bounds in canonical parameter order
         real(dp), intent(in) :: upper(4) !! finite upper bounds in canonical parameter order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3491,7 +3509,8 @@ contains
             max_iter, tolerance)
     end subroutine f_fit
     subroutine gumbel_r_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in loc, scale order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3506,7 +3525,8 @@ contains
     end subroutine gumbel_r_fit
 
     subroutine gumbel_l_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in loc, scale order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3581,7 +3601,8 @@ contains
     end subroutine arcsine_fit
 
     subroutine halfnorm_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in loc, scale order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3596,7 +3617,8 @@ contains
     end subroutine halfnorm_fit
 
     subroutine halfcauchy_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in loc, scale order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3731,7 +3753,8 @@ contains
     end subroutine hypsecant_fit
 
     subroutine halflogistic_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! finite lower bounds in loc, scale order
         real(dp), intent(in) :: upper(2) !! finite upper bounds in loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -3873,7 +3896,8 @@ contains
     end subroutine negative_binomial_fit_int
 
     subroutine invgamma_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! finite lower bounds in a, loc, scale order
         real(dp), intent(in) :: upper(3) !! finite upper bounds in a, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4125,7 +4149,8 @@ contains
     end subroutine invweibull_fit
 
     subroutine betaprime_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! finite lower bounds in a, b, loc, scale order
         real(dp), intent(in) :: upper(4) !! finite upper bounds in a, b, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4138,7 +4163,8 @@ contains
     end subroutine betaprime_fit
 
     subroutine burr12_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! finite lower bounds in c, d, loc, scale order
         real(dp), intent(in) :: upper(4) !! finite upper bounds in c, d, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4418,7 +4444,8 @@ contains
     end subroutine trapezoid_fit
 
     subroutine burr_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! finite lower bounds in c, d, loc, scale order
         real(dp), intent(in) :: upper(4) !! finite upper bounds in c, d, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics

@@ -1582,6 +1582,214 @@
           "scale": 1.0
         }
       }
+    },
+    "fit_bridge": {
+      "manifests": [
+        "bindings/cabi_config/fit.json"
+      ],
+      "prefix": "fit_",
+      "defaults": {
+        "fit_normal": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_normal_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_exponential": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_exponential_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_logistic": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_logistic_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_laplace": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_laplace_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_cauchy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_cauchy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_rayleigh": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_rayleigh_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_halfnorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_halfnorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_halfcauchy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_halfcauchy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_halflogistic": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_halflogistic_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_gumbel_r": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_gumbel_r_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_gumbel_l": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_gumbel_l_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_uniform": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_uniform_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_weibull": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_weibull_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_lognormal": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_lognormal_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_gamma": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_gamma_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_beta": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_beta_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_invgamma": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_invgamma_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_betaprime": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_betaprime_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_burr": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_burr_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_burr12": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_burr12_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        }
+      }
     }
   }
 }

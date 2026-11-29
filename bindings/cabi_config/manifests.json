@@ -34,5 +34,6 @@
   "gaussian_kde.json",
   "ecdf.json",
   "logrank.json",
-  "censored.json"
+  "censored.json",
+  "fit.json"
 ]

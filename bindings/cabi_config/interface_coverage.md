@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 507 |
+| exports | 547 |
 | scalar | 88 |
 | bulk | 88 |
-| array_adapters | 341 |
+| array_adapters | 381 |
 | elementwise | 88 |
-| python | 429 |
+| python | 469 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -285,6 +285,46 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_exponential | exponential_pdf | scifort_exponential_pdf_f64 | scifort_exponential_pdf_vec_f64 |  | scifort_exponential_pdf_elementwise_f64 | exponential.pdf |
 | scifort_exponential | exponential_ppf | scifort_exponential_ppf_f64 | scifort_exponential_ppf_vec_f64 |  | scifort_exponential_ppf_elementwise_f64 | exponential.ppf |
 | scifort_exponential | exponential_sf | scifort_exponential_sf_f64 | scifort_exponential_sf_vec_f64 |  | scifort_exponential_sf_elementwise_f64 | exponential.sf |
+| scifort_fit_bridge | fit_beta |  |  | scifort_beta_fit_f64 |  | fit_bridge.beta |
+| scifort_fit_bridge | fit_beta_censored |  |  | scifort_beta_fit_censored_f64 |  | fit_bridge.beta_censored |
+| scifort_fit_bridge | fit_betaprime |  |  | scifort_betaprime_fit_f64 |  | fit_bridge.betaprime |
+| scifort_fit_bridge | fit_betaprime_censored |  |  | scifort_betaprime_fit_censored_f64 |  | fit_bridge.betaprime_censored |
+| scifort_fit_bridge | fit_burr |  |  | scifort_burr_fit_f64 |  | fit_bridge.burr |
+| scifort_fit_bridge | fit_burr12 |  |  | scifort_burr12_fit_f64 |  | fit_bridge.burr12 |
+| scifort_fit_bridge | fit_burr12_censored |  |  | scifort_burr12_fit_censored_f64 |  | fit_bridge.burr12_censored |
+| scifort_fit_bridge | fit_burr_censored |  |  | scifort_burr_fit_censored_f64 |  | fit_bridge.burr_censored |
+| scifort_fit_bridge | fit_cauchy |  |  | scifort_cauchy_fit_f64 |  | fit_bridge.cauchy |
+| scifort_fit_bridge | fit_cauchy_censored |  |  | scifort_cauchy_fit_censored_f64 |  | fit_bridge.cauchy_censored |
+| scifort_fit_bridge | fit_exponential |  |  | scifort_exponential_fit_f64 |  | fit_bridge.exponential |
+| scifort_fit_bridge | fit_exponential_censored |  |  | scifort_exponential_fit_censored_f64 |  | fit_bridge.exponential_censored |
+| scifort_fit_bridge | fit_gamma |  |  | scifort_gamma_fit_f64 |  | fit_bridge.gamma |
+| scifort_fit_bridge | fit_gamma_censored |  |  | scifort_gamma_fit_censored_f64 |  | fit_bridge.gamma_censored |
+| scifort_fit_bridge | fit_gumbel_l |  |  | scifort_gumbel_l_fit_f64 |  | fit_bridge.gumbel_l |
+| scifort_fit_bridge | fit_gumbel_l_censored |  |  | scifort_gumbel_l_fit_censored_f64 |  | fit_bridge.gumbel_l_censored |
+| scifort_fit_bridge | fit_gumbel_r |  |  | scifort_gumbel_r_fit_f64 |  | fit_bridge.gumbel_r |
+| scifort_fit_bridge | fit_gumbel_r_censored |  |  | scifort_gumbel_r_fit_censored_f64 |  | fit_bridge.gumbel_r_censored |
+| scifort_fit_bridge | fit_halfcauchy |  |  | scifort_halfcauchy_fit_f64 |  | fit_bridge.halfcauchy |
+| scifort_fit_bridge | fit_halfcauchy_censored |  |  | scifort_halfcauchy_fit_censored_f64 |  | fit_bridge.halfcauchy_censored |
+| scifort_fit_bridge | fit_halflogistic |  |  | scifort_halflogistic_fit_f64 |  | fit_bridge.halflogistic |
+| scifort_fit_bridge | fit_halflogistic_censored |  |  | scifort_halflogistic_fit_censored_f64 |  | fit_bridge.halflogistic_censored |
+| scifort_fit_bridge | fit_halfnorm |  |  | scifort_halfnorm_fit_f64 |  | fit_bridge.halfnorm |
+| scifort_fit_bridge | fit_halfnorm_censored |  |  | scifort_halfnorm_fit_censored_f64 |  | fit_bridge.halfnorm_censored |
+| scifort_fit_bridge | fit_invgamma |  |  | scifort_invgamma_fit_f64 |  | fit_bridge.invgamma |
+| scifort_fit_bridge | fit_invgamma_censored |  |  | scifort_invgamma_fit_censored_f64 |  | fit_bridge.invgamma_censored |
+| scifort_fit_bridge | fit_laplace |  |  | scifort_laplace_fit_f64 |  | fit_bridge.laplace |
+| scifort_fit_bridge | fit_laplace_censored |  |  | scifort_laplace_fit_censored_f64 |  | fit_bridge.laplace_censored |
+| scifort_fit_bridge | fit_logistic |  |  | scifort_logistic_fit_f64 |  | fit_bridge.logistic |
+| scifort_fit_bridge | fit_logistic_censored |  |  | scifort_logistic_fit_censored_f64 |  | fit_bridge.logistic_censored |
+| scifort_fit_bridge | fit_lognormal |  |  | scifort_lognormal_fit_f64 |  | fit_bridge.lognormal |
+| scifort_fit_bridge | fit_lognormal_censored |  |  | scifort_lognormal_fit_censored_f64 |  | fit_bridge.lognormal_censored |
+| scifort_fit_bridge | fit_normal |  |  | scifort_normal_fit_f64 |  | fit_bridge.normal |
+| scifort_fit_bridge | fit_normal_censored |  |  | scifort_normal_fit_censored_f64 |  | fit_bridge.normal_censored |
+| scifort_fit_bridge | fit_rayleigh |  |  | scifort_rayleigh_fit_f64 |  | fit_bridge.rayleigh |
+| scifort_fit_bridge | fit_rayleigh_censored |  |  | scifort_rayleigh_fit_censored_f64 |  | fit_bridge.rayleigh_censored |
+| scifort_fit_bridge | fit_uniform |  |  | scifort_uniform_fit_f64 |  | fit_bridge.uniform |
+| scifort_fit_bridge | fit_uniform_censored |  |  | scifort_uniform_fit_censored_f64 |  | fit_bridge.uniform_censored |
+| scifort_fit_bridge | fit_weibull |  |  | scifort_weibull_fit_f64 |  | fit_bridge.weibull |
+| scifort_fit_bridge | fit_weibull_censored |  |  | scifort_weibull_fit_censored_f64 |  | fit_bridge.weibull_censored |
 | scifort_gamma | gamma_cdf | scifort_gamma_cdf_f64 | scifort_gamma_cdf_vec_f64 |  | scifort_gamma_cdf_elementwise_f64 | gamma.cdf |
 | scifort_gamma | gamma_isf | scifort_gamma_isf_f64 | scifort_gamma_isf_vec_f64 |  | scifort_gamma_isf_elementwise_f64 | gamma.isf |
 | scifort_gamma | gamma_logcdf | scifort_gamma_logcdf_f64 | scifort_gamma_logcdf_vec_f64 |  | scifort_gamma_logcdf_elementwise_f64 | gamma.logcdf |

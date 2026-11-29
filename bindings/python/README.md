@@ -3256,3 +3256,72 @@ All 172 generated artifacts passed the consistency check. ASCII, source line
 lengths, file encodings, local links and whitespace were checked. The full
 numerical suite was not rerun for these isolated additive interfaces; other
 compilers/platforms were not newly validated.
+
+
+## Bounded distribution fitting
+
+`api.fit.<family>` fits ordinary observations and
+`api.fit.<family>_censored` fits exact, left/right and interval-censored groups.
+Twenty families have both methods (40 C/Python entry points). See the
+[family/parameter-order table and contracts](../../docs/fit_shapes.md),
+[generated shape contracts](../../docs/fit_bridge_shapes.md), and
+[C header](../../include/scifort_generated_fit.h).
+
+```python
+ordinary = api.fit.normal([0.2, 0.4, 0.7, 0.9],
+                          lower=[-1.0, 0.01], upper=[2.0, 2.0])
+censored = api.fit.exponential_censored([0.2, 0.4, 0.7], right=[1.0],
+                                        lower=[0.0, 0.01], upper=[0.0, 3.0])
+print(ordinary.params, ordinary.success, censored.status)
+```
+
+Bounds and optional `guess` use canonical native parameter order, ending in
+`loc,scale`. Equal bounds fix a parameter. `max_iter` defaults to 1000 and
+`tolerance` to `sqrt(epsilon(binary64))`. The native optimizer is unchanged;
+SciPy optimizer behavior is not promised. Censored lognormal/gamma require fixed
+location; censored beta requires fixed location and width and rejects exact
+endpoint observations. These existing native restrictions remain in force.
+
+`FitResult` exposes independent writable `params`, `nllf`, `iterations`,
+`evaluations`, native integer `status`, and Boolean `success`. Invalid calls raise
+`ValueError` (numeric type errors may raise `TypeError`). An iteration limit or
+no finite objective returns an unsuccessful result with native diagnostics.
+All fits require a nonempty finite sample; censored intervals may have one
+infinite endpoint. Inputs may be strided, read-only or aliased and are unchanged.
+
+The low-level `api.fit_bridge` group takes separate vector groups and explicit
+parameter vectors, including an ignored placeholder `guess` when `has_guess=0`.
+Its adapter `status` is distinct from `outputs['fit_status']`. It supports
+`out={'params': buffer}` for caller-owned parameter storage. No native derived
+object or logical value crosses the C ABI, and no cleanup handles are needed.
+
+Focused checks (CMD):
+
+```bat
+python -m unittest discover -s bindings/python/tests -p test_fitting.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+python -m unittest discover -s bindings/python/tests -p test_censored.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+Validation on 2026-11-28: seven fitting tests, ten general binding tests and seven
+censored-likelihood regression tests passed (24 test methods). The fitting tests
+exercise checked (`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) libraries,
+with `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, SciPy 1.15.3
+and NumPy 2.2.6 were used.
+
+The native/C regression program compares all 40 entry points with absent/present
+guesses and iteration-limited fits in both profiles. C11 and C++17 clients also
+exercise all 40 symbols. Python checks cover fixed-parameter SciPy references,
+analytic ordinary/censored optima, invalid inputs, native restrictions, aliases,
+caller-owned outputs and raw C dimension guards. Both README examples converged
+with the checked library.
+
+The Python build source closure now includes 230 files because the fitting module
+uses the full native likelihood module. All 176 pipeline artifacts passed the
+consistency check. Native numerical statements and signatures are unchanged;
+only their shape comments were edited. Source encodings, ASCII, line lengths,
+local links and whitespace were checked. The full numerical suite was not rerun
+for this additive interface batch; other compilers/platforms were not newly
+validated.

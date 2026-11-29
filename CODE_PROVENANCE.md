@@ -13036,3 +13036,17 @@ provenance and notices remain applicable. SciPy supplies separate test reference
 The negative truncated-Pareto power extension is checked independently using
 the existing finite-interval power-density specification. No new third-party
 code, runtime dependency or license text is imported.
+
+### Bounded fitting interface batch (2026-11-28)
+
+The twenty-family `src/c_api/fit_bridge.f90` adapters, reviewed generator policy,
+Python fitting facade and tests are original MIT SciFort interface code. They
+call forty existing ordinary/censored procedures in `src/fit.f90`; no optimizer,
+likelihood, coefficient, stopping rule or third-party implementation is added.
+Native fitting source edits only document assumed-shape contracts. The bridge
+copies the native `fit_result` into caller-owned arrays and interoperable scalar
+diagnostics. Existing fitting and numerical provenance remains applicable.
+SciPy supplies independent fixed-parameter density comparisons; normal and
+exponential optima are also checked using their standard analytic MLEs, including
+the exponential total-exposure/exact-count right-censoring identity. No new
+third-party source, runtime dependency or license text is imported.

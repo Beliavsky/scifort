@@ -2,6 +2,7 @@
 """SciFort distributions and matrix procedures through its binary64 C interface."""
 from ._generated import API
 from .censored import CensoredLikelihoods
+from .fitting import BoundedFits, FitResult
 from .random import RandomState
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -14,6 +15,7 @@ class Scifort(API):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.censored = CensoredLikelihoods(self)
+        self.fit = BoundedFits(self)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""
@@ -32,5 +34,5 @@ class Scifort(API):
         return GaussianKDE(self, dataset, bw_method=bw_method, weights=weights)
 
 
-__all__ = ['Scifort', 'CensoredLikelihoods', 'ArrayResult', 'RandomState', 'GaussianKDE',
+__all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'ArrayResult', 'RandomState', 'GaussianKDE',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

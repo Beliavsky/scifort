@@ -4,6 +4,7 @@
     "dirichlet",
     "dirichlet_multinomial",
     "ecdf_bridge",
+    "fit_bridge",
     "invwishart",
     "kde_bridge",
     "linalg",
@@ -80,6 +81,12 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/c_api/fit_bridge.f90": [
+      "src/censored.f90",
+      "src/fit.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/c_api/gaussian_kde_bridge.f90": [
       "src/kinds.f90",
       "src/math.f90",
@@ -119,6 +126,10 @@
     "src/c_api/generated/exponential_generated.f90": [
       "src/kinds.f90",
       "src/stats/exponential.f90"
+    ],
+    "src/c_api/generated/fit_generated.f90": [
+      "src/c_api/fit_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/gamma_generated.f90": [
       "src/kinds.f90",
@@ -310,7 +321,146 @@
       "src/stats/binomial.f90",
       "src/stats/normal.f90"
     ],
+    "src/fit.f90": [
+      "src/censored.f90",
+      "src/kinds.f90",
+      "src/likelihood.f90",
+      "src/math.f90"
+    ],
     "src/kinds.f90": [],
+    "src/likelihood.f90": [
+      "src/kinds.f90",
+      "src/stats/alpha.f90",
+      "src/stats/anglit.f90",
+      "src/stats/arcsine.f90",
+      "src/stats/argus.f90",
+      "src/stats/bernoulli.f90",
+      "src/stats/beta.f90",
+      "src/stats/betabinom.f90",
+      "src/stats/betanbinom.f90",
+      "src/stats/betaprime.f90",
+      "src/stats/binomial.f90",
+      "src/stats/boltzmann.f90",
+      "src/stats/bradford.f90",
+      "src/stats/burr.f90",
+      "src/stats/burr12.f90",
+      "src/stats/cauchy.f90",
+      "src/stats/chi.f90",
+      "src/stats/chi2.f90",
+      "src/stats/cosine.f90",
+      "src/stats/crystalball.f90",
+      "src/stats/dgamma.f90",
+      "src/stats/dlaplace.f90",
+      "src/stats/dpareto_lognorm.f90",
+      "src/stats/dweibull.f90",
+      "src/stats/erlang.f90",
+      "src/stats/exponential.f90",
+      "src/stats/exponnorm.f90",
+      "src/stats/exponpow.f90",
+      "src/stats/exponweib.f90",
+      "src/stats/f_distribution.f90",
+      "src/stats/fatiguelife.f90",
+      "src/stats/fisk.f90",
+      "src/stats/foldcauchy.f90",
+      "src/stats/foldnorm.f90",
+      "src/stats/gamma.f90",
+      "src/stats/gausshyper.f90",
+      "src/stats/genexpon.f90",
+      "src/stats/genextreme.f90",
+      "src/stats/gengamma.f90",
+      "src/stats/genhalflogistic.f90",
+      "src/stats/genhyperbolic.f90",
+      "src/stats/geninvgauss.f90",
+      "src/stats/genlogistic.f90",
+      "src/stats/gennorm.f90",
+      "src/stats/genpareto.f90",
+      "src/stats/geometric.f90",
+      "src/stats/gibrat.f90",
+      "src/stats/gompertz.f90",
+      "src/stats/gumbel_l.f90",
+      "src/stats/gumbel_r.f90",
+      "src/stats/halfcauchy.f90",
+      "src/stats/halfgennorm.f90",
+      "src/stats/halflogistic.f90",
+      "src/stats/halfnorm.f90",
+      "src/stats/hypergeom.f90",
+      "src/stats/hypsecant.f90",
+      "src/stats/invgamma.f90",
+      "src/stats/invgauss.f90",
+      "src/stats/invweibull.f90",
+      "src/stats/irwinhall.f90",
+      "src/stats/jf_skew_t.f90",
+      "src/stats/johnsonsb.f90",
+      "src/stats/johnsonsu.f90",
+      "src/stats/kappa3.f90",
+      "src/stats/kappa4.f90",
+      "src/stats/ksone.f90",
+      "src/stats/kstwo.f90",
+      "src/stats/kstwobign.f90",
+      "src/stats/landau.f90",
+      "src/stats/laplace.f90",
+      "src/stats/laplace_asymmetric.f90",
+      "src/stats/levy.f90",
+      "src/stats/levy_l.f90",
+      "src/stats/levy_stable.f90",
+      "src/stats/loggamma.f90",
+      "src/stats/logistic.f90",
+      "src/stats/loglaplace.f90",
+      "src/stats/lognormal.f90",
+      "src/stats/logser.f90",
+      "src/stats/loguniform.f90",
+      "src/stats/lomax.f90",
+      "src/stats/maxwell.f90",
+      "src/stats/mielke.f90",
+      "src/stats/moyal.f90",
+      "src/stats/nakagami.f90",
+      "src/stats/ncf.f90",
+      "src/stats/nchypergeom_fisher.f90",
+      "src/stats/nchypergeom_wallenius.f90",
+      "src/stats/nct.f90",
+      "src/stats/ncx2.f90",
+      "src/stats/negative_binomial.f90",
+      "src/stats/nhypergeom.f90",
+      "src/stats/normal.f90",
+      "src/stats/norminvgauss.f90",
+      "src/stats/pareto.f90",
+      "src/stats/pearson3.f90",
+      "src/stats/planck.f90",
+      "src/stats/poisson.f90",
+      "src/stats/poisson_binom.f90",
+      "src/stats/powerlaw.f90",
+      "src/stats/powerlognorm.f90",
+      "src/stats/powernorm.f90",
+      "src/stats/randint.f90",
+      "src/stats/rayleigh.f90",
+      "src/stats/rdist.f90",
+      "src/stats/recipinvgauss.f90",
+      "src/stats/rel_breitwigner.f90",
+      "src/stats/rice.f90",
+      "src/stats/semicircular.f90",
+      "src/stats/skellam.f90",
+      "src/stats/skewcauchy.f90",
+      "src/stats/skewnorm.f90",
+      "src/stats/student_t.f90",
+      "src/stats/studentized_range.f90",
+      "src/stats/trapezoid.f90",
+      "src/stats/triang.f90",
+      "src/stats/truncexpon.f90",
+      "src/stats/truncnorm.f90",
+      "src/stats/truncpareto.f90",
+      "src/stats/truncweibull_min.f90",
+      "src/stats/tukeylambda.f90",
+      "src/stats/uniform.f90",
+      "src/stats/vonmises.f90",
+      "src/stats/vonmises_line.f90",
+      "src/stats/wald.f90",
+      "src/stats/weibull.f90",
+      "src/stats/weibull_max.f90",
+      "src/stats/wrapcauchy.f90",
+      "src/stats/yulesimon.f90",
+      "src/stats/zipf.f90",
+      "src/stats/zipfian.f90"
+    ],
     "src/linalg.f90": [
       "src/kinds.f90"
     ],
@@ -329,6 +479,12 @@
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/special/complex_zeta.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/gamma_family.f90"
     ],
     "src/special/digamma.f90": [
       "src/kinds.f90",
@@ -351,6 +507,12 @@
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/special/gamma_family.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90"
     ],
     "src/special/incomplete_beta.f90": [
       "src/constants.f90",
@@ -378,7 +540,59 @@
       "src/math.f90",
       "src/special/elementary.f90"
     ],
+    "src/special/owens_t.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/special/zeta.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/complex_zeta.f90"
+    ],
+    "src/stats/alpha.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/anglit.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/arcsine.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/argus.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90"
+    ],
+    "src/stats/bernoulli.f90": [
+      "src/kinds.f90",
+      "src/stats/binomial.f90"
+    ],
     "src/stats/beta.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_beta.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/betabinom.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/betanbinom.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/betaprime.f90": [
       "src/kinds.f90",
       "src/math.f90",
       "src/special/incomplete_beta.f90",
@@ -390,15 +604,55 @@
       "src/special/incomplete_beta.f90",
       "src/stats/normal.f90"
     ],
+    "src/stats/boltzmann.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/bradford.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/burr.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/burr12.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/stats/cauchy.f90": [
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/stats/chi.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90",
+      "src/stats/gamma.f90"
+    ],
     "src/stats/chi2.f90": [
       "src/kinds.f90",
       "src/math.f90",
       "src/stats/gamma.f90"
+    ],
+    "src/stats/cosine.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/crystalball.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/dgamma.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/special/incomplete_gamma.f90"
     ],
     "src/stats/dirichlet.f90": [
       "src/kinds.f90",
@@ -412,9 +666,67 @@
       "src/math.f90",
       "src/special/elementary.f90"
     ],
+    "src/stats/dlaplace.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/dpareto_lognorm.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/dweibull.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/erlang.f90": [
+      "src/kinds.f90",
+      "src/stats/gamma.f90"
+    ],
     "src/stats/exponential.f90": [
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/stats/exponnorm.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/exponpow.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/exponweib.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/f_distribution.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_beta.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/fatiguelife.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/fisk.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/foldcauchy.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/foldnorm.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
     ],
     "src/stats/gamma.f90": [
       "src/kinds.f90",
@@ -435,7 +747,96 @@
       "src/stats/multivariate_normal.f90",
       "src/stats/normal.f90"
     ],
+    "src/stats/genexpon.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/genextreme.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/gengamma.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90"
+    ],
+    "src/stats/genhalflogistic.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/genhyperbolic.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/bessel_k.f90"
+    ],
+    "src/stats/geninvgauss.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/bessel_k.f90"
+    ],
+    "src/stats/genlogistic.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/gennorm.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90"
+    ],
+    "src/stats/genpareto.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/geometric.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/gibrat.f90": [
+      "src/kinds.f90",
+      "src/stats/lognormal.f90"
+    ],
+    "src/stats/gompertz.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/gumbel_l.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/gumbel_r.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/halfcauchy.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/halfgennorm.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90"
+    ],
+    "src/stats/halflogistic.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/halfnorm.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
     "src/stats/hypergeom.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/hypsecant.f90": [
+      "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -444,6 +845,16 @@
       "src/math.f90",
       "src/special/incomplete_gamma.f90"
     ],
+    "src/stats/invgauss.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/invweibull.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/stats/invwishart.f90": [
       "src/kinds.f90",
       "src/math.f90",
@@ -451,7 +862,50 @@
       "src/stats/matrix_distribution_helpers.f90",
       "src/stats/wishart.f90"
     ],
+    "src/stats/irwinhall.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/jf_skew_t.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_beta.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/johnsonsb.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/johnsonsu.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/kappa3.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/kappa4.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/stats/ksone.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/kstwo.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/ksone.f90"
+    ],
+    "src/stats/kstwobign.f90": [
+      "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -465,7 +919,39 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/stats/laplace_asymmetric.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/levy.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/levy_l.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/levy.f90"
+    ],
+    "src/stats/levy_stable.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/loggamma.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90"
+    ],
     "src/stats/logistic.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/loglaplace.f90": [
+      "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -473,6 +959,19 @@
       "src/kinds.f90",
       "src/math.f90",
       "src/stats/normal.f90"
+    ],
+    "src/stats/logser.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/loguniform.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/lomax.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
     ],
     "src/stats/matrix_distribution_helpers.f90": [
       "src/kinds.f90",
@@ -492,6 +991,20 @@
       "src/random.f90",
       "src/stats/invwishart.f90",
       "src/stats/matrix_distribution_helpers.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/maxwell.f90": [
+      "src/kinds.f90",
+      "src/stats/chi.f90"
+    ],
+    "src/stats/mielke.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/moyal.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
       "src/stats/normal.f90"
     ],
     "src/stats/multinomial.f90": [
@@ -536,6 +1049,53 @@
       "src/stats/multivariate_integration.f90",
       "src/stats/multivariate_normal.f90"
     ],
+    "src/stats/nakagami.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90"
+    ],
+    "src/stats/ncf.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/digamma.f90",
+      "src/special/incomplete_beta.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/nchypergeom_fisher.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/nchypergeom_wallenius.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/nct.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/digamma.f90",
+      "src/special/elementary.f90",
+      "src/special/incomplete_gamma.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/ncx2.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/digamma.f90",
+      "src/special/incomplete_gamma.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/negative_binomial.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_beta.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/nhypergeom.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/stats/normal.f90": [
       "src/constants.f90",
       "src/kinds.f90",
@@ -549,12 +1109,57 @@
       "src/stats/invgamma.f90",
       "src/stats/normal.f90"
     ],
+    "src/stats/norminvgauss.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/bessel_k.f90"
+    ],
     "src/stats/ortho_group.f90": [
       "src/kinds.f90",
       "src/random.f90",
       "src/stats/random_matrix_helpers.f90"
     ],
+    "src/stats/pareto.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/pearson3.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/gamma.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/planck.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/poisson.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/incomplete_gamma.f90",
+      "src/stats/normal.f90"
+    ],
     "src/stats/poisson_binom.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/powerlaw.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/powerlognorm.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/powernorm.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/randint.f90": [
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -574,10 +1179,57 @@
       "src/random.f90",
       "src/stats/multivariate_hypergeom.f90"
     ],
+    "src/stats/rayleigh.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/rdist.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/beta.f90"
+    ],
+    "src/stats/recipinvgauss.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/invgauss.f90"
+    ],
     "src/stats/rel_breitwigner.f90": [
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/stats/rice.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/special/incomplete_gamma.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/semicircular.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/skellam.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/ncx2.f90"
+    ],
+    "src/stats/skewcauchy.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/skewnorm.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/owens_t.f90",
+      "src/stats/normal.f90"
     ],
     "src/stats/special_ortho_group.f90": [
       "src/kinds.f90",
@@ -592,6 +1244,44 @@
       "src/special/incomplete_beta.f90",
       "src/special/log_gamma.f90",
       "src/stats/normal.f90"
+    ],
+    "src/stats/studentized_range.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/trapezoid.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/triang.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/truncexpon.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/truncnorm.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
+    "src/stats/truncpareto.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/truncweibull_min.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/tukeylambda.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/uniform.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
     ],
     "src/stats/uniform_direction.f90": [
       "src/kinds.f90",
@@ -619,10 +1309,25 @@
       "src/stats/uniform_direction.f90",
       "src/stats/vonmises.f90"
     ],
+    "src/stats/vonmises_line.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/vonmises.f90"
+    ],
+    "src/stats/wald.f90": [
+      "src/kinds.f90",
+      "src/stats/invgauss.f90"
+    ],
     "src/stats/weibull.f90": [
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/stats/weibull_max.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/weibull.f90"
     ],
     "src/stats/wishart.f90": [
       "src/kinds.f90",
@@ -631,6 +1336,25 @@
       "src/stats/chi2.f90",
       "src/stats/matrix_distribution_helpers.f90",
       "src/stats/normal.f90"
+    ],
+    "src/stats/wrapcauchy.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/stats/yulesimon.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/log_gamma.f90"
+    ],
+    "src/stats/zipf.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/zeta.f90"
+    ],
+    "src/stats/zipfian.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
     ]
   },
   "families": [
@@ -658,10 +1382,22 @@
     "cg_python_normal_compat": "bindings/python/native/normal_compat.f90",
     "cg_python_t_compat": "bindings/python/native/t_compat.f90",
     "cg_python_weibull_compat": "bindings/python/native/weibull_compat.f90",
+    "scifort_alpha": "src/stats/alpha.f90",
+    "scifort_anglit": "src/stats/anglit.f90",
+    "scifort_arcsine": "src/stats/arcsine.f90",
+    "scifort_argus": "src/stats/argus.f90",
+    "scifort_bernoulli": "src/stats/bernoulli.f90",
     "scifort_bessel_i": "src/special/bessel_i.f90",
     "scifort_bessel_k": "src/special/bessel_k.f90",
     "scifort_beta": "src/stats/beta.f90",
+    "scifort_betabinom": "src/stats/betabinom.f90",
+    "scifort_betanbinom": "src/stats/betanbinom.f90",
+    "scifort_betaprime": "src/stats/betaprime.f90",
     "scifort_binomial": "src/stats/binomial.f90",
+    "scifort_boltzmann": "src/stats/boltzmann.f90",
+    "scifort_bradford": "src/stats/bradford.f90",
+    "scifort_burr": "src/stats/burr.f90",
+    "scifort_burr12": "src/stats/burr12.f90",
     "scifort_c_api_generated_beta": "src/c_api/generated/beta_generated.f90",
     "scifort_c_api_generated_cauchy": "src/c_api/generated/cauchy_generated.f90",
     "scifort_c_api_generated_censored": "src/c_api/generated/censored_generated.f90",
@@ -670,6 +1406,7 @@
     "scifort_c_api_generated_dirichlet_multinomial": "src/c_api/generated/dirichlet_multinomial_generated.f90",
     "scifort_c_api_generated_ecdf": "src/c_api/generated/ecdf_generated.f90",
     "scifort_c_api_generated_exponential": "src/c_api/generated/exponential_generated.f90",
+    "scifort_c_api_generated_fit": "src/c_api/generated/fit_generated.f90",
     "scifort_c_api_generated_gamma": "src/c_api/generated/gamma_generated.f90",
     "scifort_c_api_generated_gaussian_kde": "src/c_api/generated/gaussian_kde_generated.f90",
     "scifort_c_api_generated_invwishart": "src/c_api/generated/invwishart_generated.f90",
@@ -701,64 +1438,169 @@
     "scifort_cauchy": "src/stats/cauchy.f90",
     "scifort_censored": "src/censored.f90",
     "scifort_censored_bridge": "src/c_api/censored_bridge.f90",
+    "scifort_chi": "src/stats/chi.f90",
     "scifort_chi2": "src/stats/chi2.f90",
+    "scifort_complex_zeta": "src/special/complex_zeta.f90",
     "scifort_confidence_interval": "src/confidence_interval.f90",
     "scifort_constants": "src/constants.f90",
+    "scifort_cosine": "src/stats/cosine.f90",
+    "scifort_crystalball": "src/stats/crystalball.f90",
+    "scifort_dgamma": "src/stats/dgamma.f90",
     "scifort_digamma": "src/special/digamma.f90",
     "scifort_dirichlet": "src/stats/dirichlet.f90",
     "scifort_dirichlet_multinomial": "src/stats/dirichlet_multinomial.f90",
+    "scifort_dlaplace": "src/stats/dlaplace.f90",
+    "scifort_dpareto_lognorm": "src/stats/dpareto_lognorm.f90",
+    "scifort_dweibull": "src/stats/dweibull.f90",
     "scifort_ecdf_bridge": "src/c_api/ecdf_bridge.f90",
     "scifort_empirical_distribution": "src/empirical_distribution.f90",
+    "scifort_erlang": "src/stats/erlang.f90",
     "scifort_error_fresnel": "src/special/error_fresnel.f90",
     "scifort_exponential": "src/stats/exponential.f90",
     "scifort_exponential_integrals": "src/special/exponential_integrals.f90",
+    "scifort_exponnorm": "src/stats/exponnorm.f90",
+    "scifort_exponpow": "src/stats/exponpow.f90",
+    "scifort_exponweib": "src/stats/exponweib.f90",
+    "scifort_f_distribution": "src/stats/f_distribution.f90",
+    "scifort_fatiguelife": "src/stats/fatiguelife.f90",
+    "scifort_fisk": "src/stats/fisk.f90",
+    "scifort_fit": "src/fit.f90",
+    "scifort_fit_bridge": "src/c_api/fit_bridge.f90",
+    "scifort_foldcauchy": "src/stats/foldcauchy.f90",
+    "scifort_foldnorm": "src/stats/foldnorm.f90",
     "scifort_gamma": "src/stats/gamma.f90",
+    "scifort_gamma_family": "src/special/gamma_family.f90",
     "scifort_gausshyper": "src/stats/gausshyper.f90",
     "scifort_gaussian_kde": "src/stats/gaussian_kde.f90",
     "scifort_gaussian_kde_bridge": "src/c_api/gaussian_kde_bridge.f90",
+    "scifort_genexpon": "src/stats/genexpon.f90",
+    "scifort_genextreme": "src/stats/genextreme.f90",
+    "scifort_gengamma": "src/stats/gengamma.f90",
+    "scifort_genhalflogistic": "src/stats/genhalflogistic.f90",
+    "scifort_genhyperbolic": "src/stats/genhyperbolic.f90",
+    "scifort_geninvgauss": "src/stats/geninvgauss.f90",
+    "scifort_genlogistic": "src/stats/genlogistic.f90",
+    "scifort_gennorm": "src/stats/gennorm.f90",
+    "scifort_genpareto": "src/stats/genpareto.f90",
+    "scifort_geometric": "src/stats/geometric.f90",
+    "scifort_gibrat": "src/stats/gibrat.f90",
+    "scifort_gompertz": "src/stats/gompertz.f90",
+    "scifort_gumbel_l": "src/stats/gumbel_l.f90",
+    "scifort_gumbel_r": "src/stats/gumbel_r.f90",
+    "scifort_halfcauchy": "src/stats/halfcauchy.f90",
+    "scifort_halfgennorm": "src/stats/halfgennorm.f90",
+    "scifort_halflogistic": "src/stats/halflogistic.f90",
+    "scifort_halfnorm": "src/stats/halfnorm.f90",
     "scifort_hypergeom": "src/stats/hypergeom.f90",
+    "scifort_hypsecant": "src/stats/hypsecant.f90",
     "scifort_incomplete_beta": "src/special/incomplete_beta.f90",
     "scifort_incomplete_gamma": "src/special/incomplete_gamma.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
+    "scifort_invgauss": "src/stats/invgauss.f90",
+    "scifort_invweibull": "src/stats/invweibull.f90",
     "scifort_invwishart": "src/stats/invwishart.f90",
+    "scifort_irwinhall": "src/stats/irwinhall.f90",
+    "scifort_jf_skew_t": "src/stats/jf_skew_t.f90",
+    "scifort_johnsonsb": "src/stats/johnsonsb.f90",
+    "scifort_johnsonsu": "src/stats/johnsonsu.f90",
+    "scifort_kappa3": "src/stats/kappa3.f90",
+    "scifort_kappa4": "src/stats/kappa4.f90",
     "scifort_kinds": "src/kinds.f90",
     "scifort_ksone": "src/stats/ksone.f90",
+    "scifort_kstwo": "src/stats/kstwo.f90",
+    "scifort_kstwobign": "src/stats/kstwobign.f90",
     "scifort_landau": "src/stats/landau.f90",
     "scifort_laplace": "src/stats/laplace.f90",
+    "scifort_laplace_asymmetric": "src/stats/laplace_asymmetric.f90",
+    "scifort_levy": "src/stats/levy.f90",
+    "scifort_levy_l": "src/stats/levy_l.f90",
+    "scifort_levy_stable": "src/stats/levy_stable.f90",
+    "scifort_likelihood": "src/likelihood.f90",
     "scifort_linalg": "src/linalg.f90",
     "scifort_log_gamma": "src/special/log_gamma.f90",
+    "scifort_loggamma": "src/stats/loggamma.f90",
     "scifort_logistic": "src/stats/logistic.f90",
+    "scifort_loglaplace": "src/stats/loglaplace.f90",
     "scifort_lognormal": "src/stats/lognormal.f90",
     "scifort_logrank_bridge": "src/c_api/logrank_bridge.f90",
+    "scifort_logser": "src/stats/logser.f90",
+    "scifort_loguniform": "src/stats/loguniform.f90",
+    "scifort_lomax": "src/stats/lomax.f90",
     "scifort_math": "src/math.f90",
     "scifort_matrix_distribution_helpers": "src/stats/matrix_distribution_helpers.f90",
     "scifort_matrix_normal": "src/stats/matrix_normal.f90",
     "scifort_matrix_t": "src/stats/matrix_t.f90",
+    "scifort_maxwell": "src/stats/maxwell.f90",
+    "scifort_mielke": "src/stats/mielke.f90",
+    "scifort_moyal": "src/stats/moyal.f90",
     "scifort_multinomial": "src/stats/multinomial.f90",
     "scifort_multivariate_hypergeom": "src/stats/multivariate_hypergeom.f90",
     "scifort_multivariate_integration": "src/stats/multivariate_integration.f90",
     "scifort_multivariate_normal": "src/stats/multivariate_normal.f90",
     "scifort_multivariate_t": "src/stats/multivariate_t.f90",
+    "scifort_nakagami": "src/stats/nakagami.f90",
+    "scifort_ncf": "src/stats/ncf.f90",
+    "scifort_nchypergeom_fisher": "src/stats/nchypergeom_fisher.f90",
+    "scifort_nchypergeom_wallenius": "src/stats/nchypergeom_wallenius.f90",
+    "scifort_nct": "src/stats/nct.f90",
+    "scifort_ncx2": "src/stats/ncx2.f90",
+    "scifort_negative_binomial": "src/stats/negative_binomial.f90",
+    "scifort_nhypergeom": "src/stats/nhypergeom.f90",
     "scifort_normal": "src/stats/normal.f90",
     "scifort_normal_inverse_gamma": "src/stats/normal_inverse_gamma.f90",
+    "scifort_norminvgauss": "src/stats/norminvgauss.f90",
     "scifort_ortho_group": "src/stats/ortho_group.f90",
     "scifort_orthogonal_roots": "src/special/orthogonal_roots.f90",
+    "scifort_owens_t": "src/special/owens_t.f90",
+    "scifort_pareto": "src/stats/pareto.f90",
+    "scifort_pearson3": "src/stats/pearson3.f90",
+    "scifort_planck": "src/stats/planck.f90",
+    "scifort_poisson": "src/stats/poisson.f90",
     "scifort_poisson_binom": "src/stats/poisson_binom.f90",
+    "scifort_powerlaw": "src/stats/powerlaw.f90",
+    "scifort_powerlognorm": "src/stats/powerlognorm.f90",
+    "scifort_powernorm": "src/stats/powernorm.f90",
+    "scifort_randint": "src/stats/randint.f90",
     "scifort_random": "src/random.f90",
     "scifort_random_correlation": "src/stats/random_correlation.f90",
     "scifort_random_matrix_helpers": "src/stats/random_matrix_helpers.f90",
     "scifort_random_table": "src/stats/random_table.f90",
+    "scifort_rayleigh": "src/stats/rayleigh.f90",
+    "scifort_rdist": "src/stats/rdist.f90",
+    "scifort_recipinvgauss": "src/stats/recipinvgauss.f90",
     "scifort_rel_breitwigner": "src/stats/rel_breitwigner.f90",
+    "scifort_rice": "src/stats/rice.f90",
     "scifort_rng_c_bridge": "src/c_api/rng_bridge.f90",
+    "scifort_semicircular": "src/stats/semicircular.f90",
+    "scifort_skellam": "src/stats/skellam.f90",
+    "scifort_skewcauchy": "src/stats/skewcauchy.f90",
+    "scifort_skewnorm": "src/stats/skewnorm.f90",
     "scifort_special_elementary": "src/special/elementary.f90",
     "scifort_special_ortho_group": "src/stats/special_ortho_group.f90",
     "scifort_student_t": "src/stats/student_t.f90",
+    "scifort_studentized_range": "src/stats/studentized_range.f90",
+    "scifort_trapezoid": "src/stats/trapezoid.f90",
+    "scifort_triang": "src/stats/triang.f90",
+    "scifort_truncexpon": "src/stats/truncexpon.f90",
+    "scifort_truncnorm": "src/stats/truncnorm.f90",
+    "scifort_truncpareto": "src/stats/truncpareto.f90",
+    "scifort_truncweibull_min": "src/stats/truncweibull_min.f90",
+    "scifort_tukeylambda": "src/stats/tukeylambda.f90",
+    "scifort_uniform": "src/stats/uniform.f90",
     "scifort_uniform_direction": "src/stats/uniform_direction.f90",
     "scifort_unitary_group": "src/stats/unitary_group.f90",
     "scifort_vonmises": "src/stats/vonmises.f90",
     "scifort_vonmises_fisher": "src/stats/vonmises_fisher.f90",
+    "scifort_vonmises_line": "src/stats/vonmises_line.f90",
+    "scifort_wald": "src/stats/wald.f90",
     "scifort_weibull": "src/stats/weibull.f90",
-    "scifort_wishart": "src/stats/wishart.f90"
+    "scifort_weibull_max": "src/stats/weibull_max.f90",
+    "scifort_wishart": "src/stats/wishart.f90",
+    "scifort_wrapcauchy": "src/stats/wrapcauchy.f90",
+    "scifort_yulesimon": "src/stats/yulesimon.f90",
+    "scifort_zeta": "src/special/zeta.f90",
+    "scifort_zipf": "src/stats/zipf.f90",
+    "scifort_zipfian": "src/stats/zipfian.f90"
   },
   "pipeline_config": "bindings/cabi_config/pipeline.json",
   "schema_version": 1,
@@ -776,6 +1618,7 @@
     "bindings/python/native/weibull_compat.f90": "5566c9bb3eccfae4f8479959d59365a080731701d1988724a1a972c658b29819",
     "src/c_api/censored_bridge.f90": "ee6ed42e5d7f0124a2732ff399f6098cb7eaca52adb6dabf375e4b6d6c8baf73",
     "src/c_api/ecdf_bridge.f90": "c25caf091f0ecc365243aa873a84d9f49756b557852941ad6c93f9a76b52e776",
+    "src/c_api/fit_bridge.f90": "45ac6feddb7f0ced98defd3c2567877418cf22264b1dad27be9a9dea0f830b4c",
     "src/c_api/gaussian_kde_bridge.f90": "f1649edbafd3f5b327210d46a371c0f6c7e329348dfb0080fc78983fc8edda5e",
     "src/c_api/generated/beta_generated.f90": "97750d6e13b3c1736c987da5ad75b007485b7200f3a260d5ce28d23565b94315",
     "src/c_api/generated/cauchy_generated.f90": "6ac0881184b88fbcdb58ebea8b74282f35bfeeca72d7beeaee82794bc94e5f45",
@@ -785,6 +1628,7 @@
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
     "src/c_api/generated/ecdf_generated.f90": "74640f1c7fcc68aa52ce2a92aba5a0f6518907705dbe8d585c858c96ea8a9702",
     "src/c_api/generated/exponential_generated.f90": "099dd394d78654ea1c8c062a3d045a545e91092a28dd7d7fd485220fb2b7763e",
+    "src/c_api/generated/fit_generated.f90": "fba9e9b2569d9a7c8abbdd559bbec7462fc7b656c597ef2c9991aaf9baf75d3d",
     "src/c_api/generated/gamma_generated.f90": "747fc30a93f32ace72240a720c60bef4c3a5c18d7c167d41de144dae7c521d52",
     "src/c_api/generated/gaussian_kde_generated.f90": "c8b32b1a309be7a895a74e129e2c0e63102beaa2ad0174973309b411b9df359f",
     "src/c_api/generated/invwishart_generated.f90": "af232dee6e64bf8e2e6a47b1039ed6813da70c9a70db657f6aa8a130ddbb252e",
@@ -819,62 +1663,178 @@
     "src/confidence_interval.f90": "35da7dfcdb59005317593108def91081c23e875ed35cd3e8f6a145bc8d2fa0f2",
     "src/constants.f90": "c49598c1f413384af26a4468b2ff442a68d5f015a983c404bd3150e6cdde874e",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
+    "src/fit.f90": "a42a31039630c45733152fc898e4a9ee2d48f30fb350c116302fc2089067d3a4",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
+    "src/likelihood.f90": "141b05a90bd737044fc6f64cc4600759481fb7b7ebf4f89505a2309ea08ffdd1",
     "src/linalg.f90": "b149cf757f3620cce4fcb2e8ecdbd705184534d0d81ed5ab908d464cd09d6788",
     "src/math.f90": "1dfdd6e012e1c6e7ad63e6744b0b57b8beee8700d2a2e51f0e8eb89caf8185db",
     "src/random.f90": "47d6780213372febbbaabea82cf8acb52acb5425e9eced867f4750a8d6a3d098",
     "src/special/bessel_i.f90": "f0aa031e16f412e7744dcfe5e4c4b8057b9ad458fe88af11e6ccb31f1b753fea",
     "src/special/bessel_k.f90": "b03ec89063b912c46e2d0899d79f10eb0375b81cc978ffb2808fc82798d0a53d",
+    "src/special/complex_zeta.f90": "69796e872b78de7a593e4558a1b3b3b5da09832af7fa536e5c4300b24ba13a5e",
     "src/special/digamma.f90": "dd412031581245e621853d5ef8cb8347c28364fc4a8aa0c6735546b30aaca1aa",
     "src/special/elementary.f90": "6602603d453eca7cbe570ccc9747d1474dda4022520ba5317c9e4e47fb2d383d",
     "src/special/error_fresnel.f90": "204fedcb22148234e5a9a02cc5451299aebe06b9aa7ee184a61a1ac765cdb1e5",
     "src/special/exponential_integrals.f90": "b5e8ac3e7edde592781165bb0fc0cd4e52cc50be8cfa9b8aa6d06b479f2118d3",
+    "src/special/gamma_family.f90": "911428c3a9d68f2110aab4056eba1ce143e2b9d60edc958a9037169e9625ee22",
     "src/special/incomplete_beta.f90": "dd7bd608158f5ec852aea0c6282a00d6d8b363316f26c688f986324ea69312a6",
     "src/special/incomplete_gamma.f90": "a875fd5ea91ab4c560738d90e8c0f7e81da35fdf76719f378b26f87c063504c4",
     "src/special/log_gamma.f90": "6b8eef3378bc4fbad5cd20d89749d849b7367b222a61c416eb7a9605271937b8",
     "src/special/orthogonal_roots.f90": "963834ff6810298a8a86290c4addb9f7f3581155ef4b9af25268dfa32dd87014",
+    "src/special/owens_t.f90": "6a6cd18eb423e609c390823ac487c6d26248b10c23aa4fdd58a474b86d0212c2",
+    "src/special/zeta.f90": "e62c2ca522ec11ea5b1c4f4f9ea7a238249ee2398e249008c04c2457945dda12",
+    "src/stats/alpha.f90": "b1483d3a4b0b320e420cff1025895049bcddf6417e839467594a1deb8eafc7bb",
+    "src/stats/anglit.f90": "b9dc7e8b3806e335820dda9b5167e2ce93785682bc2b818dbe9e653adc7fc8ef",
+    "src/stats/arcsine.f90": "f9530b20202a93b41d2fb86631e78ed6c9804e4094a499e1c17f8bec94110a80",
+    "src/stats/argus.f90": "4b93d741279291cbb946a6bcb6ce7cb109fa71b44be587d7f36476379c283c98",
+    "src/stats/bernoulli.f90": "6f366c3ef9e313ac585cb4fba51ae69ddfcdc2762d64c71c1750bae5be4e2f2c",
     "src/stats/beta.f90": "9a80b597be81fb97ee03e888388fe0f36faf51c6ca8c9f7ab1e5b5260696f049",
+    "src/stats/betabinom.f90": "0454e17bedd7a98fcf83f70679f0e25a2fd99366d5d80785eecf8f72f51a3899",
+    "src/stats/betanbinom.f90": "debaace48f9977341c8c6e61abcbae81b28cf7be16045eecfbcb7c3e770d53bf",
+    "src/stats/betaprime.f90": "44105db293e6fe959b7a25f80eb0d5fa4c228a584080e260f9dc14ed4d57aa7e",
     "src/stats/binomial.f90": "a53ab15f1c61d297f0817b69491cb725577eb33ba5d705491bb5028bad551dc1",
+    "src/stats/boltzmann.f90": "48647f4500dd49af09f2f96725fee97c7b887e681269d850b7f731d31ea38d76",
+    "src/stats/bradford.f90": "42c15104432c623d8c702fe36eed732eee9ee1605d78279e227bcbf9c3eaccf6",
+    "src/stats/burr.f90": "237e35816a7c21a7071faf1f095653f614fdedc0acad6f873008762250efbe2b",
+    "src/stats/burr12.f90": "6a33b62b7565f4662a351a865c80687e42fff89d83a747e478d96d7509d12941",
     "src/stats/cauchy.f90": "7e81a0df65c90822656d49d68bdee6e3ec6f6fcdc930049be71ab4a0d70315b5",
+    "src/stats/chi.f90": "3ae029146219dd37bdca88ebad442eb846e44c2174ea15c06da3c2c35603c127",
     "src/stats/chi2.f90": "ef5df36747c813c99caa1b9a78bd38225ebf64618c0ae503b52416d5522152f8",
+    "src/stats/cosine.f90": "342befced9c67636ec4450427a90acd523f64305b12328aee83eade7a46a1c9b",
+    "src/stats/crystalball.f90": "79f98399986e27b477c416d5db95bb45ddbb316e16d7ff6031f9fb300f43c1bd",
+    "src/stats/dgamma.f90": "b8c805ceec79ad84db72d119e9276c6dbf224380136bcf1b74dc0abf2f2f7e64",
     "src/stats/dirichlet.f90": "79969ce80ce0427a9b5ef21ee14b4c6e582785e7b66aafe857834785b41a3862",
     "src/stats/dirichlet_multinomial.f90": "c5650f002d1b8d2c7bef8fb3e6d6e7d5a6539cbc2f5ebcbdcc5c982a976654bd",
+    "src/stats/dlaplace.f90": "2405bc56c42c52fd46faed8aebe6f278fc556da3244fcc335fc87a018a61e3c0",
+    "src/stats/dpareto_lognorm.f90": "100546e0f386450c2678ee9aacf6b2684396d683a845ddba0f67e4137ad3aca7",
+    "src/stats/dweibull.f90": "e842d8cf6bd07fc7bf67ae9deb28bdb970f17639caee412472da7c3c18688297",
+    "src/stats/erlang.f90": "d1efa14ed27254bab9482731823db41fcb5eb0bd1dbe1fa7d8d12e77302f7ea1",
     "src/stats/exponential.f90": "c785b69af2cd889f4eb6bddf741312eb9c9e8357ad7c321ff7d274891ec0c81c",
+    "src/stats/exponnorm.f90": "7b7bb79613559e38a659610db74c48723daa4f36fd5bf531b77220dcdbbbd411",
+    "src/stats/exponpow.f90": "ac7b5189196238c71f713fb8d34b35addebb1794ff22d91676b9aa366a6497ac",
+    "src/stats/exponweib.f90": "84e36ebfbf89d6a367e5778e84d0569cca73a36a37cbb46af9184c4ade026d6c",
+    "src/stats/f_distribution.f90": "a19215cf11f0c4c0ae220a501a518f8cb95552f4bda1658f24ca935e74fc8a47",
+    "src/stats/fatiguelife.f90": "b4080273094ce74522ce5acbe06bb1e69fc774be35c13c6de98c79fbba2ba919",
+    "src/stats/fisk.f90": "9df977b7095e94a67f76d17648d6a8bfb7da3a5255f3cc452abaf628937d7a1d",
+    "src/stats/foldcauchy.f90": "6452dcb09c5f4234382b8d7c92a4a2febae145f04ab34365a9528702a758b4e6",
+    "src/stats/foldnorm.f90": "56964bfa9722a697b1eef30f613eb2e799308b36e56734e9627777695b6e1a56",
     "src/stats/gamma.f90": "f62bfb0462f390c00d1c61367245468816521fc49d8c2c48f90a5f9d56b3c4ed",
     "src/stats/gausshyper.f90": "d1cbbd7f2d786efda5e57092b1ee2714f42cc5e70c1b5448878ff651f5ff0125",
     "src/stats/gaussian_kde.f90": "77cc123a7821e5f127e500c52f8cbdc073f35d332e4b97dfe26f6af64af24bf1",
+    "src/stats/genexpon.f90": "59a069a1d335a45f6f0173cec9514f28ea37183b1e6de56889d7834f9e2c5dee",
+    "src/stats/genextreme.f90": "b967c1a80204b63122064389be2d657a180d8bd4108d7585ef61bc4c3e7aa944",
+    "src/stats/gengamma.f90": "b67f2033962cf58c84e4baf4f92897dcbcce515457dbe426f6d3ed770d92bf5f",
+    "src/stats/genhalflogistic.f90": "a2e926859b911ade2e7dd6c6ece7eea6966d71c7cd68e6e6d7a71c2683a7c469",
+    "src/stats/genhyperbolic.f90": "7764313f4d5f55ca7cc79cd82dbfaf7a12c03acab07b26af99d21c6af5f32287",
+    "src/stats/geninvgauss.f90": "f402450b160174e6db5783635ee46819e56f252a72f06f79d572c233b13db7ce",
+    "src/stats/genlogistic.f90": "a63371a57b54493d32e60450867f80f8de59a3fcb80aef6c91db11733892375c",
+    "src/stats/gennorm.f90": "1f0e806ddb820ed113ba2fe2ded8513d6b7221f13453e1752eeddec4d62435ab",
+    "src/stats/genpareto.f90": "648c9d1951ba939c498916364208984be1f0eda4c557c4aa787472443b3cda26",
+    "src/stats/geometric.f90": "041c52f3a48779450f71ccaa9c0706848ebbb0fa820768edef57672b309ee03c",
+    "src/stats/gibrat.f90": "ad41c0ce6b0411d237259a5c2fd84b7e4b58cf77cd31a939fb5b260c71502daa",
+    "src/stats/gompertz.f90": "2f8f034aaf2c95e4983f29d958547b6b9050b80e871b17a84de4a79802b5b684",
+    "src/stats/gumbel_l.f90": "5a1a532d5b9495a5d906a0ff37d78af99bf1d13862ede279aa38f75b4f2cdc5f",
+    "src/stats/gumbel_r.f90": "abba5e6d5b5b3dfb5057810a7a48bced3f1c6435c35c649fc3c9ebcff2bdc341",
+    "src/stats/halfcauchy.f90": "35f9766ff8704946279e622301e5b16b16147e85db985c63bdb4f62188a23a08",
+    "src/stats/halfgennorm.f90": "a7e3672b7e2f4c27334239e400b97bc39586c7729043c90b4a99846df671de7b",
+    "src/stats/halflogistic.f90": "b721bb1f06a9b877ac7c9d5a2daab6253e984fe8303963ade73f4cd9bfa1ac36",
+    "src/stats/halfnorm.f90": "881698a88af045ecafe27a24f7738ec211064e48009baeb58071a0df1292f9a3",
     "src/stats/hypergeom.f90": "f1667ae722f1af2262936c5110e26f71cfb715868c861c92b6196b5a2a53740a",
+    "src/stats/hypsecant.f90": "fc5d991345184e78ef66c32ab972b6194562519737cd9549adaa824e38d3d6f7",
     "src/stats/invgamma.f90": "63b9e99ae6cf01e61a5ca538228f66184528b2a991fef70d9f5f07a1da05c945",
+    "src/stats/invgauss.f90": "08d75fbb68d0262026770384f92207d732feee50c29303f952276a71a1450e9e",
+    "src/stats/invweibull.f90": "79f3c8444d7ec419855cbca56cf28e5d120f52ee6c0337b184aeceadfc53ac2e",
     "src/stats/invwishart.f90": "6cc9c5eabe6e3bd457a4215ee5b9a9e5e180bee05dd762ef9db0ed830c0bcade",
+    "src/stats/irwinhall.f90": "0a872ca0564a54eeda881b079180bc617f92105138dce099b7f29ecdad01eee4",
+    "src/stats/jf_skew_t.f90": "5861799c1e76773769e5c632d0e5e90e9382724a560617c61a43d45443e22075",
+    "src/stats/johnsonsb.f90": "562d47dca63c5cedf4be9f55b22040046a310738c65743ce72d3a0f0668a3f5b",
+    "src/stats/johnsonsu.f90": "9aa0f7a9d3a1abcd3aab627f89053e2090e8cc17bc286b4535f0dc5fab762715",
+    "src/stats/kappa3.f90": "3853ccc188d679ea44bee5c01123c6a7b23788193fa1d581a70aafb7299561ef",
+    "src/stats/kappa4.f90": "c8fd59bb5762c0589e48c5782ed1807bd20394e7598d712b356dab531f60d543",
     "src/stats/ksone.f90": "cb59d312bb236debcdc3f2d34b2f89a9d351ba819888bf3cebbd3a1f56036ea9",
+    "src/stats/kstwo.f90": "c2088337486eddb927fee5132d9b6d87ab2bb9cb8fabeb492c804996bf6e882f",
+    "src/stats/kstwobign.f90": "b9929c84b59c570c41fce0d76408d2756ebb8edcb44f6ddbf25053cd9fb761ea",
     "src/stats/landau.f90": "87977d8443acbe3130f2c3f50539944f15a8fa6a57f366d266b2efd8a2f4b149",
     "src/stats/laplace.f90": "76bc6f447b5c484c6f67b2f420af84156f370863cfba2b258164f96f7bfd0b57",
+    "src/stats/laplace_asymmetric.f90": "9019da3e72d9e84080cce05d4c6210d62ec2642393add16e7aefe593f86f6852",
+    "src/stats/levy.f90": "7f9d5832572c1f528760889cbf39f5c7ce52261e1b9ec7cbffadf05bac338433",
+    "src/stats/levy_l.f90": "44468ce74bfa9c49dbfa275b911aca2343212d9634d0143118288350bd29f67d",
+    "src/stats/levy_stable.f90": "fd906e984c5cad3a069d8d2dde295ad855e1efbe01ddc5326a75adfdd4bb9f59",
+    "src/stats/loggamma.f90": "079c913f053f2980434b6e604e1f40e01193fc459c607c42c9e4f6ea09898c0e",
     "src/stats/logistic.f90": "ee5488b4d39aacd4a2e1b3f4d364836e234a13d412bf327585d96e01518795a5",
+    "src/stats/loglaplace.f90": "872a2a2ab867a2e17be3d950cff03585be14274ddb37836c9a821579dda3365b",
     "src/stats/lognormal.f90": "14ba6ae77569d7d4c0711cb9d66e73183d187407e3c06300c09a9488de8b9274",
+    "src/stats/logser.f90": "534569a80bd3d1da7fa601eda2afc0a2d08f5b14cd77ce5021e11e52a5433eda",
+    "src/stats/loguniform.f90": "7614ee56e1d2ee86580cfb8050d2fa77a0d8d3505504556d12e7c85bbddc8641",
+    "src/stats/lomax.f90": "ed842b22ec7362973914c82b1981630b3295dbe856b19e7689c13ed13be20303",
     "src/stats/matrix_distribution_helpers.f90": "1811a2fa5ad5b435c80aeb32de738a16a2ca6bef713010557c8fd10f89b58c41",
     "src/stats/matrix_normal.f90": "cbc76600ab5a94410e7b0ef14497b1a32f4ea1826a1e755b3e8a99ab397ed81c",
     "src/stats/matrix_t.f90": "5b358d8339e5f8711c806791602135060832074b8bdce35c9b4fb4f57cb55019",
+    "src/stats/maxwell.f90": "b78fcb5d7e08dd9f3667deb4ce5d9b372d0c4feeb191ddffcf055ce6fa9a9a6d",
+    "src/stats/mielke.f90": "e7cf3e327ee4c9b02f021c3d3532ef432e57326f65a6abcd01c1b9f61b457397",
+    "src/stats/moyal.f90": "fe4f71f8b634b4be0d59107469209981622342ffbdc842e91792c0998192e7ad",
     "src/stats/multinomial.f90": "c55c7c35b0c7f3b2e9c8796b5e74a3db6d3221b7eb3e53481059be1febca5731",
     "src/stats/multivariate_hypergeom.f90": "cc702417844ba7ce6b400d6a5106f7eb20b2aa428c1bba274e96981acd3c2e9e",
     "src/stats/multivariate_integration.f90": "ecdf7f093e4c8065c5a98a01b2eb1becef10b28a7c59307c5231c4e8cd753ad2",
     "src/stats/multivariate_normal.f90": "a2c7e9874bf81da8b722fc1597a3c854c00ea152962ad93e444044d7c45080b3",
     "src/stats/multivariate_t.f90": "d0eabd13f9a75a3efdb0a24e243dc6726140010755767c4c21d7d92f00b8ed34",
+    "src/stats/nakagami.f90": "7c9a348ea6e19ba75ca452152f9a333e39a7cb5c7d13b04f68f4c83f5ab0ae7e",
+    "src/stats/ncf.f90": "d1499ed23f92e039a997a39a51489611df2690973fc8636c98123610fd563f12",
+    "src/stats/nchypergeom_fisher.f90": "8dfec766fe141f6f3a367655904d045d02d2e2cde68b1b165a83f00d63fa9cfe",
+    "src/stats/nchypergeom_wallenius.f90": "7e022248bde1611170f69aaada7d925d8b3a581c60b071e17f5c80c0485f00e0",
+    "src/stats/nct.f90": "65ab0884b52c889b48cced13a1efb784c5d43850bf5a01a68dc94622ff93dba7",
+    "src/stats/ncx2.f90": "23f1b24d6451edd50aec73d314d59a29c71b231ef84faa483fcf7ad78019c90f",
+    "src/stats/negative_binomial.f90": "fa11d126e547ea515c68d50f491f4f12610504bed7c21c53d2a765e94a9190b0",
+    "src/stats/nhypergeom.f90": "8536027cf3249492c8c9918828820014db35c95943dfb2a0749a94fc5f0e6d97",
     "src/stats/normal.f90": "8174db2e18634aaee3852f68ac656623271fc75c27383201c8dcd5ba5c7bdcbb",
     "src/stats/normal_inverse_gamma.f90": "e0883e4b15a53547e459a6a3e84d82cdb702b33ab2fca8b66fef497d68aaa375",
+    "src/stats/norminvgauss.f90": "fd3ad799a82793d0e7885b1c2b41361068c6e9bb74de2752c72e650961471f33",
     "src/stats/ortho_group.f90": "9d12edbac1b213f64b2460e2d8c6bd5c5082d23ad47787cd2287ba04013f0e19",
+    "src/stats/pareto.f90": "90c0b19678221023bb8a07f7445a73d788aa1d86406481da5344ffb5f7874b70",
+    "src/stats/pearson3.f90": "0a5a06d58c4e532f13ec3f74d2067a7468138997a56a22b0fe357e72bcb5655e",
+    "src/stats/planck.f90": "57f39f28cf24ffeada428c4678fb971b9467a9bacada0b62c76d56a877fac2d6",
+    "src/stats/poisson.f90": "842e98e5ae9a17506a118a22e88a71f09f482bcf853fa9afad31828f7eb84150",
     "src/stats/poisson_binom.f90": "0872d1301897add8d98c8cfcb6cf64f4a77b7c92ed84b80b526e6f5fb7a50863",
+    "src/stats/powerlaw.f90": "da6f409a73e4568c83ff82a800e5a7e32b3462d40ae16ffb791e770b933e25ec",
+    "src/stats/powerlognorm.f90": "b10c078562bcaa4cee0d4f5054a092fd34cf1f696fb6ba32e694dfb0294dd333",
+    "src/stats/powernorm.f90": "8b050f81cafaa40a0046335a34fa35abe57e5221d6f2cac618c82c810c84118c",
+    "src/stats/randint.f90": "dd19b8eb3c22b74e024c73ffac5ce09064b05ea98d5493ad2ba13088f009ce42",
     "src/stats/random_correlation.f90": "8dc57eaaa5584c90b30dbf40f27fa3ae6c3dd6af393c80e11b730497820e59cd",
     "src/stats/random_matrix_helpers.f90": "2bf750dff51616605c1b1a616acd5615dce868e9ab75c636040ab9a6b40cc289",
     "src/stats/random_table.f90": "227c362afa5f59f5b8f0822ae174c9de639ab319910ca22812f5bb6a669778b3",
+    "src/stats/rayleigh.f90": "6361b5eb8ed1b3563c7b9f7ef09195744e98f7b9ef6dc4c3b5cf3825c5a0ea4a",
+    "src/stats/rdist.f90": "76b9cb914801afc45c3cc88d783b6f6e4513522a773ec7ad0e1246ee02b1bb46",
+    "src/stats/recipinvgauss.f90": "a6bd919a434b5b89bd8d2c98e4ce464725acd34f7ea962214ba7812af74de116",
     "src/stats/rel_breitwigner.f90": "71d0cf84c7d9900febdd425cfe3ec18a939e08cc4cd0bbb5659bd37301f92b0b",
+    "src/stats/rice.f90": "e0b936d42e16e33fc468ebc48f6f95633253797350b69e7d0f222557e4a7e725",
+    "src/stats/semicircular.f90": "11bf41a459f83e351eeb41e877d50e3ac19fc7b641a00f6707023f914c33cc8b",
+    "src/stats/skellam.f90": "b9cf82fbf500c9f0be56d6dccf8f309374947a37cb9321f5f9c57c97cf67ca92",
+    "src/stats/skewcauchy.f90": "9bd981ab17c66162d0c5fb5d7e6fa0eed782ae250e775e411a9329e1d36bd165",
+    "src/stats/skewnorm.f90": "73391c7b02a9be1e6633ff02b73ea13dee8282405fd5d5d60bbac3ec5dfe0f54",
     "src/stats/special_ortho_group.f90": "4b0979b9d8510c4a94b3f456c6a76e280db494f60b6ea1bf7aed69465da440ea",
     "src/stats/student_t.f90": "d7ae54d6af2fbe0492325cae5c07ee1a8d5ff4454e693df399ee7b82bca7735e",
+    "src/stats/studentized_range.f90": "c214e9f3d1543755da1c903328fa5ebe21fb46799e076056836c97bbdd9506d6",
+    "src/stats/trapezoid.f90": "42ed84be64edddc62b362ccc06f17fbf81cf781cf080c82a1f80e6ce6ab12e31",
+    "src/stats/triang.f90": "3f654149e1d0c7409bf6d3b399f348b504c194576c5711c1e8267393f2436f4d",
+    "src/stats/truncexpon.f90": "7fe63cefff7359e411ea7f8b8fb0a49bfd5e631cbf4feafd2e56d2db806d51f3",
+    "src/stats/truncnorm.f90": "d2d5560cf54b684dd954bb3fb7ed57a1106206e2a5ac13ec8a15d63062ca5db5",
+    "src/stats/truncpareto.f90": "204fec2388c0360cfc34b7307348566fa43a4dff4ebad0c8633a99143b7b793e",
+    "src/stats/truncweibull_min.f90": "6b953c8ccedebc162d1d0b68348dfa42468437a08e9831c88ee720c284cff952",
+    "src/stats/tukeylambda.f90": "448cfe5b3e2d2dc8f47498cb151135a1d0982d41629e46bf4fc5ae3aaf51e734",
+    "src/stats/uniform.f90": "79ab5e11292aafa5c989d01c45a4d21253669d3f162eebd369f0b0f1a18c243d",
     "src/stats/uniform_direction.f90": "52ad41d427f939417096a92c472962e9b6147b15223decd9548f119260712632",
     "src/stats/unitary_group.f90": "5f4addae0a062031d8ecb13f22697cdcbc47d83f1ffd95bebf958f645e76ad96",
     "src/stats/vonmises.f90": "1970915daef9774fd786a7cb7f9d879e39078786798a96f1f7a438430e94eea6",
     "src/stats/vonmises_fisher.f90": "b798be30f8772025e9bbea22255474cae9755f75d831a7be650216d07e793481",
+    "src/stats/vonmises_line.f90": "d80ebeef582c130e1613969b62fb27171c9dd90c2b3e787e433f52ba2b785609",
+    "src/stats/wald.f90": "707b0c22ab962ba307f0675853000908acb20095e0572b3fd363bccc9de80726",
     "src/stats/weibull.f90": "2a7f2cdbdcd1052bd62cf9875f27c8d708b982ebe475513318e7fe3589d55585",
-    "src/stats/wishart.f90": "06a6d3a5fee8ffd4aef455e64d0499e34d52522697f211769d9e1b512ae32b42"
+    "src/stats/weibull_max.f90": "77f2f966ffaa7f4614bcbfb80e7b61af9300379786b6759bdfd61746d135a84d",
+    "src/stats/wishart.f90": "06a6d3a5fee8ffd4aef455e64d0499e34d52522697f211769d9e1b512ae32b42",
+    "src/stats/wrapcauchy.f90": "1a393c1bf461863728b0f6ae98923a715b55a7d6222dc7c2074f77cea067e0dc",
+    "src/stats/yulesimon.f90": "e03d2d34361ea6ec2c85d07f1cdba5f1b1f47ae2a49bf19916c5a857f7fbab19",
+    "src/stats/zipf.f90": "d181d9e885997ef7add97151c63d6845301d0325deca2e71ce920de00e755a10",
+    "src/stats/zipfian.f90": "88c170591d77482257c1e291eb2cbe6f10aca19d335fbf8c85b241a952bdf686"
   },
   "sources": [
     "src/kinds.f90",
@@ -935,6 +1895,127 @@
     "src/c_api/ecdf_bridge.f90",
     "src/c_api/generated/ecdf_generated.f90",
     "src/c_api/generated/exponential_generated.f90",
+    "src/stats/alpha.f90",
+    "src/stats/anglit.f90",
+    "src/stats/arcsine.f90",
+    "src/stats/argus.f90",
+    "src/stats/bernoulli.f90",
+    "src/stats/betabinom.f90",
+    "src/stats/betanbinom.f90",
+    "src/stats/betaprime.f90",
+    "src/stats/boltzmann.f90",
+    "src/stats/bradford.f90",
+    "src/stats/burr.f90",
+    "src/stats/burr12.f90",
+    "src/stats/chi.f90",
+    "src/stats/cosine.f90",
+    "src/stats/crystalball.f90",
+    "src/stats/dgamma.f90",
+    "src/stats/dlaplace.f90",
+    "src/stats/dpareto_lognorm.f90",
+    "src/stats/dweibull.f90",
+    "src/stats/erlang.f90",
+    "src/stats/exponnorm.f90",
+    "src/stats/exponpow.f90",
+    "src/stats/exponweib.f90",
+    "src/stats/f_distribution.f90",
+    "src/stats/fatiguelife.f90",
+    "src/stats/fisk.f90",
+    "src/stats/foldcauchy.f90",
+    "src/stats/foldnorm.f90",
+    "src/stats/genexpon.f90",
+    "src/stats/genextreme.f90",
+    "src/stats/gengamma.f90",
+    "src/stats/genhalflogistic.f90",
+    "src/stats/genhyperbolic.f90",
+    "src/stats/geninvgauss.f90",
+    "src/stats/genlogistic.f90",
+    "src/stats/gennorm.f90",
+    "src/stats/genpareto.f90",
+    "src/stats/geometric.f90",
+    "src/stats/gibrat.f90",
+    "src/stats/gompertz.f90",
+    "src/stats/gumbel_l.f90",
+    "src/stats/gumbel_r.f90",
+    "src/stats/halfcauchy.f90",
+    "src/stats/halfgennorm.f90",
+    "src/stats/halflogistic.f90",
+    "src/stats/halfnorm.f90",
+    "src/stats/hypergeom.f90",
+    "src/stats/hypsecant.f90",
+    "src/stats/invgamma.f90",
+    "src/stats/invgauss.f90",
+    "src/stats/invweibull.f90",
+    "src/stats/irwinhall.f90",
+    "src/stats/jf_skew_t.f90",
+    "src/stats/johnsonsb.f90",
+    "src/stats/johnsonsu.f90",
+    "src/stats/kappa3.f90",
+    "src/stats/kappa4.f90",
+    "src/stats/kstwo.f90",
+    "src/stats/kstwobign.f90",
+    "src/stats/laplace_asymmetric.f90",
+    "src/stats/levy.f90",
+    "src/stats/levy_l.f90",
+    "src/stats/levy_stable.f90",
+    "src/stats/loggamma.f90",
+    "src/stats/loglaplace.f90",
+    "src/stats/logser.f90",
+    "src/stats/loguniform.f90",
+    "src/stats/lomax.f90",
+    "src/stats/maxwell.f90",
+    "src/stats/mielke.f90",
+    "src/stats/moyal.f90",
+    "src/stats/nakagami.f90",
+    "src/stats/ncf.f90",
+    "src/stats/nchypergeom_fisher.f90",
+    "src/stats/nchypergeom_wallenius.f90",
+    "src/stats/nct.f90",
+    "src/stats/ncx2.f90",
+    "src/stats/negative_binomial.f90",
+    "src/stats/nhypergeom.f90",
+    "src/stats/norminvgauss.f90",
+    "src/stats/pareto.f90",
+    "src/stats/pearson3.f90",
+    "src/stats/planck.f90",
+    "src/stats/poisson.f90",
+    "src/stats/poisson_binom.f90",
+    "src/stats/powerlaw.f90",
+    "src/stats/powerlognorm.f90",
+    "src/stats/powernorm.f90",
+    "src/stats/randint.f90",
+    "src/stats/rayleigh.f90",
+    "src/stats/rdist.f90",
+    "src/stats/recipinvgauss.f90",
+    "src/stats/rice.f90",
+    "src/stats/semicircular.f90",
+    "src/stats/skellam.f90",
+    "src/stats/skewcauchy.f90",
+    "src/special/owens_t.f90",
+    "src/stats/skewnorm.f90",
+    "src/stats/studentized_range.f90",
+    "src/stats/trapezoid.f90",
+    "src/stats/triang.f90",
+    "src/stats/truncexpon.f90",
+    "src/stats/truncnorm.f90",
+    "src/stats/truncpareto.f90",
+    "src/stats/truncweibull_min.f90",
+    "src/stats/tukeylambda.f90",
+    "src/stats/uniform.f90",
+    "src/stats/vonmises_line.f90",
+    "src/stats/wald.f90",
+    "src/stats/weibull_max.f90",
+    "src/stats/wrapcauchy.f90",
+    "src/stats/yulesimon.f90",
+    "src/special/gamma_family.f90",
+    "src/special/complex_zeta.f90",
+    "src/special/zeta.f90",
+    "src/stats/zipf.f90",
+    "src/stats/zipfian.f90",
+    "src/likelihood.f90",
+    "src/fit.f90",
+    "src/c_api/fit_bridge.f90",
+    "src/c_api/generated/fit_generated.f90",
     "src/c_api/generated/gamma_generated.f90",
     "src/stats/matrix_distribution_helpers.f90",
     "src/stats/multivariate_integration.f90",
@@ -958,20 +2039,17 @@
     "src/c_api/generated/matrix_t_generated.f90",
     "src/stats/multinomial.f90",
     "src/c_api/generated/multinomial_generated.f90",
-    "src/stats/hypergeom.f90",
     "src/stats/multivariate_hypergeom.f90",
     "src/c_api/generated/multivariate_hypergeom_generated.f90",
     "src/c_api/generated/multivariate_normal_generated.f90",
     "src/stats/multivariate_t.f90",
     "src/c_api/generated/multivariate_t_generated.f90",
     "src/c_api/generated/normal_generated.f90",
-    "src/stats/invgamma.f90",
     "src/stats/normal_inverse_gamma.f90",
     "src/c_api/generated/normal_inverse_gamma_generated.f90",
     "src/stats/random_matrix_helpers.f90",
     "src/stats/ortho_group.f90",
     "src/c_api/generated/ortho_group_generated.f90",
-    "src/stats/poisson_binom.f90",
     "src/c_api/generated/poisson_binom_generated.f90",
     "src/stats/random_correlation.f90",
     "src/c_api/generated/random_correlation_generated.f90",

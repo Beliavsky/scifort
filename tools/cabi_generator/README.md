@@ -1101,3 +1101,13 @@ policies support two to four ordered scalar shapes and the same five vectors;
 no generator/runtime extension is needed. Native empty-data validation retains
 coupled bounds, finite-support guards and specialist parameter subsets.
 See [multi-shape limits](../../docs/censored_shapes.md#multi-shape-batch-limits).
+The reviewed bounded-fit bridge adds ordinary and censored fits for twenty
+families (40 entry points). It flattens native allocatable parameter results and
+logical success flags into caller-owned vectors and integer/real scalar outputs.
+The generator's existing dimensions, integer outputs and status policies handle
+these adapters without a parser/runtime extension. Adapter status is distinct
+from optimizer status; see [fitting contracts](../../docs/fit_shapes.md).
+
+Fitting adapters call the native public overloaded fit names. Censored-specific
+implementations remain private and are selected through a `censored_data`
+argument. Importing their private specific names is not a supported native API.

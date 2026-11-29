@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 341,
+    "array_adapters": 381,
     "bulk": 88,
     "elementwise": 88,
-    "exports": 507,
-    "python": 429,
+    "exports": 547,
+    "python": 469,
     "scalar": 88
   },
   "procedures": [
@@ -1771,6 +1771,246 @@
       "python": "exponential.sf",
       "scalar": "scifort_exponential_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_beta_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_beta",
+      "python": "fit_bridge.beta"
+    },
+    {
+      "array_adapter": "scifort_beta_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_beta_censored",
+      "python": "fit_bridge.beta_censored"
+    },
+    {
+      "array_adapter": "scifort_betaprime_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_betaprime",
+      "python": "fit_bridge.betaprime"
+    },
+    {
+      "array_adapter": "scifort_betaprime_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_betaprime_censored",
+      "python": "fit_bridge.betaprime_censored"
+    },
+    {
+      "array_adapter": "scifort_burr_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_burr",
+      "python": "fit_bridge.burr"
+    },
+    {
+      "array_adapter": "scifort_burr12_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_burr12",
+      "python": "fit_bridge.burr12"
+    },
+    {
+      "array_adapter": "scifort_burr12_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_burr12_censored",
+      "python": "fit_bridge.burr12_censored"
+    },
+    {
+      "array_adapter": "scifort_burr_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_burr_censored",
+      "python": "fit_bridge.burr_censored"
+    },
+    {
+      "array_adapter": "scifort_cauchy_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_cauchy",
+      "python": "fit_bridge.cauchy"
+    },
+    {
+      "array_adapter": "scifort_cauchy_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_cauchy_censored",
+      "python": "fit_bridge.cauchy_censored"
+    },
+    {
+      "array_adapter": "scifort_exponential_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_exponential",
+      "python": "fit_bridge.exponential"
+    },
+    {
+      "array_adapter": "scifort_exponential_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_exponential_censored",
+      "python": "fit_bridge.exponential_censored"
+    },
+    {
+      "array_adapter": "scifort_gamma_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_gamma",
+      "python": "fit_bridge.gamma"
+    },
+    {
+      "array_adapter": "scifort_gamma_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_gamma_censored",
+      "python": "fit_bridge.gamma_censored"
+    },
+    {
+      "array_adapter": "scifort_gumbel_l_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_gumbel_l",
+      "python": "fit_bridge.gumbel_l"
+    },
+    {
+      "array_adapter": "scifort_gumbel_l_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_gumbel_l_censored",
+      "python": "fit_bridge.gumbel_l_censored"
+    },
+    {
+      "array_adapter": "scifort_gumbel_r_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_gumbel_r",
+      "python": "fit_bridge.gumbel_r"
+    },
+    {
+      "array_adapter": "scifort_gumbel_r_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_gumbel_r_censored",
+      "python": "fit_bridge.gumbel_r_censored"
+    },
+    {
+      "array_adapter": "scifort_halfcauchy_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_halfcauchy",
+      "python": "fit_bridge.halfcauchy"
+    },
+    {
+      "array_adapter": "scifort_halfcauchy_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_halfcauchy_censored",
+      "python": "fit_bridge.halfcauchy_censored"
+    },
+    {
+      "array_adapter": "scifort_halflogistic_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_halflogistic",
+      "python": "fit_bridge.halflogistic"
+    },
+    {
+      "array_adapter": "scifort_halflogistic_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_halflogistic_censored",
+      "python": "fit_bridge.halflogistic_censored"
+    },
+    {
+      "array_adapter": "scifort_halfnorm_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_halfnorm",
+      "python": "fit_bridge.halfnorm"
+    },
+    {
+      "array_adapter": "scifort_halfnorm_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_halfnorm_censored",
+      "python": "fit_bridge.halfnorm_censored"
+    },
+    {
+      "array_adapter": "scifort_invgamma_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_invgamma",
+      "python": "fit_bridge.invgamma"
+    },
+    {
+      "array_adapter": "scifort_invgamma_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_invgamma_censored",
+      "python": "fit_bridge.invgamma_censored"
+    },
+    {
+      "array_adapter": "scifort_laplace_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_laplace",
+      "python": "fit_bridge.laplace"
+    },
+    {
+      "array_adapter": "scifort_laplace_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_laplace_censored",
+      "python": "fit_bridge.laplace_censored"
+    },
+    {
+      "array_adapter": "scifort_logistic_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_logistic",
+      "python": "fit_bridge.logistic"
+    },
+    {
+      "array_adapter": "scifort_logistic_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_logistic_censored",
+      "python": "fit_bridge.logistic_censored"
+    },
+    {
+      "array_adapter": "scifort_lognormal_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_lognormal",
+      "python": "fit_bridge.lognormal"
+    },
+    {
+      "array_adapter": "scifort_lognormal_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_lognormal_censored",
+      "python": "fit_bridge.lognormal_censored"
+    },
+    {
+      "array_adapter": "scifort_normal_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_normal",
+      "python": "fit_bridge.normal"
+    },
+    {
+      "array_adapter": "scifort_normal_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_normal_censored",
+      "python": "fit_bridge.normal_censored"
+    },
+    {
+      "array_adapter": "scifort_rayleigh_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_rayleigh",
+      "python": "fit_bridge.rayleigh"
+    },
+    {
+      "array_adapter": "scifort_rayleigh_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_rayleigh_censored",
+      "python": "fit_bridge.rayleigh_censored"
+    },
+    {
+      "array_adapter": "scifort_uniform_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_uniform",
+      "python": "fit_bridge.uniform"
+    },
+    {
+      "array_adapter": "scifort_uniform_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_uniform_censored",
+      "python": "fit_bridge.uniform_censored"
+    },
+    {
+      "array_adapter": "scifort_weibull_fit_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_weibull",
+      "python": "fit_bridge.weibull"
+    },
+    {
+      "array_adapter": "scifort_weibull_fit_censored_f64",
+      "module": "scifort_fit_bridge",
+      "procedure": "fit_weibull_censored",
+      "python": "fit_bridge.weibull_censored"
     },
     {
       "bulk": "scifort_gamma_cdf_vec_f64",

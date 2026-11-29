@@ -1,0 +1,144 @@
+# Bounded fitting interfaces and array contracts
+
+The C/Python fitting interface exposes 20 native families with ordinary and
+censored methods: 40 entry points. It calls the existing deterministic bounded
+optimizer in [fit.f90](../src/fit.f90), through its public overloaded fit names.
+The censored specifics remain private. No optimizer, stopping rule, likelihood,
+or native public name is changed. This is SciFort's bounded fitting contract;
+SciPy's choice of optimizer and its unrestricted `fit` conventions are not
+implied by the interface.
+
+## Families and parameter order
+
+Each bound, starting guess and returned parameter vector uses this order.
+Equality of lower and upper bounds fixes that parameter.
+
+| Families | Count | Parameter order |
+| --- | ---: | --- |
+| `normal` | 2 | mean (`loc`), standard deviation (`scale`) |
+| `exponential`, `logistic`, `laplace`, `cauchy`, `rayleigh`, `halfnorm`, `halfcauchy`, `halflogistic`, `gumbel_r`, `gumbel_l`, `uniform` | 2 | `loc, scale` |
+| `weibull` | 3 | `c, loc, scale` |
+| `lognormal` | 3 | `s, loc, scale` |
+| `gamma`, `invgamma` | 3 | `a, loc, scale` |
+| `beta`, `betaprime` | 4 | `a, b, loc, scale` |
+| `burr`, `burr12` | 4 | `c, d, loc, scale` |
+
+Parameterizations and supports are those of the native likelihoods. For example,
+gamma scale is its inverse rate, lognormal scale is `exp(mean(log(x-loc)))`, and
+beta/uniform scale is support width. See [censored likelihood contracts](censored_shapes.md).
+
+Bounds must be finite and ordered componentwise. A supplied guess must be finite;
+the native optimizer clips it to the bounds. When absent, the native optimizer
+uses its existing midpoint rule. A caller should choose representable bounds
+and starting values: the wrapper does not replace native midpoint, step-size or
+likelihood arithmetic for extreme finite bounds. Positive scale and valid shape
+domains are enforced by the native family objective. A box containing no finite
+objective returns native status 3 rather than a fabricated estimate.
+
+Existing restrictions on **censored** fits remain:
+
+- Lognormal and gamma require fixed location. Exact observations at the fixed
+  lower endpoint are rejected by the censored gamma routine.
+- Beta requires fixed location and width, a finite upper support edge, and no
+  exact observations at either endpoint. Equal finite interval endpoints count
+  as exact observations for this restriction.
+- Other family-specific numerical limitations remain those of their native
+  likelihood. Bounds do not expand the supported numerical domains.
+
+## Array contracts
+
+| Path | Required arrays and relationships |
+| --- | --- |
+| Ordinary bridge | `data(n)`; `lower(np)`, `upper(np)`, `guess(np)`, `params(np)` |
+| Censored bridge | `uncensored(nu)`, `left(nl)`, `right(nr)`, `interval_lower(ni)`, `interval_upper(ni)`; the same four parameter vectors `(np)` |
+| Native ordinary family procedures | `data(n_obs)`; explicit-shape bounds/guess of the family count in the table |
+| Shared native `bounded_fit` | `n_params=size(lower)>=1`; `upper`, optional `guess`, and `integral` all `(n_params)`; `data(n_obs)` may be empty when censored data is supplied |
+| Native `evaluate_family` | `params(n_params)` in the selected family's canonical order; `data(n_obs)` ignored when censored data is supplied |
+| Native `project_point` | `n_params=size(point)`; `point`, `lower`, `upper`, `integral` all `(n_params)`; empty vectors give an empty projection |
+| Private result copier | `params(np)` must match the native allocated parameter result exactly |
+
+The generated C adapters use explicit lengths and explicit-shape interoperable
+arrays. See the [generated contracts](fit_bridge_shapes.md),
+[bridge](../src/c_api/fit_bridge.f90), and [C header](../include/scifort_generated_fit.h).
+The family count must equal `np`, not merely fit inside a larger buffer.
+The native ordinary API's empty-data behavior is unchanged; these foreign
+adapters deliberately require at least one observation for fitting.
+
+All input/output buffers must be valid and disjoint, including a valid address
+for zero-length groups. No null-pointer checks are provided. Parameter outputs
+are caller-owned and no memory, derived type, logical value or descriptor crosses
+the C ABI. Nothing is retained after the call. The Python facade accepts
+read-only, strided and aliased inputs and supplies disjoint C buffers.
+
+Ordinary observations and exact/left/right censored observations must be finite.
+The bridge rejects empty samples. Censored group lengths are independent and may
+be zero; their total must be nonzero and fit a native default integer. Intervals
+must be ordered and have no NaNs. Equal finite endpoints represent exact data;
+one infinite endpoint represents one-sided censoring. Two infinite endpoints
+are invalid. Data outside a family's support can produce no finite objective.
+
+The C boundary takes `has_guess` as integer 0 or 1. A guess vector of length `np`
+is always required; it is ignored, including its values, when `has_guess=0`.
+`max_iter` and `tolerance` are passed to the native optimizer. The Python defaults
+are 1000 sweeps and `sqrt(epsilon(binary64))`, respectively. Invalid iteration
+limits or tolerances retain native invalid-input status.
+
+## Results and errors
+
+Adapter `status` is independent of native `fit_status`:
+
+| Adapter status | Meaning |
+| ---: | --- |
+| 0 | A native fit result was copied, including unsuccessful optimization |
+| 1 | Invalid count, array relationship or family parameter count |
+| 2 | Invalid/empty observations or an invalid guess-presence flag |
+| 3 | Internal native result missing or not sized as expected |
+
+The generated wrapper rejects negative observation counts or `np<1` before
+calling Fortran bridge code; it sets only adapter status 1, preserving the other
+output buffers. Once the bridge is entered, it initializes parameter/objective
+outputs to NaNs, counters and success to zero, and native status to 2. Native
+results then replace those initial values. On adapter status 3 the available
+native scalar diagnostics are retained, while parameters remain NaN.
+
+| Native fit status | Meaning |
+| ---: | --- |
+| 0 | Success |
+| 1 | Iteration limit; returned candidate and diagnostics remain available |
+| 2 | Invalid bounds, guess, controls or family-specific fit restrictions |
+| 3 | No finite objective |
+| 4 | No finite MLE, when identified by the native routine |
+
+Outputs are `params`, `nllf`, `iterations`, `evaluations`, `fit_status`, and integer
+`success` (0 or 1). The wrapper copies native counters, statuses, NaNs and
+infinities without reinterpreting convergence. The native success flag is not a
+claim of global optimality or an uncertainty estimate.
+
+## Python use
+
+```python
+from scifort import Scifort
+
+api = Scifort(library_path)
+ordinary = api.fit.normal([0.2, 0.4, 0.7, 0.9],
+                          lower=[-1.0, 0.01], upper=[2.0, 2.0])
+censored = api.fit.exponential_censored([0.2, 0.4, 0.7], right=[1.0],
+                                        lower=[0.0, 0.01], upper=[0.0, 3.0])
+print(ordinary.params, ordinary.success, censored.status)
+```
+
+Every listed family has `api.fit.<family>` and `api.fit.<family>_censored`.
+Censored methods accept optional `uncensored`, `left`, `right`, and
+`interval(ni,2)` groups. Each method requires keyword vectors `lower` and `upper`;
+`guess`, `max_iter`, and `tolerance` are optional. Omitted groups are empty.
+
+The returned `FitResult` contains an independent writable NumPy `params` array,
+`nllf`, `iterations`, `evaluations`, native integer `status`, and Boolean
+`success`. Adapter failures and native invalid input (status 2) raise `ValueError`;
+numeric type errors may raise `TypeError`. Native statuses 1, 3 and 4 return a
+result so callers can inspect failure diagnostics.
+
+The low-level `api.fit_bridge` group returns `ArrayResult`: its `status` is the
+adapter code and `outputs['fit_status']` is the native code. Its optional
+`out={'params': buffer}` supplies the parameter output buffer directly. Python
+high-level results do not share input storage and do not require cleanup.
