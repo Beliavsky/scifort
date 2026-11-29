@@ -1,0 +1,3976 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/continuous_likelihood_bridge.f90",
+  "module": "scifort_continuous_likelihood_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_continuous_likelihood",
+  "header_guard": "SCIFORT_GENERATED_CONTINUOUS_LIKELIHOOD_H",
+  "functions": {},
+  "subroutines": {
+    "likelihood_normal_loglikelihood": {
+      "symbol": "scifort_normal_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native normal log likelihood."
+    },
+    "likelihood_normal_nnlf": {
+      "symbol": "scifort_normal_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native normal negative log likelihood."
+    },
+    "likelihood_exponential_loglikelihood": {
+      "symbol": "scifort_exponential_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponential log likelihood."
+    },
+    "likelihood_exponential_nnlf": {
+      "symbol": "scifort_exponential_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponential negative log likelihood."
+    },
+    "likelihood_logistic_loglikelihood": {
+      "symbol": "scifort_logistic_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native logistic log likelihood."
+    },
+    "likelihood_logistic_nnlf": {
+      "symbol": "scifort_logistic_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native logistic negative log likelihood."
+    },
+    "likelihood_laplace_loglikelihood": {
+      "symbol": "scifort_laplace_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native laplace log likelihood."
+    },
+    "likelihood_laplace_nnlf": {
+      "symbol": "scifort_laplace_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native laplace negative log likelihood."
+    },
+    "likelihood_cauchy_loglikelihood": {
+      "symbol": "scifort_cauchy_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native cauchy log likelihood."
+    },
+    "likelihood_cauchy_nnlf": {
+      "symbol": "scifort_cauchy_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native cauchy negative log likelihood."
+    },
+    "likelihood_rayleigh_loglikelihood": {
+      "symbol": "scifort_rayleigh_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rayleigh log likelihood."
+    },
+    "likelihood_rayleigh_nnlf": {
+      "symbol": "scifort_rayleigh_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rayleigh negative log likelihood."
+    },
+    "likelihood_halfnorm_loglikelihood": {
+      "symbol": "scifort_halfnorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfnorm log likelihood."
+    },
+    "likelihood_halfnorm_nnlf": {
+      "symbol": "scifort_halfnorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfnorm negative log likelihood."
+    },
+    "likelihood_halfcauchy_loglikelihood": {
+      "symbol": "scifort_halfcauchy_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfcauchy log likelihood."
+    },
+    "likelihood_halfcauchy_nnlf": {
+      "symbol": "scifort_halfcauchy_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfcauchy negative log likelihood."
+    },
+    "likelihood_halflogistic_loglikelihood": {
+      "symbol": "scifort_halflogistic_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halflogistic log likelihood."
+    },
+    "likelihood_halflogistic_nnlf": {
+      "symbol": "scifort_halflogistic_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halflogistic negative log likelihood."
+    },
+    "likelihood_gumbel_r_loglikelihood": {
+      "symbol": "scifort_gumbel_r_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_r log likelihood."
+    },
+    "likelihood_gumbel_r_nnlf": {
+      "symbol": "scifort_gumbel_r_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_r negative log likelihood."
+    },
+    "likelihood_gumbel_l_loglikelihood": {
+      "symbol": "scifort_gumbel_l_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_l log likelihood."
+    },
+    "likelihood_gumbel_l_nnlf": {
+      "symbol": "scifort_gumbel_l_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gumbel_l negative log likelihood."
+    },
+    "likelihood_uniform_loglikelihood": {
+      "symbol": "scifort_uniform_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native uniform log likelihood."
+    },
+    "likelihood_uniform_nnlf": {
+      "symbol": "scifort_uniform_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native uniform negative log likelihood."
+    },
+    "likelihood_weibull_loglikelihood": {
+      "symbol": "scifort_weibull_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native weibull log likelihood."
+    },
+    "likelihood_weibull_nnlf": {
+      "symbol": "scifort_weibull_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native weibull negative log likelihood."
+    },
+    "likelihood_lognormal_loglikelihood": {
+      "symbol": "scifort_lognormal_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native lognormal log likelihood."
+    },
+    "likelihood_lognormal_nnlf": {
+      "symbol": "scifort_lognormal_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native lognormal negative log likelihood."
+    },
+    "likelihood_gamma_loglikelihood": {
+      "symbol": "scifort_gamma_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gamma log likelihood."
+    },
+    "likelihood_gamma_nnlf": {
+      "symbol": "scifort_gamma_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gamma negative log likelihood."
+    },
+    "likelihood_beta_loglikelihood": {
+      "symbol": "scifort_beta_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native beta log likelihood."
+    },
+    "likelihood_beta_nnlf": {
+      "symbol": "scifort_beta_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native beta negative log likelihood."
+    },
+    "likelihood_invgamma_loglikelihood": {
+      "symbol": "scifort_invgamma_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native invgamma log likelihood."
+    },
+    "likelihood_invgamma_nnlf": {
+      "symbol": "scifort_invgamma_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native invgamma negative log likelihood."
+    },
+    "likelihood_betaprime_loglikelihood": {
+      "symbol": "scifort_betaprime_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native betaprime log likelihood."
+    },
+    "likelihood_betaprime_nnlf": {
+      "symbol": "scifort_betaprime_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native betaprime negative log likelihood."
+    },
+    "likelihood_burr_loglikelihood": {
+      "symbol": "scifort_burr_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native burr log likelihood."
+    },
+    "likelihood_burr_nnlf": {
+      "symbol": "scifort_burr_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native burr negative log likelihood."
+    },
+    "likelihood_burr12_loglikelihood": {
+      "symbol": "scifort_burr12_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native burr12 log likelihood."
+    },
+    "likelihood_burr12_nnlf": {
+      "symbol": "scifort_burr12_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native burr12 negative log likelihood."
+    },
+    "likelihood_chi2_loglikelihood": {
+      "symbol": "scifort_chi2_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native chi2 log likelihood."
+    },
+    "likelihood_chi2_nnlf": {
+      "symbol": "scifort_chi2_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native chi2 negative log likelihood."
+    },
+    "likelihood_t_loglikelihood": {
+      "symbol": "scifort_t_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native t log likelihood."
+    },
+    "likelihood_t_nnlf": {
+      "symbol": "scifort_t_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native t negative log likelihood."
+    },
+    "likelihood_pareto_loglikelihood": {
+      "symbol": "scifort_pareto_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native pareto log likelihood."
+    },
+    "likelihood_pareto_nnlf": {
+      "symbol": "scifort_pareto_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native pareto negative log likelihood."
+    },
+    "likelihood_f_loglikelihood": {
+      "symbol": "scifort_f_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native f log likelihood."
+    },
+    "likelihood_f_nnlf": {
+      "symbol": "scifort_f_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native f negative log likelihood."
+    },
+    "likelihood_powerlaw_loglikelihood": {
+      "symbol": "scifort_powerlaw_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native powerlaw log likelihood."
+    },
+    "likelihood_powerlaw_nnlf": {
+      "symbol": "scifort_powerlaw_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native powerlaw negative log likelihood."
+    },
+    "likelihood_triang_loglikelihood": {
+      "symbol": "scifort_triang_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native triang log likelihood."
+    },
+    "likelihood_triang_nnlf": {
+      "symbol": "scifort_triang_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native triang negative log likelihood."
+    },
+    "likelihood_genpareto_loglikelihood": {
+      "symbol": "scifort_genpareto_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genpareto log likelihood."
+    },
+    "likelihood_genpareto_nnlf": {
+      "symbol": "scifort_genpareto_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genpareto negative log likelihood."
+    },
+    "likelihood_arcsine_loglikelihood": {
+      "symbol": "scifort_arcsine_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native arcsine log likelihood."
+    },
+    "likelihood_arcsine_nnlf": {
+      "symbol": "scifort_arcsine_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native arcsine negative log likelihood."
+    },
+    "likelihood_lomax_loglikelihood": {
+      "symbol": "scifort_lomax_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native lomax log likelihood."
+    },
+    "likelihood_lomax_nnlf": {
+      "symbol": "scifort_lomax_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native lomax negative log likelihood."
+    },
+    "likelihood_chi_loglikelihood": {
+      "symbol": "scifort_chi_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native chi log likelihood."
+    },
+    "likelihood_chi_nnlf": {
+      "symbol": "scifort_chi_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native chi negative log likelihood."
+    },
+    "likelihood_maxwell_loglikelihood": {
+      "symbol": "scifort_maxwell_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native maxwell log likelihood."
+    },
+    "likelihood_maxwell_nnlf": {
+      "symbol": "scifort_maxwell_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native maxwell negative log likelihood."
+    },
+    "likelihood_cosine_loglikelihood": {
+      "symbol": "scifort_cosine_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native cosine log likelihood."
+    },
+    "likelihood_cosine_nnlf": {
+      "symbol": "scifort_cosine_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native cosine negative log likelihood."
+    },
+    "likelihood_semicircular_loglikelihood": {
+      "symbol": "scifort_semicircular_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native semicircular log likelihood."
+    },
+    "likelihood_semicircular_nnlf": {
+      "symbol": "scifort_semicircular_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native semicircular negative log likelihood."
+    },
+    "likelihood_anglit_loglikelihood": {
+      "symbol": "scifort_anglit_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native anglit log likelihood."
+    },
+    "likelihood_anglit_nnlf": {
+      "symbol": "scifort_anglit_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native anglit negative log likelihood."
+    },
+    "likelihood_moyal_loglikelihood": {
+      "symbol": "scifort_moyal_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native moyal log likelihood."
+    },
+    "likelihood_moyal_nnlf": {
+      "symbol": "scifort_moyal_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native moyal negative log likelihood."
+    },
+    "likelihood_hypsecant_loglikelihood": {
+      "symbol": "scifort_hypsecant_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native hypsecant log likelihood."
+    },
+    "likelihood_hypsecant_nnlf": {
+      "symbol": "scifort_hypsecant_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native hypsecant negative log likelihood."
+    },
+    "likelihood_invgauss_loglikelihood": {
+      "symbol": "scifort_invgauss_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native invgauss log likelihood."
+    },
+    "likelihood_invgauss_nnlf": {
+      "symbol": "scifort_invgauss_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native invgauss negative log likelihood."
+    },
+    "likelihood_levy_loglikelihood": {
+      "symbol": "scifort_levy_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy log likelihood."
+    },
+    "likelihood_levy_nnlf": {
+      "symbol": "scifort_levy_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy negative log likelihood."
+    },
+    "likelihood_loglaplace_loglikelihood": {
+      "symbol": "scifort_loglaplace_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native loglaplace log likelihood."
+    },
+    "likelihood_loglaplace_nnlf": {
+      "symbol": "scifort_loglaplace_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native loglaplace negative log likelihood."
+    },
+    "likelihood_bradford_loglikelihood": {
+      "symbol": "scifort_bradford_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native bradford log likelihood."
+    },
+    "likelihood_bradford_nnlf": {
+      "symbol": "scifort_bradford_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native bradford negative log likelihood."
+    },
+    "likelihood_truncexpon_loglikelihood": {
+      "symbol": "scifort_truncexpon_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncexpon log likelihood."
+    },
+    "likelihood_truncexpon_nnlf": {
+      "symbol": "scifort_truncexpon_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncexpon negative log likelihood."
+    },
+    "likelihood_fisk_loglikelihood": {
+      "symbol": "scifort_fisk_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native fisk log likelihood."
+    },
+    "likelihood_fisk_nnlf": {
+      "symbol": "scifort_fisk_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native fisk negative log likelihood."
+    },
+    "likelihood_dweibull_loglikelihood": {
+      "symbol": "scifort_dweibull_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native dweibull log likelihood."
+    },
+    "likelihood_dweibull_nnlf": {
+      "symbol": "scifort_dweibull_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native dweibull negative log likelihood."
+    },
+    "likelihood_alpha_loglikelihood": {
+      "symbol": "scifort_alpha_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native alpha log likelihood."
+    },
+    "likelihood_alpha_nnlf": {
+      "symbol": "scifort_alpha_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native alpha negative log likelihood."
+    },
+    "likelihood_fatiguelife_loglikelihood": {
+      "symbol": "scifort_fatiguelife_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native fatiguelife log likelihood."
+    },
+    "likelihood_fatiguelife_nnlf": {
+      "symbol": "scifort_fatiguelife_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native fatiguelife negative log likelihood."
+    },
+    "likelihood_genlogistic_loglikelihood": {
+      "symbol": "scifort_genlogistic_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genlogistic log likelihood."
+    },
+    "likelihood_genlogistic_nnlf": {
+      "symbol": "scifort_genlogistic_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genlogistic negative log likelihood."
+    },
+    "likelihood_gennorm_loglikelihood": {
+      "symbol": "scifort_gennorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gennorm log likelihood."
+    },
+    "likelihood_gennorm_nnlf": {
+      "symbol": "scifort_gennorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gennorm negative log likelihood."
+    },
+    "likelihood_nakagami_loglikelihood": {
+      "symbol": "scifort_nakagami_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native nakagami log likelihood."
+    },
+    "likelihood_nakagami_nnlf": {
+      "symbol": "scifort_nakagami_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native nakagami negative log likelihood."
+    },
+    "likelihood_powernorm_loglikelihood": {
+      "symbol": "scifort_powernorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native powernorm log likelihood."
+    },
+    "likelihood_powernorm_nnlf": {
+      "symbol": "scifort_powernorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native powernorm negative log likelihood."
+    },
+    "likelihood_loggamma_loglikelihood": {
+      "symbol": "scifort_loggamma_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native loggamma log likelihood."
+    },
+    "likelihood_loggamma_nnlf": {
+      "symbol": "scifort_loggamma_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native loggamma negative log likelihood."
+    },
+    "likelihood_wald_loglikelihood": {
+      "symbol": "scifort_wald_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wald log likelihood."
+    },
+    "likelihood_wald_nnlf": {
+      "symbol": "scifort_wald_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wald negative log likelihood."
+    },
+    "likelihood_gompertz_loglikelihood": {
+      "symbol": "scifort_gompertz_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gompertz log likelihood."
+    },
+    "likelihood_gompertz_nnlf": {
+      "symbol": "scifort_gompertz_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gompertz negative log likelihood."
+    },
+    "likelihood_invweibull_loglikelihood": {
+      "symbol": "scifort_invweibull_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native invweibull log likelihood."
+    },
+    "likelihood_invweibull_nnlf": {
+      "symbol": "scifort_invweibull_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native invweibull negative log likelihood."
+    },
+    "likelihood_genhalflogistic_loglikelihood": {
+      "symbol": "scifort_genhalflogistic_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genhalflogistic log likelihood."
+    },
+    "likelihood_genhalflogistic_nnlf": {
+      "symbol": "scifort_genhalflogistic_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genhalflogistic negative log likelihood."
+    },
+    "likelihood_exponpow_loglikelihood": {
+      "symbol": "scifort_exponpow_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponpow log likelihood."
+    },
+    "likelihood_exponpow_nnlf": {
+      "symbol": "scifort_exponpow_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponpow negative log likelihood."
+    },
+    "likelihood_exponweib_loglikelihood": {
+      "symbol": "scifort_exponweib_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponweib log likelihood."
+    },
+    "likelihood_exponweib_nnlf": {
+      "symbol": "scifort_exponweib_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponweib negative log likelihood."
+    },
+    "likelihood_powerlognorm_loglikelihood": {
+      "symbol": "scifort_powerlognorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native powerlognorm log likelihood."
+    },
+    "likelihood_powerlognorm_nnlf": {
+      "symbol": "scifort_powerlognorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native powerlognorm negative log likelihood."
+    },
+    "likelihood_levy_l_loglikelihood": {
+      "symbol": "scifort_levy_l_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy_l log likelihood."
+    },
+    "likelihood_levy_l_nnlf": {
+      "symbol": "scifort_levy_l_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy_l negative log likelihood."
+    },
+    "likelihood_weibull_max_loglikelihood": {
+      "symbol": "scifort_weibull_max_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native weibull_max log likelihood."
+    },
+    "likelihood_weibull_max_nnlf": {
+      "symbol": "scifort_weibull_max_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native weibull_max negative log likelihood."
+    },
+    "likelihood_rdist_loglikelihood": {
+      "symbol": "scifort_rdist_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rdist log likelihood."
+    },
+    "likelihood_rdist_nnlf": {
+      "symbol": "scifort_rdist_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rdist negative log likelihood."
+    },
+    "likelihood_skewcauchy_loglikelihood": {
+      "symbol": "scifort_skewcauchy_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native skewcauchy log likelihood."
+    },
+    "likelihood_skewcauchy_nnlf": {
+      "symbol": "scifort_skewcauchy_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native skewcauchy negative log likelihood."
+    },
+    "likelihood_dgamma_loglikelihood": {
+      "symbol": "scifort_dgamma_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native dgamma log likelihood."
+    },
+    "likelihood_dgamma_nnlf": {
+      "symbol": "scifort_dgamma_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native dgamma negative log likelihood."
+    },
+    "likelihood_laplace_asymmetric_loglikelihood": {
+      "symbol": "scifort_laplace_asymmetric_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native laplace_asymmetric log likelihood."
+    },
+    "likelihood_laplace_asymmetric_nnlf": {
+      "symbol": "scifort_laplace_asymmetric_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native laplace_asymmetric negative log likelihood."
+    },
+    "likelihood_truncnorm_loglikelihood": {
+      "symbol": "scifort_truncnorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncnorm log likelihood."
+    },
+    "likelihood_truncnorm_nnlf": {
+      "symbol": "scifort_truncnorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncnorm negative log likelihood."
+    },
+    "likelihood_loguniform_loglikelihood": {
+      "symbol": "scifort_loguniform_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native loguniform log likelihood."
+    },
+    "likelihood_loguniform_nnlf": {
+      "symbol": "scifort_loguniform_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native loguniform negative log likelihood."
+    },
+    "likelihood_foldnorm_loglikelihood": {
+      "symbol": "scifort_foldnorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native foldnorm log likelihood."
+    },
+    "likelihood_foldnorm_nnlf": {
+      "symbol": "scifort_foldnorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native foldnorm negative log likelihood."
+    },
+    "likelihood_foldcauchy_loglikelihood": {
+      "symbol": "scifort_foldcauchy_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native foldcauchy log likelihood."
+    },
+    "likelihood_foldcauchy_nnlf": {
+      "symbol": "scifort_foldcauchy_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native foldcauchy negative log likelihood."
+    },
+    "likelihood_recipinvgauss_loglikelihood": {
+      "symbol": "scifort_recipinvgauss_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native recipinvgauss log likelihood."
+    },
+    "likelihood_recipinvgauss_nnlf": {
+      "symbol": "scifort_recipinvgauss_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native recipinvgauss negative log likelihood."
+    },
+    "likelihood_truncpareto_loglikelihood": {
+      "symbol": "scifort_truncpareto_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncpareto log likelihood."
+    },
+    "likelihood_truncpareto_nnlf": {
+      "symbol": "scifort_truncpareto_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncpareto negative log likelihood."
+    },
+    "likelihood_exponnorm_loglikelihood": {
+      "symbol": "scifort_exponnorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponnorm log likelihood."
+    },
+    "likelihood_exponnorm_nnlf": {
+      "symbol": "scifort_exponnorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native exponnorm negative log likelihood."
+    },
+    "likelihood_johnsonsb_loglikelihood": {
+      "symbol": "scifort_johnsonsb_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native johnsonsb log likelihood."
+    },
+    "likelihood_johnsonsb_nnlf": {
+      "symbol": "scifort_johnsonsb_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native johnsonsb negative log likelihood."
+    },
+    "likelihood_johnsonsu_loglikelihood": {
+      "symbol": "scifort_johnsonsu_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native johnsonsu log likelihood."
+    },
+    "likelihood_johnsonsu_nnlf": {
+      "symbol": "scifort_johnsonsu_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native johnsonsu negative log likelihood."
+    },
+    "likelihood_trapezoid_loglikelihood": {
+      "symbol": "scifort_trapezoid_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native trapezoid log likelihood."
+    },
+    "likelihood_trapezoid_nnlf": {
+      "symbol": "scifort_trapezoid_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native trapezoid negative log likelihood."
+    },
+    "likelihood_mielke_loglikelihood": {
+      "symbol": "scifort_mielke_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native mielke log likelihood."
+    },
+    "likelihood_mielke_nnlf": {
+      "symbol": "scifort_mielke_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native mielke negative log likelihood."
+    },
+    "likelihood_gibrat_loglikelihood": {
+      "symbol": "scifort_gibrat_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gibrat log likelihood."
+    },
+    "likelihood_gibrat_nnlf": {
+      "symbol": "scifort_gibrat_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gibrat negative log likelihood."
+    },
+    "likelihood_wrapcauchy_loglikelihood": {
+      "symbol": "scifort_wrapcauchy_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wrapcauchy log likelihood."
+    },
+    "likelihood_wrapcauchy_nnlf": {
+      "symbol": "scifort_wrapcauchy_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wrapcauchy negative log likelihood."
+    },
+    "likelihood_genextreme_loglikelihood": {
+      "symbol": "scifort_genextreme_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genextreme log likelihood."
+    },
+    "likelihood_genextreme_nnlf": {
+      "symbol": "scifort_genextreme_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genextreme negative log likelihood."
+    },
+    "likelihood_kappa3_loglikelihood": {
+      "symbol": "scifort_kappa3_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kappa3 log likelihood."
+    },
+    "likelihood_kappa3_nnlf": {
+      "symbol": "scifort_kappa3_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kappa3 negative log likelihood."
+    },
+    "likelihood_kappa4_loglikelihood": {
+      "symbol": "scifort_kappa4_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kappa4 log likelihood."
+    },
+    "likelihood_kappa4_nnlf": {
+      "symbol": "scifort_kappa4_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kappa4 negative log likelihood."
+    },
+    "likelihood_truncweibull_min_loglikelihood": {
+      "symbol": "scifort_truncweibull_min_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncweibull_min log likelihood."
+    },
+    "likelihood_truncweibull_min_nnlf": {
+      "symbol": "scifort_truncweibull_min_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native truncweibull_min negative log likelihood."
+    },
+    "likelihood_gengamma_loglikelihood": {
+      "symbol": "scifort_gengamma_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gengamma log likelihood."
+    },
+    "likelihood_gengamma_nnlf": {
+      "symbol": "scifort_gengamma_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gengamma negative log likelihood."
+    },
+    "likelihood_halfgennorm_loglikelihood": {
+      "symbol": "scifort_halfgennorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfgennorm log likelihood."
+    },
+    "likelihood_halfgennorm_nnlf": {
+      "symbol": "scifort_halfgennorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native halfgennorm negative log likelihood."
+    },
+    "likelihood_argus_loglikelihood": {
+      "symbol": "scifort_argus_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native argus log likelihood."
+    },
+    "likelihood_argus_nnlf": {
+      "symbol": "scifort_argus_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native argus negative log likelihood."
+    },
+    "likelihood_erlang_loglikelihood": {
+      "symbol": "scifort_erlang_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native erlang log likelihood."
+    },
+    "likelihood_erlang_nnlf": {
+      "symbol": "scifort_erlang_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native erlang negative log likelihood."
+    },
+    "likelihood_crystalball_loglikelihood": {
+      "symbol": "scifort_crystalball_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native crystalball log likelihood."
+    },
+    "likelihood_crystalball_nnlf": {
+      "symbol": "scifort_crystalball_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native crystalball negative log likelihood."
+    },
+    "likelihood_jf_skew_t_loglikelihood": {
+      "symbol": "scifort_jf_skew_t_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native jf_skew_t log likelihood."
+    },
+    "likelihood_jf_skew_t_nnlf": {
+      "symbol": "scifort_jf_skew_t_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native jf_skew_t negative log likelihood."
+    },
+    "likelihood_pearson3_loglikelihood": {
+      "symbol": "scifort_pearson3_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native pearson3 log likelihood."
+    },
+    "likelihood_pearson3_nnlf": {
+      "symbol": "scifort_pearson3_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native pearson3 negative log likelihood."
+    },
+    "likelihood_rel_breitwigner_loglikelihood": {
+      "symbol": "scifort_rel_breitwigner_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rel_breitwigner log likelihood."
+    },
+    "likelihood_rel_breitwigner_nnlf": {
+      "symbol": "scifort_rel_breitwigner_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rel_breitwigner negative log likelihood."
+    },
+    "likelihood_genexpon_loglikelihood": {
+      "symbol": "scifort_genexpon_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genexpon log likelihood."
+    },
+    "likelihood_genexpon_nnlf": {
+      "symbol": "scifort_genexpon_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genexpon negative log likelihood."
+    },
+    "likelihood_skewnorm_loglikelihood": {
+      "symbol": "scifort_skewnorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native skewnorm log likelihood."
+    },
+    "likelihood_skewnorm_nnlf": {
+      "symbol": "scifort_skewnorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native skewnorm negative log likelihood."
+    },
+    "likelihood_tukeylambda_loglikelihood": {
+      "symbol": "scifort_tukeylambda_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native tukeylambda log likelihood."
+    },
+    "likelihood_tukeylambda_nnlf": {
+      "symbol": "scifort_tukeylambda_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native tukeylambda negative log likelihood."
+    },
+    "likelihood_rice_loglikelihood": {
+      "symbol": "scifort_rice_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rice log likelihood."
+    },
+    "likelihood_rice_nnlf": {
+      "symbol": "scifort_rice_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native rice negative log likelihood."
+    },
+    "likelihood_dpareto_lognorm_loglikelihood": {
+      "symbol": "scifort_dpareto_lognorm_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native dpareto_lognorm log likelihood."
+    },
+    "likelihood_dpareto_lognorm_nnlf": {
+      "symbol": "scifort_dpareto_lognorm_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native dpareto_lognorm negative log likelihood."
+    },
+    "likelihood_vonmises_loglikelihood": {
+      "symbol": "scifort_vonmises_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native vonmises log likelihood."
+    },
+    "likelihood_vonmises_nnlf": {
+      "symbol": "scifort_vonmises_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native vonmises negative log likelihood."
+    },
+    "likelihood_vonmises_line_loglikelihood": {
+      "symbol": "scifort_vonmises_line_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native vonmises_line log likelihood."
+    },
+    "likelihood_vonmises_line_nnlf": {
+      "symbol": "scifort_vonmises_line_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native vonmises_line negative log likelihood."
+    },
+    "likelihood_kstwobign_loglikelihood": {
+      "symbol": "scifort_kstwobign_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kstwobign log likelihood."
+    },
+    "likelihood_kstwobign_nnlf": {
+      "symbol": "scifort_kstwobign_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kstwobign negative log likelihood."
+    },
+    "likelihood_irwinhall_loglikelihood": {
+      "symbol": "scifort_irwinhall_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native irwinhall log likelihood."
+    },
+    "likelihood_irwinhall_nnlf": {
+      "symbol": "scifort_irwinhall_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native irwinhall negative log likelihood."
+    },
+    "likelihood_ksone_loglikelihood": {
+      "symbol": "scifort_ksone_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native ksone log likelihood."
+    },
+    "likelihood_ksone_nnlf": {
+      "symbol": "scifort_ksone_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native ksone negative log likelihood."
+    },
+    "likelihood_kstwo_loglikelihood": {
+      "symbol": "scifort_kstwo_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kstwo log likelihood."
+    },
+    "likelihood_kstwo_nnlf": {
+      "symbol": "scifort_kstwo_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native kstwo negative log likelihood."
+    },
+    "likelihood_levy_stable_loglikelihood": {
+      "symbol": "scifort_levy_stable_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy_stable log likelihood."
+    },
+    "likelihood_levy_stable_nnlf": {
+      "symbol": "scifort_levy_stable_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native levy_stable negative log likelihood."
+    },
+    "likelihood_studentized_range_loglikelihood": {
+      "symbol": "scifort_studentized_range_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native studentized_range log likelihood."
+    },
+    "likelihood_studentized_range_nnlf": {
+      "symbol": "scifort_studentized_range_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native studentized_range negative log likelihood."
+    },
+    "likelihood_ncx2_loglikelihood": {
+      "symbol": "scifort_ncx2_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native ncx2 log likelihood."
+    },
+    "likelihood_ncx2_nnlf": {
+      "symbol": "scifort_ncx2_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native ncx2 negative log likelihood."
+    },
+    "likelihood_ncf_loglikelihood": {
+      "symbol": "scifort_ncf_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native ncf log likelihood."
+    },
+    "likelihood_ncf_nnlf": {
+      "symbol": "scifort_ncf_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native ncf negative log likelihood."
+    },
+    "likelihood_geninvgauss_loglikelihood": {
+      "symbol": "scifort_geninvgauss_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native geninvgauss log likelihood."
+    },
+    "likelihood_geninvgauss_nnlf": {
+      "symbol": "scifort_geninvgauss_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native geninvgauss negative log likelihood."
+    },
+    "likelihood_norminvgauss_loglikelihood": {
+      "symbol": "scifort_norminvgauss_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native norminvgauss log likelihood."
+    },
+    "likelihood_norminvgauss_nnlf": {
+      "symbol": "scifort_norminvgauss_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native norminvgauss negative log likelihood."
+    },
+    "likelihood_genhyperbolic_loglikelihood": {
+      "symbol": "scifort_genhyperbolic_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genhyperbolic log likelihood."
+    },
+    "likelihood_genhyperbolic_nnlf": {
+      "symbol": "scifort_genhyperbolic_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native genhyperbolic negative log likelihood."
+    },
+    "likelihood_nct_loglikelihood": {
+      "symbol": "scifort_nct_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native nct log likelihood."
+    },
+    "likelihood_nct_nnlf": {
+      "symbol": "scifort_nct_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native nct negative log likelihood."
+    },
+    "likelihood_gausshyper_loglikelihood": {
+      "symbol": "scifort_gausshyper_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gausshyper log likelihood."
+    },
+    "likelihood_gausshyper_nnlf": {
+      "symbol": "scifort_gausshyper_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native gausshyper negative log likelihood."
+    },
+    "likelihood_landau_loglikelihood": {
+      "symbol": "scifort_landau_loglikelihood_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native landau log likelihood."
+    },
+    "likelihood_landau_nnlf": {
+      "symbol": "scifort_landau_nnlf_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native landau negative log likelihood."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "loc": "location; required at the C boundary",
+    "scale": "positive scale; required at the C boundary",
+    "c": "family shape parameter; see native argument contract",
+    "s": "family shape parameter; see native argument contract",
+    "a": "family shape parameter; see native argument contract",
+    "b": "family shape parameter; see native argument contract",
+    "d": "family shape parameter; see native argument contract",
+    "df": "family shape parameter; see native argument contract",
+    "dfn": "family shape parameter; see native argument contract",
+    "dfd": "family shape parameter; see native argument contract",
+    "mu_shape": "family shape parameter; see native argument contract",
+    "beta": "family shape parameter; see native argument contract",
+    "nu": "family shape parameter; see native argument contract",
+    "kappa": "family shape parameter; see native argument contract",
+    "k": "family shape parameter; see native argument contract",
+    "h": "family shape parameter; see native argument contract",
+    "chi": "family shape parameter; see native argument contract",
+    "m": "family shape parameter; see native argument contract",
+    "skew": "family shape parameter; see native argument contract",
+    "rho": "family shape parameter; see native argument contract",
+    "lam": "family shape parameter; see native argument contract",
+    "u": "family shape parameter; see native argument contract",
+    "n": "family shape parameter; see native argument contract",
+    "alpha": "family shape parameter; see native argument contract",
+    "nc": "family shape parameter; see native argument contract",
+    "p": "family shape parameter; see native argument contract",
+    "z": "family shape parameter; see native argument contract",
+    "data": "independent observations; empty vectors contribute zero",
+    "nobs": "observation count, >= 0",
+    "value": "native result, retaining numerical NaN/infinity and signed zero",
+    "status": "0 completed call; 1 invalid extent"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/continuous_likelihood_generated.f90",
+    "header": "include/scifort_generated_continuous_likelihood.h",
+    "coverage": "bindings/cabi_config/continuous_likelihood_coverage.json",
+    "shape_documentation": "docs/continuous_likelihood_bridge_shapes.md"
+  }
+}

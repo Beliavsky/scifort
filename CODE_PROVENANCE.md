@@ -13107,3 +13107,15 @@ summation rule or third-party source is added; existing numerical provenance
 and notices apply. SciPy supplies independent log-PMF references for 20 families;
 Poisson-binomial references use direct convolution of Bernoulli masses. No new
 runtime dependency or third-party license text is imported.
+
+
+### Ordinary continuous likelihood interfaces (2026-11-29)
+
+The 218-entry-point continuous likelihood bridge, policy, Python convenience
+methods and tests are original MIT SciFort interface code calling existing
+public native likelihood functions. Native changes only document procedure
+purpose, observation shapes and empty-data behavior. No numerical algorithm,
+coefficient, summation rule or third-party implementation is added. Existing
+numerical provenance/notices apply. SciPy supplies independent log-density
+references and affine identities supply additional interface checks. No new
+runtime dependency or license text is imported.

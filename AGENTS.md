@@ -138,7 +138,7 @@ Never trade away correctness or provenance merely to add more functions.
   fixed-margin random tables, uniform directions, von Mises-Fisher methods,
   unitary-group sampling, paired normal-inverse-gamma samples and Gaussian-KDE
   bridge procedures, reviewed empirical-distribution bridge procedures, and reviewed
-  censored-likelihood, ordinary discrete-likelihood and bounded-fitting bridge procedures.
+  censored-likelihood, ordinary continuous/discrete-likelihood and bounded-fitting bridge procedures.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

@@ -36,5 +36,6 @@
   "logrank.json",
   "censored.json",
   "fit.json",
-  "discrete_likelihood.json"
+  "discrete_likelihood.json",
+  "continuous_likelihood.json"
 ]

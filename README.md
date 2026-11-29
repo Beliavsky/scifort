@@ -121,7 +121,8 @@ Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier
 estimation, logrank comparisons, [censored likelihoods for 109 families](docs/censored_shapes.md),
 [bounded C/Python fits for 109 continuous and 21 discrete families](docs/fit_shapes.md),
-[ordinary discrete likelihoods for 21 families](docs/discrete_likelihood_shapes.md),
+[ordinary likelihoods for 109 continuous](docs/continuous_likelihood_shapes.md)
+and [21 discrete families](docs/discrete_likelihood_shapes.md),
 and eight matrix procedures. R, MATLAB, and Octave
 wrappers are planned; see
 [language bindings](bindings/README.md).

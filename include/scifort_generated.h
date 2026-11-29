@@ -6,6 +6,7 @@
 #include "scifort_generated_cauchy.h"
 #include "scifort_generated_censored.h"
 #include "scifort_generated_chi2.h"
+#include "scifort_generated_continuous_likelihood.h"
 #include "scifort_generated_dirichlet.h"
 #include "scifort_generated_dirichlet_multinomial.h"
 #include "scifort_generated_discrete_likelihood.h"

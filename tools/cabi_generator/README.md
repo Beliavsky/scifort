@@ -1127,3 +1127,11 @@ dimension and output-status policies handle the adapters without a generator
 or runtime extension. Native numerical results are retained separately from
 extent-validation status. See the
 [ordinary likelihood contracts](../../docs/discrete_likelihood_shapes.md).
+
+
+The ordinary continuous-likelihood policy adds 218 entry points for all 109
+named native continuous families, joining the same Python `likelihood_bridge`
+group as the 84 discrete methods. Existing scalar/array/status policies handle
+the bridge without a generator/runtime extension. Source comments record every
+native observation dimension and empty-sample reduction. See the
+[continuous likelihood contracts](../../docs/continuous_likelihood_shapes.md).

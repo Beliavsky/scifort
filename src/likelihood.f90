@@ -551,7 +551,10 @@ module scifort_likelihood
 contains
 
     pure function normal_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate normal log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -560,7 +563,10 @@ contains
     end function normal_loglikelihood
 
     pure function normal_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate normal negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -569,7 +575,10 @@ contains
     end function normal_nnlf
 
     pure function uniform_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate uniform log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -578,7 +587,10 @@ contains
     end function uniform_loglikelihood
 
     pure function uniform_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate uniform negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -587,7 +599,10 @@ contains
     end function uniform_nnlf
 
     pure function exponential_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate exponential log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -596,7 +611,10 @@ contains
     end function exponential_loglikelihood
 
     pure function exponential_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate exponential negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -605,7 +623,10 @@ contains
     end function exponential_nnlf
 
     pure function laplace_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate laplace log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -614,7 +635,10 @@ contains
     end function laplace_loglikelihood
 
     pure function laplace_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate laplace negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -623,7 +647,10 @@ contains
     end function laplace_nnlf
 
     pure function logistic_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate logistic log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -632,7 +659,10 @@ contains
     end function logistic_loglikelihood
 
     pure function logistic_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate logistic negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -641,7 +671,10 @@ contains
     end function logistic_nnlf
 
     pure function cauchy_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate cauchy log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -650,7 +683,10 @@ contains
     end function cauchy_loglikelihood
 
     pure function cauchy_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate cauchy negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -659,7 +695,10 @@ contains
     end function cauchy_nnlf
 
     pure function rayleigh_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate rayleigh log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -668,7 +707,10 @@ contains
     end function rayleigh_loglikelihood
 
     pure function rayleigh_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate rayleigh negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -677,7 +719,10 @@ contains
     end function rayleigh_nnlf
 
     pure function gamma_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gamma log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -687,7 +732,10 @@ contains
     end function gamma_loglikelihood
 
     pure function gamma_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gamma negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -697,7 +745,10 @@ contains
     end function gamma_nnlf
 
     pure function chi2_loglikelihood(data, df, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate chi2 log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -707,7 +758,10 @@ contains
     end function chi2_loglikelihood
 
     pure function chi2_nnlf(data, df, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate chi2 negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -717,7 +771,10 @@ contains
     end function chi2_nnlf
 
     pure function t_loglikelihood(data, df, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate t log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -727,7 +784,10 @@ contains
     end function t_loglikelihood
 
     pure function t_nnlf(data, df, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate t negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -737,7 +797,10 @@ contains
     end function t_nnlf
 
     pure function lognormal_loglikelihood(data, s, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate lognormal log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: s !! log-space shape, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -747,7 +810,10 @@ contains
     end function lognormal_loglikelihood
 
     pure function lognormal_nnlf(data, s, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate lognormal negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: s !! log-space shape, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -757,7 +823,10 @@ contains
     end function lognormal_nnlf
 
     pure function weibull_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate weibull log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -767,7 +836,10 @@ contains
     end function weibull_loglikelihood
 
     pure function weibull_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate weibull negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -777,7 +849,10 @@ contains
     end function weibull_nnlf
 
     pure function pareto_loglikelihood(data, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate pareto log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: b !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -787,7 +862,10 @@ contains
     end function pareto_loglikelihood
 
     pure function pareto_nnlf(data, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate pareto negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: b !! shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -797,7 +875,10 @@ contains
     end function pareto_nnlf
 
     pure function beta_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate beta log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! first shape parameter, > 0
         real(dp), intent(in) :: b !! second shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
@@ -808,7 +889,10 @@ contains
     end function beta_loglikelihood
 
     pure function beta_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate beta negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! first shape parameter, > 0
         real(dp), intent(in) :: b !! second shape parameter, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
@@ -819,7 +903,10 @@ contains
     end function beta_nnlf
 
     pure function f_loglikelihood(data, dfn, dfd, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate f log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: dfn !! numerator degrees of freedom, > 0
         real(dp), intent(in) :: dfd !! denominator degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
@@ -830,7 +917,10 @@ contains
     end function f_loglikelihood
 
     pure function f_nnlf(data, dfn, dfd, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate f negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: dfn !! numerator degrees of freedom, > 0
         real(dp), intent(in) :: dfd !! denominator degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! location (default 0)
@@ -841,7 +931,10 @@ contains
     end function f_nnlf
 
     pure function gumbel_r_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gumbel_r log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -850,7 +943,10 @@ contains
     end function gumbel_r_loglikelihood
 
     pure function gumbel_r_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gumbel_r negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -859,7 +955,10 @@ contains
     end function gumbel_r_nnlf
 
     pure function gumbel_l_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gumbel_l log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -868,7 +967,10 @@ contains
     end function gumbel_l_loglikelihood
 
     pure function gumbel_l_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gumbel_l negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -877,7 +979,10 @@ contains
     end function gumbel_l_nnlf
 
     pure function powerlaw_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate powerlaw log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -887,7 +992,10 @@ contains
     end function powerlaw_loglikelihood
 
     pure function powerlaw_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate powerlaw negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -897,7 +1005,10 @@ contains
     end function powerlaw_nnlf
 
     pure function triang_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate triang log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! standardized mode in [0, 1]
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -907,7 +1018,10 @@ contains
     end function triang_loglikelihood
 
     pure function triang_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate triang negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! standardized mode in [0, 1]
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -917,7 +1031,10 @@ contains
     end function triang_nnlf
 
     pure function genpareto_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate genpareto log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! finite shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -927,7 +1044,10 @@ contains
     end function genpareto_loglikelihood
 
     pure function genpareto_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate genpareto negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! finite shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -937,7 +1057,10 @@ contains
     end function genpareto_nnlf
 
     pure function arcsine_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate arcsine log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
         real(dp) :: loglike
@@ -946,7 +1069,10 @@ contains
     end function arcsine_loglikelihood
 
     pure function arcsine_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate arcsine negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
         real(dp) :: value
@@ -955,7 +1081,10 @@ contains
     end function arcsine_nnlf
 
     pure function halfnorm_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate halfnorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -964,7 +1093,10 @@ contains
     end function halfnorm_loglikelihood
 
     pure function halfnorm_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate halfnorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -973,7 +1105,10 @@ contains
     end function halfnorm_nnlf
 
     pure function halfcauchy_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate halfcauchy log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -982,7 +1117,10 @@ contains
     end function halfcauchy_loglikelihood
 
     pure function halfcauchy_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate halfcauchy negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -991,7 +1129,10 @@ contains
     end function halfcauchy_nnlf
 
     pure function lomax_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate lomax log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -1001,7 +1142,10 @@ contains
     end function lomax_loglikelihood
 
     pure function lomax_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate lomax negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: c !! positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -1011,7 +1155,10 @@ contains
     end function lomax_nnlf
 
     pure function chi_loglikelihood(data, df, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate chi log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, finite and > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -1021,7 +1168,10 @@ contains
     end function chi_loglikelihood
 
     pure function chi_nnlf(data, df, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate chi negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! degrees of freedom, finite and > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -1031,7 +1181,10 @@ contains
     end function chi_nnlf
 
     pure function maxwell_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate maxwell log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -1040,7 +1193,10 @@ contains
     end function maxwell_loglikelihood
 
     pure function maxwell_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate maxwell negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -1049,7 +1205,10 @@ contains
     end function maxwell_nnlf
 
     pure function cosine_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate cosine log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -1058,7 +1217,10 @@ contains
     end function cosine_loglikelihood
 
     pure function cosine_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate cosine negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -1067,7 +1229,10 @@ contains
     end function cosine_nnlf
 
     pure function semicircular_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate semicircular log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: loglike
@@ -1076,7 +1241,10 @@ contains
     end function semicircular_loglikelihood
 
     pure function semicircular_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate semicircular negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
         real(dp) :: value
@@ -1313,7 +1481,10 @@ contains
     end function negative_binomial_nnlf_int
 
     pure function anglit_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate anglit log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1322,7 +1493,10 @@ contains
     end function anglit_loglikelihood
 
     pure function anglit_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate anglit negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1331,7 +1505,10 @@ contains
     end function anglit_nnlf
 
     pure function moyal_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate moyal log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1340,7 +1517,10 @@ contains
     end function moyal_loglikelihood
 
     pure function moyal_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate moyal negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1349,7 +1529,10 @@ contains
     end function moyal_nnlf
 
     pure function landau_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate landau log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1358,7 +1541,10 @@ contains
     end function landau_loglikelihood
 
     pure function landau_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate landau negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1368,7 +1554,10 @@ contains
 
 
     pure function hypsecant_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate hypsecant log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1377,7 +1566,10 @@ contains
     end function hypsecant_loglikelihood
 
     pure function hypsecant_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate hypsecant negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1386,7 +1578,10 @@ contains
     end function hypsecant_nnlf
 
     pure function halflogistic_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate halflogistic log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1395,7 +1590,10 @@ contains
     end function halflogistic_loglikelihood
 
     pure function halflogistic_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate halflogistic negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1404,7 +1602,10 @@ contains
     end function halflogistic_nnlf
 
     pure function invgamma_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate invgamma log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive inverse-gamma shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1414,7 +1615,10 @@ contains
     end function invgamma_loglikelihood
 
     pure function invgamma_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate invgamma negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive inverse-gamma shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1424,7 +1628,10 @@ contains
     end function invgamma_nnlf
 
     pure function invgauss_loglikelihood(data, mu_shape, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate invgauss log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: mu_shape !! positive inverse-Gaussian shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1434,7 +1641,10 @@ contains
     end function invgauss_loglikelihood
 
     pure function invgauss_nnlf(data, mu_shape, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate invgauss negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: mu_shape !! positive inverse-Gaussian shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1444,7 +1654,10 @@ contains
     end function invgauss_nnlf
 
     pure function levy_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate levy log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1453,7 +1666,10 @@ contains
     end function levy_loglikelihood
 
     pure function levy_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate levy negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1462,7 +1678,10 @@ contains
     end function levy_nnlf
 
     pure function loglaplace_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate loglaplace log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive log-Laplace shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1472,7 +1691,10 @@ contains
     end function loglaplace_loglikelihood
 
     pure function loglaplace_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate loglaplace negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive log-Laplace shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1483,7 +1705,10 @@ contains
 
 
     pure function bradford_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate bradford log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Bradford shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -1493,7 +1718,10 @@ contains
     end function bradford_loglikelihood
 
     pure function bradford_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate bradford negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Bradford shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -1503,7 +1731,10 @@ contains
     end function bradford_nnlf
 
     pure function truncexpon_loglikelihood(data, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncexpon log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! positive standardized upper endpoint
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1513,7 +1744,10 @@ contains
     end function truncexpon_loglikelihood
 
     pure function truncexpon_nnlf(data, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncexpon negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! positive standardized upper endpoint
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1523,7 +1757,10 @@ contains
     end function truncexpon_nnlf
 
     pure function fisk_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate fisk log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Fisk shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1533,7 +1770,10 @@ contains
     end function fisk_loglikelihood
 
     pure function fisk_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate fisk negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Fisk shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1543,7 +1783,10 @@ contains
     end function fisk_nnlf
 
     pure function dweibull_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate dweibull log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive double-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1553,7 +1796,10 @@ contains
     end function dweibull_loglikelihood
 
     pure function dweibull_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate dweibull negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive double-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1563,7 +1809,10 @@ contains
     end function dweibull_nnlf
 
     pure function alpha_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate alpha log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive alpha shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1572,7 +1821,10 @@ contains
     end function alpha_loglikelihood
 
     pure function alpha_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate alpha negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive alpha shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1581,7 +1833,10 @@ contains
     end function alpha_nnlf
 
     pure function fatiguelife_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate fatiguelife log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive fatigue-life shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1590,7 +1845,10 @@ contains
     end function fatiguelife_loglikelihood
 
     pure function fatiguelife_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate fatiguelife negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive fatigue-life shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1599,7 +1857,10 @@ contains
     end function fatiguelife_nnlf
 
     pure function genlogistic_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genlogistic log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive generalized-logistic shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1608,7 +1869,10 @@ contains
     end function genlogistic_loglikelihood
 
     pure function genlogistic_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genlogistic negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive generalized-logistic shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1617,7 +1881,10 @@ contains
     end function genlogistic_nnlf
 
     pure function gennorm_loglikelihood(data, beta, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gennorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: beta !! positive generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1626,7 +1893,10 @@ contains
     end function gennorm_loglikelihood
 
     pure function gennorm_nnlf(data, beta, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gennorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: beta !! positive generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1635,7 +1905,10 @@ contains
     end function gennorm_nnlf
 
     pure function nakagami_loglikelihood(data, nu, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate nakagami log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: nu !! positive Nakagami shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1644,7 +1917,10 @@ contains
     end function nakagami_loglikelihood
 
     pure function nakagami_nnlf(data, nu, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate nakagami negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: nu !! positive Nakagami shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1653,7 +1929,10 @@ contains
     end function nakagami_nnlf
 
     pure function powernorm_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate powernorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive power-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1662,7 +1941,10 @@ contains
     end function powernorm_loglikelihood
 
     pure function powernorm_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate powernorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive power-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1671,7 +1953,10 @@ contains
     end function powernorm_nnlf
 
     pure function loggamma_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate loggamma log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive log-gamma shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1680,7 +1965,10 @@ contains
     end function loggamma_loglikelihood
 
     pure function loggamma_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate loggamma negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive log-gamma shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1689,7 +1977,10 @@ contains
     end function loggamma_nnlf
 
     pure function wald_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate wald log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1697,7 +1988,10 @@ contains
     end function wald_loglikelihood
 
     pure function wald_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate wald negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1706,7 +2000,10 @@ contains
 
 
     pure function gompertz_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gompertz log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Gompertz shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1715,7 +2012,10 @@ contains
     end function gompertz_loglikelihood
 
     pure function gompertz_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gompertz negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Gompertz shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1724,7 +2024,10 @@ contains
     end function gompertz_nnlf
 
     pure function invweibull_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate invweibull log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive inverse-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1733,7 +2036,10 @@ contains
     end function invweibull_loglikelihood
 
     pure function invweibull_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate invweibull negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive inverse-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1742,7 +2048,10 @@ contains
     end function invweibull_nnlf
 
     pure function betaprime_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate betaprime log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive first beta-prime shape parameter
         real(dp), intent(in) :: b !! positive second beta-prime shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1752,7 +2061,10 @@ contains
     end function betaprime_loglikelihood
 
     pure function betaprime_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate betaprime negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive first beta-prime shape parameter
         real(dp), intent(in) :: b !! positive second beta-prime shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1762,7 +2074,10 @@ contains
     end function betaprime_nnlf
 
     pure function burr12_loglikelihood(data, c, d, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate burr12 log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive first Burr-XII shape parameter
         real(dp), intent(in) :: d !! positive second Burr-XII shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1772,7 +2087,10 @@ contains
     end function burr12_loglikelihood
 
     pure function burr12_nnlf(data, c, d, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate burr12 negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive first Burr-XII shape parameter
         real(dp), intent(in) :: d !! positive second Burr-XII shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1782,7 +2100,10 @@ contains
     end function burr12_nnlf
 
     pure function genhalflogistic_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genhalflogistic log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive generalized half-logistic shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1791,7 +2112,10 @@ contains
     end function genhalflogistic_loglikelihood
 
     pure function genhalflogistic_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genhalflogistic negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive generalized half-logistic shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1800,7 +2124,10 @@ contains
     end function genhalflogistic_nnlf
 
     pure function exponpow_loglikelihood(data, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate exponpow log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! positive exponential-power shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1809,7 +2136,10 @@ contains
     end function exponpow_loglikelihood
 
     pure function exponpow_nnlf(data, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate exponpow negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! positive exponential-power shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1818,7 +2148,10 @@ contains
     end function exponpow_nnlf
 
     pure function exponweib_loglikelihood(data, a, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate exponweib log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive exponentiation shape parameter
         real(dp), intent(in) :: c !! positive Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1828,7 +2161,10 @@ contains
     end function exponweib_loglikelihood
 
     pure function exponweib_nnlf(data, a, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate exponweib negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive exponentiation shape parameter
         real(dp), intent(in) :: c !! positive Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1838,7 +2174,10 @@ contains
     end function exponweib_nnlf
 
     pure function powerlognorm_loglikelihood(data, c, s, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate powerlognorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive power shape parameter
         real(dp), intent(in) :: s !! positive lognormal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1848,7 +2187,10 @@ contains
     end function powerlognorm_loglikelihood
 
     pure function powerlognorm_nnlf(data, c, s, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate powerlognorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive power shape parameter
         real(dp), intent(in) :: s !! positive lognormal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -1858,7 +2200,10 @@ contains
     end function powerlognorm_nnlf
 
     pure function levy_l_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate levy_l log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -1866,7 +2211,10 @@ contains
     end function levy_l_loglikelihood
 
     pure function levy_l_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate levy_l negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -1874,7 +2222,10 @@ contains
     end function levy_l_nnlf
 
     pure function weibull_max_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate weibull_max log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Weibull-maximum shape parameter
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1883,7 +2234,10 @@ contains
     end function weibull_max_loglikelihood
 
     pure function weibull_max_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate weibull_max negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive Weibull-maximum shape parameter
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1892,7 +2246,10 @@ contains
     end function weibull_max_nnlf
 
     pure function rdist_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate rdist log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive R-distribution shape parameter
         real(dp), intent(in), optional :: loc !! center of support (default 0)
         real(dp), intent(in), optional :: scale !! positive half-width (default 1)
@@ -1901,7 +2258,10 @@ contains
     end function rdist_loglikelihood
 
     pure function rdist_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate rdist negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive R-distribution shape parameter
         real(dp), intent(in), optional :: loc !! center of support (default 0)
         real(dp), intent(in), optional :: scale !! positive half-width (default 1)
@@ -1910,7 +2270,10 @@ contains
     end function rdist_nnlf
 
     pure function skewcauchy_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate skewcauchy log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! skewness parameter strictly between -1 and 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1919,7 +2282,10 @@ contains
     end function skewcauchy_loglikelihood
 
     pure function skewcauchy_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate skewcauchy negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! skewness parameter strictly between -1 and 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1929,7 +2295,10 @@ contains
 
 
     pure function dgamma_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate dgamma log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1938,7 +2307,10 @@ contains
     end function dgamma_loglikelihood
 
     pure function dgamma_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate dgamma negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1947,7 +2319,10 @@ contains
     end function dgamma_nnlf
 
     pure function laplace_asymmetric_loglikelihood(data, kappa, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate laplace_asymmetric log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: kappa !! positive finite asymmetry parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1956,7 +2331,10 @@ contains
     end function laplace_asymmetric_loglikelihood
 
     pure function laplace_asymmetric_nnlf(data, kappa, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate laplace_asymmetric negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: kappa !! positive finite asymmetry parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1965,7 +2343,10 @@ contains
     end function laplace_asymmetric_nnlf
 
     pure function truncnorm_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncnorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite standardized lower truncation point
         real(dp), intent(in) :: b !! finite standardized upper truncation point greater than a
         real(dp), intent(in), optional :: loc !! parent-normal location (default 0)
@@ -1975,7 +2356,10 @@ contains
     end function truncnorm_loglikelihood
 
     pure function truncnorm_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncnorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite standardized lower truncation point
         real(dp), intent(in) :: b !! finite standardized upper truncation point greater than a
         real(dp), intent(in), optional :: loc !! parent-normal location (default 0)
@@ -1985,7 +2369,10 @@ contains
     end function truncnorm_nnlf
 
     pure function loguniform_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate loguniform log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite standardized lower endpoint
         real(dp), intent(in) :: b !! finite standardized upper endpoint greater than a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -1995,7 +2382,10 @@ contains
     end function loguniform_loglikelihood
 
     pure function loguniform_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate loguniform negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite standardized lower endpoint
         real(dp), intent(in) :: b !! finite standardized upper endpoint greater than a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2005,7 +2395,10 @@ contains
     end function loguniform_nnlf
 
     pure function foldnorm_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate foldnorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2014,7 +2407,10 @@ contains
     end function foldnorm_loglikelihood
 
     pure function foldnorm_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate foldnorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2023,7 +2419,10 @@ contains
     end function foldnorm_nnlf
 
     pure function foldcauchy_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate foldcauchy log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2032,7 +2431,10 @@ contains
     end function foldcauchy_loglikelihood
 
     pure function foldcauchy_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate foldcauchy negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2041,7 +2443,10 @@ contains
     end function foldcauchy_nnlf
 
     pure function recipinvgauss_loglikelihood(data, mu_shape, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate recipinvgauss log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: mu_shape !! positive reciprocal inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2050,7 +2455,10 @@ contains
     end function recipinvgauss_loglikelihood
 
     pure function recipinvgauss_nnlf(data, mu_shape, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate recipinvgauss negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: mu_shape !! positive reciprocal inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2059,7 +2467,10 @@ contains
     end function recipinvgauss_nnlf
 
     pure function truncpareto_loglikelihood(data, b, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncpareto log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! finite nonzero Pareto exponent
         real(dp), intent(in) :: c !! standardized upper endpoint greater than one
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2069,7 +2480,10 @@ contains
     end function truncpareto_loglikelihood
 
     pure function truncpareto_nnlf(data, b, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncpareto negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! finite nonzero Pareto exponent
         real(dp), intent(in) :: c !! standardized upper endpoint greater than one
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2079,7 +2493,10 @@ contains
     end function truncpareto_nnlf
 
     pure function exponnorm_loglikelihood(data, k, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate exponnorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: k !! positive exponential-to-normal scale ratio
         real(dp), intent(in), optional :: loc !! normal-component location (default 0)
         real(dp), intent(in), optional :: scale !! normal-component scale (default 1)
@@ -2088,7 +2505,10 @@ contains
     end function exponnorm_loglikelihood
 
     pure function exponnorm_nnlf(data, k, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate exponnorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: k !! positive exponential-to-normal scale ratio
         real(dp), intent(in), optional :: loc !! normal-component location (default 0)
         real(dp), intent(in), optional :: scale !! normal-component scale (default 1)
@@ -2097,7 +2517,10 @@ contains
     end function exponnorm_nnlf
 
     pure function johnsonsb_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate johnsonsb log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite first Johnson SB shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SB shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2107,7 +2530,10 @@ contains
     end function johnsonsb_loglikelihood
 
     pure function johnsonsb_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate johnsonsb negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite first Johnson SB shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SB shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2117,7 +2543,10 @@ contains
     end function johnsonsb_nnlf
 
     pure function johnsonsu_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate johnsonsu log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite first Johnson SU shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SU shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2127,7 +2556,10 @@ contains
     end function johnsonsu_loglikelihood
 
     pure function johnsonsu_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate johnsonsu negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite first Johnson SU shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SU shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2137,7 +2569,10 @@ contains
     end function johnsonsu_nnlf
 
     pure function trapezoid_loglikelihood(data, c, d, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate trapezoid log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! standardized left plateau edge in [0,1]
         real(dp), intent(in) :: d !! standardized right plateau edge in [c,1]
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2147,7 +2582,10 @@ contains
     end function trapezoid_loglikelihood
 
     pure function trapezoid_nnlf(data, c, d, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate trapezoid negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! standardized left plateau edge in [0,1]
         real(dp), intent(in) :: d !! standardized right plateau edge in [c,1]
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2157,7 +2595,10 @@ contains
     end function trapezoid_nnlf
 
     pure function burr_loglikelihood(data, c, d, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate burr log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive finite first Burr shape parameter
         real(dp), intent(in) :: d !! positive finite second Burr shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2167,7 +2608,10 @@ contains
     end function burr_loglikelihood
 
     pure function burr_nnlf(data, c, d, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate burr negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive finite first Burr shape parameter
         real(dp), intent(in) :: d !! positive finite second Burr shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2177,7 +2621,10 @@ contains
     end function burr_nnlf
 
     pure function mielke_loglikelihood(data, k, s, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate mielke log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: k !! positive finite beta-kappa first shape parameter
         real(dp), intent(in) :: s !! positive finite beta-kappa second shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2187,7 +2634,10 @@ contains
     end function mielke_loglikelihood
 
     pure function mielke_nnlf(data, k, s, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate mielke negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: k !! positive finite beta-kappa first shape parameter
         real(dp), intent(in) :: s !! positive finite beta-kappa second shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2197,7 +2647,10 @@ contains
     end function mielke_nnlf
 
     pure function gibrat_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gibrat log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -2205,7 +2658,10 @@ contains
     end function gibrat_loglikelihood
 
     pure function gibrat_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gibrat negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -2213,7 +2669,10 @@ contains
     end function gibrat_nnlf
 
     pure function wrapcauchy_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate wrapcauchy log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! wrapped-Cauchy concentration parameter in (0,1)
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -2222,7 +2681,10 @@ contains
     end function wrapcauchy_loglikelihood
 
     pure function wrapcauchy_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate wrapcauchy negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! wrapped-Cauchy concentration parameter in (0,1)
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -2231,7 +2693,10 @@ contains
     end function wrapcauchy_nnlf
 
     pure function genextreme_loglikelihood(data, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genextreme log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! finite generalized-extreme-value shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2240,7 +2705,10 @@ contains
     end function genextreme_loglikelihood
 
     pure function genextreme_nnlf(data, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genextreme negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! finite generalized-extreme-value shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2249,7 +2717,10 @@ contains
     end function genextreme_nnlf
 
     pure function kappa3_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate kappa3 log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite kappa shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2258,7 +2729,10 @@ contains
     end function kappa3_loglikelihood
 
     pure function kappa3_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate kappa3 negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite kappa shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2267,7 +2741,10 @@ contains
     end function kappa3_nnlf
 
     pure function kappa4_loglikelihood(data, h, k, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate kappa4 log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: h !! finite first kappa shape parameter
         real(dp), intent(in) :: k !! finite second kappa shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2277,7 +2754,10 @@ contains
     end function kappa4_loglikelihood
 
     pure function kappa4_nnlf(data, h, k, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate kappa4 negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: h !! finite first kappa shape parameter
         real(dp), intent(in) :: k !! finite second kappa shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2287,7 +2767,10 @@ contains
     end function kappa4_nnlf
 
     pure function truncweibull_min_loglikelihood(data, c, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncweibull_min log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive finite Weibull shape parameter
         real(dp), intent(in) :: a !! standardized lower truncation point, >= 0
         real(dp), intent(in) :: b !! standardized upper truncation point, > a
@@ -2298,7 +2781,10 @@ contains
     end function truncweibull_min_loglikelihood
 
     pure function truncweibull_min_nnlf(data, c, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate truncweibull_min negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: c !! positive finite Weibull shape parameter
         real(dp), intent(in) :: a !! standardized lower truncation point, >= 0
         real(dp), intent(in) :: b !! standardized upper truncation point, > a
@@ -2309,7 +2795,10 @@ contains
     end function truncweibull_min_nnlf
 
     pure function gengamma_loglikelihood(data, a, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gengamma log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite gamma-shape parameter
         real(dp), intent(in) :: c !! finite nonzero power parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2319,7 +2808,10 @@ contains
     end function gengamma_loglikelihood
 
     pure function gengamma_nnlf(data, a, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate gengamma negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive finite gamma-shape parameter
         real(dp), intent(in) :: c !! finite nonzero power parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2329,7 +2821,10 @@ contains
     end function gengamma_nnlf
 
     pure function halfgennorm_loglikelihood(data, beta, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate halfgennorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: beta !! positive finite generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2338,7 +2833,10 @@ contains
     end function halfgennorm_loglikelihood
 
     pure function halfgennorm_nnlf(data, beta, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate halfgennorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: beta !! positive finite generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2347,7 +2845,10 @@ contains
     end function halfgennorm_nnlf
 
     pure function argus_loglikelihood(data, chi, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate argus log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: chi !! positive finite ARGUS shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! support width, > 0 (default 1)
@@ -2356,7 +2857,10 @@ contains
     end function argus_loglikelihood
 
     pure function argus_nnlf(data, chi, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate argus negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: chi !! positive finite ARGUS shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! support width, > 0 (default 1)
@@ -2365,7 +2869,10 @@ contains
     end function argus_nnlf
 
     pure function erlang_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate erlang log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive shape; conventionally integer-valued
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2374,7 +2881,10 @@ contains
     end function erlang_loglikelihood
 
     pure function erlang_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate erlang negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive shape; conventionally integer-valued
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2383,7 +2893,10 @@ contains
     end function erlang_nnlf
 
     pure function crystalball_loglikelihood(data, beta, m, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate crystalball log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: beta !! positive tail-transition magnitude
         real(dp), intent(in) :: m !! power-law exponent, > 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2393,7 +2906,10 @@ contains
     end function crystalball_loglikelihood
 
     pure function crystalball_nnlf(data, beta, m, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate crystalball negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: beta !! positive tail-transition magnitude
         real(dp), intent(in) :: m !! power-law exponent, > 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2403,7 +2919,10 @@ contains
     end function crystalball_nnlf
 
     pure function jf_skew_t_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate jf_skew_t log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive left-shape parameter
         real(dp), intent(in) :: b !! positive right-shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2413,7 +2932,10 @@ contains
     end function jf_skew_t_loglikelihood
 
     pure function jf_skew_t_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate jf_skew_t negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive left-shape parameter
         real(dp), intent(in) :: b !! positive right-shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -2423,7 +2945,10 @@ contains
     end function jf_skew_t_nnlf
 
     pure function pearson3_loglikelihood(data, skew, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate pearson3 log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: skew !! finite Pearson III skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2432,7 +2957,10 @@ contains
     end function pearson3_loglikelihood
 
     pure function pearson3_nnlf(data, skew, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate pearson3 negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: skew !! finite Pearson III skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2441,7 +2969,10 @@ contains
     end function pearson3_nnlf
 
     pure function rel_breitwigner_loglikelihood(data, rho, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate rel_breitwigner log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: rho !! positive resonance-to-width ratio
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2450,7 +2981,10 @@ contains
     end function rel_breitwigner_loglikelihood
 
     pure function rel_breitwigner_nnlf(data, rho, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate rel_breitwigner negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: rho !! positive resonance-to-width ratio
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2459,7 +2993,10 @@ contains
     end function rel_breitwigner_nnlf
 
     pure function genexpon_loglikelihood(data, a, b, c, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genexpon log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive first rate parameter
         real(dp), intent(in) :: b !! positive second rate parameter
         real(dp), intent(in) :: c !! positive decay parameter
@@ -2470,7 +3007,10 @@ contains
     end function genexpon_loglikelihood
 
     pure function genexpon_nnlf(data, a, b, c, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate genexpon negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! positive first rate parameter
         real(dp), intent(in) :: b !! positive second rate parameter
         real(dp), intent(in) :: c !! positive decay parameter
@@ -2481,7 +3021,10 @@ contains
     end function genexpon_nnlf
 
     pure function skewnorm_loglikelihood(data, a, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate skewnorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2490,7 +3033,10 @@ contains
     end function skewnorm_loglikelihood
 
     pure function skewnorm_nnlf(data, a, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate skewnorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: a !! finite skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2499,7 +3045,10 @@ contains
     end function skewnorm_nnlf
 
     pure function tukeylambda_loglikelihood(data, lam, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate tukeylambda log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: lam !! finite Tukey lambda shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2508,7 +3057,10 @@ contains
     end function tukeylambda_loglikelihood
 
     pure function tukeylambda_nnlf(data, lam, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate tukeylambda negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: lam !! finite Tukey lambda shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2517,7 +3069,10 @@ contains
     end function tukeylambda_nnlf
 
     pure function rice_loglikelihood(data, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate rice log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! nonnegative finite Rice shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2526,7 +3081,10 @@ contains
     end function rice_loglikelihood
 
     pure function rice_nnlf(data, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate rice negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: b !! nonnegative finite Rice shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2536,7 +3094,10 @@ contains
 
 
     pure function dpareto_lognorm_loglikelihood(data, u, s, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate dpareto_lognorm log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: u !! finite lognormal location shape parameter
         real(dp), intent(in) :: s !! positive lognormal scale shape parameter
         real(dp), intent(in) :: a !! positive upper-Pareto shape parameter
@@ -2548,7 +3109,10 @@ contains
     end function dpareto_lognorm_loglikelihood
 
     pure function dpareto_lognorm_nnlf(data, u, s, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent real-valued observations
+        !! Evaluate dpareto_lognorm negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent real-valued observations
         real(dp), intent(in) :: u !! finite lognormal location shape parameter
         real(dp), intent(in) :: s !! positive lognormal scale shape parameter
         real(dp), intent(in) :: a !! positive upper-Pareto shape parameter
@@ -2560,7 +3124,10 @@ contains
     end function dpareto_lognorm_nnlf
 
     pure function vonmises_loglikelihood(data, kappa, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent angular observations
+        !! Evaluate vonmises log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent angular observations
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! circular location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -2569,7 +3136,10 @@ contains
     end function vonmises_loglikelihood
 
     pure function vonmises_nnlf(data, kappa, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent angular observations
+        !! Evaluate vonmises negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent angular observations
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! circular location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -2578,7 +3148,10 @@ contains
     end function vonmises_nnlf
 
     pure function vonmises_line_loglikelihood(data, kappa, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent bounded angular observations
+        !! Evaluate vonmises_line log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent bounded angular observations
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! support center (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -2587,7 +3160,10 @@ contains
     end function vonmises_line_loglikelihood
 
     pure function vonmises_line_nnlf(data, kappa, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent bounded angular observations
+        !! Evaluate vonmises_line negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent bounded angular observations
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! support center (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -2596,7 +3172,10 @@ contains
     end function vonmises_line_nnlf
 
     pure function kstwobign_loglikelihood(data, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent positive observations
+        !! Evaluate kstwobign log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent positive observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: loglike
@@ -2604,7 +3183,10 @@ contains
     end function kstwobign_loglikelihood
 
     pure function kstwobign_nnlf(data, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent positive observations
+        !! Evaluate kstwobign negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent positive observations
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         real(dp) :: value
@@ -2613,7 +3195,10 @@ contains
 
 
     pure function irwinhall_loglikelihood(data, n, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate irwinhall log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: n !! positive integer number of summed uniforms
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -2622,7 +3207,10 @@ contains
     end function irwinhall_loglikelihood
 
     pure function irwinhall_nnlf(data, n, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate irwinhall negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: n !! positive integer number of summed uniforms
         real(dp), intent(in), optional :: loc !! support location (default 0)
         real(dp), intent(in), optional :: scale !! positive scale (default 1)
@@ -2631,7 +3219,10 @@ contains
     end function irwinhall_nnlf
 
     pure function ksone_loglikelihood(data, n, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate ksone log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: n !! positive integer sample size
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
@@ -2640,7 +3231,10 @@ contains
     end function ksone_loglikelihood
 
     pure function ksone_nnlf(data, n, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate ksone negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: n !! positive integer sample size
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
@@ -2649,7 +3243,10 @@ contains
     end function ksone_nnlf
 
     pure function kstwo_loglikelihood(data, n, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent finite-sample two-sided KS observations
+        !! Evaluate kstwo log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent finite-sample two-sided KS observations
         real(dp), intent(in) :: n !! positive integer sample size
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
@@ -2658,7 +3255,10 @@ contains
     end function kstwo_loglikelihood
 
     pure function kstwo_nnlf(data, n, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent finite-sample two-sided KS observations
+        !! Evaluate kstwo negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent finite-sample two-sided KS observations
         real(dp), intent(in) :: n !! positive integer sample size
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
@@ -2667,7 +3267,10 @@ contains
     end function kstwo_nnlf
 
     pure function ncx2_loglikelihood(data, df, nc, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate ncx2 log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! positive degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2677,7 +3280,10 @@ contains
     end function ncx2_loglikelihood
 
     pure function ncx2_nnlf(data, df, nc, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate ncx2 negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! positive degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2687,7 +3293,10 @@ contains
     end function ncx2_nnlf
 
     pure function ncf_loglikelihood(data, dfn, dfd, nc, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate ncf log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: dfn !! positive numerator degrees of freedom
         real(dp), intent(in) :: dfd !! positive denominator degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
@@ -2698,7 +3307,10 @@ contains
     end function ncf_loglikelihood
 
     pure function ncf_nnlf(data, dfn, dfd, nc, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate ncf negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: dfn !! positive numerator degrees of freedom
         real(dp), intent(in) :: dfd !! positive denominator degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
@@ -3236,7 +3848,10 @@ contains
     end function zipfian_nnlf_int
 
     pure function geninvgauss_loglikelihood(data, p, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate geninvgauss log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: p !! real generalized-inverse-Gaussian shape
         real(dp), intent(in) :: b !! strictly positive generalized-inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3246,7 +3861,10 @@ contains
     end function geninvgauss_loglikelihood
 
     pure function geninvgauss_nnlf(data, p, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate geninvgauss negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: p !! real generalized-inverse-Gaussian shape
         real(dp), intent(in) :: b !! strictly positive generalized-inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3256,7 +3874,10 @@ contains
     end function geninvgauss_nnlf
 
     pure function norminvgauss_loglikelihood(data, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate norminvgauss log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! positive normal-inverse-Gaussian tail shape
         real(dp), intent(in) :: b !! normal-inverse-Gaussian skew shape with abs(b) < a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3266,7 +3887,10 @@ contains
     end function norminvgauss_loglikelihood
 
     pure function norminvgauss_nnlf(data, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate norminvgauss negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! positive normal-inverse-Gaussian tail shape
         real(dp), intent(in) :: b !! normal-inverse-Gaussian skew shape with abs(b) < a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3321,7 +3945,10 @@ contains
 
 
     pure function genhyperbolic_loglikelihood(data, p, a, b, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate genhyperbolic log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: p !! real generalized-hyperbolic tail shape
         real(dp), intent(in) :: a !! positive generalized-hyperbolic shape
         real(dp), intent(in) :: b !! generalized-hyperbolic skew shape
@@ -3332,7 +3959,10 @@ contains
     end function genhyperbolic_loglikelihood
 
     pure function genhyperbolic_nnlf(data, p, a, b, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate genhyperbolic negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: p !! real generalized-hyperbolic tail shape
         real(dp), intent(in) :: a !! positive generalized-hyperbolic shape
         real(dp), intent(in) :: b !! generalized-hyperbolic skew shape
@@ -3395,7 +4025,10 @@ contains
     end function nchypergeom_fisher_nnlf_int
 
     pure function nct_loglikelihood(data, df, nc, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate nct log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! positive noncentral-t degrees of freedom
         real(dp), intent(in) :: nc !! finite noncentrality parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3405,7 +4038,10 @@ contains
     end function nct_loglikelihood
 
     pure function nct_nnlf(data, df, nc, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate nct negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: df !! positive noncentral-t degrees of freedom
         real(dp), intent(in) :: nc !! finite noncentrality parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3415,7 +4051,10 @@ contains
     end function nct_nnlf
 
     pure function gausshyper_loglikelihood(data, a, b, c, z, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gausshyper log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! positive first beta-shape parameter
         real(dp), intent(in) :: b !! positive second beta-shape parameter
         real(dp), intent(in) :: c !! finite hypergeometric tilt exponent
@@ -3427,7 +4066,10 @@ contains
     end function gausshyper_loglikelihood
 
     pure function gausshyper_nnlf(data, a, b, c, z, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent observations
+        !! Evaluate gausshyper negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations
         real(dp), intent(in) :: a !! positive first beta-shape parameter
         real(dp), intent(in) :: b !! positive second beta-shape parameter
         real(dp), intent(in) :: c !! finite hypergeometric tilt exponent
@@ -3547,7 +4189,10 @@ contains
     end function poisson_binom_nnlf_int
 
     pure function levy_stable_loglikelihood(data, alpha, beta, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent Levy-stable observations
+        !! Evaluate levy_stable log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent Levy-stable observations
         real(dp), intent(in) :: alpha !! stability shape parameter in (0,2]
         real(dp), intent(in) :: beta !! skewness shape parameter in [-1,1]
         real(dp), intent(in), optional :: loc !! S1 location parameter (default 0)
@@ -3558,7 +4203,10 @@ contains
     end function levy_stable_loglikelihood
 
     pure function levy_stable_nnlf(data, alpha, beta, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent Levy-stable observations
+        !! Evaluate levy_stable negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent Levy-stable observations
         real(dp), intent(in) :: alpha !! stability shape parameter in (0,2]
         real(dp), intent(in) :: beta !! skewness shape parameter in [-1,1]
         real(dp), intent(in), optional :: loc !! S1 location parameter (default 0)
@@ -3569,7 +4217,10 @@ contains
     end function levy_stable_nnlf
 
     pure function studentized_range_loglikelihood(data, k, df, loc, scale) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent studentized-range observations
+        !! Evaluate studentized_range log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent studentized-range observations
         real(dp), intent(in) :: k !! number-of-means shape parameter, > 1
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
@@ -3580,7 +4231,10 @@ contains
     end function studentized_range_loglikelihood
 
     pure function studentized_range_nnlf(data, k, df, loc, scale) result(value)
-        real(dp), intent(in) :: data(:) !! independent studentized-range observations
+        !! Evaluate studentized_range negative log likelihood over independent observations.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate numerical parameters.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent studentized-range observations
         real(dp), intent(in) :: k !! number-of-means shape parameter, > 1
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! lower support location (default 0)

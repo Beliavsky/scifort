@@ -1,3 +1,15 @@
+## 2026-11-29 - Complete ordinary continuous likelihood interfaces
+
+- Add ordinary log-likelihood and NNLF C/Python methods for all 109 named
+  continuous families (218 new entry points; 302 typed ordinary likelihood
+  entry points across 130 continuous/discrete families).
+- Document purpose, observation shape and empty-sample semantics in all 218
+  native procedures without changing numerical code or public signatures.
+- Preserve native numerical domains, NaNs/infinities, density endpoints and
+  signed empty-data zeros; retain the existing discrete dispatch path.
+- Add focused reference, affine, native/C, C11/C++17, type/shape, integer-shape
+  and caller-owned scalar-output checks.
+
 ## 2026-11-29 - Ordinary discrete likelihood interfaces
 
 - Add 84 real/integer C entry points and 42 Python convenience methods for

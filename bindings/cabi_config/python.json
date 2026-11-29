@@ -2893,7 +2893,8 @@
     },
     "likelihood_bridge": {
       "manifests": [
-        "bindings/cabi_config/discrete_likelihood.json"
+        "bindings/cabi_config/discrete_likelihood.json",
+        "bindings/cabi_config/continuous_likelihood.json"
       ],
       "prefix": "likelihood_",
       "defaults": {
@@ -3148,6 +3149,878 @@
         },
         "likelihood_poisson_binom_nnlf_int": {
           "loc": 0.0
+        },
+        "likelihood_normal_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_normal_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponential_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponential_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_logistic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_logistic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_laplace_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_laplace_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_cauchy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_cauchy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rayleigh_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rayleigh_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halfnorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halfnorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halfcauchy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halfcauchy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halflogistic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halflogistic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gumbel_r_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gumbel_r_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gumbel_l_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gumbel_l_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_uniform_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_uniform_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_weibull_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_weibull_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_lognormal_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_lognormal_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_beta_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_beta_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_invgamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_invgamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_betaprime_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_betaprime_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_burr_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_burr_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_burr12_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_burr12_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_chi2_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_chi2_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_t_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_t_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_pareto_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_pareto_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_f_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_f_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_powerlaw_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_powerlaw_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_triang_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_triang_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genpareto_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genpareto_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_arcsine_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_arcsine_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_lomax_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_lomax_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_chi_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_chi_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_maxwell_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_maxwell_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_cosine_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_cosine_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_semicircular_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_semicircular_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_anglit_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_anglit_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_moyal_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_moyal_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_hypsecant_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_hypsecant_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_invgauss_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_invgauss_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_levy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_levy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_loglaplace_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_loglaplace_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_bradford_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_bradford_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncexpon_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncexpon_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_fisk_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_fisk_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_dweibull_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_dweibull_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_alpha_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_alpha_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_fatiguelife_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_fatiguelife_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genlogistic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genlogistic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gennorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gennorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_nakagami_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_nakagami_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_powernorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_powernorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_loggamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_loggamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_wald_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_wald_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gompertz_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gompertz_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_invweibull_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_invweibull_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genhalflogistic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genhalflogistic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponpow_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponpow_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponweib_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponweib_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_powerlognorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_powerlognorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_levy_l_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_levy_l_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_weibull_max_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_weibull_max_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rdist_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rdist_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_skewcauchy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_skewcauchy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_dgamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_dgamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_laplace_asymmetric_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_laplace_asymmetric_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncnorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncnorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_loguniform_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_loguniform_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_foldnorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_foldnorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_foldcauchy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_foldcauchy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_recipinvgauss_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_recipinvgauss_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncpareto_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncpareto_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponnorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_exponnorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_johnsonsb_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_johnsonsb_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_johnsonsu_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_johnsonsu_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_trapezoid_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_trapezoid_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_mielke_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_mielke_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gibrat_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gibrat_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_wrapcauchy_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_wrapcauchy_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genextreme_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genextreme_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kappa3_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kappa3_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kappa4_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kappa4_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncweibull_min_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_truncweibull_min_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gengamma_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gengamma_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halfgennorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_halfgennorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_argus_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_argus_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_erlang_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_erlang_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_crystalball_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_crystalball_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_jf_skew_t_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_jf_skew_t_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_pearson3_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_pearson3_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rel_breitwigner_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rel_breitwigner_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genexpon_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genexpon_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_skewnorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_skewnorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_tukeylambda_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_tukeylambda_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rice_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_rice_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_dpareto_lognorm_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_dpareto_lognorm_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_vonmises_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_vonmises_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_vonmises_line_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_vonmises_line_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kstwobign_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kstwobign_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_irwinhall_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_irwinhall_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_ksone_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_ksone_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kstwo_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_kstwo_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_levy_stable_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_levy_stable_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_studentized_range_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_studentized_range_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_ncx2_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_ncx2_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_ncf_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_ncf_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_geninvgauss_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_geninvgauss_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_norminvgauss_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_norminvgauss_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genhyperbolic_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_genhyperbolic_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_nct_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_nct_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gausshyper_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_gausshyper_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_landau_loglikelihood": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "likelihood_landau_nnlf": {
+          "loc": 0.0,
+          "scale": 1.0
         }
       }
     }

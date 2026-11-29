@@ -3559,3 +3559,62 @@ are comments only. The full numerical suite was not rerun: this additive batch
 changes interface policy/package initialization and documents native arrays,
 while focused interface tests and general binding regression tests cover the
 affected paths. A full suite run remains required before merge/release.
+
+
+### Ordinary continuous likelihood interfaces
+
+`api.likelihood` now also exposes ordinary log-likelihood and NNLF methods for
+all 109 named native continuous families (218 additional C/Python methods).
+Combined ordinary coverage is 130 families, 302 typed C entry points and 260
+Python convenience methods. See the
+[continuous parameter, shape and numerical contracts](../../docs/continuous_likelihood_shapes.md).
+The existing discrete dispatch path is unchanged. Continuous observations are
+converted to binary64; numerical NaNs, infinities, negative NNLF values and
+empty-data zero signs are retained.
+
+```python
+api.likelihood.normal_loglikelihood([0.2, 0.4, 0.7])
+api.likelihood.gamma_nnlf([0.2, 0.4, 0.7], a=2.0)
+api.likelihood.invgauss_nnlf([0.2, 0.4, 0.7], mu=2.0)
+api.likelihood.exponnorm_nnlf([0.2, 0.4, 0.7], K=2.0)
+```
+
+Focused checks:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_likelihood_continuous.py -v
+```
+
+Validation on 2026-11-29: eight continuous likelihood tests, eight discrete
+likelihood regression tests and ten general binding tests passed (26 test
+methods). GNU Fortran 17.0.0 20260510 (experimental) on Windows built
+checked (`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) DLLs with
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+The new native comparison program passed 1,308 native/C cases per profile,
+checking all 218 symbols with ordinary/empty samples, invalid scale,
+empty-plus-invalid parameters, NaN and infinite observations. C11/C++17 clients
+used GCC/G++ 17.0.0 20260510 (experimental), compiled with
+`-Wall -Wextra -Werror` and exercised all 218 symbols in both
+profiles. Existing discrete native/C and C/C++ clients also passed.
+
+Commands used:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_likelihood_continuous.py -v
+python -m unittest discover -s bindings/python/tests -p test_likelihood_discrete.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+All 184 pipeline artifacts passed consistency checking. Independent SciPy
+references cover all 109 families; affine identities, scalar/vector reductions,
+tails, density endpoints, negative NNLF values, integer-valued shape validation,
+input types/ranks, read-only/strided inputs, scalar array aliases and negative
+C-extent guards add focused coverage. All existing generated method
+specifications and C header includes were preserved. The shared-library source
+closure contains 234 files, adding only this bridge and its generated wrapper.
+Native declarations and executable code are unchanged; native edits are comments
+only. The full numerical suite was not rerun because this additive interface
+batch changes no numerical implementation or build script; the focused tests
+cover the new continuous path and shared likelihood/binding integration. A full
+suite run remains required before merge/release.

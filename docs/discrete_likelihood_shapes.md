@@ -135,3 +135,9 @@ the facade copies aliased inputs when needed to supply disjoint C buffers.
 The low-level `api.likelihood_bridge` group exposes all 84 typed methods and
 returns `ArrayResult(status, outputs)`, with `outputs['value']` holding the result.
 Its parameter names are those in the second table column, except `lambda_`.
+
+
+The same Python facade also provides
+[ordinary continuous likelihoods for 109 families](continuous_likelihood_shapes.md).
+Those methods always use binary64 observations and do not change the discrete
+dtype/range/overload contracts documented here.
