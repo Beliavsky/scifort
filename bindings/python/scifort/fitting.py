@@ -17,7 +17,7 @@ class FitResult:
 
 
 class BoundedFits:
-    """Fifty native families, each with ordinary and censored bounded fitting."""
+    """Ninety native families, each with ordinary and censored bounded fitting."""
     def __init__(self, api):
         self._bridge = api.fit_bridge
 
@@ -642,4 +642,483 @@ class BoundedFits:
             tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
         """Fit loggamma to exact, left/right and interval-censored observations."""
         return self._evaluate('loggamma', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+    def wald(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit wald; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('wald', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def wald_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit wald to exact, left/right and interval-censored observations."""
+        return self._evaluate('wald', 2, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def gompertz(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit gompertz; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('gompertz', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def gompertz_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit gompertz to exact, left/right and interval-censored observations."""
+        return self._evaluate('gompertz', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def invweibull(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit invweibull; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('invweibull', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def invweibull_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit invweibull to exact, left/right and interval-censored observations."""
+        return self._evaluate('invweibull', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def genhalflogistic(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit genhalflogistic; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('genhalflogistic', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def genhalflogistic_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit genhalflogistic to exact, left/right and interval-censored observations."""
+        return self._evaluate('genhalflogistic', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def exponpow(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit exponpow; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('exponpow', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def exponpow_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit exponpow to exact, left/right and interval-censored observations."""
+        return self._evaluate('exponpow', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def exponweib(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit exponweib; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('exponweib', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def exponweib_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit exponweib to exact, left/right and interval-censored observations."""
+        return self._evaluate('exponweib', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def powerlognorm(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit powerlognorm; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('powerlognorm', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def powerlognorm_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit powerlognorm to exact, left/right and interval-censored observations."""
+        return self._evaluate('powerlognorm', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def levy_l(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit levy_l; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('levy_l', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def levy_l_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit levy_l to exact, left/right and interval-censored observations."""
+        return self._evaluate('levy_l', 2, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def weibull_max(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit weibull_max; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('weibull_max', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def weibull_max_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit weibull_max to exact, left/right and interval-censored observations."""
+        return self._evaluate('weibull_max', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def rdist(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit rdist; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('rdist', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def rdist_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit rdist to exact, left/right and interval-censored observations."""
+        return self._evaluate('rdist', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def skewcauchy(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit skewcauchy; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('skewcauchy', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def skewcauchy_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit skewcauchy to exact, left/right and interval-censored observations."""
+        return self._evaluate('skewcauchy', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def dgamma(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit dgamma; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('dgamma', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def dgamma_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit dgamma to exact, left/right and interval-censored observations."""
+        return self._evaluate('dgamma', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def laplace_asymmetric(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit laplace_asymmetric; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('laplace_asymmetric', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def laplace_asymmetric_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit laplace_asymmetric to exact, left/right and interval-censored observations."""
+        return self._evaluate('laplace_asymmetric', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def truncnorm(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit truncnorm; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('truncnorm', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def truncnorm_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit truncnorm to exact, left/right and interval-censored observations."""
+        return self._evaluate('truncnorm', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def loguniform(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit loguniform; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('loguniform', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def loguniform_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit loguniform to exact, left/right and interval-censored observations."""
+        return self._evaluate('loguniform', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def foldnorm(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit foldnorm; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('foldnorm', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def foldnorm_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit foldnorm to exact, left/right and interval-censored observations."""
+        return self._evaluate('foldnorm', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def foldcauchy(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit foldcauchy; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('foldcauchy', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def foldcauchy_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit foldcauchy to exact, left/right and interval-censored observations."""
+        return self._evaluate('foldcauchy', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def recipinvgauss(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit recipinvgauss; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('recipinvgauss', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def recipinvgauss_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit recipinvgauss to exact, left/right and interval-censored observations."""
+        return self._evaluate('recipinvgauss', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def truncpareto(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit truncpareto; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('truncpareto', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def truncpareto_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit truncpareto to exact, left/right and interval-censored observations."""
+        return self._evaluate('truncpareto', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def exponnorm(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit exponnorm; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('exponnorm', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def exponnorm_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit exponnorm to exact, left/right and interval-censored observations."""
+        return self._evaluate('exponnorm', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def johnsonsb(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit johnsonsb; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('johnsonsb', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def johnsonsb_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit johnsonsb to exact, left/right and interval-censored observations."""
+        return self._evaluate('johnsonsb', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def johnsonsu(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit johnsonsu; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('johnsonsu', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def johnsonsu_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit johnsonsu to exact, left/right and interval-censored observations."""
+        return self._evaluate('johnsonsu', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def trapezoid(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit trapezoid; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('trapezoid', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def trapezoid_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit trapezoid to exact, left/right and interval-censored observations."""
+        return self._evaluate('trapezoid', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def mielke(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit mielke; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('mielke', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def mielke_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit mielke to exact, left/right and interval-censored observations."""
+        return self._evaluate('mielke', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def gibrat(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit gibrat; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('gibrat', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def gibrat_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit gibrat to exact, left/right and interval-censored observations."""
+        return self._evaluate('gibrat', 2, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def wrapcauchy(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit wrapcauchy; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('wrapcauchy', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def wrapcauchy_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit wrapcauchy to exact, left/right and interval-censored observations."""
+        return self._evaluate('wrapcauchy', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def genextreme(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit genextreme; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('genextreme', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def genextreme_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit genextreme to exact, left/right and interval-censored observations."""
+        return self._evaluate('genextreme', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def kappa3(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit kappa3; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('kappa3', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def kappa3_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit kappa3 to exact, left/right and interval-censored observations."""
+        return self._evaluate('kappa3', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def kappa4(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit kappa4; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('kappa4', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def kappa4_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit kappa4 to exact, left/right and interval-censored observations."""
+        return self._evaluate('kappa4', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def truncweibull_min(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit truncweibull_min; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('truncweibull_min', 5, data, lower, upper, guess, max_iter, tolerance)
+
+    def truncweibull_min_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit truncweibull_min to exact, left/right and interval-censored observations."""
+        return self._evaluate('truncweibull_min', 5, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def gengamma(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit gengamma; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('gengamma', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def gengamma_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit gengamma to exact, left/right and interval-censored observations."""
+        return self._evaluate('gengamma', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def halfgennorm(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit halfgennorm; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('halfgennorm', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def halfgennorm_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit halfgennorm to exact, left/right and interval-censored observations."""
+        return self._evaluate('halfgennorm', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def argus(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit argus; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('argus', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def argus_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit argus to exact, left/right and interval-censored observations."""
+        return self._evaluate('argus', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def erlang(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit erlang; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('erlang', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def erlang_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit erlang to exact, left/right and interval-censored observations."""
+        return self._evaluate('erlang', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def crystalball(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit crystalball; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('crystalball', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def crystalball_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit crystalball to exact, left/right and interval-censored observations."""
+        return self._evaluate('crystalball', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def jf_skew_t(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit jf_skew_t; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('jf_skew_t', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def jf_skew_t_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit jf_skew_t to exact, left/right and interval-censored observations."""
+        return self._evaluate('jf_skew_t', 4, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def pearson3(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit pearson3; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('pearson3', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def pearson3_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit pearson3 to exact, left/right and interval-censored observations."""
+        return self._evaluate('pearson3', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def rel_breitwigner(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit rel_breitwigner; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('rel_breitwigner', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def rel_breitwigner_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit rel_breitwigner to exact, left/right and interval-censored observations."""
+        return self._evaluate('rel_breitwigner', 3, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def genexpon(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit genexpon; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('genexpon', 5, data, lower, upper, guess, max_iter, tolerance)
+
+    def genexpon_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit genexpon to exact, left/right and interval-censored observations."""
+        return self._evaluate('genexpon', 5, uncensored, lower, upper, guess, max_iter,
+                              tolerance, censored=True, left=left, right=right, interval=interval)
+
+
+    def skewnorm(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit skewnorm; bounds and guesses follow the order in fit_shapes.md."""
+        return self._evaluate('skewnorm', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def skewnorm_censored(self, uncensored=None, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8, left=None, right=None, interval=None):
+        """Fit skewnorm to exact, left/right and interval-censored observations."""
+        return self._evaluate('skewnorm', 3, uncensored, lower, upper, guess, max_iter,
                               tolerance, censored=True, left=left, right=right, interval=interval)

@@ -1101,8 +1101,8 @@ policies support two to four ordered scalar shapes and the same five vectors;
 no generator/runtime extension is needed. Native empty-data validation retains
 coupled bounds, finite-support guards and specialist parameter subsets.
 See [multi-shape limits](../../docs/censored_shapes.md#multi-shape-batch-limits).
-The reviewed bounded-fit bridge adds ordinary and censored fits for fifty
-families (100 entry points). It flattens native allocatable parameter results and
+The reviewed bounded-fit bridge adds ordinary and censored fits for ninety
+families (180 entry points). It flattens native allocatable parameter results and
 logical success flags into caller-owned vectors and integer/real scalar outputs.
 The generator's existing dimensions, integer outputs and status policies handle
 these adapters without a parser/runtime extension. Adapter status is distinct

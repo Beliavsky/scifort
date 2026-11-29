@@ -65,6 +65,46 @@ FIXTURES = {
     'nakagami': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
     'powernorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
     'loggamma': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'wald': {'params': [0.0, 1.0], 'lower': [0.0, 0.8], 'upper': [0.0, 1.2]},
+    'gompertz': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'invweibull': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'genhalflogistic': {'params': [0.5, 0.0, 1.0], 'lower': [0.5, 0.0, 0.8], 'upper': [0.5, 0.0, 1.2]},
+    'exponpow': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'exponweib': {'params': [2.0, 3.0, 0.0, 1.0], 'lower': [2.0, 3.0, 0.0, 0.8], 'upper': [2.0, 3.0, 0.0, 1.2]},
+    'powerlognorm': {'params': [2.0, 1.0, 0.0, 1.0], 'lower': [2.0, 1.0, 0.0, 0.8], 'upper': [2.0, 1.0, 0.0, 1.2]},
+    'levy_l': {'params': [1.0, 1.0], 'lower': [1.0, 0.8], 'upper': [1.0, 1.2]},
+    'weibull_max': {'params': [2.0, 1.0, 1.0], 'lower': [2.0, 1.0, 0.8], 'upper': [2.0, 1.0, 1.2]},
+    'rdist': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'skewcauchy': {'params': [0.3, 0.0, 1.0], 'lower': [0.3, 0.0, 0.8], 'upper': [0.3, 0.0, 1.2]},
+    'dgamma': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'laplace_asymmetric': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'truncnorm': {'params': [-1.0, 2.0, 0.0, 1.0], 'lower': [-1.0, 2.0, 0.0, 0.8], 'upper': [-1.0, 2.0, 0.0, 1.2]},
+    'loguniform': {'params': [0.05, 2.0, 0.0, 1.0], 'lower': [0.05, 2.0, 0.0, 0.8], 'upper': [0.05, 2.0, 0.0, 1.2]},
+    'foldnorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'foldcauchy': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'recipinvgauss': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'truncpareto': {'params': [2.0, 4.0, -1.0, 0.5], 'lower': [2.0, 4.0, -1.0, 0.4], 'upper': [2.0, 4.0, -1.0, 0.6]},
+    'exponnorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'johnsonsb': {'params': [0.3, 1.0, 0.0, 1.0], 'lower': [0.3, 1.0, 0.0, 0.8], 'upper': [0.3, 1.0, 0.0, 1.2]},
+    'johnsonsu': {'params': [0.3, 1.0, 0.0, 1.0], 'lower': [0.3, 1.0, 0.0, 0.8], 'upper': [0.3, 1.0, 0.0, 1.2]},
+    'trapezoid': {'params': [0.2, 0.7, 0.0, 1.0], 'lower': [0.2, 0.7, 0.0, 0.8], 'upper': [0.2, 0.7, 0.0, 1.2]},
+    'mielke': {'params': [2.0, 3.0, 0.0, 1.0], 'lower': [2.0, 3.0, 0.0, 0.8], 'upper': [2.0, 3.0, 0.0, 1.2]},
+    'gibrat': {'params': [0.0, 1.0], 'lower': [0.0, 0.8], 'upper': [0.0, 1.2]},
+    'wrapcauchy': {'params': [0.4, 0.0, 1.0], 'lower': [0.4, 0.0, 0.8], 'upper': [0.4, 0.0, 1.2]},
+    'genextreme': {'params': [0.2, 0.0, 1.0], 'lower': [0.2, 0.0, 0.8], 'upper': [0.2, 0.0, 1.2]},
+    'kappa3': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'kappa4': {'params': [0.5, 0.2, 0.0, 1.0], 'lower': [0.5, 0.2, 0.0, 0.8], 'upper': [0.5, 0.2, 0.0, 1.2]},
+    'truncweibull_min': {'params': [2.0, 0.05, 2.0, 0.0, 1.0], 'lower': [2.0, 0.05, 2.0, 0.0, 0.8], 'upper': [2.0, 0.05, 2.0, 0.0, 1.2]},
+    'gengamma': {'params': [2.0, 3.0, 0.0, 1.0], 'lower': [2.0, 3.0, 0.0, 0.8], 'upper': [2.0, 3.0, 0.0, 1.2]},
+    'halfgennorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'argus': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'erlang': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'crystalball': {'params': [2.0, 3.0, 0.0, 1.0], 'lower': [2.0, 3.0, 0.0, 0.8], 'upper': [2.0, 3.0, 0.0, 1.2]},
+    'jf_skew_t': {'params': [2.0, 3.0, 0.0, 1.0], 'lower': [2.0, 3.0, 0.0, 0.8], 'upper': [2.0, 3.0, 0.0, 1.2]},
+    'pearson3': {'params': [0.3, 0.0, 1.0], 'lower': [0.3, 0.0, 0.8], 'upper': [0.3, 0.0, 1.2]},
+    'rel_breitwigner': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'genexpon': {'params': [1.0, 2.0, 1.0, 0.0, 1.0], 'lower': [1.0, 2.0, 1.0, 0.0, 0.8], 'upper': [1.0, 2.0, 1.0, 0.0, 1.2]},
+    'skewnorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
 }
 
 
@@ -99,6 +139,43 @@ SHAPE_NAMES = {
     'nakagami': ['nu'],
     'powernorm': ['c'],
     'loggamma': ['c'],
+    'gompertz': ['c'],
+    'invweibull': ['c'],
+    'genhalflogistic': ['c'],
+    'exponpow': ['b'],
+    'exponweib': ['a', 'c'],
+    'powerlognorm': ['c', 's'],
+    'weibull_max': ['c'],
+    'rdist': ['c'],
+    'skewcauchy': ['a'],
+    'dgamma': ['a'],
+    'laplace_asymmetric': ['kappa'],
+    'truncnorm': ['a', 'b'],
+    'loguniform': ['a', 'b'],
+    'foldnorm': ['c'],
+    'foldcauchy': ['c'],
+    'recipinvgauss': ['mu_shape'],
+    'truncpareto': ['b', 'c'],
+    'exponnorm': ['k'],
+    'johnsonsb': ['a', 'b'],
+    'johnsonsu': ['a', 'b'],
+    'trapezoid': ['c', 'd'],
+    'mielke': ['k', 's'],
+    'wrapcauchy': ['c'],
+    'genextreme': ['c'],
+    'kappa3': ['a'],
+    'kappa4': ['h', 'k'],
+    'truncweibull_min': ['c', 'a', 'b'],
+    'gengamma': ['a', 'c'],
+    'halfgennorm': ['beta'],
+    'argus': ['chi'],
+    'erlang': ['a'],
+    'crystalball': ['beta', 'm'],
+    'jf_skew_t': ['a', 'b'],
+    'pearson3': ['skew'],
+    'rel_breitwigner': ['rho'],
+    'genexpon': ['a', 'b', 'c'],
+    'skewnorm': ['a'],
 }
 
 
@@ -161,7 +238,7 @@ class FittingTests(unittest.TestCase):
                             f'if(st || fs || !ok || !isfinite(nll) || fabs(nll-({expected.nllf.hex()}))>2e-12) return 1;'))
                 client=folder/'client.c'
                 client.write_text('#include "scifort.h"\n#include <math.h>\nint main(void) {\n'
-                    'double x[3]={.2,.4,.7},lo[4],hi[4],g[4],p[4],nll,dummy=0,dummy2=0,dummy3=0,dummy4=0;\n'
+                    'double x[3]={.2,.4,.7},lo[5],hi[5],g[5],p[5],nll,dummy=0,dummy2=0,dummy3=0,dummy4=0;\n'
                     'int it,ev,fs,ok,st;\n'+'\n'.join(calls)+'\nreturn 0;\n}\n',encoding='ascii')
                 for compiler,standard in (('gcc','c11'),('g++','c++17')):
                     if not shutil.which(compiler):continue
@@ -268,6 +345,37 @@ class FittingTests(unittest.TestCase):
                     self.assertEqual(wrong.status,1)
                     self.assertTrue(np.all(np.isnan(wrong.outputs['params'])))
                     self.assertEqual(wrong.outputs['fit_status'],2)
+
+    def test_extended_family_constraints_and_five_parameter_outputs(self):
+        invalid = {
+            'truncnorm': [2., 1., 0., 1.],
+            'loguniform': [2., 1., 0., 1.],
+            'truncpareto': [2., .5, 0., 1.],
+            'trapezoid': [.8, .2, 0., 1.],
+            'truncweibull_min': [2., 2., 1., 0., 1.],
+            'crystalball': [2., 1., 0., 1.],
+            'gengamma': [2., 0., 0., 1.],
+        }
+        for _,_,api in self.builds:
+            with self.assertRaises(ValueError):
+                api.fit.gibrat_censored([.2,.4],lower=[-.1,.5],upper=[.1,2.])
+            for family,p in invalid.items():
+                for suffix in ('','_censored'):
+                    result=getattr(api.fit,family+suffix)([.2,.4,.7],lower=p,upper=p)
+                    self.assertFalse(result.success,(family,suffix))
+                    self.assertEqual(result.status,3,(family,suffix))
+            for family in ('truncweibull_min','genexpon'):
+                p=np.array(FIXTURES[family]['params'])
+                for suffix in ('','_censored'):
+                    out=np.full(5,77.)
+                    args=([np.array([.2,.4,.7]),[],[],[],[]]
+                          if suffix else [np.array([.2,.4,.7])])
+                    result=getattr(api.fit_bridge,family+suffix)(
+                        *args,p,p.copy(),p.copy(),out={'params':out})
+                    self.assertEqual(result.status,0)
+                    self.assertEqual(result.outputs['fit_status'],0)
+                    self.assertTrue(np.shares_memory(out,result.outputs['params']))
+                    np.testing.assert_array_equal(out,p)
 
     def test_guess_clipping_and_caller_owned_outputs(self):
         for _,_,api in self.builds:

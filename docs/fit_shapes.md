@@ -1,7 +1,7 @@
 # Bounded fitting interfaces and array contracts
 
-The C/Python fitting interface exposes 50 native families with ordinary and
-censored methods: 100 entry points. It calls the existing deterministic bounded
+The C/Python fitting interface exposes 90 native families with ordinary and
+censored methods: 180 entry points. It calls the existing deterministic bounded
 optimizer in [fit.f90](../src/fit.f90), through its public overloaded fit names.
 The censored specifics remain private. No optimizer, stopping rule, likelihood,
 or native public name is changed. This is SciFort's bounded fitting contract;
@@ -52,6 +52,46 @@ Equality of lower and upper bounds fixes that parameter.
 | `nakagami` | 3 | `nu, loc, scale` |
 | `powernorm` | 3 | `c, loc, scale` |
 | `loggamma` | 3 | `c, loc, scale` |
+| `wald` | 2 | `loc, scale` |
+| `gompertz` | 3 | `c, loc, scale` |
+| `invweibull` | 3 | `c, loc, scale` |
+| `genhalflogistic` | 3 | `c, loc, scale` |
+| `exponpow` | 3 | `b, loc, scale` |
+| `exponweib` | 4 | `a, c, loc, scale` |
+| `powerlognorm` | 4 | `c, s, loc, scale` |
+| `levy_l` | 2 | `loc, scale` |
+| `weibull_max` | 3 | `c, loc, scale` |
+| `rdist` | 3 | `c, loc, scale` |
+| `skewcauchy` | 3 | `a, loc, scale` |
+| `dgamma` | 3 | `a, loc, scale` |
+| `laplace_asymmetric` | 3 | `kappa, loc, scale` |
+| `truncnorm` | 4 | `a, b, loc, scale` |
+| `loguniform` | 4 | `a, b, loc, scale` |
+| `foldnorm` | 3 | `c, loc, scale` |
+| `foldcauchy` | 3 | `c, loc, scale` |
+| `recipinvgauss` | 3 | `mu, loc, scale` |
+| `truncpareto` | 4 | `b, c, loc, scale` |
+| `exponnorm` | 3 | `K, loc, scale` |
+| `johnsonsb` | 4 | `a, b, loc, scale` |
+| `johnsonsu` | 4 | `a, b, loc, scale` |
+| `trapezoid` | 4 | `c, d, loc, scale` |
+| `mielke` | 4 | `k, s, loc, scale` |
+| `gibrat` | 2 | `loc, scale` |
+| `wrapcauchy` | 3 | `c, loc, scale` |
+| `genextreme` | 3 | `c, loc, scale` |
+| `kappa3` | 3 | `a, loc, scale` |
+| `kappa4` | 4 | `h, k, loc, scale` |
+| `truncweibull_min` | 5 | `c, a, b, loc, scale` |
+| `gengamma` | 4 | `a, c, loc, scale` |
+| `halfgennorm` | 3 | `beta, loc, scale` |
+| `argus` | 3 | `chi, loc, scale` |
+| `erlang` | 3 | `a, loc, scale` |
+| `crystalball` | 4 | `beta, m, loc, scale` |
+| `jf_skew_t` | 4 | `a, b, loc, scale` |
+| `pearson3` | 3 | `skew, loc, scale` |
+| `rel_breitwigner` | 3 | `rho, loc, scale` |
+| `genexpon` | 5 | `a, b, c, loc, scale` |
+| `skewnorm` | 3 | `a, loc, scale` |
 
 Parameterizations and supports are those of the native likelihoods. For example,
 gamma scale is its inverse rate, lognormal scale is `exp(mean(log(x-loc)))`, and
@@ -67,13 +107,40 @@ objective returns native status 3 rather than a fabricated estimate.
 
 Existing restrictions on **censored** fits remain:
 
-- Lognormal and gamma require fixed location. Exact observations at the fixed
+- Lognormal, Gibrat and gamma require fixed location. Exact observations at the fixed
   lower endpoint are rejected by the censored gamma routine.
 - Beta requires fixed location and width, a finite upper support edge, and no
   exact observations at either endpoint. Equal finite interval endpoints count
   as exact observations for this restriction.
 - Other family-specific numerical limitations remain those of their native
   likelihood. Bounds do not expand the supported numerical domains.
+
+## Coupled shape parameters
+
+The expanded interface includes five-parameter vectors:
+`truncweibull_min(c,a,b,loc,scale)` and `genexpon(a,b,c,loc,scale)`.
+Each component has its own lower/upper bound; those independent bounds do not
+express a relationship between different shape parameters. Choose boxes with a
+valid region or fix shapes with equal bounds. Invalid trial parameters retain
+the native objective behavior; a box with no finite objective returns status 3.
+
+| Family | Relationships between shape parameters |
+| --- | --- |
+| `truncnorm` | `a<b`; standardized truncation bounds |
+| `loguniform` | `0<a<b`; standardized support cutoffs |
+| `truncpareto` | `b!=0`, `c>1`; negative power is a SciFort extension |
+| `trapezoid` | `0<=c<=d<=1`; plateau endpoints in standardized support |
+| `truncweibull_min` | `c>0`, `0<=a<b`; Weibull shape followed by standardized cutoffs |
+| `johnsonsb`, `johnsonsu` | finite signed `a`, positive `b` |
+| `crystalball` | `beta>0`, `m>1` |
+| `genexpon` | `a,b,c>0` |
+
+These relationships are necessary, with additional representability and
+numerical-domain restrictions inherited from the likelihoods. In particular,
+Kappa4, generalized gamma, Crystal Ball and truncated families retain their
+[documented native limits](censored_shapes.md#multi-shape-batch-limits).
+The adapters do not widen those domains. Censored Gibrat requires fixed
+location, just as its native fit overload does.
 
 ## Array contracts
 

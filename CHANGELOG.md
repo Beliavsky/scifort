@@ -1,3 +1,12 @@
+## 2026-11-29 - Extend bounded fitting interfaces to ninety families
+
+- Add 80 ordinary/censored C and Python fitting methods for 40 continuous
+  families, bringing reviewed coverage to 180 entry points.
+- Document observation-array shapes, canonical parameter order, five-parameter
+  vectors and the existing fixed-location restriction for censored Gibrat fits.
+- Extend independent reference, native/C, C11/C++17, invalid-shape and owned-output
+  tests, preserving the native optimizer and likelihood implementations.
+
 ## 2026-11-29 - Extend bounded fitting interfaces to fifty families
 
 - Add 60 ordinary/censored C and Python fitting entry points for 30 more

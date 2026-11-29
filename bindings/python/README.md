@@ -3262,7 +3262,7 @@ compilers/platforms were not newly validated.
 
 `api.fit.<family>` fits ordinary observations and
 `api.fit.<family>_censored` fits exact, left/right and interval-censored groups.
-Fifty families have both methods (100 C/Python entry points). See the
+Ninety families have both methods (180 C/Python entry points). See the
 [family/parameter-order table and contracts](../../docs/fit_shapes.md),
 [generated shape contracts](../../docs/fit_bridge_shapes.md), and
 [C header](../../include/scifort_generated_fit.h).
@@ -3285,10 +3285,23 @@ pareto_fit = api.fit.pareto_censored([0.2, 0.4, 0.7], right=[0.8],
                                     lower=[2.0, -1.0, 0.1], upper=[2.0, -1.0, 0.8])
 ```
 
+Five-parameter fits use the same vector interface. For example, this fixes
+three generalized-exponential shapes and location while fitting scale:
+
+```python
+genexpon_fit = api.fit.genexpon_censored(
+    [0.2, 0.4, 0.7], left=[0.1], right=[0.8], interval=[[0.3, 0.5]],
+    lower=[1.0, 2.0, 1.0, 0.0, 0.8], upper=[1.0, 2.0, 1.0, 0.0, 1.2])
+```
+
+`truncweibull_min` also has five parameters, ordered `c,a,b,loc,scale`.
+See the [coupled shape constraints](../../docs/fit_shapes.md#coupled-shape-parameters)
+when choosing bounds for truncated, trapezoidal and related distributions.
+
 Bounds and optional `guess` use canonical native parameter order, ending in
 `loc,scale`. Equal bounds fix a parameter. `max_iter` defaults to 1000 and
 `tolerance` to `sqrt(epsilon(binary64))`. The native optimizer is unchanged;
-SciPy optimizer behavior is not promised. Censored lognormal/gamma require fixed
+SciPy optimizer behavior is not promised. Censored lognormal/Gibrat/gamma require fixed
 location; censored beta requires fixed location and width and rejects exact
 endpoint observations. These existing native restrictions remain in force.
 
@@ -3360,6 +3373,35 @@ Python method specifications, all 40 prior C prototypes, existing bridge bodies
 and existing ABI policies were checked for preservation. The source closure
 remains 230 files. Native numerical statements/signatures are unchanged; only
 observation-array comments were added. ASCII, encoding, line lengths, local
+links and whitespace checks passed. The full numerical suite was not rerun for
+this isolated additive interface batch; other compilers/platforms were not
+newly validated.
+
+### Forty-family fitting extension validation (2026-11-29)
+
+Eight fitting tests, ten general binding tests and seven censored-likelihood
+regression tests passed (25 test methods), using the focused commands above.
+All 180 fitting entry points were exercised in checked
+(`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) libraries. Both builds
+also use `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, SciPy 1.15.3
+and NumPy 2.2.6 were used.
+
+Fixed-parameter densities and mixed-censoring objectives for all ninety families
+agree with independent SciPy references. The forty new fixtures were checked
+for finite ordinary and censored objectives before building. Native/C comparisons
+cover all 180 methods with absent/present guesses and iteration-limited fits;
+C11/C++17 clients exercise all 180 symbols in both profiles. Additional tests
+cover coupled invalid shapes, censored Gibrat's fixed-location restriction, and
+caller-owned five-parameter outputs. Generalized-exponential and truncated-Weibull
+five-parameter examples converged with runtime checks enabled; the former is
+shown above.
+
+All 176 generated artifacts passed the consistency check. Existing bridge bodies,
+ABI policies, all 100 prior C prototypes and generated Python method specifications
+were checked for preservation. The source closure remains 230 files. Native
+numerical statements and signatures are unchanged; native edits only document
+observation-array shapes. Source encodings, ASCII, Fortran line lengths, local
 links and whitespace checks passed. The full numerical suite was not rerun for
 this isolated additive interface batch; other compilers/platforms were not
 newly validated.

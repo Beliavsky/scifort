@@ -13061,3 +13061,13 @@ source edits only document observation-array shapes. Existing numerical
 provenance and notices remain applicable. SciPy is used for independent
 fixed-parameter density reference values in tests. No new dependency or license
 text is added.
+
+### Forty-family bounded fitting interface extension (2026-11-29)
+
+The forty-family extension of `src/c_api/fit_bridge.f90`, generator policy,
+Python fitting facade and tests is original MIT SciFort interface code calling
+existing native fit generics. Native source changes only document observation
+shapes. No optimizer, likelihood implementation, coefficient, stopping rule or
+third-party source is added; existing numerical provenance and notices apply.
+SciPy supplies independent density and mixed-censoring reference values. No new
+runtime dependency or license text is imported.
