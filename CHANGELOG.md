@@ -1,3 +1,13 @@
+## 2026-11-29 - Complete discrete bounded fitting interfaces
+
+- Add integer and real observation C adapters and Python methods for all 21
+  native discrete fitting families (42 new symbols, 260 total fitting symbols).
+- Document constrained observation arrays, integer parameter projection and
+  variable-length Poisson-binomial probability/bound/guess/result vectors.
+- Add focused likelihood references, native/C agreement, C11/C++17 clients,
+  endpoint, invalid-input, integer-range and caller-owned-output checks.
+- Preserve native numerical algorithms and existing continuous interfaces.
+
 ## 2026-11-29 - Complete continuous bounded fitting interfaces
 
 - Add the final 38 ordinary/censored C and Python fitting entry points, covering

@@ -1111,3 +1111,11 @@ from optimizer status; see [fitting contracts](../../docs/fit_shapes.md).
 Fitting adapters call the native public overloaded fit names. Censored-specific
 implementations remain private and are selected through a `censored_data`
 argument. Importing their private specific names is not a supported native API.
+
+
+The fitting policy also covers all 21 native discrete families, with real and
+C integer observation arrays (42 additional symbols; 260 total fitting symbols).
+The reviewed dimensions handle variable-length Poisson-binomial parameter
+vectors without a parser or runtime change. Native/Python integer projection
+and parameter-vector contracts are documented in
+[discrete fitting contracts](../../docs/fit_shapes.md#discrete-families-and-lattice-contracts).

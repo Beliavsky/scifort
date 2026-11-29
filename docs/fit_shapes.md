@@ -1,7 +1,8 @@
 # Bounded fitting interfaces and array contracts
 
 The C/Python fitting interface exposes 109 native continuous families with ordinary and
-censored methods: 218 entry points. It calls the existing deterministic bounded
+censored methods (218 entry points), plus 21 discrete families with real and
+integer observation methods (42 entry points): 260 C entry points in total. It calls the existing deterministic bounded
 optimizer in [fit.f90](../src/fit.f90), through its public overloaded fit names.
 The censored specifics remain private. No optimizer, stopping rule, likelihood,
 or native public name is changed. This is SciFort's bounded fitting contract;
@@ -190,7 +191,7 @@ objective (native status 3), rather than an extrapolated fit.
 | --- | --- |
 | Ordinary bridge | `data(n)`; `lower(np)`, `upper(np)`, `guess(np)`, `params(np)` |
 | Censored bridge | `uncensored(nu)`, `left(nl)`, `right(nr)`, `interval_lower(ni)`, `interval_upper(ni)`; the same four parameter vectors `(np)` |
-| Native ordinary family procedures | `data(n_obs)`; explicit-shape bounds/guess of the family count in the table |
+| Native ordinary family procedures | `data(n_obs)`; explicit-shape bounds/guess of the family count in the table, except variable-length Poisson-binomial vectors |
 | Shared native `bounded_fit` | `n_params=size(lower)>=1`; `upper`, optional `guess`, and `integral` all `(n_params)`; `data(n_obs)` may be empty when censored data is supplied |
 | Native `evaluate_family` | `params(n_params)` in the selected family's canonical order; `data(n_obs)` ignored when censored data is supplied |
 | Native `project_point` | `n_params=size(point)`; `point`, `lower`, `upper`, `integral` all `(n_params)`; empty vectors give an empty projection |
@@ -199,7 +200,8 @@ objective (native status 3), rather than an extrapolated fit.
 The generated C adapters use explicit lengths and explicit-shape interoperable
 arrays. See the [generated contracts](fit_bridge_shapes.md),
 [bridge](../src/c_api/fit_bridge.f90), and [C header](../include/scifort_generated_fit.h).
-The family count must equal `np`, not merely fit inside a larger buffer.
+For fixed-count families, the family count must equal `np`, not merely fit
+inside a larger buffer. Poisson-binomial uses all `np-1` probability entries.
 The native ordinary API's empty-data behavior is unchanged; these foreign
 adapters deliberately require at least one observation for fitting.
 
@@ -266,7 +268,8 @@ censored = api.fit.exponential_censored([0.2, 0.4, 0.7], right=[1.0],
 print(ordinary.params, ordinary.success, censored.status)
 ```
 
-Every listed family has `api.fit.<family>` and `api.fit.<family>_censored`.
+Every continuous family listed above has `api.fit.<family>` and
+`api.fit.<family>_censored`. The discrete families below have ordinary fits only.
 Censored methods accept optional `uncensored`, `left`, `right`, and
 `interval(ni,2)` groups. Each method requires keyword vectors `lower` and `upper`;
 `guess`, `max_iter`, and `tolerance` are optional. Omitted groups are empty.
@@ -281,3 +284,79 @@ The low-level `api.fit_bridge` group returns `ArrayResult`: its `status` is the
 adapter code and `outputs['fit_status']` is the native code. Its optional
 `out={'params': buffer}` supplies the parameter output buffer directly. Python
 high-level results do not share input storage and do not require cleanup.
+
+
+## Discrete families and lattice contracts
+
+All 21 native discrete fitting families are available as `api.fit.<family>`.
+Together with the 109 continuous families, this covers all 130 named native
+bounded-fit families; censored discrete fits are not provided by the native API.
+Parameter bounds, guesses and results are binary64 vectors, including coordinates
+constrained to integers. There is no `scale` parameter for discrete fits.
+
+| Family | Parameter count | Parameter order | Integer coordinates |
+| --- | ---: | --- | --- |
+| `bernoulli` | 2 | `p, loc` | `loc` |
+| `poisson` | 2 | `mu, loc` | `loc` |
+| `geometric` | 2 | `p, loc` | `loc` |
+| `binomial` | 3 | `n, p, loc` | `n, loc` |
+| `negative_binomial` | 3 | `n, p, loc` | `n, loc` |
+| `randint` | 3 | `low, high, loc` | `low, high, loc` |
+| `planck` | 2 | `lambda, loc` | `loc` |
+| `dlaplace` | 2 | `a, loc` | `loc` |
+| `logser` | 2 | `p, loc` | `loc` |
+| `betabinom` | 4 | `n, a, b, loc` | `n, loc` |
+| `hypergeom` | 4 | `M, n, N, loc` | `M, n, N, loc` |
+| `nhypergeom` | 4 | `M, n, r, loc` | `M, n, r, loc` |
+| `boltzmann` | 3 | `lambda, N, loc` | `N, loc` |
+| `betanbinom` | 4 | `n, a, b, loc` | `n, loc` |
+| `yulesimon` | 2 | `alpha, loc` | `loc` |
+| `zipf` | 2 | `a, loc` | `loc` |
+| `zipfian` | 3 | `a, n, loc` | `n, loc` |
+| `skellam` | 3 | `mu1, mu2, loc` | `loc` |
+| `nchypergeom_fisher` | 5 | `M, n, N, odds, loc` | `M, n, N, loc` |
+| `nchypergeom_wallenius` | 5 | `M, n, N, odds, loc` | `M, n, N, loc` |
+| `poisson_binom` | len(p)+1 | `p(:), loc` | `loc` |
+
+
+All integer coordinates use the existing native projection: lower bounds round
+up, upper bounds round down, and guesses are clipped, rounded with `anint`, then
+clipped again. A bound interval containing no integer is native invalid input
+(status 2, raised as `ValueError` by Python). In particular, the existing native
+negative-binomial and beta-negative-binomial bounded fits constrain `n` to
+integers; this does not extend to every SciPy parameter domain. Hypergeometric
+population/sample relationships and all other likelihood domain restrictions
+remain in force. Choose a box with a valid region; an entirely invalid objective
+returns native status 3. Integer `loc` moves the entire observation lattice.
+
+`poisson_binom` accepts variable-length bounds/guess/output vectors of equal
+length `np`. The first `np-1` entries are Bernoulli probabilities; the final
+entry is integer `loc`. At least one probability (`np>=2`) is required for a
+finite native fitting objective. `np=1` reaches the native no-finite-objective
+status 3; `np=0` fails the interface dimension guard. Individual probabilities
+may equal zero or one when the observations remain supported. The number of
+trials is fixed by vector length, rather than optimized.
+
+The C symbols are `scifort_<family>_fit_f64` for real observations and
+`scifort_<family>_fit_int_f64` for C `int` observations. Both use dimensions
+`n,np`, followed by `data(n),lower(np),upper(np),guess(np)`, controls, and the
+same outputs/status contract as continuous fits. The generated Fortran versions
+use explicit shapes. Real observations must be finite; fractional observations
+are passed to the native lattice likelihood without truncation, generally
+yielding status 3. Both adapters require a nonempty observation vector.
+
+Python chooses the integer overload for integer arrays/lists and the real
+overload for real arrays/lists. Integer observations must fit the reviewed
+signed C integer range; out-of-range integers raise `ValueError` before calling
+C. Floating input is not silently converted to integers. Strided/read-only
+inputs and aliases are accepted by the high-level facade, which supplies
+disjoint input buffers. Returned parameter arrays own their storage.
+
+```python
+poisson = api.fit.poisson([0, 1, 2, 3], lower=[0.01, 0], upper=[8, 0])
+binomial = api.fit.binomial([0, 1, 2],
+                            lower=[5, 0.01, 0], upper=[5, 0.99, 0])
+poisson_binom = api.fit.poisson_binom([0, 1, 2],
+                                    lower=[0.01, 0.01, 0.01, 0],
+                                    upper=[0.99, 0.99, 0.99, 0])
+```

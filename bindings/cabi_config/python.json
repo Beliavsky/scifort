@@ -2678,6 +2678,216 @@
           "has_guess": 0,
           "max_iter": 1000,
           "tolerance": 1.4901161193847656e-08
+        },
+        "fit_bernoulli": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_bernoulli_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_poisson": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_poisson_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_geometric": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_geometric_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_binomial": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_binomial_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_negative_binomial": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_negative_binomial_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_randint": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_randint_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_planck": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_planck_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_dlaplace": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_dlaplace_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_logser": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_logser_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_betabinom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_betabinom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_hypergeom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_hypergeom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_nhypergeom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_nhypergeom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_boltzmann": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_boltzmann_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_betanbinom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_betanbinom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_yulesimon": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_yulesimon_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_zipf": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_zipf_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_zipfian": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_zipfian_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_skellam": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_skellam_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_nchypergeom_fisher": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_nchypergeom_fisher_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_nchypergeom_wallenius": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_nchypergeom_wallenius_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_poisson_binom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_poisson_binom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
         }
       }
     }

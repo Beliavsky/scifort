@@ -3788,9 +3788,10 @@ contains
     end subroutine halflogistic_fit
 
     subroutine bernoulli_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
-        real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
+        real(dp), intent(in) :: lower(2) !! finite lower bounds in p, loc order
+        real(dp), intent(in) :: upper(2) !! finite upper bounds in p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(2) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3802,9 +3803,10 @@ contains
             max_iter, tolerance)
     end subroutine bernoulli_fit_real
     subroutine bernoulli_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
-        real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
+        real(dp), intent(in) :: lower(2) !! finite lower bounds in p, loc order
+        real(dp), intent(in) :: upper(2) !! finite upper bounds in p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(2) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3813,9 +3815,10 @@ contains
         call bernoulli_fit_real(real(data, dp), lower, upper, result, guess, max_iter, tolerance)
     end subroutine bernoulli_fit_int
     subroutine poisson_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
-        real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
+        real(dp), intent(in) :: lower(2) !! finite lower bounds in mu, loc order
+        real(dp), intent(in) :: upper(2) !! finite upper bounds in mu, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(2) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3827,9 +3830,10 @@ contains
             max_iter, tolerance)
     end subroutine poisson_fit_real
     subroutine poisson_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
-        real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
+        real(dp), intent(in) :: lower(2) !! finite lower bounds in mu, loc order
+        real(dp), intent(in) :: upper(2) !! finite upper bounds in mu, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(2) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3838,9 +3842,10 @@ contains
         call poisson_fit_real(real(data, dp), lower, upper, result, guess, max_iter, tolerance)
     end subroutine poisson_fit_int
     subroutine geometric_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
-        real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
+        real(dp), intent(in) :: lower(2) !! finite lower bounds in p, loc order
+        real(dp), intent(in) :: upper(2) !! finite upper bounds in p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(2) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3852,9 +3857,10 @@ contains
             max_iter, tolerance)
     end subroutine geometric_fit_real
     subroutine geometric_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
-        real(dp), intent(in) :: lower(2) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(2) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
+        real(dp), intent(in) :: lower(2) !! finite lower bounds in p, loc order
+        real(dp), intent(in) :: upper(2) !! finite upper bounds in p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(2) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3863,9 +3869,10 @@ contains
         call geometric_fit_real(real(data, dp), lower, upper, result, guess, max_iter, tolerance)
     end subroutine geometric_fit_int
     subroutine binomial_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
-        real(dp), intent(in) :: lower(3) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(3) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
+        real(dp), intent(in) :: lower(3) !! finite lower bounds in n, p, loc order
+        real(dp), intent(in) :: upper(3) !! finite upper bounds in n, p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(3) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3877,9 +3884,10 @@ contains
             max_iter, tolerance)
     end subroutine binomial_fit_real
     subroutine binomial_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
-        real(dp), intent(in) :: lower(3) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(3) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
+        real(dp), intent(in) :: lower(3) !! finite lower bounds in n, p, loc order
+        real(dp), intent(in) :: upper(3) !! finite upper bounds in n, p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(3) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3888,9 +3896,10 @@ contains
         call binomial_fit_real(real(data, dp), lower, upper, result, guess, max_iter, tolerance)
     end subroutine binomial_fit_int
     subroutine negative_binomial_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
-        real(dp), intent(in) :: lower(3) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(3) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
+        real(dp), intent(in) :: lower(3) !! finite lower bounds in n, p, loc order
+        real(dp), intent(in) :: upper(3) !! finite upper bounds in n, p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(3) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -3902,9 +3911,10 @@ contains
             max_iter, tolerance)
     end subroutine negative_binomial_fit_real
     subroutine negative_binomial_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
-        real(dp), intent(in) :: lower(3) !! finite lower bounds in canonical parameter order
-        real(dp), intent(in) :: upper(3) !! finite upper bounds in canonical parameter order
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
+        real(dp), intent(in) :: lower(3) !! finite lower bounds in n, p, loc order
+        real(dp), intent(in) :: upper(3) !! finite upper bounds in n, p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
         real(dp), intent(in), optional :: guess(3) !! starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
@@ -4912,7 +4922,8 @@ contains
 
 
     subroutine randint_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in low, high, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in low, high, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4924,7 +4935,8 @@ contains
     end subroutine randint_fit_real
 
     subroutine randint_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in low, high, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in low, high, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4935,7 +4947,8 @@ contains
     end subroutine randint_fit_int
 
     subroutine planck_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in lambda, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in lambda, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4947,7 +4960,8 @@ contains
     end subroutine planck_fit_real
 
     subroutine planck_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in lambda, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in lambda, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4958,7 +4972,8 @@ contains
     end subroutine planck_fit_int
 
     subroutine dlaplace_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in a, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in a, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4970,7 +4985,8 @@ contains
     end subroutine dlaplace_fit_real
 
     subroutine dlaplace_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in a, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in a, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4981,7 +4997,8 @@ contains
     end subroutine dlaplace_fit_int
 
     subroutine logser_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in p, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4993,7 +5010,8 @@ contains
     end subroutine logser_fit_real
 
     subroutine logser_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in p, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in p, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5005,7 +5023,8 @@ contains
 
 
     subroutine betabinom_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in n, a, b, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in n, a, b, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5017,7 +5036,8 @@ contains
     end subroutine betabinom_fit_real
 
     subroutine betabinom_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in n, a, b, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in n, a, b, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5028,7 +5048,8 @@ contains
     end subroutine betabinom_fit_int
 
     subroutine hypergeom_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in M, n, N, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in M, n, N, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5040,7 +5061,8 @@ contains
     end subroutine hypergeom_fit_real
 
     subroutine hypergeom_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in M, n, N, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in M, n, N, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5051,7 +5073,8 @@ contains
     end subroutine hypergeom_fit_int
 
     subroutine nhypergeom_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in M, n, r, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in M, n, r, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5063,7 +5086,8 @@ contains
     end subroutine nhypergeom_fit_real
 
     subroutine nhypergeom_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in M, n, r, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in M, n, r, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5074,7 +5098,8 @@ contains
     end subroutine nhypergeom_fit_int
 
     subroutine boltzmann_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in lambda, N, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in lambda, N, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5086,7 +5111,8 @@ contains
     end subroutine boltzmann_fit_real
 
     subroutine boltzmann_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in lambda, N, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in lambda, N, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5098,7 +5124,8 @@ contains
 
 
     subroutine betanbinom_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in n, a, b, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in n, a, b, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5110,7 +5137,8 @@ contains
     end subroutine betanbinom_fit_real
 
     subroutine betanbinom_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in n, a, b, loc order
         real(dp), intent(in) :: upper(4) !! upper bounds in n, a, b, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5121,7 +5149,8 @@ contains
     end subroutine betanbinom_fit_int
 
     subroutine yulesimon_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in alpha, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in alpha, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5133,7 +5162,8 @@ contains
     end subroutine yulesimon_fit_real
 
     subroutine yulesimon_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in alpha, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in alpha, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5144,7 +5174,8 @@ contains
     end subroutine yulesimon_fit_int
 
     subroutine zipf_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in a, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in a, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5156,7 +5187,8 @@ contains
     end subroutine zipf_fit_real
 
     subroutine zipf_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in a, loc order
         real(dp), intent(in) :: upper(2) !! upper bounds in a, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5167,7 +5199,8 @@ contains
     end subroutine zipf_fit_int
 
     subroutine zipfian_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in a, n, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in a, n, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5179,7 +5212,8 @@ contains
     end subroutine zipfian_fit_real
 
     subroutine zipfian_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in a, n, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in a, n, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5216,7 +5250,8 @@ contains
     end subroutine norminvgauss_fit
 
     subroutine skellam_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in mu1, mu2, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in mu1, mu2, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5228,7 +5263,8 @@ contains
     end subroutine skellam_fit_real
 
     subroutine skellam_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in mu1, mu2, loc order
         real(dp), intent(in) :: upper(3) !! upper bounds in mu1, mu2, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5253,7 +5289,8 @@ contains
     end subroutine genhyperbolic_fit
 
     subroutine nchypergeom_fisher_fit_real(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(5) !! lower bounds in M, n, N, odds, loc order
         real(dp), intent(in) :: upper(5) !! upper bounds in M, n, N, odds, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5265,7 +5302,8 @@ contains
     end subroutine nchypergeom_fisher_fit_real
 
     subroutine nchypergeom_fisher_fit_int(data, lower, upper, result, guess, max_iter, tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(5) !! lower bounds in M, n, N, odds, loc order
         real(dp), intent(in) :: upper(5) !! upper bounds in M, n, N, odds, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5316,7 +5354,8 @@ contains
     end subroutine landau_fit
 
     subroutine nchypergeom_wallenius_fit_real(data,lower,upper,result,guess,max_iter,tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
         real(dp), intent(in) :: lower(5) !! lower bounds in M, n, N, odds, loc order
         real(dp), intent(in) :: upper(5) !! upper bounds in M, n, N, odds, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5328,7 +5367,8 @@ contains
     end subroutine nchypergeom_wallenius_fit_real
 
     subroutine nchypergeom_wallenius_fit_int(data,lower,upper,result,guess,max_iter,tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
         real(dp), intent(in) :: lower(5) !! lower bounds in M, n, N, odds, loc order
         real(dp), intent(in) :: upper(5) !! upper bounds in M, n, N, odds, loc order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5339,11 +5379,14 @@ contains
     end subroutine nchypergeom_wallenius_fit_int
 
     subroutine poisson_binom_fit_real(data,lower,upper,result,guess,max_iter,tolerance)
-        real(dp), intent(in) :: data(:) !! independent lattice observations to fit
-        real(dp), intent(in) :: lower(:) !! lower bounds for p(:), then integer loc
-        real(dp), intent(in) :: upper(:) !! upper bounds for p(:), then integer loc
+        !! n_params=size(lower); upper and present guess must have length n_params.
+        !! The final coordinate is integer loc; n_params>=2 is needed for a finite objective.
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations to fit
+        real(dp), intent(in) :: lower(:) !! shape (n_params); lower bounds for p(:), then integer loc
+        real(dp), intent(in) :: upper(:) !! shape (n_params); upper bounds for p(:), then integer loc
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
-        real(dp), intent(in), optional :: guess(:) !! starting values; midpoint bounds when absent
+        real(dp), intent(in), optional :: guess(:) !! shape (n_params); starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
         real(dp), intent(in), optional :: tolerance !! relative convergence tolerance
         logical :: integral(size(lower))
@@ -5353,11 +5396,14 @@ contains
     end subroutine poisson_binom_fit_real
 
     subroutine poisson_binom_fit_int(data,lower,upper,result,guess,max_iter,tolerance)
-        integer, intent(in) :: data(:) !! independent integer observations to fit
-        real(dp), intent(in) :: lower(:) !! lower bounds for p(:), then integer loc
-        real(dp), intent(in) :: upper(:) !! upper bounds for p(:), then integer loc
+        !! n_params=size(lower); upper and present guess must have length n_params.
+        !! The final coordinate is integer loc; n_params>=2 is needed for a finite objective.
+        !! n_obs=size(data); observations are evaluated on the distribution lattice.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations to fit
+        real(dp), intent(in) :: lower(:) !! shape (n_params); lower bounds for p(:), then integer loc
+        real(dp), intent(in) :: upper(:) !! shape (n_params); upper bounds for p(:), then integer loc
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
-        real(dp), intent(in), optional :: guess(:) !! starting values; midpoint bounds when absent
+        real(dp), intent(in), optional :: guess(:) !! shape (n_params); starting values; midpoint bounds when absent
         integer, intent(in), optional :: max_iter !! maximum optimizer sweeps (default 1000)
         real(dp), intent(in), optional :: tolerance !! relative convergence tolerance
         call poisson_binom_fit_real(real(data,dp),lower,upper,result,guess,max_iter,tolerance)

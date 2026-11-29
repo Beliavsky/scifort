@@ -3316,7 +3316,7 @@ for S1 stable parameters, supported numerical domains and censored von Mises
 branch semantics. Censored `vonmises` fitting is a **SciFort extension**.
 
 Bounds and optional `guess` use canonical native parameter order, ending in
-`loc,scale`. Equal bounds fix a parameter. `max_iter` defaults to 1000 and
+`loc,scale` for continuous families. Equal bounds fix a parameter. `max_iter` defaults to 1000 and
 `tolerance` to `sqrt(epsilon(binary64))`. The native optimizer is unchanged;
 SciPy optimizer behavior is not promised. Censored lognormal/Gibrat/gamma require fixed
 location; censored beta requires fixed location and width and rejects exact
@@ -3458,3 +3458,51 @@ observation-array shapes and existing integer projection. Encodings, ASCII,
 Fortran line lengths, local links, new domain-limit anchors and whitespace
 checks passed. The full numerical suite was not rerun for this isolated additive
 interface batch; other compilers/platforms were not newly validated.
+
+
+### Discrete bounded fitting interfaces
+
+All 21 native discrete families now have `api.fit.<family>` methods. Python
+selects the integer or real observation overload by input dtype; parameter
+vectors remain binary64. The 42 new C symbols bring fitting coverage to 260
+entry points across 130 native families. See the
+[discrete parameter and shape contracts](../../docs/fit_shapes.md#discrete-families-and-lattice-contracts)
+for integer projection, variable-length Poisson-binomial vectors, native domain
+restrictions and the two independent status channels.
+
+Run the focused interface checks with:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_fitting_discrete.py -v
+```
+
+Validation on 2026-11-29: all nine discrete fitting tests and ten general binding
+tests passed using GNU Fortran 17.0.0 20260510 (experimental) on Windows.
+Both checked (`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) DLLs were
+built with `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+The native comparison program checks parameters, likelihoods, counters and
+statuses for all 42 new entry points with absent/present guesses and an
+iteration-limited case. C11 and C++17 clients compiled and ran against both
+profiles using GCC/G++ 17.0.0, `-Wall -Wextra -Werror` and the public header.
+
+The final commands were:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_fitting_discrete.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+All 176 pipeline artifacts passed consistency checking. Independent likelihood
+references cover every new family, including direct Bernoulli convolution for
+Poisson-binomial probabilities. Checks include integer/lattice agreement,
+integer-bound projection, coupled invalid domains, probability endpoints,
+variable-length vectors, oversized integer lists/arrays, aliases and caller-owned
+buffers. Continuous ordinary/censored smoke cases exercise the shared facade.
+Static checks preserved every existing C prototype and generated Python method
+specification; all 218 existing bridge policies and procedure bodies remain
+unchanged. Native fitting declarations and executable code are unchanged; their
+edits are comments only. The full numerical suite was not rerun because this
+batch adds isolated interfaces and changes only the shared Python fit dispatch;
+the focused tests cover those paths. A full suite run remains required before
+merge/release.

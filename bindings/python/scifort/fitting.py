@@ -2,7 +2,7 @@
 """Bounded native fits with caller-owned results and explicit convergence status."""
 from dataclasses import dataclass
 import numpy as np
-from ._runtime import Distribution
+from ._runtime import Distribution, ArrayGroup
 
 
 @dataclass(frozen=True)
@@ -17,7 +17,7 @@ class FitResult:
 
 
 class BoundedFits:
-    """109 native continuous families, each with ordinary and censored bounded fitting."""
+    """130 native families: 109 continuous (also censored) and 21 discrete."""
     def __init__(self, api):
         self._bridge = api.fit_bridge
 
@@ -29,13 +29,19 @@ class BoundedFits:
         return result
 
     def _evaluate(self, family, count, data, lower, upper, guess, max_iter,
-                  tolerance, *, censored=False, left=None, right=None, interval=None):
+                  tolerance, *, censored=False, left=None, right=None, interval=None,
+                  integer_data=False):
         lower = self._vector(lower, 'lower')
         upper = self._vector(upper, 'upper')
         start = np.zeros(count) if guess is None else self._vector(guess, 'guess')
         if any(a.size != count for a in (lower, upper, start)):
             raise ValueError(f'{family} requires {count} parameters in canonical order')
-        exact = self._vector([] if data is None else data, 'data')
+        if integer_data:
+            exact = ArrayGroup._integer_array(data, 'data')
+            if exact.ndim != 1:
+                raise ValueError('data must be a vector')
+        else:
+            exact = self._vector([] if data is None else data, 'data')
         if censored:
             left = self._vector([] if left is None else left, 'left')
             right = self._vector([] if right is None else right, 'right')
@@ -1349,3 +1355,126 @@ class BoundedFits:
         """Fit landau to exact, left/right and interval-censored observations."""
         return self._evaluate('landau', 2, uncensored, lower, upper, guess, max_iter,
                               tolerance, censored=True, left=left, right=right, interval=interval)
+
+    def _discrete(self, family, count, data, lower, upper, guess, max_iter, tolerance):
+        if isinstance(data, (list, tuple)) and all(
+                isinstance(v, (int, np.integer)) and not isinstance(v, (bool, np.bool_))
+                for v in data):
+            # Mixed signed/large integers can otherwise become floats during dtype inference.
+            limits = np.iinfo(np.intc)
+            if any(int(v) < limits.min or int(v) > limits.max for v in data):
+                raise ValueError('data is outside the supported C integer range')
+            data = np.asarray(data, dtype=np.intc)
+        integer_data = np.asarray(data).dtype.kind in 'iu'
+        if count is None:
+            count = self._vector(lower, 'lower').size
+            if count < 1:
+                raise ValueError('poisson_binom requires probability bounds followed by loc')
+        return self._evaluate(family + ('_int' if integer_data else ''), count,
+                              data, lower, upper, guess, max_iter, tolerance,
+                              integer_data=integer_data)
+
+    def bernoulli(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit bernoulli; parameter order: p, loc. See fit_shapes.md."""
+        return self._discrete('bernoulli', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def poisson(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit poisson; parameter order: mu, loc. See fit_shapes.md."""
+        return self._discrete('poisson', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def geometric(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit geometric; parameter order: p, loc. See fit_shapes.md."""
+        return self._discrete('geometric', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def binomial(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit binomial; parameter order: n, p, loc. See fit_shapes.md."""
+        return self._discrete('binomial', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def negative_binomial(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit negative_binomial; parameter order: n, p, loc. See fit_shapes.md."""
+        return self._discrete('negative_binomial', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def randint(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit randint; parameter order: low, high, loc. See fit_shapes.md."""
+        return self._discrete('randint', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def planck(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit planck; parameter order: lambda, loc. See fit_shapes.md."""
+        return self._discrete('planck', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def dlaplace(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit dlaplace; parameter order: a, loc. See fit_shapes.md."""
+        return self._discrete('dlaplace', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def logser(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit logser; parameter order: p, loc. See fit_shapes.md."""
+        return self._discrete('logser', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def betabinom(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit betabinom; parameter order: n, a, b, loc. See fit_shapes.md."""
+        return self._discrete('betabinom', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def hypergeom(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit hypergeom; parameter order: M, n, N, loc. See fit_shapes.md."""
+        return self._discrete('hypergeom', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def nhypergeom(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit nhypergeom; parameter order: M, n, r, loc. See fit_shapes.md."""
+        return self._discrete('nhypergeom', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def boltzmann(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit boltzmann; parameter order: lambda, N, loc. See fit_shapes.md."""
+        return self._discrete('boltzmann', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def betanbinom(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit betanbinom; parameter order: n, a, b, loc. See fit_shapes.md."""
+        return self._discrete('betanbinom', 4, data, lower, upper, guess, max_iter, tolerance)
+
+    def yulesimon(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit yulesimon; parameter order: alpha, loc. See fit_shapes.md."""
+        return self._discrete('yulesimon', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def zipf(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit zipf; parameter order: a, loc. See fit_shapes.md."""
+        return self._discrete('zipf', 2, data, lower, upper, guess, max_iter, tolerance)
+
+    def zipfian(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit zipfian; parameter order: a, n, loc. See fit_shapes.md."""
+        return self._discrete('zipfian', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def skellam(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit skellam; parameter order: mu1, mu2, loc. See fit_shapes.md."""
+        return self._discrete('skellam', 3, data, lower, upper, guess, max_iter, tolerance)
+
+    def nchypergeom_fisher(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit nchypergeom_fisher; parameter order: M, n, N, odds, loc. See fit_shapes.md."""
+        return self._discrete('nchypergeom_fisher', 5, data, lower, upper, guess, max_iter, tolerance)
+
+    def nchypergeom_wallenius(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit nchypergeom_wallenius; parameter order: M, n, N, odds, loc. See fit_shapes.md."""
+        return self._discrete('nchypergeom_wallenius', 5, data, lower, upper, guess, max_iter, tolerance)
+
+    def poisson_binom(self, data, *, lower, upper, guess=None, max_iter=1000,
+            tolerance=1.4901161193847656e-8):
+        """Fit poisson_binom; parameter order: p(:), loc. See fit_shapes.md."""
+        return self._discrete('poisson_binom', None, data, lower, upper, guess, max_iter, tolerance)

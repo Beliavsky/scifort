@@ -13083,3 +13083,15 @@ and notices apply. SciPy supplies independent density and censoring references;
 the strict K-S density fixture uses its small-sample polynomial case to avoid
 numerical differentiation in the larger-sample SciPy reference. No new runtime
 dependency or license text is imported.
+
+
+### Discrete bounded fitting interfaces (2026-11-29)
+
+The 21-family addition to the fitting bridge, generator policy, Python facade
+and tests is original MIT SciFort interface code calling existing native public
+fit generics. Native source edits only document constrained array shapes and
+canonical parameter order. No optimizer, likelihood, numerical constant or
+third-party implementation is added; existing numerical provenance applies.
+SciPy supplies independent log-PMF reference values for 20 families; tests use
+direct convolution of Bernoulli masses for Poisson-binomial references. No new
+dependency or license text is imported.

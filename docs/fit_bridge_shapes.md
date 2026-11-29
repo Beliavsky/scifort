@@ -171,6 +171,40 @@ Return native argus bounded fit parameters and diagnostics for censored data.
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
 | `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
 
+## fit_bernoulli
+
+Return native bernoulli bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_bernoulli_int
+
+Return native bernoulli bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
 ## fit_beta
 
 Return native beta bounded fit parameters and diagnostics.
@@ -212,6 +246,74 @@ Return native beta bounded fit parameters and diagnostics for censored data.
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
 | `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
 
+## fit_betabinom
+
+Return native betabinom bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_betabinom_int
+
+Return native betabinom bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_betanbinom
+
+Return native betanbinom bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_betanbinom_int
+
+Return native betanbinom bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
 ## fit_betaprime
 
 Return native betaprime bounded fit parameters and diagnostics.
@@ -248,6 +350,74 @@ Return native betaprime bounded fit parameters and diagnostics for censored data
 | `right` | `(:)` | `(nr)` | finite lower censoring limits |
 | `interval_lower` | `(:)` | `(ni)` | ordered interval lower endpoints |
 | `interval_upper` | `(:)` | `(ni)` | paired interval upper endpoints; one endpoint may be infinite |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_binomial
+
+Return native binomial bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_binomial_int
+
+Return native binomial bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_boltzmann
+
+Return native boltzmann bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_boltzmann_int
+
+Return native boltzmann bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
 | `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
 | `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
@@ -617,6 +787,40 @@ Return native dgamma bounded fit parameters and diagnostics for censored data.
 | `right` | `(:)` | `(nr)` | finite lower censoring limits |
 | `interval_lower` | `(:)` | `(ni)` | ordered interval lower endpoints |
 | `interval_upper` | `(:)` | `(ni)` | paired interval upper endpoints; one endpoint may be infinite |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_dlaplace
+
+Return native dlaplace bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_dlaplace_int
+
+Return native dlaplace bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
 | `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
 | `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
@@ -1565,6 +1769,40 @@ Return native genpareto bounded fit parameters and diagnostics for censored data
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
 | `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
 
+## fit_geometric
+
+Return native geometric bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_geometric_int
+
+Return native geometric bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
 ## fit_gibrat
 
 Return native gibrat bounded fit parameters and diagnostics.
@@ -1888,6 +2126,40 @@ Return native halfnorm bounded fit parameters and diagnostics for censored data.
 | `right` | `(:)` | `(nr)` | finite lower censoring limits |
 | `interval_lower` | `(:)` | `(ni)` | ordered interval lower endpoints |
 | `interval_upper` | `(:)` | `(ni)` | paired interval upper endpoints; one endpoint may be infinite |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_hypergeom
+
+Return native hypergeom bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_hypergeom_int
+
+Return native hypergeom bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
 | `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
 | `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
@@ -2836,6 +3108,40 @@ Return native lognormal bounded fit parameters and diagnostics for censored data
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
 | `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
 
+## fit_logser
+
+Return native logser bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_logser_int
+
+Return native logser bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
 ## fit_loguniform
 
 Return native loguniform bounded fit parameters and diagnostics.
@@ -3123,6 +3429,74 @@ Return native ncf bounded fit parameters and diagnostics for censored data.
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
 | `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
 
+## fit_nchypergeom_fisher
+
+Return native nchypergeom_fisher bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_nchypergeom_fisher_int
+
+Return native nchypergeom_fisher bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_nchypergeom_wallenius
+
+Return native nchypergeom_wallenius bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_nchypergeom_wallenius_int
+
+Return native nchypergeom_wallenius bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
 ## fit_nct
 
 Return native nct bounded fit parameters and diagnostics.
@@ -3200,6 +3574,74 @@ Return native ncx2 bounded fit parameters and diagnostics for censored data.
 | `right` | `(:)` | `(nr)` | finite lower censoring limits |
 | `interval_lower` | `(:)` | `(ni)` | ordered interval lower endpoints |
 | `interval_upper` | `(:)` | `(ni)` | paired interval upper endpoints; one endpoint may be infinite |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_negative_binomial
+
+Return native negative_binomial bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_negative_binomial_int
+
+Return native negative_binomial bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_nhypergeom
+
+Return native nhypergeom bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_nhypergeom_int
+
+Return native nhypergeom bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
 | `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
 | `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
@@ -3369,6 +3811,108 @@ Return native pearson3 bounded fit parameters and diagnostics for censored data.
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
 | `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
 
+## fit_planck
+
+Return native planck bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_planck_int
+
+Return native planck bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_poisson
+
+Return native poisson bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_poisson_binom
+
+Return native poisson_binom bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_poisson_binom_int
+
+Return native poisson_binom bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_poisson_int
+
+Return native poisson bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
 ## fit_powerlaw
 
 Return native powerlaw bounded fit parameters and diagnostics.
@@ -3487,6 +4031,40 @@ Return native powernorm bounded fit parameters and diagnostics for censored data
 | `right` | `(:)` | `(nr)` | finite lower censoring limits |
 | `interval_lower` | `(:)` | `(ni)` | ordered interval lower endpoints |
 | `interval_upper` | `(:)` | `(ni)` | paired interval upper endpoints; one endpoint may be infinite |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_randint
+
+Return native randint bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_randint_int
+
+Return native randint bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
 | `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
 | `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
@@ -3733,6 +4311,40 @@ Return native semicircular bounded fit parameters and diagnostics for censored d
 | `right` | `(:)` | `(nr)` | finite lower censoring limits |
 | `interval_lower` | `(:)` | `(ni)` | ordered interval lower endpoints |
 | `interval_upper` | `(:)` | `(ni)` | paired interval upper endpoints; one endpoint may be infinite |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_skellam
+
+Return native skellam bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_skellam_int
+
+Return native skellam bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
 | `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
 | `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
@@ -4471,6 +5083,108 @@ Return native wrapcauchy bounded fit parameters and diagnostics for censored dat
 | `right` | `(:)` | `(nr)` | finite lower censoring limits |
 | `interval_lower` | `(:)` | `(ni)` | ordered interval lower endpoints |
 | `interval_upper` | `(:)` | `(ni)` | paired interval upper endpoints; one endpoint may be infinite |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_yulesimon
+
+Return native yulesimon bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_yulesimon_int
+
+Return native yulesimon bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_zipf
+
+Return native zipf bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_zipf_int
+
+Return native zipf bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_zipfian
+
+Return native zipfian bounded fit parameters and diagnostics.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
+| `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
+| `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
+| `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
+| `params` | `(:)` | `(np)` | caller-owned fitted parameter buffer |
+
+## fit_zipfian_int
+
+Return native zipfian bounded fit parameters and diagnostics using integer observations.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(data)` | 0 |
+| `np` | `size(lower)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `data` | `(:)` | `(n)` | finite observations; nonempty required |
 | `lower` | `(:)` | `(np)` | parameter lower bounds in family order |
 | `upper` | `(:)` | `(np)` | parameter upper bounds; equal bounds fix parameters |
 | `guess` | `(:)` | `(np)` | starting parameters, ignored when has_guess is zero |
