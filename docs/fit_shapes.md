@@ -1,7 +1,7 @@
 # Bounded fitting interfaces and array contracts
 
-The C/Python fitting interface exposes 90 native families with ordinary and
-censored methods: 180 entry points. It calls the existing deterministic bounded
+The C/Python fitting interface exposes 109 native continuous families with ordinary and
+censored methods: 218 entry points. It calls the existing deterministic bounded
 optimizer in [fit.f90](../src/fit.f90), through its public overloaded fit names.
 The censored specifics remain private. No optimizer, stopping rule, likelihood,
 or native public name is changed. This is SciFort's bounded fitting contract;
@@ -92,6 +92,25 @@ Equality of lower and upper bounds fixes that parameter.
 | `rel_breitwigner` | 3 | `rho, loc, scale` |
 | `genexpon` | 5 | `a, b, c, loc, scale` |
 | `skewnorm` | 3 | `a, loc, scale` |
+| `tukeylambda` | 3 | `lambda, loc, scale` |
+| `rice` | 3 | `b, loc, scale` |
+| `dpareto_lognorm` | 6 | `u, s, a, b, loc, scale` |
+| `vonmises` | 3 | `kappa, loc, scale` |
+| `vonmises_line` | 3 | `kappa, loc, scale` |
+| `kstwobign` | 2 | `loc, scale` |
+| `irwinhall` | 3 | `n, loc, scale` |
+| `ksone` | 3 | `n, loc, scale` |
+| `kstwo` | 3 | `n, loc, scale` |
+| `levy_stable` | 4 | `alpha, beta, loc, scale` |
+| `studentized_range` | 4 | `k, df, loc, scale` |
+| `ncx2` | 4 | `df, nc, loc, scale` |
+| `ncf` | 5 | `dfn, dfd, nc, loc, scale` |
+| `geninvgauss` | 4 | `p, b, loc, scale` |
+| `norminvgauss` | 4 | `a, b, loc, scale` |
+| `genhyperbolic` | 5 | `p, a, b, loc, scale` |
+| `nct` | 4 | `df, nc, loc, scale` |
+| `gausshyper` | 6 | `a, b, c, z, loc, scale` |
+| `landau` | 2 | `loc, scale` |
 
 Parameterizations and supports are those of the native likelihoods. For example,
 gamma scale is its inverse rate, lognormal scale is `exp(mean(log(x-loc)))`, and
@@ -141,6 +160,29 @@ Kappa4, generalized gamma, Crystal Ball and truncated families retain their
 [documented native limits](censored_shapes.md#multi-shape-batch-limits).
 The adapters do not widen those domains. Censored Gibrat requires fixed
 location, just as its native fit overload does.
+
+## Specialist fitting contracts
+
+All 109 native continuous families now have ordinary and censored fitting
+interfaces. The six-parameter vectors are `dpareto_lognorm(u,s,a,b,loc,scale)`
+and `gausshyper(a,b,c,z,loc,scale)`; their output buffers must hold exactly six
+parameters. These interfaces retain native parameterization and domain limits.
+
+| Families | Contract retained by the interface |
+| --- | --- |
+| `irwinhall`, `ksone`, `kstwo` | First parameter `n` is integer-valued. Lower bounds are rounded up, upper bounds down; guesses are clipped, rounded with native `anint`, then clipped again. An interval containing no integer is invalid input (status 2). |
+| `levy_stable` | S1 parameterization; supported alpha/beta subsets remain those of the native likelihood. No conversion to S0 is performed. |
+| `studentized_range` | Real-valued `k`; supported finite degrees are `[1,100]` and `>=1e5`. The intermediate range is unsupported. Bounds/guesses remain finite even though likelihood evaluation also accepts infinite degrees. |
+| `vonmises`, `vonmises_line` | Censored fits use the fixed affine `[-pi,pi]` branch, without wrapping observations or limits. Censored `vonmises` fitting is a **SciFort extension**. |
+| Noncentral and generalized-hyperbolic families | Existing coupled shape bounds, finite-precision and representability limits apply. |
+
+Censored `irwinhall` and `kstwo` support `n` in `[1,32]`; `ksone` supports
+`n` in `[1,100]`. Integer projection does not widen these numerical domains.
+See the [one-shape limits](censored_shapes.md#remaining-one-shape-batch-limits) and
+[multi-shape limits](censored_shapes.md#multi-shape-batch-limits) for full native
+restrictions, including stable, noncentral and generalized-hyperbolic subsets.
+A finite box wholly outside a supported likelihood domain yields no finite
+objective (native status 3), rather than an extrapolated fit.
 
 ## Array contracts
 

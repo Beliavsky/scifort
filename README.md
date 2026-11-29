@@ -120,7 +120,7 @@ univariate distribution families, multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier
 estimation, logrank comparisons, [censored likelihoods for 109 families](docs/censored_shapes.md),
-[bounded C/Python fits for 90 families](docs/fit_shapes.md),
+[bounded C/Python fits for 109 continuous families](docs/fit_shapes.md),
 and eight matrix procedures. R, MATLAB, and Octave
 wrappers are planned; see
 [language bindings](bindings/README.md).

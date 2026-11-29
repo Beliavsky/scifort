@@ -991,6 +991,7 @@ contains
 
 
     subroutine kstwo_fit_censored(data, lower, upper, result, guess, max_iter, tolerance)
+        !! Sample-size bounds are projected inward to integers; guesses are rounded and clipped.
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
         real(dp), intent(in) :: lower(3) !! finite lower bounds in n, loc, scale order
@@ -1045,6 +1046,7 @@ contains
     end subroutine tukeylambda_fit_censored
 
     subroutine ksone_fit_censored(data, lower, upper, result, guess, max_iter, tolerance)
+        !! Sample-size bounds are projected inward to integers; guesses are rounded and clipped.
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
         real(dp), intent(in) :: lower(3) !! finite lower bounds in n, loc, scale order
@@ -1245,6 +1247,7 @@ contains
     end subroutine gausshyper_fit_censored
 
     subroutine irwinhall_fit_censored(data, lower, upper, result, guess, max_iter, tolerance)
+        !! Sample-size bounds are projected inward to integers; guesses are rounded and clipped.
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
         real(dp), intent(in) :: lower(3) !! finite lower bounds in n, loc, scale order
@@ -4750,7 +4753,8 @@ contains
     end subroutine skewnorm_fit
 
     subroutine tukeylambda_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in lambda, loc, scale order
         real(dp), intent(in) :: upper(3) !! upper bounds in lambda, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4763,7 +4767,8 @@ contains
     end subroutine tukeylambda_fit
 
     subroutine rice_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in b, loc, scale order
         real(dp), intent(in) :: upper(3) !! upper bounds in b, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4777,7 +4782,8 @@ contains
 
 
     subroutine dpareto_lognorm_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(6) !! lower bounds in u, s, a, b, loc, scale order
         real(dp), intent(in) :: upper(6) !! upper bounds in u, s, a, b, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4790,7 +4796,8 @@ contains
     end subroutine dpareto_lognorm_fit
 
     subroutine vonmises_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent angular observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent angular observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in kappa, loc, scale order
         real(dp), intent(in) :: upper(3) !! upper bounds in kappa, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4803,7 +4810,8 @@ contains
     end subroutine vonmises_fit
 
     subroutine vonmises_line_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent bounded angular observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent bounded angular observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in kappa, loc, scale order
         real(dp), intent(in) :: upper(3) !! upper bounds in kappa, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4816,7 +4824,8 @@ contains
     end subroutine vonmises_line_fit
 
     subroutine kstwobign_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent positive observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent positive observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in loc, scale order
         real(dp), intent(in) :: upper(2) !! upper bounds in loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4830,7 +4839,9 @@ contains
 
 
     subroutine irwinhall_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! Sample-size bounds are projected inward to integers; guesses are rounded and clipped.
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in n, loc, scale order
         real(dp), intent(in) :: upper(3) !! upper bounds in n, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4843,7 +4854,9 @@ contains
     end subroutine irwinhall_fit
 
     subroutine ksone_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! Sample-size bounds are projected inward to integers; guesses are rounded and clipped.
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in n, loc, scale order
         real(dp), intent(in) :: upper(3) !! upper bounds in n, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4856,7 +4869,9 @@ contains
     end subroutine ksone_fit
 
     subroutine kstwo_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent finite-sample two-sided KS observations to fit
+        !! Sample-size bounds are projected inward to integers; guesses are rounded and clipped.
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent finite-sample two-sided KS observations to fit
         real(dp), intent(in) :: lower(3) !! lower bounds in n, loc, scale order
         real(dp), intent(in) :: upper(3) !! upper bounds in n, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4868,7 +4883,8 @@ contains
     end subroutine kstwo_fit
 
     subroutine ncx2_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in df, nc, loc, scale order
         real(dp), intent(in) :: upper(4) !! upper bounds in df, nc, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -4881,7 +4897,8 @@ contains
     end subroutine ncx2_fit
 
     subroutine ncf_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(5) !! lower bounds in dfn, dfd, nc, loc, scale order
         real(dp), intent(in) :: upper(5) !! upper bounds in dfn, dfd, nc, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5173,7 +5190,8 @@ contains
     end subroutine zipfian_fit_int
 
     subroutine geninvgauss_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in p, b, loc, scale order
         real(dp), intent(in) :: upper(4) !! upper bounds in p, b, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5185,7 +5203,8 @@ contains
     end subroutine geninvgauss_fit
 
     subroutine norminvgauss_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in a, b, loc, scale order
         real(dp), intent(in) :: upper(4) !! upper bounds in a, b, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5221,7 +5240,8 @@ contains
 
 
     subroutine genhyperbolic_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(5) !! lower bounds in p, a, b, loc, scale order
         real(dp), intent(in) :: upper(5) !! upper bounds in p, a, b, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5256,7 +5276,8 @@ contains
     end subroutine nchypergeom_fisher_fit_int
 
     subroutine nct_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in df, nc, loc, scale order
         real(dp), intent(in) :: upper(4) !! upper bounds in df, nc, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5268,7 +5289,8 @@ contains
     end subroutine nct_fit
 
     subroutine gausshyper_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(6) !! lower bounds in a, b, c, z, loc, scale order
         real(dp), intent(in) :: upper(6) !! upper bounds in a, b, c, z, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5280,7 +5302,8 @@ contains
     end subroutine gausshyper_fit
 
     subroutine landau_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent observations to fit
         real(dp), intent(in) :: lower(2) !! lower bounds in loc, scale order
         real(dp), intent(in) :: upper(2) !! upper bounds in loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5341,7 +5364,8 @@ contains
     end subroutine poisson_binom_fit_int
 
     subroutine levy_stable_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent Levy-stable observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent Levy-stable observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in alpha, beta, loc, scale order
         real(dp), intent(in) :: upper(4) !! upper bounds in alpha, beta, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics
@@ -5355,7 +5379,8 @@ contains
     end subroutine levy_stable_fit
 
     subroutine studentized_range_fit(data, lower, upper, result, guess, max_iter, tolerance)
-        real(dp), intent(in) :: data(:) !! independent studentized-range observations to fit
+        !! n_obs=size(data); native objective determines empty-data behavior.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent studentized-range observations to fit
         real(dp), intent(in) :: lower(4) !! lower bounds in k, df, loc, scale order
         real(dp), intent(in) :: upper(4) !! upper bounds in k, df, loc, scale order
         type(fit_result), intent(out) :: result !! fitted parameters and optimizer diagnostics

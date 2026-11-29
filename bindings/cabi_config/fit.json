@@ -8287,6 +8287,1754 @@
       "invalid_status": 1,
       "shape_contract": true,
       "description": "Return native skewnorm bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_tukeylambda": {
+      "symbol": "scifort_tukeylambda_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native tukeylambda bounded fit parameters and diagnostics."
+    },
+    "fit_tukeylambda_censored": {
+      "symbol": "scifort_tukeylambda_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native tukeylambda bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_rice": {
+      "symbol": "scifort_rice_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native rice bounded fit parameters and diagnostics."
+    },
+    "fit_rice_censored": {
+      "symbol": "scifort_rice_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native rice bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_dpareto_lognorm": {
+      "symbol": "scifort_dpareto_lognorm_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native dpareto_lognorm bounded fit parameters and diagnostics."
+    },
+    "fit_dpareto_lognorm_censored": {
+      "symbol": "scifort_dpareto_lognorm_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native dpareto_lognorm bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_vonmises": {
+      "symbol": "scifort_vonmises_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native vonmises bounded fit parameters and diagnostics."
+    },
+    "fit_vonmises_censored": {
+      "symbol": "scifort_vonmises_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native vonmises bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_vonmises_line": {
+      "symbol": "scifort_vonmises_line_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native vonmises_line bounded fit parameters and diagnostics."
+    },
+    "fit_vonmises_line_censored": {
+      "symbol": "scifort_vonmises_line_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native vonmises_line bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_kstwobign": {
+      "symbol": "scifort_kstwobign_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native kstwobign bounded fit parameters and diagnostics."
+    },
+    "fit_kstwobign_censored": {
+      "symbol": "scifort_kstwobign_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native kstwobign bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_irwinhall": {
+      "symbol": "scifort_irwinhall_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native irwinhall bounded fit parameters and diagnostics."
+    },
+    "fit_irwinhall_censored": {
+      "symbol": "scifort_irwinhall_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native irwinhall bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_ksone": {
+      "symbol": "scifort_ksone_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native ksone bounded fit parameters and diagnostics."
+    },
+    "fit_ksone_censored": {
+      "symbol": "scifort_ksone_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native ksone bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_kstwo": {
+      "symbol": "scifort_kstwo_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native kstwo bounded fit parameters and diagnostics."
+    },
+    "fit_kstwo_censored": {
+      "symbol": "scifort_kstwo_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native kstwo bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_levy_stable": {
+      "symbol": "scifort_levy_stable_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native levy_stable bounded fit parameters and diagnostics."
+    },
+    "fit_levy_stable_censored": {
+      "symbol": "scifort_levy_stable_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native levy_stable bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_studentized_range": {
+      "symbol": "scifort_studentized_range_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native studentized_range bounded fit parameters and diagnostics."
+    },
+    "fit_studentized_range_censored": {
+      "symbol": "scifort_studentized_range_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native studentized_range bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_ncx2": {
+      "symbol": "scifort_ncx2_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native ncx2 bounded fit parameters and diagnostics."
+    },
+    "fit_ncx2_censored": {
+      "symbol": "scifort_ncx2_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native ncx2 bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_ncf": {
+      "symbol": "scifort_ncf_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native ncf bounded fit parameters and diagnostics."
+    },
+    "fit_ncf_censored": {
+      "symbol": "scifort_ncf_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native ncf bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_geninvgauss": {
+      "symbol": "scifort_geninvgauss_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native geninvgauss bounded fit parameters and diagnostics."
+    },
+    "fit_geninvgauss_censored": {
+      "symbol": "scifort_geninvgauss_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native geninvgauss bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_norminvgauss": {
+      "symbol": "scifort_norminvgauss_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native norminvgauss bounded fit parameters and diagnostics."
+    },
+    "fit_norminvgauss_censored": {
+      "symbol": "scifort_norminvgauss_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native norminvgauss bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_genhyperbolic": {
+      "symbol": "scifort_genhyperbolic_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native genhyperbolic bounded fit parameters and diagnostics."
+    },
+    "fit_genhyperbolic_censored": {
+      "symbol": "scifort_genhyperbolic_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native genhyperbolic bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_nct": {
+      "symbol": "scifort_nct_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native nct bounded fit parameters and diagnostics."
+    },
+    "fit_nct_censored": {
+      "symbol": "scifort_nct_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native nct bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_gausshyper": {
+      "symbol": "scifort_gausshyper_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native gausshyper bounded fit parameters and diagnostics."
+    },
+    "fit_gausshyper_censored": {
+      "symbol": "scifort_gausshyper_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native gausshyper bounded fit parameters and diagnostics for censored data."
+    },
+    "fit_landau": {
+      "symbol": "scifort_landau_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native landau bounded fit parameters and diagnostics."
+    },
+    "fit_landau_censored": {
+      "symbol": "scifort_landau_fit_censored_f64",
+      "dimensions": [
+        {
+          "name": "nu",
+          "minimum": 0
+        },
+        {
+          "name": "nl",
+          "minimum": 0
+        },
+        {
+          "name": "nr",
+          "minimum": 0
+        },
+        {
+          "name": "ni",
+          "minimum": 0
+        },
+        {
+          "name": "np",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "uncensored": [
+          "nu"
+        ],
+        "left": [
+          "nl"
+        ],
+        "right": [
+          "nr"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "lower": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ],
+        "guess": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return native landau bounded fit parameters and diagnostics for censored data."
     }
   },
   "excluded": {},

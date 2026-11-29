@@ -105,6 +105,25 @@ FIXTURES = {
     'rel_breitwigner': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
     'genexpon': {'params': [1.0, 2.0, 1.0, 0.0, 1.0], 'lower': [1.0, 2.0, 1.0, 0.0, 0.8], 'upper': [1.0, 2.0, 1.0, 0.0, 1.2]},
     'skewnorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'tukeylambda': {'params': [0.2, 0.0, 1.0], 'lower': [0.2, 0.0, 0.8], 'upper': [0.2, 0.0, 1.2]},
+    'rice': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'dpareto_lognorm': {'params': [0.0, 1.0, 2.0, 3.0, 0.0, 1.0], 'lower': [0.0, 1.0, 2.0, 3.0, 0.0, 0.8], 'upper': [0.0, 1.0, 2.0, 3.0, 0.0, 1.2]},
+    'vonmises': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'vonmises_line': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'kstwobign': {'params': [0.0, 1.0], 'lower': [0.0, 0.8], 'upper': [0.0, 1.2]},
+    'irwinhall': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'ksone': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.8], 'upper': [2.0, 0.0, 1.2]},
+    'kstwo': {'params': [2.0, -0.5, 2.0], 'lower': [2.0, -0.5, 1.6], 'upper': [2.0, -0.5, 2.4]},
+    'levy_stable': {'params': [1.5, 0.3, 0.0, 1.0], 'lower': [1.5, 0.3, 0.0, 0.8], 'upper': [1.5, 0.3, 0.0, 1.2]},
+    'studentized_range': {'params': [3.0, 10.0, 0.0, 1.0], 'lower': [3.0, 10.0, 0.0, 0.8], 'upper': [3.0, 10.0, 0.0, 1.2]},
+    'ncx2': {'params': [3.0, 2.0, 0.0, 1.0], 'lower': [3.0, 2.0, 0.0, 0.8], 'upper': [3.0, 2.0, 0.0, 1.2]},
+    'ncf': {'params': [4.0, 5.0, 1.0, 0.0, 1.0], 'lower': [4.0, 5.0, 1.0, 0.0, 0.8], 'upper': [4.0, 5.0, 1.0, 0.0, 1.2]},
+    'geninvgauss': {'params': [0.5, 2.0, 0.0, 1.0], 'lower': [0.5, 2.0, 0.0, 0.8], 'upper': [0.5, 2.0, 0.0, 1.2]},
+    'norminvgauss': {'params': [2.0, 0.3, 0.0, 1.0], 'lower': [2.0, 0.3, 0.0, 0.8], 'upper': [2.0, 0.3, 0.0, 1.2]},
+    'genhyperbolic': {'params': [0.5, 2.0, 0.3, 0.0, 1.0], 'lower': [0.5, 2.0, 0.3, 0.0, 0.8], 'upper': [0.5, 2.0, 0.3, 0.0, 1.2]},
+    'nct': {'params': [5.0, 1.0, 0.0, 1.0], 'lower': [5.0, 1.0, 0.0, 0.8], 'upper': [5.0, 1.0, 0.0, 1.2]},
+    'gausshyper': {'params': [2.0, 3.0, 0.5, 0.4, 0.0, 1.0], 'lower': [2.0, 3.0, 0.5, 0.4, 0.0, 0.8], 'upper': [2.0, 3.0, 0.5, 0.4, 0.0, 1.2]},
+    'landau': {'params': [0.0, 1.0], 'lower': [0.0, 0.8], 'upper': [0.0, 1.2]},
 }
 
 
@@ -176,6 +195,23 @@ SHAPE_NAMES = {
     'rel_breitwigner': ['rho'],
     'genexpon': ['a', 'b', 'c'],
     'skewnorm': ['a'],
+    'tukeylambda': ['lam'],
+    'rice': ['b'],
+    'dpareto_lognorm': ['u', 's', 'a', 'b'],
+    'vonmises': ['kappa'],
+    'vonmises_line': ['kappa'],
+    'irwinhall': ['n'],
+    'ksone': ['n'],
+    'kstwo': ['n'],
+    'levy_stable': ['alpha', 'beta'],
+    'studentized_range': ['k', 'df'],
+    'ncx2': ['df', 'nc'],
+    'ncf': ['dfn', 'dfd', 'nc'],
+    'geninvgauss': ['p', 'b'],
+    'norminvgauss': ['a', 'b'],
+    'genhyperbolic': ['p', 'a', 'b'],
+    'nct': ['df', 'nc'],
+    'gausshyper': ['a', 'b', 'c', 'z'],
 }
 
 
@@ -238,7 +274,7 @@ class FittingTests(unittest.TestCase):
                             f'if(st || fs || !ok || !isfinite(nll) || fabs(nll-({expected.nllf.hex()}))>2e-12) return 1;'))
                 client=folder/'client.c'
                 client.write_text('#include "scifort.h"\n#include <math.h>\nint main(void) {\n'
-                    'double x[3]={.2,.4,.7},lo[5],hi[5],g[5],p[5],nll,dummy=0,dummy2=0,dummy3=0,dummy4=0;\n'
+                    'double x[3]={.2,.4,.7},lo[6],hi[6],g[6],p[6],nll,dummy=0,dummy2=0,dummy3=0,dummy4=0;\n'
                     'int it,ev,fs,ok,st;\n'+'\n'.join(calls)+'\nreturn 0;\n}\n',encoding='ascii')
                 for compiler,standard in (('gcc','c11'),('g++','c++17')):
                     if not shutil.which(compiler):continue
@@ -345,6 +381,51 @@ class FittingTests(unittest.TestCase):
                     self.assertEqual(wrong.status,1)
                     self.assertTrue(np.all(np.isnan(wrong.outputs['params'])))
                     self.assertEqual(wrong.outputs['fit_status'],2)
+
+    def test_specialist_domains_integer_projection_and_six_parameter_outputs(self):
+        self.assertEqual(stats.levy_stable.parameterization,'S1')
+        for _,_,api in self.builds:
+            for family in ('irwinhall','ksone','kstwo'):
+                p=np.array(FIXTURES[family]['params'])
+                for suffix in ('','_censored'):
+                    fn=getattr(api.fit,family+suffix)
+                    lower=p.copy();upper=p.copy();lower[0]=2.1;upper[0]=4.9
+                    guess=p.copy();guess[0]=3.1;projected=guess.copy();projected[0]=3.
+                    a=fn([.2,.4,.7],lower=lower,upper=upper,guess=guess,max_iter=1)
+                    b=fn([.2,.4,.7],lower=lower,upper=upper,guess=projected,max_iter=1)
+                    np.testing.assert_array_equal(a.params,b.params)
+                    self.assertIn(a.params[0],(3.,4.))
+                    self.assertEqual(a.nllf,b.nllf)
+                    lower[0]=upper[0]=2.5
+                    with self.assertRaises(ValueError):fn([.2],lower=lower,upper=upper)
+            for family in ('dpareto_lognorm','gausshyper'):
+                p=np.array(FIXTURES[family]['params'])
+                for suffix in ('','_censored'):
+                    args=([np.array([.2,.4,.7]),[],[],[],[]]
+                          if suffix else [np.array([.2,.4,.7])])
+                    out=np.full(6,77.)
+                    result=getattr(api.fit_bridge,family+suffix)(
+                        *args,p,p.copy(),p.copy(),out={'params':out})
+                    self.assertEqual(result.status,0)
+                    self.assertEqual(result.outputs['fit_status'],0)
+                    self.assertTrue(np.shares_memory(out,result.outputs['params']))
+                    np.testing.assert_array_equal(out,p)
+            # The native censored subset rejects these entirely unsupported boxes.
+            invalid={'levy_stable':[.8,.3,0.,1.],
+                     'studentized_range':[3.,500.,0.,1.],
+                     'nct':[101.,0.,0.,1.],
+                     'norminvgauss':[2.,1.9,0.,1.]}
+            for family,p in invalid.items():
+                result=getattr(api.fit,family+'_censored')([.2,.4,.7],lower=p,upper=p)
+                self.assertFalse(result.success,family)
+                self.assertEqual(result.status,3,family)
+            # Censored von Mises uses the fixed affine branch, a SciFort extension.
+            p=[2.,0.,1.]
+            a=api.fit.vonmises_censored([.2,.4],lower=p,upper=p,right=[.8])
+            b=api.fit.vonmises_line_censored([.2,.4],lower=p,upper=p,right=[.8])
+            self.assertEqual(a.nllf,b.nllf)
+            outside=api.fit.vonmises_censored([4.],lower=p,upper=p)
+            self.assertFalse(outside.success);self.assertEqual(outside.status,3)
 
     def test_extended_family_constraints_and_five_parameter_outputs(self):
         invalid = {

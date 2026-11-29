@@ -3262,7 +3262,7 @@ compilers/platforms were not newly validated.
 
 `api.fit.<family>` fits ordinary observations and
 `api.fit.<family>_censored` fits exact, left/right and interval-censored groups.
-Ninety families have both methods (180 C/Python entry points). See the
+All 109 native continuous families have both methods (218 C/Python entry points). See the
 [family/parameter-order table and contracts](../../docs/fit_shapes.md),
 [generated shape contracts](../../docs/fit_bridge_shapes.md), and
 [C header](../../include/scifort_generated_fit.h).
@@ -3297,6 +3297,23 @@ genexpon_fit = api.fit.genexpon_censored(
 `truncweibull_min` also has five parameters, ordered `c,a,b,loc,scale`.
 See the [coupled shape constraints](../../docs/fit_shapes.md#coupled-shape-parameters)
 when choosing bounds for truncated, trapezoidal and related distributions.
+
+Six-parameter fits and integer-valued sample sizes use the same interface:
+
+```python
+gausshyper_fit = api.fit.gausshyper_censored(
+    [0.2, 0.4, 0.7], left=[0.1], right=[0.8], interval=[[0.3, 0.5]],
+    lower=[2.0, 3.0, 0.5, 0.4, 0.0, 0.8],
+    upper=[2.0, 3.0, 0.5, 0.4, 0.0, 1.2])
+irwinhall_fit = api.fit.irwinhall(
+    [0.2, 0.4, 0.7], lower=[2.1, 0.0, 1.0], upper=[4.9, 0.0, 1.0])
+```
+
+The second call searches integer sample sizes 3 and 4. The native optimizer
+projects bounds inward and rounds guesses; a box containing no integer raises
+`ValueError`. See [specialist contracts](../../docs/fit_shapes.md#specialist-fitting-contracts)
+for S1 stable parameters, supported numerical domains and censored von Mises
+branch semantics. Censored `vonmises` fitting is a **SciFort extension**.
 
 Bounds and optional `guess` use canonical native parameter order, ending in
 `loc,scale`. Equal bounds fix a parameter. `max_iter` defaults to 1000 and
@@ -3405,3 +3422,39 @@ observation-array shapes. Source encodings, ASCII, Fortran line lengths, local
 links and whitespace checks passed. The full numerical suite was not rerun for
 this isolated additive interface batch; other compilers/platforms were not
 newly validated.
+
+### Final continuous fitting interface validation (2026-11-29)
+
+Nine fitting tests, ten general binding tests and seven censored-likelihood
+regression tests passed (26 test methods), using the focused commands above.
+All 218 fitting entry points were exercised in checked
+(`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) libraries. Both builds
+also use `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, SciPy 1.15.3
+and NumPy 2.2.6 were used.
+
+Independent SciPy density and mixed-censoring objective checks cover all 109
+families. The new K-S density fixture uses n=2, where SciPy uses small-sample
+polynomial formulas, avoiding its numerical PDF differentiation at larger n;
+the existing strict reference tolerances are unchanged. Native/C comparisons
+cover absent/present guesses and iteration-limited calls, comparing parameters,
+objectives, counters, statuses and success flags. For the final 19 specialist
+families, these comparisons use budgets of eight and one sweeps to bound
+quadrature-heavy test cost; earlier families retain their existing budgets.
+These agreement checks do not claim specialist convergence or global optimality.
+C11/C++17 clients exercise all 218 symbols with fixed-parameter fits in both
+profiles. Existing analytic MLE and convergence-limit tests also passed.
+
+Additional tests cover six-parameter owned outputs, integer-bound projection,
+noninteger guesses, boxes containing no integer, unsupported specialist domains,
+and the fixed-branch censored von Mises extension. The new Gauss-hypergeometric
+and integer-bound Irwin-Hall README examples converged with runtime checks.
+
+All 176 generated artifacts passed the consistency check. Existing bridge bodies,
+ABI policies, all 180 prior C prototypes and generated Python method specifications
+were checked for preservation. The source closure remains 230 files. Native
+numerical statements and signatures are unchanged; native edits only document
+observation-array shapes and existing integer projection. Encodings, ASCII,
+Fortran line lengths, local links, new domain-limit anchors and whitespace
+checks passed. The full numerical suite was not rerun for this isolated additive
+interface batch; other compilers/platforms were not newly validated.

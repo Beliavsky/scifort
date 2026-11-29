@@ -1,3 +1,12 @@
+## 2026-11-29 - Complete continuous bounded fitting interfaces
+
+- Add the final 38 ordinary/censored C and Python fitting entry points, covering
+  all 109 native continuous families with 218 methods.
+- Document six-parameter vectors, integer sample-size projection, stable S1,
+  censored von Mises branch semantics and specialist numerical domains.
+- Extend native/C/C++ agreement, reference, integer-bound, unsupported-domain and
+  caller-owned output tests without changing the native numerical algorithms.
+
 ## 2026-11-29 - Extend bounded fitting interfaces to ninety families
 
 - Add 80 ordinary/censored C and Python fitting methods for 40 continuous
