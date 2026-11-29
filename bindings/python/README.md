@@ -3506,3 +3506,56 @@ edits are comments only. The full numerical suite was not rerun because this
 batch adds isolated interfaces and changes only the shared Python fit dispatch;
 the focused tests cover those paths. A full suite run remains required before
 merge/release.
+
+
+### Ordinary discrete likelihood interfaces
+
+`api.likelihood` provides log-likelihood and NNLF methods for all 21 native
+discrete families (42 convenience methods backed by 84 real/integer C symbols).
+The low-level group is `api.likelihood_bridge`. Native numerical results,
+including empty-data zeros, NaNs and infinities, are retained. Real shape
+parameters are not truncated when selecting overloads. See the
+[parameter, array and status contracts](../../docs/discrete_likelihood_shapes.md).
+
+```python
+api.likelihood.poisson_loglikelihood([0, 1, 2], mu=2.0)
+api.likelihood.hypergeom_nnlf([0, 1, 2], M=12, n=5, N=4)
+api.likelihood.poisson_binom_nnlf([0, 1, 2], p=[0.2, 0.4, 0.7])
+```
+
+Run the focused checks with:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_likelihood_discrete.py -v
+```
+
+Validation on 2026-11-29: all eight discrete likelihood tests and ten general
+binding tests passed on Windows with GNU Fortran/GCC/G++ 17.0.0 20260510
+(experimental). The checked DLL used `-O0 -g -fcheck=all -fbacktrace`; the
+optimized DLL used `-O3`. Both used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+The native comparison program passed 386 native/C cases per profile, including
+NaNs, infinities, fractional observations, invalid parameters, empty samples and
+empty probability vectors. C11/C++17 clients compiled with
+`-Wall -Wextra -Werror` and exercised all 84 symbols in both profiles.
+
+Commands used:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_likelihood_discrete.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+All 180 pipeline artifacts passed consistency checking. Focused tests cover
+SciPy/direct-convolution references, dtype dispatch, real negative-binomial
+shapes, probability endpoints, independent vector lengths, signed empty-data
+zeros, aliases, read-only/strided inputs, integer range checks and negative C
+extent guards. All prior generated Python method specifications and C header
+includes were preserved. The generated shared-library plan contains 232 source
+files, adding only the bridge and its generated wrapper to the previous closure.
+Native likelihood declarations and executable code are unchanged; their edits
+are comments only. The full numerical suite was not rerun: this additive batch
+changes interface policy/package initialization and documents native arrays,
+while focused interface tests and general binding regression tests cover the
+affected paths. A full suite run remains required before merge/release.

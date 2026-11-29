@@ -1,0 +1,3657 @@
+{
+  "generated_symbol_count": 84,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_bernoulli_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bernoulli_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_bernoulli_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bernoulli_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_bernoulli_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bernoulli_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_bernoulli_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bernoulli_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betabinom_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betabinom_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betabinom_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betabinom_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betabinom_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betabinom_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betabinom_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betabinom_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betanbinom_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betanbinom_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betanbinom_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betanbinom_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betanbinom_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betanbinom_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_betanbinom_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betanbinom_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_binomial_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binomial_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_binomial_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binomial_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_binomial_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binomial_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_binomial_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binomial_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_boltzmann_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boltzmann_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_boltzmann_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boltzmann_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_boltzmann_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boltzmann_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_boltzmann_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boltzmann_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_dlaplace_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dlaplace_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_dlaplace_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dlaplace_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_dlaplace_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dlaplace_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_dlaplace_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dlaplace_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_geometric_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_geometric_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_geometric_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_geometric_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_geometric_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_geometric_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_geometric_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_geometric_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_hypergeom_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypergeom_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_hypergeom_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypergeom_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_hypergeom_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypergeom_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_hypergeom_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypergeom_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_logser_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logser_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_logser_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logser_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_logser_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logser_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_logser_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logser_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_fisher_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_fisher_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_fisher_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_fisher_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_fisher_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_fisher_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_fisher_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_fisher_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_wallenius_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_wallenius_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_wallenius_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nchypergeom_wallenius_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_negative_binomial_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_negative_binomial_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_negative_binomial_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_negative_binomial_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_negative_binomial_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_negative_binomial_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "n",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_negative_binomial_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_negative_binomial_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "r",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nhypergeom_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nhypergeom_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "r",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nhypergeom_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nhypergeom_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "r",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nhypergeom_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nhypergeom_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "m",
+        "n",
+        "r",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_nhypergeom_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nhypergeom_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_planck_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_planck_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_planck_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_planck_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_planck_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_planck_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lambda_",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_planck_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_planck_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs",
+        "ntrials"
+      ],
+      "dimensions": {
+        "nobs": 0,
+        "ntrials": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_binom_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          },
+          "ntrials": {
+            "argument": "p",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0,
+          "ntrials": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ],
+        "p": [
+          "ntrials"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs",
+        "ntrials"
+      ],
+      "dimensions": {
+        "nobs": 0,
+        "ntrials": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_binom_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          },
+          "ntrials": {
+            "argument": "p",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0,
+          "ntrials": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ],
+        "p": [
+          "ntrials"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs",
+        "ntrials"
+      ],
+      "dimensions": {
+        "nobs": 0,
+        "ntrials": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_binom_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          },
+          "ntrials": {
+            "argument": "p",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0,
+          "ntrials": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ],
+        "p": [
+          "ntrials"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "p",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs",
+        "ntrials"
+      ],
+      "dimensions": {
+        "nobs": 0,
+        "ntrials": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_binom_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          },
+          "ntrials": {
+            "argument": "p",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0,
+          "ntrials": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ],
+        "p": [
+          "ntrials"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_poisson_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "low",
+        "high",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_randint_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_randint_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "low",
+        "high",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_randint_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_randint_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "low",
+        "high",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_randint_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_randint_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "low",
+        "high",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_randint_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_randint_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu1",
+        "mu2",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_skellam_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_skellam_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu1",
+        "mu2",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_skellam_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_skellam_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu1",
+        "mu2",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_skellam_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_skellam_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "mu1",
+        "mu2",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_skellam_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_skellam_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "alpha",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_yulesimon_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yulesimon_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "alpha",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_yulesimon_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yulesimon_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "alpha",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_yulesimon_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yulesimon_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "alpha",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_yulesimon_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yulesimon_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipf_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipf_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipf_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipf_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipf_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipf_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipf_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipf_nnlf_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipfian_loglikelihood",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipfian_loglikelihood_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipfian_loglikelihood_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipfian_loglikelihood_int_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipfian_nnlf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipfian_nnlf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "a",
+        "n",
+        "loc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "nobs"
+      ],
+      "dimensions": {
+        "nobs": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "likelihood_zipfian_nnlf_int",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nobs": {
+            "argument": "data",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nobs": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "nobs"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipfian_nnlf_int_f64"
+      ]
+    }
+  ],
+  "public_api_count": 84,
+  "source": "src/c_api/discrete_likelihood_bridge.f90",
+  "source_sha256": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded"
+}

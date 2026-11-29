@@ -13095,3 +13095,15 @@ third-party implementation is added; existing numerical provenance applies.
 SciPy supplies independent log-PMF reference values for 20 families; tests use
 direct convolution of Bernoulli masses for Poisson-binomial references. No new
 dependency or license text is imported.
+
+
+### Ordinary discrete likelihood interfaces (2026-11-29)
+
+The 84-entry-point discrete likelihood bridge, generator policy, Python facade
+and interface tests are original MIT SciFort code calling existing public native
+likelihood generics. Native edits only document observation/probability-vector
+shapes and empty-data semantics. No numerical implementation, constant,
+summation rule or third-party source is added; existing numerical provenance
+and notices apply. SciPy supplies independent log-PMF references for 20 families;
+Poisson-binomial references use direct convolution of Bernoulli masses. No new
+runtime dependency or third-party license text is imported.

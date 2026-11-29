@@ -1119,3 +1119,11 @@ The reviewed dimensions handle variable-length Poisson-binomial parameter
 vectors without a parser or runtime change. Native/Python integer projection
 and parameter-vector contracts are documented in
 [discrete fitting contracts](../../docs/fit_shapes.md#discrete-families-and-lattice-contracts).
+
+
+The reviewed ordinary discrete-likelihood bridge adds 84 entry points for all
+21 native discrete families. Existing real/integer array/scalar, independent
+dimension and output-status policies handle the adapters without a generator
+or runtime extension. Native numerical results are retained separately from
+extent-validation status. See the
+[ordinary likelihood contracts](../../docs/discrete_likelihood_shapes.md).

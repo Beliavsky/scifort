@@ -2890,6 +2890,266 @@
           "tolerance": 1.4901161193847656e-08
         }
       }
+    },
+    "likelihood_bridge": {
+      "manifests": [
+        "bindings/cabi_config/discrete_likelihood.json"
+      ],
+      "prefix": "likelihood_",
+      "defaults": {
+        "likelihood_bernoulli_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_bernoulli_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_bernoulli_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_bernoulli_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_geometric_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_geometric_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_geometric_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_geometric_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_binomial_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_binomial_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_binomial_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_binomial_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_negative_binomial_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_negative_binomial_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_negative_binomial_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_negative_binomial_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_randint_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_randint_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_randint_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_randint_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_planck_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_planck_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_planck_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_planck_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_dlaplace_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_dlaplace_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_dlaplace_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_dlaplace_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_logser_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_logser_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_logser_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_logser_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_betabinom_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_betabinom_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_betabinom_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_betabinom_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_hypergeom_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_hypergeom_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_hypergeom_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_hypergeom_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_nhypergeom_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_nhypergeom_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_nhypergeom_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_nhypergeom_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_boltzmann_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_boltzmann_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_boltzmann_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_boltzmann_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_betanbinom_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_betanbinom_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_betanbinom_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_betanbinom_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_yulesimon_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_yulesimon_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_yulesimon_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_yulesimon_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_zipf_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_zipf_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_zipf_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_zipf_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_zipfian_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_zipfian_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_zipfian_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_zipfian_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_skellam_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_skellam_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_skellam_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_skellam_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_fisher_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_fisher_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_fisher_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_fisher_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_wallenius_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_wallenius_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_wallenius_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_nchypergeom_wallenius_nnlf_int": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_binom_loglikelihood": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_binom_loglikelihood_int": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_binom_nnlf": {
+          "loc": 0.0
+        },
+        "likelihood_poisson_binom_nnlf_int": {
+          "loc": 0.0
+        }
+      }
     }
   }
 }

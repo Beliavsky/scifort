@@ -1085,7 +1085,9 @@ contains
     end function semicircular_nnlf
 
     pure function bernoulli_loglikelihood_real(data, p, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: loglike
@@ -1094,7 +1096,9 @@ contains
     end function bernoulli_loglikelihood_real
 
     pure function bernoulli_nnlf_real(data, p, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: value
@@ -1103,7 +1107,9 @@ contains
     end function bernoulli_nnlf_real
 
     pure function bernoulli_loglikelihood_int(data, p, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: loglike
@@ -1112,7 +1118,9 @@ contains
     end function bernoulli_loglikelihood_int
 
     pure function bernoulli_nnlf_int(data, p, loc) result(value)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: value
@@ -1121,7 +1129,9 @@ contains
     end function bernoulli_nnlf_int
 
     pure function poisson_loglikelihood_real(data, mu, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: mu !! mean, >= 0
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: loglike
@@ -1130,7 +1140,9 @@ contains
     end function poisson_loglikelihood_real
 
     pure function poisson_nnlf_real(data, mu, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: mu !! mean, >= 0
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: value
@@ -1139,7 +1151,9 @@ contains
     end function poisson_nnlf_real
 
     pure function poisson_loglikelihood_int(data, mu, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: mu !! mean, >= 0
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: loglike
@@ -1148,7 +1162,9 @@ contains
     end function poisson_loglikelihood_int
 
     pure function poisson_nnlf_int(data, mu, loc) result(value)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: mu !! mean, >= 0
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: value
@@ -1157,7 +1173,9 @@ contains
     end function poisson_nnlf_int
 
     pure function geometric_loglikelihood_real(data, p, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: loglike
@@ -1166,7 +1184,9 @@ contains
     end function geometric_loglikelihood_real
 
     pure function geometric_nnlf_real(data, p, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: value
@@ -1175,7 +1195,9 @@ contains
     end function geometric_nnlf_real
 
     pure function geometric_loglikelihood_int(data, p, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: loglike
@@ -1184,7 +1206,9 @@ contains
     end function geometric_loglikelihood_int
 
     pure function geometric_nnlf_int(data, p, loc) result(value)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
         real(dp) :: value
@@ -1193,7 +1217,9 @@ contains
     end function geometric_nnlf_int
 
     pure function binomial_loglikelihood_real(data, n, p, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: n !! number of trials, a nonnegative integer value
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1203,7 +1229,9 @@ contains
     end function binomial_loglikelihood_real
 
     pure function binomial_nnlf_real(data, n, p, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: n !! number of trials, a nonnegative integer value
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1213,7 +1241,9 @@ contains
     end function binomial_nnlf_real
 
     pure function binomial_loglikelihood_int(data, n, p, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         integer, intent(in) :: n !! number of trials, >= 0
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1223,7 +1253,9 @@ contains
     end function binomial_loglikelihood_int
 
     pure function binomial_nnlf_int(data, n, p, loc) result(value)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         integer, intent(in) :: n !! number of trials, >= 0
         real(dp), intent(in) :: p !! success probability in [0, 1]
         real(dp), intent(in), optional :: loc !! integer support shift (default 0)
@@ -1233,7 +1265,9 @@ contains
     end function binomial_nnlf_int
 
     pure function negative_binomial_loglikelihood_real(data, n, p, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: n !! required successes, finite and > 0
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -1243,7 +1277,9 @@ contains
     end function negative_binomial_loglikelihood_real
 
     pure function negative_binomial_nnlf_real(data, n, p, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: n !! required successes, finite and > 0
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -1253,7 +1289,9 @@ contains
     end function negative_binomial_nnlf_real
 
     pure function negative_binomial_loglikelihood_int(data, n, p, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: n !! required successes, finite and > 0
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -1263,7 +1301,9 @@ contains
     end function negative_binomial_loglikelihood_int
 
     pure function negative_binomial_nnlf_int(data, n, p, loc) result(value)
-        integer, intent(in) :: data(:) !! independent count observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent count observations
         real(dp), intent(in) :: n !! required successes, finite and > 0
         real(dp), intent(in) :: p !! success probability in (0, 1]
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2670,7 +2710,9 @@ contains
 
 
     pure function randint_loglikelihood_real(data, low, high, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: low !! integer lower shape bound, inclusive
         real(dp), intent(in) :: high !! integer upper shape bound, exclusive
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2679,7 +2721,9 @@ contains
     end function randint_loglikelihood_real
 
     pure function randint_nnlf_real(data, low, high, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: low !! integer lower shape bound, inclusive
         real(dp), intent(in) :: high !! integer upper shape bound, exclusive
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2688,7 +2732,9 @@ contains
     end function randint_nnlf_real
 
     pure function randint_loglikelihood_int(data, low, high, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: low !! integer lower shape bound, inclusive
         integer, intent(in) :: high !! integer upper shape bound, exclusive
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2697,7 +2743,9 @@ contains
     end function randint_loglikelihood_int
 
     pure function randint_nnlf_int(data, low, high, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: low !! integer lower shape bound, inclusive
         integer, intent(in) :: high !! integer upper shape bound, exclusive
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2706,7 +2754,9 @@ contains
     end function randint_nnlf_int
 
     pure function planck_loglikelihood_real(data, lambda, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -2714,7 +2764,9 @@ contains
     end function planck_loglikelihood_real
 
     pure function planck_nnlf_real(data, lambda, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -2722,7 +2774,9 @@ contains
     end function planck_nnlf_real
 
     pure function planck_loglikelihood_int(data, lambda, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -2730,7 +2784,9 @@ contains
     end function planck_loglikelihood_int
 
     pure function planck_nnlf_int(data, lambda, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -2738,7 +2794,9 @@ contains
     end function planck_nnlf_int
 
     pure function dlaplace_loglikelihood_real(data, a, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: a !! positive discrete-Laplace rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -2746,7 +2804,9 @@ contains
     end function dlaplace_loglikelihood_real
 
     pure function dlaplace_nnlf_real(data, a, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: a !! positive discrete-Laplace rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -2754,7 +2814,9 @@ contains
     end function dlaplace_nnlf_real
 
     pure function dlaplace_loglikelihood_int(data, a, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: a !! positive discrete-Laplace rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -2762,7 +2824,9 @@ contains
     end function dlaplace_loglikelihood_int
 
     pure function dlaplace_nnlf_int(data, a, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: a !! positive discrete-Laplace rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -2770,7 +2834,9 @@ contains
     end function dlaplace_nnlf_int
 
     pure function logser_loglikelihood_real(data, p, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: p !! probability parameter strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -2778,7 +2844,9 @@ contains
     end function logser_loglikelihood_real
 
     pure function logser_nnlf_real(data, p, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: p !! probability parameter strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -2786,7 +2854,9 @@ contains
     end function logser_nnlf_real
 
     pure function logser_loglikelihood_int(data, p, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: p !! probability parameter strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -2794,7 +2864,9 @@ contains
     end function logser_loglikelihood_int
 
     pure function logser_nnlf_int(data, p, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: p !! probability parameter strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -2803,7 +2875,9 @@ contains
 
 
     pure function betabinom_loglikelihood_real(data, n, a, b, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: n !! nonnegative integer number of trials
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -2813,7 +2887,9 @@ contains
     end function betabinom_loglikelihood_real
 
     pure function betabinom_nnlf_real(data, n, a, b, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: n !! nonnegative integer number of trials
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -2823,7 +2899,9 @@ contains
     end function betabinom_nnlf_real
 
     pure function betabinom_loglikelihood_int(data, n, a, b, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: n !! nonnegative number of trials
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -2833,7 +2911,9 @@ contains
     end function betabinom_loglikelihood_int
 
     pure function betabinom_nnlf_int(data, n, a, b, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: n !! nonnegative number of trials
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -2843,7 +2923,9 @@ contains
     end function betabinom_nnlf_int
 
     pure function hypergeom_loglikelihood_real(data, m, n, draws, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer Type-I count
         real(dp), intent(in) :: draws !! integer sample size
@@ -2853,7 +2935,9 @@ contains
     end function hypergeom_loglikelihood_real
 
     pure function hypergeom_nnlf_real(data, m, n, draws, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer Type-I count
         real(dp), intent(in) :: draws !! integer sample size
@@ -2863,7 +2947,9 @@ contains
     end function hypergeom_nnlf_real
 
     pure function hypergeom_loglikelihood_int(data, m, n, draws, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! Type-I count
         integer, intent(in) :: draws !! sample size
@@ -2873,7 +2959,9 @@ contains
     end function hypergeom_loglikelihood_int
 
     pure function hypergeom_nnlf_int(data, m, n, draws, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! Type-I count
         integer, intent(in) :: draws !! sample size
@@ -2883,7 +2971,9 @@ contains
     end function hypergeom_nnlf_int
 
     pure function nhypergeom_loglikelihood_real(data, m, n, r, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! nonnegative integer population size
         real(dp), intent(in) :: n !! integer success count
         real(dp), intent(in) :: r !! integer failures required
@@ -2893,7 +2983,9 @@ contains
     end function nhypergeom_loglikelihood_real
 
     pure function nhypergeom_nnlf_real(data, m, n, r, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! nonnegative integer population size
         real(dp), intent(in) :: n !! integer success count
         real(dp), intent(in) :: r !! integer failures required
@@ -2903,7 +2995,9 @@ contains
     end function nhypergeom_nnlf_real
 
     pure function nhypergeom_loglikelihood_int(data, m, n, r, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! population size
         integer, intent(in) :: n !! success count
         integer, intent(in) :: r !! failures required
@@ -2913,7 +3007,9 @@ contains
     end function nhypergeom_loglikelihood_int
 
     pure function nhypergeom_nnlf_int(data, m, n, r, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! population size
         integer, intent(in) :: n !! success count
         integer, intent(in) :: r !! failures required
@@ -2923,7 +3019,9 @@ contains
     end function nhypergeom_nnlf_int
 
     pure function boltzmann_loglikelihood_real(data, lambda, n, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in) :: n !! positive integer support size
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2932,7 +3030,9 @@ contains
     end function boltzmann_loglikelihood_real
 
     pure function boltzmann_nnlf_real(data, lambda, n, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in) :: n !! positive integer support size
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2941,7 +3041,9 @@ contains
     end function boltzmann_nnlf_real
 
     pure function boltzmann_loglikelihood_int(data, lambda, n, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         integer, intent(in) :: n !! positive support size
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2950,7 +3052,9 @@ contains
     end function boltzmann_loglikelihood_int
 
     pure function boltzmann_nnlf_int(data, lambda, n, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: lambda !! positive exponential rate
         integer, intent(in) :: n !! positive support size
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -2960,7 +3064,9 @@ contains
 
 
     pure function betanbinom_loglikelihood_real(data, n, a, b, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -2970,7 +3076,9 @@ contains
     end function betanbinom_loglikelihood_real
 
     pure function betanbinom_nnlf_real(data, n, a, b, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -2980,7 +3088,9 @@ contains
     end function betanbinom_nnlf_real
 
     pure function betanbinom_loglikelihood_int(data, n, a, b, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -2990,7 +3100,9 @@ contains
     end function betanbinom_loglikelihood_int
 
     pure function betanbinom_nnlf_int(data, n, a, b, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -3000,7 +3112,9 @@ contains
     end function betanbinom_nnlf_int
 
     pure function yulesimon_loglikelihood_real(data, alpha, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: alpha !! positive Yule-Simon shape
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -3008,7 +3122,9 @@ contains
     end function yulesimon_loglikelihood_real
 
     pure function yulesimon_nnlf_real(data, alpha, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: alpha !! positive Yule-Simon shape
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -3016,7 +3132,9 @@ contains
     end function yulesimon_nnlf_real
 
     pure function yulesimon_loglikelihood_int(data, alpha, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: alpha !! positive Yule-Simon shape
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -3024,7 +3142,9 @@ contains
     end function yulesimon_loglikelihood_int
 
     pure function yulesimon_nnlf_int(data, alpha, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: alpha !! positive Yule-Simon shape
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -3032,7 +3152,9 @@ contains
     end function yulesimon_nnlf_int
 
     pure function zipf_loglikelihood_real(data, a, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: a !! power exponent, strictly greater than one
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -3040,7 +3162,9 @@ contains
     end function zipf_loglikelihood_real
 
     pure function zipf_nnlf_real(data, a, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: a !! power exponent, strictly greater than one
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -3048,7 +3172,9 @@ contains
     end function zipf_nnlf_real
 
     pure function zipf_loglikelihood_int(data, a, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: a !! power exponent, strictly greater than one
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
@@ -3056,7 +3182,9 @@ contains
     end function zipf_loglikelihood_int
 
     pure function zipf_nnlf_int(data, a, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: a !! power exponent, strictly greater than one
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
@@ -3064,7 +3192,9 @@ contains
     end function zipf_nnlf_int
 
     pure function zipfian_loglikelihood_real(data, a, n, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: a !! nonnegative power exponent
         real(dp), intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -3073,7 +3203,9 @@ contains
     end function zipfian_loglikelihood_real
 
     pure function zipfian_nnlf_real(data, a, n, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: a !! nonnegative power exponent
         real(dp), intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -3082,7 +3214,9 @@ contains
     end function zipfian_nnlf_real
 
     pure function zipfian_loglikelihood_int(data, a, n, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: a !! nonnegative power exponent
         integer, intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -3091,7 +3225,9 @@ contains
     end function zipfian_loglikelihood_int
 
     pure function zipfian_nnlf_int(data, a, n, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: a !! nonnegative power exponent
         integer, intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -3140,7 +3276,9 @@ contains
     end function norminvgauss_nnlf
 
     pure function skellam_loglikelihood_real(data, mu1, mu2, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3149,7 +3287,9 @@ contains
     end function skellam_loglikelihood_real
 
     pure function skellam_nnlf_real(data, mu1, mu2, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3158,7 +3298,9 @@ contains
     end function skellam_nnlf_real
 
     pure function skellam_loglikelihood_int(data, mu1, mu2, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3167,7 +3309,9 @@ contains
     end function skellam_loglikelihood_int
 
     pure function skellam_nnlf_int(data, mu1, mu2, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -3199,7 +3343,9 @@ contains
     end function genhyperbolic_nnlf
 
     pure function nchypergeom_fisher_loglikelihood_real(data, m, n, draws, odds, loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -3210,7 +3356,9 @@ contains
     end function nchypergeom_fisher_loglikelihood_real
 
     pure function nchypergeom_fisher_nnlf_real(data, m, n, draws, odds, loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -3221,7 +3369,9 @@ contains
     end function nchypergeom_fisher_nnlf_real
 
     pure function nchypergeom_fisher_loglikelihood_int(data, m, n, draws, odds, loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! number of Type-I objects
         integer, intent(in) :: draws !! sample size
@@ -3232,7 +3382,9 @@ contains
     end function nchypergeom_fisher_loglikelihood_int
 
     pure function nchypergeom_fisher_nnlf_int(data, m, n, draws, odds, loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! number of Type-I objects
         integer, intent(in) :: draws !! sample size
@@ -3287,7 +3439,9 @@ contains
     end function gausshyper_nnlf
 
     pure function nchypergeom_wallenius_loglikelihood_real(data,m,n,draws,odds,loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -3302,7 +3456,9 @@ contains
     end function nchypergeom_wallenius_loglikelihood_real
 
     pure function nchypergeom_wallenius_nnlf_real(data,m,n,draws,odds,loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -3313,7 +3469,9 @@ contains
     end function nchypergeom_wallenius_nnlf_real
 
     pure function nchypergeom_wallenius_loglikelihood_int(data,m,n,draws,odds,loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! number of Type-I objects
         integer, intent(in) :: draws !! sample size
@@ -3328,7 +3486,9 @@ contains
     end function nchypergeom_wallenius_loglikelihood_int
 
     pure function nchypergeom_wallenius_nnlf_int(data,m,n,draws,odds,loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
         integer, intent(in) :: m !! positive population size
         integer, intent(in) :: n !! number of Type-I objects
         integer, intent(in) :: draws !! sample size
@@ -3339,8 +3499,11 @@ contains
     end function nchypergeom_wallenius_nnlf_int
 
     pure function poisson_binom_loglikelihood_real(data,p,loc) result(loglike)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities
+        !! n_trials=size(p)>=0, independent of n_obs; nonempty data needs n_trials>=1.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
+        real(dp), intent(in) :: p(:) !! shape (n_trials); Bernoulli success probabilities
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
         integer :: i
@@ -3349,16 +3512,22 @@ contains
     end function poisson_binom_loglikelihood_real
 
     pure function poisson_binom_nnlf_real(data,p,loc) result(value)
-        real(dp), intent(in) :: data(:) !! independent lattice observations
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities
+        !! n_trials=size(p)>=0, independent of n_obs; nonempty data needs n_trials>=1.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        real(dp), intent(in) :: data(:) !! shape (n_obs); independent lattice observations
+        real(dp), intent(in) :: p(:) !! shape (n_trials); Bernoulli success probabilities
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
         value=-poisson_binom_loglikelihood_real(data,p,loc)
     end function poisson_binom_nnlf_real
 
     pure function poisson_binom_loglikelihood_int(data,p,loc) result(loglike)
-        integer, intent(in) :: data(:) !! independent integer observations
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities
+        !! n_trials=size(p)>=0, independent of n_obs; nonempty data needs n_trials>=1.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
+        real(dp), intent(in) :: p(:) !! shape (n_trials); Bernoulli success probabilities
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: loglike
         integer :: i
@@ -3367,8 +3536,11 @@ contains
     end function poisson_binom_loglikelihood_int
 
     pure function poisson_binom_nnlf_int(data,p,loc) result(value)
-        integer, intent(in) :: data(:) !! independent integer observations
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities
+        !! n_trials=size(p)>=0, independent of n_obs; nonempty data needs n_trials>=1.
+        !! n_obs=size(data)>=0; unrestricted length; empty data contributes zero.
+        !! Empty data does not validate scalar parameters or probability entries.
+        integer, intent(in) :: data(:) !! shape (n_obs); independent integer observations
+        real(dp), intent(in) :: p(:) !! shape (n_trials); Bernoulli success probabilities
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: value
         value=-poisson_binom_loglikelihood_int(data,p,loc)

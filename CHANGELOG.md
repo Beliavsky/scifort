@@ -1,3 +1,14 @@
+## 2026-11-29 - Ordinary discrete likelihood interfaces
+
+- Add 84 real/integer C entry points and 42 Python convenience methods for
+  log-likelihood and NNLF evaluation across all 21 native discrete families.
+- Document observation shapes in all 84 native specifics and independent
+  probability-vector shapes in the four Poisson-binomial specifics.
+- Retain empty-sample reductions, native NaN/infinity behavior, real shape
+  parameters and caller-owned scalar outputs without changing numerical code.
+- Add focused reference, native/C, C11/C++17, shape/type/range, probability-endpoint
+  and variable-length-vector checks.
+
 ## 2026-11-29 - Complete discrete bounded fitting interfaces
 
 - Add integer and real observation C adapters and Python methods for all 21

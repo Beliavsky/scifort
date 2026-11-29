@@ -7,6 +7,7 @@
     "fit_bridge",
     "invwishart",
     "kde_bridge",
+    "likelihood_bridge",
     "linalg",
     "matrix_normal",
     "matrix_t",
@@ -76,6 +77,10 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/c_api/discrete_likelihood_bridge.f90": [
+      "src/kinds.f90",
+      "src/likelihood.f90"
+    ],
     "src/c_api/ecdf_bridge.f90": [
       "src/empirical_distribution.f90",
       "src/kinds.f90",
@@ -118,6 +123,10 @@
     "src/c_api/generated/dirichlet_multinomial_generated.f90": [
       "src/kinds.f90",
       "src/stats/dirichlet_multinomial.f90"
+    ],
+    "src/c_api/generated/discrete_likelihood_generated.f90": [
+      "src/c_api/discrete_likelihood_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/ecdf_generated.f90": [
       "src/c_api/ecdf_bridge.f90",
@@ -1404,6 +1413,7 @@
     "scifort_c_api_generated_chi2": "src/c_api/generated/chi2_generated.f90",
     "scifort_c_api_generated_dirichlet": "src/c_api/generated/dirichlet_generated.f90",
     "scifort_c_api_generated_dirichlet_multinomial": "src/c_api/generated/dirichlet_multinomial_generated.f90",
+    "scifort_c_api_generated_discrete_likelihood": "src/c_api/generated/discrete_likelihood_generated.f90",
     "scifort_c_api_generated_ecdf": "src/c_api/generated/ecdf_generated.f90",
     "scifort_c_api_generated_exponential": "src/c_api/generated/exponential_generated.f90",
     "scifort_c_api_generated_fit": "src/c_api/generated/fit_generated.f90",
@@ -1449,6 +1459,7 @@
     "scifort_digamma": "src/special/digamma.f90",
     "scifort_dirichlet": "src/stats/dirichlet.f90",
     "scifort_dirichlet_multinomial": "src/stats/dirichlet_multinomial.f90",
+    "scifort_discrete_likelihood_bridge": "src/c_api/discrete_likelihood_bridge.f90",
     "scifort_dlaplace": "src/stats/dlaplace.f90",
     "scifort_dpareto_lognorm": "src/stats/dpareto_lognorm.f90",
     "scifort_dweibull": "src/stats/dweibull.f90",
@@ -1617,6 +1628,7 @@
     "bindings/python/native/t_compat.f90": "0a2dee93cedfe8931f329b26aec2da734b025c910eed2289499dc583cd053bde",
     "bindings/python/native/weibull_compat.f90": "5566c9bb3eccfae4f8479959d59365a080731701d1988724a1a972c658b29819",
     "src/c_api/censored_bridge.f90": "ee6ed42e5d7f0124a2732ff399f6098cb7eaca52adb6dabf375e4b6d6c8baf73",
+    "src/c_api/discrete_likelihood_bridge.f90": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded",
     "src/c_api/ecdf_bridge.f90": "c25caf091f0ecc365243aa873a84d9f49756b557852941ad6c93f9a76b52e776",
     "src/c_api/fit_bridge.f90": "6fe19016dd60cc062f49312c69bb3085f67c48c68cc97a1746619680567ea4f4",
     "src/c_api/gaussian_kde_bridge.f90": "f1649edbafd3f5b327210d46a371c0f6c7e329348dfb0080fc78983fc8edda5e",
@@ -1626,6 +1638,7 @@
     "src/c_api/generated/chi2_generated.f90": "eb77a10fcddecf5889c3580d3e03c8cd9ab4accfcb1188ba9d9ac019a55ed458",
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
+    "src/c_api/generated/discrete_likelihood_generated.f90": "3343b289666c90e665a79f4e2d27aaae98244adf82c80230800b95382985c793",
     "src/c_api/generated/ecdf_generated.f90": "74640f1c7fcc68aa52ce2a92aba5a0f6518907705dbe8d585c858c96ea8a9702",
     "src/c_api/generated/exponential_generated.f90": "099dd394d78654ea1c8c062a3d045a545e91092a28dd7d7fd485220fb2b7763e",
     "src/c_api/generated/fit_generated.f90": "6f599b7a8bc0092b05bc3bfe33861f2dfed5cf860a2d9808ae8c7a422770cf82",
@@ -1665,7 +1678,7 @@
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
     "src/fit.f90": "f379ac6b7416a426f316db4245fe25841d89cc8e10054753e640eacd12d1bd14",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
-    "src/likelihood.f90": "141b05a90bd737044fc6f64cc4600759481fb7b7ebf4f89505a2309ea08ffdd1",
+    "src/likelihood.f90": "44d6418ed6bca1c25f68a6ff4c4796819af3f12f4f6871efded9a74c74a05581",
     "src/linalg.f90": "b149cf757f3620cce4fcb2e8ecdbd705184534d0d81ed5ab908d464cd09d6788",
     "src/math.f90": "1dfdd6e012e1c6e7ad63e6744b0b57b8beee8700d2a2e51f0e8eb89caf8185db",
     "src/random.f90": "47d6780213372febbbaabea82cf8acb52acb5425e9eced867f4750a8d6a3d098",
@@ -1892,9 +1905,6 @@
     "src/c_api/generated/dirichlet_generated.f90",
     "src/stats/dirichlet_multinomial.f90",
     "src/c_api/generated/dirichlet_multinomial_generated.f90",
-    "src/c_api/ecdf_bridge.f90",
-    "src/c_api/generated/ecdf_generated.f90",
-    "src/c_api/generated/exponential_generated.f90",
     "src/stats/alpha.f90",
     "src/stats/anglit.f90",
     "src/stats/arcsine.f90",
@@ -2013,6 +2023,11 @@
     "src/stats/zipf.f90",
     "src/stats/zipfian.f90",
     "src/likelihood.f90",
+    "src/c_api/discrete_likelihood_bridge.f90",
+    "src/c_api/generated/discrete_likelihood_generated.f90",
+    "src/c_api/ecdf_bridge.f90",
+    "src/c_api/generated/ecdf_generated.f90",
+    "src/c_api/generated/exponential_generated.f90",
     "src/fit.f90",
     "src/c_api/fit_bridge.f90",
     "src/c_api/generated/fit_generated.f90",

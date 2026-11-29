@@ -35,5 +35,6 @@
   "ecdf.json",
   "logrank.json",
   "censored.json",
-  "fit.json"
+  "fit.json",
+  "discrete_likelihood.json"
 ]
