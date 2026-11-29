@@ -5,7 +5,7 @@ from ._runtime import Distribution
 
 
 class CensoredLikelihoods:
-    """Censored likelihoods for 80 reviewed distribution families."""
+    """Censored likelihoods for 109 reviewed distribution families."""
 
     def __init__(self, api):
         self._bridge = api.censored_bridge
@@ -993,3 +993,351 @@ class CensoredLikelihoods:
         """Evaluate alpha negative log likelihood; see the censored contract for native limits."""
         return self._evaluate('alpha_nnlf', uncensored, left, right, interval,
                               dict(a=a, loc=loc, scale=scale))
+
+    def levy_stable_loglikelihood(self, uncensored=None, *, alpha, beta,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate levy_stable log likelihood; see the censored contract for native limits."""
+        return self._evaluate('levy_stable_loglikelihood', uncensored, left, right, interval,
+                              dict(alpha=alpha, beta=beta, loc=loc, scale=scale))
+
+    def levy_stable_nnlf(self, uncensored=None, *, alpha, beta,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate levy_stable negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('levy_stable_nnlf', uncensored, left, right, interval,
+                              dict(alpha=alpha, beta=beta, loc=loc, scale=scale))
+
+    def studentized_range_loglikelihood(self, uncensored=None, *, k, df,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate studentized_range log likelihood; see the censored contract for native limits."""
+        return self._evaluate('studentized_range_loglikelihood', uncensored, left, right, interval,
+                              dict(k=k, df=df, loc=loc, scale=scale))
+
+    def studentized_range_nnlf(self, uncensored=None, *, k, df,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate studentized_range negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('studentized_range_nnlf', uncensored, left, right, interval,
+                              dict(k=k, df=df, loc=loc, scale=scale))
+
+    def nct_loglikelihood(self, uncensored=None, *, df, nc,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate nct log likelihood; see the censored contract for native limits."""
+        return self._evaluate('nct_loglikelihood', uncensored, left, right, interval,
+                              dict(df=df, nc=nc, loc=loc, scale=scale))
+
+    def nct_nnlf(self, uncensored=None, *, df, nc,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate nct negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('nct_nnlf', uncensored, left, right, interval,
+                              dict(df=df, nc=nc, loc=loc, scale=scale))
+
+    def geninvgauss_loglikelihood(self, uncensored=None, *, p, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate geninvgauss log likelihood; see the censored contract for native limits."""
+        return self._evaluate('geninvgauss_loglikelihood', uncensored, left, right, interval,
+                              dict(p=p, b=b, loc=loc, scale=scale))
+
+    def geninvgauss_nnlf(self, uncensored=None, *, p, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate geninvgauss negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('geninvgauss_nnlf', uncensored, left, right, interval,
+                              dict(p=p, b=b, loc=loc, scale=scale))
+
+    def norminvgauss_loglikelihood(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate norminvgauss log likelihood; see the censored contract for native limits."""
+        return self._evaluate('norminvgauss_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def norminvgauss_nnlf(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate norminvgauss negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('norminvgauss_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def genhyperbolic_loglikelihood(self, uncensored=None, *, p, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate genhyperbolic log likelihood; see the censored contract for native limits."""
+        return self._evaluate('genhyperbolic_loglikelihood', uncensored, left, right, interval,
+                              dict(p=p, a=a, b=b, loc=loc, scale=scale))
+
+    def genhyperbolic_nnlf(self, uncensored=None, *, p, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate genhyperbolic negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('genhyperbolic_nnlf', uncensored, left, right, interval,
+                              dict(p=p, a=a, b=b, loc=loc, scale=scale))
+
+    def ncx2_loglikelihood(self, uncensored=None, *, df, nc,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate ncx2 log likelihood; see the censored contract for native limits."""
+        return self._evaluate('ncx2_loglikelihood', uncensored, left, right, interval,
+                              dict(df=df, nc=nc, loc=loc, scale=scale))
+
+    def ncx2_nnlf(self, uncensored=None, *, df, nc,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate ncx2 negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('ncx2_nnlf', uncensored, left, right, interval,
+                              dict(df=df, nc=nc, loc=loc, scale=scale))
+
+    def ncf_loglikelihood(self, uncensored=None, *, dfn, dfd, nc,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate ncf log likelihood; see the censored contract for native limits."""
+        return self._evaluate('ncf_loglikelihood', uncensored, left, right, interval,
+                              dict(dfn=dfn, dfd=dfd, nc=nc, loc=loc, scale=scale))
+
+    def ncf_nnlf(self, uncensored=None, *, dfn, dfd, nc,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate ncf negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('ncf_nnlf', uncensored, left, right, interval,
+                              dict(dfn=dfn, dfd=dfd, nc=nc, loc=loc, scale=scale))
+
+    def dpareto_lognorm_loglikelihood(self, uncensored=None, *, u, s, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate dpareto_lognorm log likelihood; see the censored contract for native limits."""
+        return self._evaluate('dpareto_lognorm_loglikelihood', uncensored, left, right, interval,
+                              dict(u=u, s=s, a=a, b=b, loc=loc, scale=scale))
+
+    def dpareto_lognorm_nnlf(self, uncensored=None, *, u, s, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate dpareto_lognorm negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('dpareto_lognorm_nnlf', uncensored, left, right, interval,
+                              dict(u=u, s=s, a=a, b=b, loc=loc, scale=scale))
+
+    def gausshyper_loglikelihood(self, uncensored=None, *, a, b, c, z,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate gausshyper log likelihood; see the censored contract for native limits."""
+        return self._evaluate('gausshyper_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, c=c, z=z, loc=loc, scale=scale))
+
+    def gausshyper_nnlf(self, uncensored=None, *, a, b, c, z,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate gausshyper negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('gausshyper_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, c=c, z=z, loc=loc, scale=scale))
+
+    def kappa4_loglikelihood(self, uncensored=None, *, h, k,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate kappa4 log likelihood; see the censored contract for native limits."""
+        return self._evaluate('kappa4_loglikelihood', uncensored, left, right, interval,
+                              dict(h=h, k=k, loc=loc, scale=scale))
+
+    def kappa4_nnlf(self, uncensored=None, *, h, k,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate kappa4 negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('kappa4_nnlf', uncensored, left, right, interval,
+                              dict(h=h, k=k, loc=loc, scale=scale))
+
+    def crystalball_loglikelihood(self, uncensored=None, *, beta, m,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate crystalball log likelihood; see the censored contract for native limits."""
+        return self._evaluate('crystalball_loglikelihood', uncensored, left, right, interval,
+                              dict(beta=beta, m=m, loc=loc, scale=scale))
+
+    def crystalball_nnlf(self, uncensored=None, *, beta, m,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate crystalball negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('crystalball_nnlf', uncensored, left, right, interval,
+                              dict(beta=beta, m=m, loc=loc, scale=scale))
+
+    def gengamma_loglikelihood(self, uncensored=None, *, a, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate gengamma log likelihood; see the censored contract for native limits."""
+        return self._evaluate('gengamma_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, c=c, loc=loc, scale=scale))
+
+    def gengamma_nnlf(self, uncensored=None, *, a, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate gengamma negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('gengamma_nnlf', uncensored, left, right, interval,
+                              dict(a=a, c=c, loc=loc, scale=scale))
+
+    def truncnorm_loglikelihood(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate truncnorm log likelihood; see the censored contract for native limits."""
+        return self._evaluate('truncnorm_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def truncnorm_nnlf(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate truncnorm negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('truncnorm_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def truncweibull_min_loglikelihood(self, uncensored=None, *, c, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate truncweibull_min log likelihood; see the censored contract for native limits."""
+        return self._evaluate('truncweibull_min_loglikelihood', uncensored, left, right, interval,
+                              dict(c=c, a=a, b=b, loc=loc, scale=scale))
+
+    def truncweibull_min_nnlf(self, uncensored=None, *, c, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate truncweibull_min negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('truncweibull_min_nnlf', uncensored, left, right, interval,
+                              dict(c=c, a=a, b=b, loc=loc, scale=scale))
+
+    def f_loglikelihood(self, uncensored=None, *, dfn, dfd,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate f log likelihood; see the censored contract for native limits."""
+        return self._evaluate('f_loglikelihood', uncensored, left, right, interval,
+                              dict(dfn=dfn, dfd=dfd, loc=loc, scale=scale))
+
+    def f_nnlf(self, uncensored=None, *, dfn, dfd,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate f negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('f_nnlf', uncensored, left, right, interval,
+                              dict(dfn=dfn, dfd=dfd, loc=loc, scale=scale))
+
+    def jf_skew_t_loglikelihood(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate jf_skew_t log likelihood; see the censored contract for native limits."""
+        return self._evaluate('jf_skew_t_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def jf_skew_t_nnlf(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate jf_skew_t negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('jf_skew_t_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def loguniform_loglikelihood(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate loguniform log likelihood; see the censored contract for native limits."""
+        return self._evaluate('loguniform_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def loguniform_nnlf(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate loguniform negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('loguniform_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def truncpareto_loglikelihood(self, uncensored=None, *, b, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate truncpareto; negative b is a SciFort extension. See native limits."""
+        return self._evaluate('truncpareto_loglikelihood', uncensored, left, right, interval,
+                              dict(b=b, c=c, loc=loc, scale=scale))
+
+    def truncpareto_nnlf(self, uncensored=None, *, b, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate truncpareto; negative b is a SciFort extension. See native limits."""
+        return self._evaluate('truncpareto_nnlf', uncensored, left, right, interval,
+                              dict(b=b, c=c, loc=loc, scale=scale))
+
+    def johnsonsb_loglikelihood(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate johnsonsb log likelihood; see the censored contract for native limits."""
+        return self._evaluate('johnsonsb_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def johnsonsb_nnlf(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate johnsonsb negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('johnsonsb_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def johnsonsu_loglikelihood(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate johnsonsu log likelihood; see the censored contract for native limits."""
+        return self._evaluate('johnsonsu_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def johnsonsu_nnlf(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate johnsonsu negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('johnsonsu_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def genexpon_loglikelihood(self, uncensored=None, *, a, b, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate genexpon log likelihood; see the censored contract for native limits."""
+        return self._evaluate('genexpon_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, c=c, loc=loc, scale=scale))
+
+    def genexpon_nnlf(self, uncensored=None, *, a, b, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate genexpon negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('genexpon_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, c=c, loc=loc, scale=scale))
+
+    def exponweib_loglikelihood(self, uncensored=None, *, a, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate exponweib log likelihood; see the censored contract for native limits."""
+        return self._evaluate('exponweib_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, c=c, loc=loc, scale=scale))
+
+    def exponweib_nnlf(self, uncensored=None, *, a, c,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate exponweib negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('exponweib_nnlf', uncensored, left, right, interval,
+                              dict(a=a, c=c, loc=loc, scale=scale))
+
+    def mielke_loglikelihood(self, uncensored=None, *, k, s,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate mielke log likelihood; see the censored contract for native limits."""
+        return self._evaluate('mielke_loglikelihood', uncensored, left, right, interval,
+                              dict(k=k, s=s, loc=loc, scale=scale))
+
+    def mielke_nnlf(self, uncensored=None, *, k, s,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate mielke negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('mielke_nnlf', uncensored, left, right, interval,
+                              dict(k=k, s=s, loc=loc, scale=scale))
+
+    def powerlognorm_loglikelihood(self, uncensored=None, *, c, s,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate powerlognorm log likelihood; see the censored contract for native limits."""
+        return self._evaluate('powerlognorm_loglikelihood', uncensored, left, right, interval,
+                              dict(c=c, s=s, loc=loc, scale=scale))
+
+    def powerlognorm_nnlf(self, uncensored=None, *, c, s,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate powerlognorm negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('powerlognorm_nnlf', uncensored, left, right, interval,
+                              dict(c=c, s=s, loc=loc, scale=scale))
+
+    def betaprime_loglikelihood(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate betaprime log likelihood; see the censored contract for native limits."""
+        return self._evaluate('betaprime_loglikelihood', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def betaprime_nnlf(self, uncensored=None, *, a, b,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate betaprime negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('betaprime_nnlf', uncensored, left, right, interval,
+                              dict(a=a, b=b, loc=loc, scale=scale))
+
+    def trapezoid_loglikelihood(self, uncensored=None, *, c, d,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate trapezoid log likelihood; see the censored contract for native limits."""
+        return self._evaluate('trapezoid_loglikelihood', uncensored, left, right, interval,
+                              dict(c=c, d=d, loc=loc, scale=scale))
+
+    def trapezoid_nnlf(self, uncensored=None, *, c, d,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate trapezoid negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('trapezoid_nnlf', uncensored, left, right, interval,
+                              dict(c=c, d=d, loc=loc, scale=scale))
+
+    def burr_loglikelihood(self, uncensored=None, *, c, d,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate burr log likelihood; see the censored contract for native limits."""
+        return self._evaluate('burr_loglikelihood', uncensored, left, right, interval,
+                              dict(c=c, d=d, loc=loc, scale=scale))
+
+    def burr_nnlf(self, uncensored=None, *, c, d,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate burr negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('burr_nnlf', uncensored, left, right, interval,
+                              dict(c=c, d=d, loc=loc, scale=scale))
+
+    def burr12_loglikelihood(self, uncensored=None, *, c, d,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate burr12 log likelihood; see the censored contract for native limits."""
+        return self._evaluate('burr12_loglikelihood', uncensored, left, right, interval,
+                              dict(c=c, d=d, loc=loc, scale=scale))
+
+    def burr12_nnlf(self, uncensored=None, *, c, d,
+            left=None, right=None, interval=None, loc=0.0, scale=1.0):
+        """Evaluate burr12 negative log likelihood; see the censored contract for native limits."""
+        return self._evaluate('burr12_nnlf', uncensored, left, right, interval,
+                              dict(c=c, d=d, loc=loc, scale=scale))

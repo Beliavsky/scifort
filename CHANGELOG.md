@@ -1,3 +1,14 @@
+## 2026-11-28 - Complete censored likelihood interfaces
+
+- Add 58 C/Python log-likelihood and NNLF methods for the final 29 native
+  censored families: 109 families and 218 methods total.
+- Preserve signed/coupled shapes, bounded-support representability and specialist
+  numerical subsets, including S1 stable and asymptotic studentized range.
+- Document remaining constrained helper arrays, the conditional beta-prime/F
+  vector layout and precise generalized-gamma/truncation argument meanings.
+- Add mixed-censoring, identity, invalid-input, narrow-interval, native/C and
+  C11/C++17 interface checks; retain existing numerical algorithms unchanged.
+
 ## 2026-11-28 - Remaining one-shape censored interfaces
 
 - Add 50 C/Python log-likelihood and NNLF methods for 25 families, bringing

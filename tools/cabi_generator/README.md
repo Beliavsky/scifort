@@ -1094,3 +1094,10 @@ integer shapes retain native parameter validation. Student t permits positive
 infinite degrees of freedom. Nakagami's scalar `nu_shape` avoids collision with
 the exact-observation count `nu`; the high-level Python keyword remains `nu`.
 See the [one-shape limits and helper layouts](../../docs/censored_shapes.md#remaining-one-shape-batch-limits).
+
+The final 29 censored families add 58 symbols: all 109 implemented native
+families now have log-likelihood and NNLF adapters (218 methods). Existing
+policies support two to four ordered scalar shapes and the same five vectors;
+no generator/runtime extension is needed. Native empty-data validation retains
+coupled bounds, finite-support guards and specialist parameter subsets.
+See [multi-shape limits](../../docs/censored_shapes.md#multi-shape-batch-limits).

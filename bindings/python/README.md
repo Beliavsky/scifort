@@ -3160,7 +3160,7 @@ truncated_exponential_value = api.censored.truncexpon_loglikelihood(
     [0.2, 0.6], b=1.5, interval=[[0.4, 0.5]])
 ```
 
-All 80 families listed in the [censored contract](../../docs/censored_shapes.md)
+All 109 families listed in the [censored contract](../../docs/censored_shapes.md)
 expose `*_loglikelihood` and
 `*_nnlf` under `api.censored`, returning scalar floats. Independent input groups
 are copied into a local native `censored_data` object; no handles require cleanup.
@@ -3173,7 +3173,7 @@ gamma scale is its inverse rate and beta scale is its support width. The four
 location-scale additions need no shape keywords: Laplace scale is its mean
 absolute deviation, Cauchy scale its half width at half maximum, and Rayleigh uses
 cumulative hazard `0.5*((x-loc)/scale)**2` on `x >= loc`.
-The interface now covers 80 censored families (160 methods). The preceding
+The interface now covers 109 censored families (218 methods). The preceding
 26-family batch adds one required positive shape keyword per family: `a`, `b`,
 `c`, `beta`, `kappa` or `mu_shape`, as listed in the censored contract. The native
 `mu_shape` name corresponds to SciPy's inverse-Gaussian `mu`.
@@ -3185,6 +3185,22 @@ For example, `api.censored.t_loglikelihood([0.2], df=5.0)` and
 Nakagami's flat bridge calls the shape `nu_shape`, separating it from count `nu`.
 Censored `vonmises` is a SciFort extension using the fixed `[-pi,pi]` branch,
 with the same behavior as `vonmises_line`. No periodic wrapping is performed.
+
+The remaining 29 multi-shape families complete log-likelihood and NNLF interfaces
+for all currently implemented native censored families. Their required shape
+keywords, coupled constraints and specialist numerical domains are listed in the
+[multi-shape contract](../../docs/censored_shapes.md#multi-shape-batch-limits).
+For example:
+
+```python
+noncentral_value = api.censored.ncx2_loglikelihood([0.5, 1.0], df=3.0, nc=1.0)
+truncated_nll = api.censored.truncnorm_nnlf([0.2], a=-1.0, b=2.0)
+```
+
+Stable uses the S1 parameterization. Studentized range accepts `df>=1e5`,
+including infinity, as the existing asymptotic limit. Negative truncated-Pareto
+power is a SciFort extension. These interfaces cover likelihood evaluation;
+native fit methods and broader numerical domains are separate work.
 
 Native empty-data checks preserve bounded-support and representability limits,
 including generalized-normal reciprocal powers and truncated-support widths.
@@ -3216,25 +3232,27 @@ python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
 build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
 ```
 
-Validation on 2026-11-28: all 45 censored-interface tests and ten general binding
+Validation on 2026-11-28: all 55 censored-interface tests and ten general binding
 tests passed with checked (`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`)
-libraries. Both builds additionally use `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`. GNU Fortran/GCC/G++ 17.0.0 20260510
-(experimental), Python 3.13.3, SciPy 1.15.3 and NumPy 2.2.6 were used.
-Four native/C regression programs cover all 160 methods. C11/C++17 clients
-exercised all 50 new symbols in both profiles, alongside the existing clients.
+libraries. Both builds additionally use
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, SciPy 1.15.3
+and NumPy 2.2.6 were used. Five native/C regression programs cover all 218 methods.
+C11/C++17 clients exercised all 58 new symbols in both profiles, alongside the
+existing clients.
 
-The parameterized checks cover all 80 families, including mixed censoring,
+The parameterized checks cover all 109 families, including mixed censoring,
 independent group lengths, aliases, empty/equal/infinite intervals, endpoints,
-invalid data and shapes, native representability limits, adjacent and extreme
-intervals, and related-distribution identities. The new one-shape batch also
-checks signed/zero shapes, integer requirements, Student t's infinite-df normal
-limit and the fixed-branch von Mises extension. The two new README examples
-returned finite results in the checked library.
+invalid data and shapes, representability limits, narrow and extreme intervals,
+and related-distribution identities. The final batch checks coupled shape
+constraints, S1 stable and asymptotic studentized-range conventions, and the
+negative-power truncated-Pareto extension against an independent power-density
+calculation. The two new README examples returned finite checked-library results.
 
-Native numerical statements/signatures, 110 existing adapter policies/bodies
+Native numerical statements/signatures, 160 existing adapter policies/bodies,
 and the 112-file dependency graph are unchanged. Existing generated C wrapper
 behavior is unchanged after resolving internal generated alias renumbering.
 All 172 generated artifacts passed the consistency check. ASCII, source line
-lengths, local links and whitespace were checked. The full numerical suite was
-not rerun for these isolated additive interfaces; other compilers/platforms were
-not newly validated.
+lengths, file encodings, local links and whitespace were checked. The full
+numerical suite was not rerun for these isolated additive interfaces; other
+compilers/platforms were not newly validated.

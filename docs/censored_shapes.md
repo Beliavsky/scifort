@@ -1,7 +1,9 @@
 # Censored likelihood array contracts
 
-The C/Python interface exposes 160 methods across 80 native censored families.
+The C/Python interface exposes 218 methods across 109 native censored families.
 Each family has log-likelihood and negative log-likelihood (`nnlf`) methods.
+This covers all 109 currently implemented native censored families. It does not
+imply unrestricted numerical domains or C/Python wrappers for native fit methods.
 
 | Group | Families (C/Python spelling) |
 | --- | --- |
@@ -22,6 +24,10 @@ Each family has log-likelihood and negative log-likelihood (`nnlf`) methods.
 | Integer and bounded shapes | `kstwo`, `ksone`, `irwinhall`, `triang` |
 | Circular | `vonmises`, `vonmises_line`, `wrapcauchy` |
 | Other one-shape families | `rice`, `exponnorm`, `rel_breitwigner`, `argus`, `alpha` |
+| Remaining shape/transform families | `f`, `jf_skew_t`, `betaprime`, `burr`, `burr12`, `johnsonsb`, `johnsonsu`, `genexpon`, `exponweib`, `mielke`, `powerlognorm` |
+| Remaining bounded/truncated | `loguniform`, `truncpareto`, `trapezoid`, `truncnorm`, `truncweibull_min` |
+| Other generalized families | `gengamma`, `kappa4`, `crystalball`, `dpareto_lognorm`, `gausshyper` |
+| Specialist families | `levy_stable`, `studentized_range`, `nct`, `ncx2`, `ncf`, `geninvgauss`, `norminvgauss`, `genhyperbolic` |
 
 The adapters call the existing native log-likelihood and negative log-likelihood
 (`nnlf`) procedures in [censored.f90](../src/censored.f90); their algorithms,
@@ -32,7 +38,7 @@ public names and endpoint behavior are unchanged.
 | Procedure | Array constraints | Empty behavior |
 | --- | --- | --- |
 | Native `make_censored_data` | optional `uncensored(nu)`, `left(nl)`, `right(nr)`, `interval(ni,2)`; independent group lengths | absent or zero-length groups contribute no observations |
-| 160 public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
+| 218 public procedures in `scifort_censored_bridge` | `uncensored(nu)`, `left(nl)`, `right(nr)`, `lower(ni)`, `upper(ni)`; endpoint vectors have equal lengths | all lengths may be zero; valid parameters give log-likelihood and NNLF zero |
 | Private `pack_censored_samples` | the same five vector shapes; total `nu+nl+nr+ni` must fit the native default integer | copied groups, including empty groups, are local to the call |
 | Native normal/exponential/logistic/Laplace/Cauchy/Rayleigh density, tail and interval callbacks, plus shared `location_scale_z` and Cauchy/Rayleigh distance/hazard helpers | `params(2)` contains location and positive scale | length must be exactly two |
 | Native Weibull PDF, CDF, SF, interval and log-hazard helpers | `params(3)` contains positive shape, location and positive scale | length must be exactly three |
@@ -260,7 +266,8 @@ Their trailing FORD comments record the required vector sizes.
 
 | Helpers | Parameter layout |
 | --- | --- |
-| `skew_t_*`, `betaprime_*` | `(4)`: shapes `a,b`, location, scale; Student t fixes both shapes to `df/2` |
+| `skew_t_*` | `(4)`: shapes `a,b`, location, scale; Student t fixes both shapes to `df/2` |
+| `betaprime_*` | `(np)`: `np=4` for beta prime, `np=5` for F; shapes, location, scale, optional fifth log ratio `log(dfn/dfd)` |
 | `gamma_power_*` | `(5)`: gamma shape, location, scale, log rate, power |
 | `rdist_*` | `(4)`: two half-shapes, rounded lower edge, full width |
 | Folded, skew-Cauchy, generalized-extreme-value, alpha | `(3)`: shape, location, scale |
@@ -275,3 +282,97 @@ Their trailing FORD comments record the required vector sizes.
 | `ag_*` | `(5)`: chi, location, scale, log half-squared shape, log gamma normalizer |
 | `trapezoid_*` | `(4)`: plateau start/end, location, width; triangular distribution sets both plateau endpoints to `c` |
 | `tt_small_mass` | `(np)`: `np=2` for family 1 (Kolmogorov limit), `np=4` for families 2/3 (wrapped Cauchy/Breit-Wigner) |
+
+## Multi-shape batch limits
+
+The final 29-family batch adds 58 methods through the existing reviewed policy.
+Shapes are required keyword arguments in high-level Python and binary64 values
+passed before `loc,scale` in the C ABI. Order is the order shown below, matching
+the native API. All shapes must be finite except studentized-range `df`, which
+also accepts positive infinity. Signed and zero values are accepted only where
+specified. The adapters reuse native empty-data validation; they do not expand
+supported parameter domains.
+
+| Family | Ordered shape keywords | Existing native domain |
+| --- | --- | --- |
+| `levy_stable` | `alpha,beta` | S1 convention; `alpha` in `[1.25,1.75]` with `abs(beta)<=0.9`, plus special cases `alpha=2, abs(beta)<=1`; `alpha=1,beta=0`; `alpha=0.5,beta=+1` or `-1` |
+| `studentized_range` | `k,df` | real `k` in `[2,100]`; `df` in `[1,100]` or `>=1e5` (asymptotic, including positive infinity); intermediate degrees unsupported |
+| `nct` | `df,nc` | `df` in `[0.5,100]`, `nc` in `[-10,10]` |
+| `ncx2` | `df,nc` | `df` in `[0.1,2000]`, `nc` in `[0,100]` |
+| `ncf` | `dfn,dfd,nc` | each degree in `[0.1,2000]`, `nc` in `[0,100]` |
+| `geninvgauss` | `p,b` | `p` in `[-5,5]`, `b` in `[0.5,10]` |
+| `norminvgauss` | `a,b` | `a` in `[0.5,10]`, `abs(b)<=0.8*a` |
+| `genhyperbolic` | `p,a,b` | `p` in `[-5,5]`, `a` in `[0.5,10]`, `abs(b)<=0.8*a` |
+| `dpareto_lognorm` | `u,s,a,b` | `u` in `[-100,100]`, `s` in `[0.01,10]`, `a,b` in `[0.01,100]` |
+| `gausshyper` | `a,b,c,z` | `a,b` in `[0.1,20]`, `c` in `[-10,10]`, `z` in `[-0.5,10]` |
+| `kappa4` | `h,k` | both in `[-10,10]`; each is zero or has magnitude at least `1e-6`; when `h>0`, `k*log(h)<=log(10)` and finite support bounds must be ordered |
+| `crystalball` | `beta,m` | `beta` in `[1e-6,100]`, `m` in `(1,1e6]` |
+| `gengamma` | `a,c` | `a` in `[tiny,1e6]`, `1e-6<=abs(c)<=1e6` |
+| `truncnorm` | `a,b` | finite standardized bounds `-100<=a<b<=100`; finite normal interval normalizer |
+| `truncweibull_min` | `c,a,b` | `c` in `[1e-6,1e6]`, finite standardized bounds `0<=a<b` |
+| `f` | `dfn,dfd` | each at least `2*tiny`, half-shape sum at most `1e6` |
+| `jf_skew_t` | `a,b` | each at least `tiny`, sum at most `1e6` |
+| `loguniform` | `a,b` | `0<a<b`, with representable scaled cutoffs |
+| `truncpareto` | `b,c` | nonzero `b` of either sign; `c>1`, with representable scaled cutoffs |
+| `johnsonsb`, `johnsonsu` | `a,b` | finite signed `a`, positive `b` |
+| `genexpon` | `a,b,c` | all positive |
+| `exponweib` | `a,c` | both positive |
+| `mielke` | `k,s` | both positive |
+| `powerlognorm` | `c,s` | both positive |
+| `betaprime` | `a,b` | both positive; the native half-sum guard rejects overflow of their sum |
+| `trapezoid` | `c,d` | `0<=c<=d<=1`, including triangular and uniform limits |
+| `burr`, `burr12` | `c,d` | both positive |
+
+The negative-power option `truncpareto(b<0)` is a **SciFort extension** to SciPy's
+positive-power domain. The existing native option is preserved; tests compare it
+with an independent finite-interval power-density calculation. Positive powers
+are compared with SciPy. Generalized gamma's negative power is shared with SciPy.
+
+All families require finite location and finite positive scale. Existing
+representability guards remain part of the contract:
+
+- Stable and studentized-range likelihoods require normal scale at most
+  `huge/100`, with `abs(loc)/1e4<=scale`.
+- Noncentral F requires its transformed scale `scale*dfd/dfn` to remain within
+  the native overflow/normal-underflow guards.
+- Gauss-hypergeometric uses the shared bounded-family checks: normal scale,
+  `abs(loc)/scale<=1e4`, scale at most `huge/2`, and
+  `abs(loc)<=huge-scale`.
+- Johnson SB requires finite, distinct rounded support edges. Trapezoid retains
+  the shared beta finite-upper-edge rule, including its existing rounding behavior.
+- Loguniform and truncated Pareto require positive ordered rounded physical
+  cutoffs, finite upper support and distinguishable shifted lower/upper edges.
+  Their scaled cutoff products must remain finite.
+- Truncated normal/Weibull require `abs(loc)<=huge/4`. Each nonzero rounded
+  `scale*a` and `scale*b` must be normal and at most `huge/4` in magnitude;
+  zero products are allowed only for zero standardized bounds. Physical endpoints
+  must be ordered and each nonzero endpoint normal. The native location-to-window
+  bound is `abs(loc)/(scale*(b-a))<=1e4`, evaluated logarithmically.
+  For windows narrower than `1e-4*max(1,abs(a),abs(b))`, location must be zero
+  and scale an exact power of two. These constraints preserve narrow-window
+  normalization without introducing a new numerical approximation.
+
+### Final native helper shapes
+
+| Helpers | Exact parameter-vector layout |
+| --- | --- |
+| `ls_*` | `(36)`: alpha, location, scale, beta, nodes `(5:20)`, weights `(21:36)` |
+| `sr_*` | `(36)`: k, location, scale, encoded df (zero for asymptotic), nodes `(5:20)`, weights `(21:36)` |
+| `integrated_censored_interval` | `(36)`: the caller's stable/range vector, paired with its callbacks |
+| `bk_*` | `(39)`: family, location, scale, order p, tail shape, skew shape, log normalizer, nodes `(8:23)`, weights `(24:39)` |
+| `sp_*` for nct | `(38)`: family 1, location, scale, df, nc, log integration normalizer, nodes `(7:22)`, weights `(23:38)` |
+| `pm_*` for ncx2/ncf | `(7)`: family, location, scale, half-degrees, second half-degree or unused slot, half noncentrality, transform ratio |
+| `cb_*` | `(6)`: beta, location, scale, m, log denominator, log tail weight |
+| `k4_*` | `(6)`: h, location, scale, k, standardized lower/upper bounds (zero sentinel when absent) |
+| `gg_*` | `(5)`: gamma shape, location, scale, zero log rate, signed power |
+| `trunc_setup`, `tn_*`, `tw_*` | `(8)`: power (unused for normal), standardized a/b, location, scale, physical lower/upper endpoints, log normalizer or log Weibull hazard span |
+| `f_interval` | `(5)`: half-degrees, location, scale, log numerator/denominator ratio |
+| `bounded_power_*` | `(4)`: power, location, positive ordered physical cutoffs; loguniform fixes power to zero |
+| Johnson, exponentiated-Weibull, Mielke, power-lognormal and Burr helpers | `(4)`: two shapes, location, scale |
+| `genexpon_*` | `(5)`: positive a/b/c, location, scale |
+
+The previously documented `(39)` normal-mixture and `(40)` bounded-family
+vectors also cover double-Pareto lognormal and Gauss-hypergeometric. Shared
+beta-prime helpers accept `(4)` for beta prime and `(5)` for F, whose fifth slot
+is `log(dfn/dfd)`. All native algorithms, endpoints, successful NaN/infinity
+results and numerical limitations remain unchanged.

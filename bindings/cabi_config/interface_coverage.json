@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 283,
+    "array_adapters": 341,
     "bulk": 88,
     "elementwise": 88,
-    "exports": 449,
-    "python": 371,
+    "exports": 507,
+    "python": 429,
     "scalar": 88
   },
   "procedures": [
@@ -229,6 +229,18 @@
       "python": "censored_bridge.beta_nnlf"
     },
     {
+      "array_adapter": "scifort_betaprime_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_betaprime_loglikelihood",
+      "python": "censored_bridge.betaprime_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_betaprime_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_betaprime_nnlf",
+      "python": "censored_bridge.betaprime_nnlf"
+    },
+    {
       "array_adapter": "scifort_bradford_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_bradford_loglikelihood",
@@ -239,6 +251,30 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_bradford_nnlf",
       "python": "censored_bridge.bradford_nnlf"
+    },
+    {
+      "array_adapter": "scifort_burr12_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_burr12_loglikelihood",
+      "python": "censored_bridge.burr12_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_burr12_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_burr12_nnlf",
+      "python": "censored_bridge.burr12_nnlf"
+    },
+    {
+      "array_adapter": "scifort_burr_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_burr_loglikelihood",
+      "python": "censored_bridge.burr_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_burr_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_burr_nnlf",
+      "python": "censored_bridge.burr_nnlf"
     },
     {
       "array_adapter": "scifort_cauchy_censored_loglikelihood_f64",
@@ -289,6 +325,18 @@
       "python": "censored_bridge.cosine_nnlf"
     },
     {
+      "array_adapter": "scifort_crystalball_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_crystalball_loglikelihood",
+      "python": "censored_bridge.crystalball_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_crystalball_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_crystalball_nnlf",
+      "python": "censored_bridge.crystalball_nnlf"
+    },
+    {
       "array_adapter": "scifort_dgamma_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_dgamma_loglikelihood",
@@ -299,6 +347,18 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_dgamma_nnlf",
       "python": "censored_bridge.dgamma_nnlf"
+    },
+    {
+      "array_adapter": "scifort_dpareto_lognorm_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_dpareto_lognorm_loglikelihood",
+      "python": "censored_bridge.dpareto_lognorm_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_dpareto_lognorm_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_dpareto_lognorm_nnlf",
+      "python": "censored_bridge.dpareto_lognorm_nnlf"
     },
     {
       "array_adapter": "scifort_dweibull_censored_loglikelihood_f64",
@@ -361,6 +421,30 @@
       "python": "censored_bridge.exponpow_nnlf"
     },
     {
+      "array_adapter": "scifort_exponweib_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_exponweib_loglikelihood",
+      "python": "censored_bridge.exponweib_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_exponweib_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_exponweib_nnlf",
+      "python": "censored_bridge.exponweib_nnlf"
+    },
+    {
+      "array_adapter": "scifort_f_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_f_loglikelihood",
+      "python": "censored_bridge.f_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_f_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_f_nnlf",
+      "python": "censored_bridge.f_nnlf"
+    },
+    {
       "array_adapter": "scifort_fatiguelife_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_fatiguelife_loglikelihood",
@@ -421,6 +505,30 @@
       "python": "censored_bridge.gamma_nnlf"
     },
     {
+      "array_adapter": "scifort_gausshyper_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_gausshyper_loglikelihood",
+      "python": "censored_bridge.gausshyper_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_gausshyper_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_gausshyper_nnlf",
+      "python": "censored_bridge.gausshyper_nnlf"
+    },
+    {
+      "array_adapter": "scifort_genexpon_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_genexpon_loglikelihood",
+      "python": "censored_bridge.genexpon_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_genexpon_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_genexpon_nnlf",
+      "python": "censored_bridge.genexpon_nnlf"
+    },
+    {
       "array_adapter": "scifort_genextreme_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_genextreme_loglikelihood",
@@ -433,6 +541,18 @@
       "python": "censored_bridge.genextreme_nnlf"
     },
     {
+      "array_adapter": "scifort_gengamma_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_gengamma_loglikelihood",
+      "python": "censored_bridge.gengamma_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_gengamma_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_gengamma_nnlf",
+      "python": "censored_bridge.gengamma_nnlf"
+    },
+    {
       "array_adapter": "scifort_genhalflogistic_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_genhalflogistic_loglikelihood",
@@ -443,6 +563,30 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_genhalflogistic_nnlf",
       "python": "censored_bridge.genhalflogistic_nnlf"
+    },
+    {
+      "array_adapter": "scifort_genhyperbolic_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_genhyperbolic_loglikelihood",
+      "python": "censored_bridge.genhyperbolic_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_genhyperbolic_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_genhyperbolic_nnlf",
+      "python": "censored_bridge.genhyperbolic_nnlf"
+    },
+    {
+      "array_adapter": "scifort_geninvgauss_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_geninvgauss_loglikelihood",
+      "python": "censored_bridge.geninvgauss_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_geninvgauss_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_geninvgauss_nnlf",
+      "python": "censored_bridge.geninvgauss_nnlf"
     },
     {
       "array_adapter": "scifort_genlogistic_censored_loglikelihood_f64",
@@ -637,6 +781,42 @@
       "python": "censored_bridge.irwinhall_nnlf"
     },
     {
+      "array_adapter": "scifort_jf_skew_t_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_jf_skew_t_loglikelihood",
+      "python": "censored_bridge.jf_skew_t_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_jf_skew_t_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_jf_skew_t_nnlf",
+      "python": "censored_bridge.jf_skew_t_nnlf"
+    },
+    {
+      "array_adapter": "scifort_johnsonsb_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_johnsonsb_loglikelihood",
+      "python": "censored_bridge.johnsonsb_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_johnsonsb_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_johnsonsb_nnlf",
+      "python": "censored_bridge.johnsonsb_nnlf"
+    },
+    {
+      "array_adapter": "scifort_johnsonsu_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_johnsonsu_loglikelihood",
+      "python": "censored_bridge.johnsonsu_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_johnsonsu_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_johnsonsu_nnlf",
+      "python": "censored_bridge.johnsonsu_nnlf"
+    },
+    {
       "array_adapter": "scifort_kappa3_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_kappa3_loglikelihood",
@@ -647,6 +827,18 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_kappa3_nnlf",
       "python": "censored_bridge.kappa3_nnlf"
+    },
+    {
+      "array_adapter": "scifort_kappa4_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_kappa4_loglikelihood",
+      "python": "censored_bridge.kappa4_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_kappa4_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_kappa4_nnlf",
+      "python": "censored_bridge.kappa4_nnlf"
     },
     {
       "array_adapter": "scifort_ksone_censored_loglikelihood_f64",
@@ -745,6 +937,18 @@
       "python": "censored_bridge.levy_nnlf"
     },
     {
+      "array_adapter": "scifort_levy_stable_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_levy_stable_loglikelihood",
+      "python": "censored_bridge.levy_stable_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_levy_stable_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_levy_stable_nnlf",
+      "python": "censored_bridge.levy_stable_nnlf"
+    },
+    {
       "array_adapter": "scifort_loggamma_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_loggamma_loglikelihood",
@@ -793,6 +997,18 @@
       "python": "censored_bridge.lognormal_nnlf"
     },
     {
+      "array_adapter": "scifort_loguniform_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_loguniform_loglikelihood",
+      "python": "censored_bridge.loguniform_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_loguniform_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_loguniform_nnlf",
+      "python": "censored_bridge.loguniform_nnlf"
+    },
+    {
       "array_adapter": "scifort_lomax_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_lomax_loglikelihood",
@@ -815,6 +1031,18 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_maxwell_nnlf",
       "python": "censored_bridge.maxwell_nnlf"
+    },
+    {
+      "array_adapter": "scifort_mielke_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_mielke_loglikelihood",
+      "python": "censored_bridge.mielke_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_mielke_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_mielke_nnlf",
+      "python": "censored_bridge.mielke_nnlf"
     },
     {
       "array_adapter": "scifort_moyal_censored_loglikelihood_f64",
@@ -841,6 +1069,42 @@
       "python": "censored_bridge.nakagami_nnlf"
     },
     {
+      "array_adapter": "scifort_ncf_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_ncf_loglikelihood",
+      "python": "censored_bridge.ncf_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_ncf_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_ncf_nnlf",
+      "python": "censored_bridge.ncf_nnlf"
+    },
+    {
+      "array_adapter": "scifort_nct_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_nct_loglikelihood",
+      "python": "censored_bridge.nct_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_nct_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_nct_nnlf",
+      "python": "censored_bridge.nct_nnlf"
+    },
+    {
+      "array_adapter": "scifort_ncx2_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_ncx2_loglikelihood",
+      "python": "censored_bridge.ncx2_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_ncx2_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_ncx2_nnlf",
+      "python": "censored_bridge.ncx2_nnlf"
+    },
+    {
       "array_adapter": "scifort_normal_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_normal_loglikelihood",
@@ -851,6 +1115,18 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_normal_nnlf",
       "python": "censored_bridge.normal_nnlf"
+    },
+    {
+      "array_adapter": "scifort_norminvgauss_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_norminvgauss_loglikelihood",
+      "python": "censored_bridge.norminvgauss_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_norminvgauss_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_norminvgauss_nnlf",
+      "python": "censored_bridge.norminvgauss_nnlf"
     },
     {
       "array_adapter": "scifort_pareto_censored_loglikelihood_f64",
@@ -887,6 +1163,18 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_powerlaw_nnlf",
       "python": "censored_bridge.powerlaw_nnlf"
+    },
+    {
+      "array_adapter": "scifort_powerlognorm_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_powerlognorm_loglikelihood",
+      "python": "censored_bridge.powerlognorm_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_powerlognorm_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_powerlognorm_nnlf",
+      "python": "censored_bridge.powerlognorm_nnlf"
     },
     {
       "array_adapter": "scifort_powernorm_censored_loglikelihood_f64",
@@ -997,6 +1285,18 @@
       "python": "censored_bridge.skewnorm_nnlf"
     },
     {
+      "array_adapter": "scifort_studentized_range_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_studentized_range_loglikelihood",
+      "python": "censored_bridge.studentized_range_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_studentized_range_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_studentized_range_nnlf",
+      "python": "censored_bridge.studentized_range_nnlf"
+    },
+    {
       "array_adapter": "scifort_t_censored_loglikelihood_f64",
       "module": "scifort_censored_bridge",
       "procedure": "censored_t_loglikelihood",
@@ -1007,6 +1307,18 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_t_nnlf",
       "python": "censored_bridge.t_nnlf"
+    },
+    {
+      "array_adapter": "scifort_trapezoid_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_trapezoid_loglikelihood",
+      "python": "censored_bridge.trapezoid_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_trapezoid_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_trapezoid_nnlf",
+      "python": "censored_bridge.trapezoid_nnlf"
     },
     {
       "array_adapter": "scifort_triang_censored_loglikelihood_f64",
@@ -1031,6 +1343,42 @@
       "module": "scifort_censored_bridge",
       "procedure": "censored_truncexpon_nnlf",
       "python": "censored_bridge.truncexpon_nnlf"
+    },
+    {
+      "array_adapter": "scifort_truncnorm_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_truncnorm_loglikelihood",
+      "python": "censored_bridge.truncnorm_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_truncnorm_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_truncnorm_nnlf",
+      "python": "censored_bridge.truncnorm_nnlf"
+    },
+    {
+      "array_adapter": "scifort_truncpareto_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_truncpareto_loglikelihood",
+      "python": "censored_bridge.truncpareto_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_truncpareto_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_truncpareto_nnlf",
+      "python": "censored_bridge.truncpareto_nnlf"
+    },
+    {
+      "array_adapter": "scifort_truncweibull_min_censored_loglikelihood_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_truncweibull_min_loglikelihood",
+      "python": "censored_bridge.truncweibull_min_loglikelihood"
+    },
+    {
+      "array_adapter": "scifort_truncweibull_min_censored_nnlf_f64",
+      "module": "scifort_censored_bridge",
+      "procedure": "censored_truncweibull_min_nnlf",
+      "python": "censored_bridge.truncweibull_min_nnlf"
     },
     {
       "array_adapter": "scifort_tukeylambda_censored_loglikelihood_f64",

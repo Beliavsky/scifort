@@ -14,156 +14,214 @@ module scifort_c_api_generated_censored
     use scifort_censored_bridge, only : cg_native_7 => censored_argus_nnlf
     use scifort_censored_bridge, only : cg_native_8 => censored_beta_loglikelihood
     use scifort_censored_bridge, only : cg_native_9 => censored_beta_nnlf
-    use scifort_censored_bridge, only : cg_native_10 => censored_bradford_loglikelihood
-    use scifort_censored_bridge, only : cg_native_11 => censored_bradford_nnlf
-    use scifort_censored_bridge, only : cg_native_12 => censored_cauchy_loglikelihood
-    use scifort_censored_bridge, only : cg_native_13 => censored_cauchy_nnlf
-    use scifort_censored_bridge, only : cg_native_14 => censored_chi2_loglikelihood
-    use scifort_censored_bridge, only : cg_native_15 => censored_chi2_nnlf
-    use scifort_censored_bridge, only : cg_native_16 => censored_chi_loglikelihood
-    use scifort_censored_bridge, only : cg_native_17 => censored_chi_nnlf
-    use scifort_censored_bridge, only : cg_native_18 => censored_cosine_loglikelihood
-    use scifort_censored_bridge, only : cg_native_19 => censored_cosine_nnlf
-    use scifort_censored_bridge, only : cg_native_20 => censored_dgamma_loglikelihood
-    use scifort_censored_bridge, only : cg_native_21 => censored_dgamma_nnlf
-    use scifort_censored_bridge, only : cg_native_22 => censored_dweibull_loglikelihood
-    use scifort_censored_bridge, only : cg_native_23 => censored_dweibull_nnlf
-    use scifort_censored_bridge, only : cg_native_24 => censored_erlang_loglikelihood
-    use scifort_censored_bridge, only : cg_native_25 => censored_erlang_nnlf
-    use scifort_censored_bridge, only : cg_native_26 => censored_exponential_loglikelihood
-    use scifort_censored_bridge, only : cg_native_27 => censored_exponential_nnlf
-    use scifort_censored_bridge, only : cg_native_28 => censored_exponnorm_loglikelihood
-    use scifort_censored_bridge, only : cg_native_29 => censored_exponnorm_nnlf
-    use scifort_censored_bridge, only : cg_native_30 => censored_exponpow_loglikelihood
-    use scifort_censored_bridge, only : cg_native_31 => censored_exponpow_nnlf
-    use scifort_censored_bridge, only : cg_native_32 => censored_fatiguelife_loglikelihood
-    use scifort_censored_bridge, only : cg_native_33 => censored_fatiguelife_nnlf
-    use scifort_censored_bridge, only : cg_native_34 => censored_fisk_loglikelihood
-    use scifort_censored_bridge, only : cg_native_35 => censored_fisk_nnlf
-    use scifort_censored_bridge, only : cg_native_36 => censored_foldcauchy_loglikelihood
-    use scifort_censored_bridge, only : cg_native_37 => censored_foldcauchy_nnlf
-    use scifort_censored_bridge, only : cg_native_38 => censored_foldnorm_loglikelihood
-    use scifort_censored_bridge, only : cg_native_39 => censored_foldnorm_nnlf
-    use scifort_censored_bridge, only : cg_native_40 => censored_gamma_loglikelihood
-    use scifort_censored_bridge, only : cg_native_41 => censored_gamma_nnlf
-    use scifort_censored_bridge, only : cg_native_42 => censored_genextreme_loglikelihood
-    use scifort_censored_bridge, only : cg_native_43 => censored_genextreme_nnlf
-    use scifort_censored_bridge, only : cg_native_44 => censored_genhalflogistic_loglikelihood
-    use scifort_censored_bridge, only : cg_native_45 => censored_genhalflogistic_nnlf
-    use scifort_censored_bridge, only : cg_native_46 => censored_genlogistic_loglikelihood
-    use scifort_censored_bridge, only : cg_native_47 => censored_genlogistic_nnlf
-    use scifort_censored_bridge, only : cg_native_48 => censored_gennorm_loglikelihood
-    use scifort_censored_bridge, only : cg_native_49 => censored_gennorm_nnlf
-    use scifort_censored_bridge, only : cg_native_50 => censored_genpareto_loglikelihood
-    use scifort_censored_bridge, only : cg_native_51 => censored_genpareto_nnlf
-    use scifort_censored_bridge, only : cg_native_52 => censored_gibrat_loglikelihood
-    use scifort_censored_bridge, only : cg_native_53 => censored_gibrat_nnlf
-    use scifort_censored_bridge, only : cg_native_54 => censored_gompertz_loglikelihood
-    use scifort_censored_bridge, only : cg_native_55 => censored_gompertz_nnlf
-    use scifort_censored_bridge, only : cg_native_56 => censored_gumbel_l_loglikelihood
-    use scifort_censored_bridge, only : cg_native_57 => censored_gumbel_l_nnlf
-    use scifort_censored_bridge, only : cg_native_58 => censored_gumbel_r_loglikelihood
-    use scifort_censored_bridge, only : cg_native_59 => censored_gumbel_r_nnlf
-    use scifort_censored_bridge, only : cg_native_60 => censored_halfcauchy_loglikelihood
-    use scifort_censored_bridge, only : cg_native_61 => censored_halfcauchy_nnlf
-    use scifort_censored_bridge, only : cg_native_62 => censored_halfgennorm_loglikelihood
-    use scifort_censored_bridge, only : cg_native_63 => censored_halfgennorm_nnlf
-    use scifort_censored_bridge, only : cg_native_64 => censored_halflogistic_loglikelihood
-    use scifort_censored_bridge, only : cg_native_65 => censored_halflogistic_nnlf
-    use scifort_censored_bridge, only : cg_native_66 => censored_halfnorm_loglikelihood
-    use scifort_censored_bridge, only : cg_native_67 => censored_halfnorm_nnlf
-    use scifort_censored_bridge, only : cg_native_68 => censored_hypsecant_loglikelihood
-    use scifort_censored_bridge, only : cg_native_69 => censored_hypsecant_nnlf
-    use scifort_censored_bridge, only : cg_native_70 => censored_invgamma_loglikelihood
-    use scifort_censored_bridge, only : cg_native_71 => censored_invgamma_nnlf
-    use scifort_censored_bridge, only : cg_native_72 => censored_invgauss_loglikelihood
-    use scifort_censored_bridge, only : cg_native_73 => censored_invgauss_nnlf
-    use scifort_censored_bridge, only : cg_native_74 => censored_invweibull_loglikelihood
-    use scifort_censored_bridge, only : cg_native_75 => censored_invweibull_nnlf
-    use scifort_censored_bridge, only : cg_native_76 => censored_irwinhall_loglikelihood
-    use scifort_censored_bridge, only : cg_native_77 => censored_irwinhall_nnlf
-    use scifort_censored_bridge, only : cg_native_78 => censored_kappa3_loglikelihood
-    use scifort_censored_bridge, only : cg_native_79 => censored_kappa3_nnlf
-    use scifort_censored_bridge, only : cg_native_80 => censored_ksone_loglikelihood
-    use scifort_censored_bridge, only : cg_native_81 => censored_ksone_nnlf
-    use scifort_censored_bridge, only : cg_native_82 => censored_kstwo_loglikelihood
-    use scifort_censored_bridge, only : cg_native_83 => censored_kstwo_nnlf
-    use scifort_censored_bridge, only : cg_native_84 => censored_kstwobign_loglikelihood
-    use scifort_censored_bridge, only : cg_native_85 => censored_kstwobign_nnlf
-    use scifort_censored_bridge, only : cg_native_86 => censored_landau_loglikelihood
-    use scifort_censored_bridge, only : cg_native_87 => censored_landau_nnlf
-    use scifort_censored_bridge, only : cg_native_88 => censored_laplace_asymmetric_loglikelihood
-    use scifort_censored_bridge, only : cg_native_89 => censored_laplace_asymmetric_nnlf
-    use scifort_censored_bridge, only : cg_native_90 => censored_laplace_loglikelihood
-    use scifort_censored_bridge, only : cg_native_91 => censored_laplace_nnlf
-    use scifort_censored_bridge, only : cg_native_92 => censored_levy_l_loglikelihood
-    use scifort_censored_bridge, only : cg_native_93 => censored_levy_l_nnlf
-    use scifort_censored_bridge, only : cg_native_94 => censored_levy_loglikelihood
-    use scifort_censored_bridge, only : cg_native_95 => censored_levy_nnlf
-    use scifort_censored_bridge, only : cg_native_96 => censored_loggamma_loglikelihood
-    use scifort_censored_bridge, only : cg_native_97 => censored_loggamma_nnlf
-    use scifort_censored_bridge, only : cg_native_98 => censored_logistic_loglikelihood
-    use scifort_censored_bridge, only : cg_native_99 => censored_logistic_nnlf
-    use scifort_censored_bridge, only : cg_native_100 => censored_loglaplace_loglikelihood
-    use scifort_censored_bridge, only : cg_native_101 => censored_loglaplace_nnlf
-    use scifort_censored_bridge, only : cg_native_102 => censored_lognormal_loglikelihood
-    use scifort_censored_bridge, only : cg_native_103 => censored_lognormal_nnlf
-    use scifort_censored_bridge, only : cg_native_104 => censored_lomax_loglikelihood
-    use scifort_censored_bridge, only : cg_native_105 => censored_lomax_nnlf
-    use scifort_censored_bridge, only : cg_native_106 => censored_maxwell_loglikelihood
-    use scifort_censored_bridge, only : cg_native_107 => censored_maxwell_nnlf
-    use scifort_censored_bridge, only : cg_native_108 => censored_moyal_loglikelihood
-    use scifort_censored_bridge, only : cg_native_109 => censored_moyal_nnlf
-    use scifort_censored_bridge, only : cg_native_110 => censored_nakagami_loglikelihood
-    use scifort_censored_bridge, only : cg_native_111 => censored_nakagami_nnlf
-    use scifort_censored_bridge, only : cg_native_112 => censored_normal_loglikelihood
-    use scifort_censored_bridge, only : cg_native_113 => censored_normal_nnlf
-    use scifort_censored_bridge, only : cg_native_114 => censored_pareto_loglikelihood
-    use scifort_censored_bridge, only : cg_native_115 => censored_pareto_nnlf
-    use scifort_censored_bridge, only : cg_native_116 => censored_pearson3_loglikelihood
-    use scifort_censored_bridge, only : cg_native_117 => censored_pearson3_nnlf
-    use scifort_censored_bridge, only : cg_native_118 => censored_powerlaw_loglikelihood
-    use scifort_censored_bridge, only : cg_native_119 => censored_powerlaw_nnlf
-    use scifort_censored_bridge, only : cg_native_120 => censored_powernorm_loglikelihood
-    use scifort_censored_bridge, only : cg_native_121 => censored_powernorm_nnlf
-    use scifort_censored_bridge, only : cg_native_122 => censored_rayleigh_loglikelihood
-    use scifort_censored_bridge, only : cg_native_123 => censored_rayleigh_nnlf
-    use scifort_censored_bridge, only : cg_native_124 => censored_rdist_loglikelihood
-    use scifort_censored_bridge, only : cg_native_125 => censored_rdist_nnlf
-    use scifort_censored_bridge, only : cg_native_126 => censored_recipinvgauss_loglikelihood
-    use scifort_censored_bridge, only : cg_native_127 => censored_recipinvgauss_nnlf
-    use scifort_censored_bridge, only : cg_native_128 => censored_rel_breitwigner_loglikelihood
-    use scifort_censored_bridge, only : cg_native_129 => censored_rel_breitwigner_nnlf
-    use scifort_censored_bridge, only : cg_native_130 => censored_rice_loglikelihood
-    use scifort_censored_bridge, only : cg_native_131 => censored_rice_nnlf
-    use scifort_censored_bridge, only : cg_native_132 => censored_semicircular_loglikelihood
-    use scifort_censored_bridge, only : cg_native_133 => censored_semicircular_nnlf
-    use scifort_censored_bridge, only : cg_native_134 => censored_skewcauchy_loglikelihood
-    use scifort_censored_bridge, only : cg_native_135 => censored_skewcauchy_nnlf
-    use scifort_censored_bridge, only : cg_native_136 => censored_skewnorm_loglikelihood
-    use scifort_censored_bridge, only : cg_native_137 => censored_skewnorm_nnlf
-    use scifort_censored_bridge, only : cg_native_138 => censored_t_loglikelihood
-    use scifort_censored_bridge, only : cg_native_139 => censored_t_nnlf
-    use scifort_censored_bridge, only : cg_native_140 => censored_triang_loglikelihood
-    use scifort_censored_bridge, only : cg_native_141 => censored_triang_nnlf
-    use scifort_censored_bridge, only : cg_native_142 => censored_truncexpon_loglikelihood
-    use scifort_censored_bridge, only : cg_native_143 => censored_truncexpon_nnlf
-    use scifort_censored_bridge, only : cg_native_144 => censored_tukeylambda_loglikelihood
-    use scifort_censored_bridge, only : cg_native_145 => censored_tukeylambda_nnlf
-    use scifort_censored_bridge, only : cg_native_146 => censored_uniform_loglikelihood
-    use scifort_censored_bridge, only : cg_native_147 => censored_uniform_nnlf
-    use scifort_censored_bridge, only : cg_native_148 => censored_vonmises_line_loglikelihood
-    use scifort_censored_bridge, only : cg_native_149 => censored_vonmises_line_nnlf
-    use scifort_censored_bridge, only : cg_native_150 => censored_vonmises_loglikelihood
-    use scifort_censored_bridge, only : cg_native_151 => censored_vonmises_nnlf
-    use scifort_censored_bridge, only : cg_native_152 => censored_wald_loglikelihood
-    use scifort_censored_bridge, only : cg_native_153 => censored_wald_nnlf
-    use scifort_censored_bridge, only : cg_native_154 => censored_weibull_loglikelihood
-    use scifort_censored_bridge, only : cg_native_155 => censored_weibull_max_loglikelihood
-    use scifort_censored_bridge, only : cg_native_156 => censored_weibull_max_nnlf
-    use scifort_censored_bridge, only : cg_native_157 => censored_weibull_nnlf
-    use scifort_censored_bridge, only : cg_native_158 => censored_wrapcauchy_loglikelihood
-    use scifort_censored_bridge, only : cg_native_159 => censored_wrapcauchy_nnlf
+    use scifort_censored_bridge, only : cg_native_10 => censored_betaprime_loglikelihood
+    use scifort_censored_bridge, only : cg_native_11 => censored_betaprime_nnlf
+    use scifort_censored_bridge, only : cg_native_12 => censored_bradford_loglikelihood
+    use scifort_censored_bridge, only : cg_native_13 => censored_bradford_nnlf
+    use scifort_censored_bridge, only : cg_native_14 => censored_burr12_loglikelihood
+    use scifort_censored_bridge, only : cg_native_15 => censored_burr12_nnlf
+    use scifort_censored_bridge, only : cg_native_16 => censored_burr_loglikelihood
+    use scifort_censored_bridge, only : cg_native_17 => censored_burr_nnlf
+    use scifort_censored_bridge, only : cg_native_18 => censored_cauchy_loglikelihood
+    use scifort_censored_bridge, only : cg_native_19 => censored_cauchy_nnlf
+    use scifort_censored_bridge, only : cg_native_20 => censored_chi2_loglikelihood
+    use scifort_censored_bridge, only : cg_native_21 => censored_chi2_nnlf
+    use scifort_censored_bridge, only : cg_native_22 => censored_chi_loglikelihood
+    use scifort_censored_bridge, only : cg_native_23 => censored_chi_nnlf
+    use scifort_censored_bridge, only : cg_native_24 => censored_cosine_loglikelihood
+    use scifort_censored_bridge, only : cg_native_25 => censored_cosine_nnlf
+    use scifort_censored_bridge, only : cg_native_26 => censored_crystalball_loglikelihood
+    use scifort_censored_bridge, only : cg_native_27 => censored_crystalball_nnlf
+    use scifort_censored_bridge, only : cg_native_28 => censored_dgamma_loglikelihood
+    use scifort_censored_bridge, only : cg_native_29 => censored_dgamma_nnlf
+    use scifort_censored_bridge, only : cg_native_30 => censored_dpareto_lognorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_31 => censored_dpareto_lognorm_nnlf
+    use scifort_censored_bridge, only : cg_native_32 => censored_dweibull_loglikelihood
+    use scifort_censored_bridge, only : cg_native_33 => censored_dweibull_nnlf
+    use scifort_censored_bridge, only : cg_native_34 => censored_erlang_loglikelihood
+    use scifort_censored_bridge, only : cg_native_35 => censored_erlang_nnlf
+    use scifort_censored_bridge, only : cg_native_36 => censored_exponential_loglikelihood
+    use scifort_censored_bridge, only : cg_native_37 => censored_exponential_nnlf
+    use scifort_censored_bridge, only : cg_native_38 => censored_exponnorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_39 => censored_exponnorm_nnlf
+    use scifort_censored_bridge, only : cg_native_40 => censored_exponpow_loglikelihood
+    use scifort_censored_bridge, only : cg_native_41 => censored_exponpow_nnlf
+    use scifort_censored_bridge, only : cg_native_42 => censored_exponweib_loglikelihood
+    use scifort_censored_bridge, only : cg_native_43 => censored_exponweib_nnlf
+    use scifort_censored_bridge, only : cg_native_44 => censored_f_loglikelihood
+    use scifort_censored_bridge, only : cg_native_45 => censored_f_nnlf
+    use scifort_censored_bridge, only : cg_native_46 => censored_fatiguelife_loglikelihood
+    use scifort_censored_bridge, only : cg_native_47 => censored_fatiguelife_nnlf
+    use scifort_censored_bridge, only : cg_native_48 => censored_fisk_loglikelihood
+    use scifort_censored_bridge, only : cg_native_49 => censored_fisk_nnlf
+    use scifort_censored_bridge, only : cg_native_50 => censored_foldcauchy_loglikelihood
+    use scifort_censored_bridge, only : cg_native_51 => censored_foldcauchy_nnlf
+    use scifort_censored_bridge, only : cg_native_52 => censored_foldnorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_53 => censored_foldnorm_nnlf
+    use scifort_censored_bridge, only : cg_native_54 => censored_gamma_loglikelihood
+    use scifort_censored_bridge, only : cg_native_55 => censored_gamma_nnlf
+    use scifort_censored_bridge, only : cg_native_56 => censored_gausshyper_loglikelihood
+    use scifort_censored_bridge, only : cg_native_57 => censored_gausshyper_nnlf
+    use scifort_censored_bridge, only : cg_native_58 => censored_genexpon_loglikelihood
+    use scifort_censored_bridge, only : cg_native_59 => censored_genexpon_nnlf
+    use scifort_censored_bridge, only : cg_native_60 => censored_genextreme_loglikelihood
+    use scifort_censored_bridge, only : cg_native_61 => censored_genextreme_nnlf
+    use scifort_censored_bridge, only : cg_native_62 => censored_gengamma_loglikelihood
+    use scifort_censored_bridge, only : cg_native_63 => censored_gengamma_nnlf
+    use scifort_censored_bridge, only : cg_native_64 => censored_genhalflogistic_loglikelihood
+    use scifort_censored_bridge, only : cg_native_65 => censored_genhalflogistic_nnlf
+    use scifort_censored_bridge, only : cg_native_66 => censored_genhyperbolic_loglikelihood
+    use scifort_censored_bridge, only : cg_native_67 => censored_genhyperbolic_nnlf
+    use scifort_censored_bridge, only : cg_native_68 => censored_geninvgauss_loglikelihood
+    use scifort_censored_bridge, only : cg_native_69 => censored_geninvgauss_nnlf
+    use scifort_censored_bridge, only : cg_native_70 => censored_genlogistic_loglikelihood
+    use scifort_censored_bridge, only : cg_native_71 => censored_genlogistic_nnlf
+    use scifort_censored_bridge, only : cg_native_72 => censored_gennorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_73 => censored_gennorm_nnlf
+    use scifort_censored_bridge, only : cg_native_74 => censored_genpareto_loglikelihood
+    use scifort_censored_bridge, only : cg_native_75 => censored_genpareto_nnlf
+    use scifort_censored_bridge, only : cg_native_76 => censored_gibrat_loglikelihood
+    use scifort_censored_bridge, only : cg_native_77 => censored_gibrat_nnlf
+    use scifort_censored_bridge, only : cg_native_78 => censored_gompertz_loglikelihood
+    use scifort_censored_bridge, only : cg_native_79 => censored_gompertz_nnlf
+    use scifort_censored_bridge, only : cg_native_80 => censored_gumbel_l_loglikelihood
+    use scifort_censored_bridge, only : cg_native_81 => censored_gumbel_l_nnlf
+    use scifort_censored_bridge, only : cg_native_82 => censored_gumbel_r_loglikelihood
+    use scifort_censored_bridge, only : cg_native_83 => censored_gumbel_r_nnlf
+    use scifort_censored_bridge, only : cg_native_84 => censored_halfcauchy_loglikelihood
+    use scifort_censored_bridge, only : cg_native_85 => censored_halfcauchy_nnlf
+    use scifort_censored_bridge, only : cg_native_86 => censored_halfgennorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_87 => censored_halfgennorm_nnlf
+    use scifort_censored_bridge, only : cg_native_88 => censored_halflogistic_loglikelihood
+    use scifort_censored_bridge, only : cg_native_89 => censored_halflogistic_nnlf
+    use scifort_censored_bridge, only : cg_native_90 => censored_halfnorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_91 => censored_halfnorm_nnlf
+    use scifort_censored_bridge, only : cg_native_92 => censored_hypsecant_loglikelihood
+    use scifort_censored_bridge, only : cg_native_93 => censored_hypsecant_nnlf
+    use scifort_censored_bridge, only : cg_native_94 => censored_invgamma_loglikelihood
+    use scifort_censored_bridge, only : cg_native_95 => censored_invgamma_nnlf
+    use scifort_censored_bridge, only : cg_native_96 => censored_invgauss_loglikelihood
+    use scifort_censored_bridge, only : cg_native_97 => censored_invgauss_nnlf
+    use scifort_censored_bridge, only : cg_native_98 => censored_invweibull_loglikelihood
+    use scifort_censored_bridge, only : cg_native_99 => censored_invweibull_nnlf
+    use scifort_censored_bridge, only : cg_native_100 => censored_irwinhall_loglikelihood
+    use scifort_censored_bridge, only : cg_native_101 => censored_irwinhall_nnlf
+    use scifort_censored_bridge, only : cg_native_102 => censored_jf_skew_t_loglikelihood
+    use scifort_censored_bridge, only : cg_native_103 => censored_jf_skew_t_nnlf
+    use scifort_censored_bridge, only : cg_native_104 => censored_johnsonsb_loglikelihood
+    use scifort_censored_bridge, only : cg_native_105 => censored_johnsonsb_nnlf
+    use scifort_censored_bridge, only : cg_native_106 => censored_johnsonsu_loglikelihood
+    use scifort_censored_bridge, only : cg_native_107 => censored_johnsonsu_nnlf
+    use scifort_censored_bridge, only : cg_native_108 => censored_kappa3_loglikelihood
+    use scifort_censored_bridge, only : cg_native_109 => censored_kappa3_nnlf
+    use scifort_censored_bridge, only : cg_native_110 => censored_kappa4_loglikelihood
+    use scifort_censored_bridge, only : cg_native_111 => censored_kappa4_nnlf
+    use scifort_censored_bridge, only : cg_native_112 => censored_ksone_loglikelihood
+    use scifort_censored_bridge, only : cg_native_113 => censored_ksone_nnlf
+    use scifort_censored_bridge, only : cg_native_114 => censored_kstwo_loglikelihood
+    use scifort_censored_bridge, only : cg_native_115 => censored_kstwo_nnlf
+    use scifort_censored_bridge, only : cg_native_116 => censored_kstwobign_loglikelihood
+    use scifort_censored_bridge, only : cg_native_117 => censored_kstwobign_nnlf
+    use scifort_censored_bridge, only : cg_native_118 => censored_landau_loglikelihood
+    use scifort_censored_bridge, only : cg_native_119 => censored_landau_nnlf
+    use scifort_censored_bridge, only : cg_native_120 => censored_laplace_asymmetric_loglikelihood
+    use scifort_censored_bridge, only : cg_native_121 => censored_laplace_asymmetric_nnlf
+    use scifort_censored_bridge, only : cg_native_122 => censored_laplace_loglikelihood
+    use scifort_censored_bridge, only : cg_native_123 => censored_laplace_nnlf
+    use scifort_censored_bridge, only : cg_native_124 => censored_levy_l_loglikelihood
+    use scifort_censored_bridge, only : cg_native_125 => censored_levy_l_nnlf
+    use scifort_censored_bridge, only : cg_native_126 => censored_levy_loglikelihood
+    use scifort_censored_bridge, only : cg_native_127 => censored_levy_nnlf
+    use scifort_censored_bridge, only : cg_native_128 => censored_levy_stable_loglikelihood
+    use scifort_censored_bridge, only : cg_native_129 => censored_levy_stable_nnlf
+    use scifort_censored_bridge, only : cg_native_130 => censored_loggamma_loglikelihood
+    use scifort_censored_bridge, only : cg_native_131 => censored_loggamma_nnlf
+    use scifort_censored_bridge, only : cg_native_132 => censored_logistic_loglikelihood
+    use scifort_censored_bridge, only : cg_native_133 => censored_logistic_nnlf
+    use scifort_censored_bridge, only : cg_native_134 => censored_loglaplace_loglikelihood
+    use scifort_censored_bridge, only : cg_native_135 => censored_loglaplace_nnlf
+    use scifort_censored_bridge, only : cg_native_136 => censored_lognormal_loglikelihood
+    use scifort_censored_bridge, only : cg_native_137 => censored_lognormal_nnlf
+    use scifort_censored_bridge, only : cg_native_138 => censored_loguniform_loglikelihood
+    use scifort_censored_bridge, only : cg_native_139 => censored_loguniform_nnlf
+    use scifort_censored_bridge, only : cg_native_140 => censored_lomax_loglikelihood
+    use scifort_censored_bridge, only : cg_native_141 => censored_lomax_nnlf
+    use scifort_censored_bridge, only : cg_native_142 => censored_maxwell_loglikelihood
+    use scifort_censored_bridge, only : cg_native_143 => censored_maxwell_nnlf
+    use scifort_censored_bridge, only : cg_native_144 => censored_mielke_loglikelihood
+    use scifort_censored_bridge, only : cg_native_145 => censored_mielke_nnlf
+    use scifort_censored_bridge, only : cg_native_146 => censored_moyal_loglikelihood
+    use scifort_censored_bridge, only : cg_native_147 => censored_moyal_nnlf
+    use scifort_censored_bridge, only : cg_native_148 => censored_nakagami_loglikelihood
+    use scifort_censored_bridge, only : cg_native_149 => censored_nakagami_nnlf
+    use scifort_censored_bridge, only : cg_native_150 => censored_ncf_loglikelihood
+    use scifort_censored_bridge, only : cg_native_151 => censored_ncf_nnlf
+    use scifort_censored_bridge, only : cg_native_152 => censored_nct_loglikelihood
+    use scifort_censored_bridge, only : cg_native_153 => censored_nct_nnlf
+    use scifort_censored_bridge, only : cg_native_154 => censored_ncx2_loglikelihood
+    use scifort_censored_bridge, only : cg_native_155 => censored_ncx2_nnlf
+    use scifort_censored_bridge, only : cg_native_156 => censored_normal_loglikelihood
+    use scifort_censored_bridge, only : cg_native_157 => censored_normal_nnlf
+    use scifort_censored_bridge, only : cg_native_158 => censored_norminvgauss_loglikelihood
+    use scifort_censored_bridge, only : cg_native_159 => censored_norminvgauss_nnlf
+    use scifort_censored_bridge, only : cg_native_160 => censored_pareto_loglikelihood
+    use scifort_censored_bridge, only : cg_native_161 => censored_pareto_nnlf
+    use scifort_censored_bridge, only : cg_native_162 => censored_pearson3_loglikelihood
+    use scifort_censored_bridge, only : cg_native_163 => censored_pearson3_nnlf
+    use scifort_censored_bridge, only : cg_native_164 => censored_powerlaw_loglikelihood
+    use scifort_censored_bridge, only : cg_native_165 => censored_powerlaw_nnlf
+    use scifort_censored_bridge, only : cg_native_166 => censored_powerlognorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_167 => censored_powerlognorm_nnlf
+    use scifort_censored_bridge, only : cg_native_168 => censored_powernorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_169 => censored_powernorm_nnlf
+    use scifort_censored_bridge, only : cg_native_170 => censored_rayleigh_loglikelihood
+    use scifort_censored_bridge, only : cg_native_171 => censored_rayleigh_nnlf
+    use scifort_censored_bridge, only : cg_native_172 => censored_rdist_loglikelihood
+    use scifort_censored_bridge, only : cg_native_173 => censored_rdist_nnlf
+    use scifort_censored_bridge, only : cg_native_174 => censored_recipinvgauss_loglikelihood
+    use scifort_censored_bridge, only : cg_native_175 => censored_recipinvgauss_nnlf
+    use scifort_censored_bridge, only : cg_native_176 => censored_rel_breitwigner_loglikelihood
+    use scifort_censored_bridge, only : cg_native_177 => censored_rel_breitwigner_nnlf
+    use scifort_censored_bridge, only : cg_native_178 => censored_rice_loglikelihood
+    use scifort_censored_bridge, only : cg_native_179 => censored_rice_nnlf
+    use scifort_censored_bridge, only : cg_native_180 => censored_semicircular_loglikelihood
+    use scifort_censored_bridge, only : cg_native_181 => censored_semicircular_nnlf
+    use scifort_censored_bridge, only : cg_native_182 => censored_skewcauchy_loglikelihood
+    use scifort_censored_bridge, only : cg_native_183 => censored_skewcauchy_nnlf
+    use scifort_censored_bridge, only : cg_native_184 => censored_skewnorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_185 => censored_skewnorm_nnlf
+    use scifort_censored_bridge, only : cg_native_186 => censored_studentized_range_loglikelihood
+    use scifort_censored_bridge, only : cg_native_187 => censored_studentized_range_nnlf
+    use scifort_censored_bridge, only : cg_native_188 => censored_t_loglikelihood
+    use scifort_censored_bridge, only : cg_native_189 => censored_t_nnlf
+    use scifort_censored_bridge, only : cg_native_190 => censored_trapezoid_loglikelihood
+    use scifort_censored_bridge, only : cg_native_191 => censored_trapezoid_nnlf
+    use scifort_censored_bridge, only : cg_native_192 => censored_triang_loglikelihood
+    use scifort_censored_bridge, only : cg_native_193 => censored_triang_nnlf
+    use scifort_censored_bridge, only : cg_native_194 => censored_truncexpon_loglikelihood
+    use scifort_censored_bridge, only : cg_native_195 => censored_truncexpon_nnlf
+    use scifort_censored_bridge, only : cg_native_196 => censored_truncnorm_loglikelihood
+    use scifort_censored_bridge, only : cg_native_197 => censored_truncnorm_nnlf
+    use scifort_censored_bridge, only : cg_native_198 => censored_truncpareto_loglikelihood
+    use scifort_censored_bridge, only : cg_native_199 => censored_truncpareto_nnlf
+    use scifort_censored_bridge, only : cg_native_200 => censored_truncweibull_min_loglikelihood
+    use scifort_censored_bridge, only : cg_native_201 => censored_truncweibull_min_nnlf
+    use scifort_censored_bridge, only : cg_native_202 => censored_tukeylambda_loglikelihood
+    use scifort_censored_bridge, only : cg_native_203 => censored_tukeylambda_nnlf
+    use scifort_censored_bridge, only : cg_native_204 => censored_uniform_loglikelihood
+    use scifort_censored_bridge, only : cg_native_205 => censored_uniform_nnlf
+    use scifort_censored_bridge, only : cg_native_206 => censored_vonmises_line_loglikelihood
+    use scifort_censored_bridge, only : cg_native_207 => censored_vonmises_line_nnlf
+    use scifort_censored_bridge, only : cg_native_208 => censored_vonmises_loglikelihood
+    use scifort_censored_bridge, only : cg_native_209 => censored_vonmises_nnlf
+    use scifort_censored_bridge, only : cg_native_210 => censored_wald_loglikelihood
+    use scifort_censored_bridge, only : cg_native_211 => censored_wald_nnlf
+    use scifort_censored_bridge, only : cg_native_212 => censored_weibull_loglikelihood
+    use scifort_censored_bridge, only : cg_native_213 => censored_weibull_max_loglikelihood
+    use scifort_censored_bridge, only : cg_native_214 => censored_weibull_max_nnlf
+    use scifort_censored_bridge, only : cg_native_215 => censored_weibull_nnlf
+    use scifort_censored_bridge, only : cg_native_216 => censored_wrapcauchy_loglikelihood
+    use scifort_censored_bridge, only : cg_native_217 => censored_wrapcauchy_nnlf
     implicit none
     private
     public :: scifort_alpha_censored_loglikelihood_f64
@@ -176,8 +234,14 @@ module scifort_c_api_generated_censored
     public :: scifort_argus_censored_nnlf_f64
     public :: scifort_beta_censored_loglikelihood_f64
     public :: scifort_beta_censored_nnlf_f64
+    public :: scifort_betaprime_censored_loglikelihood_f64
+    public :: scifort_betaprime_censored_nnlf_f64
     public :: scifort_bradford_censored_loglikelihood_f64
     public :: scifort_bradford_censored_nnlf_f64
+    public :: scifort_burr12_censored_loglikelihood_f64
+    public :: scifort_burr12_censored_nnlf_f64
+    public :: scifort_burr_censored_loglikelihood_f64
+    public :: scifort_burr_censored_nnlf_f64
     public :: scifort_cauchy_censored_loglikelihood_f64
     public :: scifort_cauchy_censored_nnlf_f64
     public :: scifort_chi2_censored_loglikelihood_f64
@@ -186,8 +250,12 @@ module scifort_c_api_generated_censored
     public :: scifort_chi_censored_nnlf_f64
     public :: scifort_cosine_censored_loglikelihood_f64
     public :: scifort_cosine_censored_nnlf_f64
+    public :: scifort_crystalball_censored_loglikelihood_f64
+    public :: scifort_crystalball_censored_nnlf_f64
     public :: scifort_dgamma_censored_loglikelihood_f64
     public :: scifort_dgamma_censored_nnlf_f64
+    public :: scifort_dpareto_lognorm_censored_loglikelihood_f64
+    public :: scifort_dpareto_lognorm_censored_nnlf_f64
     public :: scifort_dweibull_censored_loglikelihood_f64
     public :: scifort_dweibull_censored_nnlf_f64
     public :: scifort_erlang_censored_loglikelihood_f64
@@ -198,6 +266,10 @@ module scifort_c_api_generated_censored
     public :: scifort_exponnorm_censored_nnlf_f64
     public :: scifort_exponpow_censored_loglikelihood_f64
     public :: scifort_exponpow_censored_nnlf_f64
+    public :: scifort_exponweib_censored_loglikelihood_f64
+    public :: scifort_exponweib_censored_nnlf_f64
+    public :: scifort_f_censored_loglikelihood_f64
+    public :: scifort_f_censored_nnlf_f64
     public :: scifort_fatiguelife_censored_loglikelihood_f64
     public :: scifort_fatiguelife_censored_nnlf_f64
     public :: scifort_fisk_censored_loglikelihood_f64
@@ -208,10 +280,20 @@ module scifort_c_api_generated_censored
     public :: scifort_foldnorm_censored_nnlf_f64
     public :: scifort_gamma_censored_loglikelihood_f64
     public :: scifort_gamma_censored_nnlf_f64
+    public :: scifort_gausshyper_censored_loglikelihood_f64
+    public :: scifort_gausshyper_censored_nnlf_f64
+    public :: scifort_genexpon_censored_loglikelihood_f64
+    public :: scifort_genexpon_censored_nnlf_f64
     public :: scifort_genextreme_censored_loglikelihood_f64
     public :: scifort_genextreme_censored_nnlf_f64
+    public :: scifort_gengamma_censored_loglikelihood_f64
+    public :: scifort_gengamma_censored_nnlf_f64
     public :: scifort_genhalflogistic_censored_loglikelihood_f64
     public :: scifort_genhalflogistic_censored_nnlf_f64
+    public :: scifort_genhyperbolic_censored_loglikelihood_f64
+    public :: scifort_genhyperbolic_censored_nnlf_f64
+    public :: scifort_geninvgauss_censored_loglikelihood_f64
+    public :: scifort_geninvgauss_censored_nnlf_f64
     public :: scifort_genlogistic_censored_loglikelihood_f64
     public :: scifort_genlogistic_censored_nnlf_f64
     public :: scifort_gennorm_censored_loglikelihood_f64
@@ -244,8 +326,16 @@ module scifort_c_api_generated_censored
     public :: scifort_invweibull_censored_nnlf_f64
     public :: scifort_irwinhall_censored_loglikelihood_f64
     public :: scifort_irwinhall_censored_nnlf_f64
+    public :: scifort_jf_skew_t_censored_loglikelihood_f64
+    public :: scifort_jf_skew_t_censored_nnlf_f64
+    public :: scifort_johnsonsb_censored_loglikelihood_f64
+    public :: scifort_johnsonsb_censored_nnlf_f64
+    public :: scifort_johnsonsu_censored_loglikelihood_f64
+    public :: scifort_johnsonsu_censored_nnlf_f64
     public :: scifort_kappa3_censored_loglikelihood_f64
     public :: scifort_kappa3_censored_nnlf_f64
+    public :: scifort_kappa4_censored_loglikelihood_f64
+    public :: scifort_kappa4_censored_nnlf_f64
     public :: scifort_ksone_censored_loglikelihood_f64
     public :: scifort_ksone_censored_nnlf_f64
     public :: scifort_kstwo_censored_loglikelihood_f64
@@ -262,6 +352,8 @@ module scifort_c_api_generated_censored
     public :: scifort_levy_censored_nnlf_f64
     public :: scifort_levy_l_censored_loglikelihood_f64
     public :: scifort_levy_l_censored_nnlf_f64
+    public :: scifort_levy_stable_censored_loglikelihood_f64
+    public :: scifort_levy_stable_censored_nnlf_f64
     public :: scifort_loggamma_censored_loglikelihood_f64
     public :: scifort_loggamma_censored_nnlf_f64
     public :: scifort_logistic_censored_loglikelihood_f64
@@ -270,22 +362,36 @@ module scifort_c_api_generated_censored
     public :: scifort_loglaplace_censored_nnlf_f64
     public :: scifort_lognormal_censored_loglikelihood_f64
     public :: scifort_lognormal_censored_nnlf_f64
+    public :: scifort_loguniform_censored_loglikelihood_f64
+    public :: scifort_loguniform_censored_nnlf_f64
     public :: scifort_lomax_censored_loglikelihood_f64
     public :: scifort_lomax_censored_nnlf_f64
     public :: scifort_maxwell_censored_loglikelihood_f64
     public :: scifort_maxwell_censored_nnlf_f64
+    public :: scifort_mielke_censored_loglikelihood_f64
+    public :: scifort_mielke_censored_nnlf_f64
     public :: scifort_moyal_censored_loglikelihood_f64
     public :: scifort_moyal_censored_nnlf_f64
     public :: scifort_nakagami_censored_loglikelihood_f64
     public :: scifort_nakagami_censored_nnlf_f64
+    public :: scifort_ncf_censored_loglikelihood_f64
+    public :: scifort_ncf_censored_nnlf_f64
+    public :: scifort_nct_censored_loglikelihood_f64
+    public :: scifort_nct_censored_nnlf_f64
+    public :: scifort_ncx2_censored_loglikelihood_f64
+    public :: scifort_ncx2_censored_nnlf_f64
     public :: scifort_normal_censored_loglikelihood_f64
     public :: scifort_normal_censored_nnlf_f64
+    public :: scifort_norminvgauss_censored_loglikelihood_f64
+    public :: scifort_norminvgauss_censored_nnlf_f64
     public :: scifort_pareto_censored_loglikelihood_f64
     public :: scifort_pareto_censored_nnlf_f64
     public :: scifort_pearson3_censored_loglikelihood_f64
     public :: scifort_pearson3_censored_nnlf_f64
     public :: scifort_powerlaw_censored_loglikelihood_f64
     public :: scifort_powerlaw_censored_nnlf_f64
+    public :: scifort_powerlognorm_censored_loglikelihood_f64
+    public :: scifort_powerlognorm_censored_nnlf_f64
     public :: scifort_powernorm_censored_loglikelihood_f64
     public :: scifort_powernorm_censored_nnlf_f64
     public :: scifort_rayleigh_censored_loglikelihood_f64
@@ -304,12 +410,22 @@ module scifort_c_api_generated_censored
     public :: scifort_skewcauchy_censored_nnlf_f64
     public :: scifort_skewnorm_censored_loglikelihood_f64
     public :: scifort_skewnorm_censored_nnlf_f64
+    public :: scifort_studentized_range_censored_loglikelihood_f64
+    public :: scifort_studentized_range_censored_nnlf_f64
     public :: scifort_t_censored_loglikelihood_f64
     public :: scifort_t_censored_nnlf_f64
+    public :: scifort_trapezoid_censored_loglikelihood_f64
+    public :: scifort_trapezoid_censored_nnlf_f64
     public :: scifort_triang_censored_loglikelihood_f64
     public :: scifort_triang_censored_nnlf_f64
     public :: scifort_truncexpon_censored_loglikelihood_f64
     public :: scifort_truncexpon_censored_nnlf_f64
+    public :: scifort_truncnorm_censored_loglikelihood_f64
+    public :: scifort_truncnorm_censored_nnlf_f64
+    public :: scifort_truncpareto_censored_loglikelihood_f64
+    public :: scifort_truncpareto_censored_nnlf_f64
+    public :: scifort_truncweibull_min_censored_loglikelihood_f64
+    public :: scifort_truncweibull_min_censored_nnlf_f64
     public :: scifort_tukeylambda_censored_loglikelihood_f64
     public :: scifort_tukeylambda_censored_nnlf_f64
     public :: scifort_uniform_censored_loglikelihood_f64
@@ -341,7 +457,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -394,7 +510,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -757,8 +873,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -812,8 +928,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -854,10 +970,10 @@ contains
             status=status)
     end subroutine scifort_beta_censored_nnlf_f64
 
-    subroutine scifort_bradford_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_bradford_censored_loglikelihood_f64")
-        !! Evaluate native bradford censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_betaprime_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_betaprime_censored_loglikelihood_f64")
+        !! Evaluate native betaprime censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -867,7 +983,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -900,17 +1017,18 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            c=c, &
+            a=a, &
+            b=b, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_bradford_censored_loglikelihood_f64
+    end subroutine scifort_betaprime_censored_loglikelihood_f64
 
-    subroutine scifort_bradford_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_bradford_censored_nnlf_f64")
-        !! Evaluate native bradford censored nnlf; input groups have independent lengths.
+    subroutine scifort_betaprime_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_betaprime_censored_nnlf_f64")
+        !! Evaluate native betaprime censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -920,7 +1038,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -953,12 +1072,339 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_betaprime_censored_nnlf_f64
+
+    subroutine scifort_bradford_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_bradford_censored_loglikelihood_f64")
+        !! Evaluate native bradford censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_12( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_bradford_censored_loglikelihood_f64
+
+    subroutine scifort_bradford_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_bradford_censored_nnlf_f64")
+        !! Evaluate native bradford censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_13( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
             c=c, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
     end subroutine scifort_bradford_censored_nnlf_f64
+
+    subroutine scifort_burr12_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, d, loc, scale, value, status) &
+        bind(c, name="scifort_burr12_censored_loglikelihood_f64")
+        !! Evaluate native burr12 censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: d !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_14( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            d=d, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_burr12_censored_loglikelihood_f64
+
+    subroutine scifort_burr12_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, d, loc, scale, value, status) &
+        bind(c, name="scifort_burr12_censored_nnlf_f64")
+        !! Evaluate native burr12 censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: d !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_15( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            d=d, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_burr12_censored_nnlf_f64
+
+    subroutine scifort_burr_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, d, loc, scale, value, status) &
+        bind(c, name="scifort_burr_censored_loglikelihood_f64")
+        !! Evaluate native burr censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: d !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_16( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            d=d, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_burr_censored_loglikelihood_f64
+
+    subroutine scifort_burr_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, d, loc, scale, value, status) &
+        bind(c, name="scifort_burr_censored_nnlf_f64")
+        !! Evaluate native burr censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: d !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_17( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            d=d, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_burr_censored_nnlf_f64
 
     subroutine scifort_cauchy_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, loc, scale, value, status) &
@@ -999,7 +1445,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_12( &
+        call cg_native_18( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1050,7 +1496,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_13( &
+        call cg_native_19( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1075,7 +1521,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: df !! degrees of freedom; native family limits apply
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1102,7 +1548,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_14( &
+        call cg_native_20( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1128,7 +1574,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: df !! degrees of freedom; native family limits apply
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1155,7 +1601,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_15( &
+        call cg_native_21( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1181,7 +1627,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: df !! degrees of freedom; native family limits apply
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1208,7 +1654,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_16( &
+        call cg_native_22( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1234,7 +1680,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: df !! degrees of freedom; native family limits apply
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1261,7 +1707,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_17( &
+        call cg_native_23( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1313,7 +1759,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_18( &
+        call cg_native_24( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1364,7 +1810,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_19( &
+        call cg_native_25( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1376,10 +1822,10 @@ contains
             status=status)
     end subroutine scifort_cosine_censored_nnlf_f64
 
-    subroutine scifort_dgamma_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
-        bind(c, name="scifort_dgamma_censored_loglikelihood_f64")
-        !! Evaluate native dgamma censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_crystalball_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, beta, m, loc, scale, value, status) &
+        bind(c, name="scifort_crystalball_censored_loglikelihood_f64")
+        !! Evaluate native crystalball censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -1389,7 +1835,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: m !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1416,7 +1863,116 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_20( &
+        call cg_native_26( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            beta=beta, &
+            m=m, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_crystalball_censored_loglikelihood_f64
+
+    subroutine scifort_crystalball_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, beta, m, loc, scale, value, status) &
+        bind(c, name="scifort_crystalball_censored_nnlf_f64")
+        !! Evaluate native crystalball censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: m !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_27( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            beta=beta, &
+            m=m, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_crystalball_censored_nnlf_f64
+
+    subroutine scifort_dgamma_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
+        bind(c, name="scifort_dgamma_censored_loglikelihood_f64")
+        !! Evaluate native dgamma censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_28( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1442,7 +1998,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1469,7 +2025,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_21( &
+        call cg_native_29( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1481,6 +2037,124 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_dgamma_censored_nnlf_f64
+
+    subroutine scifort_dpareto_lognorm_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, u, s, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_dpareto_lognorm_censored_loglikelihood_f64")
+        !! Evaluate native dpareto_lognorm censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: u !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_30( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            u=u, &
+            s=s, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_dpareto_lognorm_censored_loglikelihood_f64
+
+    subroutine scifort_dpareto_lognorm_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, u, s, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_dpareto_lognorm_censored_nnlf_f64")
+        !! Evaluate native dpareto_lognorm censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: u !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_31( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            u=u, &
+            s=s, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_dpareto_lognorm_censored_nnlf_f64
 
     subroutine scifort_dweibull_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
@@ -1495,7 +2169,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1522,7 +2196,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_22( &
+        call cg_native_32( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1548,7 +2222,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1575,7 +2249,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_23( &
+        call cg_native_33( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1601,7 +2275,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1628,7 +2302,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_24( &
+        call cg_native_34( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1654,7 +2328,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -1681,7 +2355,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_25( &
+        call cg_native_35( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1733,7 +2407,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_26( &
+        call cg_native_36( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1784,7 +2458,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_27( &
+        call cg_native_37( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1809,537 +2483,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: k !! normal-exponential scale ratio in [0.01,100]
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_28( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            k=k, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_exponnorm_censored_loglikelihood_f64
-
-    subroutine scifort_exponnorm_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, k, loc, scale, value, status) &
-        bind(c, name="scifort_exponnorm_censored_nnlf_f64")
-        !! Evaluate native exponnorm censored nnlf; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: k !! normal-exponential scale ratio in [0.01,100]
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_29( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            k=k, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_exponnorm_censored_nnlf_f64
-
-    subroutine scifort_exponpow_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, loc, scale, value, status) &
-        bind(c, name="scifort_exponpow_censored_loglikelihood_f64")
-        !! Evaluate native exponpow censored loglikelihood; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_30( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            b=b, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_exponpow_censored_loglikelihood_f64
-
-    subroutine scifort_exponpow_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, loc, scale, value, status) &
-        bind(c, name="scifort_exponpow_censored_nnlf_f64")
-        !! Evaluate native exponpow censored nnlf; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_31( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            b=b, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_exponpow_censored_nnlf_f64
-
-    subroutine scifort_fatiguelife_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_fatiguelife_censored_loglikelihood_f64")
-        !! Evaluate native fatiguelife censored loglikelihood; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_32( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            c=c, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_fatiguelife_censored_loglikelihood_f64
-
-    subroutine scifort_fatiguelife_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_fatiguelife_censored_nnlf_f64")
-        !! Evaluate native fatiguelife censored nnlf; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_33( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            c=c, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_fatiguelife_censored_nnlf_f64
-
-    subroutine scifort_fisk_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_fisk_censored_loglikelihood_f64")
-        !! Evaluate native fisk censored loglikelihood; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_34( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            c=c, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_fisk_censored_loglikelihood_f64
-
-    subroutine scifort_fisk_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_fisk_censored_nnlf_f64")
-        !! Evaluate native fisk censored nnlf; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_35( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            c=c, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_fisk_censored_nnlf_f64
-
-    subroutine scifort_foldcauchy_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_foldcauchy_censored_loglikelihood_f64")
-        !! Evaluate native foldcauchy censored loglikelihood; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_36( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            c=c, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_foldcauchy_censored_loglikelihood_f64
-
-    subroutine scifort_foldcauchy_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_foldcauchy_censored_nnlf_f64")
-        !! Evaluate native foldcauchy censored nnlf; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
-        real(c_double), value, intent(in) :: loc !! finite location
-        real(c_double), value, intent(in) :: scale !! finite positive scale
-        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
-        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
-        ! Direct array association requires matching native and C kinds.
-        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
-        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
-
-        ! Reject invalid extents before calling the native procedure.
-        if (nu < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nl < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (nr < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        if (ni < 0_c_int) then
-            status=1_c_int
-            return
-        end if
-        ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_37( &
-            uncensored=uncensored, &
-            left=left, &
-            right=right, &
-            lower=lower, &
-            upper=upper, &
-            c=c, &
-            loc=loc, &
-            scale=scale, &
-            value=value, &
-            status=status)
-    end subroutine scifort_foldcauchy_censored_nnlf_f64
-
-    subroutine scifort_foldnorm_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_foldnorm_censored_loglikelihood_f64")
-        !! Evaluate native foldnorm censored loglikelihood; input groups have independent lengths.
-        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
-        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
-        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
-        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
-        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
-        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
-        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
-        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
-        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2372,17 +2516,17 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            c=c, &
+            k=k, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_foldnorm_censored_loglikelihood_f64
+    end subroutine scifort_exponnorm_censored_loglikelihood_f64
 
-    subroutine scifort_foldnorm_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_foldnorm_censored_nnlf_f64")
-        !! Evaluate native foldnorm censored nnlf; input groups have independent lengths.
+    subroutine scifort_exponnorm_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, k, loc, scale, value, status) &
+        bind(c, name="scifort_exponnorm_censored_nnlf_f64")
+        !! Evaluate native exponnorm censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2392,7 +2536,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2425,17 +2569,17 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            c=c, &
+            k=k, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_foldnorm_censored_nnlf_f64
+    end subroutine scifort_exponnorm_censored_nnlf_f64
 
-    subroutine scifort_gamma_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
-        bind(c, name="scifort_gamma_censored_loglikelihood_f64")
-        !! Evaluate native gamma censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_exponpow_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, loc, scale, value, status) &
+        bind(c, name="scifort_exponpow_censored_loglikelihood_f64")
+        !! Evaluate native exponpow censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2445,7 +2589,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2478,17 +2622,17 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            a=a, &
+            b=b, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_gamma_censored_loglikelihood_f64
+    end subroutine scifort_exponpow_censored_loglikelihood_f64
 
-    subroutine scifort_gamma_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
-        bind(c, name="scifort_gamma_censored_nnlf_f64")
-        !! Evaluate native gamma censored nnlf; input groups have independent lengths.
+    subroutine scifort_exponpow_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, loc, scale, value, status) &
+        bind(c, name="scifort_exponpow_censored_nnlf_f64")
+        !! Evaluate native exponpow censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2498,7 +2642,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2531,17 +2675,17 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            a=a, &
+            b=b, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_gamma_censored_nnlf_f64
+    end subroutine scifort_exponpow_censored_nnlf_f64
 
-    subroutine scifort_genextreme_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genextreme_censored_loglikelihood_f64")
-        !! Evaluate native genextreme censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_exponweib_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, c, loc, scale, value, status) &
+        bind(c, name="scifort_exponweib_censored_loglikelihood_f64")
+        !! Evaluate native exponweib censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2551,7 +2695,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2584,17 +2729,18 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
+            a=a, &
             c=c, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_genextreme_censored_loglikelihood_f64
+    end subroutine scifort_exponweib_censored_loglikelihood_f64
 
-    subroutine scifort_genextreme_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genextreme_censored_nnlf_f64")
-        !! Evaluate native genextreme censored nnlf; input groups have independent lengths.
+    subroutine scifort_exponweib_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, c, loc, scale, value, status) &
+        bind(c, name="scifort_exponweib_censored_nnlf_f64")
+        !! Evaluate native exponweib censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2604,7 +2750,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2637,17 +2784,18 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
+            a=a, &
             c=c, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_genextreme_censored_nnlf_f64
+    end subroutine scifort_exponweib_censored_nnlf_f64
 
-    subroutine scifort_genhalflogistic_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genhalflogistic_censored_loglikelihood_f64")
-        !! Evaluate native genhalflogistic censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_f_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, dfn, dfd, loc, scale, value, status) &
+        bind(c, name="scifort_f_censored_loglikelihood_f64")
+        !! Evaluate native f censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2657,7 +2805,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: dfn !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: dfd !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2690,17 +2839,18 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            c=c, &
+            dfn=dfn, &
+            dfd=dfd, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_genhalflogistic_censored_loglikelihood_f64
+    end subroutine scifort_f_censored_loglikelihood_f64
 
-    subroutine scifort_genhalflogistic_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genhalflogistic_censored_nnlf_f64")
-        !! Evaluate native genhalflogistic censored nnlf; input groups have independent lengths.
+    subroutine scifort_f_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, dfn, dfd, loc, scale, value, status) &
+        bind(c, name="scifort_f_censored_nnlf_f64")
+        !! Evaluate native f censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2710,7 +2860,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: dfn !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: dfd !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2743,17 +2894,18 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            c=c, &
+            dfn=dfn, &
+            dfd=dfd, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_genhalflogistic_censored_nnlf_f64
+    end subroutine scifort_f_censored_nnlf_f64
 
-    subroutine scifort_genlogistic_censored_loglikelihood_f64( &
+    subroutine scifort_fatiguelife_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genlogistic_censored_loglikelihood_f64")
-        !! Evaluate native genlogistic censored loglikelihood; input groups have independent lengths.
+        bind(c, name="scifort_fatiguelife_censored_loglikelihood_f64")
+        !! Evaluate native fatiguelife censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2763,7 +2915,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2801,12 +2953,12 @@ contains
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_genlogistic_censored_loglikelihood_f64
+    end subroutine scifort_fatiguelife_censored_loglikelihood_f64
 
-    subroutine scifort_genlogistic_censored_nnlf_f64( &
+    subroutine scifort_fatiguelife_censored_nnlf_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genlogistic_censored_nnlf_f64")
-        !! Evaluate native genlogistic censored nnlf; input groups have independent lengths.
+        bind(c, name="scifort_fatiguelife_censored_nnlf_f64")
+        !! Evaluate native fatiguelife censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2816,7 +2968,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2854,12 +3006,12 @@ contains
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_genlogistic_censored_nnlf_f64
+    end subroutine scifort_fatiguelife_censored_nnlf_f64
 
-    subroutine scifort_gennorm_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, beta, loc, scale, value, status) &
-        bind(c, name="scifort_gennorm_censored_loglikelihood_f64")
-        !! Evaluate native gennorm censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_fisk_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_fisk_censored_loglikelihood_f64")
+        !! Evaluate native fisk censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2869,7 +3021,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: beta !! finite positive generalized-normal power
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2902,17 +3054,17 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            beta=beta, &
+            c=c, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_gennorm_censored_loglikelihood_f64
+    end subroutine scifort_fisk_censored_loglikelihood_f64
 
-    subroutine scifort_gennorm_censored_nnlf_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, beta, loc, scale, value, status) &
-        bind(c, name="scifort_gennorm_censored_nnlf_f64")
-        !! Evaluate native gennorm censored nnlf; input groups have independent lengths.
+    subroutine scifort_fisk_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_fisk_censored_nnlf_f64")
+        !! Evaluate native fisk censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2922,7 +3074,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: beta !! finite positive generalized-normal power
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -2955,17 +3107,17 @@ contains
             right=right, &
             lower=lower, &
             upper=upper, &
-            beta=beta, &
+            c=c, &
             loc=loc, &
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_gennorm_censored_nnlf_f64
+    end subroutine scifort_fisk_censored_nnlf_f64
 
-    subroutine scifort_genpareto_censored_loglikelihood_f64( &
+    subroutine scifort_foldcauchy_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genpareto_censored_loglikelihood_f64")
-        !! Evaluate native genpareto censored loglikelihood; input groups have independent lengths.
+        bind(c, name="scifort_foldcauchy_censored_loglikelihood_f64")
+        !! Evaluate native foldcauchy censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -2975,7 +3127,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -3013,12 +3165,12 @@ contains
             scale=scale, &
             value=value, &
             status=status)
-    end subroutine scifort_genpareto_censored_loglikelihood_f64
+    end subroutine scifort_foldcauchy_censored_loglikelihood_f64
 
-    subroutine scifort_genpareto_censored_nnlf_f64( &
+    subroutine scifort_foldcauchy_censored_nnlf_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_genpareto_censored_nnlf_f64")
-        !! Evaluate native genpareto censored nnlf; input groups have independent lengths.
+        bind(c, name="scifort_foldcauchy_censored_nnlf_f64")
+        !! Evaluate native foldcauchy censored nnlf; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -3028,7 +3180,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -3056,6 +3208,1314 @@ contains
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
         call cg_native_51( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_foldcauchy_censored_nnlf_f64
+
+    subroutine scifort_foldnorm_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_foldnorm_censored_loglikelihood_f64")
+        !! Evaluate native foldnorm censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_52( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_foldnorm_censored_loglikelihood_f64
+
+    subroutine scifort_foldnorm_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_foldnorm_censored_nnlf_f64")
+        !! Evaluate native foldnorm censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_53( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_foldnorm_censored_nnlf_f64
+
+    subroutine scifort_gamma_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
+        bind(c, name="scifort_gamma_censored_loglikelihood_f64")
+        !! Evaluate native gamma censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_54( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gamma_censored_loglikelihood_f64
+
+    subroutine scifort_gamma_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
+        bind(c, name="scifort_gamma_censored_nnlf_f64")
+        !! Evaluate native gamma censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_55( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gamma_censored_nnlf_f64
+
+    subroutine scifort_gausshyper_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, c, z, loc, scale, value, status) &
+        bind(c, name="scifort_gausshyper_censored_loglikelihood_f64")
+        !! Evaluate native gausshyper censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: z !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_56( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            c=c, &
+            z=z, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gausshyper_censored_loglikelihood_f64
+
+    subroutine scifort_gausshyper_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, c, z, loc, scale, value, status) &
+        bind(c, name="scifort_gausshyper_censored_nnlf_f64")
+        !! Evaluate native gausshyper censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: z !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_57( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            c=c, &
+            z=z, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gausshyper_censored_nnlf_f64
+
+    subroutine scifort_genexpon_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, c, loc, scale, value, status) &
+        bind(c, name="scifort_genexpon_censored_loglikelihood_f64")
+        !! Evaluate native genexpon censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_58( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genexpon_censored_loglikelihood_f64
+
+    subroutine scifort_genexpon_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, c, loc, scale, value, status) &
+        bind(c, name="scifort_genexpon_censored_nnlf_f64")
+        !! Evaluate native genexpon censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_59( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genexpon_censored_nnlf_f64
+
+    subroutine scifort_genextreme_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genextreme_censored_loglikelihood_f64")
+        !! Evaluate native genextreme censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_60( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genextreme_censored_loglikelihood_f64
+
+    subroutine scifort_genextreme_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genextreme_censored_nnlf_f64")
+        !! Evaluate native genextreme censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_61( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genextreme_censored_nnlf_f64
+
+    subroutine scifort_gengamma_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, c, loc, scale, value, status) &
+        bind(c, name="scifort_gengamma_censored_loglikelihood_f64")
+        !! Evaluate native gengamma censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_62( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gengamma_censored_loglikelihood_f64
+
+    subroutine scifort_gengamma_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, c, loc, scale, value, status) &
+        bind(c, name="scifort_gengamma_censored_nnlf_f64")
+        !! Evaluate native gengamma censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_63( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gengamma_censored_nnlf_f64
+
+    subroutine scifort_genhalflogistic_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genhalflogistic_censored_loglikelihood_f64")
+        !! Evaluate native genhalflogistic censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_64( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genhalflogistic_censored_loglikelihood_f64
+
+    subroutine scifort_genhalflogistic_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genhalflogistic_censored_nnlf_f64")
+        !! Evaluate native genhalflogistic censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_65( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genhalflogistic_censored_nnlf_f64
+
+    subroutine scifort_genhyperbolic_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, p, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_genhyperbolic_censored_loglikelihood_f64")
+        !! Evaluate native genhyperbolic censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: p !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_66( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            p=p, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genhyperbolic_censored_loglikelihood_f64
+
+    subroutine scifort_genhyperbolic_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, p, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_genhyperbolic_censored_nnlf_f64")
+        !! Evaluate native genhyperbolic censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: p !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_67( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            p=p, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genhyperbolic_censored_nnlf_f64
+
+    subroutine scifort_geninvgauss_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, p, b, loc, scale, value, status) &
+        bind(c, name="scifort_geninvgauss_censored_loglikelihood_f64")
+        !! Evaluate native geninvgauss censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: p !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_68( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            p=p, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_geninvgauss_censored_loglikelihood_f64
+
+    subroutine scifort_geninvgauss_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, p, b, loc, scale, value, status) &
+        bind(c, name="scifort_geninvgauss_censored_nnlf_f64")
+        !! Evaluate native geninvgauss censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: p !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_69( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            p=p, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_geninvgauss_censored_nnlf_f64
+
+    subroutine scifort_genlogistic_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genlogistic_censored_loglikelihood_f64")
+        !! Evaluate native genlogistic censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_70( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genlogistic_censored_loglikelihood_f64
+
+    subroutine scifort_genlogistic_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genlogistic_censored_nnlf_f64")
+        !! Evaluate native genlogistic censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_71( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genlogistic_censored_nnlf_f64
+
+    subroutine scifort_gennorm_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, beta, loc, scale, value, status) &
+        bind(c, name="scifort_gennorm_censored_loglikelihood_f64")
+        !! Evaluate native gennorm censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_72( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            beta=beta, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gennorm_censored_loglikelihood_f64
+
+    subroutine scifort_gennorm_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, beta, loc, scale, value, status) &
+        bind(c, name="scifort_gennorm_censored_nnlf_f64")
+        !! Evaluate native gennorm censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_73( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            beta=beta, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_gennorm_censored_nnlf_f64
+
+    subroutine scifort_genpareto_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genpareto_censored_loglikelihood_f64")
+        !! Evaluate native genpareto censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_74( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_genpareto_censored_loglikelihood_f64
+
+    subroutine scifort_genpareto_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_genpareto_censored_nnlf_f64")
+        !! Evaluate native genpareto censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_75( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3107,7 +4567,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_52( &
+        call cg_native_76( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3158,7 +4618,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_53( &
+        call cg_native_77( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3183,7 +4643,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -3210,7 +4670,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_54( &
+        call cg_native_78( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3236,7 +4696,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -3263,7 +4723,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_55( &
+        call cg_native_79( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3315,7 +4775,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_56( &
+        call cg_native_80( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3366,7 +4826,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_57( &
+        call cg_native_81( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3417,7 +4877,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_58( &
+        call cg_native_82( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3468,7 +4928,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_59( &
+        call cg_native_83( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3519,7 +4979,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_60( &
+        call cg_native_84( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3570,7 +5030,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_61( &
+        call cg_native_85( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3595,7 +5055,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: beta !! finite positive generalized-normal power
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -3622,7 +5082,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_62( &
+        call cg_native_86( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3648,7 +5108,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: beta !! finite positive generalized-normal power
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -3675,7 +5135,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_63( &
+        call cg_native_87( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3727,7 +5187,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_64( &
+        call cg_native_88( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3778,7 +5238,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_65( &
+        call cg_native_89( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3829,7 +5289,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_66( &
+        call cg_native_90( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3880,7 +5340,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_67( &
+        call cg_native_91( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3931,7 +5391,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_68( &
+        call cg_native_92( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -3982,7 +5442,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_69( &
+        call cg_native_93( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4007,7 +5467,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -4034,7 +5494,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_70( &
+        call cg_native_94( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4060,7 +5520,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -4087,7 +5547,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_71( &
+        call cg_native_95( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4140,7 +5600,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_72( &
+        call cg_native_96( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4193,7 +5653,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_73( &
+        call cg_native_97( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4219,7 +5679,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -4246,7 +5706,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_74( &
+        call cg_native_98( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4272,7 +5732,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -4299,7 +5759,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_75( &
+        call cg_native_99( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4352,7 +5812,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_76( &
+        call cg_native_100( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4405,7 +5865,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_77( &
+        call cg_native_101( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4418,10 +5878,10 @@ contains
             status=status)
     end subroutine scifort_irwinhall_censored_nnlf_f64
 
-    subroutine scifort_kappa3_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
-        bind(c, name="scifort_kappa3_censored_loglikelihood_f64")
-        !! Evaluate native kappa3 censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_jf_skew_t_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_jf_skew_t_censored_loglikelihood_f64")
+        !! Evaluate native jf_skew_t censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -4431,7 +5891,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -4458,7 +5919,336 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_78( &
+        call cg_native_102( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_jf_skew_t_censored_loglikelihood_f64
+
+    subroutine scifort_jf_skew_t_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_jf_skew_t_censored_nnlf_f64")
+        !! Evaluate native jf_skew_t censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_103( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_jf_skew_t_censored_nnlf_f64
+
+    subroutine scifort_johnsonsb_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_johnsonsb_censored_loglikelihood_f64")
+        !! Evaluate native johnsonsb censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_104( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_johnsonsb_censored_loglikelihood_f64
+
+    subroutine scifort_johnsonsb_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_johnsonsb_censored_nnlf_f64")
+        !! Evaluate native johnsonsb censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_105( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_johnsonsb_censored_nnlf_f64
+
+    subroutine scifort_johnsonsu_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_johnsonsu_censored_loglikelihood_f64")
+        !! Evaluate native johnsonsu censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_106( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_johnsonsu_censored_loglikelihood_f64
+
+    subroutine scifort_johnsonsu_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_johnsonsu_censored_nnlf_f64")
+        !! Evaluate native johnsonsu censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_107( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_johnsonsu_censored_nnlf_f64
+
+    subroutine scifort_kappa3_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, loc, scale, value, status) &
+        bind(c, name="scifort_kappa3_censored_loglikelihood_f64")
+        !! Evaluate native kappa3 censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_108( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4484,7 +6274,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -4511,7 +6301,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_79( &
+        call cg_native_109( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4523,6 +6313,116 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_kappa3_censored_nnlf_f64
+
+    subroutine scifort_kappa4_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, h, k, loc, scale, value, status) &
+        bind(c, name="scifort_kappa4_censored_loglikelihood_f64")
+        !! Evaluate native kappa4 censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: h !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_110( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            h=h, &
+            k=k, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_kappa4_censored_loglikelihood_f64
+
+    subroutine scifort_kappa4_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, h, k, loc, scale, value, status) &
+        bind(c, name="scifort_kappa4_censored_nnlf_f64")
+        !! Evaluate native kappa4 censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: h !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_111( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            h=h, &
+            k=k, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_kappa4_censored_nnlf_f64
 
     subroutine scifort_ksone_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, n, loc, scale, value, status) &
@@ -4564,7 +6464,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_80( &
+        call cg_native_112( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4617,7 +6517,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_81( &
+        call cg_native_113( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4670,7 +6570,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_82( &
+        call cg_native_114( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4723,7 +6623,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_83( &
+        call cg_native_115( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4775,7 +6675,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_84( &
+        call cg_native_116( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4826,7 +6726,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_85( &
+        call cg_native_117( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4877,7 +6777,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_86( &
+        call cg_native_118( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4928,7 +6828,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_87( &
+        call cg_native_119( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -4980,7 +6880,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_88( &
+        call cg_native_120( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5033,7 +6933,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_89( &
+        call cg_native_121( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5085,7 +6985,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_90( &
+        call cg_native_122( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5136,7 +7036,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_91( &
+        call cg_native_123( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5187,7 +7087,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_92( &
+        call cg_native_124( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5238,7 +7138,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_93( &
+        call cg_native_125( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5289,7 +7189,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_94( &
+        call cg_native_126( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5340,7 +7240,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_95( &
+        call cg_native_127( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5352,10 +7252,10 @@ contains
             status=status)
     end subroutine scifort_levy_censored_nnlf_f64
 
-    subroutine scifort_loggamma_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
-        bind(c, name="scifort_loggamma_censored_loglikelihood_f64")
-        !! Evaluate native loggamma censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_levy_stable_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, alpha, beta, loc, scale, value, status) &
+        bind(c, name="scifort_levy_stable_censored_loglikelihood_f64")
+        !! Evaluate native levy_stable censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -5365,7 +7265,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: alpha !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5392,7 +7293,116 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_96( &
+        call cg_native_128( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            alpha=alpha, &
+            beta=beta, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_levy_stable_censored_loglikelihood_f64
+
+    subroutine scifort_levy_stable_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, alpha, beta, loc, scale, value, status) &
+        bind(c, name="scifort_levy_stable_censored_nnlf_f64")
+        !! Evaluate native levy_stable censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: alpha !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: beta !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_129( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            alpha=alpha, &
+            beta=beta, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_levy_stable_censored_nnlf_f64
+
+    subroutine scifort_loggamma_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
+        bind(c, name="scifort_loggamma_censored_loglikelihood_f64")
+        !! Evaluate native loggamma censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_130( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5418,7 +7428,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5445,7 +7455,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_97( &
+        call cg_native_131( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5497,7 +7507,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_98( &
+        call cg_native_132( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5548,7 +7558,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_99( &
+        call cg_native_133( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5573,7 +7583,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5600,7 +7610,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_100( &
+        call cg_native_134( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5626,7 +7636,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5653,7 +7663,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_101( &
+        call cg_native_135( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5679,7 +7689,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: s !! finite positive lognormal log standard deviation
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5706,7 +7716,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_102( &
+        call cg_native_136( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5732,7 +7742,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: s !! finite positive lognormal log standard deviation
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5759,7 +7769,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_103( &
+        call cg_native_137( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5771,6 +7781,116 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_lognormal_censored_nnlf_f64
+
+    subroutine scifort_loguniform_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_loguniform_censored_loglikelihood_f64")
+        !! Evaluate native loguniform censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_138( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_loguniform_censored_loglikelihood_f64
+
+    subroutine scifort_loguniform_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_loguniform_censored_nnlf_f64")
+        !! Evaluate native loguniform censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_139( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_loguniform_censored_nnlf_f64
 
     subroutine scifort_lomax_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
@@ -5785,7 +7905,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5812,7 +7932,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_104( &
+        call cg_native_140( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5838,7 +7958,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -5865,7 +7985,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_105( &
+        call cg_native_141( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5917,7 +8037,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_106( &
+        call cg_native_142( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5968,7 +8088,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_107( &
+        call cg_native_143( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -5979,6 +8099,116 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_maxwell_censored_nnlf_f64
+
+    subroutine scifort_mielke_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, k, s, loc, scale, value, status) &
+        bind(c, name="scifort_mielke_censored_loglikelihood_f64")
+        !! Evaluate native mielke censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_144( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            k=k, &
+            s=s, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_mielke_censored_loglikelihood_f64
+
+    subroutine scifort_mielke_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, k, s, loc, scale, value, status) &
+        bind(c, name="scifort_mielke_censored_nnlf_f64")
+        !! Evaluate native mielke censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_145( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            k=k, &
+            s=s, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_mielke_censored_nnlf_f64
 
     subroutine scifort_moyal_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, loc, scale, value, status) &
@@ -6019,7 +8249,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_108( &
+        call cg_native_146( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6070,7 +8300,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_109( &
+        call cg_native_147( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6122,7 +8352,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_110( &
+        call cg_native_148( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6175,7 +8405,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_111( &
+        call cg_native_149( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6187,6 +8417,340 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_nakagami_censored_nnlf_f64
+
+    subroutine scifort_ncf_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, dfn, dfd, nc, loc, scale, value, status) &
+        bind(c, name="scifort_ncf_censored_loglikelihood_f64")
+        !! Evaluate native ncf censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: dfn !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: dfd !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: nc !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_150( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            dfn=dfn, &
+            dfd=dfd, &
+            nc=nc, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_ncf_censored_loglikelihood_f64
+
+    subroutine scifort_ncf_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, dfn, dfd, nc, loc, scale, value, status) &
+        bind(c, name="scifort_ncf_censored_nnlf_f64")
+        !! Evaluate native ncf censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: dfn !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: dfd !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: nc !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_151( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            dfn=dfn, &
+            dfd=dfd, &
+            nc=nc, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_ncf_censored_nnlf_f64
+
+    subroutine scifort_nct_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, df, nc, loc, scale, value, status) &
+        bind(c, name="scifort_nct_censored_loglikelihood_f64")
+        !! Evaluate native nct censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: nc !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_152( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            df=df, &
+            nc=nc, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_nct_censored_loglikelihood_f64
+
+    subroutine scifort_nct_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, df, nc, loc, scale, value, status) &
+        bind(c, name="scifort_nct_censored_nnlf_f64")
+        !! Evaluate native nct censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: nc !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_153( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            df=df, &
+            nc=nc, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_nct_censored_nnlf_f64
+
+    subroutine scifort_ncx2_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, df, nc, loc, scale, value, status) &
+        bind(c, name="scifort_ncx2_censored_loglikelihood_f64")
+        !! Evaluate native ncx2 censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: nc !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_154( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            df=df, &
+            nc=nc, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_ncx2_censored_loglikelihood_f64
+
+    subroutine scifort_ncx2_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, df, nc, loc, scale, value, status) &
+        bind(c, name="scifort_ncx2_censored_nnlf_f64")
+        !! Evaluate native ncx2 censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: nc !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_155( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            df=df, &
+            nc=nc, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_ncx2_censored_nnlf_f64
 
     subroutine scifort_normal_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, loc, scale, value, status) &
@@ -6227,7 +8791,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_112( &
+        call cg_native_156( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6278,7 +8842,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_113( &
+        call cg_native_157( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6290,10 +8854,10 @@ contains
             status=status)
     end subroutine scifort_normal_censored_nnlf_f64
 
-    subroutine scifort_pareto_censored_loglikelihood_f64( &
-        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, loc, scale, value, status) &
-        bind(c, name="scifort_pareto_censored_loglikelihood_f64")
-        !! Evaluate native pareto censored loglikelihood; input groups have independent lengths.
+    subroutine scifort_norminvgauss_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_norminvgauss_censored_loglikelihood_f64")
+        !! Evaluate native norminvgauss censored loglikelihood; input groups have independent lengths.
         integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
         integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
         integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
@@ -6303,7 +8867,8 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6330,7 +8895,116 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_114( &
+        call cg_native_158( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_norminvgauss_censored_loglikelihood_f64
+
+    subroutine scifort_norminvgauss_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_norminvgauss_censored_nnlf_f64")
+        !! Evaluate native norminvgauss censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_159( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_norminvgauss_censored_nnlf_f64
+
+    subroutine scifort_pareto_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, loc, scale, value, status) &
+        bind(c, name="scifort_pareto_censored_loglikelihood_f64")
+        !! Evaluate native pareto censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_160( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6356,7 +9030,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6383,7 +9057,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_115( &
+        call cg_native_161( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6436,7 +9110,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_116( &
+        call cg_native_162( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6489,7 +9163,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_117( &
+        call cg_native_163( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6515,7 +9189,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6542,7 +9216,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_118( &
+        call cg_native_164( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6568,7 +9242,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6595,7 +9269,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_119( &
+        call cg_native_165( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6607,6 +9281,116 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_powerlaw_censored_nnlf_f64
+
+    subroutine scifort_powerlognorm_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, s, loc, scale, value, status) &
+        bind(c, name="scifort_powerlognorm_censored_loglikelihood_f64")
+        !! Evaluate native powerlognorm censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_166( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            s=s, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_powerlognorm_censored_loglikelihood_f64
+
+    subroutine scifort_powerlognorm_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, s, loc, scale, value, status) &
+        bind(c, name="scifort_powerlognorm_censored_nnlf_f64")
+        !! Evaluate native powerlognorm censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: s !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_167( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            s=s, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_powerlognorm_censored_nnlf_f64
 
     subroutine scifort_powernorm_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
@@ -6621,7 +9405,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6648,7 +9432,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_120( &
+        call cg_native_168( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6674,7 +9458,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6701,7 +9485,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_121( &
+        call cg_native_169( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6753,7 +9537,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_122( &
+        call cg_native_170( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6804,7 +9588,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_123( &
+        call cg_native_171( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6829,7 +9613,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6856,7 +9640,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_124( &
+        call cg_native_172( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6882,7 +9666,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -6909,7 +9693,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_125( &
+        call cg_native_173( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -6962,7 +9746,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_126( &
+        call cg_native_174( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7015,7 +9799,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_127( &
+        call cg_native_175( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7068,7 +9852,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_128( &
+        call cg_native_176( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7121,7 +9905,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_129( &
+        call cg_native_177( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7147,7 +9931,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7174,7 +9958,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_130( &
+        call cg_native_178( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7200,7 +9984,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7227,7 +10011,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_131( &
+        call cg_native_179( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7279,7 +10063,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_132( &
+        call cg_native_180( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7330,7 +10114,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_133( &
+        call cg_native_181( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7355,7 +10139,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7382,7 +10166,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_134( &
+        call cg_native_182( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7408,7 +10192,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7435,7 +10219,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_135( &
+        call cg_native_183( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7461,7 +10245,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7488,7 +10272,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_136( &
+        call cg_native_184( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7514,7 +10298,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: a !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7541,7 +10325,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_137( &
+        call cg_native_185( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7553,6 +10337,116 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_skewnorm_censored_nnlf_f64
+
+    subroutine scifort_studentized_range_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, k, df, loc, scale, value, status) &
+        bind(c, name="scifort_studentized_range_censored_loglikelihood_f64")
+        !! Evaluate native studentized_range censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_186( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            k=k, &
+            df=df, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_studentized_range_censored_loglikelihood_f64
+
+    subroutine scifort_studentized_range_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, k, df, loc, scale, value, status) &
+        bind(c, name="scifort_studentized_range_censored_nnlf_f64")
+        !! Evaluate native studentized_range censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: k !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_187( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            k=k, &
+            df=df, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_studentized_range_censored_nnlf_f64
 
     subroutine scifort_t_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, df, loc, scale, value, status) &
@@ -7567,7 +10461,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: df !! degrees of freedom; native family limits apply
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7594,7 +10488,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_138( &
+        call cg_native_188( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7620,7 +10514,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: df !! degrees of freedom; native family limits apply
+        real(c_double), value, intent(in) :: df !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7647,7 +10541,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_139( &
+        call cg_native_189( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7659,6 +10553,116 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_t_censored_nnlf_f64
+
+    subroutine scifort_trapezoid_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, d, loc, scale, value, status) &
+        bind(c, name="scifort_trapezoid_censored_loglikelihood_f64")
+        !! Evaluate native trapezoid censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: d !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_190( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            d=d, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_trapezoid_censored_loglikelihood_f64
+
+    subroutine scifort_trapezoid_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, d, loc, scale, value, status) &
+        bind(c, name="scifort_trapezoid_censored_nnlf_f64")
+        !! Evaluate native trapezoid censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: d !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_191( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            d=d, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_trapezoid_censored_nnlf_f64
 
     subroutine scifort_triang_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, c, loc, scale, value, status) &
@@ -7673,7 +10677,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7700,7 +10704,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_140( &
+        call cg_native_192( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7726,7 +10730,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7753,7 +10757,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_141( &
+        call cg_native_193( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7779,7 +10783,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7806,7 +10810,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_142( &
+        call cg_native_194( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7832,7 +10836,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: b !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -7859,7 +10863,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_143( &
+        call cg_native_195( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7871,6 +10875,340 @@ contains
             value=value, &
             status=status)
     end subroutine scifort_truncexpon_censored_nnlf_f64
+
+    subroutine scifort_truncnorm_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_truncnorm_censored_loglikelihood_f64")
+        !! Evaluate native truncnorm censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_196( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_truncnorm_censored_loglikelihood_f64
+
+    subroutine scifort_truncnorm_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_truncnorm_censored_nnlf_f64")
+        !! Evaluate native truncnorm censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_197( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_truncnorm_censored_nnlf_f64
+
+    subroutine scifort_truncpareto_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, c, loc, scale, value, status) &
+        bind(c, name="scifort_truncpareto_censored_loglikelihood_f64")
+        !! Evaluate native truncpareto censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_198( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            b=b, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_truncpareto_censored_loglikelihood_f64
+
+    subroutine scifort_truncpareto_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, b, c, loc, scale, value, status) &
+        bind(c, name="scifort_truncpareto_censored_nnlf_f64")
+        !! Evaluate native truncpareto censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_199( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            b=b, &
+            c=c, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_truncpareto_censored_nnlf_f64
+
+    subroutine scifort_truncweibull_min_censored_loglikelihood_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_truncweibull_min_censored_loglikelihood_f64")
+        !! Evaluate native truncweibull_min censored loglikelihood; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_200( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_truncweibull_min_censored_loglikelihood_f64
+
+    subroutine scifort_truncweibull_min_censored_nnlf_f64( &
+        nu, nl, nr, ni, uncensored, left, right, lower, upper, c, a, b, loc, scale, value, status) &
+        bind(c, name="scifort_truncweibull_min_censored_nnlf_f64")
+        !! Evaluate native truncweibull_min censored nnlf; input groups have independent lengths.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
+        real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: a !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: b !! distribution shape; see native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: loc !! finite location
+        real(c_double), value, intent(in) :: scale !! finite positive scale
+        real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
+        integer(c_int), intent(out) :: status !! 0 evaluated; 1 extents/count/shape; 2 invalid data/parameters
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_201( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            lower=lower, &
+            upper=upper, &
+            c=c, &
+            a=a, &
+            b=b, &
+            loc=loc, &
+            scale=scale, &
+            value=value, &
+            status=status)
+    end subroutine scifort_truncweibull_min_censored_nnlf_f64
 
     subroutine scifort_tukeylambda_censored_loglikelihood_f64( &
         nu, nl, nr, ni, uncensored, left, right, lower, upper, lam, loc, scale, value, status) &
@@ -7912,7 +11250,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_144( &
+        call cg_native_202( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -7965,7 +11303,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_145( &
+        call cg_native_203( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8017,7 +11355,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_146( &
+        call cg_native_204( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8068,7 +11406,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_147( &
+        call cg_native_205( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8120,7 +11458,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_148( &
+        call cg_native_206( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8173,7 +11511,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_149( &
+        call cg_native_207( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8226,7 +11564,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_150( &
+        call cg_native_208( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8279,7 +11617,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_151( &
+        call cg_native_209( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8331,7 +11669,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_152( &
+        call cg_native_210( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8382,7 +11720,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_153( &
+        call cg_native_211( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8407,7 +11745,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -8434,7 +11772,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_154( &
+        call cg_native_212( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8460,7 +11798,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -8487,7 +11825,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_155( &
+        call cg_native_213( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8513,7 +11851,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -8540,7 +11878,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_156( &
+        call cg_native_214( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8566,7 +11904,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -8593,7 +11931,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_157( &
+        call cg_native_215( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8619,7 +11957,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -8646,7 +11984,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_158( &
+        call cg_native_216( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -8672,7 +12010,7 @@ contains
         real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
         real(c_double), intent(in) :: lower(ni) !! ordered interval lower endpoints; equal finite endpoints mean exact observations
         real(c_double), intent(in) :: upper(ni) !! interval upper endpoints paired with lower; one infinite endpoint permitted
-        real(c_double), value, intent(in) :: c !! distribution shape; see the native family limits in censored_shapes.md
+        real(c_double), value, intent(in) :: c !! distribution shape; see native family limits in censored_shapes.md
         real(c_double), value, intent(in) :: loc !! finite location
         real(c_double), value, intent(in) :: scale !! finite positive scale
         real(c_double), intent(inout) :: value !! likelihood result; NaN for invalid input
@@ -8699,7 +12037,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_159( &
+        call cg_native_217( &
             uncensored=uncensored, &
             left=left, &
             right=right, &

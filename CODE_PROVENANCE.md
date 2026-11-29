@@ -13023,3 +13023,16 @@ Existing mathematical references, adaptations and notices continue to apply.
 SciPy is used as a separate test oracle; its implementation is not imported.
 The censored von Mises fixed-branch behavior remains a SciFort extension.
 No third-party source, runtime dependency or license text is added.
+
+### Final multi-shape censored interfaces (2026-11-28)
+
+The remaining 29-family additions to the flat censored bridge, reviewed
+generator policies, Python facade and tests are original MIT SciFort interface
+code. All 58 methods call the existing native implementations; no numerical
+algorithm, coefficient, supported domain or upstream implementation is added.
+Changes to `src/censored.f90` only document array shapes and argument domains,
+including the conditional beta-prime/F packed-vector layout. Existing numerical
+provenance and notices remain applicable. SciPy supplies separate test references.
+The negative truncated-Pareto power extension is checked independently using
+the existing finite-interval power-density specification. No new third-party
+code, runtime dependency or license text is imported.

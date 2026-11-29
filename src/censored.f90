@@ -171,7 +171,7 @@ contains
     pure function ls_logs(z, p, mode) result(value)
         implicit none
         real(dp), intent(in) :: z !! central standardized coordinate, abs(z)<=6
-        real(dp), intent(in) :: p(:) !! alpha, loc, scale, beta and GL16 rule
+        real(dp), intent(in) :: p(:) !! shape (36); alpha, loc, scale, beta and GL16 rule
         integer, intent(in) :: mode !! zero density, one CDF, two SF
         real(dp) :: value, upper, h, v, t, u, phase, term, total, point
         integer :: j, i, panels
@@ -213,7 +213,7 @@ contains
         implicit none
         real(dp), intent(in) :: lz !! logarithm of positive standardized distance, >=log(6)
         real(dp), intent(in) :: beta !! reflected S1 skewness in [-0.9,0.9]
-        real(dp), intent(in) :: p(:) !! alpha, affine parameters and GL16 rule
+        real(dp), intent(in) :: p(:) !! shape (36); alpha, affine parameters and GL16 rule
         logical, intent(in) :: density !! density rather than upper-tail probability
         real(dp) :: value, theta, q, v, y, total, term
         complex(dp) :: rotation, coefficient, base, w, ratio, power, integrand
@@ -262,7 +262,7 @@ contains
     pure function ls_value(x, p, mode) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring endpoint
-        real(dp), intent(in) :: p(:) !! alpha, affine parameters, beta and GL16 rule
+        real(dp), intent(in) :: p(:) !! shape (36); alpha, affine parameters, beta and GL16 rule
         integer, intent(in) :: mode !! zero density, one CDF, two SF
         real(dp) :: value, z, lz, beta
         z = location_scale_z(x,p(2:3))
@@ -281,7 +281,7 @@ contains
     pure function ls_pdf(x, p) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: p(:) !! stable shape, affine parameters and rule
+        real(dp), intent(in) :: p(:) !! shape (36); stable shape, affine parameters and rule
         real(dp) :: value
         value = ls_value(x,p,0)
     end function ls_pdf
@@ -289,7 +289,7 @@ contains
     pure function ls_cdf(x, p) result(value)
         implicit none
         real(dp), intent(in) :: x !! upper censoring endpoint
-        real(dp), intent(in) :: p(:) !! stable shape, affine parameters and rule
+        real(dp), intent(in) :: p(:) !! shape (36); stable shape, affine parameters and rule
         real(dp) :: value
         value = ls_value(x,p,1)
     end function ls_cdf
@@ -297,7 +297,7 @@ contains
     pure function ls_sf(x, p) result(value)
         implicit none
         real(dp), intent(in) :: x !! lower censoring endpoint
-        real(dp), intent(in) :: p(:) !! stable shape, affine parameters and rule
+        real(dp), intent(in) :: p(:) !! shape (36); stable shape, affine parameters and rule
         real(dp) :: value
         value = ls_value(x,p,2)
     end function ls_sf
@@ -305,7 +305,7 @@ contains
     pure function integrated_censored_interval(a, b, p, pdf, cdf, sf, bounded) result(value)
         implicit none
         real(dp), intent(in) :: a, b !! ordered finite interval endpoints
-        real(dp), intent(in) :: p(:) !! shapes, affine parameters and GL16 rule
+        real(dp), intent(in) :: p(:) !! shape (36); shapes, affine parameters and GL16 rule
         procedure(censored_log_function) :: pdf, cdf, sf !! log density and tails
         logical, intent(in) :: bounded !! two-sided stable support rather than positive range
         real(dp) :: value, left, la, lb, qa, qb, width, u, x, term, za, zb
@@ -363,7 +363,7 @@ contains
     pure function ls_interval(a, b, p) result(value)
         implicit none
         real(dp), intent(in) :: a, b !! ordered finite interval endpoints
-        real(dp), intent(in) :: p(:) !! stable shape, affine parameters and rule
+        real(dp), intent(in) :: p(:) !! shape (36); stable shape, affine parameters and rule
         real(dp) :: value
         value = integrated_censored_interval(a,b,p,ls_pdf,ls_cdf,ls_sf,.true.)
     end function ls_interval
@@ -419,7 +419,7 @@ contains
         real(dp), intent(in) :: lr !! log positive normal range
         real(dp), intent(in) :: k !! number of means in [2,100]
         integer, intent(in) :: mode !! zero PDF, one CDF, two SF
-        real(dp), intent(in) :: p(:) !! shapes, affine parameters and GL16 rule
+        real(dp), intent(in) :: p(:) !! shape (36); shapes, affine parameters and GL16 rule
         real(dp) :: value, r, center, z, ld, lq, ratio, hazard, term, h
         integer :: j, i, panels
         r = exp(lr)
@@ -483,7 +483,7 @@ contains
     pure function sr_integral(lq, p, mode) result(value)
         implicit none
         real(dp), intent(in) :: lq !! log positive standardized variate
-        real(dp), intent(in) :: p(:) !! k, location, scale, encoded df and GL16 rule
+        real(dp), intent(in) :: p(:) !! shape (36); k, location, scale, encoded df and GL16 rule
         integer, intent(in) :: mode !! zero PDF, one CDF, two SF
         real(dp) :: value, lo, hi, h, v, y, lr, term, df, constant, upper_scale
         integer :: j, i, panels
@@ -536,7 +536,7 @@ contains
     pure function sr_value(x, p, mode) result(value)
         implicit none
         real(dp), intent(in) :: x !! exact observation or censoring endpoint
-        real(dp), intent(in) :: p(:) !! k, location, scale, encoded df and GL16 rule
+        real(dp), intent(in) :: p(:) !! shape (36); k, location, scale, encoded df and GL16 rule
         integer, intent(in) :: mode !! zero PDF, one CDF, two SF
         real(dp) :: value, z, first
         integer :: tail
@@ -572,7 +572,7 @@ contains
     pure function sr_pdf(x, p) result(v)
         implicit none
         real(dp), intent(in) :: x !! exact finite observation
-        real(dp), intent(in) :: p(:) !! packed studentized-range parameters
+        real(dp), intent(in) :: p(:) !! shape (36); packed studentized-range parameters
         real(dp) :: v
         v = sr_value(x,p,0)
     end function sr_pdf
@@ -580,7 +580,7 @@ contains
     pure function sr_cdf(x, p) result(v)
         implicit none
         real(dp), intent(in) :: x !! upper censoring endpoint
-        real(dp), intent(in) :: p(:) !! packed studentized-range parameters
+        real(dp), intent(in) :: p(:) !! shape (36); packed studentized-range parameters
         real(dp) :: v
         v = sr_value(x,p,1)
     end function sr_cdf
@@ -588,7 +588,7 @@ contains
     pure function sr_sf(x, p) result(v)
         implicit none
         real(dp), intent(in) :: x !! lower censoring endpoint
-        real(dp), intent(in) :: p(:) !! packed studentized-range parameters
+        real(dp), intent(in) :: p(:) !! shape (36); packed studentized-range parameters
         real(dp) :: v
         v = sr_value(x,p,2)
     end function sr_sf
@@ -596,7 +596,7 @@ contains
     pure function sr_interval(a, b, p) result(v)
         implicit none
         real(dp), intent(in) :: a, b !! ordered finite interval endpoints
-        real(dp), intent(in) :: p(:) !! packed studentized-range parameters
+        real(dp), intent(in) :: p(:) !! shape (36); packed studentized-range parameters
         real(dp) :: v
         v = integrated_censored_interval(a,b,p,sr_pdf,sr_cdf,sr_sf,.false.)
     end function sr_interval
@@ -1816,7 +1816,7 @@ contains
     pure function bk_density(z, p) result(v)
         implicit none
         real(dp), intent(in) :: z !! log standardized x for GIG, standardized x otherwise
-        real(dp), intent(in) :: p(:) !! kernel, loc, scale, shapes, normalizer, GL rule
+        real(dp), intent(in) :: p(:) !! shape (39); kernel, loc, scale, shapes, normalizer, GL rule
         real(dp) :: v, cost, r, lr, arg, lk, gap, factor
         v = negative_infinity(0.0_dp)
         if (.not. ieee_is_finite(z)) return
@@ -1852,7 +1852,7 @@ contains
     pure function bk_coordinate(x, p) result(z)
         implicit none
         real(dp), intent(in) :: x !! physical coordinate inside the support
-        real(dp), intent(in) :: p(:) !! kernel parameters
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters
         real(dp) :: z
         if (p(1) == 1.0_dp) then
             z = log_distance(x,p(2))-log(p(3))
@@ -1864,7 +1864,7 @@ contains
     pure function bk_pdf(x, p) result(v)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: p(:) !! kernel parameters
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters
         real(dp) :: v
         v = negative_infinity(0.0_dp)
         if (p(1) == 1.0_dp .and. x <= p(2)) return
@@ -1874,7 +1874,7 @@ contains
     pure function bk_transformed(y, p) result(v)
         implicit none
         real(dp), intent(in) :: y !! log or asinh standardized coordinate
-        real(dp), intent(in) :: p(:) !! kernel parameters
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters
         real(dp) :: v
         if (p(1) == 1.0_dp) then
             v = bk_density(y,p)+y
@@ -1887,7 +1887,7 @@ contains
         implicit none
         real(dp), intent(in) :: y !! finite transformed tail endpoint
         real(dp), intent(in) :: direction !! -1 for lower, +1 for upper tail
-        real(dp), intent(in) :: p(:) !! kernel parameters including the GL rule
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters including the GL rule
         real(dp) :: v, far, near, mid, base, width, node, half, term
         integer :: k, j, segments
         base = bk_transformed(y,p)
@@ -1922,7 +1922,7 @@ contains
     pure subroutine bk_tails(x, p, lp, lq)
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: p(:) !! kernel parameters
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters
         real(dp), intent(out) :: lp, lq !! logarithms of complementary probabilities
         real(dp) :: z, y, ld, gap
         lp = negative_infinity(0.0_dp)
@@ -1978,7 +1978,7 @@ contains
     pure function bk_cdf(x, p) result(v)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: p(:) !! kernel parameters
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters
         real(dp) :: v, lq
         call bk_tails(x,p,v,lq)
     end function bk_cdf
@@ -1986,7 +1986,7 @@ contains
     pure function bk_sf(x, p) result(v)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: p(:) !! kernel parameters
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters
         real(dp) :: v, lp
         call bk_tails(x,p,lp,v)
     end function bk_sf
@@ -1994,7 +1994,7 @@ contains
     pure function bk_interval(a, b, p) result(v)
         implicit none
         real(dp), intent(in) :: a, b !! finite strictly ordered physical endpoints
-        real(dp), intent(in) :: p(:) !! kernel parameters
+        real(dp), intent(in) :: p(:) !! shape (39); kernel parameters
         real(dp) :: v, z, zb, lw, slope, t, offset, term, weight, lp, lq
         integer :: k
         v = negative_infinity(0.0_dp)
@@ -4075,7 +4075,7 @@ contains
     pure subroutine k4_terms(x, params, lt, lu, lv, lh, region)
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! h, loc, scale, k, lower bound, upper bound
+        real(dp), intent(in) :: params(:) !! shape (6); h, loc, scale, k, lower bound, upper bound
         real(dp), intent(out) :: lt !! log inner transform T
         real(dp), intent(out) :: lu !! log inner support factor
         real(dp), intent(out) :: lv !! log outer support factor
@@ -4124,7 +4124,7 @@ contains
     pure function k4_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! h, loc, scale, k, lower bound, upper bound
+        real(dp), intent(in) :: params(:) !! shape (6); h, loc, scale, k, lower bound, upper bound
         real(dp) :: value, lt, lu, lv, lh, z, hk
         integer :: region
         call k4_terms(x,params,lt,lu,lv,lh,region)
@@ -4162,7 +4162,7 @@ contains
     pure function k4_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! h, loc, scale, k, lower bound, upper bound
+        real(dp), intent(in) :: params(:) !! shape (6); h, loc, scale, k, lower bound, upper bound
         real(dp) :: value, lt, lu, lv, lh
         integer :: region
         call k4_terms(x,params,lt,lu,lv,lh,region)
@@ -4176,7 +4176,7 @@ contains
     pure function k4_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! h, loc, scale, k, lower bound, upper bound
+        real(dp), intent(in) :: params(:) !! shape (6); h, loc, scale, k, lower bound, upper bound
         real(dp) :: value, lt, lu, lv, lh
         integer :: region
         call k4_terms(x,params,lt,lu,lv,lh,region)
@@ -4191,7 +4191,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! h, loc, scale, k, lower bound, upper bound
+        real(dp), intent(in) :: params(:) !! shape (6); h, loc, scale, k, lower bound, upper bound
         real(dp) :: value, ta, tb, ua, ub, va, vb, ha, hb, lw, lr, ld
         integer :: ra, rb
         call k4_terms(a,params,ta,ua,va,ha,ra)
@@ -4563,7 +4563,7 @@ contains
     pure function cb_logratio(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! physical point at or below the tail transition
-        real(dp), intent(in) :: params(:) !! beta, loc, scale, m, log denominator, log tail weight
+        real(dp), intent(in) :: params(:) !! shape (6); beta, loc, scale, m, log denominator, log tail weight
         real(dp) :: value, z, ld
         value = 0.0_dp
         z = location_scale_z(x,params(2:3))
@@ -4579,7 +4579,7 @@ contains
     pure function cb_lpdf_c(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! beta, loc, scale, m, log denominator, log tail weight
+        real(dp), intent(in) :: params(:) !! shape (6); beta, loc, scale, m, log denominator, log tail weight
         real(dp) :: value, z
         z = location_scale_z(x,params(2:3))
         value = negative_infinity(0.0_dp)
@@ -4595,7 +4595,7 @@ contains
     pure function cb_lcdf_c(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! beta, loc, scale, m, log denominator, log tail weight
+        real(dp), intent(in) :: params(:) !! shape (6); beta, loc, scale, m, log denominator, log tail weight
         real(dp) :: value, z, q, core
         z = location_scale_z(x,params(2:3))
         if (z <= -params(1)) then
@@ -4615,7 +4615,7 @@ contains
     pure function cb_lsf_c(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! beta, loc, scale, m, log denominator, log tail weight
+        real(dp), intent(in) :: params(:) !! shape (6); beta, loc, scale, m, log denominator, log tail weight
         real(dp) :: value, z, p, core
         z = location_scale_z(x,params(2:3))
         if (z > -params(1)) then
@@ -4637,7 +4637,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! beta, loc, scale, m, log denominator, log tail weight
+        real(dp), intent(in) :: params(:) !! shape (6); beta, loc, scale, m, log denominator, log tail weight
         real(dp) :: value, za, zb, ld, lr, lm, left, right, lw
         za = location_scale_z(a,params(2:3))
         zb = location_scale_z(b,params(2:3))
@@ -4778,7 +4778,7 @@ contains
     pure function gg_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! gamma shape, loc, scale, zero log rate, signed power
+        real(dp), intent(in) :: params(:) !! shape (5); gamma shape, loc, scale, zero log rate, signed power
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x < params(2)) return
@@ -4796,7 +4796,7 @@ contains
     pure subroutine gg_tails(x, params, lp, lq)
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! gamma shape, loc, scale, zero log rate, signed power
+        real(dp), intent(in) :: params(:) !! shape (5); gamma shape, loc, scale, zero log rate, signed power
         real(dp), intent(out) :: lp !! log lower probability
         real(dp), intent(out) :: lq !! log upper probability
         real(dp) :: swap
@@ -4820,7 +4820,7 @@ contains
     pure function gg_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! gamma shape, loc, scale, zero log rate, signed power
+        real(dp), intent(in) :: params(:) !! shape (5); gamma shape, loc, scale, zero log rate, signed power
         real(dp) :: value, unused
         call gg_tails(x,params,value,unused)
     end function gg_lcdf
@@ -4828,7 +4828,7 @@ contains
     pure function gg_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! gamma shape, loc, scale, zero log rate, signed power
+        real(dp), intent(in) :: params(:) !! shape (5); gamma shape, loc, scale, zero log rate, signed power
         real(dp) :: value, unused
         call gg_tails(x,params,unused,value)
     end function gg_lsf
@@ -4837,7 +4837,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! gamma shape, loc, scale, zero log rate, signed power
+        real(dp), intent(in) :: params(:) !! shape (5); gamma shape, loc, scale, zero log rate, signed power
         real(dp) :: value, width, logq, ly, lyb, lc, q, t(3), d(3), first(3), second(3), r(3)
         real(dp) :: correction, endpoint, rate, omitted
         value = negative_infinity(0.0_dp)
@@ -4888,7 +4888,7 @@ contains
 
     pure subroutine trunc_setup(params, normal, valid)
         implicit none
-        real(dp), intent(inout) :: params(:) !! power, a, b, loc, scale, physical bounds, normalizer
+        real(dp), intent(inout) :: params(:) !! shape (8); power, a, b, loc, scale, physical bounds, normalizer
         logical, intent(in) :: normal !! true for normal; false for Weibull
         logical, intent(out) :: valid !! true when parameters and derived support are valid
         real(dp) :: product, width
@@ -4940,7 +4940,7 @@ contains
     pure function tn_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! unused power, a, b, loc, scale, physical bounds, log Z
+        real(dp), intent(in) :: params(:) !! shape (8); unused power, a, b, loc, scale, physical bounds, log Z
         real(dp) :: value
         value = negative_infinity(0.0_dp)
         if (x < params(6) .or. x > params(7)) return
@@ -4951,7 +4951,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint greater than a
-        real(dp), intent(in) :: params(:) !! unused power, a, b, loc, scale, physical bounds, log Z
+        real(dp), intent(in) :: params(:) !! shape (8); unused power, a, b, loc, scale, physical bounds, log Z
         real(dp) :: value, lower, upper
         value = negative_infinity(0.0_dp)
         lower = max(a,params(6))
@@ -4967,7 +4967,7 @@ contains
     pure function tn_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! unused power, a, b, loc, scale, physical bounds, log Z
+        real(dp), intent(in) :: params(:) !! shape (8); unused power, a, b, loc, scale, physical bounds, log Z
         real(dp) :: value, other
         value = negative_infinity(0.0_dp)
         if (x <= params(6)) return
@@ -4983,7 +4983,7 @@ contains
     pure function tn_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! unused power, a, b, loc, scale, physical bounds, log Z
+        real(dp), intent(in) :: params(:) !! shape (8); unused power, a, b, loc, scale, physical bounds, log Z
         real(dp) :: value, other
         value = 0.0_dp
         if (x <= params(6)) return
@@ -5000,7 +5000,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! lower endpoint at or above parent loc
         real(dp), intent(in) :: b !! upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! power, a, b, loc, scale, physical bounds, log hazard span
+        real(dp), intent(in) :: params(:) !! shape (8); power, a, b, loc, scale, physical bounds, log hazard span
         real(dp) :: value
         if (a == params(4)) then
             value = weibull_log_hazard(b,[params(1),params(4),params(5)])
@@ -5013,7 +5013,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! lower endpoint at or above parent location
         real(dp), intent(in) :: b !! upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! power, a, b, loc, scale, physical bounds, log hazard span
+        real(dp), intent(in) :: params(:) !! shape (8); power, a, b, loc, scale, physical bounds, log hazard span
         real(dp) :: value
         value = 0.0_dp
         if (a == params(4)) return
@@ -5024,7 +5024,7 @@ contains
     pure function tw_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! power, a, b, loc, scale, physical bounds, log hazard span
+        real(dp), intent(in) :: params(:) !! shape (8); power, a, b, loc, scale, physical bounds, log hazard span
         real(dp) :: value, lz, shift, correction
         value = negative_infinity(0.0_dp)
         if (x < params(6) .or. x > params(7)) return
@@ -5053,7 +5053,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint greater than a
-        real(dp), intent(in) :: params(:) !! power, a, b, loc, scale, physical bounds, log hazard span
+        real(dp), intent(in) :: params(:) !! shape (8); power, a, b, loc, scale, physical bounds, log hazard span
         real(dp) :: value, lower, upper, shift, increment, correction, normalization
         value = negative_infinity(0.0_dp)
         lower = max(a,params(6))
@@ -5086,7 +5086,7 @@ contains
     pure function tw_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! power, a, b, loc, scale, physical bounds, log hazard span
+        real(dp), intent(in) :: params(:) !! shape (8); power, a, b, loc, scale, physical bounds, log hazard span
         real(dp) :: value, other
         value = negative_infinity(0.0_dp)
         if (x <= params(6)) return
@@ -5102,7 +5102,7 @@ contains
     pure function tw_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! power, a, b, loc, scale, physical bounds, log hazard span
+        real(dp), intent(in) :: params(:) !! shape (8); power, a, b, loc, scale, physical bounds, log hazard span
         real(dp) :: value, other
         value = 0.0_dp
         if (x <= params(6)) return
@@ -5118,8 +5118,8 @@ contains
     pure function gengamma_censored_loglikelihood(data, a, c, loc, scale) result(value)
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
-        real(dp), intent(in) :: a !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: c !! family shape or standardized bound; see API limits
+        real(dp), intent(in) :: a !! gamma shape in [tiny,1e6]
+        real(dp), intent(in) :: c !! signed power with 1e-6 <= abs(c) <= 1e6
         real(dp), intent(in), optional :: loc !! finite parent location, default zero
         real(dp), intent(in), optional :: scale !! positive finite parent scale, default one
         real(dp) :: value, params(5)
@@ -5137,8 +5137,8 @@ contains
     pure function gengamma_censored_nnlf(data, a, c, loc, scale) result(value)
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
-        real(dp), intent(in) :: a !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: c !! family shape or standardized bound; see API limits
+        real(dp), intent(in) :: a !! gamma shape in [tiny,1e6]
+        real(dp), intent(in) :: c !! signed power with 1e-6 <= abs(c) <= 1e6
         real(dp), intent(in), optional :: loc !! finite parent location, default zero
         real(dp), intent(in), optional :: scale !! positive finite parent scale, default one
         real(dp) :: value
@@ -5148,8 +5148,8 @@ contains
     pure function truncnorm_censored_loglikelihood(data, a, b, loc, scale) result(value)
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
-        real(dp), intent(in) :: a !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: b !! family shape or standardized bound; see API limits
+        real(dp), intent(in) :: a !! finite standardized lower bound in [-100,100], less than b
+        real(dp), intent(in) :: b !! finite standardized upper bound in [-100,100], greater than a
         real(dp), intent(in), optional :: loc !! finite parent location, default zero
         real(dp), intent(in), optional :: scale !! positive finite parent scale, default one
         real(dp) :: value, params(8)
@@ -5167,8 +5167,8 @@ contains
     pure function truncnorm_censored_nnlf(data, a, b, loc, scale) result(value)
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
-        real(dp), intent(in) :: a !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: b !! family shape or standardized bound; see API limits
+        real(dp), intent(in) :: a !! finite standardized lower bound in [-100,100], less than b
+        real(dp), intent(in) :: b !! finite standardized upper bound in [-100,100], greater than a
         real(dp), intent(in), optional :: loc !! finite parent location, default zero
         real(dp), intent(in), optional :: scale !! positive finite parent scale, default one
         real(dp) :: value
@@ -5178,9 +5178,9 @@ contains
     pure function truncweibull_min_censored_loglikelihood(data, c, a, b, loc, scale) result(value)
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
-        real(dp), intent(in) :: c !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: a !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: b !! family shape or standardized bound; see API limits
+        real(dp), intent(in) :: c !! Weibull shape in [1e-6,1e6]
+        real(dp), intent(in) :: a !! finite nonnegative standardized lower bound, less than b
+        real(dp), intent(in) :: b !! finite standardized upper bound greater than a
         real(dp), intent(in), optional :: loc !! finite parent location, default zero
         real(dp), intent(in), optional :: scale !! positive finite parent scale, default one
         real(dp) :: value, params(8)
@@ -5198,9 +5198,9 @@ contains
     pure function truncweibull_min_censored_nnlf(data, c, a, b, loc, scale) result(value)
         implicit none
         type(censored_data), intent(in) :: data !! exact and censored observations
-        real(dp), intent(in) :: c !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: a !! family shape or standardized bound; see API limits
-        real(dp), intent(in) :: b !! family shape or standardized bound; see API limits
+        real(dp), intent(in) :: c !! Weibull shape in [1e-6,1e6]
+        real(dp), intent(in) :: a !! finite nonnegative standardized lower bound, less than b
+        real(dp), intent(in) :: b !! finite standardized upper bound greater than a
         real(dp), intent(in), optional :: loc !! finite parent location, default zero
         real(dp), intent(in), optional :: scale !! positive finite parent scale, default one
         real(dp) :: value
@@ -5791,7 +5791,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! beta half-shapes, loc, scale, log dfn/dfd
+        real(dp), intent(in) :: params(:) !! shape (5); beta half-shapes, loc, scale, log dfn/dfd
         real(dp) :: value
         if (max(params(1),params(2)) > epsilon(1.0_dp)/16384.0_dp .or. a <= params(3)) then
             value = betaprime_interval(a,b,params)
@@ -6953,7 +6953,7 @@ contains
 
     pure function bounded_power_valid(params) result(valid)
         implicit none
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         logical :: valid
         valid = .false.
         if (params(3) <= 0.0_dp .or. params(4) <= params(3)) return
@@ -6966,7 +6966,7 @@ contains
     pure subroutine bounded_power_gaps(x, params, left, right)
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         real(dp), intent(out) :: left !! signed gap from lower cutoff
         real(dp), intent(out) :: right !! signed gap to upper cutoff
         real(dp) :: unused
@@ -6977,7 +6977,7 @@ contains
 
     pure function bounded_power_range(params) result(value)
         implicit none
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         real(dp) :: value
         value = burr_logsoftplus(log(params(4)-params(3))-log(params(3)))
     end function bounded_power_range
@@ -6985,7 +6985,7 @@ contains
     pure function bounded_power_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         real(dp) :: value, left, right, lr, lv, anchor, lk, lb, beta, v2, term, total
         integer :: j
         value = negative_infinity(0.0_dp)
@@ -7020,7 +7020,7 @@ contains
     pure subroutine bounded_power_tails(x, params, lp, lq)
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         real(dp), intent(out) :: lp !! log lower probability
         real(dp), intent(out) :: lq !! log upper probability
         real(dp) :: left, right, lv, lw, lr, lk, norm
@@ -7060,7 +7060,7 @@ contains
     pure function bounded_power_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         real(dp) :: value, unused
         call bounded_power_tails(x,params,value,unused)
     end function bounded_power_lcdf
@@ -7068,7 +7068,7 @@ contains
     pure function bounded_power_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! observation
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         real(dp) :: value, unused
         call bounded_power_tails(x,params,unused,value)
     end function bounded_power_lsf
@@ -7077,7 +7077,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! power, location, positive physical cutoffs
+        real(dp), intent(in) :: params(:) !! shape (4); power, location, positive physical cutoffs
         real(dp) :: value, left, right, omitted, span, lk, anchor
         value = negative_infinity(0.0_dp)
         call bounded_power_gaps(b,params,left,right)
@@ -7486,7 +7486,7 @@ contains
     pure subroutine johnsonsb_coordinates(x, params, q, lz, lw)
         implicit none
         real(dp), intent(in) :: x !! finite point strictly inside support
-        real(dp), intent(in) :: params(:) !! finite a, positive b, lower edge, positive width
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, lower edge, positive width
         real(dp), intent(out) :: q !! transformed normal coordinate, possibly infinite
         real(dp), intent(out) :: lz !! log standardized distance above lower edge
         real(dp), intent(out) :: lw !! log standardized distance below upper edge
@@ -7522,7 +7522,7 @@ contains
     pure function johnsonsb_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! finite a, positive b, lower edge, positive width
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, lower edge, positive width
         real(dp) :: value, left, right, q, lz, lw
         value = negative_infinity(0.0_dp)
         call beta_distances(x,params,left,right)
@@ -7534,7 +7534,7 @@ contains
     pure subroutine johnsonsb_tails(x, params, logp, logq)
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! finite a, positive b, lower edge, positive width
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, lower edge, positive width
         real(dp), intent(out) :: logp !! log lower-tail probability
         real(dp), intent(out) :: logq !! log upper-tail probability
         real(dp) :: left, right, q, lz, lw
@@ -7555,7 +7555,7 @@ contains
     pure function johnsonsb_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! finite a, positive b, lower edge, positive width
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, lower edge, positive width
         real(dp) :: value, unused
         call johnsonsb_tails(x,params,value,unused)
     end function johnsonsb_lcdf
@@ -7563,7 +7563,7 @@ contains
     pure function johnsonsb_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! finite a, positive b, lower edge, positive width
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, lower edge, positive width
         real(dp) :: value, unused
         call johnsonsb_tails(x,params,unused,value)
     end function johnsonsb_lsf
@@ -7572,7 +7572,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint greater than a
-        real(dp), intent(in) :: params(:) !! finite a, positive b, lower edge, positive width
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, lower edge, positive width
         real(dp) :: value, left, right, q, lz, lw, span, first, second, omitted
         call beta_distances(b,params,left,right)
         value = negative_infinity(0.0_dp)
@@ -8248,7 +8248,7 @@ contains
     pure subroutine johnsonsu_coordinates(x, params, q, t, loghypot)
         implicit none
         real(dp), intent(in) :: x !! finite evaluation point
-        real(dp), intent(in) :: params(:) !! finite a, positive b, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, location, scale
         real(dp), intent(out) :: q !! transformed normal coordinate
         real(dp), intent(out) :: t !! inverse hyperbolic sine of standardized point
         real(dp), intent(out) :: loghypot !! log sqrt(1+z*z)
@@ -8285,7 +8285,7 @@ contains
     pure function johnsonsu_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! finite a, positive b, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, location, scale
         real(dp) :: value, q, t, loghypot
         call johnsonsu_coordinates(x,params,q,t,loghypot)
         value = finite_normal_lpdf(q)+log(params(2))-log(params(4))-loghypot
@@ -8294,7 +8294,7 @@ contains
     pure function johnsonsu_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! finite a, positive b, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, location, scale
         real(dp) :: value, q, t, loghypot
         call johnsonsu_coordinates(x,params,q,t,loghypot)
         value = normal_logcdf(q)
@@ -8303,7 +8303,7 @@ contains
     pure function johnsonsu_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! finite a, positive b, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, location, scale
         real(dp) :: value, q, t, loghypot
         call johnsonsu_coordinates(x,params,q,t,loghypot)
         value = normal_logsf(q)
@@ -8313,7 +8313,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! finite a, positive b, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); finite a, positive b, location, scale
         real(dp) :: value, qa, qb, ta, tb, la, lb, logr, logwidth, r, omitted
         call johnsonsu_coordinates(a,params,qa,ta,la)
         call johnsonsu_coordinates(b,params,qb,tb,lb)
@@ -8365,7 +8365,7 @@ contains
     pure function genexpon_logh(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite evaluation point
-        real(dp), intent(in) :: params(:) !! positive a, b, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (5); positive a, b, c, location, scale
         real(dp) :: value, logz
         value = negative_infinity(0.0_dp)
         if (x <= params(4)) return
@@ -8377,7 +8377,7 @@ contains
     pure function genexpon_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive a, b, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (5); positive a, b, c, location, scale
         real(dp) :: value, logv
         value = negative_infinity(0.0_dp)
         if (x < params(4)) return
@@ -8391,7 +8391,7 @@ contains
     pure function genexpon_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive a, b, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (5); positive a, b, c, location, scale
         real(dp) :: value
         value = log_hazard_mass(genexpon_logh(x,params))
     end function genexpon_lcdf
@@ -8399,7 +8399,7 @@ contains
     pure function genexpon_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive a, b, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (5); positive a, b, c, location, scale
         real(dp) :: value
         value = negative_hazard(genexpon_logh(x,params))
     end function genexpon_lsf
@@ -8408,7 +8408,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! positive a, b, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (5); positive a, b, c, location, scale
         real(dp) :: value, lower, logdelta, logv, logdv, first, second, third, omitted
         value = negative_infinity(0.0_dp)
         if (b <= params(4)) return
@@ -8528,7 +8528,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower endpoint strictly above location
         real(dp), intent(in) :: b !! finite upper endpoint, > a
-        real(dp), intent(in) :: params(:) !! positive Weibull shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (3); positive Weibull shape, location, scale
         real(dp) :: value, logspan, logdelta
         ! exp(logt(b))-exp(logt(a)), preserving the original endpoint gap.
         logspan = log(params(1))+burr_logsoftplus( &
@@ -8609,7 +8609,7 @@ contains
     pure subroutine exponweib_hazard(x, params, logt, logh, nh)
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! positive a, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive a, c, location, scale
         real(dp), intent(out) :: logt !! c*log(z), possibly infinite
         real(dp), intent(out) :: logh !! log(-a*log(1-exp(-z**c)))
         real(dp), intent(out) :: nh !! negative reversed cumulative hazard
@@ -8648,7 +8648,7 @@ contains
     pure function exponweib_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive a, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive a, c, location, scale
         real(dp) :: value, logt, logh, nh, product
         value = negative_infinity(0.0_dp)
         if (x < params(3)) return
@@ -8672,7 +8672,7 @@ contains
     pure function exponweib_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive a, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive a, c, location, scale
         real(dp) :: value, logt, logh
         value = negative_infinity(0.0_dp)
         if (x <= params(3)) return
@@ -8682,7 +8682,7 @@ contains
     pure function exponweib_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive a, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive a, c, location, scale
         real(dp) :: value, logt, logh, nh
         value = 0.0_dp
         if (x <= params(3)) return
@@ -8694,7 +8694,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! positive a, c, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive a, c, location, scale
         real(dp) :: value, logta, logtb, logha, loghb, nha, nhb, logdelta, logu, omitted
         value = exponweib_lcdf(b,params)
         if (a <= params(3)) return
@@ -8723,7 +8723,7 @@ contains
     pure subroutine mielke_hazard(x, params, q, logh, nh)
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! positive k, s, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive k, s, location, scale
         real(dp), intent(out) :: q !! -s*log(z), possibly infinite
         real(dp), intent(out) :: logh !! log((k/s)*log1p(z**(-s)))
         real(dp), intent(out) :: nh !! negative reversed cumulative hazard
@@ -8758,7 +8758,7 @@ contains
     pure function mielke_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! positive k, s, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive k, s, location, scale
         real(dp) :: value, q, logh, nh
         value = negative_infinity(0.0_dp)
         if (x < params(3)) return
@@ -8774,7 +8774,7 @@ contains
     pure function mielke_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! positive k, s, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive k, s, location, scale
         real(dp) :: value, q, logh
         value = negative_infinity(0.0_dp)
         if (x <= params(3)) return
@@ -8784,7 +8784,7 @@ contains
     pure function mielke_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! positive k, s, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive k, s, location, scale
         real(dp) :: value, q, logh, nh
         value = 0.0_dp
         if (x <= params(3)) return
@@ -8796,7 +8796,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! positive k, s, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); positive k, s, location, scale
         real(dp) :: value, qa, qb, logh, nh, logspan, logdelta, logdiff, logu, delta, omitted
         value = mielke_lcdf(b,params)
         if (a <= params(3)) return
@@ -9082,7 +9082,7 @@ contains
     pure subroutine powerlog_coordinates(x, params, z, logz)
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! power, lognormal shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); power, lognormal shape, location, scale
         real(dp), intent(out) :: z !! normal coordinate, possibly infinite
         real(dp), intent(out) :: logz !! log absolute normal coordinate
         real(dp) :: lz
@@ -9096,7 +9096,7 @@ contains
     pure function powerlognorm_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! power, lognormal shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); power, lognormal shape, location, scale
         real(dp) :: value, z, logz
         value = negative_infinity(0.0_dp)
         if (x <= params(3)) return
@@ -9108,7 +9108,7 @@ contains
     pure function powerlognorm_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! power, lognormal shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); power, lognormal shape, location, scale
         real(dp) :: value, z, logz
         value = negative_infinity(0.0_dp)
         if (x <= params(3)) return
@@ -9119,7 +9119,7 @@ contains
     pure function powerlognorm_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! power, lognormal shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); power, lognormal shape, location, scale
         real(dp) :: value, z, logz
         value = 0.0_dp
         if (x <= params(3)) return
@@ -9131,7 +9131,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, > a
-        real(dp), intent(in) :: params(:) !! power, lognormal shape, location, scale
+        real(dp), intent(in) :: params(:) !! shape (4); power, lognormal shape, location, scale
         real(dp) :: value, z, logz, logr, logspan, omitted
         value = negative_infinity(0.0_dp)
         if (b <= params(3)) return
@@ -9480,9 +9480,10 @@ contains
     end function maxwell_interval
 
     pure subroutine betaprime_coordinates(x, params, u, v, logu, logv)
+        !! For F, params(5) is log(dfn/dfd); first four slots are shapes, loc, scale.
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! shape (4); positive shapes with finite sum, location, scale
+        real(dp), intent(in) :: params(:) !! shape (np); shapes, location, scale; np=4 (beta prime), np=5 (F)
         real(dp), intent(out) :: u !! z/(1+z), possibly rounded to zero or one
         real(dp), intent(out) :: v !! 1/(1+z), retained independently
         real(dp), intent(out) :: logu !! log transformed lower coordinate
@@ -9504,9 +9505,10 @@ contains
     end subroutine betaprime_coordinates
 
     pure function betaprime_lpdf(x, params) result(value)
+        !! For F, params(5) is log(dfn/dfd); first four slots are shapes, loc, scale.
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! shape (4); positive shapes with finite sum, location, scale
+        real(dp), intent(in) :: params(:) !! shape (np); shapes, location, scale; np=4 (beta prime), np=5 (F)
         real(dp) :: value, u, v, logu, logv
         value = negative_infinity(0.0_dp)
         if (x < params(3)) return
@@ -9548,9 +9550,10 @@ contains
     end function betaprime_endpoint_tail
 
     pure subroutine betaprime_logtails(x, params, logp, logq)
+        !! For F, params(5) is log(dfn/dfd); first four slots are shapes, loc, scale.
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! shape (4); positive shapes with finite sum, location, scale
+        real(dp), intent(in) :: params(:) !! shape (np); shapes, location, scale; np=4 (beta prime), np=5 (F)
         real(dp), intent(out) :: logp !! log lower probability
         real(dp), intent(out) :: logq !! log upper probability
         real(dp) :: u, v, logu, logv, p, q
@@ -9577,26 +9580,29 @@ contains
     end subroutine betaprime_logtails
 
     pure function betaprime_lcdf(x, params) result(value)
+        !! For F, params(5) is log(dfn/dfd); first four slots are shapes, loc, scale.
         implicit none
         real(dp), intent(in) :: x !! finite upper censoring limit
-        real(dp), intent(in) :: params(:) !! shape (4); positive shapes with finite sum, location, scale
+        real(dp), intent(in) :: params(:) !! shape (np); shapes, location, scale; np=4 (beta prime), np=5 (F)
         real(dp) :: value, logq
         call betaprime_logtails(x,params,value,logq)
     end function betaprime_lcdf
 
     pure function betaprime_lsf(x, params) result(value)
+        !! For F, params(5) is log(dfn/dfd); first four slots are shapes, loc, scale.
         implicit none
         real(dp), intent(in) :: x !! finite lower censoring limit
-        real(dp), intent(in) :: params(:) !! shape (4); positive shapes with finite sum, location, scale
+        real(dp), intent(in) :: params(:) !! shape (np); shapes, location, scale; np=4 (beta prime), np=5 (F)
         real(dp) :: value, logp
         call betaprime_logtails(x,params,logp,value)
     end function betaprime_lsf
 
     pure function betaprime_interval(a, b, params) result(value)
+        !! For F, params(5) is log(dfn/dfd); first four slots are shapes, loc, scale.
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper interval endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! shape (4); positive shapes with finite sum, location, scale
+        real(dp), intent(in) :: params(:) !! shape (np); shapes, location, scale; np=4 (beta prime), np=5 (F)
         real(dp) :: value, logwidth, logq, logq2, u, v, logu, logv, q, q2
         real(dp) :: t(3), r(3), correction, omitted, shape_sum
         value = negative_infinity(0.0_dp)
@@ -11444,7 +11450,7 @@ contains
     pure subroutine burr_hazard(x, params, reverse, q, logh, nh)
         implicit none
         real(dp), intent(in) :: x !! finite point strictly above location
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         logical, intent(in) :: reverse !! true for Type III, false for Type XII
         real(dp), intent(out) :: q !! signed c*log(z), possibly infinite
         real(dp), intent(out) :: logh !! log(d*log1p(exp(q))), possibly infinite
@@ -11487,7 +11493,7 @@ contains
     pure function burr_density(x, params, reverse) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite exact observation
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         logical, intent(in) :: reverse !! true for Type III, false for Type XII
         real(dp) :: value, exponent, q, logh, nh
         value = negative_infinity(0.0_dp)
@@ -11514,7 +11520,7 @@ contains
     pure function burr_tail(x, params, reverse, complement) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite censoring limit
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         logical, intent(in) :: reverse !! true for Type III, false for Type XII
         logical, intent(in) :: complement !! true to complement the direct exp(-hazard) tail
         real(dp) :: value, q, logh, nh
@@ -11536,7 +11542,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         logical, intent(in) :: reverse !! true for Type III, false for Type XII
         real(dp) :: value, qa, qb, qlo, qhi, la, lb, logdelta, logr, span, delta
         real(dp) :: logdiff, logu, omitted, anchor, unused, nh
@@ -11594,7 +11600,7 @@ contains
     pure function burr_lpdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_density(x,params,.true.)
     end function burr_lpdf
@@ -11602,7 +11608,7 @@ contains
     pure function burr_lcdf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_tail(x,params,.true.,.false.)
     end function burr_lcdf
@@ -11610,7 +11616,7 @@ contains
     pure function burr_lsf(x, params) result(value)
         implicit none
         real(dp), intent(in) :: x !! finite observation or censoring limit
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_tail(x,params,.true.,.true.)
     end function burr_lsf
@@ -11619,7 +11625,7 @@ contains
         implicit none
         real(dp), intent(in) :: a !! finite lower interval endpoint
         real(dp), intent(in) :: b !! finite upper endpoint, greater than a
-        real(dp), intent(in) :: params(:) !! c, d, finite endpoint, positive scale
+        real(dp), intent(in) :: params(:) !! shape (4); c, d, finite endpoint, positive scale
         real(dp) :: value
         value = burr_mass(a,b,params,.true.)
     end function burr_interval
