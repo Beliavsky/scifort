@@ -13119,3 +13119,15 @@ coefficient, summation rule or third-party implementation is added. Existing
 numerical provenance/notices apply. SciPy supplies independent log-density
 references and affine identities supply additional interface checks. No new
 runtime dependency or license text is imported.
+
+
+### Univariate bulk sampling interfaces (2026-11-29)
+
+The 130-family sampling bridge, policy, Python facade and interface tests are
+original MIT SciFort code calling the existing public native array samplers.
+Native source edits document purpose, array lengths and empty-vector behavior
+only. No sampling algorithm, quantile approximation, RNG recurrence, constant
+or third-party implementation is added. Existing numerical provenance and
+notices apply. Native/C sample and serialized-state comparisons validate the
+interface, with existing uniform-stream and multivariate sampling regressions.
+No new runtime dependency or third-party license text is imported.

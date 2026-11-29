@@ -115,14 +115,15 @@ Additional capabilities are labeled **SciFort extension**.
 An experimental C ABI is declared in [include/scifort.h](include/scifort.h).
 It provides distribution entry points using interoperable types, explicit
 lengths, caller-owned output memory, and integer status codes. Its coverage
-is smaller than the native Fortran API. A generated Python interface covers eleven
-univariate distribution families, multivariate normal/Student-t densities,
+is smaller than the native Fortran API. A generated Python interface provides
+probability functions for eleven univariate families, multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier
 estimation, logrank comparisons, [censored likelihoods for 109 families](docs/censored_shapes.md),
 [bounded C/Python fits for 109 continuous and 21 discrete families](docs/fit_shapes.md),
 [ordinary likelihoods for 109 continuous](docs/continuous_likelihood_shapes.md)
 and [21 discrete families](docs/discrete_likelihood_shapes.md),
+[bulk sampling for all 130 univariate families](docs/sampling_shapes.md),
 and eight matrix procedures. R, MATLAB, and Octave
 wrappers are planned; see
 [language bindings](bindings/README.md).

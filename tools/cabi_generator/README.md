@@ -1135,3 +1135,9 @@ group as the 84 discrete methods. Existing scalar/array/status policies handle
 the bridge without a generator/runtime extension. Source comments record every
 native observation dimension and empty-sample reduction. See the
 [continuous likelihood contracts](../../docs/continuous_likelihood_shapes.md).
+
+The reviewed univariate sampling policy adds 130 batch entry points using the
+existing state-codec and synthetic-status policies. It exposes independent
+sample/probability lengths for Poisson-binomial sampling and supplies required
+location/scale values through thin native bridges. No parser or runtime
+extension is needed. See [sampling contracts](../../docs/sampling_shapes.md).

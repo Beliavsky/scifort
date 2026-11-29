@@ -1,3 +1,13 @@
+## 2026-11-29 - Complete univariate bulk sampling interfaces
+
+- Add explicit-state C/Python bulk sampling for all 130 univariate families
+  (109 continuous and 21 discrete), with caller-owned output buffers.
+- Document native assumed-shape sample lengths and independent Poisson-binomial
+  probability-vector lengths without changing numerical code or public APIs.
+- Preserve native samples, stream advancement, invalid-parameter results and
+  empty-call behavior; reject invalid extents/state without changing buffers.
+- Add native/C, C11/C++17, replay, split-batch, ownership and buffer checks.
+
 ## 2026-11-29 - Complete ordinary continuous likelihood interfaces
 
 - Add ordinary log-likelihood and NNLF C/Python methods for all 109 named

@@ -34,6 +34,7 @@
 #include "scifort_generated_poisson_binom.h"
 #include "scifort_generated_random_correlation.h"
 #include "scifort_generated_random_table.h"
+#include "scifort_generated_sampling.h"
 #include "scifort_generated_special_ortho_group.h"
 #include "scifort_generated_student_t.h"
 #include "scifort_generated_uniform_direction.h"

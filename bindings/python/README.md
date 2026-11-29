@@ -3618,3 +3618,60 @@ only. The full numerical suite was not rerun because this additive interface
 batch changes no numerical implementation or build script; the focused tests
 cover the new continuous path and shared likelihood/binding integration. A full
 suite run remains required before merge/release.
+
+
+## Univariate bulk sampling
+
+`api.sampling` covers all 109 continuous and 21 discrete native families through
+explicit caller-owned RNG state. Each method returns a float64 vector, including
+discrete samples. See [sampling contracts and all parameter orders](../../docs/sampling_shapes.md).
+
+```python
+state = api.rng(12345)
+samples = api.sampling.normal(state, 100, loc=2.0, scale=3.0)
+counts = api.sampling.poisson_binom(state, 100, p=[0.2, 0.4, 0.7])
+```
+
+The existing `state.uniform(n)` API is preserved. Use `out=` for a caller-owned,
+disjoint float64 vector. Invalid numerical parameters preserve native NaNs;
+invalid sizes, state storage and buffers raise. Native numerical algorithms and
+RNG implementations are unchanged.
+
+Validation on 2026-11-29: seven new sampling tests, ten existing RNG tests and
+ten general binding tests passed (27 distinct test methods) against checked
+and optimized DLLs on Windows. GNU Fortran 17.0.0 20260510 (experimental) used
+`-O0 -g -fcheck=all -fbacktrace` and `-O3`, respectively, with
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GCC/G++ 17.0.0 20260510 (experimental) compiled C11/C++17 clients with
+`-Wall -Wextra -Werror`. The native comparison program checked 390 cases per
+profile, covering all 130 families with ordinary/empty draws and invalid
+parameters, comparing samples and exact serialized final state. Standalone
+C/C++ clients called every new symbol in both profiles.
+
+Commands used:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_sampling.py -v
+python -m unittest discover -s bindings/python/tests -p test_random.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+Additional focused check for read-only/strided Poisson-binomial inputs in both
+profiles:
+
+```text
+set PYTHONPATH=bindings\python\tests
+python -m unittest test_sampling.SamplingTests.test_special_stream_consumption_and_uniform_compatibility -v
+```
+
+All 188 pipeline artifacts passed consistency checking. Shape, type, ownership,
+aliasing, invalid-state, negative-extent, empty-output, endpoint, independent
+SciPy quantile-reference, replay and split-batch checks passed. Existing
+generated method policies/header includes were preserved, and the 237-source
+library closure adds only the existing native sampler module and two new
+interface modules. ASCII, new Fortran line limits, documentation links and the
+diff were checked. Native executable statements and declarations are unchanged.
+The focused scope covers every new adapter and shared RNG/binding integration;
+the full numerical suite was not rerun because no numerical algorithm or
+build/test script changed. Run the full suite once before merge/release.

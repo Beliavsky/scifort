@@ -4023,6 +4023,905 @@
           "scale": 1.0
         }
       }
+    },
+    "sampling_bridge": {
+      "manifests": [
+        "bindings/cabi_config/sampling.json"
+      ],
+      "prefix": "sample_",
+      "defaults": {
+        "sample_normal": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_uniform": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_exponential": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_laplace": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_logistic": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_cauchy": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_rayleigh": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gamma": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_chi2": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_t": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_lognormal": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_weibull": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_pareto": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_beta": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_f": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gumbel_r": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gumbel_l": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_powerlaw": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_triang": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_genpareto": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_arcsine": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_halfnorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_halfcauchy": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_lomax": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_chi": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_maxwell": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_cosine": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_semicircular": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_anglit": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_moyal": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_bernoulli": {
+          "loc": 0.0
+        },
+        "sample_poisson": {
+          "loc": 0.0
+        },
+        "sample_geometric": {
+          "loc": 0.0
+        },
+        "sample_binomial": {
+          "loc": 0.0
+        },
+        "sample_negative_binomial": {
+          "loc": 0.0
+        },
+        "sample_hypsecant": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_halflogistic": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_invgamma": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_invgauss": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_levy": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_loglaplace": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_bradford": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_truncexpon": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_fisk": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_dweibull": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_alpha": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_fatiguelife": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_genlogistic": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gennorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_nakagami": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_powernorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_loggamma": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_wald": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gompertz": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_invweibull": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_betaprime": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_burr12": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_genhalflogistic": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_exponpow": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_exponweib": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_powerlognorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_levy_l": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_weibull_max": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_rdist": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_skewcauchy": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_dgamma": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_laplace_asymmetric": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_truncnorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_loguniform": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_foldnorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_foldcauchy": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_recipinvgauss": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_truncpareto": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_exponnorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_johnsonsb": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_johnsonsu": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_trapezoid": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_burr": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_mielke": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gibrat": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_wrapcauchy": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_genextreme": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_kappa3": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_kappa4": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_truncweibull_min": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gengamma": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_halfgennorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_argus": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_erlang": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_crystalball": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_jf_skew_t": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_pearson3": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_rel_breitwigner": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_genexpon": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_skewnorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_tukeylambda": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_rice": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_dpareto_lognorm": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_vonmises": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_vonmises_line": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_kstwobign": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_irwinhall": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_ksone": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_kstwo": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_ncx2": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_ncf": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_randint": {
+          "loc": 0.0
+        },
+        "sample_planck": {
+          "loc": 0.0
+        },
+        "sample_dlaplace": {
+          "loc": 0.0
+        },
+        "sample_logser": {
+          "loc": 0.0
+        },
+        "sample_betabinom": {
+          "loc": 0.0
+        },
+        "sample_hypergeom": {
+          "loc": 0.0
+        },
+        "sample_nhypergeom": {
+          "loc": 0.0
+        },
+        "sample_boltzmann": {
+          "loc": 0.0
+        },
+        "sample_betanbinom": {
+          "loc": 0.0
+        },
+        "sample_yulesimon": {
+          "loc": 0.0
+        },
+        "sample_zipf": {
+          "loc": 0.0
+        },
+        "sample_zipfian": {
+          "loc": 0.0
+        },
+        "sample_geninvgauss": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_norminvgauss": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_skellam": {
+          "loc": 0.0
+        },
+        "sample_genhyperbolic": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_nchypergeom_fisher": {
+          "loc": 0.0
+        },
+        "sample_nct": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_gausshyper": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_landau": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_nchypergeom_wallenius": {
+          "loc": 0.0
+        },
+        "sample_poisson_binom": {
+          "loc": 0.0
+        },
+        "sample_levy_stable": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "sample_studentized_range": {
+          "loc": 0.0,
+          "scale": 1.0
+        }
+      },
+      "output_dimensions": {
+        "sample_normal": {
+          "n_samples": 1
+        },
+        "sample_uniform": {
+          "n_samples": 1
+        },
+        "sample_exponential": {
+          "n_samples": 1
+        },
+        "sample_laplace": {
+          "n_samples": 1
+        },
+        "sample_logistic": {
+          "n_samples": 1
+        },
+        "sample_cauchy": {
+          "n_samples": 1
+        },
+        "sample_rayleigh": {
+          "n_samples": 1
+        },
+        "sample_gamma": {
+          "n_samples": 1
+        },
+        "sample_chi2": {
+          "n_samples": 1
+        },
+        "sample_t": {
+          "n_samples": 1
+        },
+        "sample_lognormal": {
+          "n_samples": 1
+        },
+        "sample_weibull": {
+          "n_samples": 1
+        },
+        "sample_pareto": {
+          "n_samples": 1
+        },
+        "sample_beta": {
+          "n_samples": 1
+        },
+        "sample_f": {
+          "n_samples": 1
+        },
+        "sample_gumbel_r": {
+          "n_samples": 1
+        },
+        "sample_gumbel_l": {
+          "n_samples": 1
+        },
+        "sample_powerlaw": {
+          "n_samples": 1
+        },
+        "sample_triang": {
+          "n_samples": 1
+        },
+        "sample_genpareto": {
+          "n_samples": 1
+        },
+        "sample_arcsine": {
+          "n_samples": 1
+        },
+        "sample_halfnorm": {
+          "n_samples": 1
+        },
+        "sample_halfcauchy": {
+          "n_samples": 1
+        },
+        "sample_lomax": {
+          "n_samples": 1
+        },
+        "sample_chi": {
+          "n_samples": 1
+        },
+        "sample_maxwell": {
+          "n_samples": 1
+        },
+        "sample_cosine": {
+          "n_samples": 1
+        },
+        "sample_semicircular": {
+          "n_samples": 1
+        },
+        "sample_anglit": {
+          "n_samples": 1
+        },
+        "sample_moyal": {
+          "n_samples": 1
+        },
+        "sample_bernoulli": {
+          "n_samples": 1
+        },
+        "sample_poisson": {
+          "n_samples": 1
+        },
+        "sample_geometric": {
+          "n_samples": 1
+        },
+        "sample_binomial": {
+          "n_samples": 1
+        },
+        "sample_negative_binomial": {
+          "n_samples": 1
+        },
+        "sample_hypsecant": {
+          "n_samples": 1
+        },
+        "sample_halflogistic": {
+          "n_samples": 1
+        },
+        "sample_invgamma": {
+          "n_samples": 1
+        },
+        "sample_invgauss": {
+          "n_samples": 1
+        },
+        "sample_levy": {
+          "n_samples": 1
+        },
+        "sample_loglaplace": {
+          "n_samples": 1
+        },
+        "sample_bradford": {
+          "n_samples": 1
+        },
+        "sample_truncexpon": {
+          "n_samples": 1
+        },
+        "sample_fisk": {
+          "n_samples": 1
+        },
+        "sample_dweibull": {
+          "n_samples": 1
+        },
+        "sample_alpha": {
+          "n_samples": 1
+        },
+        "sample_fatiguelife": {
+          "n_samples": 1
+        },
+        "sample_genlogistic": {
+          "n_samples": 1
+        },
+        "sample_gennorm": {
+          "n_samples": 1
+        },
+        "sample_nakagami": {
+          "n_samples": 1
+        },
+        "sample_powernorm": {
+          "n_samples": 1
+        },
+        "sample_loggamma": {
+          "n_samples": 1
+        },
+        "sample_wald": {
+          "n_samples": 1
+        },
+        "sample_gompertz": {
+          "n_samples": 1
+        },
+        "sample_invweibull": {
+          "n_samples": 1
+        },
+        "sample_betaprime": {
+          "n_samples": 1
+        },
+        "sample_burr12": {
+          "n_samples": 1
+        },
+        "sample_genhalflogistic": {
+          "n_samples": 1
+        },
+        "sample_exponpow": {
+          "n_samples": 1
+        },
+        "sample_exponweib": {
+          "n_samples": 1
+        },
+        "sample_powerlognorm": {
+          "n_samples": 1
+        },
+        "sample_levy_l": {
+          "n_samples": 1
+        },
+        "sample_weibull_max": {
+          "n_samples": 1
+        },
+        "sample_rdist": {
+          "n_samples": 1
+        },
+        "sample_skewcauchy": {
+          "n_samples": 1
+        },
+        "sample_dgamma": {
+          "n_samples": 1
+        },
+        "sample_laplace_asymmetric": {
+          "n_samples": 1
+        },
+        "sample_truncnorm": {
+          "n_samples": 1
+        },
+        "sample_loguniform": {
+          "n_samples": 1
+        },
+        "sample_foldnorm": {
+          "n_samples": 1
+        },
+        "sample_foldcauchy": {
+          "n_samples": 1
+        },
+        "sample_recipinvgauss": {
+          "n_samples": 1
+        },
+        "sample_truncpareto": {
+          "n_samples": 1
+        },
+        "sample_exponnorm": {
+          "n_samples": 1
+        },
+        "sample_johnsonsb": {
+          "n_samples": 1
+        },
+        "sample_johnsonsu": {
+          "n_samples": 1
+        },
+        "sample_trapezoid": {
+          "n_samples": 1
+        },
+        "sample_burr": {
+          "n_samples": 1
+        },
+        "sample_mielke": {
+          "n_samples": 1
+        },
+        "sample_gibrat": {
+          "n_samples": 1
+        },
+        "sample_wrapcauchy": {
+          "n_samples": 1
+        },
+        "sample_genextreme": {
+          "n_samples": 1
+        },
+        "sample_kappa3": {
+          "n_samples": 1
+        },
+        "sample_kappa4": {
+          "n_samples": 1
+        },
+        "sample_truncweibull_min": {
+          "n_samples": 1
+        },
+        "sample_gengamma": {
+          "n_samples": 1
+        },
+        "sample_halfgennorm": {
+          "n_samples": 1
+        },
+        "sample_argus": {
+          "n_samples": 1
+        },
+        "sample_erlang": {
+          "n_samples": 1
+        },
+        "sample_crystalball": {
+          "n_samples": 1
+        },
+        "sample_jf_skew_t": {
+          "n_samples": 1
+        },
+        "sample_pearson3": {
+          "n_samples": 1
+        },
+        "sample_rel_breitwigner": {
+          "n_samples": 1
+        },
+        "sample_genexpon": {
+          "n_samples": 1
+        },
+        "sample_skewnorm": {
+          "n_samples": 1
+        },
+        "sample_tukeylambda": {
+          "n_samples": 1
+        },
+        "sample_rice": {
+          "n_samples": 1
+        },
+        "sample_dpareto_lognorm": {
+          "n_samples": 1
+        },
+        "sample_vonmises": {
+          "n_samples": 1
+        },
+        "sample_vonmises_line": {
+          "n_samples": 1
+        },
+        "sample_kstwobign": {
+          "n_samples": 1
+        },
+        "sample_irwinhall": {
+          "n_samples": 1
+        },
+        "sample_ksone": {
+          "n_samples": 1
+        },
+        "sample_kstwo": {
+          "n_samples": 1
+        },
+        "sample_ncx2": {
+          "n_samples": 1
+        },
+        "sample_ncf": {
+          "n_samples": 1
+        },
+        "sample_randint": {
+          "n_samples": 1
+        },
+        "sample_planck": {
+          "n_samples": 1
+        },
+        "sample_dlaplace": {
+          "n_samples": 1
+        },
+        "sample_logser": {
+          "n_samples": 1
+        },
+        "sample_betabinom": {
+          "n_samples": 1
+        },
+        "sample_hypergeom": {
+          "n_samples": 1
+        },
+        "sample_nhypergeom": {
+          "n_samples": 1
+        },
+        "sample_boltzmann": {
+          "n_samples": 1
+        },
+        "sample_betanbinom": {
+          "n_samples": 1
+        },
+        "sample_yulesimon": {
+          "n_samples": 1
+        },
+        "sample_zipf": {
+          "n_samples": 1
+        },
+        "sample_zipfian": {
+          "n_samples": 1
+        },
+        "sample_geninvgauss": {
+          "n_samples": 1
+        },
+        "sample_norminvgauss": {
+          "n_samples": 1
+        },
+        "sample_skellam": {
+          "n_samples": 1
+        },
+        "sample_genhyperbolic": {
+          "n_samples": 1
+        },
+        "sample_nchypergeom_fisher": {
+          "n_samples": 1
+        },
+        "sample_nct": {
+          "n_samples": 1
+        },
+        "sample_gausshyper": {
+          "n_samples": 1
+        },
+        "sample_landau": {
+          "n_samples": 1
+        },
+        "sample_nchypergeom_wallenius": {
+          "n_samples": 1
+        },
+        "sample_poisson_binom": {
+          "n_samples": 1
+        },
+        "sample_levy_stable": {
+          "n_samples": 1
+        },
+        "sample_studentized_range": {
+          "n_samples": 1
+        }
+      }
     }
   }
 }

@@ -4,6 +4,7 @@ from ._generated import API
 from .censored import CensoredLikelihoods
 from .fitting import BoundedFits, FitResult
 from .likelihood import Likelihoods
+from .sampling import Sampling
 from .random import RandomState
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -18,6 +19,7 @@ class Scifort(API):
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)
+        self.sampling = Sampling(self)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""
@@ -36,5 +38,6 @@ class Scifort(API):
         return GaussianKDE(self, dataset, bw_method=bw_method, weights=weights)
 
 
-__all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'Likelihoods', 'ArrayResult', 'RandomState', 'GaussianKDE',
+__all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'Likelihoods',
+           'Sampling', 'ArrayResult', 'RandomState', 'GaussianKDE',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

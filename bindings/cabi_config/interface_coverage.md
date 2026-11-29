@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 1069 |
+| exports | 1199 |
 | scalar | 88 |
 | bulk | 88 |
-| array_adapters | 903 |
+| array_adapters | 1033 |
 | elementwise | 88 |
-| python | 991 |
+| python | 1121 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1029,6 +1029,136 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_random_table | random_table_status_invalid_shape |  |  |  |  |  |
 | scifort_random_table | random_table_status_numerical_failure |  |  |  |  |  |
 | scifort_random_table | random_table_status_success |  |  |  |  |  |
+| scifort_sampling_bridge | sample_alpha |  |  | scifort_alpha_rvs_array_f64 |  | sampling_bridge.alpha |
+| scifort_sampling_bridge | sample_anglit |  |  | scifort_anglit_rvs_array_f64 |  | sampling_bridge.anglit |
+| scifort_sampling_bridge | sample_arcsine |  |  | scifort_arcsine_rvs_array_f64 |  | sampling_bridge.arcsine |
+| scifort_sampling_bridge | sample_argus |  |  | scifort_argus_rvs_array_f64 |  | sampling_bridge.argus |
+| scifort_sampling_bridge | sample_bernoulli |  |  | scifort_bernoulli_rvs_array_f64 |  | sampling_bridge.bernoulli |
+| scifort_sampling_bridge | sample_beta |  |  | scifort_beta_rvs_array_f64 |  | sampling_bridge.beta |
+| scifort_sampling_bridge | sample_betabinom |  |  | scifort_betabinom_rvs_array_f64 |  | sampling_bridge.betabinom |
+| scifort_sampling_bridge | sample_betanbinom |  |  | scifort_betanbinom_rvs_array_f64 |  | sampling_bridge.betanbinom |
+| scifort_sampling_bridge | sample_betaprime |  |  | scifort_betaprime_rvs_array_f64 |  | sampling_bridge.betaprime |
+| scifort_sampling_bridge | sample_binomial |  |  | scifort_binomial_rvs_array_f64 |  | sampling_bridge.binomial |
+| scifort_sampling_bridge | sample_boltzmann |  |  | scifort_boltzmann_rvs_array_f64 |  | sampling_bridge.boltzmann |
+| scifort_sampling_bridge | sample_bradford |  |  | scifort_bradford_rvs_array_f64 |  | sampling_bridge.bradford |
+| scifort_sampling_bridge | sample_burr |  |  | scifort_burr_rvs_array_f64 |  | sampling_bridge.burr |
+| scifort_sampling_bridge | sample_burr12 |  |  | scifort_burr12_rvs_array_f64 |  | sampling_bridge.burr12 |
+| scifort_sampling_bridge | sample_cauchy |  |  | scifort_cauchy_rvs_array_f64 |  | sampling_bridge.cauchy |
+| scifort_sampling_bridge | sample_chi |  |  | scifort_chi_rvs_array_f64 |  | sampling_bridge.chi |
+| scifort_sampling_bridge | sample_chi2 |  |  | scifort_chi2_rvs_array_f64 |  | sampling_bridge.chi2 |
+| scifort_sampling_bridge | sample_cosine |  |  | scifort_cosine_rvs_array_f64 |  | sampling_bridge.cosine |
+| scifort_sampling_bridge | sample_crystalball |  |  | scifort_crystalball_rvs_array_f64 |  | sampling_bridge.crystalball |
+| scifort_sampling_bridge | sample_dgamma |  |  | scifort_dgamma_rvs_array_f64 |  | sampling_bridge.dgamma |
+| scifort_sampling_bridge | sample_dlaplace |  |  | scifort_dlaplace_rvs_array_f64 |  | sampling_bridge.dlaplace |
+| scifort_sampling_bridge | sample_dpareto_lognorm |  |  | scifort_dpareto_lognorm_rvs_array_f64 |  | sampling_bridge.dpareto_lognorm |
+| scifort_sampling_bridge | sample_dweibull |  |  | scifort_dweibull_rvs_array_f64 |  | sampling_bridge.dweibull |
+| scifort_sampling_bridge | sample_erlang |  |  | scifort_erlang_rvs_array_f64 |  | sampling_bridge.erlang |
+| scifort_sampling_bridge | sample_exponential |  |  | scifort_exponential_rvs_array_f64 |  | sampling_bridge.exponential |
+| scifort_sampling_bridge | sample_exponnorm |  |  | scifort_exponnorm_rvs_array_f64 |  | sampling_bridge.exponnorm |
+| scifort_sampling_bridge | sample_exponpow |  |  | scifort_exponpow_rvs_array_f64 |  | sampling_bridge.exponpow |
+| scifort_sampling_bridge | sample_exponweib |  |  | scifort_exponweib_rvs_array_f64 |  | sampling_bridge.exponweib |
+| scifort_sampling_bridge | sample_f |  |  | scifort_f_rvs_array_f64 |  | sampling_bridge.f |
+| scifort_sampling_bridge | sample_fatiguelife |  |  | scifort_fatiguelife_rvs_array_f64 |  | sampling_bridge.fatiguelife |
+| scifort_sampling_bridge | sample_fisk |  |  | scifort_fisk_rvs_array_f64 |  | sampling_bridge.fisk |
+| scifort_sampling_bridge | sample_foldcauchy |  |  | scifort_foldcauchy_rvs_array_f64 |  | sampling_bridge.foldcauchy |
+| scifort_sampling_bridge | sample_foldnorm |  |  | scifort_foldnorm_rvs_array_f64 |  | sampling_bridge.foldnorm |
+| scifort_sampling_bridge | sample_gamma |  |  | scifort_gamma_rvs_array_f64 |  | sampling_bridge.gamma |
+| scifort_sampling_bridge | sample_gausshyper |  |  | scifort_gausshyper_rvs_array_f64 |  | sampling_bridge.gausshyper |
+| scifort_sampling_bridge | sample_genexpon |  |  | scifort_genexpon_rvs_array_f64 |  | sampling_bridge.genexpon |
+| scifort_sampling_bridge | sample_genextreme |  |  | scifort_genextreme_rvs_array_f64 |  | sampling_bridge.genextreme |
+| scifort_sampling_bridge | sample_gengamma |  |  | scifort_gengamma_rvs_array_f64 |  | sampling_bridge.gengamma |
+| scifort_sampling_bridge | sample_genhalflogistic |  |  | scifort_genhalflogistic_rvs_array_f64 |  | sampling_bridge.genhalflogistic |
+| scifort_sampling_bridge | sample_genhyperbolic |  |  | scifort_genhyperbolic_rvs_array_f64 |  | sampling_bridge.genhyperbolic |
+| scifort_sampling_bridge | sample_geninvgauss |  |  | scifort_geninvgauss_rvs_array_f64 |  | sampling_bridge.geninvgauss |
+| scifort_sampling_bridge | sample_genlogistic |  |  | scifort_genlogistic_rvs_array_f64 |  | sampling_bridge.genlogistic |
+| scifort_sampling_bridge | sample_gennorm |  |  | scifort_gennorm_rvs_array_f64 |  | sampling_bridge.gennorm |
+| scifort_sampling_bridge | sample_genpareto |  |  | scifort_genpareto_rvs_array_f64 |  | sampling_bridge.genpareto |
+| scifort_sampling_bridge | sample_geometric |  |  | scifort_geometric_rvs_array_f64 |  | sampling_bridge.geometric |
+| scifort_sampling_bridge | sample_gibrat |  |  | scifort_gibrat_rvs_array_f64 |  | sampling_bridge.gibrat |
+| scifort_sampling_bridge | sample_gompertz |  |  | scifort_gompertz_rvs_array_f64 |  | sampling_bridge.gompertz |
+| scifort_sampling_bridge | sample_gumbel_l |  |  | scifort_gumbel_l_rvs_array_f64 |  | sampling_bridge.gumbel_l |
+| scifort_sampling_bridge | sample_gumbel_r |  |  | scifort_gumbel_r_rvs_array_f64 |  | sampling_bridge.gumbel_r |
+| scifort_sampling_bridge | sample_halfcauchy |  |  | scifort_halfcauchy_rvs_array_f64 |  | sampling_bridge.halfcauchy |
+| scifort_sampling_bridge | sample_halfgennorm |  |  | scifort_halfgennorm_rvs_array_f64 |  | sampling_bridge.halfgennorm |
+| scifort_sampling_bridge | sample_halflogistic |  |  | scifort_halflogistic_rvs_array_f64 |  | sampling_bridge.halflogistic |
+| scifort_sampling_bridge | sample_halfnorm |  |  | scifort_halfnorm_rvs_array_f64 |  | sampling_bridge.halfnorm |
+| scifort_sampling_bridge | sample_hypergeom |  |  | scifort_hypergeom_rvs_array_f64 |  | sampling_bridge.hypergeom |
+| scifort_sampling_bridge | sample_hypsecant |  |  | scifort_hypsecant_rvs_array_f64 |  | sampling_bridge.hypsecant |
+| scifort_sampling_bridge | sample_invgamma |  |  | scifort_invgamma_rvs_array_f64 |  | sampling_bridge.invgamma |
+| scifort_sampling_bridge | sample_invgauss |  |  | scifort_invgauss_rvs_array_f64 |  | sampling_bridge.invgauss |
+| scifort_sampling_bridge | sample_invweibull |  |  | scifort_invweibull_rvs_array_f64 |  | sampling_bridge.invweibull |
+| scifort_sampling_bridge | sample_irwinhall |  |  | scifort_irwinhall_rvs_array_f64 |  | sampling_bridge.irwinhall |
+| scifort_sampling_bridge | sample_jf_skew_t |  |  | scifort_jf_skew_t_rvs_array_f64 |  | sampling_bridge.jf_skew_t |
+| scifort_sampling_bridge | sample_johnsonsb |  |  | scifort_johnsonsb_rvs_array_f64 |  | sampling_bridge.johnsonsb |
+| scifort_sampling_bridge | sample_johnsonsu |  |  | scifort_johnsonsu_rvs_array_f64 |  | sampling_bridge.johnsonsu |
+| scifort_sampling_bridge | sample_kappa3 |  |  | scifort_kappa3_rvs_array_f64 |  | sampling_bridge.kappa3 |
+| scifort_sampling_bridge | sample_kappa4 |  |  | scifort_kappa4_rvs_array_f64 |  | sampling_bridge.kappa4 |
+| scifort_sampling_bridge | sample_ksone |  |  | scifort_ksone_rvs_array_f64 |  | sampling_bridge.ksone |
+| scifort_sampling_bridge | sample_kstwo |  |  | scifort_kstwo_rvs_array_f64 |  | sampling_bridge.kstwo |
+| scifort_sampling_bridge | sample_kstwobign |  |  | scifort_kstwobign_rvs_array_f64 |  | sampling_bridge.kstwobign |
+| scifort_sampling_bridge | sample_landau |  |  | scifort_landau_rvs_array_f64 |  | sampling_bridge.landau |
+| scifort_sampling_bridge | sample_laplace |  |  | scifort_laplace_rvs_array_f64 |  | sampling_bridge.laplace |
+| scifort_sampling_bridge | sample_laplace_asymmetric |  |  | scifort_laplace_asymmetric_rvs_array_f64 |  | sampling_bridge.laplace_asymmetric |
+| scifort_sampling_bridge | sample_levy |  |  | scifort_levy_rvs_array_f64 |  | sampling_bridge.levy |
+| scifort_sampling_bridge | sample_levy_l |  |  | scifort_levy_l_rvs_array_f64 |  | sampling_bridge.levy_l |
+| scifort_sampling_bridge | sample_levy_stable |  |  | scifort_levy_stable_rvs_array_f64 |  | sampling_bridge.levy_stable |
+| scifort_sampling_bridge | sample_loggamma |  |  | scifort_loggamma_rvs_array_f64 |  | sampling_bridge.loggamma |
+| scifort_sampling_bridge | sample_logistic |  |  | scifort_logistic_rvs_array_f64 |  | sampling_bridge.logistic |
+| scifort_sampling_bridge | sample_loglaplace |  |  | scifort_loglaplace_rvs_array_f64 |  | sampling_bridge.loglaplace |
+| scifort_sampling_bridge | sample_lognormal |  |  | scifort_lognormal_rvs_array_f64 |  | sampling_bridge.lognormal |
+| scifort_sampling_bridge | sample_logser |  |  | scifort_logser_rvs_array_f64 |  | sampling_bridge.logser |
+| scifort_sampling_bridge | sample_loguniform |  |  | scifort_loguniform_rvs_array_f64 |  | sampling_bridge.loguniform |
+| scifort_sampling_bridge | sample_lomax |  |  | scifort_lomax_rvs_array_f64 |  | sampling_bridge.lomax |
+| scifort_sampling_bridge | sample_maxwell |  |  | scifort_maxwell_rvs_array_f64 |  | sampling_bridge.maxwell |
+| scifort_sampling_bridge | sample_mielke |  |  | scifort_mielke_rvs_array_f64 |  | sampling_bridge.mielke |
+| scifort_sampling_bridge | sample_moyal |  |  | scifort_moyal_rvs_array_f64 |  | sampling_bridge.moyal |
+| scifort_sampling_bridge | sample_nakagami |  |  | scifort_nakagami_rvs_array_f64 |  | sampling_bridge.nakagami |
+| scifort_sampling_bridge | sample_ncf |  |  | scifort_ncf_rvs_array_f64 |  | sampling_bridge.ncf |
+| scifort_sampling_bridge | sample_nchypergeom_fisher |  |  | scifort_nchypergeom_fisher_rvs_array_f64 |  | sampling_bridge.nchypergeom_fisher |
+| scifort_sampling_bridge | sample_nchypergeom_wallenius |  |  | scifort_nchypergeom_wallenius_rvs_array_f64 |  | sampling_bridge.nchypergeom_wallenius |
+| scifort_sampling_bridge | sample_nct |  |  | scifort_nct_rvs_array_f64 |  | sampling_bridge.nct |
+| scifort_sampling_bridge | sample_ncx2 |  |  | scifort_ncx2_rvs_array_f64 |  | sampling_bridge.ncx2 |
+| scifort_sampling_bridge | sample_negative_binomial |  |  | scifort_negative_binomial_rvs_array_f64 |  | sampling_bridge.negative_binomial |
+| scifort_sampling_bridge | sample_nhypergeom |  |  | scifort_nhypergeom_rvs_array_f64 |  | sampling_bridge.nhypergeom |
+| scifort_sampling_bridge | sample_normal |  |  | scifort_normal_rvs_array_f64 |  | sampling_bridge.normal |
+| scifort_sampling_bridge | sample_norminvgauss |  |  | scifort_norminvgauss_rvs_array_f64 |  | sampling_bridge.norminvgauss |
+| scifort_sampling_bridge | sample_pareto |  |  | scifort_pareto_rvs_array_f64 |  | sampling_bridge.pareto |
+| scifort_sampling_bridge | sample_pearson3 |  |  | scifort_pearson3_rvs_array_f64 |  | sampling_bridge.pearson3 |
+| scifort_sampling_bridge | sample_planck |  |  | scifort_planck_rvs_array_f64 |  | sampling_bridge.planck |
+| scifort_sampling_bridge | sample_poisson |  |  | scifort_poisson_rvs_array_f64 |  | sampling_bridge.poisson |
+| scifort_sampling_bridge | sample_poisson_binom |  |  | scifort_poisson_binom_rvs_array_f64 |  | sampling_bridge.poisson_binom |
+| scifort_sampling_bridge | sample_powerlaw |  |  | scifort_powerlaw_rvs_array_f64 |  | sampling_bridge.powerlaw |
+| scifort_sampling_bridge | sample_powerlognorm |  |  | scifort_powerlognorm_rvs_array_f64 |  | sampling_bridge.powerlognorm |
+| scifort_sampling_bridge | sample_powernorm |  |  | scifort_powernorm_rvs_array_f64 |  | sampling_bridge.powernorm |
+| scifort_sampling_bridge | sample_randint |  |  | scifort_randint_rvs_array_f64 |  | sampling_bridge.randint |
+| scifort_sampling_bridge | sample_rayleigh |  |  | scifort_rayleigh_rvs_array_f64 |  | sampling_bridge.rayleigh |
+| scifort_sampling_bridge | sample_rdist |  |  | scifort_rdist_rvs_array_f64 |  | sampling_bridge.rdist |
+| scifort_sampling_bridge | sample_recipinvgauss |  |  | scifort_recipinvgauss_rvs_array_f64 |  | sampling_bridge.recipinvgauss |
+| scifort_sampling_bridge | sample_rel_breitwigner |  |  | scifort_rel_breitwigner_rvs_array_f64 |  | sampling_bridge.rel_breitwigner |
+| scifort_sampling_bridge | sample_rice |  |  | scifort_rice_rvs_array_f64 |  | sampling_bridge.rice |
+| scifort_sampling_bridge | sample_semicircular |  |  | scifort_semicircular_rvs_array_f64 |  | sampling_bridge.semicircular |
+| scifort_sampling_bridge | sample_skellam |  |  | scifort_skellam_rvs_array_f64 |  | sampling_bridge.skellam |
+| scifort_sampling_bridge | sample_skewcauchy |  |  | scifort_skewcauchy_rvs_array_f64 |  | sampling_bridge.skewcauchy |
+| scifort_sampling_bridge | sample_skewnorm |  |  | scifort_skewnorm_rvs_array_f64 |  | sampling_bridge.skewnorm |
+| scifort_sampling_bridge | sample_studentized_range |  |  | scifort_studentized_range_rvs_array_f64 |  | sampling_bridge.studentized_range |
+| scifort_sampling_bridge | sample_t |  |  | scifort_t_rvs_array_f64 |  | sampling_bridge.t |
+| scifort_sampling_bridge | sample_trapezoid |  |  | scifort_trapezoid_rvs_array_f64 |  | sampling_bridge.trapezoid |
+| scifort_sampling_bridge | sample_triang |  |  | scifort_triang_rvs_array_f64 |  | sampling_bridge.triang |
+| scifort_sampling_bridge | sample_truncexpon |  |  | scifort_truncexpon_rvs_array_f64 |  | sampling_bridge.truncexpon |
+| scifort_sampling_bridge | sample_truncnorm |  |  | scifort_truncnorm_rvs_array_f64 |  | sampling_bridge.truncnorm |
+| scifort_sampling_bridge | sample_truncpareto |  |  | scifort_truncpareto_rvs_array_f64 |  | sampling_bridge.truncpareto |
+| scifort_sampling_bridge | sample_truncweibull_min |  |  | scifort_truncweibull_min_rvs_array_f64 |  | sampling_bridge.truncweibull_min |
+| scifort_sampling_bridge | sample_tukeylambda |  |  | scifort_tukeylambda_rvs_array_f64 |  | sampling_bridge.tukeylambda |
+| scifort_sampling_bridge | sample_uniform |  |  | scifort_uniform_rvs_array_f64 |  | sampling_bridge.uniform |
+| scifort_sampling_bridge | sample_vonmises |  |  | scifort_vonmises_rvs_array_f64 |  | sampling_bridge.vonmises |
+| scifort_sampling_bridge | sample_vonmises_line |  |  | scifort_vonmises_line_rvs_array_f64 |  | sampling_bridge.vonmises_line |
+| scifort_sampling_bridge | sample_wald |  |  | scifort_wald_rvs_array_f64 |  | sampling_bridge.wald |
+| scifort_sampling_bridge | sample_weibull |  |  | scifort_weibull_rvs_array_f64 |  | sampling_bridge.weibull |
+| scifort_sampling_bridge | sample_weibull_max |  |  | scifort_weibull_max_rvs_array_f64 |  | sampling_bridge.weibull_max |
+| scifort_sampling_bridge | sample_wrapcauchy |  |  | scifort_wrapcauchy_rvs_array_f64 |  | sampling_bridge.wrapcauchy |
+| scifort_sampling_bridge | sample_yulesimon |  |  | scifort_yulesimon_rvs_array_f64 |  | sampling_bridge.yulesimon |
+| scifort_sampling_bridge | sample_zipf |  |  | scifort_zipf_rvs_array_f64 |  | sampling_bridge.zipf |
+| scifort_sampling_bridge | sample_zipfian |  |  | scifort_zipfian_rvs_array_f64 |  | sampling_bridge.zipfian |
 | scifort_special_ortho_group | special_ortho_group_rvs |  |  | scifort_special_ortho_group_rvs_f64 |  | special_ortho_group.rvs |
 | scifort_special_ortho_group | special_ortho_group_rvs_array |  |  | scifort_special_ortho_group_rvs_array_f64 |  | special_ortho_group.rvs_array |
 | scifort_special_ortho_group | special_ortho_group_status_invalid_shape |  |  |  |  |  |

@@ -361,8 +361,10 @@ contains
     end function normal_rvs
 
     subroutine normal_rvs_array(state, samples, loc, scale)
+        !! Draw independent normal variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -403,8 +405,10 @@ contains
     end function uniform_rvs
 
     subroutine uniform_rvs_array(state, samples, loc, scale)
+        !! Draw independent uniform variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -445,8 +449,10 @@ contains
     end function exponential_rvs
 
     subroutine exponential_rvs_array(state, samples, loc, scale)
+        !! Draw independent exponential variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -487,8 +493,10 @@ contains
     end function laplace_rvs
 
     subroutine laplace_rvs_array(state, samples, loc, scale)
+        !! Draw independent laplace variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -529,8 +537,10 @@ contains
     end function logistic_rvs
 
     subroutine logistic_rvs_array(state, samples, loc, scale)
+        !! Draw independent logistic variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -571,8 +581,10 @@ contains
     end function cauchy_rvs
 
     subroutine cauchy_rvs_array(state, samples, loc, scale)
+        !! Draw independent cauchy variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -613,8 +625,10 @@ contains
     end function rayleigh_rvs
 
     subroutine rayleigh_rvs_array(state, samples, loc, scale)
+        !! Draw independent rayleigh variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -656,8 +670,10 @@ contains
     end function gamma_rvs
 
     subroutine gamma_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent gamma variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive shape parameter
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -700,8 +716,10 @@ contains
     end function chi2_rvs
 
     subroutine chi2_rvs_array(state, samples, df, loc, scale)
+        !! Draw independent chi2 variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: df !! degrees of freedom
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -744,8 +762,10 @@ contains
     end function t_rvs
 
     subroutine t_rvs_array(state, samples, df, loc, scale)
+        !! Draw independent t variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: df !! degrees of freedom
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -788,8 +808,10 @@ contains
     end function lognormal_rvs
 
     subroutine lognormal_rvs_array(state, samples, s, loc, scale)
+        !! Draw independent lognormal variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: s !! positive lognormal shape
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -832,8 +854,10 @@ contains
     end function weibull_rvs
 
     subroutine weibull_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent weibull variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive Weibull shape
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -876,8 +900,10 @@ contains
     end function pareto_rvs
 
     subroutine pareto_rvs_array(state, samples, b, loc, scale)
+        !! Draw independent pareto variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: b !! positive second shape parameter
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -921,8 +947,10 @@ contains
     end function beta_rvs
 
     subroutine beta_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent beta variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive shape parameter
         real(dp), intent(in) :: b !! positive second shape parameter
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
@@ -967,8 +995,10 @@ contains
     end function f_rvs
 
     subroutine f_rvs_array(state, samples, dfn, dfd, loc, scale)
+        !! Draw independent f variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: dfn !! numerator degrees of freedom
         real(dp), intent(in) :: dfd !! denominator degrees of freedom
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
@@ -1011,8 +1041,10 @@ contains
     end function gumbel_r_rvs
 
     subroutine gumbel_r_rvs_array(state, samples, loc, scale)
+        !! Draw independent gumbel_r variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1052,8 +1084,10 @@ contains
     end function gumbel_l_rvs
 
     subroutine gumbel_l_rvs_array(state, samples, loc, scale)
+        !! Draw independent gumbel_l variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1094,8 +1128,10 @@ contains
     end function powerlaw_rvs
 
     subroutine powerlaw_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent powerlaw variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! finite positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -1137,8 +1173,10 @@ contains
     end function triang_rvs
 
     subroutine triang_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent triang variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! standardized mode in [0, 1]
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -1180,8 +1218,10 @@ contains
     end function genpareto_rvs
 
     subroutine genpareto_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent genpareto variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! finite shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1222,8 +1262,10 @@ contains
     end function arcsine_rvs
 
     subroutine arcsine_rvs_array(state, samples, loc, scale)
+        !! Draw independent arcsine variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
 
@@ -1263,8 +1305,10 @@ contains
     end function halfnorm_rvs
 
     subroutine halfnorm_rvs_array(state, samples, loc, scale)
+        !! Draw independent halfnorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1304,8 +1348,10 @@ contains
     end function halfcauchy_rvs
 
     subroutine halfcauchy_rvs_array(state, samples, loc, scale)
+        !! Draw independent halfcauchy variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1346,8 +1392,10 @@ contains
     end function lomax_rvs
 
     subroutine lomax_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent lomax variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1389,8 +1437,10 @@ contains
     end function chi_rvs
 
     subroutine chi_rvs_array(state, samples, df, loc, scale)
+        !! Draw independent chi variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: df !! degrees of freedom, finite and > 0
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1431,8 +1481,10 @@ contains
     end function maxwell_rvs
 
     subroutine maxwell_rvs_array(state, samples, loc, scale)
+        !! Draw independent maxwell variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1472,8 +1524,10 @@ contains
     end function cosine_rvs
 
     subroutine cosine_rvs_array(state, samples, loc, scale)
+        !! Draw independent cosine variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1513,8 +1567,10 @@ contains
     end function semicircular_rvs
 
     subroutine semicircular_rvs_array(state, samples, loc, scale)
+        !! Draw independent semicircular variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1554,8 +1610,10 @@ contains
     end function anglit_rvs
 
     subroutine anglit_rvs_array(state, samples, loc, scale)
+        !! Draw independent anglit variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1595,8 +1653,10 @@ contains
     end function moyal_rvs
 
     subroutine moyal_rvs_array(state, samples, loc, scale)
+        !! Draw independent moyal variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1635,8 +1695,10 @@ contains
     end function bernoulli_rvs
 
     subroutine bernoulli_rvs_array(state, samples, p, loc)
+        !! Draw independent bernoulli variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: p !! success probability
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
 
@@ -1675,8 +1737,10 @@ contains
     end function poisson_rvs
 
     subroutine poisson_rvs_array(state, samples, mu, loc)
+        !! Draw independent poisson variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: mu !! Poisson mean
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
 
@@ -1715,8 +1779,10 @@ contains
     end function geometric_rvs
 
     subroutine geometric_rvs_array(state, samples, p, loc)
+        !! Draw independent geometric variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: p !! success probability
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
 
@@ -1756,8 +1822,10 @@ contains
     end function binomial_rvs
 
     subroutine binomial_rvs_array(state, samples, n, p, loc)
+        !! Draw independent binomial variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: n !! trial count or success shape
         real(dp), intent(in) :: p !! success probability
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
@@ -1798,8 +1866,10 @@ contains
     end function negative_binomial_rvs
 
     subroutine negative_binomial_rvs_array(state, samples, n, p, loc)
+        !! Draw independent negative_binomial variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: n !! trial count or success shape
         real(dp), intent(in) :: p !! success probability
         real(dp), intent(in), optional :: loc !! location or support shift (default 0)
@@ -1840,8 +1910,10 @@ contains
     end function hypsecant_rvs
 
     subroutine hypsecant_rvs_array(state, samples, loc, scale)
+        !! Draw independent hypsecant variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1881,8 +1953,10 @@ contains
     end function halflogistic_rvs
 
     subroutine halflogistic_rvs_array(state, samples, loc, scale)
+        !! Draw independent halflogistic variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -1923,8 +1997,10 @@ contains
     end function invgamma_rvs
 
     subroutine invgamma_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent invgamma variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive inverse-gamma shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -1966,8 +2042,10 @@ contains
     end function invgauss_rvs
 
     subroutine invgauss_rvs_array(state, samples, mu_shape, loc, scale)
+        !! Draw independent invgauss variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: mu_shape !! positive inverse-Gaussian shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2008,8 +2086,10 @@ contains
     end function levy_rvs
 
     subroutine levy_rvs_array(state, samples, loc, scale)
+        !! Draw independent levy variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
 
@@ -2050,8 +2130,10 @@ contains
     end function loglaplace_rvs
 
     subroutine loglaplace_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent loglaplace variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive log-Laplace shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2094,8 +2176,10 @@ contains
     end function bradford_rvs
 
     subroutine bradford_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent bradford variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive Bradford shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive support width (default 1)
@@ -2137,8 +2221,10 @@ contains
     end function truncexpon_rvs
 
     subroutine truncexpon_rvs_array(state, samples, b, loc, scale)
+        !! Draw independent truncexpon variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: b !! positive standardized upper endpoint
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2180,8 +2266,10 @@ contains
     end function fisk_rvs
 
     subroutine fisk_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent fisk variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive Fisk shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2223,8 +2311,10 @@ contains
     end function dweibull_rvs
 
     subroutine dweibull_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent dweibull variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive double-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2264,8 +2354,10 @@ contains
     end function alpha_rvs
 
     subroutine alpha_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent alpha variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive alpha shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2303,8 +2395,10 @@ contains
     end function fatiguelife_rvs
 
     subroutine fatiguelife_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent fatiguelife variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive fatigue-life shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2342,8 +2436,10 @@ contains
     end function genlogistic_rvs
 
     subroutine genlogistic_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent genlogistic variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive generalized-logistic shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2381,8 +2477,10 @@ contains
     end function gennorm_rvs
 
     subroutine gennorm_rvs_array(state, samples, beta, loc, scale)
+        !! Draw independent gennorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: beta !! positive generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2420,8 +2518,10 @@ contains
     end function nakagami_rvs
 
     subroutine nakagami_rvs_array(state, samples, nu, loc, scale)
+        !! Draw independent nakagami variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: nu !! positive Nakagami shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2459,8 +2559,10 @@ contains
     end function powernorm_rvs
 
     subroutine powernorm_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent powernorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive power-normal shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2498,8 +2600,10 @@ contains
     end function loggamma_rvs
 
     subroutine loggamma_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent loggamma variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive log-gamma shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2536,8 +2640,10 @@ contains
     end function wald_rvs
 
     subroutine wald_rvs_array(state, samples, loc, scale)
+        !! Draw independent wald variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         integer :: i
@@ -2573,8 +2679,10 @@ contains
     end function gompertz_rvs
 
     subroutine gompertz_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent gompertz variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive Gompertz shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2608,8 +2716,10 @@ contains
     end function invweibull_rvs
 
     subroutine invweibull_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent invweibull variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive inverse-Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2644,8 +2754,10 @@ contains
     end function betaprime_rvs
 
     subroutine betaprime_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent betaprime variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive first beta-prime shape parameter
         real(dp), intent(in) :: b !! positive second beta-prime shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2681,8 +2793,10 @@ contains
     end function burr12_rvs
 
     subroutine burr12_rvs_array(state, samples, c, d, loc, scale)
+        !! Draw independent burr12 variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive first Burr-XII shape parameter
         real(dp), intent(in) :: d !! positive second Burr-XII shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2717,8 +2831,10 @@ contains
     end function genhalflogistic_rvs
 
     subroutine genhalflogistic_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent genhalflogistic variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive generalized half-logistic shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2751,8 +2867,10 @@ contains
     end function exponpow_rvs
 
     subroutine exponpow_rvs_array(state, samples, b, loc, scale)
+        !! Draw independent exponpow variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: b !! positive exponential-power shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2786,8 +2904,10 @@ contains
     end function exponweib_rvs
 
     subroutine exponweib_rvs_array(state, samples, a, c, loc, scale)
+        !! Draw independent exponweib variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive exponentiation shape parameter
         real(dp), intent(in) :: c !! positive Weibull shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2822,8 +2942,10 @@ contains
     end function powerlognorm_rvs
 
     subroutine powerlognorm_rvs_array(state, samples, c, s, loc, scale)
+        !! Draw independent powerlognorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive power shape parameter
         real(dp), intent(in) :: s !! positive lognormal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -2856,8 +2978,10 @@ contains
     end function levy_l_rvs
 
     subroutine levy_l_rvs_array(state, samples, loc, scale)
+        !! Draw independent levy_l variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         integer :: i
@@ -2889,8 +3013,10 @@ contains
     end function weibull_max_rvs
 
     subroutine weibull_max_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent weibull_max variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive Weibull-maximum shape parameter
         real(dp), intent(in), optional :: loc !! upper support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2923,8 +3049,10 @@ contains
     end function rdist_rvs
 
     subroutine rdist_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent rdist variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive R-distribution shape parameter
         real(dp), intent(in), optional :: loc !! center of support (default 0)
         real(dp), intent(in), optional :: scale !! positive half-width (default 1)
@@ -2957,8 +3085,10 @@ contains
     end function skewcauchy_rvs
 
     subroutine skewcauchy_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent skewcauchy variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! skewness parameter strictly between -1 and 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -2992,8 +3122,10 @@ contains
     end function dgamma_rvs
 
     subroutine dgamma_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent dgamma variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive finite shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3026,8 +3158,10 @@ contains
     end function laplace_asymmetric_rvs
 
     subroutine laplace_asymmetric_rvs_array(state, samples, kappa, loc, scale)
+        !! Draw independent laplace_asymmetric variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: kappa !! positive finite asymmetry parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3061,8 +3195,10 @@ contains
     end function truncnorm_rvs
 
     subroutine truncnorm_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent truncnorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! finite standardized lower truncation point
         real(dp), intent(in) :: b !! finite standardized upper truncation point greater than a
         real(dp), intent(in), optional :: loc !! parent-normal location (default 0)
@@ -3097,8 +3233,10 @@ contains
     end function loguniform_rvs
 
     subroutine loguniform_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent loguniform variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive finite standardized lower endpoint
         real(dp), intent(in) :: b !! finite standardized upper endpoint greater than a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3133,8 +3271,10 @@ contains
     end function foldnorm_rvs
 
     subroutine foldnorm_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent foldnorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3167,8 +3307,10 @@ contains
     end function foldcauchy_rvs
 
     subroutine foldcauchy_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent foldcauchy variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! nonnegative finite folding offset
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3201,8 +3343,10 @@ contains
     end function recipinvgauss_rvs
 
     subroutine recipinvgauss_rvs_array(state, samples, mu_shape, loc, scale)
+        !! Draw independent recipinvgauss variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: mu_shape !! positive reciprocal inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3236,8 +3380,10 @@ contains
     end function truncpareto_rvs
 
     subroutine truncpareto_rvs_array(state, samples, b, c, loc, scale)
+        !! Draw independent truncpareto variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: b !! finite nonzero Pareto exponent
         real(dp), intent(in) :: c !! standardized upper endpoint greater than one
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3272,8 +3418,10 @@ contains
     end function exponnorm_rvs
 
     subroutine exponnorm_rvs_array(state, samples, k, loc, scale)
+        !! Draw independent exponnorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: k !! positive exponential-to-normal scale ratio
         real(dp), intent(in), optional :: loc !! normal-component location (default 0)
         real(dp), intent(in), optional :: scale !! normal-component scale (default 1)
@@ -3307,8 +3455,10 @@ contains
     end function johnsonsb_rvs
 
     subroutine johnsonsb_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent johnsonsb variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! finite first Johnson SB shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SB shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -3343,8 +3493,10 @@ contains
     end function johnsonsu_rvs
 
     subroutine johnsonsu_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent johnsonsu variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! finite first Johnson SU shape parameter
         real(dp), intent(in) :: b !! positive second Johnson SU shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3379,8 +3531,10 @@ contains
     end function trapezoid_rvs
 
     subroutine trapezoid_rvs_array(state, samples, c, d, loc, scale)
+        !! Draw independent trapezoid variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! standardized left plateau edge in [0,1]
         real(dp), intent(in) :: d !! standardized right plateau edge in [c,1]
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -3416,8 +3570,10 @@ contains
     end function burr_rvs
 
     subroutine burr_rvs_array(state, samples, c, d, loc, scale)
+        !! Draw independent burr variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive finite first Burr shape parameter
         real(dp), intent(in) :: d !! positive finite second Burr shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -3453,8 +3609,10 @@ contains
     end function mielke_rvs
 
     subroutine mielke_rvs_array(state, samples, k, s, loc, scale)
+        !! Draw independent mielke variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: k !! positive finite beta-kappa first shape parameter
         real(dp), intent(in) :: s !! positive finite beta-kappa second shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -3488,8 +3646,10 @@ contains
     end function gibrat_rvs
 
     subroutine gibrat_rvs_array(state, samples, loc, scale)
+        !! Draw independent gibrat variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         integer :: i
@@ -3522,8 +3682,10 @@ contains
     end function wrapcauchy_rvs
 
     subroutine wrapcauchy_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent wrapcauchy variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! wrapped-Cauchy concentration parameter in (0,1)
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -3557,8 +3719,10 @@ contains
     end function genextreme_rvs
 
     subroutine genextreme_rvs_array(state, samples, c, loc, scale)
+        !! Draw independent genextreme variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! finite generalized-extreme-value shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3592,8 +3756,10 @@ contains
     end function kappa3_rvs
 
     subroutine kappa3_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent kappa3 variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive finite kappa-3 shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3628,8 +3794,10 @@ contains
     end function kappa4_rvs
 
     subroutine kappa4_rvs_array(state, samples, h, k, loc, scale)
+        !! Draw independent kappa4 variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: h !! finite first kappa-4 shape parameter
         real(dp), intent(in) :: k !! finite second kappa-4 shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3666,8 +3834,10 @@ contains
     end function truncweibull_min_rvs
 
     subroutine truncweibull_min_rvs_array(state, samples, c, a, b, loc, scale)
+        !! Draw independent truncweibull_min variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: c !! positive finite Weibull shape parameter
         real(dp), intent(in) :: a !! standardized lower truncation point, >= 0
         real(dp), intent(in) :: b !! standardized upper truncation point, > a
@@ -3705,8 +3875,10 @@ contains
     end function gengamma_rvs
 
     subroutine gengamma_rvs_array(state, samples, a, c, loc, scale)
+        !! Draw independent gengamma variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive finite gamma-shape parameter
         real(dp), intent(in) :: c !! finite nonzero power parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -3741,8 +3913,10 @@ contains
     end function halfgennorm_rvs
 
     subroutine halfgennorm_rvs_array(state, samples, beta, loc, scale)
+        !! Draw independent halfgennorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: beta !! positive finite generalized-normal shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3776,8 +3950,10 @@ contains
     end function argus_rvs
 
     subroutine argus_rvs_array(state, samples, chi, loc, scale)
+        !! Draw independent argus variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: chi !! positive finite ARGUS shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! support width, > 0 (default 1)
@@ -3811,8 +3987,10 @@ contains
     end function erlang_rvs
 
     subroutine erlang_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent erlang variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive shape; conventionally integer-valued
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3848,8 +4026,10 @@ contains
     end function crystalball_rvs
 
     subroutine crystalball_rvs_array(state, samples, beta, m, loc, scale)
+        !! Draw independent crystalball variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: beta !! positive tail-transition magnitude
         real(dp), intent(in) :: m !! power-law exponent, > 1
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3885,8 +4065,10 @@ contains
     end function jf_skew_t_rvs
 
     subroutine jf_skew_t_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent jf_skew_t variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive left-shape parameter
         real(dp), intent(in) :: b !! positive right-shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -3921,8 +4103,10 @@ contains
     end function pearson3_rvs
 
     subroutine pearson3_rvs_array(state, samples, skew, loc, scale)
+        !! Draw independent pearson3 variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: skew !! finite Pearson III skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3956,8 +4140,10 @@ contains
     end function rel_breitwigner_rvs
 
     subroutine rel_breitwigner_rvs_array(state, samples, rho, loc, scale)
+        !! Draw independent rel_breitwigner variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: rho !! positive resonance-to-width ratio
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -3994,8 +4180,10 @@ contains
     end function genexpon_rvs
 
     subroutine genexpon_rvs_array(state, samples, a, b, c, loc, scale)
+        !! Draw independent genexpon variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive first rate parameter
         real(dp), intent(in) :: b !! positive second rate parameter
         real(dp), intent(in) :: c !! positive decay parameter
@@ -4031,8 +4219,10 @@ contains
     end function skewnorm_rvs
 
     subroutine skewnorm_rvs_array(state, samples, a, loc, scale)
+        !! Draw independent skewnorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! finite skewness parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -4066,8 +4256,10 @@ contains
     end function tukeylambda_rvs
 
     subroutine tukeylambda_rvs_array(state, samples, lam, loc, scale)
+        !! Draw independent tukeylambda variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: lam !! finite Tukey lambda shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -4101,8 +4293,10 @@ contains
     end function rice_rvs
 
     subroutine rice_rvs_array(state, samples, b, loc, scale)
+        !! Draw independent rice variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: b !! nonnegative finite Rice shape parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -4140,8 +4334,10 @@ contains
     end function dpareto_lognorm_rvs
 
     subroutine dpareto_lognorm_rvs_array(state, samples, u, s, a, b, loc, scale)
+        !! Draw independent dpareto_lognorm variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: u !! finite lognormal location shape parameter
         real(dp), intent(in) :: s !! positive lognormal scale shape parameter
         real(dp), intent(in) :: a !! positive upper-Pareto shape parameter
@@ -4178,8 +4374,10 @@ contains
     end function vonmises_rvs
 
     subroutine vonmises_rvs_array(state, samples, kappa, loc, scale)
+        !! Draw independent vonmises variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! circular location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -4213,8 +4411,10 @@ contains
     end function vonmises_line_rvs
 
     subroutine vonmises_line_rvs_array(state, samples, kappa, loc, scale)
+        !! Draw independent vonmises_line variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: kappa !! nonnegative concentration parameter
         real(dp), intent(in), optional :: loc !! support center (default 0)
         real(dp), intent(in), optional :: scale !! positive angular scale (default 1)
@@ -4247,8 +4447,10 @@ contains
     end function kstwobign_rvs
 
     subroutine kstwobign_rvs_array(state, samples, loc, scale)
+        !! Draw independent kstwobign variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         integer :: i
@@ -4281,8 +4483,10 @@ contains
     end function irwinhall_rvs
 
     subroutine irwinhall_rvs_array(state, samples, n, loc, scale)
+        !! Draw independent irwinhall variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: n !! positive integer number of summed uniforms
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -4316,8 +4520,10 @@ contains
     end function ksone_rvs
 
     subroutine ksone_rvs_array(state, samples, n, loc, scale)
+        !! Draw independent ksone variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: n !! positive integer sample-size shape parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
@@ -4351,8 +4557,10 @@ contains
     end function kstwo_rvs
 
     subroutine kstwo_rvs_array(state, samples, n, loc, scale)
+        !! Draw independent kstwo variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced per generated sample
-        real(dp), intent(out) :: samples(:) !! generated finite-sample two-sided KS observations
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated finite-sample two-sided KS observations
         real(dp), intent(in) :: n !! positive integer sample size
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
         real(dp), intent(in), optional :: scale !! positive support scale (default 1)
@@ -4388,8 +4596,10 @@ contains
     end function ncx2_rvs
 
     subroutine ncx2_rvs_array(state, samples, df, nc, loc, scale)
+        !! Draw independent ncx2 variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: df !! positive degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
         real(dp), intent(in), optional :: loc !! lower support endpoint (default 0)
@@ -4426,8 +4636,10 @@ contains
     end function ncf_rvs
 
     subroutine ncf_rvs_array(state, samples, dfn, dfd, nc, loc, scale)
+        !! Draw independent ncf variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: dfn !! positive numerator degrees of freedom
         real(dp), intent(in) :: dfd !! positive denominator degrees of freedom
         real(dp), intent(in) :: nc !! nonnegative noncentrality parameter
@@ -4484,8 +4696,10 @@ contains
     end function randint_rvs
 
     subroutine randint_rvs_array(state, samples, low, high, loc)
+        !! Draw independent randint variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: low !! integer lower shape bound, inclusive
         real(dp), intent(in) :: high !! integer upper shape bound, exclusive
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -4518,8 +4732,10 @@ contains
     end function planck_rvs
 
     subroutine planck_rvs_array(state, samples, lambda, loc)
+        !! Draw independent planck variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         integer :: i
@@ -4551,8 +4767,10 @@ contains
     end function dlaplace_rvs
 
     subroutine dlaplace_rvs_array(state, samples, a, loc)
+        !! Draw independent dlaplace variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive discrete-Laplace rate
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         integer :: i
@@ -4584,8 +4802,10 @@ contains
     end function logser_rvs
 
     subroutine logser_rvs_array(state, samples, p, loc)
+        !! Draw independent logser variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: p !! probability parameter strictly between 0 and 1
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         integer :: i
@@ -4620,8 +4840,10 @@ contains
     end function betabinom_rvs
 
     subroutine betabinom_rvs_array(state, samples, n, a, b, loc)
+        !! Draw independent betabinom variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: n !! nonnegative integer number of trials
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -4657,8 +4879,10 @@ contains
     end function hypergeom_rvs
 
     subroutine hypergeom_rvs_array(state, samples, m, n, draws, loc)
+        !! Draw independent hypergeom variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer Type-I count
         real(dp), intent(in) :: draws !! integer sample size
@@ -4694,8 +4918,10 @@ contains
     end function nhypergeom_rvs
 
     subroutine nhypergeom_rvs_array(state, samples, m, n, r, loc)
+        !! Draw independent nhypergeom variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: m !! nonnegative integer population size
         real(dp), intent(in) :: n !! integer success count
         real(dp), intent(in) :: r !! integer failures required
@@ -4730,8 +4956,10 @@ contains
     end function boltzmann_rvs
 
     subroutine boltzmann_rvs_array(state, samples, lambda, n, loc)
+        !! Draw independent boltzmann variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: lambda !! positive exponential rate
         real(dp), intent(in) :: n !! positive integer support size
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -4767,8 +4995,10 @@ contains
     end function betanbinom_rvs
 
     subroutine betanbinom_rvs_array(state, samples, n, a, b, loc)
+        !! Draw independent betanbinom variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
@@ -4802,8 +5032,10 @@ contains
     end function yulesimon_rvs
 
     subroutine yulesimon_rvs_array(state, samples, alpha, loc)
+        !! Draw independent yulesimon variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: alpha !! positive Yule-Simon shape
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         integer :: i
@@ -4835,8 +5067,10 @@ contains
     end function zipf_rvs
 
     subroutine zipf_rvs_array(state, samples, a, loc)
+        !! Draw independent zipf variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! power exponent, strictly greater than one
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         integer :: i
@@ -4869,8 +5103,10 @@ contains
     end function zipfian_rvs
 
     subroutine zipfian_rvs_array(state, samples, a, n, loc)
+        !! Draw independent zipfian variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! nonnegative power exponent
         real(dp), intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! support shift (default 0)
@@ -4901,8 +5137,10 @@ contains
     end function geninvgauss_rvs
 
     subroutine geninvgauss_rvs_array(state, samples, p, b, loc, scale)
+        !! Draw independent geninvgauss variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: p !! real generalized-inverse-Gaussian shape
         real(dp), intent(in) :: b !! strictly positive generalized-inverse-Gaussian shape
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -4929,8 +5167,10 @@ contains
     end function norminvgauss_rvs
 
     subroutine norminvgauss_rvs_array(state, samples, a, b, loc, scale)
+        !! Draw independent norminvgauss variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive normal-inverse-Gaussian tail shape
         real(dp), intent(in) :: b !! skew shape satisfying abs(b) < a
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -4955,8 +5195,10 @@ contains
     end function skellam_rvs
 
     subroutine skellam_rvs_array(state, samples, mu1, mu2, loc)
+        !! Draw independent skellam variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! lattice shift (default 0)
@@ -4983,8 +5225,10 @@ contains
     end function genhyperbolic_rvs
 
     subroutine genhyperbolic_rvs_array(state, samples, p, a, b, loc, scale)
+        !! Draw independent genhyperbolic variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: p !! real generalized-hyperbolic tail shape
         real(dp), intent(in) :: a !! positive generalized-hyperbolic shape
         real(dp), intent(in) :: b !! generalized-hyperbolic skew shape
@@ -5012,8 +5256,10 @@ contains
     end function nchypergeom_fisher_rvs
 
     subroutine nchypergeom_fisher_rvs_array(state, samples, m, n, draws, odds, loc)
+        !! Draw independent nchypergeom_fisher variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -5042,8 +5288,10 @@ contains
     end function nct_rvs
 
     subroutine nct_rvs_array(state, samples, df, nc, loc, scale)
+        !! Draw independent nct variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: df !! positive noncentral-t degrees of freedom
         real(dp), intent(in) :: nc !! finite noncentrality parameter
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
@@ -5072,8 +5320,10 @@ contains
     end function gausshyper_rvs
 
     subroutine gausshyper_rvs_array(state, samples, a, b, c, z, loc, scale)
+        !! Draw independent gausshyper variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: a !! positive first beta-shape parameter
         real(dp), intent(in) :: b !! positive second beta-shape parameter
         real(dp), intent(in) :: c !! finite hypergeometric tilt exponent
@@ -5107,8 +5357,10 @@ contains
     end function landau_rvs
 
     subroutine landau_rvs_array(state, samples, loc, scale)
+        !! Draw independent landau variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in), optional :: loc !! location parameter (default 0)
         real(dp), intent(in), optional :: scale !! positive scale parameter (default 1)
         integer :: i
@@ -5158,8 +5410,10 @@ contains
     end function nchypergeom_wallenius_rvs
 
     subroutine nchypergeom_wallenius_rvs_array(state,samples,m,n,draws,odds,loc)
+        !! Draw independent nchypergeom_wallenius variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by sequential draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
@@ -5172,8 +5426,9 @@ contains
     end subroutine nchypergeom_wallenius_rvs_array
 
     function poisson_binom_rvs(state,p,loc) result(x)
+        !! n_prob=size(p)>=0; empty p is invalid and returns NaN without consuming draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by Bernoulli draws
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities in [0,1]
+        real(dp), intent(in) :: p(:) !! shape (n_prob); Bernoulli success probabilities in [0,1]
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: x, shift, probe
         integer :: i, count
@@ -5187,9 +5442,12 @@ contains
     end function poisson_binom_rvs
 
     subroutine poisson_binom_rvs_array(state,samples,p,loc)
+        !! Draw independent poisson_binom variates with explicit caller-owned state.
+        !! n_prob=size(p)>=0; independent of n_samples; empty p yields NaN for each sample.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by Bernoulli draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
-        real(dp), intent(in) :: p(:) !! Bernoulli success probabilities in [0,1]
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
+        real(dp), intent(in) :: p(:) !! shape (n_prob); Bernoulli success probabilities in [0,1]
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         integer :: i
         do i=1,size(samples); samples(i)=poisson_binom_rvs(state,p,loc); end do
@@ -5213,8 +5471,10 @@ contains
     end function levy_stable_rvs
 
     subroutine levy_stable_rvs_array(state, samples, alpha, beta, loc, scale)
+        !! Draw independent levy_stable variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: alpha !! stability shape parameter in (0,2]
         real(dp), intent(in) :: beta !! skewness shape parameter in [-1,1]
         real(dp), intent(in), optional :: loc !! S1 location parameter (default 0)
@@ -5251,8 +5511,10 @@ contains
     end function studentized_range_rvs
 
     subroutine studentized_range_rvs_array(state, samples, k, df, loc, scale)
+        !! Draw independent studentized_range variates with explicit caller-owned state.
+        !! n_samples=size(samples)>=0; unrestricted length; empty output consumes no draws.
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by valid draws
-        real(dp), intent(out) :: samples(:) !! generated random variates
+        real(dp), intent(out) :: samples(:) !! shape (n_samples); generated random variates
         real(dp), intent(in) :: k !! number-of-means shape parameter, > 1
         real(dp), intent(in) :: df !! degrees of freedom, > 0
         real(dp), intent(in), optional :: loc !! lower support location (default 0)
