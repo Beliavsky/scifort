@@ -35,6 +35,70 @@ FIXTURES = {
     'betaprime': {'params': [2.0, 3.0, 0.0, 1.0], 'lower': [2.0, 3.0, 0.0, 0.4], 'upper': [2.0, 3.0, 0.0, 1.8]},
     'burr': {'params': [1.5, 2.0, 0.0, 1.0], 'lower': [1.5, 2.0, 0.0, 0.4], 'upper': [1.5, 2.0, 0.0, 1.8]},
     'burr12': {'params': [1.5, 2.0, 0.0, 1.0], 'lower': [1.5, 2.0, 0.0, 0.4], 'upper': [1.5, 2.0, 0.0, 1.8]},
+    'chi2': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    't': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'pareto': {'params': [2.0, -1.0, 0.5], 'lower': [2.0, -1.0, 0.4], 'upper': [2.0, -1.0, 0.8]},
+    'f': {'params': [2.0, 3.0, 0.0, 1.0], 'lower': [2.0, 3.0, 0.0, 0.4], 'upper': [2.0, 3.0, 0.0, 1.8]},
+    'powerlaw': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'triang': {'params': [0.4, 0.0, 1.0], 'lower': [0.4, 0.0, 0.4], 'upper': [0.4, 0.0, 1.8]},
+    'genpareto': {'params': [0.3, 0.0, 1.0], 'lower': [0.3, 0.0, 0.4], 'upper': [0.3, 0.0, 1.8]},
+    'arcsine': {'params': [0.0, 1.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'lomax': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'chi': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'maxwell': {'params': [0.0, 1.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'cosine': {'params': [0.0, 1.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'semicircular': {'params': [0.0, 1.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'anglit': {'params': [0.0, 2.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'moyal': {'params': [0.0, 1.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'hypsecant': {'params': [0.0, 1.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'invgauss': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'levy': {'params': [0.0, 1.0], 'lower': [0.0, 0.4], 'upper': [0.0, 1.8]},
+    'loglaplace': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'bradford': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'truncexpon': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'fisk': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'dweibull': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'alpha': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'fatiguelife': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'genlogistic': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'gennorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'nakagami': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'powernorm': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+    'loggamma': {'params': [2.0, 0.0, 1.0], 'lower': [2.0, 0.0, 0.4], 'upper': [2.0, 0.0, 1.8]},
+}
+
+
+SHAPE_NAMES = {
+    'weibull': ['c'],
+    'lognormal': ['s'],
+    'gamma': ['a'],
+    'invgamma': ['a'],
+    'beta': ['a', 'b'],
+    'betaprime': ['a', 'b'],
+    'burr': ['c', 'd'],
+    'burr12': ['c', 'd'],
+    'chi2': ['df'],
+    't': ['df'],
+    'pareto': ['b'],
+    'f': ['dfn', 'dfd'],
+    'powerlaw': ['a'],
+    'triang': ['c'],
+    'genpareto': ['c'],
+    'lomax': ['c'],
+    'chi': ['df'],
+    'invgauss': ['mu_shape'],
+    'loglaplace': ['c'],
+    'bradford': ['c'],
+    'truncexpon': ['b'],
+    'fisk': ['c'],
+    'dweibull': ['c'],
+    'alpha': ['a'],
+    'fatiguelife': ['c'],
+    'genlogistic': ['c'],
+    'gennorm': ['beta'],
+    'nakagami': ['nu'],
+    'powernorm': ['c'],
+    'loggamma': ['c'],
 }
 
 
@@ -61,12 +125,18 @@ class FittingTests(unittest.TestCase):
                 np.testing.assert_allclose(ordinary.nllf,expected,rtol=3e-13,atol=3e-13)
                 censored=getattr(api.fit,family+'_censored')(x,left=[.1],right=[.8],interval=[[.3,.5]],**kw)
                 args={}
-                names={'weibull':['c'],'lognormal':['s'],'gamma':['a'],'invgamma':['a'],
-                    'beta':['a','b'],'betaprime':['a','b'],'burr':['c','d'],'burr12':['c','d']}.get(family,[])
+                names=SHAPE_NAMES.get(family,[])
                 args.update(zip(names,p[:-2]));args.update(loc=p[-2],scale=p[-1])
                 expected=getattr(api.censored,family+'_nnlf')(x,left=[.1],right=[.8],interval=[[.3,.5]],**args)
+                self.assertTrue(np.isfinite(expected),family)
                 self.assertTrue(censored.success,family)
                 self.assertEqual(censored.nllf,expected)
+                distribution=getattr(stats,name)(*p[:-2],loc=p[-2],scale=p[-1])
+                independent=-(float(np.sum(distribution.logpdf(x)))+
+                    float(distribution.logcdf(.1))+float(distribution.logsf(.8))+
+                    float(np.log(distribution.cdf(.5)-distribution.cdf(.3))))
+                self.assertTrue(np.isfinite(independent),family)
+                np.testing.assert_allclose(censored.nllf,independent,rtol=2e-12,atol=2e-12)
                 self.assertGreater(ordinary.evaluations,0);self.assertGreater(censored.evaluations,0)
 
     def test_native_c_and_c_cpp_clients(self):
@@ -191,6 +261,13 @@ class FittingTests(unittest.TestCase):
                     self.assertEqual(result.status,2)
                     self.assertTrue(np.all(np.isnan(result.outputs['params'])))
                     self.assertEqual(result.outputs['fit_status'],2)
+                    # Correct ranks with the wrong family count reach the adapter guard.
+                    wrong_args=([x,[],[],[],[]] if censored else [x])+[
+                        np.zeros(k+1),np.ones(k+1),np.zeros(k+1)]
+                    wrong=low(*wrong_args)
+                    self.assertEqual(wrong.status,1)
+                    self.assertTrue(np.all(np.isnan(wrong.outputs['params'])))
+                    self.assertEqual(wrong.outputs['fit_status'],2)
 
     def test_guess_clipping_and_caller_owned_outputs(self):
         for _,_,api in self.builds:

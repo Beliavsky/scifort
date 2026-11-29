@@ -16,6 +16,54 @@ extern "C" {
  * Invalid individual values follow the native function's behavior.
  * The status pointer must always be valid. */
 
+/* Return native alpha bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_alpha_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native alpha bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_alpha_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native anglit bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_anglit_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native anglit bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_anglit_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native arcsine bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_arcsine_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native arcsine bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_arcsine_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
 /* Return native beta bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -47,6 +95,22 @@ void scifort_betaprime_fit_f64(int arg_n, int arg_np, const double * arg_data, c
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_betaprime_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native bradford bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_bradford_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native bradford bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_bradford_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
 /* Return native burr bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -96,6 +160,70 @@ void scifort_cauchy_fit_f64(int arg_n, int arg_np, const double * arg_data, cons
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_cauchy_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
+/* Return native chi bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_chi_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native chi2 bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_chi2_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native chi2 bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_chi2_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native chi bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_chi_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native cosine bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_cosine_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native cosine bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_cosine_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native dweibull bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_dweibull_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native dweibull bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_dweibull_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
 /* Return native exponential bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -112,6 +240,54 @@ void scifort_exponential_fit_f64(int arg_n, int arg_np, const double * arg_data,
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_exponential_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
+/* Return native f bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_f_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native f bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_f_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native fatiguelife bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_fatiguelife_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native fatiguelife bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_fatiguelife_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native fisk bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_fisk_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native fisk bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_fisk_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
 /* Return native gamma bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -127,6 +303,54 @@ void scifort_gamma_fit_f64(int arg_n, int arg_np, const double * arg_data, const
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_gamma_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native genlogistic bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_genlogistic_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native genlogistic bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_genlogistic_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native gennorm bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gennorm_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native gennorm bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gennorm_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native genpareto bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_genpareto_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native genpareto bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_genpareto_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
 /* Return native gumbel_l bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -208,6 +432,22 @@ void scifort_halfnorm_fit_f64(int arg_n, int arg_np, const double * arg_data, co
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_halfnorm_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
+/* Return native hypsecant bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_hypsecant_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native hypsecant bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_hypsecant_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
 /* Return native invgamma bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -223,6 +463,22 @@ void scifort_invgamma_fit_f64(int arg_n, int arg_np, const double * arg_data, co
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_invgamma_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native invgauss bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_invgauss_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native invgauss bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_invgauss_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
 /* Return native laplace bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -240,6 +496,38 @@ void scifort_laplace_fit_f64(int arg_n, int arg_np, const double * arg_data, con
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_laplace_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
+/* Return native levy bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_levy_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native levy bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_levy_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native loggamma bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_loggamma_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native loggamma bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_loggamma_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
 /* Return native logistic bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -255,6 +543,22 @@ void scifort_logistic_fit_f64(int arg_n, int arg_np, const double * arg_data, co
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_logistic_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native loglaplace bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_loglaplace_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native loglaplace bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_loglaplace_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
 /* Return native lognormal bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -272,6 +576,70 @@ void scifort_lognormal_fit_f64(int arg_n, int arg_np, const double * arg_data, c
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_lognormal_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
+/* Return native lomax bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_lomax_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native lomax bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_lomax_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native maxwell bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_maxwell_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native maxwell bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_maxwell_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native moyal bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_moyal_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native moyal bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_moyal_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native nakagami bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_nakagami_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native nakagami bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_nakagami_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
 /* Return native normal bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -288,6 +656,54 @@ void scifort_normal_fit_f64(int arg_n, int arg_np, const double * arg_data, cons
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_normal_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
+/* Return native pareto bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_pareto_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native pareto bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_pareto_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native powerlaw bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_powerlaw_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native powerlaw bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_powerlaw_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native powernorm bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_powernorm_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native powernorm bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_powernorm_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
 /* Return native rayleigh bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -303,6 +719,70 @@ void scifort_rayleigh_fit_f64(int arg_n, int arg_np, const double * arg_data, co
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_rayleigh_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native semicircular bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_semicircular_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native semicircular bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_semicircular_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native t bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_t_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native t bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_t_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native triang bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_triang_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native triang bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_triang_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native truncexpon bounded fit parameters and diagnostics.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_truncexpon_fit_f64(int arg_n, int arg_np, const double * arg_data, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
+
+/* Return native truncexpon bounded fit parameters and diagnostics for censored data.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_truncexpon_fit_censored_f64(int arg_nu, int arg_nl, int arg_nr, int arg_ni, int arg_np, const double * arg_uncensored, const double * arg_left, const double * arg_right, const double * arg_interval_lower, const double * arg_interval_upper, const double * arg_lower, const double * arg_upper, const double * arg_guess, int arg_has_guess, int arg_max_iter, double arg_tolerance, double * arg_params, double * arg_nllf, int * arg_iterations, int * arg_evaluations, int * arg_fit_status, int * arg_success, int *arg_status);
 
 /* Return native uniform bounded fit parameters and diagnostics.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.

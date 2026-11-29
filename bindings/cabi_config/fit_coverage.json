@@ -1,7 +1,538 @@
 {
-  "generated_symbol_count": 40,
+  "generated_symbol_count": 100,
   "generator_version": "0.3.0",
   "procedures": [
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_alpha",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_alpha_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_alpha_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_alpha_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_anglit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_anglit_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_anglit_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_anglit_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_arcsine",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_arcsine_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_arcsine_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_arcsine_fit_censored_f64"
+      ]
+    },
     {
       "arguments": [
         "data",
@@ -354,6 +885,183 @@
       "status_argument": "status",
       "symbols": [
         "scifort_betaprime_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_bradford",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bradford_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_bradford_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bradford_fit_censored_f64"
       ]
     },
     {
@@ -915,6 +1623,714 @@
       "interface": "explicit_shape_subroutine",
       "native_shape_documentation_review": [],
       "optional_promoted_to_required": [],
+      "procedure": "fit_chi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_chi_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_chi2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_chi2_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_chi2_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_chi2_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_chi_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_chi_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_cosine",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cosine_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_cosine_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cosine_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_dweibull",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dweibull_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_dweibull_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dweibull_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
       "procedure": "fit_exponential",
       "shape_contract": {
         "conditions": [],
@@ -1092,6 +2508,537 @@
       "interface": "explicit_shape_subroutine",
       "native_shape_documentation_review": [],
       "optional_promoted_to_required": [],
+      "procedure": "fit_f",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_f_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_f_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_f_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_fatiguelife",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fatiguelife_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_fatiguelife_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fatiguelife_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_fisk",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fisk_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_fisk_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fisk_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
       "procedure": "fit_gamma",
       "shape_contract": {
         "conditions": [],
@@ -1239,6 +3186,537 @@
       "status_argument": "status",
       "symbols": [
         "scifort_gamma_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_genlogistic",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genlogistic_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_genlogistic_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genlogistic_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_gennorm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gennorm_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_gennorm_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gennorm_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_genpareto",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genpareto_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_genpareto_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genpareto_fit_censored_f64"
       ]
     },
     {
@@ -2154,6 +4632,183 @@
       "interface": "explicit_shape_subroutine",
       "native_shape_documentation_review": [],
       "optional_promoted_to_required": [],
+      "procedure": "fit_hypsecant",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypsecant_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_hypsecant_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypsecant_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
       "procedure": "fit_invgamma",
       "shape_contract": {
         "conditions": [],
@@ -2301,6 +4956,183 @@
       "status_argument": "status",
       "symbols": [
         "scifort_invgamma_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_invgauss",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgauss_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_invgauss_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgauss_fit_censored_f64"
       ]
     },
     {
@@ -2508,6 +5340,360 @@
       "interface": "explicit_shape_subroutine",
       "native_shape_documentation_review": [],
       "optional_promoted_to_required": [],
+      "procedure": "fit_levy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_levy_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_levy_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_levy_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_loggamma",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loggamma_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_loggamma_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loggamma_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
       "procedure": "fit_logistic",
       "shape_contract": {
         "conditions": [],
@@ -2655,6 +5841,183 @@
       "status_argument": "status",
       "symbols": [
         "scifort_logistic_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_loglaplace",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loglaplace_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_loglaplace_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loglaplace_fit_censored_f64"
       ]
     },
     {
@@ -2862,6 +6225,714 @@
       "interface": "explicit_shape_subroutine",
       "native_shape_documentation_review": [],
       "optional_promoted_to_required": [],
+      "procedure": "fit_lomax",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lomax_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_lomax_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lomax_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_maxwell",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_maxwell_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_maxwell_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_maxwell_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_moyal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_moyal_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_moyal_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_moyal_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_nakagami",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nakagami_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_nakagami_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nakagami_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
       "procedure": "fit_normal",
       "shape_contract": {
         "conditions": [],
@@ -3039,6 +7110,537 @@
       "interface": "explicit_shape_subroutine",
       "native_shape_documentation_review": [],
       "optional_promoted_to_required": [],
+      "procedure": "fit_pareto",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pareto_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_pareto_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pareto_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_powerlaw",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powerlaw_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_powerlaw_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powerlaw_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_powernorm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powernorm_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_powernorm_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powernorm_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
       "procedure": "fit_rayleigh",
       "shape_contract": {
         "conditions": [],
@@ -3186,6 +7788,714 @@
       "status_argument": "status",
       "symbols": [
         "scifort_rayleigh_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_semicircular",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_semicircular_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_semicircular_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_semicircular_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_t",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_t_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_t_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_t_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_triang",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_triang_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_triang_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_triang_fit_censored_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "np"
+      ],
+      "dimensions": {
+        "n": 0,
+        "np": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_truncexpon",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "data",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "np": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n"
+        ],
+        "guess": [
+          "np"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncexpon_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "uncensored",
+        "left",
+        "right",
+        "interval_lower",
+        "interval_upper",
+        "lower",
+        "upper",
+        "guess",
+        "has_guess",
+        "max_iter",
+        "tolerance",
+        "params",
+        "nllf",
+        "iterations",
+        "evaluations",
+        "fit_status",
+        "success",
+        "status"
+      ],
+      "dimension_order": [
+        "nu",
+        "nl",
+        "nr",
+        "ni",
+        "np"
+      ],
+      "dimensions": {
+        "ni": 0,
+        "nl": 0,
+        "np": 1,
+        "nr": 0,
+        "nu": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "fit_truncexpon_censored",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "ni": {
+            "argument": "interval_lower",
+            "axis": null
+          },
+          "nl": {
+            "argument": "left",
+            "axis": null
+          },
+          "np": {
+            "argument": "lower",
+            "axis": null
+          },
+          "nr": {
+            "argument": "right",
+            "axis": null
+          },
+          "nu": {
+            "argument": "uncensored",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "ni": 0,
+          "nl": 0,
+          "np": 1,
+          "nr": 0,
+          "nu": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "guess": [
+          "np"
+        ],
+        "interval_lower": [
+          "ni"
+        ],
+        "interval_upper": [
+          "ni"
+        ],
+        "left": [
+          "nl"
+        ],
+        "lower": [
+          "np"
+        ],
+        "params": [
+          "np"
+        ],
+        "right": [
+          "nr"
+        ],
+        "uncensored": [
+          "nu"
+        ],
+        "upper": [
+          "np"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncexpon_fit_censored_f64"
       ]
     },
     {
@@ -3543,7 +8853,7 @@
       ]
     }
   ],
-  "public_api_count": 40,
+  "public_api_count": 100,
   "source": "src/c_api/fit_bridge.f90",
-  "source_sha256": "45ac6feddb7f0ced98defd3c2567877418cf22264b1dad27be9a9dea0f830b4c"
+  "source_sha256": "b8c0138f6898905d3d131648fa8daa738e445498cdd32b6493a32f5daf62be55"
 }

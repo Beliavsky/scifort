@@ -1,7 +1,7 @@
 # Bounded fitting interfaces and array contracts
 
-The C/Python fitting interface exposes 20 native families with ordinary and
-censored methods: 40 entry points. It calls the existing deterministic bounded
+The C/Python fitting interface exposes 50 native families with ordinary and
+censored methods: 100 entry points. It calls the existing deterministic bounded
 optimizer in [fit.f90](../src/fit.f90), through its public overloaded fit names.
 The censored specifics remain private. No optimizer, stopping rule, likelihood,
 or native public name is changed. This is SciFort's bounded fitting contract;
@@ -22,6 +22,36 @@ Equality of lower and upper bounds fixes that parameter.
 | `gamma`, `invgamma` | 3 | `a, loc, scale` |
 | `beta`, `betaprime` | 4 | `a, b, loc, scale` |
 | `burr`, `burr12` | 4 | `c, d, loc, scale` |
+| `chi2` | 3 | `df, loc, scale` |
+| `t` | 3 | `df, loc, scale` |
+| `pareto` | 3 | `b, loc, scale` |
+| `f` | 4 | `dfn, dfd, loc, scale` |
+| `powerlaw` | 3 | `a, loc, scale` |
+| `triang` | 3 | `c, loc, scale` |
+| `genpareto` | 3 | `c, loc, scale` |
+| `arcsine` | 2 | `loc, scale` |
+| `lomax` | 3 | `c, loc, scale` |
+| `chi` | 3 | `df, loc, scale` |
+| `maxwell` | 2 | `loc, scale` |
+| `cosine` | 2 | `loc, scale` |
+| `semicircular` | 2 | `loc, scale` |
+| `anglit` | 2 | `loc, scale` |
+| `moyal` | 2 | `loc, scale` |
+| `hypsecant` | 2 | `loc, scale` |
+| `invgauss` | 3 | `mu, loc, scale` |
+| `levy` | 2 | `loc, scale` |
+| `loglaplace` | 3 | `c, loc, scale` |
+| `bradford` | 3 | `c, loc, scale` |
+| `truncexpon` | 3 | `b, loc, scale` |
+| `fisk` | 3 | `c, loc, scale` |
+| `dweibull` | 3 | `c, loc, scale` |
+| `alpha` | 3 | `a, loc, scale` |
+| `fatiguelife` | 3 | `c, loc, scale` |
+| `genlogistic` | 3 | `c, loc, scale` |
+| `gennorm` | 3 | `beta, loc, scale` |
+| `nakagami` | 3 | `nu, loc, scale` |
+| `powernorm` | 3 | `c, loc, scale` |
+| `loggamma` | 3 | `c, loc, scale` |
 
 Parameterizations and supports are those of the native likelihoods. For example,
 gamma scale is its inverse rate, lognormal scale is `exp(mean(log(x-loc)))`, and

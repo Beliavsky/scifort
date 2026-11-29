@@ -1,3 +1,12 @@
+## 2026-11-29 - Extend bounded fitting interfaces to fifty families
+
+- Add 60 ordinary/censored C and Python fitting entry points for 30 more
+  continuous distributions, bringing reviewed fitting coverage to 100 methods.
+- Document native observation shapes and canonical parameter order for the new
+  families, retaining existing optimizer and likelihood behavior.
+- Extend fixed-parameter reference, invalid-input, alias, native/C and C11/C++17
+  checks to all fifty families.
+
 ## 2026-11-28 - Bounded fitting interfaces for twenty families
 
 - Add 40 ordinary/censored C and Python fitting entry points using existing

@@ -25,7 +25,37 @@ program test_fit_c_api
         invgamma_fit, &
         betaprime_fit, &
         burr_fit, &
-        burr12_fit
+        burr12_fit, &
+        chi2_fit, &
+        t_fit, &
+        pareto_fit, &
+        f_fit, &
+        powerlaw_fit, &
+        triang_fit, &
+        genpareto_fit, &
+        arcsine_fit, &
+        lomax_fit, &
+        chi_fit, &
+        maxwell_fit, &
+        cosine_fit, &
+        semicircular_fit, &
+        anglit_fit, &
+        moyal_fit, &
+        hypsecant_fit, &
+        invgauss_fit, &
+        levy_fit, &
+        loglaplace_fit, &
+        bradford_fit, &
+        truncexpon_fit, &
+        fisk_fit, &
+        dweibull_fit, &
+        alpha_fit, &
+        fatiguelife_fit, &
+        genlogistic_fit, &
+        gennorm_fit, &
+        nakagami_fit, &
+        powernorm_fit, &
+        loggamma_fit
     use scifort_c_api_generated_fit
     implicit none
     real(c_double) :: exact(3),left(1),right(1),ilo(1),ihi(1),interval(1,2)
@@ -821,6 +851,1177 @@ program test_fit_c_api
         exact,left,right,ilo,ihi,lower(:4),upper(:4),guess(:4),1_c_int,1_c_int,1e-7_dp, &
         params(:4),nllf,iterations,evaluations,fit_status,success,status)
     call check_result(4,'burr12_censored')
+
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call chi2_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi2_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi2')
+    call chi2_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi2_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi2')
+    call chi2_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_chi2_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi2')
+    call chi2_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi2_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi2_censored')
+    call chi2_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi2_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi2_censored')
+    call chi2_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_chi2_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi2_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call t_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_t_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'t')
+    call t_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_t_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'t')
+    call t_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_t_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'t')
+    call t_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_t_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'t_censored')
+    call t_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_t_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'t_censored')
+    call t_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_t_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'t_censored')
+    lower(:3) = [2.0_dp,-1.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,-1.0_dp,0.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call pareto_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_pareto_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'pareto')
+    call pareto_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_pareto_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'pareto')
+    call pareto_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_pareto_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'pareto')
+    call pareto_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_pareto_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'pareto_censored')
+    call pareto_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_pareto_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'pareto_censored')
+    call pareto_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_pareto_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'pareto_censored')
+    lower(:4) = [2.0_dp,3.0_dp,0.0_dp,0.4_dp]
+    upper(:4) = [2.0_dp,3.0_dp,0.0_dp,1.8_dp]
+    guess(:4) = 0.5_dp*(lower(:4)+upper(:4))
+    call f_fit(exact,lower(:4),upper(:4),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_f_fit_f64(3_c_int,4_c_int, &
+        exact,lower(:4),upper(:4),guess(:4),0_c_int,1000_c_int,1e-7_dp, &
+        params(:4),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(4,'f')
+    call f_fit(exact,lower(:4),upper(:4),expected, &
+        guess=guess(:4),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_f_fit_f64(3_c_int,4_c_int, &
+        exact,lower(:4),upper(:4),guess(:4),1_c_int,1000_c_int,1e-7_dp, &
+        params(:4),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(4,'f')
+    call f_fit(exact,lower(:4),upper(:4),expected, &
+        guess=guess(:4),max_iter=1,tolerance=1e-7_dp)
+    call scifort_f_fit_f64(3_c_int,4_c_int, &
+        exact,lower(:4),upper(:4),guess(:4),1_c_int,1_c_int,1e-7_dp, &
+        params(:4),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(4,'f')
+    call f_fit(sample,lower(:4),upper(:4),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_f_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,4_c_int, &
+        exact,left,right,ilo,ihi,lower(:4),upper(:4),guess(:4),0_c_int,1000_c_int,1e-7_dp, &
+        params(:4),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(4,'f_censored')
+    call f_fit(sample,lower(:4),upper(:4),expected, &
+        guess=guess(:4),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_f_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,4_c_int, &
+        exact,left,right,ilo,ihi,lower(:4),upper(:4),guess(:4),1_c_int,1000_c_int,1e-7_dp, &
+        params(:4),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(4,'f_censored')
+    call f_fit(sample,lower(:4),upper(:4),expected, &
+        guess=guess(:4),max_iter=1,tolerance=1e-7_dp)
+    call scifort_f_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,4_c_int, &
+        exact,left,right,ilo,ihi,lower(:4),upper(:4),guess(:4),1_c_int,1_c_int,1e-7_dp, &
+        params(:4),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(4,'f_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call powerlaw_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powerlaw_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powerlaw')
+    call powerlaw_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powerlaw_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powerlaw')
+    call powerlaw_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_powerlaw_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powerlaw')
+    call powerlaw_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powerlaw_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powerlaw_censored')
+    call powerlaw_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powerlaw_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powerlaw_censored')
+    call powerlaw_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_powerlaw_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powerlaw_censored')
+    lower(:3) = [0.4_dp,0.0_dp,0.4_dp]
+    upper(:3) = [0.4_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call triang_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_triang_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'triang')
+    call triang_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_triang_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'triang')
+    call triang_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_triang_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'triang')
+    call triang_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_triang_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'triang_censored')
+    call triang_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_triang_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'triang_censored')
+    call triang_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_triang_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'triang_censored')
+    lower(:3) = [0.3_dp,0.0_dp,0.4_dp]
+    upper(:3) = [0.3_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call genpareto_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genpareto_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genpareto')
+    call genpareto_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genpareto_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genpareto')
+    call genpareto_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_genpareto_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genpareto')
+    call genpareto_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genpareto_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genpareto_censored')
+    call genpareto_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genpareto_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genpareto_censored')
+    call genpareto_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_genpareto_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genpareto_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call arcsine_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_arcsine_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'arcsine')
+    call arcsine_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_arcsine_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'arcsine')
+    call arcsine_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_arcsine_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'arcsine')
+    call arcsine_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_arcsine_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'arcsine_censored')
+    call arcsine_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_arcsine_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'arcsine_censored')
+    call arcsine_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_arcsine_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'arcsine_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call lomax_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_lomax_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'lomax')
+    call lomax_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_lomax_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'lomax')
+    call lomax_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_lomax_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'lomax')
+    call lomax_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_lomax_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'lomax_censored')
+    call lomax_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_lomax_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'lomax_censored')
+    call lomax_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_lomax_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'lomax_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call chi_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi')
+    call chi_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi')
+    call chi_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_chi_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi')
+    call chi_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi_censored')
+    call chi_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_chi_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi_censored')
+    call chi_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_chi_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'chi_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call maxwell_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_maxwell_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'maxwell')
+    call maxwell_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_maxwell_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'maxwell')
+    call maxwell_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_maxwell_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'maxwell')
+    call maxwell_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_maxwell_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'maxwell_censored')
+    call maxwell_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_maxwell_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'maxwell_censored')
+    call maxwell_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_maxwell_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'maxwell_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call cosine_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_cosine_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'cosine')
+    call cosine_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_cosine_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'cosine')
+    call cosine_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_cosine_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'cosine')
+    call cosine_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_cosine_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'cosine_censored')
+    call cosine_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_cosine_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'cosine_censored')
+    call cosine_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_cosine_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'cosine_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call semicircular_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_semicircular_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'semicircular')
+    call semicircular_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_semicircular_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'semicircular')
+    call semicircular_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_semicircular_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'semicircular')
+    call semicircular_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_semicircular_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'semicircular_censored')
+    call semicircular_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_semicircular_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'semicircular_censored')
+    call semicircular_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_semicircular_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'semicircular_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call anglit_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_anglit_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'anglit')
+    call anglit_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_anglit_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'anglit')
+    call anglit_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_anglit_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'anglit')
+    call anglit_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_anglit_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'anglit_censored')
+    call anglit_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_anglit_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'anglit_censored')
+    call anglit_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_anglit_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'anglit_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call moyal_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_moyal_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'moyal')
+    call moyal_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_moyal_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'moyal')
+    call moyal_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_moyal_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'moyal')
+    call moyal_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_moyal_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'moyal_censored')
+    call moyal_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_moyal_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'moyal_censored')
+    call moyal_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_moyal_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'moyal_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call hypsecant_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_hypsecant_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'hypsecant')
+    call hypsecant_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_hypsecant_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'hypsecant')
+    call hypsecant_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_hypsecant_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'hypsecant')
+    call hypsecant_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_hypsecant_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'hypsecant_censored')
+    call hypsecant_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_hypsecant_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'hypsecant_censored')
+    call hypsecant_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_hypsecant_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'hypsecant_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call invgauss_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_invgauss_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'invgauss')
+    call invgauss_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_invgauss_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'invgauss')
+    call invgauss_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_invgauss_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'invgauss')
+    call invgauss_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_invgauss_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'invgauss_censored')
+    call invgauss_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_invgauss_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'invgauss_censored')
+    call invgauss_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_invgauss_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'invgauss_censored')
+    lower(:2) = [0.0_dp,0.4_dp]
+    upper(:2) = [0.0_dp,1.8_dp]
+    guess(:2) = 0.5_dp*(lower(:2)+upper(:2))
+    call levy_fit(exact,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_levy_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'levy')
+    call levy_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_levy_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'levy')
+    call levy_fit(exact,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_levy_fit_f64(3_c_int,2_c_int, &
+        exact,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'levy')
+    call levy_fit(sample,lower(:2),upper(:2),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_levy_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),0_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'levy_censored')
+    call levy_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_levy_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1000_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'levy_censored')
+    call levy_fit(sample,lower(:2),upper(:2),expected, &
+        guess=guess(:2),max_iter=1,tolerance=1e-7_dp)
+    call scifort_levy_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,2_c_int, &
+        exact,left,right,ilo,ihi,lower(:2),upper(:2),guess(:2),1_c_int,1_c_int,1e-7_dp, &
+        params(:2),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(2,'levy_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call loglaplace_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loglaplace_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loglaplace')
+    call loglaplace_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loglaplace_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loglaplace')
+    call loglaplace_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_loglaplace_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loglaplace')
+    call loglaplace_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loglaplace_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loglaplace_censored')
+    call loglaplace_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loglaplace_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loglaplace_censored')
+    call loglaplace_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_loglaplace_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loglaplace_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call bradford_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_bradford_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'bradford')
+    call bradford_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_bradford_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'bradford')
+    call bradford_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_bradford_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'bradford')
+    call bradford_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_bradford_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'bradford_censored')
+    call bradford_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_bradford_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'bradford_censored')
+    call bradford_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_bradford_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'bradford_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call truncexpon_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_truncexpon_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'truncexpon')
+    call truncexpon_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_truncexpon_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'truncexpon')
+    call truncexpon_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_truncexpon_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'truncexpon')
+    call truncexpon_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_truncexpon_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'truncexpon_censored')
+    call truncexpon_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_truncexpon_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'truncexpon_censored')
+    call truncexpon_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_truncexpon_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'truncexpon_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call fisk_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fisk_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fisk')
+    call fisk_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fisk_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fisk')
+    call fisk_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_fisk_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fisk')
+    call fisk_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fisk_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fisk_censored')
+    call fisk_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fisk_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fisk_censored')
+    call fisk_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_fisk_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fisk_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call dweibull_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_dweibull_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'dweibull')
+    call dweibull_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_dweibull_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'dweibull')
+    call dweibull_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_dweibull_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'dweibull')
+    call dweibull_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_dweibull_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'dweibull_censored')
+    call dweibull_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_dweibull_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'dweibull_censored')
+    call dweibull_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_dweibull_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'dweibull_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call alpha_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_alpha_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'alpha')
+    call alpha_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_alpha_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'alpha')
+    call alpha_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_alpha_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'alpha')
+    call alpha_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_alpha_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'alpha_censored')
+    call alpha_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_alpha_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'alpha_censored')
+    call alpha_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_alpha_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'alpha_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call fatiguelife_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fatiguelife_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fatiguelife')
+    call fatiguelife_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fatiguelife_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fatiguelife')
+    call fatiguelife_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_fatiguelife_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fatiguelife')
+    call fatiguelife_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fatiguelife_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fatiguelife_censored')
+    call fatiguelife_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_fatiguelife_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fatiguelife_censored')
+    call fatiguelife_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_fatiguelife_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'fatiguelife_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call genlogistic_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genlogistic_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genlogistic')
+    call genlogistic_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genlogistic_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genlogistic')
+    call genlogistic_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_genlogistic_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genlogistic')
+    call genlogistic_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genlogistic_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genlogistic_censored')
+    call genlogistic_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_genlogistic_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genlogistic_censored')
+    call genlogistic_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_genlogistic_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'genlogistic_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call gennorm_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_gennorm_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'gennorm')
+    call gennorm_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_gennorm_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'gennorm')
+    call gennorm_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_gennorm_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'gennorm')
+    call gennorm_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_gennorm_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'gennorm_censored')
+    call gennorm_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_gennorm_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'gennorm_censored')
+    call gennorm_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_gennorm_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'gennorm_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call nakagami_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_nakagami_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'nakagami')
+    call nakagami_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_nakagami_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'nakagami')
+    call nakagami_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_nakagami_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'nakagami')
+    call nakagami_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_nakagami_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'nakagami_censored')
+    call nakagami_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_nakagami_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'nakagami_censored')
+    call nakagami_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_nakagami_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'nakagami_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call powernorm_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powernorm_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powernorm')
+    call powernorm_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powernorm_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powernorm')
+    call powernorm_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_powernorm_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powernorm')
+    call powernorm_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powernorm_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powernorm_censored')
+    call powernorm_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_powernorm_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powernorm_censored')
+    call powernorm_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_powernorm_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'powernorm_censored')
+    lower(:3) = [2.0_dp,0.0_dp,0.4_dp]
+    upper(:3) = [2.0_dp,0.0_dp,1.8_dp]
+    guess(:3) = 0.5_dp*(lower(:3)+upper(:3))
+    call loggamma_fit(exact,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loggamma_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loggamma')
+    call loggamma_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loggamma_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loggamma')
+    call loggamma_fit(exact,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_loggamma_fit_f64(3_c_int,3_c_int, &
+        exact,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loggamma')
+    call loggamma_fit(sample,lower(:3),upper(:3),expected, &
+        max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loggamma_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),0_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loggamma_censored')
+    call loggamma_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1000,tolerance=1e-7_dp)
+    call scifort_loggamma_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1000_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loggamma_censored')
+    call loggamma_fit(sample,lower(:3),upper(:3),expected, &
+        guess=guess(:3),max_iter=1,tolerance=1e-7_dp)
+    call scifort_loggamma_fit_censored_f64(3_c_int,1_c_int,1_c_int,1_c_int,3_c_int, &
+        exact,left,right,ilo,ihi,lower(:3),upper(:3),guess(:3),1_c_int,1_c_int,1e-7_dp, &
+        params(:3),nllf,iterations,evaluations,fit_status,success,status)
+    call check_result(3,'loggamma_censored')
 
 contains
     subroutine check_result(n,label)

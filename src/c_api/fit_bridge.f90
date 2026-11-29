@@ -27,7 +27,37 @@ module scifort_fit_bridge
         native_invgamma => invgamma_fit, &
         native_betaprime => betaprime_fit, &
         native_burr => burr_fit, &
-        native_burr12 => burr12_fit
+        native_burr12 => burr12_fit, &
+        native_chi2 => chi2_fit, &
+        native_t => t_fit, &
+        native_pareto => pareto_fit, &
+        native_f => f_fit, &
+        native_powerlaw => powerlaw_fit, &
+        native_triang => triang_fit, &
+        native_genpareto => genpareto_fit, &
+        native_arcsine => arcsine_fit, &
+        native_lomax => lomax_fit, &
+        native_chi => chi_fit, &
+        native_maxwell => maxwell_fit, &
+        native_cosine => cosine_fit, &
+        native_semicircular => semicircular_fit, &
+        native_anglit => anglit_fit, &
+        native_moyal => moyal_fit, &
+        native_hypsecant => hypsecant_fit, &
+        native_invgauss => invgauss_fit, &
+        native_levy => levy_fit, &
+        native_loglaplace => loglaplace_fit, &
+        native_bradford => bradford_fit, &
+        native_truncexpon => truncexpon_fit, &
+        native_fisk => fisk_fit, &
+        native_dweibull => dweibull_fit, &
+        native_alpha => alpha_fit, &
+        native_fatiguelife => fatiguelife_fit, &
+        native_genlogistic => genlogistic_fit, &
+        native_gennorm => gennorm_fit, &
+        native_nakagami => nakagami_fit, &
+        native_powernorm => powernorm_fit, &
+        native_loggamma => loggamma_fit
     implicit none
     private
     public :: fit_normal
@@ -70,6 +100,66 @@ module scifort_fit_bridge
     public :: fit_burr_censored
     public :: fit_burr12
     public :: fit_burr12_censored
+    public :: fit_chi2
+    public :: fit_chi2_censored
+    public :: fit_t
+    public :: fit_t_censored
+    public :: fit_pareto
+    public :: fit_pareto_censored
+    public :: fit_f
+    public :: fit_f_censored
+    public :: fit_powerlaw
+    public :: fit_powerlaw_censored
+    public :: fit_triang
+    public :: fit_triang_censored
+    public :: fit_genpareto
+    public :: fit_genpareto_censored
+    public :: fit_arcsine
+    public :: fit_arcsine_censored
+    public :: fit_lomax
+    public :: fit_lomax_censored
+    public :: fit_chi
+    public :: fit_chi_censored
+    public :: fit_maxwell
+    public :: fit_maxwell_censored
+    public :: fit_cosine
+    public :: fit_cosine_censored
+    public :: fit_semicircular
+    public :: fit_semicircular_censored
+    public :: fit_anglit
+    public :: fit_anglit_censored
+    public :: fit_moyal
+    public :: fit_moyal_censored
+    public :: fit_hypsecant
+    public :: fit_hypsecant_censored
+    public :: fit_invgauss
+    public :: fit_invgauss_censored
+    public :: fit_levy
+    public :: fit_levy_censored
+    public :: fit_loglaplace
+    public :: fit_loglaplace_censored
+    public :: fit_bradford
+    public :: fit_bradford_censored
+    public :: fit_truncexpon
+    public :: fit_truncexpon_censored
+    public :: fit_fisk
+    public :: fit_fisk_censored
+    public :: fit_dweibull
+    public :: fit_dweibull_censored
+    public :: fit_alpha
+    public :: fit_alpha_censored
+    public :: fit_fatiguelife
+    public :: fit_fatiguelife_censored
+    public :: fit_genlogistic
+    public :: fit_genlogistic_censored
+    public :: fit_gennorm
+    public :: fit_gennorm_censored
+    public :: fit_nakagami
+    public :: fit_nakagami_censored
+    public :: fit_powernorm
+    public :: fit_powernorm_censored
+    public :: fit_loggamma
+    public :: fit_loggamma_censored
 contains
 
     subroutine fit_normal(data, &
@@ -2251,6 +2341,3276 @@ contains
         end if
         call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
     end subroutine fit_burr12_censored
+
+    subroutine fit_chi2(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit chi2 using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_chi2(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_chi2(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_chi2
+
+    subroutine fit_chi2_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit chi2 using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_chi2(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_chi2(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_chi2_censored
+
+    subroutine fit_t(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit t using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_t(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_t(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_t
+
+    subroutine fit_t_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit t using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_t(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_t(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_t_censored
+
+    subroutine fit_pareto(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit pareto using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_pareto(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_pareto(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_pareto
+
+    subroutine fit_pareto_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit pareto using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_pareto(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_pareto(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_pareto_censored
+
+    subroutine fit_f(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit f using the unchanged native bounded optimizer.
+        !! np must equal 4; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 4) return
+        if (size(upper) /= 4 .or. size(guess) /= 4 .or. size(params) /= 4) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_f(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_f(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_f
+
+    subroutine fit_f_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit f using the unchanged native bounded optimizer.
+        !! np must equal 4; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 4) return
+        if (size(upper) /= 4 .or. size(guess) /= 4 .or. size(params) /= 4) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_f(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_f(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_f_censored
+
+    subroutine fit_powerlaw(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit powerlaw using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_powerlaw(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_powerlaw(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_powerlaw
+
+    subroutine fit_powerlaw_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit powerlaw using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_powerlaw(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_powerlaw(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_powerlaw_censored
+
+    subroutine fit_triang(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit triang using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_triang(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_triang(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_triang
+
+    subroutine fit_triang_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit triang using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_triang(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_triang(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_triang_censored
+
+    subroutine fit_genpareto(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit genpareto using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_genpareto(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_genpareto(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_genpareto
+
+    subroutine fit_genpareto_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit genpareto using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_genpareto(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_genpareto(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_genpareto_censored
+
+    subroutine fit_arcsine(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit arcsine using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_arcsine(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_arcsine(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_arcsine
+
+    subroutine fit_arcsine_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit arcsine using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_arcsine(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_arcsine(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_arcsine_censored
+
+    subroutine fit_lomax(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit lomax using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_lomax(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_lomax(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_lomax
+
+    subroutine fit_lomax_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit lomax using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_lomax(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_lomax(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_lomax_censored
+
+    subroutine fit_chi(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit chi using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_chi(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_chi(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_chi
+
+    subroutine fit_chi_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit chi using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_chi(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_chi(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_chi_censored
+
+    subroutine fit_maxwell(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit maxwell using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_maxwell(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_maxwell(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_maxwell
+
+    subroutine fit_maxwell_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit maxwell using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_maxwell(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_maxwell(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_maxwell_censored
+
+    subroutine fit_cosine(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit cosine using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_cosine(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_cosine(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_cosine
+
+    subroutine fit_cosine_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit cosine using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_cosine(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_cosine(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_cosine_censored
+
+    subroutine fit_semicircular(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit semicircular using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_semicircular(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_semicircular(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_semicircular
+
+    subroutine fit_semicircular_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit semicircular using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_semicircular(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_semicircular(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_semicircular_censored
+
+    subroutine fit_anglit(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit anglit using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_anglit(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_anglit(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_anglit
+
+    subroutine fit_anglit_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit anglit using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_anglit(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_anglit(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_anglit_censored
+
+    subroutine fit_moyal(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit moyal using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_moyal(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_moyal(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_moyal
+
+    subroutine fit_moyal_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit moyal using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_moyal(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_moyal(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_moyal_censored
+
+    subroutine fit_hypsecant(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit hypsecant using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_hypsecant(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_hypsecant(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_hypsecant
+
+    subroutine fit_hypsecant_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit hypsecant using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_hypsecant(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_hypsecant(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_hypsecant_censored
+
+    subroutine fit_invgauss(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit invgauss using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_invgauss(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_invgauss(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_invgauss
+
+    subroutine fit_invgauss_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit invgauss using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_invgauss(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_invgauss(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_invgauss_censored
+
+    subroutine fit_levy(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit levy using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_levy(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_levy(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_levy
+
+    subroutine fit_levy_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit levy using the unchanged native bounded optimizer.
+        !! np must equal 2; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 2) return
+        if (size(upper) /= 2 .or. size(guess) /= 2 .or. size(params) /= 2) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_levy(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_levy(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_levy_censored
+
+    subroutine fit_loglaplace(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit loglaplace using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_loglaplace(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_loglaplace(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_loglaplace
+
+    subroutine fit_loglaplace_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit loglaplace using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_loglaplace(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_loglaplace(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_loglaplace_censored
+
+    subroutine fit_bradford(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit bradford using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_bradford(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_bradford(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_bradford
+
+    subroutine fit_bradford_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit bradford using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_bradford(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_bradford(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_bradford_censored
+
+    subroutine fit_truncexpon(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit truncexpon using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_truncexpon(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_truncexpon(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_truncexpon
+
+    subroutine fit_truncexpon_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit truncexpon using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_truncexpon(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_truncexpon(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_truncexpon_censored
+
+    subroutine fit_fisk(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit fisk using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_fisk(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_fisk(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_fisk
+
+    subroutine fit_fisk_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit fisk using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_fisk(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_fisk(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_fisk_censored
+
+    subroutine fit_dweibull(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit dweibull using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_dweibull(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_dweibull(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_dweibull
+
+    subroutine fit_dweibull_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit dweibull using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_dweibull(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_dweibull(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_dweibull_censored
+
+    subroutine fit_alpha(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit alpha using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_alpha(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_alpha(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_alpha
+
+    subroutine fit_alpha_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit alpha using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_alpha(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_alpha(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_alpha_censored
+
+    subroutine fit_fatiguelife(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit fatiguelife using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_fatiguelife(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_fatiguelife(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_fatiguelife
+
+    subroutine fit_fatiguelife_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit fatiguelife using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_fatiguelife(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_fatiguelife(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_fatiguelife_censored
+
+    subroutine fit_genlogistic(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit genlogistic using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_genlogistic(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_genlogistic(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_genlogistic
+
+    subroutine fit_genlogistic_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit genlogistic using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_genlogistic(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_genlogistic(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_genlogistic_censored
+
+    subroutine fit_gennorm(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit gennorm using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_gennorm(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_gennorm(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_gennorm
+
+    subroutine fit_gennorm_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit gennorm using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_gennorm(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_gennorm(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_gennorm_censored
+
+    subroutine fit_nakagami(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit nakagami using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_nakagami(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_nakagami(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_nakagami
+
+    subroutine fit_nakagami_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit nakagami using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_nakagami(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_nakagami(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_nakagami_censored
+
+    subroutine fit_powernorm(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit powernorm using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_powernorm(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_powernorm(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_powernorm
+
+    subroutine fit_powernorm_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit powernorm using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_powernorm(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_powernorm(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_powernorm_censored
+
+    subroutine fit_loggamma(data, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit loggamma using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension n = size(data)
+        !! @dimension np = size(lower)
+        !! @require n >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations; at least one required by this adapter
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        if (size(data) == 0) return
+        if (.not. all(ieee_is_finite(data))) return
+        if (has_guess == 1) then
+            call native_loggamma(data,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_loggamma(data,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_loggamma
+
+    subroutine fit_loggamma_censored(uncensored, left, right, interval_lower, interval_upper, &
+        lower, upper, guess, has_guess, max_iter, tolerance, params, &
+        nllf, iterations, evaluations, fit_status, success, status)
+        !! Fit loggamma using the unchanged native bounded optimizer.
+        !! np must equal 3; canonical parameter order is documented in fit_shapes.md.
+        !! @dimension nu = size(uncensored)
+        !! @dimension nl = size(left)
+        !! @dimension nr = size(right)
+        !! @dimension ni = size(interval_lower)
+        !! @dimension np = size(lower)
+        !! @require nu >= 0
+        !! @require nl >= 0
+        !! @require nr >= 0
+        !! @require ni >= 0
+        !! @require np >= 1
+        !! All parameter vectors have length np; guess is ignored when has_guess=0.
+        !! Adapter status and native fit_status are separate; unsuccessful fits retain diagnostics.
+        real(dp), intent(in) :: uncensored(:) !! shape (nu); finite exact observations
+        real(dp), intent(in) :: left(:) !! shape (nl); finite upper censoring limits
+        real(dp), intent(in) :: right(:) !! shape (nr); finite lower censoring limits
+        real(dp), intent(in) :: interval_lower(:) !! shape (ni); ordered interval lower endpoints
+        real(dp), intent(in) :: interval_upper(:) !! shape (ni); paired interval upper endpoints
+        real(dp), intent(in) :: lower(:) !! shape (np); finite parameter lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (np); finite upper bounds; equality fixes a parameter
+        real(dp), intent(in) :: guess(:) !! shape (np); starting parameters; ignored when has_guess=0
+        integer, intent(in) :: has_guess !! 0 omit starting guess, 1 supply it
+        integer, intent(in) :: max_iter !! maximum native optimizer sweeps, > 0
+        real(dp), intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(dp), intent(out) :: params(:) !! shape (np); fitted parameters or NaNs
+        real(dp), intent(out) :: nllf !! native negative log likelihood at returned parameters
+        integer, intent(out) :: iterations !! native optimizer sweep count
+        integer, intent(out) :: evaluations !! native objective evaluation count
+        integer, intent(out) :: fit_status !! native fit status, 0 through 4
+        integer, intent(out) :: success !! native success flag as integer 0 or 1
+        integer, intent(out) :: status !! 0 native result; 1 shape/count; 2 data/flag; 3 internal result
+        type(fit_result) :: result
+        type(censored_data) :: sample
+
+        params = quiet_nan(0.0_dp)
+        nllf = quiet_nan(0.0_dp)
+        iterations = 0
+        evaluations = 0
+        fit_status = 2
+        success = 0
+        status = 1
+        if (size(lower) /= 3) return
+        if (size(upper) /= 3 .or. size(guess) /= 3 .or. size(params) /= 3) return
+        status = 2
+        if (has_guess /= 0 .and. has_guess /= 1) return
+        call pack_fit_samples(uncensored,left,right,interval_lower,interval_upper,sample,status)
+        if (status /= 0) return
+        if (has_guess == 1) then
+            call native_loggamma(sample,lower,upper,result,guess,max_iter,tolerance)
+        else
+            call native_loggamma(sample,lower,upper,result, &
+                max_iter=max_iter,tolerance=tolerance)
+        end if
+        call unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
+    end subroutine fit_loggamma_censored
 
     subroutine unpack_fit_result(result,params,nllf,iterations,evaluations,fit_status,success,status)
         !! np=size(params), the caller's family parameter count, >=1.

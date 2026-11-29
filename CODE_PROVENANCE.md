@@ -13050,3 +13050,14 @@ SciPy supplies independent fixed-parameter density comparisons; normal and
 exponential optima are also checked using their standard analytic MLEs, including
 the exponential total-exposure/exact-count right-censoring identity. No new
 third-party source, runtime dependency or license text is imported.
+
+### Bounded fitting interface extension (2026-11-29)
+
+The thirty-family extension of `src/c_api/fit_bridge.f90`, generated adapter
+policy, Python facade and tests is original MIT SciFort interface code. It calls
+existing ordinary/censored native fit generics; no numerical implementation,
+coefficient, stopping rule or third-party source is imported. Native fitting
+source edits only document observation-array shapes. Existing numerical
+provenance and notices remain applicable. SciPy is used for independent
+fixed-parameter density reference values in tests. No new dependency or license
+text is added.

@@ -4,62 +4,150 @@ module scifort_c_api_generated_fit
     use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
     use scifort_kinds, only : cg_kind => dp
-    use scifort_fit_bridge, only : cg_native_0 => fit_beta
-    use scifort_fit_bridge, only : cg_native_1 => fit_beta_censored
-    use scifort_fit_bridge, only : cg_native_2 => fit_betaprime
-    use scifort_fit_bridge, only : cg_native_3 => fit_betaprime_censored
-    use scifort_fit_bridge, only : cg_native_4 => fit_burr
-    use scifort_fit_bridge, only : cg_native_5 => fit_burr12
-    use scifort_fit_bridge, only : cg_native_6 => fit_burr12_censored
-    use scifort_fit_bridge, only : cg_native_7 => fit_burr_censored
-    use scifort_fit_bridge, only : cg_native_8 => fit_cauchy
-    use scifort_fit_bridge, only : cg_native_9 => fit_cauchy_censored
-    use scifort_fit_bridge, only : cg_native_10 => fit_exponential
-    use scifort_fit_bridge, only : cg_native_11 => fit_exponential_censored
-    use scifort_fit_bridge, only : cg_native_12 => fit_gamma
-    use scifort_fit_bridge, only : cg_native_13 => fit_gamma_censored
-    use scifort_fit_bridge, only : cg_native_14 => fit_gumbel_l
-    use scifort_fit_bridge, only : cg_native_15 => fit_gumbel_l_censored
-    use scifort_fit_bridge, only : cg_native_16 => fit_gumbel_r
-    use scifort_fit_bridge, only : cg_native_17 => fit_gumbel_r_censored
-    use scifort_fit_bridge, only : cg_native_18 => fit_halfcauchy
-    use scifort_fit_bridge, only : cg_native_19 => fit_halfcauchy_censored
-    use scifort_fit_bridge, only : cg_native_20 => fit_halflogistic
-    use scifort_fit_bridge, only : cg_native_21 => fit_halflogistic_censored
-    use scifort_fit_bridge, only : cg_native_22 => fit_halfnorm
-    use scifort_fit_bridge, only : cg_native_23 => fit_halfnorm_censored
-    use scifort_fit_bridge, only : cg_native_24 => fit_invgamma
-    use scifort_fit_bridge, only : cg_native_25 => fit_invgamma_censored
-    use scifort_fit_bridge, only : cg_native_26 => fit_laplace
-    use scifort_fit_bridge, only : cg_native_27 => fit_laplace_censored
-    use scifort_fit_bridge, only : cg_native_28 => fit_logistic
-    use scifort_fit_bridge, only : cg_native_29 => fit_logistic_censored
-    use scifort_fit_bridge, only : cg_native_30 => fit_lognormal
-    use scifort_fit_bridge, only : cg_native_31 => fit_lognormal_censored
-    use scifort_fit_bridge, only : cg_native_32 => fit_normal
-    use scifort_fit_bridge, only : cg_native_33 => fit_normal_censored
-    use scifort_fit_bridge, only : cg_native_34 => fit_rayleigh
-    use scifort_fit_bridge, only : cg_native_35 => fit_rayleigh_censored
-    use scifort_fit_bridge, only : cg_native_36 => fit_uniform
-    use scifort_fit_bridge, only : cg_native_37 => fit_uniform_censored
-    use scifort_fit_bridge, only : cg_native_38 => fit_weibull
-    use scifort_fit_bridge, only : cg_native_39 => fit_weibull_censored
+    use scifort_fit_bridge, only : cg_native_0 => fit_alpha
+    use scifort_fit_bridge, only : cg_native_1 => fit_alpha_censored
+    use scifort_fit_bridge, only : cg_native_2 => fit_anglit
+    use scifort_fit_bridge, only : cg_native_3 => fit_anglit_censored
+    use scifort_fit_bridge, only : cg_native_4 => fit_arcsine
+    use scifort_fit_bridge, only : cg_native_5 => fit_arcsine_censored
+    use scifort_fit_bridge, only : cg_native_6 => fit_beta
+    use scifort_fit_bridge, only : cg_native_7 => fit_beta_censored
+    use scifort_fit_bridge, only : cg_native_8 => fit_betaprime
+    use scifort_fit_bridge, only : cg_native_9 => fit_betaprime_censored
+    use scifort_fit_bridge, only : cg_native_10 => fit_bradford
+    use scifort_fit_bridge, only : cg_native_11 => fit_bradford_censored
+    use scifort_fit_bridge, only : cg_native_12 => fit_burr
+    use scifort_fit_bridge, only : cg_native_13 => fit_burr12
+    use scifort_fit_bridge, only : cg_native_14 => fit_burr12_censored
+    use scifort_fit_bridge, only : cg_native_15 => fit_burr_censored
+    use scifort_fit_bridge, only : cg_native_16 => fit_cauchy
+    use scifort_fit_bridge, only : cg_native_17 => fit_cauchy_censored
+    use scifort_fit_bridge, only : cg_native_18 => fit_chi
+    use scifort_fit_bridge, only : cg_native_19 => fit_chi2
+    use scifort_fit_bridge, only : cg_native_20 => fit_chi2_censored
+    use scifort_fit_bridge, only : cg_native_21 => fit_chi_censored
+    use scifort_fit_bridge, only : cg_native_22 => fit_cosine
+    use scifort_fit_bridge, only : cg_native_23 => fit_cosine_censored
+    use scifort_fit_bridge, only : cg_native_24 => fit_dweibull
+    use scifort_fit_bridge, only : cg_native_25 => fit_dweibull_censored
+    use scifort_fit_bridge, only : cg_native_26 => fit_exponential
+    use scifort_fit_bridge, only : cg_native_27 => fit_exponential_censored
+    use scifort_fit_bridge, only : cg_native_28 => fit_f
+    use scifort_fit_bridge, only : cg_native_29 => fit_f_censored
+    use scifort_fit_bridge, only : cg_native_30 => fit_fatiguelife
+    use scifort_fit_bridge, only : cg_native_31 => fit_fatiguelife_censored
+    use scifort_fit_bridge, only : cg_native_32 => fit_fisk
+    use scifort_fit_bridge, only : cg_native_33 => fit_fisk_censored
+    use scifort_fit_bridge, only : cg_native_34 => fit_gamma
+    use scifort_fit_bridge, only : cg_native_35 => fit_gamma_censored
+    use scifort_fit_bridge, only : cg_native_36 => fit_genlogistic
+    use scifort_fit_bridge, only : cg_native_37 => fit_genlogistic_censored
+    use scifort_fit_bridge, only : cg_native_38 => fit_gennorm
+    use scifort_fit_bridge, only : cg_native_39 => fit_gennorm_censored
+    use scifort_fit_bridge, only : cg_native_40 => fit_genpareto
+    use scifort_fit_bridge, only : cg_native_41 => fit_genpareto_censored
+    use scifort_fit_bridge, only : cg_native_42 => fit_gumbel_l
+    use scifort_fit_bridge, only : cg_native_43 => fit_gumbel_l_censored
+    use scifort_fit_bridge, only : cg_native_44 => fit_gumbel_r
+    use scifort_fit_bridge, only : cg_native_45 => fit_gumbel_r_censored
+    use scifort_fit_bridge, only : cg_native_46 => fit_halfcauchy
+    use scifort_fit_bridge, only : cg_native_47 => fit_halfcauchy_censored
+    use scifort_fit_bridge, only : cg_native_48 => fit_halflogistic
+    use scifort_fit_bridge, only : cg_native_49 => fit_halflogistic_censored
+    use scifort_fit_bridge, only : cg_native_50 => fit_halfnorm
+    use scifort_fit_bridge, only : cg_native_51 => fit_halfnorm_censored
+    use scifort_fit_bridge, only : cg_native_52 => fit_hypsecant
+    use scifort_fit_bridge, only : cg_native_53 => fit_hypsecant_censored
+    use scifort_fit_bridge, only : cg_native_54 => fit_invgamma
+    use scifort_fit_bridge, only : cg_native_55 => fit_invgamma_censored
+    use scifort_fit_bridge, only : cg_native_56 => fit_invgauss
+    use scifort_fit_bridge, only : cg_native_57 => fit_invgauss_censored
+    use scifort_fit_bridge, only : cg_native_58 => fit_laplace
+    use scifort_fit_bridge, only : cg_native_59 => fit_laplace_censored
+    use scifort_fit_bridge, only : cg_native_60 => fit_levy
+    use scifort_fit_bridge, only : cg_native_61 => fit_levy_censored
+    use scifort_fit_bridge, only : cg_native_62 => fit_loggamma
+    use scifort_fit_bridge, only : cg_native_63 => fit_loggamma_censored
+    use scifort_fit_bridge, only : cg_native_64 => fit_logistic
+    use scifort_fit_bridge, only : cg_native_65 => fit_logistic_censored
+    use scifort_fit_bridge, only : cg_native_66 => fit_loglaplace
+    use scifort_fit_bridge, only : cg_native_67 => fit_loglaplace_censored
+    use scifort_fit_bridge, only : cg_native_68 => fit_lognormal
+    use scifort_fit_bridge, only : cg_native_69 => fit_lognormal_censored
+    use scifort_fit_bridge, only : cg_native_70 => fit_lomax
+    use scifort_fit_bridge, only : cg_native_71 => fit_lomax_censored
+    use scifort_fit_bridge, only : cg_native_72 => fit_maxwell
+    use scifort_fit_bridge, only : cg_native_73 => fit_maxwell_censored
+    use scifort_fit_bridge, only : cg_native_74 => fit_moyal
+    use scifort_fit_bridge, only : cg_native_75 => fit_moyal_censored
+    use scifort_fit_bridge, only : cg_native_76 => fit_nakagami
+    use scifort_fit_bridge, only : cg_native_77 => fit_nakagami_censored
+    use scifort_fit_bridge, only : cg_native_78 => fit_normal
+    use scifort_fit_bridge, only : cg_native_79 => fit_normal_censored
+    use scifort_fit_bridge, only : cg_native_80 => fit_pareto
+    use scifort_fit_bridge, only : cg_native_81 => fit_pareto_censored
+    use scifort_fit_bridge, only : cg_native_82 => fit_powerlaw
+    use scifort_fit_bridge, only : cg_native_83 => fit_powerlaw_censored
+    use scifort_fit_bridge, only : cg_native_84 => fit_powernorm
+    use scifort_fit_bridge, only : cg_native_85 => fit_powernorm_censored
+    use scifort_fit_bridge, only : cg_native_86 => fit_rayleigh
+    use scifort_fit_bridge, only : cg_native_87 => fit_rayleigh_censored
+    use scifort_fit_bridge, only : cg_native_88 => fit_semicircular
+    use scifort_fit_bridge, only : cg_native_89 => fit_semicircular_censored
+    use scifort_fit_bridge, only : cg_native_90 => fit_t
+    use scifort_fit_bridge, only : cg_native_91 => fit_t_censored
+    use scifort_fit_bridge, only : cg_native_92 => fit_triang
+    use scifort_fit_bridge, only : cg_native_93 => fit_triang_censored
+    use scifort_fit_bridge, only : cg_native_94 => fit_truncexpon
+    use scifort_fit_bridge, only : cg_native_95 => fit_truncexpon_censored
+    use scifort_fit_bridge, only : cg_native_96 => fit_uniform
+    use scifort_fit_bridge, only : cg_native_97 => fit_uniform_censored
+    use scifort_fit_bridge, only : cg_native_98 => fit_weibull
+    use scifort_fit_bridge, only : cg_native_99 => fit_weibull_censored
     implicit none
     private
+    public :: scifort_alpha_fit_censored_f64
+    public :: scifort_alpha_fit_f64
+    public :: scifort_anglit_fit_censored_f64
+    public :: scifort_anglit_fit_f64
+    public :: scifort_arcsine_fit_censored_f64
+    public :: scifort_arcsine_fit_f64
     public :: scifort_beta_fit_censored_f64
     public :: scifort_beta_fit_f64
     public :: scifort_betaprime_fit_censored_f64
     public :: scifort_betaprime_fit_f64
+    public :: scifort_bradford_fit_censored_f64
+    public :: scifort_bradford_fit_f64
     public :: scifort_burr12_fit_censored_f64
     public :: scifort_burr12_fit_f64
     public :: scifort_burr_fit_censored_f64
     public :: scifort_burr_fit_f64
     public :: scifort_cauchy_fit_censored_f64
     public :: scifort_cauchy_fit_f64
+    public :: scifort_chi2_fit_censored_f64
+    public :: scifort_chi2_fit_f64
+    public :: scifort_chi_fit_censored_f64
+    public :: scifort_chi_fit_f64
+    public :: scifort_cosine_fit_censored_f64
+    public :: scifort_cosine_fit_f64
+    public :: scifort_dweibull_fit_censored_f64
+    public :: scifort_dweibull_fit_f64
     public :: scifort_exponential_fit_censored_f64
     public :: scifort_exponential_fit_f64
+    public :: scifort_f_fit_censored_f64
+    public :: scifort_f_fit_f64
+    public :: scifort_fatiguelife_fit_censored_f64
+    public :: scifort_fatiguelife_fit_f64
+    public :: scifort_fisk_fit_censored_f64
+    public :: scifort_fisk_fit_f64
     public :: scifort_gamma_fit_censored_f64
     public :: scifort_gamma_fit_f64
+    public :: scifort_genlogistic_fit_censored_f64
+    public :: scifort_genlogistic_fit_f64
+    public :: scifort_gennorm_fit_censored_f64
+    public :: scifort_gennorm_fit_f64
+    public :: scifort_genpareto_fit_censored_f64
+    public :: scifort_genpareto_fit_f64
     public :: scifort_gumbel_l_fit_censored_f64
     public :: scifort_gumbel_l_fit_f64
     public :: scifort_gumbel_r_fit_censored_f64
@@ -70,23 +158,436 @@ module scifort_c_api_generated_fit
     public :: scifort_halflogistic_fit_f64
     public :: scifort_halfnorm_fit_censored_f64
     public :: scifort_halfnorm_fit_f64
+    public :: scifort_hypsecant_fit_censored_f64
+    public :: scifort_hypsecant_fit_f64
     public :: scifort_invgamma_fit_censored_f64
     public :: scifort_invgamma_fit_f64
+    public :: scifort_invgauss_fit_censored_f64
+    public :: scifort_invgauss_fit_f64
     public :: scifort_laplace_fit_censored_f64
     public :: scifort_laplace_fit_f64
+    public :: scifort_levy_fit_censored_f64
+    public :: scifort_levy_fit_f64
+    public :: scifort_loggamma_fit_censored_f64
+    public :: scifort_loggamma_fit_f64
     public :: scifort_logistic_fit_censored_f64
     public :: scifort_logistic_fit_f64
+    public :: scifort_loglaplace_fit_censored_f64
+    public :: scifort_loglaplace_fit_f64
     public :: scifort_lognormal_fit_censored_f64
     public :: scifort_lognormal_fit_f64
+    public :: scifort_lomax_fit_censored_f64
+    public :: scifort_lomax_fit_f64
+    public :: scifort_maxwell_fit_censored_f64
+    public :: scifort_maxwell_fit_f64
+    public :: scifort_moyal_fit_censored_f64
+    public :: scifort_moyal_fit_f64
+    public :: scifort_nakagami_fit_censored_f64
+    public :: scifort_nakagami_fit_f64
     public :: scifort_normal_fit_censored_f64
     public :: scifort_normal_fit_f64
+    public :: scifort_pareto_fit_censored_f64
+    public :: scifort_pareto_fit_f64
+    public :: scifort_powerlaw_fit_censored_f64
+    public :: scifort_powerlaw_fit_f64
+    public :: scifort_powernorm_fit_censored_f64
+    public :: scifort_powernorm_fit_f64
     public :: scifort_rayleigh_fit_censored_f64
     public :: scifort_rayleigh_fit_f64
+    public :: scifort_semicircular_fit_censored_f64
+    public :: scifort_semicircular_fit_f64
+    public :: scifort_t_fit_censored_f64
+    public :: scifort_t_fit_f64
+    public :: scifort_triang_fit_censored_f64
+    public :: scifort_triang_fit_f64
+    public :: scifort_truncexpon_fit_censored_f64
+    public :: scifort_truncexpon_fit_f64
     public :: scifort_uniform_fit_censored_f64
     public :: scifort_uniform_fit_f64
     public :: scifort_weibull_fit_censored_f64
     public :: scifort_weibull_fit_f64
 contains
+
+    subroutine scifort_alpha_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_alpha_fit_f64")
+        !! Return native alpha bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_0( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_alpha_fit_f64
+
+    subroutine scifort_alpha_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_alpha_fit_censored_f64")
+        !! Return native alpha bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_1( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_alpha_fit_censored_f64
+
+    subroutine scifort_anglit_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_anglit_fit_f64")
+        !! Return native anglit bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_2( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_anglit_fit_f64
+
+    subroutine scifort_anglit_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_anglit_fit_censored_f64")
+        !! Return native anglit bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_3( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_anglit_fit_censored_f64
+
+    subroutine scifort_arcsine_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_arcsine_fit_f64")
+        !! Return native arcsine bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_4( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_arcsine_fit_f64
+
+    subroutine scifort_arcsine_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_arcsine_fit_censored_f64")
+        !! Return native arcsine bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_5( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_arcsine_fit_censored_f64
 
     subroutine scifort_beta_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -123,7 +624,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_0( &
+        call cg_native_6( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -194,7 +695,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_1( &
+        call cg_native_7( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -250,7 +751,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_2( &
+        call cg_native_8( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -321,7 +822,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_9( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -341,6 +842,133 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_betaprime_fit_censored_f64
+
+    subroutine scifort_bradford_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_bradford_fit_f64")
+        !! Return native bradford bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_10( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_bradford_fit_f64
+
+    subroutine scifort_bradford_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_bradford_fit_censored_f64")
+        !! Return native bradford bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_11( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_bradford_fit_censored_f64
 
     subroutine scifort_burr_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -377,7 +1005,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_12( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -429,7 +1057,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_13( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -500,7 +1128,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_14( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -575,7 +1203,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_7( &
+        call cg_native_15( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -631,7 +1259,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_8( &
+        call cg_native_16( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -702,7 +1330,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_9( &
+        call cg_native_17( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -722,6 +1350,514 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_cauchy_fit_censored_f64
+
+    subroutine scifort_chi_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_chi_fit_f64")
+        !! Return native chi bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_18( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_chi_fit_f64
+
+    subroutine scifort_chi2_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_chi2_fit_f64")
+        !! Return native chi2 bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_19( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_chi2_fit_f64
+
+    subroutine scifort_chi2_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_chi2_fit_censored_f64")
+        !! Return native chi2 bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_20( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_chi2_fit_censored_f64
+
+    subroutine scifort_chi_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_chi_fit_censored_f64")
+        !! Return native chi bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_21( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_chi_fit_censored_f64
+
+    subroutine scifort_cosine_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_cosine_fit_f64")
+        !! Return native cosine bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_22( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_cosine_fit_f64
+
+    subroutine scifort_cosine_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_cosine_fit_censored_f64")
+        !! Return native cosine bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_23( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_cosine_fit_censored_f64
+
+    subroutine scifort_dweibull_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_dweibull_fit_f64")
+        !! Return native dweibull bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_24( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_dweibull_fit_f64
+
+    subroutine scifort_dweibull_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_dweibull_fit_censored_f64")
+        !! Return native dweibull bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_25( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_dweibull_fit_censored_f64
 
     subroutine scifort_exponential_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -758,7 +1894,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_10( &
+        call cg_native_26( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -829,7 +1965,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_11( &
+        call cg_native_27( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -849,6 +1985,387 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_exponential_fit_censored_f64
+
+    subroutine scifort_f_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_f_fit_f64")
+        !! Return native f bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_28( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_f_fit_f64
+
+    subroutine scifort_f_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_f_fit_censored_f64")
+        !! Return native f bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_29( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_f_fit_censored_f64
+
+    subroutine scifort_fatiguelife_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_fatiguelife_fit_f64")
+        !! Return native fatiguelife bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_30( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_fatiguelife_fit_f64
+
+    subroutine scifort_fatiguelife_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_fatiguelife_fit_censored_f64")
+        !! Return native fatiguelife bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_31( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_fatiguelife_fit_censored_f64
+
+    subroutine scifort_fisk_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_fisk_fit_f64")
+        !! Return native fisk bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_32( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_fisk_fit_f64
+
+    subroutine scifort_fisk_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_fisk_fit_censored_f64")
+        !! Return native fisk bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_33( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_fisk_fit_censored_f64
 
     subroutine scifort_gamma_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -885,7 +2402,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_12( &
+        call cg_native_34( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -956,7 +2473,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_13( &
+        call cg_native_35( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -976,6 +2493,387 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_gamma_fit_censored_f64
+
+    subroutine scifort_genlogistic_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_genlogistic_fit_f64")
+        !! Return native genlogistic bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_36( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_genlogistic_fit_f64
+
+    subroutine scifort_genlogistic_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_genlogistic_fit_censored_f64")
+        !! Return native genlogistic bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_37( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_genlogistic_fit_censored_f64
+
+    subroutine scifort_gennorm_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_gennorm_fit_f64")
+        !! Return native gennorm bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_38( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_gennorm_fit_f64
+
+    subroutine scifort_gennorm_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_gennorm_fit_censored_f64")
+        !! Return native gennorm bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_39( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_gennorm_fit_censored_f64
+
+    subroutine scifort_genpareto_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_genpareto_fit_f64")
+        !! Return native genpareto bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_40( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_genpareto_fit_f64
+
+    subroutine scifort_genpareto_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_genpareto_fit_censored_f64")
+        !! Return native genpareto bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_41( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_genpareto_fit_censored_f64
 
     subroutine scifort_gumbel_l_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -1012,7 +2910,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_14( &
+        call cg_native_42( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1083,7 +2981,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_15( &
+        call cg_native_43( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1139,7 +3037,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_16( &
+        call cg_native_44( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1210,7 +3108,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_17( &
+        call cg_native_45( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1266,7 +3164,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_18( &
+        call cg_native_46( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1337,7 +3235,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_19( &
+        call cg_native_47( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1393,7 +3291,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_20( &
+        call cg_native_48( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1464,7 +3362,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_21( &
+        call cg_native_49( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1520,7 +3418,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_22( &
+        call cg_native_50( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1591,7 +3489,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_23( &
+        call cg_native_51( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1611,6 +3509,133 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_halfnorm_fit_censored_f64
+
+    subroutine scifort_hypsecant_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_hypsecant_fit_f64")
+        !! Return native hypsecant bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_52( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_hypsecant_fit_f64
+
+    subroutine scifort_hypsecant_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_hypsecant_fit_censored_f64")
+        !! Return native hypsecant bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_53( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_hypsecant_fit_censored_f64
 
     subroutine scifort_invgamma_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -1647,7 +3672,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_24( &
+        call cg_native_54( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1718,7 +3743,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_25( &
+        call cg_native_55( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1738,6 +3763,133 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_invgamma_fit_censored_f64
+
+    subroutine scifort_invgauss_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_invgauss_fit_f64")
+        !! Return native invgauss bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_56( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_invgauss_fit_f64
+
+    subroutine scifort_invgauss_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_invgauss_fit_censored_f64")
+        !! Return native invgauss bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_57( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_invgauss_fit_censored_f64
 
     subroutine scifort_laplace_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -1774,7 +3926,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_26( &
+        call cg_native_58( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1845,7 +3997,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_27( &
+        call cg_native_59( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1865,6 +4017,260 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_laplace_fit_censored_f64
+
+    subroutine scifort_levy_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_levy_fit_f64")
+        !! Return native levy bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_60( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_levy_fit_f64
+
+    subroutine scifort_levy_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_levy_fit_censored_f64")
+        !! Return native levy bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_61( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_levy_fit_censored_f64
+
+    subroutine scifort_loggamma_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_loggamma_fit_f64")
+        !! Return native loggamma bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_62( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_loggamma_fit_f64
+
+    subroutine scifort_loggamma_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_loggamma_fit_censored_f64")
+        !! Return native loggamma bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_63( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_loggamma_fit_censored_f64
 
     subroutine scifort_logistic_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -1901,7 +4307,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_28( &
+        call cg_native_64( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -1972,7 +4378,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_29( &
+        call cg_native_65( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -1992,6 +4398,133 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_logistic_fit_censored_f64
+
+    subroutine scifort_loglaplace_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_loglaplace_fit_f64")
+        !! Return native loglaplace bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_66( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_loglaplace_fit_f64
+
+    subroutine scifort_loglaplace_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_loglaplace_fit_censored_f64")
+        !! Return native loglaplace bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_67( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_loglaplace_fit_censored_f64
 
     subroutine scifort_lognormal_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -2028,7 +4561,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_30( &
+        call cg_native_68( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -2099,7 +4632,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_31( &
+        call cg_native_69( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -2119,6 +4652,514 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_lognormal_fit_censored_f64
+
+    subroutine scifort_lomax_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_lomax_fit_f64")
+        !! Return native lomax bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_70( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_lomax_fit_f64
+
+    subroutine scifort_lomax_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_lomax_fit_censored_f64")
+        !! Return native lomax bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_71( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_lomax_fit_censored_f64
+
+    subroutine scifort_maxwell_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_maxwell_fit_f64")
+        !! Return native maxwell bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_72( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_maxwell_fit_f64
+
+    subroutine scifort_maxwell_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_maxwell_fit_censored_f64")
+        !! Return native maxwell bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_73( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_maxwell_fit_censored_f64
+
+    subroutine scifort_moyal_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_moyal_fit_f64")
+        !! Return native moyal bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_74( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_moyal_fit_f64
+
+    subroutine scifort_moyal_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_moyal_fit_censored_f64")
+        !! Return native moyal bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_75( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_moyal_fit_censored_f64
+
+    subroutine scifort_nakagami_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_nakagami_fit_f64")
+        !! Return native nakagami bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_76( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_nakagami_fit_f64
+
+    subroutine scifort_nakagami_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_nakagami_fit_censored_f64")
+        !! Return native nakagami bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_77( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_nakagami_fit_censored_f64
 
     subroutine scifort_normal_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -2155,7 +5196,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_32( &
+        call cg_native_78( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -2226,7 +5267,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_33( &
+        call cg_native_79( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -2246,6 +5287,387 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_normal_fit_censored_f64
+
+    subroutine scifort_pareto_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_pareto_fit_f64")
+        !! Return native pareto bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_80( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_pareto_fit_f64
+
+    subroutine scifort_pareto_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_pareto_fit_censored_f64")
+        !! Return native pareto bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_81( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_pareto_fit_censored_f64
+
+    subroutine scifort_powerlaw_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_powerlaw_fit_f64")
+        !! Return native powerlaw bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_82( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_powerlaw_fit_f64
+
+    subroutine scifort_powerlaw_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_powerlaw_fit_censored_f64")
+        !! Return native powerlaw bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_83( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_powerlaw_fit_censored_f64
+
+    subroutine scifort_powernorm_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_powernorm_fit_f64")
+        !! Return native powernorm bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_84( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_powernorm_fit_f64
+
+    subroutine scifort_powernorm_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_powernorm_fit_censored_f64")
+        !! Return native powernorm bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_85( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_powernorm_fit_censored_f64
 
     subroutine scifort_rayleigh_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -2282,7 +5704,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_34( &
+        call cg_native_86( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -2353,7 +5775,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_35( &
+        call cg_native_87( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -2373,6 +5795,514 @@ contains
             success=success, &
             status=status)
     end subroutine scifort_rayleigh_fit_censored_f64
+
+    subroutine scifort_semicircular_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_semicircular_fit_f64")
+        !! Return native semicircular bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_88( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_semicircular_fit_f64
+
+    subroutine scifort_semicircular_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_semicircular_fit_censored_f64")
+        !! Return native semicircular bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_89( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_semicircular_fit_censored_f64
+
+    subroutine scifort_t_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_t_fit_f64")
+        !! Return native t bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_90( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_t_fit_f64
+
+    subroutine scifort_t_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_t_fit_censored_f64")
+        !! Return native t bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_91( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_t_fit_censored_f64
+
+    subroutine scifort_triang_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_triang_fit_f64")
+        !! Return native triang bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_92( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_triang_fit_f64
+
+    subroutine scifort_triang_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_triang_fit_censored_f64")
+        !! Return native triang bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_93( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_triang_fit_censored_f64
+
+    subroutine scifort_truncexpon_fit_f64( &
+        n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
+        fit_status, success, status) &
+        bind(c, name="scifort_truncexpon_fit_f64")
+        !! Return native truncexpon bounded fit parameters and diagnostics.
+        integer(c_int), value, intent(in) :: n !! ordinary observation count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: data(n) !! finite observations; nonempty required
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_94( &
+            data=data, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_truncexpon_fit_f64
+
+    subroutine scifort_truncexpon_fit_censored_f64( &
+        nu, nl, nr, ni, np, uncensored, left, right, interval_lower, interval_upper, lower, upper, guess, has_guess, &
+        max_iter, tolerance, params, nllf, iterations, evaluations, fit_status, success, status) &
+        bind(c, name="scifort_truncexpon_fit_censored_f64")
+        !! Return native truncexpon bounded fit parameters and diagnostics for censored data.
+        integer(c_int), value, intent(in) :: nu !! exact observation count, >= 0
+        integer(c_int), value, intent(in) :: nl !! left-censored count, >= 0
+        integer(c_int), value, intent(in) :: nr !! right-censored count, >= 0
+        integer(c_int), value, intent(in) :: ni !! interval count, >= 0
+        integer(c_int), value, intent(in) :: np !! parameter vector length, >= 1; family count required
+        real(c_double), intent(in) :: uncensored(nu) !! finite exact observations
+        real(c_double), intent(in) :: left(nl) !! finite upper censoring limits
+        real(c_double), intent(in) :: right(nr) !! finite lower censoring limits
+        real(c_double), intent(in) :: interval_lower(ni) !! ordered interval lower endpoints
+        real(c_double), intent(in) :: interval_upper(ni) !! paired interval upper endpoints; one endpoint may be infinite
+        real(c_double), intent(in) :: lower(np) !! parameter lower bounds in family order
+        real(c_double), intent(in) :: upper(np) !! parameter upper bounds; equal bounds fix parameters
+        real(c_double), intent(in) :: guess(np) !! starting parameters, ignored when has_guess is zero
+        integer(c_int), value, intent(in) :: has_guess !! 0 omit guess; 1 use supplied vector
+        integer(c_int), value, intent(in) :: max_iter !! native sweep limit, > 0
+        real(c_double), value, intent(in) :: tolerance !! finite positive relative parameter tolerance
+        real(c_double), intent(inout) :: params(np) !! caller-owned fitted parameter buffer
+        real(c_double), intent(inout) :: nllf !! native negative log likelihood
+        integer(c_int), intent(inout) :: iterations !! native sweep count
+        integer(c_int), intent(inout) :: evaluations !! native objective evaluation count
+        integer(c_int), intent(inout) :: fit_status !! native status: 0 success; 1 limit; 2 invalid; 3/4 no finite fit
+        integer(c_int), intent(inout) :: success !! native success flag, 0 or 1
+        integer(c_int), intent(out) :: status !! adapter: 0 native result; 1 shape/count; 2 data/flag; 3 result
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nu < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nl < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (nr < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (ni < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (np < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_95( &
+            uncensored=uncensored, &
+            left=left, &
+            right=right, &
+            interval_lower=interval_lower, &
+            interval_upper=interval_upper, &
+            lower=lower, &
+            upper=upper, &
+            guess=guess, &
+            has_guess=has_guess, &
+            max_iter=max_iter, &
+            tolerance=tolerance, &
+            params=params, &
+            nllf=nllf, &
+            iterations=iterations, &
+            evaluations=evaluations, &
+            fit_status=fit_status, &
+            success=success, &
+            status=status)
+    end subroutine scifort_truncexpon_fit_censored_f64
 
     subroutine scifort_uniform_fit_f64( &
         n, np, data, lower, upper, guess, has_guess, max_iter, tolerance, params, nllf, iterations, evaluations, &
@@ -2409,7 +6339,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_36( &
+        call cg_native_96( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -2480,7 +6410,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_37( &
+        call cg_native_97( &
             uncensored=uncensored, &
             left=left, &
             right=right, &
@@ -2536,7 +6466,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_38( &
+        call cg_native_98( &
             data=data, &
             lower=lower, &
             upper=upper, &
@@ -2607,7 +6537,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_39( &
+        call cg_native_99( &
             uncensored=uncensored, &
             left=left, &
             right=right, &

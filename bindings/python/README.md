@@ -3262,7 +3262,7 @@ compilers/platforms were not newly validated.
 
 `api.fit.<family>` fits ordinary observations and
 `api.fit.<family>_censored` fits exact, left/right and interval-censored groups.
-Twenty families have both methods (40 C/Python entry points). See the
+Fifty families have both methods (100 C/Python entry points). See the
 [family/parameter-order table and contracts](../../docs/fit_shapes.md),
 [generated shape contracts](../../docs/fit_bridge_shapes.md), and
 [C header](../../include/scifort_generated_fit.h).
@@ -3273,6 +3273,16 @@ ordinary = api.fit.normal([0.2, 0.4, 0.7, 0.9],
 censored = api.fit.exponential_censored([0.2, 0.4, 0.7], right=[1.0],
                                         lower=[0.0, 0.01], upper=[0.0, 3.0])
 print(ordinary.params, ordinary.success, censored.status)
+```
+
+The expanded set includes Student t and Pareto fits. Here the first bound pair
+fixes the shape parameter; Pareto also has a fixed location:
+
+```python
+t_fit = api.fit.t([-1.0, -0.4, 0.2, 0.6, 1.1],
+                  lower=[5.0, -2.0, 0.1], upper=[5.0, 2.0, 3.0])
+pareto_fit = api.fit.pareto_censored([0.2, 0.4, 0.7], right=[0.8],
+                                    lower=[2.0, -1.0, 0.1], upper=[2.0, -1.0, 0.8])
 ```
 
 Bounds and optional `guess` use canonical native parameter order, ending in
@@ -3325,3 +3335,31 @@ only their shape comments were edited. Source encodings, ASCII, line lengths,
 local links and whitespace were checked. The full numerical suite was not rerun
 for this additive interface batch; other compilers/platforms were not newly
 validated.
+
+### Thirty-family fitting extension validation (2026-11-29)
+
+Seven fitting tests, ten general binding tests and seven censored-likelihood
+regression tests passed (24 test methods), using the focused commands above.
+The fitting tests now cover all 100 entry points in checked
+(`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) libraries. Both builds
+also use `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, SciPy 1.15.3
+and NumPy 2.2.6 were used.
+
+Fixed-parameter densities and mixed-censoring objectives are checked against
+independent SciPy references for all fifty families, with finite reference
+objectives required. The anglit fixture uses scale 2 so the censoring limits
+lie inside its support. Native/C comparisons cover all 100 entry points with
+absent/present guesses and iteration-limited fits; C11/C++17 clients exercise
+all 100 symbols in both profiles. Array/count errors, ignored guesses, aliases,
+owned outputs and native restrictions are covered. The new Student t and
+censored Pareto README examples converged with runtime checks enabled.
+
+All 176 generated artifacts passed the consistency check. Existing generated
+Python method specifications, all 40 prior C prototypes, existing bridge bodies
+and existing ABI policies were checked for preservation. The source closure
+remains 230 files. Native numerical statements/signatures are unchanged; only
+observation-array comments were added. ASCII, encoding, line lengths, local
+links and whitespace checks passed. The full numerical suite was not rerun for
+this isolated additive interface batch; other compilers/platforms were not
+newly validated.
