@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "erlang_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "erlang_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "erlang_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "erlang_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "erlang_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/erlang_probability_bridge.f90",
+  "source_sha256": "0a9f59912923d99bdc36a33dc30ca194bff98efc28175762b48bfded9c89ff0f"
+}

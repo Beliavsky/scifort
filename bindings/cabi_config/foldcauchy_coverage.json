@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_foldcauchy_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_cdf_vec_f64",
+        "scifort_foldcauchy_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_isf_f64",
+        "scifort_foldcauchy_isf_vec_f64",
+        "scifort_foldcauchy_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_logcdf_f64",
+        "scifort_foldcauchy_logcdf_vec_f64",
+        "scifort_foldcauchy_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_logpdf_f64",
+        "scifort_foldcauchy_logpdf_vec_f64",
+        "scifort_foldcauchy_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_logsf_f64",
+        "scifort_foldcauchy_logsf_vec_f64",
+        "scifort_foldcauchy_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_foldcauchy_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_pdf_vec_f64",
+        "scifort_foldcauchy_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_foldcauchy_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_ppf_vec_f64",
+        "scifort_foldcauchy_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_sf_f64",
+        "scifort_foldcauchy_sf_vec_f64",
+        "scifort_foldcauchy_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/foldcauchy_probability_bridge.f90",
+  "source_sha256": "19093f2abd6d0dcb129ad771a14fc285675e1a0aa836c8482a8b3e38a32f8fbd"
+}

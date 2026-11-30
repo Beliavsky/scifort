@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_argus_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "argus_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_cdf_vec_f64",
+        "scifort_argus_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "argus_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_isf_f64",
+        "scifort_argus_isf_vec_f64",
+        "scifort_argus_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "argus_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_logcdf_f64",
+        "scifort_argus_logcdf_vec_f64",
+        "scifort_argus_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "argus_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_logpdf_f64",
+        "scifort_argus_logpdf_vec_f64",
+        "scifort_argus_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "argus_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_logsf_f64",
+        "scifort_argus_logsf_vec_f64",
+        "scifort_argus_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_argus_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "argus_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_pdf_vec_f64",
+        "scifort_argus_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_argus_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "argus_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_ppf_vec_f64",
+        "scifort_argus_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "chi",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "argus_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_argus_sf_f64",
+        "scifort_argus_sf_vec_f64",
+        "scifort_argus_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/argus_probability_bridge.f90",
+  "source_sha256": "7a28abbe7afe1ab54314f09b15366dac4ed975ace24eda02eacbf409fafa2188"
+}

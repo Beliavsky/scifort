@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "skewnorm_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "skewnorm_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "skewnorm_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "skewnorm_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "skewnorm_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/skewnorm_probability_bridge.f90",
+  "source_sha256": "ddbfcf9067fe1a8cad9e7e77c8fe9b89ebad51cb7b5355f721eaa29cebeca908"
+}

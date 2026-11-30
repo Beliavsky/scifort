@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/genhalflogistic_probability_bridge.f90",
+  "module": "scifort_genhalflogistic_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_genhalflogistic",
+  "header_guard": "SCIFORT_GENERATED_GENHALFLOGISTIC_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "c": "positive finite shape parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "genhalflogistic_pdf": {
+      "vector_symbol": "scifort_genhalflogistic_pdf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genhalflogistic_pdf_f64"
+    },
+    "genhalflogistic_logpdf": {
+      "vector_symbol": "scifort_genhalflogistic_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genhalflogistic_logpdf_f64"
+    },
+    "genhalflogistic_cdf": {
+      "vector_symbol": "scifort_genhalflogistic_cdf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genhalflogistic_cdf_f64"
+    },
+    "genhalflogistic_sf": {
+      "vector_symbol": "scifort_genhalflogistic_sf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genhalflogistic_sf_f64"
+    },
+    "genhalflogistic_logcdf": {
+      "vector_symbol": "scifort_genhalflogistic_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genhalflogistic_logcdf_f64"
+    },
+    "genhalflogistic_logsf": {
+      "vector_symbol": "scifort_genhalflogistic_logsf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genhalflogistic_logsf_f64"
+    },
+    "genhalflogistic_ppf": {
+      "vector_symbol": "scifort_genhalflogistic_ppf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genhalflogistic_ppf_f64"
+    },
+    "genhalflogistic_isf": {
+      "vector_symbol": "scifort_genhalflogistic_isf_vec_f64",
+      "elementwise_symbol": "scifort_genhalflogistic_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genhalflogistic_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/genhalflogistic_generated.f90",
+    "header": "include/scifort_generated_genhalflogistic.h",
+    "coverage": "bindings/cabi_config/genhalflogistic_coverage.json"
+  }
+}

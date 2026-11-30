@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kstwo_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kstwo_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "kstwo_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "kstwo_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "kstwo_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "kstwo_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kstwo_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kstwo_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kstwo_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kstwo_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "kstwo_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/kstwo_probability_bridge.f90",
+  "source_sha256": "e6d17e4b5365fd7d4161a4dff1bc9134edb6aa82c5b89abb5d72f0ba5331e073"
+}

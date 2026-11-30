@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/erlang_probability_bridge.f90",
+  "module": "scifort_erlang_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_erlang",
+  "header_guard": "SCIFORT_GENERATED_ERLANG_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "a": "positive shape; conventionally integer-valued",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "erlang_pdf": {
+      "vector_symbol": "scifort_erlang_pdf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_erlang_pdf_f64"
+    },
+    "erlang_logpdf": {
+      "vector_symbol": "scifort_erlang_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_erlang_logpdf_f64"
+    },
+    "erlang_cdf": {
+      "vector_symbol": "scifort_erlang_cdf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_erlang_cdf_f64"
+    },
+    "erlang_sf": {
+      "vector_symbol": "scifort_erlang_sf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_erlang_sf_f64"
+    },
+    "erlang_logcdf": {
+      "vector_symbol": "scifort_erlang_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_erlang_logcdf_f64"
+    },
+    "erlang_logsf": {
+      "vector_symbol": "scifort_erlang_logsf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_erlang_logsf_f64"
+    },
+    "erlang_ppf": {
+      "vector_symbol": "scifort_erlang_ppf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_erlang_ppf_f64"
+    },
+    "erlang_isf": {
+      "vector_symbol": "scifort_erlang_isf_vec_f64",
+      "elementwise_symbol": "scifort_erlang_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_erlang_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/erlang_generated.f90",
+    "header": "include/scifort_generated_erlang.h",
+    "coverage": "bindings/cabi_config/erlang_coverage.json"
+  }
+}

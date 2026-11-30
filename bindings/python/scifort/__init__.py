@@ -5,6 +5,7 @@ from .censored import CensoredLikelihoods
 from .fitting import BoundedFits, FitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
+from .exponnorm import Exponnorm
 from .sampling import Sampling
 from .random import RandomState
 from .kde import GaussianKDE
@@ -18,6 +19,7 @@ class Scifort(API):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         configure_discrete(self)
+        self.exponnorm = Exponnorm(self._library)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)

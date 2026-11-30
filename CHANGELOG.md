@@ -1,3 +1,16 @@
+## 2026-11-30 - Complete single-shape continuous probability interfaces
+
+- Add all eight probability methods for the remaining 29 single-shape families,
+  including Erlang, Rice, skew normal, generalized extreme value and von Mises.
+- Supply scalar, bulk and elementwise C calls plus Python broadcasting/output
+  buffers: 696 available symbols, reusing 87 scalars and adding 609 symbols.
+- Preserve signed, zero and integer-valued shape domains, native circular
+  behavior and existing scalar parameter order. Use Python `K` for exponnorm
+  and C/Python `mu` for reciprocal inverse Gaussian.
+- Document calling/shape contracts and add focused numerical and transport tests.
+- Return exact generalized half-logistic lower-tail endpoints, avoiding a
+  rounded log-SF subtraction that could produce a NaN log-CDF.
+
 ## 2026-11-30 - Single-shape continuous probability interfaces
 
 - Add all eight probability methods for 20 single-shape continuous families,

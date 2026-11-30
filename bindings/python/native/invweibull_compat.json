@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "invweibull_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_invweibull_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "invweibull_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "invweibull_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "invweibull_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "invweibull_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "invweibull_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_invweibull_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "invweibull_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_invweibull_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "invweibull_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/invweibull_probability_bridge.f90",
+  "source_sha256": "c89fa83cdf6eb5980943f0778fe35fcde93139fa87232658b0ecdb60876752c6"
+}

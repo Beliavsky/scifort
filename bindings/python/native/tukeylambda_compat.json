@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "tukeylambda_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "tukeylambda_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "tukeylambda_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "tukeylambda_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "tukeylambda_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/tukeylambda_probability_bridge.f90",
+  "source_sha256": "5acddd424963279d16650e91cee8a423287631bde4b4fc4f1976cb4b352066e7"
+}

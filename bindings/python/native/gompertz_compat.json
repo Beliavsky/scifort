@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gompertz_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gompertz_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "gompertz_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gompertz_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gompertz_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gompertz_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gompertz_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gompertz_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gompertz_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gompertz_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "gompertz_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/gompertz_probability_bridge.f90",
+  "source_sha256": "7dade5f0ea6c7688107bef24569251d7e91799fa5241c9f4a0c1298a5fe0e970"
+}

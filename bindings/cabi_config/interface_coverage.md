@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 1679 |
-| scalar | 568 |
-| bulk | 568 |
+| exports | 1911 |
+| scalar | 800 |
+| bulk | 800 |
 | array_adapters | 1033 |
-| elementwise | 568 |
-| python | 1601 |
+| elementwise | 800 |
+| python | 1833 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -37,6 +37,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_arcsine_probability_bridge | arcsine_pdf | scifort_arcsine_pdf_f64 | scifort_arcsine_pdf_vec_f64 |  | scifort_arcsine_pdf_elementwise_f64 | arcsine.pdf |
 | scifort_arcsine_probability_bridge | arcsine_ppf | scifort_arcsine_ppf_f64 | scifort_arcsine_ppf_vec_f64 |  | scifort_arcsine_ppf_elementwise_f64 | arcsine.ppf |
 | scifort_arcsine_probability_bridge | arcsine_sf | scifort_arcsine_sf_f64 | scifort_arcsine_sf_vec_f64 |  | scifort_arcsine_sf_elementwise_f64 | arcsine.sf |
+| scifort_argus_probability_bridge | argus_cdf | scifort_argus_cdf_f64 | scifort_argus_cdf_vec_f64 |  | scifort_argus_cdf_elementwise_f64 | argus.cdf |
+| scifort_argus_probability_bridge | argus_isf | scifort_argus_isf_f64 | scifort_argus_isf_vec_f64 |  | scifort_argus_isf_elementwise_f64 | argus.isf |
+| scifort_argus_probability_bridge | argus_logcdf | scifort_argus_logcdf_f64 | scifort_argus_logcdf_vec_f64 |  | scifort_argus_logcdf_elementwise_f64 | argus.logcdf |
+| scifort_argus_probability_bridge | argus_logpdf | scifort_argus_logpdf_f64 | scifort_argus_logpdf_vec_f64 |  | scifort_argus_logpdf_elementwise_f64 | argus.logpdf |
+| scifort_argus_probability_bridge | argus_logsf | scifort_argus_logsf_f64 | scifort_argus_logsf_vec_f64 |  | scifort_argus_logsf_elementwise_f64 | argus.logsf |
+| scifort_argus_probability_bridge | argus_pdf | scifort_argus_pdf_f64 | scifort_argus_pdf_vec_f64 |  | scifort_argus_pdf_elementwise_f64 | argus.pdf |
+| scifort_argus_probability_bridge | argus_ppf | scifort_argus_ppf_f64 | scifort_argus_ppf_vec_f64 |  | scifort_argus_ppf_elementwise_f64 | argus.ppf |
+| scifort_argus_probability_bridge | argus_sf | scifort_argus_sf_f64 | scifort_argus_sf_vec_f64 |  | scifort_argus_sf_elementwise_f64 | argus.sf |
 | scifort_bernoulli_probability_bridge | bernoulli_cdf | scifort_bernoulli_cdf_f64 | scifort_bernoulli_cdf_vec_f64 |  | scifort_bernoulli_cdf_elementwise_f64 | bernoulli.cdf |
 | scifort_bernoulli_probability_bridge | bernoulli_isf | scifort_bernoulli_isf_f64 | scifort_bernoulli_isf_vec_f64 |  | scifort_bernoulli_isf_elementwise_f64 | bernoulli.isf |
 | scifort_bernoulli_probability_bridge | bernoulli_logcdf | scifort_bernoulli_logcdf_f64 | scifort_bernoulli_logcdf_vec_f64 |  | scifort_bernoulli_logcdf_elementwise_f64 | bernoulli.logcdf |
@@ -561,6 +569,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_cosine_probability_bridge | cosine_pdf | scifort_cosine_pdf_f64 | scifort_cosine_pdf_vec_f64 |  | scifort_cosine_pdf_elementwise_f64 | cosine.pdf |
 | scifort_cosine_probability_bridge | cosine_ppf | scifort_cosine_ppf_f64 | scifort_cosine_ppf_vec_f64 |  | scifort_cosine_ppf_elementwise_f64 | cosine.ppf |
 | scifort_cosine_probability_bridge | cosine_sf | scifort_cosine_sf_f64 | scifort_cosine_sf_vec_f64 |  | scifort_cosine_sf_elementwise_f64 | cosine.sf |
+| scifort_dgamma_probability_bridge | dgamma_cdf | scifort_dgamma_cdf_f64 | scifort_dgamma_cdf_vec_f64 |  | scifort_dgamma_cdf_elementwise_f64 | dgamma.cdf |
+| scifort_dgamma_probability_bridge | dgamma_isf | scifort_dgamma_isf_f64 | scifort_dgamma_isf_vec_f64 |  | scifort_dgamma_isf_elementwise_f64 | dgamma.isf |
+| scifort_dgamma_probability_bridge | dgamma_logcdf | scifort_dgamma_logcdf_f64 | scifort_dgamma_logcdf_vec_f64 |  | scifort_dgamma_logcdf_elementwise_f64 | dgamma.logcdf |
+| scifort_dgamma_probability_bridge | dgamma_logpdf | scifort_dgamma_logpdf_f64 | scifort_dgamma_logpdf_vec_f64 |  | scifort_dgamma_logpdf_elementwise_f64 | dgamma.logpdf |
+| scifort_dgamma_probability_bridge | dgamma_logsf | scifort_dgamma_logsf_f64 | scifort_dgamma_logsf_vec_f64 |  | scifort_dgamma_logsf_elementwise_f64 | dgamma.logsf |
+| scifort_dgamma_probability_bridge | dgamma_pdf | scifort_dgamma_pdf_f64 | scifort_dgamma_pdf_vec_f64 |  | scifort_dgamma_pdf_elementwise_f64 | dgamma.pdf |
+| scifort_dgamma_probability_bridge | dgamma_ppf | scifort_dgamma_ppf_f64 | scifort_dgamma_ppf_vec_f64 |  | scifort_dgamma_ppf_elementwise_f64 | dgamma.ppf |
+| scifort_dgamma_probability_bridge | dgamma_sf | scifort_dgamma_sf_f64 | scifort_dgamma_sf_vec_f64 |  | scifort_dgamma_sf_elementwise_f64 | dgamma.sf |
 | scifort_dirichlet | dirichlet_cov |  |  | scifort_dirichlet_cov_f64 |  | dirichlet.cov |
 | scifort_dirichlet | dirichlet_entropy |  |  | scifort_dirichlet_entropy_f64 |  | dirichlet.entropy |
 | scifort_dirichlet | dirichlet_logpdf |  |  | scifort_dirichlet_logpdf_f64 |  | dirichlet.logpdf |
@@ -683,6 +699,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ecdf_bridge | ecdf_info |  |  | scifort_ecdf_info_f64 |  | ecdf_bridge.info |
 | scifort_ecdf_bridge | ecdf_interval |  |  | scifort_ecdf_interval_f64 |  | ecdf_bridge.interval |
 | scifort_ecdf_bridge | ecdf_values |  |  | scifort_ecdf_values_f64 |  | ecdf_bridge.values |
+| scifort_erlang_probability_bridge | erlang_cdf | scifort_erlang_cdf_f64 | scifort_erlang_cdf_vec_f64 |  | scifort_erlang_cdf_elementwise_f64 | erlang.cdf |
+| scifort_erlang_probability_bridge | erlang_isf | scifort_erlang_isf_f64 | scifort_erlang_isf_vec_f64 |  | scifort_erlang_isf_elementwise_f64 | erlang.isf |
+| scifort_erlang_probability_bridge | erlang_logcdf | scifort_erlang_logcdf_f64 | scifort_erlang_logcdf_vec_f64 |  | scifort_erlang_logcdf_elementwise_f64 | erlang.logcdf |
+| scifort_erlang_probability_bridge | erlang_logpdf | scifort_erlang_logpdf_f64 | scifort_erlang_logpdf_vec_f64 |  | scifort_erlang_logpdf_elementwise_f64 | erlang.logpdf |
+| scifort_erlang_probability_bridge | erlang_logsf | scifort_erlang_logsf_f64 | scifort_erlang_logsf_vec_f64 |  | scifort_erlang_logsf_elementwise_f64 | erlang.logsf |
+| scifort_erlang_probability_bridge | erlang_pdf | scifort_erlang_pdf_f64 | scifort_erlang_pdf_vec_f64 |  | scifort_erlang_pdf_elementwise_f64 | erlang.pdf |
+| scifort_erlang_probability_bridge | erlang_ppf | scifort_erlang_ppf_f64 | scifort_erlang_ppf_vec_f64 |  | scifort_erlang_ppf_elementwise_f64 | erlang.ppf |
+| scifort_erlang_probability_bridge | erlang_sf | scifort_erlang_sf_f64 | scifort_erlang_sf_vec_f64 |  | scifort_erlang_sf_elementwise_f64 | erlang.sf |
 | scifort_exponential | exponential_cdf | scifort_exponential_cdf_f64 | scifort_exponential_cdf_vec_f64 |  | scifort_exponential_cdf_elementwise_f64 | exponential.cdf |
 | scifort_exponential | exponential_isf | scifort_exponential_isf_f64 | scifort_exponential_isf_vec_f64 |  | scifort_exponential_isf_elementwise_f64 | exponential.isf |
 | scifort_exponential | exponential_logcdf | scifort_exponential_logcdf_f64 | scifort_exponential_logcdf_vec_f64 |  | scifort_exponential_logcdf_elementwise_f64 | exponential.logcdf |
@@ -691,6 +715,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_exponential | exponential_pdf | scifort_exponential_pdf_f64 | scifort_exponential_pdf_vec_f64 |  | scifort_exponential_pdf_elementwise_f64 | exponential.pdf |
 | scifort_exponential | exponential_ppf | scifort_exponential_ppf_f64 | scifort_exponential_ppf_vec_f64 |  | scifort_exponential_ppf_elementwise_f64 | exponential.ppf |
 | scifort_exponential | exponential_sf | scifort_exponential_sf_f64 | scifort_exponential_sf_vec_f64 |  | scifort_exponential_sf_elementwise_f64 | exponential.sf |
+| scifort_exponnorm_probability_bridge | exponnorm_cdf | scifort_exponnorm_cdf_f64 | scifort_exponnorm_cdf_vec_f64 |  | scifort_exponnorm_cdf_elementwise_f64 | exponnorm.cdf |
+| scifort_exponnorm_probability_bridge | exponnorm_isf | scifort_exponnorm_isf_f64 | scifort_exponnorm_isf_vec_f64 |  | scifort_exponnorm_isf_elementwise_f64 | exponnorm.isf |
+| scifort_exponnorm_probability_bridge | exponnorm_logcdf | scifort_exponnorm_logcdf_f64 | scifort_exponnorm_logcdf_vec_f64 |  | scifort_exponnorm_logcdf_elementwise_f64 | exponnorm.logcdf |
+| scifort_exponnorm_probability_bridge | exponnorm_logpdf | scifort_exponnorm_logpdf_f64 | scifort_exponnorm_logpdf_vec_f64 |  | scifort_exponnorm_logpdf_elementwise_f64 | exponnorm.logpdf |
+| scifort_exponnorm_probability_bridge | exponnorm_logsf | scifort_exponnorm_logsf_f64 | scifort_exponnorm_logsf_vec_f64 |  | scifort_exponnorm_logsf_elementwise_f64 | exponnorm.logsf |
+| scifort_exponnorm_probability_bridge | exponnorm_pdf | scifort_exponnorm_pdf_f64 | scifort_exponnorm_pdf_vec_f64 |  | scifort_exponnorm_pdf_elementwise_f64 | exponnorm.pdf |
+| scifort_exponnorm_probability_bridge | exponnorm_ppf | scifort_exponnorm_ppf_f64 | scifort_exponnorm_ppf_vec_f64 |  | scifort_exponnorm_ppf_elementwise_f64 | exponnorm.ppf |
+| scifort_exponnorm_probability_bridge | exponnorm_sf | scifort_exponnorm_sf_f64 | scifort_exponnorm_sf_vec_f64 |  | scifort_exponnorm_sf_elementwise_f64 | exponnorm.sf |
+| scifort_exponpow_probability_bridge | exponpow_cdf | scifort_exponpow_cdf_f64 | scifort_exponpow_cdf_vec_f64 |  | scifort_exponpow_cdf_elementwise_f64 | exponpow.cdf |
+| scifort_exponpow_probability_bridge | exponpow_isf | scifort_exponpow_isf_f64 | scifort_exponpow_isf_vec_f64 |  | scifort_exponpow_isf_elementwise_f64 | exponpow.isf |
+| scifort_exponpow_probability_bridge | exponpow_logcdf | scifort_exponpow_logcdf_f64 | scifort_exponpow_logcdf_vec_f64 |  | scifort_exponpow_logcdf_elementwise_f64 | exponpow.logcdf |
+| scifort_exponpow_probability_bridge | exponpow_logpdf | scifort_exponpow_logpdf_f64 | scifort_exponpow_logpdf_vec_f64 |  | scifort_exponpow_logpdf_elementwise_f64 | exponpow.logpdf |
+| scifort_exponpow_probability_bridge | exponpow_logsf | scifort_exponpow_logsf_f64 | scifort_exponpow_logsf_vec_f64 |  | scifort_exponpow_logsf_elementwise_f64 | exponpow.logsf |
+| scifort_exponpow_probability_bridge | exponpow_pdf | scifort_exponpow_pdf_f64 | scifort_exponpow_pdf_vec_f64 |  | scifort_exponpow_pdf_elementwise_f64 | exponpow.pdf |
+| scifort_exponpow_probability_bridge | exponpow_ppf | scifort_exponpow_ppf_f64 | scifort_exponpow_ppf_vec_f64 |  | scifort_exponpow_ppf_elementwise_f64 | exponpow.ppf |
+| scifort_exponpow_probability_bridge | exponpow_sf | scifort_exponpow_sf_f64 | scifort_exponpow_sf_vec_f64 |  | scifort_exponpow_sf_elementwise_f64 | exponpow.sf |
 | scifort_fatiguelife_probability_bridge | fatiguelife_cdf | scifort_fatiguelife_cdf_f64 | scifort_fatiguelife_cdf_vec_f64 |  | scifort_fatiguelife_cdf_elementwise_f64 | fatiguelife.cdf |
 | scifort_fatiguelife_probability_bridge | fatiguelife_isf | scifort_fatiguelife_isf_f64 | scifort_fatiguelife_isf_vec_f64 |  | scifort_fatiguelife_isf_elementwise_f64 | fatiguelife.isf |
 | scifort_fatiguelife_probability_bridge | fatiguelife_logcdf | scifort_fatiguelife_logcdf_f64 | scifort_fatiguelife_logcdf_vec_f64 |  | scifort_fatiguelife_logcdf_elementwise_f64 | fatiguelife.logcdf |
@@ -967,6 +1007,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_fit_bridge | fit_zipf_int |  |  | scifort_zipf_fit_int_f64 |  | fit_bridge.zipf_int |
 | scifort_fit_bridge | fit_zipfian |  |  | scifort_zipfian_fit_f64 |  | fit_bridge.zipfian |
 | scifort_fit_bridge | fit_zipfian_int |  |  | scifort_zipfian_fit_int_f64 |  | fit_bridge.zipfian_int |
+| scifort_foldcauchy_probability_bridge | foldcauchy_cdf | scifort_foldcauchy_cdf_f64 | scifort_foldcauchy_cdf_vec_f64 |  | scifort_foldcauchy_cdf_elementwise_f64 | foldcauchy.cdf |
+| scifort_foldcauchy_probability_bridge | foldcauchy_isf | scifort_foldcauchy_isf_f64 | scifort_foldcauchy_isf_vec_f64 |  | scifort_foldcauchy_isf_elementwise_f64 | foldcauchy.isf |
+| scifort_foldcauchy_probability_bridge | foldcauchy_logcdf | scifort_foldcauchy_logcdf_f64 | scifort_foldcauchy_logcdf_vec_f64 |  | scifort_foldcauchy_logcdf_elementwise_f64 | foldcauchy.logcdf |
+| scifort_foldcauchy_probability_bridge | foldcauchy_logpdf | scifort_foldcauchy_logpdf_f64 | scifort_foldcauchy_logpdf_vec_f64 |  | scifort_foldcauchy_logpdf_elementwise_f64 | foldcauchy.logpdf |
+| scifort_foldcauchy_probability_bridge | foldcauchy_logsf | scifort_foldcauchy_logsf_f64 | scifort_foldcauchy_logsf_vec_f64 |  | scifort_foldcauchy_logsf_elementwise_f64 | foldcauchy.logsf |
+| scifort_foldcauchy_probability_bridge | foldcauchy_pdf | scifort_foldcauchy_pdf_f64 | scifort_foldcauchy_pdf_vec_f64 |  | scifort_foldcauchy_pdf_elementwise_f64 | foldcauchy.pdf |
+| scifort_foldcauchy_probability_bridge | foldcauchy_ppf | scifort_foldcauchy_ppf_f64 | scifort_foldcauchy_ppf_vec_f64 |  | scifort_foldcauchy_ppf_elementwise_f64 | foldcauchy.ppf |
+| scifort_foldcauchy_probability_bridge | foldcauchy_sf | scifort_foldcauchy_sf_f64 | scifort_foldcauchy_sf_vec_f64 |  | scifort_foldcauchy_sf_elementwise_f64 | foldcauchy.sf |
+| scifort_foldnorm_probability_bridge | foldnorm_cdf | scifort_foldnorm_cdf_f64 | scifort_foldnorm_cdf_vec_f64 |  | scifort_foldnorm_cdf_elementwise_f64 | foldnorm.cdf |
+| scifort_foldnorm_probability_bridge | foldnorm_isf | scifort_foldnorm_isf_f64 | scifort_foldnorm_isf_vec_f64 |  | scifort_foldnorm_isf_elementwise_f64 | foldnorm.isf |
+| scifort_foldnorm_probability_bridge | foldnorm_logcdf | scifort_foldnorm_logcdf_f64 | scifort_foldnorm_logcdf_vec_f64 |  | scifort_foldnorm_logcdf_elementwise_f64 | foldnorm.logcdf |
+| scifort_foldnorm_probability_bridge | foldnorm_logpdf | scifort_foldnorm_logpdf_f64 | scifort_foldnorm_logpdf_vec_f64 |  | scifort_foldnorm_logpdf_elementwise_f64 | foldnorm.logpdf |
+| scifort_foldnorm_probability_bridge | foldnorm_logsf | scifort_foldnorm_logsf_f64 | scifort_foldnorm_logsf_vec_f64 |  | scifort_foldnorm_logsf_elementwise_f64 | foldnorm.logsf |
+| scifort_foldnorm_probability_bridge | foldnorm_pdf | scifort_foldnorm_pdf_f64 | scifort_foldnorm_pdf_vec_f64 |  | scifort_foldnorm_pdf_elementwise_f64 | foldnorm.pdf |
+| scifort_foldnorm_probability_bridge | foldnorm_ppf | scifort_foldnorm_ppf_f64 | scifort_foldnorm_ppf_vec_f64 |  | scifort_foldnorm_ppf_elementwise_f64 | foldnorm.ppf |
+| scifort_foldnorm_probability_bridge | foldnorm_sf | scifort_foldnorm_sf_f64 | scifort_foldnorm_sf_vec_f64 |  | scifort_foldnorm_sf_elementwise_f64 | foldnorm.sf |
 | scifort_gamma | gamma_cdf | scifort_gamma_cdf_f64 | scifort_gamma_cdf_vec_f64 |  | scifort_gamma_cdf_elementwise_f64 | gamma.cdf |
 | scifort_gamma | gamma_isf | scifort_gamma_isf_f64 | scifort_gamma_isf_vec_f64 |  | scifort_gamma_isf_elementwise_f64 | gamma.isf |
 | scifort_gamma | gamma_logcdf | scifort_gamma_logcdf_f64 | scifort_gamma_logcdf_vec_f64 |  | scifort_gamma_logcdf_elementwise_f64 | gamma.logcdf |
@@ -989,6 +1045,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_gaussian_kde_bridge | kde_pdf |  |  | scifort_gaussian_kde_pdf_f64 |  | kde_bridge.pdf |
 | scifort_gaussian_kde_bridge | kde_resample |  |  | scifort_gaussian_kde_resample_f64 |  | kde_bridge.resample |
 | scifort_gaussian_kde_bridge | kde_set_bandwidth |  |  | scifort_gaussian_kde_set_bandwidth_f64 |  | kde_bridge.set_bandwidth |
+| scifort_genextreme_probability_bridge | genextreme_cdf | scifort_genextreme_cdf_f64 | scifort_genextreme_cdf_vec_f64 |  | scifort_genextreme_cdf_elementwise_f64 | genextreme.cdf |
+| scifort_genextreme_probability_bridge | genextreme_isf | scifort_genextreme_isf_f64 | scifort_genextreme_isf_vec_f64 |  | scifort_genextreme_isf_elementwise_f64 | genextreme.isf |
+| scifort_genextreme_probability_bridge | genextreme_logcdf | scifort_genextreme_logcdf_f64 | scifort_genextreme_logcdf_vec_f64 |  | scifort_genextreme_logcdf_elementwise_f64 | genextreme.logcdf |
+| scifort_genextreme_probability_bridge | genextreme_logpdf | scifort_genextreme_logpdf_f64 | scifort_genextreme_logpdf_vec_f64 |  | scifort_genextreme_logpdf_elementwise_f64 | genextreme.logpdf |
+| scifort_genextreme_probability_bridge | genextreme_logsf | scifort_genextreme_logsf_f64 | scifort_genextreme_logsf_vec_f64 |  | scifort_genextreme_logsf_elementwise_f64 | genextreme.logsf |
+| scifort_genextreme_probability_bridge | genextreme_pdf | scifort_genextreme_pdf_f64 | scifort_genextreme_pdf_vec_f64 |  | scifort_genextreme_pdf_elementwise_f64 | genextreme.pdf |
+| scifort_genextreme_probability_bridge | genextreme_ppf | scifort_genextreme_ppf_f64 | scifort_genextreme_ppf_vec_f64 |  | scifort_genextreme_ppf_elementwise_f64 | genextreme.ppf |
+| scifort_genextreme_probability_bridge | genextreme_sf | scifort_genextreme_sf_f64 | scifort_genextreme_sf_vec_f64 |  | scifort_genextreme_sf_elementwise_f64 | genextreme.sf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_cdf | scifort_genhalflogistic_cdf_f64 | scifort_genhalflogistic_cdf_vec_f64 |  | scifort_genhalflogistic_cdf_elementwise_f64 | genhalflogistic.cdf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_isf | scifort_genhalflogistic_isf_f64 | scifort_genhalflogistic_isf_vec_f64 |  | scifort_genhalflogistic_isf_elementwise_f64 | genhalflogistic.isf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_logcdf | scifort_genhalflogistic_logcdf_f64 | scifort_genhalflogistic_logcdf_vec_f64 |  | scifort_genhalflogistic_logcdf_elementwise_f64 | genhalflogistic.logcdf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_logpdf | scifort_genhalflogistic_logpdf_f64 | scifort_genhalflogistic_logpdf_vec_f64 |  | scifort_genhalflogistic_logpdf_elementwise_f64 | genhalflogistic.logpdf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_logsf | scifort_genhalflogistic_logsf_f64 | scifort_genhalflogistic_logsf_vec_f64 |  | scifort_genhalflogistic_logsf_elementwise_f64 | genhalflogistic.logsf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_pdf | scifort_genhalflogistic_pdf_f64 | scifort_genhalflogistic_pdf_vec_f64 |  | scifort_genhalflogistic_pdf_elementwise_f64 | genhalflogistic.pdf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_ppf | scifort_genhalflogistic_ppf_f64 | scifort_genhalflogistic_ppf_vec_f64 |  | scifort_genhalflogistic_ppf_elementwise_f64 | genhalflogistic.ppf |
+| scifort_genhalflogistic_probability_bridge | genhalflogistic_sf | scifort_genhalflogistic_sf_f64 | scifort_genhalflogistic_sf_vec_f64 |  | scifort_genhalflogistic_sf_elementwise_f64 | genhalflogistic.sf |
 | scifort_genlogistic_probability_bridge | genlogistic_cdf | scifort_genlogistic_cdf_f64 | scifort_genlogistic_cdf_vec_f64 |  | scifort_genlogistic_cdf_elementwise_f64 | genlogistic.cdf |
 | scifort_genlogistic_probability_bridge | genlogistic_isf | scifort_genlogistic_isf_f64 | scifort_genlogistic_isf_vec_f64 |  | scifort_genlogistic_isf_elementwise_f64 | genlogistic.isf |
 | scifort_genlogistic_probability_bridge | genlogistic_logcdf | scifort_genlogistic_logcdf_f64 | scifort_genlogistic_logcdf_vec_f64 |  | scifort_genlogistic_logcdf_elementwise_f64 | genlogistic.logcdf |
@@ -1029,6 +1101,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_gibrat_probability_bridge | gibrat_pdf | scifort_gibrat_pdf_f64 | scifort_gibrat_pdf_vec_f64 |  | scifort_gibrat_pdf_elementwise_f64 | gibrat.pdf |
 | scifort_gibrat_probability_bridge | gibrat_ppf | scifort_gibrat_ppf_f64 | scifort_gibrat_ppf_vec_f64 |  | scifort_gibrat_ppf_elementwise_f64 | gibrat.ppf |
 | scifort_gibrat_probability_bridge | gibrat_sf | scifort_gibrat_sf_f64 | scifort_gibrat_sf_vec_f64 |  | scifort_gibrat_sf_elementwise_f64 | gibrat.sf |
+| scifort_gompertz_probability_bridge | gompertz_cdf | scifort_gompertz_cdf_f64 | scifort_gompertz_cdf_vec_f64 |  | scifort_gompertz_cdf_elementwise_f64 | gompertz.cdf |
+| scifort_gompertz_probability_bridge | gompertz_isf | scifort_gompertz_isf_f64 | scifort_gompertz_isf_vec_f64 |  | scifort_gompertz_isf_elementwise_f64 | gompertz.isf |
+| scifort_gompertz_probability_bridge | gompertz_logcdf | scifort_gompertz_logcdf_f64 | scifort_gompertz_logcdf_vec_f64 |  | scifort_gompertz_logcdf_elementwise_f64 | gompertz.logcdf |
+| scifort_gompertz_probability_bridge | gompertz_logpdf | scifort_gompertz_logpdf_f64 | scifort_gompertz_logpdf_vec_f64 |  | scifort_gompertz_logpdf_elementwise_f64 | gompertz.logpdf |
+| scifort_gompertz_probability_bridge | gompertz_logsf | scifort_gompertz_logsf_f64 | scifort_gompertz_logsf_vec_f64 |  | scifort_gompertz_logsf_elementwise_f64 | gompertz.logsf |
+| scifort_gompertz_probability_bridge | gompertz_pdf | scifort_gompertz_pdf_f64 | scifort_gompertz_pdf_vec_f64 |  | scifort_gompertz_pdf_elementwise_f64 | gompertz.pdf |
+| scifort_gompertz_probability_bridge | gompertz_ppf | scifort_gompertz_ppf_f64 | scifort_gompertz_ppf_vec_f64 |  | scifort_gompertz_ppf_elementwise_f64 | gompertz.ppf |
+| scifort_gompertz_probability_bridge | gompertz_sf | scifort_gompertz_sf_f64 | scifort_gompertz_sf_vec_f64 |  | scifort_gompertz_sf_elementwise_f64 | gompertz.sf |
 | scifort_gumbel_l_probability_bridge | gumbel_l_cdf | scifort_gumbel_l_cdf_f64 | scifort_gumbel_l_cdf_vec_f64 |  | scifort_gumbel_l_cdf_elementwise_f64 | gumbel_l.cdf |
 | scifort_gumbel_l_probability_bridge | gumbel_l_isf | scifort_gumbel_l_isf_f64 | scifort_gumbel_l_isf_vec_f64 |  | scifort_gumbel_l_isf_elementwise_f64 | gumbel_l.isf |
 | scifort_gumbel_l_probability_bridge | gumbel_l_logcdf | scifort_gumbel_l_logcdf_f64 | scifort_gumbel_l_logcdf_vec_f64 |  | scifort_gumbel_l_logcdf_elementwise_f64 | gumbel_l.logcdf |
@@ -1053,6 +1133,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_halfcauchy_probability_bridge | halfcauchy_pdf | scifort_halfcauchy_pdf_f64 | scifort_halfcauchy_pdf_vec_f64 |  | scifort_halfcauchy_pdf_elementwise_f64 | halfcauchy.pdf |
 | scifort_halfcauchy_probability_bridge | halfcauchy_ppf | scifort_halfcauchy_ppf_f64 | scifort_halfcauchy_ppf_vec_f64 |  | scifort_halfcauchy_ppf_elementwise_f64 | halfcauchy.ppf |
 | scifort_halfcauchy_probability_bridge | halfcauchy_sf | scifort_halfcauchy_sf_f64 | scifort_halfcauchy_sf_vec_f64 |  | scifort_halfcauchy_sf_elementwise_f64 | halfcauchy.sf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_cdf | scifort_halfgennorm_cdf_f64 | scifort_halfgennorm_cdf_vec_f64 |  | scifort_halfgennorm_cdf_elementwise_f64 | halfgennorm.cdf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_isf | scifort_halfgennorm_isf_f64 | scifort_halfgennorm_isf_vec_f64 |  | scifort_halfgennorm_isf_elementwise_f64 | halfgennorm.isf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_logcdf | scifort_halfgennorm_logcdf_f64 | scifort_halfgennorm_logcdf_vec_f64 |  | scifort_halfgennorm_logcdf_elementwise_f64 | halfgennorm.logcdf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_logpdf | scifort_halfgennorm_logpdf_f64 | scifort_halfgennorm_logpdf_vec_f64 |  | scifort_halfgennorm_logpdf_elementwise_f64 | halfgennorm.logpdf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_logsf | scifort_halfgennorm_logsf_f64 | scifort_halfgennorm_logsf_vec_f64 |  | scifort_halfgennorm_logsf_elementwise_f64 | halfgennorm.logsf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_pdf | scifort_halfgennorm_pdf_f64 | scifort_halfgennorm_pdf_vec_f64 |  | scifort_halfgennorm_pdf_elementwise_f64 | halfgennorm.pdf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_ppf | scifort_halfgennorm_ppf_f64 | scifort_halfgennorm_ppf_vec_f64 |  | scifort_halfgennorm_ppf_elementwise_f64 | halfgennorm.ppf |
+| scifort_halfgennorm_probability_bridge | halfgennorm_sf | scifort_halfgennorm_sf_f64 | scifort_halfgennorm_sf_vec_f64 |  | scifort_halfgennorm_sf_elementwise_f64 | halfgennorm.sf |
 | scifort_halflogistic_probability_bridge | halflogistic_cdf | scifort_halflogistic_cdf_f64 | scifort_halflogistic_cdf_vec_f64 |  | scifort_halflogistic_cdf_elementwise_f64 | halflogistic.cdf |
 | scifort_halflogistic_probability_bridge | halflogistic_isf | scifort_halflogistic_isf_f64 | scifort_halflogistic_isf_vec_f64 |  | scifort_halflogistic_isf_elementwise_f64 | halflogistic.isf |
 | scifort_halflogistic_probability_bridge | halflogistic_logcdf | scifort_halflogistic_logcdf_f64 | scifort_halflogistic_logcdf_vec_f64 |  | scifort_halflogistic_logcdf_elementwise_f64 | halflogistic.logcdf |
@@ -1101,6 +1189,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_invgauss_probability_bridge | invgauss_pdf | scifort_invgauss_pdf_f64 | scifort_invgauss_pdf_vec_f64 |  | scifort_invgauss_pdf_elementwise_f64 | invgauss.pdf |
 | scifort_invgauss_probability_bridge | invgauss_ppf | scifort_invgauss_ppf_f64 | scifort_invgauss_ppf_vec_f64 |  | scifort_invgauss_ppf_elementwise_f64 | invgauss.ppf |
 | scifort_invgauss_probability_bridge | invgauss_sf | scifort_invgauss_sf_f64 | scifort_invgauss_sf_vec_f64 |  | scifort_invgauss_sf_elementwise_f64 | invgauss.sf |
+| scifort_invweibull_probability_bridge | invweibull_cdf | scifort_invweibull_cdf_f64 | scifort_invweibull_cdf_vec_f64 |  | scifort_invweibull_cdf_elementwise_f64 | invweibull.cdf |
+| scifort_invweibull_probability_bridge | invweibull_isf | scifort_invweibull_isf_f64 | scifort_invweibull_isf_vec_f64 |  | scifort_invweibull_isf_elementwise_f64 | invweibull.isf |
+| scifort_invweibull_probability_bridge | invweibull_logcdf | scifort_invweibull_logcdf_f64 | scifort_invweibull_logcdf_vec_f64 |  | scifort_invweibull_logcdf_elementwise_f64 | invweibull.logcdf |
+| scifort_invweibull_probability_bridge | invweibull_logpdf | scifort_invweibull_logpdf_f64 | scifort_invweibull_logpdf_vec_f64 |  | scifort_invweibull_logpdf_elementwise_f64 | invweibull.logpdf |
+| scifort_invweibull_probability_bridge | invweibull_logsf | scifort_invweibull_logsf_f64 | scifort_invweibull_logsf_vec_f64 |  | scifort_invweibull_logsf_elementwise_f64 | invweibull.logsf |
+| scifort_invweibull_probability_bridge | invweibull_pdf | scifort_invweibull_pdf_f64 | scifort_invweibull_pdf_vec_f64 |  | scifort_invweibull_pdf_elementwise_f64 | invweibull.pdf |
+| scifort_invweibull_probability_bridge | invweibull_ppf | scifort_invweibull_ppf_f64 | scifort_invweibull_ppf_vec_f64 |  | scifort_invweibull_ppf_elementwise_f64 | invweibull.ppf |
+| scifort_invweibull_probability_bridge | invweibull_sf | scifort_invweibull_sf_f64 | scifort_invweibull_sf_vec_f64 |  | scifort_invweibull_sf_elementwise_f64 | invweibull.sf |
 | scifort_invwishart | invwishart_entropy |  |  | scifort_invwishart_entropy_f64 |  | invwishart.entropy |
 | scifort_invwishart | invwishart_logpdf |  |  | scifort_invwishart_logpdf_f64 |  | invwishart.logpdf |
 | scifort_invwishart | invwishart_mean |  |  | scifort_invwishart_mean_f64 |  | invwishart.mean |
@@ -1113,6 +1209,38 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_invwishart | invwishart_status_linalg_failure |  |  |  |  |  |
 | scifort_invwishart | invwishart_status_success |  |  |  |  |  |
 | scifort_invwishart | invwishart_var |  |  | scifort_invwishart_var_f64 |  | invwishart.var |
+| scifort_irwinhall_probability_bridge | irwinhall_cdf | scifort_irwinhall_cdf_f64 | scifort_irwinhall_cdf_vec_f64 |  | scifort_irwinhall_cdf_elementwise_f64 | irwinhall.cdf |
+| scifort_irwinhall_probability_bridge | irwinhall_isf | scifort_irwinhall_isf_f64 | scifort_irwinhall_isf_vec_f64 |  | scifort_irwinhall_isf_elementwise_f64 | irwinhall.isf |
+| scifort_irwinhall_probability_bridge | irwinhall_logcdf | scifort_irwinhall_logcdf_f64 | scifort_irwinhall_logcdf_vec_f64 |  | scifort_irwinhall_logcdf_elementwise_f64 | irwinhall.logcdf |
+| scifort_irwinhall_probability_bridge | irwinhall_logpdf | scifort_irwinhall_logpdf_f64 | scifort_irwinhall_logpdf_vec_f64 |  | scifort_irwinhall_logpdf_elementwise_f64 | irwinhall.logpdf |
+| scifort_irwinhall_probability_bridge | irwinhall_logsf | scifort_irwinhall_logsf_f64 | scifort_irwinhall_logsf_vec_f64 |  | scifort_irwinhall_logsf_elementwise_f64 | irwinhall.logsf |
+| scifort_irwinhall_probability_bridge | irwinhall_pdf | scifort_irwinhall_pdf_f64 | scifort_irwinhall_pdf_vec_f64 |  | scifort_irwinhall_pdf_elementwise_f64 | irwinhall.pdf |
+| scifort_irwinhall_probability_bridge | irwinhall_ppf | scifort_irwinhall_ppf_f64 | scifort_irwinhall_ppf_vec_f64 |  | scifort_irwinhall_ppf_elementwise_f64 | irwinhall.ppf |
+| scifort_irwinhall_probability_bridge | irwinhall_sf | scifort_irwinhall_sf_f64 | scifort_irwinhall_sf_vec_f64 |  | scifort_irwinhall_sf_elementwise_f64 | irwinhall.sf |
+| scifort_kappa3_probability_bridge | kappa3_cdf | scifort_kappa3_cdf_f64 | scifort_kappa3_cdf_vec_f64 |  | scifort_kappa3_cdf_elementwise_f64 | kappa3.cdf |
+| scifort_kappa3_probability_bridge | kappa3_isf | scifort_kappa3_isf_f64 | scifort_kappa3_isf_vec_f64 |  | scifort_kappa3_isf_elementwise_f64 | kappa3.isf |
+| scifort_kappa3_probability_bridge | kappa3_logcdf | scifort_kappa3_logcdf_f64 | scifort_kappa3_logcdf_vec_f64 |  | scifort_kappa3_logcdf_elementwise_f64 | kappa3.logcdf |
+| scifort_kappa3_probability_bridge | kappa3_logpdf | scifort_kappa3_logpdf_f64 | scifort_kappa3_logpdf_vec_f64 |  | scifort_kappa3_logpdf_elementwise_f64 | kappa3.logpdf |
+| scifort_kappa3_probability_bridge | kappa3_logsf | scifort_kappa3_logsf_f64 | scifort_kappa3_logsf_vec_f64 |  | scifort_kappa3_logsf_elementwise_f64 | kappa3.logsf |
+| scifort_kappa3_probability_bridge | kappa3_pdf | scifort_kappa3_pdf_f64 | scifort_kappa3_pdf_vec_f64 |  | scifort_kappa3_pdf_elementwise_f64 | kappa3.pdf |
+| scifort_kappa3_probability_bridge | kappa3_ppf | scifort_kappa3_ppf_f64 | scifort_kappa3_ppf_vec_f64 |  | scifort_kappa3_ppf_elementwise_f64 | kappa3.ppf |
+| scifort_kappa3_probability_bridge | kappa3_sf | scifort_kappa3_sf_f64 | scifort_kappa3_sf_vec_f64 |  | scifort_kappa3_sf_elementwise_f64 | kappa3.sf |
+| scifort_ksone_probability_bridge | ksone_cdf | scifort_ksone_cdf_f64 | scifort_ksone_cdf_vec_f64 |  | scifort_ksone_cdf_elementwise_f64 | ksone.cdf |
+| scifort_ksone_probability_bridge | ksone_isf | scifort_ksone_isf_f64 | scifort_ksone_isf_vec_f64 |  | scifort_ksone_isf_elementwise_f64 | ksone.isf |
+| scifort_ksone_probability_bridge | ksone_logcdf | scifort_ksone_logcdf_f64 | scifort_ksone_logcdf_vec_f64 |  | scifort_ksone_logcdf_elementwise_f64 | ksone.logcdf |
+| scifort_ksone_probability_bridge | ksone_logpdf | scifort_ksone_logpdf_f64 | scifort_ksone_logpdf_vec_f64 |  | scifort_ksone_logpdf_elementwise_f64 | ksone.logpdf |
+| scifort_ksone_probability_bridge | ksone_logsf | scifort_ksone_logsf_f64 | scifort_ksone_logsf_vec_f64 |  | scifort_ksone_logsf_elementwise_f64 | ksone.logsf |
+| scifort_ksone_probability_bridge | ksone_pdf | scifort_ksone_pdf_f64 | scifort_ksone_pdf_vec_f64 |  | scifort_ksone_pdf_elementwise_f64 | ksone.pdf |
+| scifort_ksone_probability_bridge | ksone_ppf | scifort_ksone_ppf_f64 | scifort_ksone_ppf_vec_f64 |  | scifort_ksone_ppf_elementwise_f64 | ksone.ppf |
+| scifort_ksone_probability_bridge | ksone_sf | scifort_ksone_sf_f64 | scifort_ksone_sf_vec_f64 |  | scifort_ksone_sf_elementwise_f64 | ksone.sf |
+| scifort_kstwo_probability_bridge | kstwo_cdf | scifort_kstwo_cdf_f64 | scifort_kstwo_cdf_vec_f64 |  | scifort_kstwo_cdf_elementwise_f64 | kstwo.cdf |
+| scifort_kstwo_probability_bridge | kstwo_isf | scifort_kstwo_isf_f64 | scifort_kstwo_isf_vec_f64 |  | scifort_kstwo_isf_elementwise_f64 | kstwo.isf |
+| scifort_kstwo_probability_bridge | kstwo_logcdf | scifort_kstwo_logcdf_f64 | scifort_kstwo_logcdf_vec_f64 |  | scifort_kstwo_logcdf_elementwise_f64 | kstwo.logcdf |
+| scifort_kstwo_probability_bridge | kstwo_logpdf | scifort_kstwo_logpdf_f64 | scifort_kstwo_logpdf_vec_f64 |  | scifort_kstwo_logpdf_elementwise_f64 | kstwo.logpdf |
+| scifort_kstwo_probability_bridge | kstwo_logsf | scifort_kstwo_logsf_f64 | scifort_kstwo_logsf_vec_f64 |  | scifort_kstwo_logsf_elementwise_f64 | kstwo.logsf |
+| scifort_kstwo_probability_bridge | kstwo_pdf | scifort_kstwo_pdf_f64 | scifort_kstwo_pdf_vec_f64 |  | scifort_kstwo_pdf_elementwise_f64 | kstwo.pdf |
+| scifort_kstwo_probability_bridge | kstwo_ppf | scifort_kstwo_ppf_f64 | scifort_kstwo_ppf_vec_f64 |  | scifort_kstwo_ppf_elementwise_f64 | kstwo.ppf |
+| scifort_kstwo_probability_bridge | kstwo_sf | scifort_kstwo_sf_f64 | scifort_kstwo_sf_vec_f64 |  | scifort_kstwo_sf_elementwise_f64 | kstwo.sf |
 | scifort_kstwobign_probability_bridge | kstwobign_cdf | scifort_kstwobign_cdf_f64 | scifort_kstwobign_cdf_vec_f64 |  | scifort_kstwobign_cdf_elementwise_f64 | kstwobign.cdf |
 | scifort_kstwobign_probability_bridge | kstwobign_isf | scifort_kstwobign_isf_f64 | scifort_kstwobign_isf_vec_f64 |  | scifort_kstwobign_isf_elementwise_f64 | kstwobign.isf |
 | scifort_kstwobign_probability_bridge | kstwobign_logcdf | scifort_kstwobign_logcdf_f64 | scifort_kstwobign_logcdf_vec_f64 |  | scifort_kstwobign_logcdf_elementwise_f64 | kstwobign.logcdf |
@@ -1137,6 +1265,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_laplace | laplace_pdf | scifort_laplace_pdf_f64 | scifort_laplace_pdf_vec_f64 |  | scifort_laplace_pdf_elementwise_f64 | laplace.pdf |
 | scifort_laplace | laplace_ppf | scifort_laplace_ppf_f64 | scifort_laplace_ppf_vec_f64 |  | scifort_laplace_ppf_elementwise_f64 | laplace.ppf |
 | scifort_laplace | laplace_sf | scifort_laplace_sf_f64 | scifort_laplace_sf_vec_f64 |  | scifort_laplace_sf_elementwise_f64 | laplace.sf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_cdf | scifort_laplace_asymmetric_cdf_f64 | scifort_laplace_asymmetric_cdf_vec_f64 |  | scifort_laplace_asymmetric_cdf_elementwise_f64 | laplace_asymmetric.cdf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_isf | scifort_laplace_asymmetric_isf_f64 | scifort_laplace_asymmetric_isf_vec_f64 |  | scifort_laplace_asymmetric_isf_elementwise_f64 | laplace_asymmetric.isf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_logcdf | scifort_laplace_asymmetric_logcdf_f64 | scifort_laplace_asymmetric_logcdf_vec_f64 |  | scifort_laplace_asymmetric_logcdf_elementwise_f64 | laplace_asymmetric.logcdf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_logpdf | scifort_laplace_asymmetric_logpdf_f64 | scifort_laplace_asymmetric_logpdf_vec_f64 |  | scifort_laplace_asymmetric_logpdf_elementwise_f64 | laplace_asymmetric.logpdf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_logsf | scifort_laplace_asymmetric_logsf_f64 | scifort_laplace_asymmetric_logsf_vec_f64 |  | scifort_laplace_asymmetric_logsf_elementwise_f64 | laplace_asymmetric.logsf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_pdf | scifort_laplace_asymmetric_pdf_f64 | scifort_laplace_asymmetric_pdf_vec_f64 |  | scifort_laplace_asymmetric_pdf_elementwise_f64 | laplace_asymmetric.pdf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_ppf | scifort_laplace_asymmetric_ppf_f64 | scifort_laplace_asymmetric_ppf_vec_f64 |  | scifort_laplace_asymmetric_ppf_elementwise_f64 | laplace_asymmetric.ppf |
+| scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_sf | scifort_laplace_asymmetric_sf_f64 | scifort_laplace_asymmetric_sf_vec_f64 |  | scifort_laplace_asymmetric_sf_elementwise_f64 | laplace_asymmetric.sf |
 | scifort_levy_l_probability_bridge | levy_l_cdf | scifort_levy_l_cdf_f64 | scifort_levy_l_cdf_vec_f64 |  | scifort_levy_l_cdf_elementwise_f64 | levy_l.cdf |
 | scifort_levy_l_probability_bridge | levy_l_isf | scifort_levy_l_isf_f64 | scifort_levy_l_isf_vec_f64 |  | scifort_levy_l_isf_elementwise_f64 | levy_l.isf |
 | scifort_levy_l_probability_bridge | levy_l_logcdf | scifort_levy_l_logcdf_f64 | scifort_levy_l_logcdf_vec_f64 |  | scifort_levy_l_logcdf_elementwise_f64 | levy_l.logcdf |
@@ -1366,6 +1502,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_pareto_probability_bridge | pareto_pdf | scifort_pareto_pdf_f64 | scifort_pareto_pdf_vec_f64 |  | scifort_pareto_pdf_elementwise_f64 | pareto.pdf |
 | scifort_pareto_probability_bridge | pareto_ppf | scifort_pareto_ppf_f64 | scifort_pareto_ppf_vec_f64 |  | scifort_pareto_ppf_elementwise_f64 | pareto.ppf |
 | scifort_pareto_probability_bridge | pareto_sf | scifort_pareto_sf_f64 | scifort_pareto_sf_vec_f64 |  | scifort_pareto_sf_elementwise_f64 | pareto.sf |
+| scifort_pearson3_probability_bridge | pearson3_cdf | scifort_pearson3_cdf_f64 | scifort_pearson3_cdf_vec_f64 |  | scifort_pearson3_cdf_elementwise_f64 | pearson3.cdf |
+| scifort_pearson3_probability_bridge | pearson3_isf | scifort_pearson3_isf_f64 | scifort_pearson3_isf_vec_f64 |  | scifort_pearson3_isf_elementwise_f64 | pearson3.isf |
+| scifort_pearson3_probability_bridge | pearson3_logcdf | scifort_pearson3_logcdf_f64 | scifort_pearson3_logcdf_vec_f64 |  | scifort_pearson3_logcdf_elementwise_f64 | pearson3.logcdf |
+| scifort_pearson3_probability_bridge | pearson3_logpdf | scifort_pearson3_logpdf_f64 | scifort_pearson3_logpdf_vec_f64 |  | scifort_pearson3_logpdf_elementwise_f64 | pearson3.logpdf |
+| scifort_pearson3_probability_bridge | pearson3_logsf | scifort_pearson3_logsf_f64 | scifort_pearson3_logsf_vec_f64 |  | scifort_pearson3_logsf_elementwise_f64 | pearson3.logsf |
+| scifort_pearson3_probability_bridge | pearson3_pdf | scifort_pearson3_pdf_f64 | scifort_pearson3_pdf_vec_f64 |  | scifort_pearson3_pdf_elementwise_f64 | pearson3.pdf |
+| scifort_pearson3_probability_bridge | pearson3_ppf | scifort_pearson3_ppf_f64 | scifort_pearson3_ppf_vec_f64 |  | scifort_pearson3_ppf_elementwise_f64 | pearson3.ppf |
+| scifort_pearson3_probability_bridge | pearson3_sf | scifort_pearson3_sf_f64 | scifort_pearson3_sf_vec_f64 |  | scifort_pearson3_sf_elementwise_f64 | pearson3.sf |
 | scifort_planck_probability_bridge | planck_cdf | scifort_planck_cdf_f64 | scifort_planck_cdf_vec_f64 |  | scifort_planck_cdf_elementwise_f64 | planck.cdf |
 | scifort_planck_probability_bridge | planck_isf | scifort_planck_isf_f64 | scifort_planck_isf_vec_f64 |  | scifort_planck_isf_elementwise_f64 | planck.isf |
 | scifort_planck_probability_bridge | planck_logcdf | scifort_planck_logcdf_f64 | scifort_planck_logcdf_vec_f64 |  | scifort_planck_logcdf_elementwise_f64 | planck.logcdf |
@@ -1437,6 +1581,38 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_rayleigh_probability_bridge | rayleigh_pdf | scifort_rayleigh_pdf_f64 | scifort_rayleigh_pdf_vec_f64 |  | scifort_rayleigh_pdf_elementwise_f64 | rayleigh.pdf |
 | scifort_rayleigh_probability_bridge | rayleigh_ppf | scifort_rayleigh_ppf_f64 | scifort_rayleigh_ppf_vec_f64 |  | scifort_rayleigh_ppf_elementwise_f64 | rayleigh.ppf |
 | scifort_rayleigh_probability_bridge | rayleigh_sf | scifort_rayleigh_sf_f64 | scifort_rayleigh_sf_vec_f64 |  | scifort_rayleigh_sf_elementwise_f64 | rayleigh.sf |
+| scifort_rdist_probability_bridge | rdist_cdf | scifort_rdist_cdf_f64 | scifort_rdist_cdf_vec_f64 |  | scifort_rdist_cdf_elementwise_f64 | rdist.cdf |
+| scifort_rdist_probability_bridge | rdist_isf | scifort_rdist_isf_f64 | scifort_rdist_isf_vec_f64 |  | scifort_rdist_isf_elementwise_f64 | rdist.isf |
+| scifort_rdist_probability_bridge | rdist_logcdf | scifort_rdist_logcdf_f64 | scifort_rdist_logcdf_vec_f64 |  | scifort_rdist_logcdf_elementwise_f64 | rdist.logcdf |
+| scifort_rdist_probability_bridge | rdist_logpdf | scifort_rdist_logpdf_f64 | scifort_rdist_logpdf_vec_f64 |  | scifort_rdist_logpdf_elementwise_f64 | rdist.logpdf |
+| scifort_rdist_probability_bridge | rdist_logsf | scifort_rdist_logsf_f64 | scifort_rdist_logsf_vec_f64 |  | scifort_rdist_logsf_elementwise_f64 | rdist.logsf |
+| scifort_rdist_probability_bridge | rdist_pdf | scifort_rdist_pdf_f64 | scifort_rdist_pdf_vec_f64 |  | scifort_rdist_pdf_elementwise_f64 | rdist.pdf |
+| scifort_rdist_probability_bridge | rdist_ppf | scifort_rdist_ppf_f64 | scifort_rdist_ppf_vec_f64 |  | scifort_rdist_ppf_elementwise_f64 | rdist.ppf |
+| scifort_rdist_probability_bridge | rdist_sf | scifort_rdist_sf_f64 | scifort_rdist_sf_vec_f64 |  | scifort_rdist_sf_elementwise_f64 | rdist.sf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_cdf | scifort_recipinvgauss_cdf_f64 | scifort_recipinvgauss_cdf_vec_f64 |  | scifort_recipinvgauss_cdf_elementwise_f64 | recipinvgauss.cdf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_isf | scifort_recipinvgauss_isf_f64 | scifort_recipinvgauss_isf_vec_f64 |  | scifort_recipinvgauss_isf_elementwise_f64 | recipinvgauss.isf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_logcdf | scifort_recipinvgauss_logcdf_f64 | scifort_recipinvgauss_logcdf_vec_f64 |  | scifort_recipinvgauss_logcdf_elementwise_f64 | recipinvgauss.logcdf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_logpdf | scifort_recipinvgauss_logpdf_f64 | scifort_recipinvgauss_logpdf_vec_f64 |  | scifort_recipinvgauss_logpdf_elementwise_f64 | recipinvgauss.logpdf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_logsf | scifort_recipinvgauss_logsf_f64 | scifort_recipinvgauss_logsf_vec_f64 |  | scifort_recipinvgauss_logsf_elementwise_f64 | recipinvgauss.logsf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_pdf | scifort_recipinvgauss_pdf_f64 | scifort_recipinvgauss_pdf_vec_f64 |  | scifort_recipinvgauss_pdf_elementwise_f64 | recipinvgauss.pdf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_ppf | scifort_recipinvgauss_ppf_f64 | scifort_recipinvgauss_ppf_vec_f64 |  | scifort_recipinvgauss_ppf_elementwise_f64 | recipinvgauss.ppf |
+| scifort_recipinvgauss_probability_bridge | recipinvgauss_sf | scifort_recipinvgauss_sf_f64 | scifort_recipinvgauss_sf_vec_f64 |  | scifort_recipinvgauss_sf_elementwise_f64 | recipinvgauss.sf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_cdf | scifort_rel_breitwigner_cdf_f64 | scifort_rel_breitwigner_cdf_vec_f64 |  | scifort_rel_breitwigner_cdf_elementwise_f64 | rel_breitwigner.cdf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_isf | scifort_rel_breitwigner_isf_f64 | scifort_rel_breitwigner_isf_vec_f64 |  | scifort_rel_breitwigner_isf_elementwise_f64 | rel_breitwigner.isf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_logcdf | scifort_rel_breitwigner_logcdf_f64 | scifort_rel_breitwigner_logcdf_vec_f64 |  | scifort_rel_breitwigner_logcdf_elementwise_f64 | rel_breitwigner.logcdf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_logpdf | scifort_rel_breitwigner_logpdf_f64 | scifort_rel_breitwigner_logpdf_vec_f64 |  | scifort_rel_breitwigner_logpdf_elementwise_f64 | rel_breitwigner.logpdf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_logsf | scifort_rel_breitwigner_logsf_f64 | scifort_rel_breitwigner_logsf_vec_f64 |  | scifort_rel_breitwigner_logsf_elementwise_f64 | rel_breitwigner.logsf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_pdf | scifort_rel_breitwigner_pdf_f64 | scifort_rel_breitwigner_pdf_vec_f64 |  | scifort_rel_breitwigner_pdf_elementwise_f64 | rel_breitwigner.pdf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_ppf | scifort_rel_breitwigner_ppf_f64 | scifort_rel_breitwigner_ppf_vec_f64 |  | scifort_rel_breitwigner_ppf_elementwise_f64 | rel_breitwigner.ppf |
+| scifort_rel_breitwigner_probability_bridge | rel_breitwigner_sf | scifort_rel_breitwigner_sf_f64 | scifort_rel_breitwigner_sf_vec_f64 |  | scifort_rel_breitwigner_sf_elementwise_f64 | rel_breitwigner.sf |
+| scifort_rice_probability_bridge | rice_cdf | scifort_rice_cdf_f64 | scifort_rice_cdf_vec_f64 |  | scifort_rice_cdf_elementwise_f64 | rice.cdf |
+| scifort_rice_probability_bridge | rice_isf | scifort_rice_isf_f64 | scifort_rice_isf_vec_f64 |  | scifort_rice_isf_elementwise_f64 | rice.isf |
+| scifort_rice_probability_bridge | rice_logcdf | scifort_rice_logcdf_f64 | scifort_rice_logcdf_vec_f64 |  | scifort_rice_logcdf_elementwise_f64 | rice.logcdf |
+| scifort_rice_probability_bridge | rice_logpdf | scifort_rice_logpdf_f64 | scifort_rice_logpdf_vec_f64 |  | scifort_rice_logpdf_elementwise_f64 | rice.logpdf |
+| scifort_rice_probability_bridge | rice_logsf | scifort_rice_logsf_f64 | scifort_rice_logsf_vec_f64 |  | scifort_rice_logsf_elementwise_f64 | rice.logsf |
+| scifort_rice_probability_bridge | rice_pdf | scifort_rice_pdf_f64 | scifort_rice_pdf_vec_f64 |  | scifort_rice_pdf_elementwise_f64 | rice.pdf |
+| scifort_rice_probability_bridge | rice_ppf | scifort_rice_ppf_f64 | scifort_rice_ppf_vec_f64 |  | scifort_rice_ppf_elementwise_f64 | rice.ppf |
+| scifort_rice_probability_bridge | rice_sf | scifort_rice_sf_f64 | scifort_rice_sf_vec_f64 |  | scifort_rice_sf_elementwise_f64 | rice.sf |
 | scifort_sampling_bridge | sample_alpha |  |  | scifort_alpha_rvs_array_f64 |  | sampling_bridge.alpha |
 | scifort_sampling_bridge | sample_anglit |  |  | scifort_anglit_rvs_array_f64 |  | sampling_bridge.anglit |
 | scifort_sampling_bridge | sample_arcsine |  |  | scifort_arcsine_rvs_array_f64 |  | sampling_bridge.arcsine |
@@ -1583,6 +1759,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_skellam_probability_bridge | skellam_pmf | scifort_skellam_pmf_f64 | scifort_skellam_pmf_vec_f64 |  | scifort_skellam_pmf_elementwise_f64 | skellam.pmf |
 | scifort_skellam_probability_bridge | skellam_ppf | scifort_skellam_ppf_f64 | scifort_skellam_ppf_vec_f64 |  | scifort_skellam_ppf_elementwise_f64 | skellam.ppf |
 | scifort_skellam_probability_bridge | skellam_sf | scifort_skellam_sf_f64 | scifort_skellam_sf_vec_f64 |  | scifort_skellam_sf_elementwise_f64 | skellam.sf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_cdf | scifort_skewcauchy_cdf_f64 | scifort_skewcauchy_cdf_vec_f64 |  | scifort_skewcauchy_cdf_elementwise_f64 | skewcauchy.cdf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_isf | scifort_skewcauchy_isf_f64 | scifort_skewcauchy_isf_vec_f64 |  | scifort_skewcauchy_isf_elementwise_f64 | skewcauchy.isf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_logcdf | scifort_skewcauchy_logcdf_f64 | scifort_skewcauchy_logcdf_vec_f64 |  | scifort_skewcauchy_logcdf_elementwise_f64 | skewcauchy.logcdf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_logpdf | scifort_skewcauchy_logpdf_f64 | scifort_skewcauchy_logpdf_vec_f64 |  | scifort_skewcauchy_logpdf_elementwise_f64 | skewcauchy.logpdf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_logsf | scifort_skewcauchy_logsf_f64 | scifort_skewcauchy_logsf_vec_f64 |  | scifort_skewcauchy_logsf_elementwise_f64 | skewcauchy.logsf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_pdf | scifort_skewcauchy_pdf_f64 | scifort_skewcauchy_pdf_vec_f64 |  | scifort_skewcauchy_pdf_elementwise_f64 | skewcauchy.pdf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_ppf | scifort_skewcauchy_ppf_f64 | scifort_skewcauchy_ppf_vec_f64 |  | scifort_skewcauchy_ppf_elementwise_f64 | skewcauchy.ppf |
+| scifort_skewcauchy_probability_bridge | skewcauchy_sf | scifort_skewcauchy_sf_f64 | scifort_skewcauchy_sf_vec_f64 |  | scifort_skewcauchy_sf_elementwise_f64 | skewcauchy.sf |
+| scifort_skewnorm_probability_bridge | skewnorm_cdf | scifort_skewnorm_cdf_f64 | scifort_skewnorm_cdf_vec_f64 |  | scifort_skewnorm_cdf_elementwise_f64 | skewnorm.cdf |
+| scifort_skewnorm_probability_bridge | skewnorm_isf | scifort_skewnorm_isf_f64 | scifort_skewnorm_isf_vec_f64 |  | scifort_skewnorm_isf_elementwise_f64 | skewnorm.isf |
+| scifort_skewnorm_probability_bridge | skewnorm_logcdf | scifort_skewnorm_logcdf_f64 | scifort_skewnorm_logcdf_vec_f64 |  | scifort_skewnorm_logcdf_elementwise_f64 | skewnorm.logcdf |
+| scifort_skewnorm_probability_bridge | skewnorm_logpdf | scifort_skewnorm_logpdf_f64 | scifort_skewnorm_logpdf_vec_f64 |  | scifort_skewnorm_logpdf_elementwise_f64 | skewnorm.logpdf |
+| scifort_skewnorm_probability_bridge | skewnorm_logsf | scifort_skewnorm_logsf_f64 | scifort_skewnorm_logsf_vec_f64 |  | scifort_skewnorm_logsf_elementwise_f64 | skewnorm.logsf |
+| scifort_skewnorm_probability_bridge | skewnorm_pdf | scifort_skewnorm_pdf_f64 | scifort_skewnorm_pdf_vec_f64 |  | scifort_skewnorm_pdf_elementwise_f64 | skewnorm.pdf |
+| scifort_skewnorm_probability_bridge | skewnorm_ppf | scifort_skewnorm_ppf_f64 | scifort_skewnorm_ppf_vec_f64 |  | scifort_skewnorm_ppf_elementwise_f64 | skewnorm.ppf |
+| scifort_skewnorm_probability_bridge | skewnorm_sf | scifort_skewnorm_sf_f64 | scifort_skewnorm_sf_vec_f64 |  | scifort_skewnorm_sf_elementwise_f64 | skewnorm.sf |
 | scifort_special_ortho_group | special_ortho_group_rvs |  |  | scifort_special_ortho_group_rvs_f64 |  | special_ortho_group.rvs |
 | scifort_special_ortho_group | special_ortho_group_rvs_array |  |  | scifort_special_ortho_group_rvs_array_f64 |  | special_ortho_group.rvs_array |
 | scifort_special_ortho_group | special_ortho_group_status_invalid_shape |  |  |  |  |  |
@@ -1612,6 +1804,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_truncexpon_probability_bridge | truncexpon_pdf | scifort_truncexpon_pdf_f64 | scifort_truncexpon_pdf_vec_f64 |  | scifort_truncexpon_pdf_elementwise_f64 | truncexpon.pdf |
 | scifort_truncexpon_probability_bridge | truncexpon_ppf | scifort_truncexpon_ppf_f64 | scifort_truncexpon_ppf_vec_f64 |  | scifort_truncexpon_ppf_elementwise_f64 | truncexpon.ppf |
 | scifort_truncexpon_probability_bridge | truncexpon_sf | scifort_truncexpon_sf_f64 | scifort_truncexpon_sf_vec_f64 |  | scifort_truncexpon_sf_elementwise_f64 | truncexpon.sf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_cdf | scifort_tukeylambda_cdf_f64 | scifort_tukeylambda_cdf_vec_f64 |  | scifort_tukeylambda_cdf_elementwise_f64 | tukeylambda.cdf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_isf | scifort_tukeylambda_isf_f64 | scifort_tukeylambda_isf_vec_f64 |  | scifort_tukeylambda_isf_elementwise_f64 | tukeylambda.isf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_logcdf | scifort_tukeylambda_logcdf_f64 | scifort_tukeylambda_logcdf_vec_f64 |  | scifort_tukeylambda_logcdf_elementwise_f64 | tukeylambda.logcdf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_logpdf | scifort_tukeylambda_logpdf_f64 | scifort_tukeylambda_logpdf_vec_f64 |  | scifort_tukeylambda_logpdf_elementwise_f64 | tukeylambda.logpdf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_logsf | scifort_tukeylambda_logsf_f64 | scifort_tukeylambda_logsf_vec_f64 |  | scifort_tukeylambda_logsf_elementwise_f64 | tukeylambda.logsf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_pdf | scifort_tukeylambda_pdf_f64 | scifort_tukeylambda_pdf_vec_f64 |  | scifort_tukeylambda_pdf_elementwise_f64 | tukeylambda.pdf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_ppf | scifort_tukeylambda_ppf_f64 | scifort_tukeylambda_ppf_vec_f64 |  | scifort_tukeylambda_ppf_elementwise_f64 | tukeylambda.ppf |
+| scifort_tukeylambda_probability_bridge | tukeylambda_sf | scifort_tukeylambda_sf_f64 | scifort_tukeylambda_sf_vec_f64 |  | scifort_tukeylambda_sf_elementwise_f64 | tukeylambda.sf |
 | scifort_uniform_direction | uniform_direction_rvs |  |  | scifort_uniform_direction_rvs_f64 |  | uniform_direction.rvs |
 | scifort_uniform_direction | uniform_direction_rvs_array |  |  | scifort_uniform_direction_rvs_array_f64 |  | uniform_direction.rvs_array |
 | scifort_uniform_direction | uniform_direction_status_invalid_shape |  |  |  |  |  |
@@ -1640,6 +1840,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_vonmises_fisher | vonmises_fisher_status_invalid_shape |  |  |  |  |  |
 | scifort_vonmises_fisher | vonmises_fisher_status_numerical_failure |  |  |  |  |  |
 | scifort_vonmises_fisher | vonmises_fisher_status_success |  |  |  |  |  |
+| scifort_vonmises_line_probability_bridge | vonmises_line_cdf | scifort_vonmises_line_cdf_f64 | scifort_vonmises_line_cdf_vec_f64 |  | scifort_vonmises_line_cdf_elementwise_f64 | vonmises_line.cdf |
+| scifort_vonmises_line_probability_bridge | vonmises_line_isf | scifort_vonmises_line_isf_f64 | scifort_vonmises_line_isf_vec_f64 |  | scifort_vonmises_line_isf_elementwise_f64 | vonmises_line.isf |
+| scifort_vonmises_line_probability_bridge | vonmises_line_logcdf | scifort_vonmises_line_logcdf_f64 | scifort_vonmises_line_logcdf_vec_f64 |  | scifort_vonmises_line_logcdf_elementwise_f64 | vonmises_line.logcdf |
+| scifort_vonmises_line_probability_bridge | vonmises_line_logpdf | scifort_vonmises_line_logpdf_f64 | scifort_vonmises_line_logpdf_vec_f64 |  | scifort_vonmises_line_logpdf_elementwise_f64 | vonmises_line.logpdf |
+| scifort_vonmises_line_probability_bridge | vonmises_line_logsf | scifort_vonmises_line_logsf_f64 | scifort_vonmises_line_logsf_vec_f64 |  | scifort_vonmises_line_logsf_elementwise_f64 | vonmises_line.logsf |
+| scifort_vonmises_line_probability_bridge | vonmises_line_pdf | scifort_vonmises_line_pdf_f64 | scifort_vonmises_line_pdf_vec_f64 |  | scifort_vonmises_line_pdf_elementwise_f64 | vonmises_line.pdf |
+| scifort_vonmises_line_probability_bridge | vonmises_line_ppf | scifort_vonmises_line_ppf_f64 | scifort_vonmises_line_ppf_vec_f64 |  | scifort_vonmises_line_ppf_elementwise_f64 | vonmises_line.ppf |
+| scifort_vonmises_line_probability_bridge | vonmises_line_sf | scifort_vonmises_line_sf_f64 | scifort_vonmises_line_sf_vec_f64 |  | scifort_vonmises_line_sf_elementwise_f64 | vonmises_line.sf |
+| scifort_vonmises_probability_bridge | vonmises_cdf | scifort_vonmises_cdf_f64 | scifort_vonmises_cdf_vec_f64 |  | scifort_vonmises_cdf_elementwise_f64 | vonmises.cdf |
+| scifort_vonmises_probability_bridge | vonmises_isf | scifort_vonmises_isf_f64 | scifort_vonmises_isf_vec_f64 |  | scifort_vonmises_isf_elementwise_f64 | vonmises.isf |
+| scifort_vonmises_probability_bridge | vonmises_logcdf | scifort_vonmises_logcdf_f64 | scifort_vonmises_logcdf_vec_f64 |  | scifort_vonmises_logcdf_elementwise_f64 | vonmises.logcdf |
+| scifort_vonmises_probability_bridge | vonmises_logpdf | scifort_vonmises_logpdf_f64 | scifort_vonmises_logpdf_vec_f64 |  | scifort_vonmises_logpdf_elementwise_f64 | vonmises.logpdf |
+| scifort_vonmises_probability_bridge | vonmises_logsf | scifort_vonmises_logsf_f64 | scifort_vonmises_logsf_vec_f64 |  | scifort_vonmises_logsf_elementwise_f64 | vonmises.logsf |
+| scifort_vonmises_probability_bridge | vonmises_pdf | scifort_vonmises_pdf_f64 | scifort_vonmises_pdf_vec_f64 |  | scifort_vonmises_pdf_elementwise_f64 | vonmises.pdf |
+| scifort_vonmises_probability_bridge | vonmises_ppf | scifort_vonmises_ppf_f64 | scifort_vonmises_ppf_vec_f64 |  | scifort_vonmises_ppf_elementwise_f64 | vonmises.ppf |
+| scifort_vonmises_probability_bridge | vonmises_sf | scifort_vonmises_sf_f64 | scifort_vonmises_sf_vec_f64 |  | scifort_vonmises_sf_elementwise_f64 | vonmises.sf |
 | scifort_wald_probability_bridge | wald_cdf | scifort_wald_cdf_f64 | scifort_wald_cdf_vec_f64 |  | scifort_wald_cdf_elementwise_f64 | wald.cdf |
 | scifort_wald_probability_bridge | wald_isf | scifort_wald_isf_f64 | scifort_wald_isf_vec_f64 |  | scifort_wald_isf_elementwise_f64 | wald.isf |
 | scifort_wald_probability_bridge | wald_logcdf | scifort_wald_logcdf_f64 | scifort_wald_logcdf_vec_f64 |  | scifort_wald_logcdf_elementwise_f64 | wald.logcdf |
@@ -1656,6 +1872,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_weibull | weibull_pdf | scifort_weibull_pdf_f64 | scifort_weibull_pdf_vec_f64 |  | scifort_weibull_pdf_elementwise_f64 | weibull.pdf |
 | scifort_weibull | weibull_ppf | scifort_weibull_ppf_f64 | scifort_weibull_ppf_vec_f64 |  | scifort_weibull_ppf_elementwise_f64 | weibull.ppf |
 | scifort_weibull | weibull_sf | scifort_weibull_sf_f64 | scifort_weibull_sf_vec_f64 |  | scifort_weibull_sf_elementwise_f64 | weibull.sf |
+| scifort_weibull_max_probability_bridge | weibull_max_cdf | scifort_weibull_max_cdf_f64 | scifort_weibull_max_cdf_vec_f64 |  | scifort_weibull_max_cdf_elementwise_f64 | weibull_max.cdf |
+| scifort_weibull_max_probability_bridge | weibull_max_isf | scifort_weibull_max_isf_f64 | scifort_weibull_max_isf_vec_f64 |  | scifort_weibull_max_isf_elementwise_f64 | weibull_max.isf |
+| scifort_weibull_max_probability_bridge | weibull_max_logcdf | scifort_weibull_max_logcdf_f64 | scifort_weibull_max_logcdf_vec_f64 |  | scifort_weibull_max_logcdf_elementwise_f64 | weibull_max.logcdf |
+| scifort_weibull_max_probability_bridge | weibull_max_logpdf | scifort_weibull_max_logpdf_f64 | scifort_weibull_max_logpdf_vec_f64 |  | scifort_weibull_max_logpdf_elementwise_f64 | weibull_max.logpdf |
+| scifort_weibull_max_probability_bridge | weibull_max_logsf | scifort_weibull_max_logsf_f64 | scifort_weibull_max_logsf_vec_f64 |  | scifort_weibull_max_logsf_elementwise_f64 | weibull_max.logsf |
+| scifort_weibull_max_probability_bridge | weibull_max_pdf | scifort_weibull_max_pdf_f64 | scifort_weibull_max_pdf_vec_f64 |  | scifort_weibull_max_pdf_elementwise_f64 | weibull_max.pdf |
+| scifort_weibull_max_probability_bridge | weibull_max_ppf | scifort_weibull_max_ppf_f64 | scifort_weibull_max_ppf_vec_f64 |  | scifort_weibull_max_ppf_elementwise_f64 | weibull_max.ppf |
+| scifort_weibull_max_probability_bridge | weibull_max_sf | scifort_weibull_max_sf_f64 | scifort_weibull_max_sf_vec_f64 |  | scifort_weibull_max_sf_elementwise_f64 | weibull_max.sf |
 | scifort_wishart | wishart_entropy |  |  | scifort_wishart_entropy_f64 |  | wishart.entropy |
 | scifort_wishart | wishart_logpdf |  |  | scifort_wishart_logpdf_f64 |  | wishart.logpdf |
 | scifort_wishart | wishart_mean |  |  | scifort_wishart_mean_f64 |  | wishart.mean |
@@ -1668,6 +1892,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_wishart | wishart_status_linalg_failure |  |  |  |  |  |
 | scifort_wishart | wishart_status_success |  |  |  |  |  |
 | scifort_wishart | wishart_var |  |  | scifort_wishart_var_f64 |  | wishart.var |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_cdf | scifort_wrapcauchy_cdf_f64 | scifort_wrapcauchy_cdf_vec_f64 |  | scifort_wrapcauchy_cdf_elementwise_f64 | wrapcauchy.cdf |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_isf | scifort_wrapcauchy_isf_f64 | scifort_wrapcauchy_isf_vec_f64 |  | scifort_wrapcauchy_isf_elementwise_f64 | wrapcauchy.isf |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_logcdf | scifort_wrapcauchy_logcdf_f64 | scifort_wrapcauchy_logcdf_vec_f64 |  | scifort_wrapcauchy_logcdf_elementwise_f64 | wrapcauchy.logcdf |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_logpdf | scifort_wrapcauchy_logpdf_f64 | scifort_wrapcauchy_logpdf_vec_f64 |  | scifort_wrapcauchy_logpdf_elementwise_f64 | wrapcauchy.logpdf |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_logsf | scifort_wrapcauchy_logsf_f64 | scifort_wrapcauchy_logsf_vec_f64 |  | scifort_wrapcauchy_logsf_elementwise_f64 | wrapcauchy.logsf |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_pdf | scifort_wrapcauchy_pdf_f64 | scifort_wrapcauchy_pdf_vec_f64 |  | scifort_wrapcauchy_pdf_elementwise_f64 | wrapcauchy.pdf |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_ppf | scifort_wrapcauchy_ppf_f64 | scifort_wrapcauchy_ppf_vec_f64 |  | scifort_wrapcauchy_ppf_elementwise_f64 | wrapcauchy.ppf |
+| scifort_wrapcauchy_probability_bridge | wrapcauchy_sf | scifort_wrapcauchy_sf_f64 | scifort_wrapcauchy_sf_vec_f64 |  | scifort_wrapcauchy_sf_elementwise_f64 | wrapcauchy.sf |
 | scifort_yulesimon_probability_bridge | yulesimon_cdf | scifort_yulesimon_cdf_f64 | scifort_yulesimon_cdf_vec_f64 |  | scifort_yulesimon_cdf_elementwise_f64 | yulesimon.cdf |
 | scifort_yulesimon_probability_bridge | yulesimon_isf | scifort_yulesimon_isf_f64 | scifort_yulesimon_isf_vec_f64 |  | scifort_yulesimon_isf_elementwise_f64 | yulesimon.isf |
 | scifort_yulesimon_probability_bridge | yulesimon_logcdf | scifort_yulesimon_logcdf_f64 | scifort_yulesimon_logcdf_vec_f64 |  | scifort_yulesimon_logcdf_elementwise_f64 | yulesimon.logcdf |

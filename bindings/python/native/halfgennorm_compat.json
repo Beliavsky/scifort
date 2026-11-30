@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfgennorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfgennorm_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "halfgennorm_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "halfgennorm_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "halfgennorm_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "halfgennorm_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfgennorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfgennorm_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfgennorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfgennorm_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "halfgennorm_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/halfgennorm_probability_bridge.f90",
+  "source_sha256": "825de2ce4fe19693ada84117cdaabbb040f9656a44fbef938ffa0b0eb95774f4"
+}

@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_foldnorm_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_cdf_vec_f64",
+        "scifort_foldnorm_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_isf_f64",
+        "scifort_foldnorm_isf_vec_f64",
+        "scifort_foldnorm_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_logcdf_f64",
+        "scifort_foldnorm_logcdf_vec_f64",
+        "scifort_foldnorm_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_logpdf_f64",
+        "scifort_foldnorm_logpdf_vec_f64",
+        "scifort_foldnorm_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_logsf_f64",
+        "scifort_foldnorm_logsf_vec_f64",
+        "scifort_foldnorm_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_foldnorm_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_pdf_vec_f64",
+        "scifort_foldnorm_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_foldnorm_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_ppf_vec_f64",
+        "scifort_foldnorm_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_sf_f64",
+        "scifort_foldnorm_sf_vec_f64",
+        "scifort_foldnorm_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/foldnorm_probability_bridge.f90",
+  "source_sha256": "af28298eb14ddfd15781e5eca85bf03577075a362efeb2ab9fae8d421abf2e35"
+}

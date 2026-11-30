@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_skewnorm_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_cdf_vec_f64",
+        "scifort_skewnorm_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_isf_f64",
+        "scifort_skewnorm_isf_vec_f64",
+        "scifort_skewnorm_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_logcdf_f64",
+        "scifort_skewnorm_logcdf_vec_f64",
+        "scifort_skewnorm_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_logpdf_f64",
+        "scifort_skewnorm_logpdf_vec_f64",
+        "scifort_skewnorm_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_logsf_f64",
+        "scifort_skewnorm_logsf_vec_f64",
+        "scifort_skewnorm_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_skewnorm_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_pdf_vec_f64",
+        "scifort_skewnorm_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_skewnorm_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_ppf_vec_f64",
+        "scifort_skewnorm_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skewnorm_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skewnorm_sf_f64",
+        "scifort_skewnorm_sf_vec_f64",
+        "scifort_skewnorm_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/skewnorm_probability_bridge.f90",
+  "source_sha256": "ddbfcf9067fe1a8cad9e7e77c8fe9b89ebad51cb7b5355f721eaa29cebeca908"
+}

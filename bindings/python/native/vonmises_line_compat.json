@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "vonmises_line_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "vonmises_line_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "vonmises_line_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "vonmises_line_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "vonmises_line_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/vonmises_line_probability_bridge.f90",
+  "source_sha256": "695a32db5ff9c684324aa7a1680f41b368973d6498a93c512c0931263e6ece8d"
+}

@@ -3879,3 +3879,70 @@ and build scripts are unchanged; no new dependency or numerical approximation
 was introduced. The focused scope covers all additive probability interfaces
 and their existing integration paths. The full numerical suite was not rerun;
 run it once on the final state before merge/release.
+
+## Remaining single-shape continuous probability families
+
+The remaining 29 single-shape families now expose all eight probability
+methods, including exponential-normal, reciprocal inverse Gaussian, skew
+normal/Cauchy, generalized extreme value, Rice, von Mises and the finite-sample
+Kolmogorov families. See the
+[full family table, shape domains and circular contracts](../../docs/remaining_shape_probability.md).
+These methods support scalar results, NumPy broadcasting and caller-owned
+output arrays. Use `exponnorm.cdf(x, K=2.0)` and
+`recipinvgauss.cdf(x, mu=2.0)` for SciPy-compatible keyword spelling.
+
+Focused validation command:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_remaining_shape_probability.py -v
+```
+
+Validation of the remaining single-shape batch on 2026-11-30: 12 new probability
+and integration tests, ten original continuous-binding regressions, six
+location/scale regressions, ten preceding single-shape regressions and seven
+discrete regressions passed (45 test methods). Each suite used checked and
+optimized Windows DLLs. Together they cover all 100 reviewed scalar probability
+groups: 80 continuous and 20 discrete, with 800 methods in three C forms.
+
+GNU Fortran 17.0.0 20260510 (experimental) compiled the 504-source closure with
+`-O0 -g -fcheck=all -fbacktrace` and `-O3`, respectively. Both used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GCC/G++ 17.0.0 20260510 (experimental) compiled C11/C++17 clients with
+`-Wall -Wextra -Werror`.
+
+```text
+python bindings/python/build_library.py --checked
+python bindings/python/build_library.py
+python -m unittest discover -s bindings/python/tests -p test_remaining_shape_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+python -m unittest discover -s bindings/python/tests -p test_location_scale_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_single_shape_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_discrete_probability.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The new native comparison program checked 5,568 native/C values per profile,
+covering all 232 methods in scalar, bulk and elementwise forms, plus explicit
+lower-endpoint regression assertions. C11/C++17 clients called all 696 symbols
+per profile. Numerical checks include signed/zero/integer shape domains,
+nonfinite inputs, support/probability endpoints, affine/related-distribution
+identities, tails, monotonicity and quantile round trips. Transport checks cover
+broadcasting, output ownership, strides, endian conversion, empty calls,
+oversized extents and pointer bulk NULL guards.
+
+References use SciPy 1.15.3, with explicit defining-formula checks for finite
+inverse-Weibull log tails and reviewed boundary/density conventions described
+in the [contracts](../../docs/remaining_shape_probability.md). The localized
+generalized half-logistic correction is checked at its exact lower endpoint,
+with focused ordinary/censored likelihood and fixed-bound fit integration.
+
+The official check passed all 722 generated artifacts. Static review retained
+existing method specifications and header includes and verified one FPM
+definition for each symbol: 87 scalars reused, 609 symbols added. New Fortran
+ASCII/line limits, local links and diff formatting passed checks. Review of all
+29 native modules found no assumed-shape dummies needing shape constraints.
+Native signatures, generator/runtime and build scripts are unchanged. The only
+native numerical edit is the documented generalized half-logistic boundary
+guard. The focused scope covers the changed interfaces and dependent paths;
+the full numerical suite was not rerun. Run it once on the final state before
+merge/release.

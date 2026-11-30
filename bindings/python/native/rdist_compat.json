@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rdist_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rdist_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "rdist_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rdist_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rdist_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "rdist_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rdist_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rdist_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rdist_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rdist_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "rdist_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/rdist_probability_bridge.f90",
+  "source_sha256": "155d8327a5c69bc76133f9d3cb158fa8c2f4e48d140f24174316fcbf678b8c0a"
+}

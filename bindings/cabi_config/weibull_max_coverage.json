@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_weibull_max_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_cdf_vec_f64",
+        "scifort_weibull_max_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_isf_f64",
+        "scifort_weibull_max_isf_vec_f64",
+        "scifort_weibull_max_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_logcdf_f64",
+        "scifort_weibull_max_logcdf_vec_f64",
+        "scifort_weibull_max_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_logpdf_f64",
+        "scifort_weibull_max_logpdf_vec_f64",
+        "scifort_weibull_max_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_logsf_f64",
+        "scifort_weibull_max_logsf_vec_f64",
+        "scifort_weibull_max_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_weibull_max_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_pdf_vec_f64",
+        "scifort_weibull_max_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_weibull_max_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_ppf_vec_f64",
+        "scifort_weibull_max_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "weibull_max_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_weibull_max_sf_f64",
+        "scifort_weibull_max_sf_vec_f64",
+        "scifort_weibull_max_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/weibull_max_probability_bridge.f90",
+  "source_sha256": "ea8a34ec184bb83ecd94fc03320236fda61fcf3aeff8862086b58f41cd95c724"
+}

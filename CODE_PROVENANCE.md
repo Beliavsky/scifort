@@ -13176,3 +13176,22 @@ its mathematical meaning or binary64 calling convention. Independent references
 use the installed SciPy public API and identities between existing families.
 Native/C comparisons validate all three calling forms. No new dependency or
 third-party license text is imported.
+
+### Remaining single-shape probability interfaces (2026-11-30)
+
+The 29 family bridges, policies, Python exponentially modified normal naming
+adapter and interface tests are original MIT SciFort forwarding code. They
+call existing public native probability procedures without adding a density
+formula, numerical coefficient, quantile search or third-party implementation.
+Existing numerical provenance and notices remain applicable. Review found no
+assumed-shape dummies in these 29 native modules. Native argument order is
+retained; reciprocal inverse Gaussian maps native `mu_shape` to C/Python `mu`,
+and the exponnorm Python adapter maps `K` to native/C `k`. Independent test
+references use the installed SciPy public API and related-distribution
+identities; native/C comparisons check all three calling forms. No new
+dependency or third-party license text is imported.
+
+The localized generalized half-logistic endpoint guard returns its existing
+mathematical CDF/SF limits exactly at the lower support boundary, avoiding
+roundoff in the existing log-tail identity. No coefficient, approximation or
+third-party implementation is introduced by this correction.

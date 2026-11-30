@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_rice_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "rice_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_cdf_vec_f64",
+        "scifort_rice_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rice_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_isf_f64",
+        "scifort_rice_isf_vec_f64",
+        "scifort_rice_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rice_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_logcdf_f64",
+        "scifort_rice_logcdf_vec_f64",
+        "scifort_rice_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rice_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_logpdf_f64",
+        "scifort_rice_logpdf_vec_f64",
+        "scifort_rice_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rice_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_logsf_f64",
+        "scifort_rice_logsf_vec_f64",
+        "scifort_rice_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_rice_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "rice_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_pdf_vec_f64",
+        "scifort_rice_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_rice_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "rice_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_ppf_vec_f64",
+        "scifort_rice_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "rice_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_rice_sf_f64",
+        "scifort_rice_sf_vec_f64",
+        "scifort_rice_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/rice_probability_bridge.f90",
+  "source_sha256": "6b639e1d931869532efac3729520bb77e46cd0ed19c14d44b0b1f97d8f1163a9"
+}

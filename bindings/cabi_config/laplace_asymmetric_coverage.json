@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_laplace_asymmetric_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_cdf_vec_f64",
+        "scifort_laplace_asymmetric_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_isf_f64",
+        "scifort_laplace_asymmetric_isf_vec_f64",
+        "scifort_laplace_asymmetric_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_logcdf_f64",
+        "scifort_laplace_asymmetric_logcdf_vec_f64",
+        "scifort_laplace_asymmetric_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_logpdf_f64",
+        "scifort_laplace_asymmetric_logpdf_vec_f64",
+        "scifort_laplace_asymmetric_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_logsf_f64",
+        "scifort_laplace_asymmetric_logsf_vec_f64",
+        "scifort_laplace_asymmetric_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_laplace_asymmetric_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_pdf_vec_f64",
+        "scifort_laplace_asymmetric_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_laplace_asymmetric_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_ppf_vec_f64",
+        "scifort_laplace_asymmetric_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "laplace_asymmetric_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_laplace_asymmetric_sf_f64",
+        "scifort_laplace_asymmetric_sf_vec_f64",
+        "scifort_laplace_asymmetric_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/laplace_asymmetric_probability_bridge.f90",
+  "source_sha256": "9fbe3a236689501bc1f4cb078017b56aeea9ac5d47c2f0a109976176e9cd3fad"
+}

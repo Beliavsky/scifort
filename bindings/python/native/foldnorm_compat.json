@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "foldnorm_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "foldnorm_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "foldnorm_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "foldnorm_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldnorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldnorm_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "foldnorm_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/foldnorm_probability_bridge.f90",
+  "source_sha256": "af28298eb14ddfd15781e5eca85bf03577075a362efeb2ab9fae8d421abf2e35"
+}

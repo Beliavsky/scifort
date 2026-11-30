@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/vonmises_line_probability_bridge.f90",
+  "module": "scifort_vonmises_line_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_vonmises_line",
+  "header_guard": "SCIFORT_GENERATED_VONMISES_LINE_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "kappa": "nonnegative concentration parameter",
+    "loc": "center of the finite support",
+    "scale": "positive angular scale",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "vonmises_line_pdf": {
+      "vector_symbol": "scifort_vonmises_line_pdf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_vonmises_line_pdf_f64"
+    },
+    "vonmises_line_logpdf": {
+      "vector_symbol": "scifort_vonmises_line_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_vonmises_line_logpdf_f64"
+    },
+    "vonmises_line_cdf": {
+      "vector_symbol": "scifort_vonmises_line_cdf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_vonmises_line_cdf_f64"
+    },
+    "vonmises_line_sf": {
+      "vector_symbol": "scifort_vonmises_line_sf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_vonmises_line_sf_f64"
+    },
+    "vonmises_line_logcdf": {
+      "vector_symbol": "scifort_vonmises_line_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_vonmises_line_logcdf_f64"
+    },
+    "vonmises_line_logsf": {
+      "vector_symbol": "scifort_vonmises_line_logsf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_vonmises_line_logsf_f64"
+    },
+    "vonmises_line_ppf": {
+      "vector_symbol": "scifort_vonmises_line_ppf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_vonmises_line_ppf_f64"
+    },
+    "vonmises_line_isf": {
+      "vector_symbol": "scifort_vonmises_line_isf_vec_f64",
+      "elementwise_symbol": "scifort_vonmises_line_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_vonmises_line_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/vonmises_line_generated.f90",
+    "header": "include/scifort_generated_vonmises_line.h",
+    "coverage": "bindings/cabi_config/vonmises_line_coverage.json"
+  }
+}

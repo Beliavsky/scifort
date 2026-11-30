@@ -1170,3 +1170,10 @@ Fortran retains `mu_shape`. Probability comments describe the tail generally
 so that shared argument documentation applies to both PPF and ISF. No parser,
 runtime or build-script extension is needed. See
 [single-shape probability contracts](../../docs/single_shape_probability.md).
+
+The remaining 29 single-shape continuous policies use the same backends,
+providing 696 symbols with 87 existing scalar definitions and 609 additions.
+Native scalar contracts include signed/nonnegative shapes, integer-valued
+counts and unwrapped circular von Mises tails; no generator/runtime change
+is required. A thin Python exponnorm adapter exposes SciPy's `K` spelling.
+See [remaining single-shape contracts](../../docs/remaining_shape_probability.md).

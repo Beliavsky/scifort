@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "irwinhall_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_irwinhall_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "irwinhall_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "irwinhall_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "irwinhall_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "irwinhall_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "irwinhall_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_irwinhall_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "irwinhall_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_irwinhall_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "irwinhall_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/irwinhall_probability_bridge.f90",
+  "source_sha256": "abbceae6d690ab4c7d3cca2d9cbfa05a96489bc7a0ccbdde74d17a44db4cceea"
+}

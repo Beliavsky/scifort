@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/skewnorm_probability_bridge.f90",
+  "module": "scifort_skewnorm_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_skewnorm",
+  "header_guard": "SCIFORT_GENERATED_SKEWNORM_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "a": "finite skewness shape parameter",
+    "loc": "location parameter",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "skewnorm_pdf": {
+      "vector_symbol": "scifort_skewnorm_pdf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_skewnorm_pdf_f64"
+    },
+    "skewnorm_logpdf": {
+      "vector_symbol": "scifort_skewnorm_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_skewnorm_logpdf_f64"
+    },
+    "skewnorm_cdf": {
+      "vector_symbol": "scifort_skewnorm_cdf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_skewnorm_cdf_f64"
+    },
+    "skewnorm_sf": {
+      "vector_symbol": "scifort_skewnorm_sf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_skewnorm_sf_f64"
+    },
+    "skewnorm_logcdf": {
+      "vector_symbol": "scifort_skewnorm_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_skewnorm_logcdf_f64"
+    },
+    "skewnorm_logsf": {
+      "vector_symbol": "scifort_skewnorm_logsf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_skewnorm_logsf_f64"
+    },
+    "skewnorm_ppf": {
+      "vector_symbol": "scifort_skewnorm_ppf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_skewnorm_ppf_f64"
+    },
+    "skewnorm_isf": {
+      "vector_symbol": "scifort_skewnorm_isf_vec_f64",
+      "elementwise_symbol": "scifort_skewnorm_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_skewnorm_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/skewnorm_generated.f90",
+    "header": "include/scifort_generated_skewnorm.h",
+    "coverage": "bindings/cabi_config/skewnorm_coverage.json"
+  }
+}

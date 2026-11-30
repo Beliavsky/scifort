@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponnorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponnorm_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "exponnorm_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "exponnorm_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "exponnorm_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "exponnorm_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponnorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponnorm_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponnorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponnorm_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "exponnorm_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/exponnorm_probability_bridge.f90",
+  "source_sha256": "455992b42d343b53ff35ab112c5c4f867f82ad3c57e8051b47f9f01277e24b4f"
+}

@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "ksone_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_ksone_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "ksone_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ksone_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ksone_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "ksone_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "ksone_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_ksone_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "ksone_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_ksone_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "ksone_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/ksone_probability_bridge.f90",
+  "source_sha256": "f37fed26f88e9abdad6bd6ef2bd4cb3f4478b06a2516e974b7a2a9462a54d025"
+}

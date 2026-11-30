@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "skew",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "pearson3_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_pearson3_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "pearson3_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "pearson3_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "pearson3_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "pearson3_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "skew",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "pearson3_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_pearson3_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "skew",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "pearson3_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_pearson3_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "pearson3_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/pearson3_probability_bridge.f90",
+  "source_sha256": "2ada402b13122bec9627ee27ddc3b95ca529cbb6e2274f4befc04e1d3453b4a3"
+}

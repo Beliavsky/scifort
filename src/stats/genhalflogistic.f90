@@ -81,7 +81,8 @@ contains
             y = quiet_nan(x)
         else if (ieee_is_nan(x)) then
             y = quiet_nan(x)
-        else if (x < mu) then
+        else if (x <= mu) then
+            ! Exact lower endpoint avoids roundoff in log(2) - log1p(1).
             y = 0.0_dp
         else if (.not. ieee_is_finite(x)) then
             y = negative_infinity(x)

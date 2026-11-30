@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/exponnorm_probability_bridge.f90",
+  "module": "scifort_exponnorm_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_exponnorm",
+  "header_guard": "SCIFORT_GENERATED_EXPONNORM_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "k": "positive finite exponential-to-normal scale ratio",
+    "loc": "normal-component location",
+    "scale": "normal-component scale",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "exponnorm_pdf": {
+      "vector_symbol": "scifort_exponnorm_pdf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_exponnorm_pdf_f64"
+    },
+    "exponnorm_logpdf": {
+      "vector_symbol": "scifort_exponnorm_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_exponnorm_logpdf_f64"
+    },
+    "exponnorm_cdf": {
+      "vector_symbol": "scifort_exponnorm_cdf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_exponnorm_cdf_f64"
+    },
+    "exponnorm_sf": {
+      "vector_symbol": "scifort_exponnorm_sf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_exponnorm_sf_f64"
+    },
+    "exponnorm_logcdf": {
+      "vector_symbol": "scifort_exponnorm_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_exponnorm_logcdf_f64"
+    },
+    "exponnorm_logsf": {
+      "vector_symbol": "scifort_exponnorm_logsf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_exponnorm_logsf_f64"
+    },
+    "exponnorm_ppf": {
+      "vector_symbol": "scifort_exponnorm_ppf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_exponnorm_ppf_f64"
+    },
+    "exponnorm_isf": {
+      "vector_symbol": "scifort_exponnorm_isf_vec_f64",
+      "elementwise_symbol": "scifort_exponnorm_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_exponnorm_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/exponnorm_generated.f90",
+    "header": "include/scifort_generated_exponnorm.h",
+    "coverage": "bindings/cabi_config/exponnorm_coverage.json"
+  }
+}

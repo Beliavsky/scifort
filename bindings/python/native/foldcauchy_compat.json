@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "foldcauchy_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "foldcauchy_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "foldcauchy_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "foldcauchy_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "foldcauchy_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_foldcauchy_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "foldcauchy_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/foldcauchy_probability_bridge.f90",
+  "source_sha256": "19093f2abd6d0dcb129ad771a14fc285675e1a0aa836c8482a8b3e38a32f8fbd"
+}

@@ -663,6 +663,267 @@
         "scale": 1.0
       },
       "existing_functions": {}
+    },
+    "gompertz": {
+      "manifest": "bindings/cabi_config/gompertz.json",
+      "prefix": "gompertz_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "invweibull": {
+      "manifest": "bindings/cabi_config/invweibull.json",
+      "prefix": "invweibull_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "genhalflogistic": {
+      "manifest": "bindings/cabi_config/genhalflogistic.json",
+      "prefix": "genhalflogistic_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "exponpow": {
+      "manifest": "bindings/cabi_config/exponpow.json",
+      "prefix": "exponpow_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "weibull_max": {
+      "manifest": "bindings/cabi_config/weibull_max.json",
+      "prefix": "weibull_max_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "rdist": {
+      "manifest": "bindings/cabi_config/rdist.json",
+      "prefix": "rdist_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "skewcauchy": {
+      "manifest": "bindings/cabi_config/skewcauchy.json",
+      "prefix": "skewcauchy_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "dgamma": {
+      "manifest": "bindings/cabi_config/dgamma.json",
+      "prefix": "dgamma_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "laplace_asymmetric": {
+      "manifest": "bindings/cabi_config/laplace_asymmetric.json",
+      "prefix": "laplace_asymmetric_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "foldnorm": {
+      "manifest": "bindings/cabi_config/foldnorm.json",
+      "prefix": "foldnorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "foldcauchy": {
+      "manifest": "bindings/cabi_config/foldcauchy.json",
+      "prefix": "foldcauchy_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "recipinvgauss": {
+      "manifest": "bindings/cabi_config/recipinvgauss.json",
+      "prefix": "recipinvgauss_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "exponnorm": {
+      "manifest": "bindings/cabi_config/exponnorm.json",
+      "prefix": "exponnorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "wrapcauchy": {
+      "manifest": "bindings/cabi_config/wrapcauchy.json",
+      "prefix": "wrapcauchy_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "genextreme": {
+      "manifest": "bindings/cabi_config/genextreme.json",
+      "prefix": "genextreme_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "kappa3": {
+      "manifest": "bindings/cabi_config/kappa3.json",
+      "prefix": "kappa3_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "halfgennorm": {
+      "manifest": "bindings/cabi_config/halfgennorm.json",
+      "prefix": "halfgennorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "argus": {
+      "manifest": "bindings/cabi_config/argus.json",
+      "prefix": "argus_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "erlang": {
+      "manifest": "bindings/cabi_config/erlang.json",
+      "prefix": "erlang_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "pearson3": {
+      "manifest": "bindings/cabi_config/pearson3.json",
+      "prefix": "pearson3_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "rel_breitwigner": {
+      "manifest": "bindings/cabi_config/rel_breitwigner.json",
+      "prefix": "rel_breitwigner_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "skewnorm": {
+      "manifest": "bindings/cabi_config/skewnorm.json",
+      "prefix": "skewnorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "tukeylambda": {
+      "manifest": "bindings/cabi_config/tukeylambda.json",
+      "prefix": "tukeylambda_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "rice": {
+      "manifest": "bindings/cabi_config/rice.json",
+      "prefix": "rice_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "vonmises": {
+      "manifest": "bindings/cabi_config/vonmises.json",
+      "prefix": "vonmises_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "vonmises_line": {
+      "manifest": "bindings/cabi_config/vonmises_line.json",
+      "prefix": "vonmises_line_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "irwinhall": {
+      "manifest": "bindings/cabi_config/irwinhall.json",
+      "prefix": "irwinhall_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "ksone": {
+      "manifest": "bindings/cabi_config/ksone.json",
+      "prefix": "ksone_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "kstwo": {
+      "manifest": "bindings/cabi_config/kstwo.json",
+      "prefix": "kstwo_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
     }
   },
   "array_groups": {

@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_tukeylambda_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_cdf_vec_f64",
+        "scifort_tukeylambda_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_isf_f64",
+        "scifort_tukeylambda_isf_vec_f64",
+        "scifort_tukeylambda_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_logcdf_f64",
+        "scifort_tukeylambda_logcdf_vec_f64",
+        "scifort_tukeylambda_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_logpdf_f64",
+        "scifort_tukeylambda_logpdf_vec_f64",
+        "scifort_tukeylambda_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_logsf_f64",
+        "scifort_tukeylambda_logsf_vec_f64",
+        "scifort_tukeylambda_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_tukeylambda_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_pdf_vec_f64",
+        "scifort_tukeylambda_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_tukeylambda_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_ppf_vec_f64",
+        "scifort_tukeylambda_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lam",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "tukeylambda_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_tukeylambda_sf_f64",
+        "scifort_tukeylambda_sf_vec_f64",
+        "scifort_tukeylambda_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/tukeylambda_probability_bridge.f90",
+  "source_sha256": "5acddd424963279d16650e91cee8a423287631bde4b4fc4f1976cb4b352066e7"
+}

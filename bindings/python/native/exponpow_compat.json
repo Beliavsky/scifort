@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "exponpow_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "exponpow_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "exponpow_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "exponpow_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "exponpow_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/exponpow_probability_bridge.f90",
+  "source_sha256": "073cf8845d466bd935cf5ce5ef3265c5cb459e8dfeba5ecb613ce39306570514"
+}

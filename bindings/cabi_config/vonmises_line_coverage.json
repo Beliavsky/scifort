@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_vonmises_line_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_cdf_vec_f64",
+        "scifort_vonmises_line_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_isf_f64",
+        "scifort_vonmises_line_isf_vec_f64",
+        "scifort_vonmises_line_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_logcdf_f64",
+        "scifort_vonmises_line_logcdf_vec_f64",
+        "scifort_vonmises_line_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_logpdf_f64",
+        "scifort_vonmises_line_logpdf_vec_f64",
+        "scifort_vonmises_line_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_logsf_f64",
+        "scifort_vonmises_line_logsf_vec_f64",
+        "scifort_vonmises_line_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_vonmises_line_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_pdf_vec_f64",
+        "scifort_vonmises_line_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_vonmises_line_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_ppf_vec_f64",
+        "scifort_vonmises_line_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "kappa",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "vonmises_line_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_vonmises_line_sf_f64",
+        "scifort_vonmises_line_sf_vec_f64",
+        "scifort_vonmises_line_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/vonmises_line_probability_bridge.f90",
+  "source_sha256": "695a32db5ff9c684324aa7a1680f41b368973d6498a93c512c0931263e6ece8d"
+}

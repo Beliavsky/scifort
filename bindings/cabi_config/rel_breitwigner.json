@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/rel_breitwigner_probability_bridge.f90",
+  "module": "scifort_rel_breitwigner_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_rel_breitwigner",
+  "header_guard": "SCIFORT_GENERATED_REL_BREITWIGNER_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "rho": "positive resonance-to-width ratio",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "rel_breitwigner_pdf": {
+      "vector_symbol": "scifort_rel_breitwigner_pdf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_rel_breitwigner_pdf_f64"
+    },
+    "rel_breitwigner_logpdf": {
+      "vector_symbol": "scifort_rel_breitwigner_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_rel_breitwigner_logpdf_f64"
+    },
+    "rel_breitwigner_cdf": {
+      "vector_symbol": "scifort_rel_breitwigner_cdf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_rel_breitwigner_cdf_f64"
+    },
+    "rel_breitwigner_sf": {
+      "vector_symbol": "scifort_rel_breitwigner_sf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_rel_breitwigner_sf_f64"
+    },
+    "rel_breitwigner_logcdf": {
+      "vector_symbol": "scifort_rel_breitwigner_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_rel_breitwigner_logcdf_f64"
+    },
+    "rel_breitwigner_logsf": {
+      "vector_symbol": "scifort_rel_breitwigner_logsf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_rel_breitwigner_logsf_f64"
+    },
+    "rel_breitwigner_ppf": {
+      "vector_symbol": "scifort_rel_breitwigner_ppf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_rel_breitwigner_ppf_f64"
+    },
+    "rel_breitwigner_isf": {
+      "vector_symbol": "scifort_rel_breitwigner_isf_vec_f64",
+      "elementwise_symbol": "scifort_rel_breitwigner_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_rel_breitwigner_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/rel_breitwigner_generated.f90",
+    "header": "include/scifort_generated_rel_breitwigner.h",
+    "coverage": "bindings/cabi_config/rel_breitwigner_coverage.json"
+  }
+}

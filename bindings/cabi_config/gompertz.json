@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/gompertz_probability_bridge.f90",
+  "module": "scifort_gompertz_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_gompertz",
+  "header_guard": "SCIFORT_GENERATED_GOMPERTZ_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "c": "positive finite Gompertz shape parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "gompertz_pdf": {
+      "vector_symbol": "scifort_gompertz_pdf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_gompertz_pdf_f64"
+    },
+    "gompertz_logpdf": {
+      "vector_symbol": "scifort_gompertz_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gompertz_logpdf_f64"
+    },
+    "gompertz_cdf": {
+      "vector_symbol": "scifort_gompertz_cdf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_gompertz_cdf_f64"
+    },
+    "gompertz_sf": {
+      "vector_symbol": "scifort_gompertz_sf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gompertz_sf_f64"
+    },
+    "gompertz_logcdf": {
+      "vector_symbol": "scifort_gompertz_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gompertz_logcdf_f64"
+    },
+    "gompertz_logsf": {
+      "vector_symbol": "scifort_gompertz_logsf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gompertz_logsf_f64"
+    },
+    "gompertz_ppf": {
+      "vector_symbol": "scifort_gompertz_ppf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_gompertz_ppf_f64"
+    },
+    "gompertz_isf": {
+      "vector_symbol": "scifort_gompertz_isf_vec_f64",
+      "elementwise_symbol": "scifort_gompertz_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gompertz_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/gompertz_generated.f90",
+    "header": "include/scifort_generated_gompertz.h",
+    "coverage": "bindings/cabi_config/gompertz_coverage.json"
+  }
+}

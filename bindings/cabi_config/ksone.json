@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/ksone_probability_bridge.f90",
+  "module": "scifort_ksone_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ksone",
+  "header_guard": "SCIFORT_GENERATED_KSONE_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "n": "positive integer sample size",
+    "loc": "lower support location",
+    "scale": "positive support scale",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "ksone_pdf": {
+      "vector_symbol": "scifort_ksone_pdf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_ksone_pdf_f64"
+    },
+    "ksone_logpdf": {
+      "vector_symbol": "scifort_ksone_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_ksone_logpdf_f64"
+    },
+    "ksone_cdf": {
+      "vector_symbol": "scifort_ksone_cdf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_ksone_cdf_f64"
+    },
+    "ksone_sf": {
+      "vector_symbol": "scifort_ksone_sf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_ksone_sf_f64"
+    },
+    "ksone_logcdf": {
+      "vector_symbol": "scifort_ksone_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_ksone_logcdf_f64"
+    },
+    "ksone_logsf": {
+      "vector_symbol": "scifort_ksone_logsf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_ksone_logsf_f64"
+    },
+    "ksone_ppf": {
+      "vector_symbol": "scifort_ksone_ppf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_ksone_ppf_f64"
+    },
+    "ksone_isf": {
+      "vector_symbol": "scifort_ksone_isf_vec_f64",
+      "elementwise_symbol": "scifort_ksone_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_ksone_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/ksone_generated.f90",
+    "header": "include/scifort_generated_ksone.h",
+    "coverage": "bindings/cabi_config/ksone_coverage.json"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_erlang_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_cdf_vec_f64",
+        "scifort_erlang_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_isf_f64",
+        "scifort_erlang_isf_vec_f64",
+        "scifort_erlang_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_logcdf_f64",
+        "scifort_erlang_logcdf_vec_f64",
+        "scifort_erlang_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_logpdf_f64",
+        "scifort_erlang_logpdf_vec_f64",
+        "scifort_erlang_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_logsf_f64",
+        "scifort_erlang_logsf_vec_f64",
+        "scifort_erlang_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_erlang_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_pdf_vec_f64",
+        "scifort_erlang_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_erlang_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_ppf_vec_f64",
+        "scifort_erlang_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "erlang_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erlang_sf_f64",
+        "scifort_erlang_sf_vec_f64",
+        "scifort_erlang_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/erlang_probability_bridge.f90",
+  "source_sha256": "0a9f59912923d99bdc36a33dc30ca194bff98efc28175762b48bfded9c89ff0f"
+}

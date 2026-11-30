@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_exponpow_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_cdf_vec_f64",
+        "scifort_exponpow_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_isf_f64",
+        "scifort_exponpow_isf_vec_f64",
+        "scifort_exponpow_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_logcdf_f64",
+        "scifort_exponpow_logcdf_vec_f64",
+        "scifort_exponpow_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_logpdf_f64",
+        "scifort_exponpow_logpdf_vec_f64",
+        "scifort_exponpow_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_logsf_f64",
+        "scifort_exponpow_logsf_vec_f64",
+        "scifort_exponpow_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_exponpow_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_pdf_vec_f64",
+        "scifort_exponpow_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_exponpow_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_ppf_vec_f64",
+        "scifort_exponpow_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponpow_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponpow_sf_f64",
+        "scifort_exponpow_sf_vec_f64",
+        "scifort_exponpow_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/exponpow_probability_bridge.f90",
+  "source_sha256": "073cf8845d466bd935cf5ce5ef3265c5cb459e8dfeba5ecb613ce39306570514"
+}
