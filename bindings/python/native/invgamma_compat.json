@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "invgamma_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_invgamma_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "invgamma_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "invgamma_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "invgamma_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "invgamma_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "invgamma_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_invgamma_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "invgamma_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_invgamma_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "invgamma_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/invgamma_probability_bridge.f90",
+  "source_sha256": "fe410c6e6b0cdae41acde32a867fd11bf2c926e848d051bc0b74db3c623c9ebc"
+}

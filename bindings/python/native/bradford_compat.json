@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "bradford_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bradford_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bradford_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bradford_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "bradford_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/bradford_probability_bridge.f90",
+  "source_sha256": "9eda86ba6075565797e6aa8cfddfd8e61366953b88bf51051d519253ddc53b87"
+}

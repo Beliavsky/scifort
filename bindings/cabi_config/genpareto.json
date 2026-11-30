@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/genpareto_probability_bridge.f90",
+  "module": "scifort_genpareto_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_genpareto",
+  "header_guard": "SCIFORT_GENERATED_GENPARETO_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "c": "finite shape parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "genpareto_pdf": {
+      "vector_symbol": "scifort_genpareto_pdf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genpareto_pdf_f64"
+    },
+    "genpareto_logpdf": {
+      "vector_symbol": "scifort_genpareto_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genpareto_logpdf_f64"
+    },
+    "genpareto_cdf": {
+      "vector_symbol": "scifort_genpareto_cdf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genpareto_cdf_f64"
+    },
+    "genpareto_sf": {
+      "vector_symbol": "scifort_genpareto_sf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genpareto_sf_f64"
+    },
+    "genpareto_logcdf": {
+      "vector_symbol": "scifort_genpareto_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genpareto_logcdf_f64"
+    },
+    "genpareto_logsf": {
+      "vector_symbol": "scifort_genpareto_logsf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genpareto_logsf_f64"
+    },
+    "genpareto_ppf": {
+      "vector_symbol": "scifort_genpareto_ppf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genpareto_ppf_f64"
+    },
+    "genpareto_isf": {
+      "vector_symbol": "scifort_genpareto_isf_vec_f64",
+      "elementwise_symbol": "scifort_genpareto_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genpareto_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/genpareto_generated.f90",
+    "header": "include/scifort_generated_genpareto.h",
+    "coverage": "bindings/cabi_config/genpareto_coverage.json"
+  }
+}

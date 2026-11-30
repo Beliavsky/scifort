@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_fatiguelife_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_cdf_vec_f64",
+        "scifort_fatiguelife_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_isf_f64",
+        "scifort_fatiguelife_isf_vec_f64",
+        "scifort_fatiguelife_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_logcdf_f64",
+        "scifort_fatiguelife_logcdf_vec_f64",
+        "scifort_fatiguelife_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_logpdf_f64",
+        "scifort_fatiguelife_logpdf_vec_f64",
+        "scifort_fatiguelife_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_logsf_f64",
+        "scifort_fatiguelife_logsf_vec_f64",
+        "scifort_fatiguelife_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_fatiguelife_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_pdf_vec_f64",
+        "scifort_fatiguelife_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_fatiguelife_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_ppf_vec_f64",
+        "scifort_fatiguelife_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_sf_f64",
+        "scifort_fatiguelife_sf_vec_f64",
+        "scifort_fatiguelife_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/fatiguelife_probability_bridge.f90",
+  "source_sha256": "862d9117784a53efc2285023aff00e82cff1117f1117cb595f8c812fa54dccb9"
+}

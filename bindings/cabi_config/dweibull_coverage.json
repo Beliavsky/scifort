@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_dweibull_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_cdf_vec_f64",
+        "scifort_dweibull_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_isf_f64",
+        "scifort_dweibull_isf_vec_f64",
+        "scifort_dweibull_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_logcdf_f64",
+        "scifort_dweibull_logcdf_vec_f64",
+        "scifort_dweibull_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_logpdf_f64",
+        "scifort_dweibull_logpdf_vec_f64",
+        "scifort_dweibull_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_logsf_f64",
+        "scifort_dweibull_logsf_vec_f64",
+        "scifort_dweibull_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_dweibull_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_pdf_vec_f64",
+        "scifort_dweibull_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_dweibull_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_ppf_vec_f64",
+        "scifort_dweibull_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dweibull_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dweibull_sf_f64",
+        "scifort_dweibull_sf_vec_f64",
+        "scifort_dweibull_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/dweibull_probability_bridge.f90",
+  "source_sha256": "c3f0484be619cc010898dfbc598325b612e2cf81bbf83057cf2f10959ce6fdd3"
+}

@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "nakagami_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "nakagami_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "nakagami_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "nakagami_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "nakagami_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/nakagami_probability_bridge.f90",
+  "source_sha256": "fde32c6169c8fc9ee51046025e4fb7a8728364caac2458148df967912654badb"
+}

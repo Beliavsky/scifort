@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gennorm_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_cdf_vec_f64",
+        "scifort_gennorm_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_isf_f64",
+        "scifort_gennorm_isf_vec_f64",
+        "scifort_gennorm_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_logcdf_f64",
+        "scifort_gennorm_logcdf_vec_f64",
+        "scifort_gennorm_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_logpdf_f64",
+        "scifort_gennorm_logpdf_vec_f64",
+        "scifort_gennorm_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_logsf_f64",
+        "scifort_gennorm_logsf_vec_f64",
+        "scifort_gennorm_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gennorm_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_pdf_vec_f64",
+        "scifort_gennorm_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gennorm_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_ppf_vec_f64",
+        "scifort_gennorm_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_sf_f64",
+        "scifort_gennorm_sf_vec_f64",
+        "scifort_gennorm_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/gennorm_probability_bridge.f90",
+  "source_sha256": "511001213f0a69243e845b7366eb34a43514177be7219de8cd1943e041da1893"
+}

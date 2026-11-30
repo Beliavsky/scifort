@@ -1159,3 +1159,14 @@ elemental bridges supply required location/scale arguments and normalize
 probabilities to `q`. Native numerical validation is retained without imposing
 an extra bulk-only parameter filter. No parser, runtime or build-script change
 is required. See [location/scale probability contracts](../../docs/location_scale_probability.md).
+
+Twenty single-shape continuous probability policies use these same backends,
+adding a required scalar/broadcastable shape parameter before location/scale.
+They provide 480 available symbols, reusing 60 established scalars and adding
+420 symbols. Their required-argument bridges preserve native shape domains,
+including triangular endpoint modes and negative/zero generalized-Pareto
+shapes. Inverse Gaussian uses `mu` at the bridge/Python boundary while native
+Fortran retains `mu_shape`. Probability comments describe the tail generally
+so that shared argument documentation applies to both PPF and ISF. No parser,
+runtime or build-script extension is needed. See
+[single-shape probability contracts](../../docs/single_shape_probability.md).

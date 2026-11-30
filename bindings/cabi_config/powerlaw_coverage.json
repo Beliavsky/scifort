@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_powerlaw_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_cdf_vec_f64",
+        "scifort_powerlaw_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_isf_f64",
+        "scifort_powerlaw_isf_vec_f64",
+        "scifort_powerlaw_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_logcdf_f64",
+        "scifort_powerlaw_logcdf_vec_f64",
+        "scifort_powerlaw_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_logpdf_f64",
+        "scifort_powerlaw_logpdf_vec_f64",
+        "scifort_powerlaw_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_logsf_f64",
+        "scifort_powerlaw_logsf_vec_f64",
+        "scifort_powerlaw_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_powerlaw_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_pdf_vec_f64",
+        "scifort_powerlaw_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_powerlaw_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_ppf_vec_f64",
+        "scifort_powerlaw_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlaw_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlaw_sf_f64",
+        "scifort_powerlaw_sf_vec_f64",
+        "scifort_powerlaw_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/powerlaw_probability_bridge.f90",
+  "source_sha256": "a77fd26c249a0a3afd77b243454a9660baad95642e4e6f81965c7ad48a744bd0"
+}

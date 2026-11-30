@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "loggamma_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_loggamma_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "loggamma_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "loggamma_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "loggamma_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "loggamma_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "loggamma_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_loggamma_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "loggamma_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_loggamma_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "loggamma_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/loggamma_probability_bridge.f90",
+  "source_sha256": "6862cd34e9e40b762d38487803ee13a0cd83d1f0b126ec9edaac4de1e3b62ee5"
+}

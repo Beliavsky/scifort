@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/invgauss_probability_bridge.f90",
+  "module": "scifort_invgauss_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_invgauss",
+  "header_guard": "SCIFORT_GENERATED_INVGAUSS_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "mu": "positive SciPy shape parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "invgauss_pdf": {
+      "vector_symbol": "scifort_invgauss_pdf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_invgauss_pdf_f64"
+    },
+    "invgauss_logpdf": {
+      "vector_symbol": "scifort_invgauss_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_invgauss_logpdf_f64"
+    },
+    "invgauss_cdf": {
+      "vector_symbol": "scifort_invgauss_cdf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_invgauss_cdf_f64"
+    },
+    "invgauss_sf": {
+      "vector_symbol": "scifort_invgauss_sf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_invgauss_sf_f64"
+    },
+    "invgauss_logcdf": {
+      "vector_symbol": "scifort_invgauss_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_invgauss_logcdf_f64"
+    },
+    "invgauss_logsf": {
+      "vector_symbol": "scifort_invgauss_logsf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_invgauss_logsf_f64"
+    },
+    "invgauss_ppf": {
+      "vector_symbol": "scifort_invgauss_ppf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_invgauss_ppf_f64"
+    },
+    "invgauss_isf": {
+      "vector_symbol": "scifort_invgauss_isf_vec_f64",
+      "elementwise_symbol": "scifort_invgauss_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_invgauss_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/invgauss_generated.f90",
+    "header": "include/scifort_generated_invgauss.h",
+    "coverage": "bindings/cabi_config/invgauss_coverage.json"
+  }
+}

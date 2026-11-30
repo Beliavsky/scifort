@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/alpha_probability_bridge.f90",
+  "module": "scifort_alpha_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_alpha",
+  "header_guard": "SCIFORT_GENERATED_ALPHA_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "a": "positive finite shape parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "alpha_pdf": {
+      "vector_symbol": "scifort_alpha_pdf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_alpha_pdf_f64"
+    },
+    "alpha_logpdf": {
+      "vector_symbol": "scifort_alpha_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_alpha_logpdf_f64"
+    },
+    "alpha_cdf": {
+      "vector_symbol": "scifort_alpha_cdf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_alpha_cdf_f64"
+    },
+    "alpha_sf": {
+      "vector_symbol": "scifort_alpha_sf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_alpha_sf_f64"
+    },
+    "alpha_logcdf": {
+      "vector_symbol": "scifort_alpha_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_alpha_logcdf_f64"
+    },
+    "alpha_logsf": {
+      "vector_symbol": "scifort_alpha_logsf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_alpha_logsf_f64"
+    },
+    "alpha_ppf": {
+      "vector_symbol": "scifort_alpha_ppf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_alpha_ppf_f64"
+    },
+    "alpha_isf": {
+      "vector_symbol": "scifort_alpha_isf_vec_f64",
+      "elementwise_symbol": "scifort_alpha_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_alpha_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/alpha_generated.f90",
+    "header": "include/scifort_generated_alpha.h",
+    "coverage": "bindings/cabi_config/alpha_coverage.json"
+  }
+}

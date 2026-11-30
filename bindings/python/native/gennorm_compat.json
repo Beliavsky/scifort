@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "gennorm_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gennorm_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gennorm_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gennorm_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "beta",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gennorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gennorm_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "gennorm_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/gennorm_probability_bridge.f90",
+  "source_sha256": "511001213f0a69243e845b7366eb34a43514177be7219de8cd1943e041da1893"
+}

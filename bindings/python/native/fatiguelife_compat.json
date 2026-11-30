@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "fatiguelife_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fatiguelife_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fatiguelife_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "fatiguelife_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "fatiguelife_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_fatiguelife_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "fatiguelife_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/fatiguelife_probability_bridge.f90",
+  "source_sha256": "862d9117784a53efc2285023aff00e82cff1117f1117cb595f8c812fa54dccb9"
+}

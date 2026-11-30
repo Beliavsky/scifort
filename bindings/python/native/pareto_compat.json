@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "pareto_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_pareto_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "pareto_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "pareto_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "pareto_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "pareto_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "pareto_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_pareto_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "pareto_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_pareto_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "pareto_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/pareto_probability_bridge.f90",
+  "source_sha256": "8329af98c4f734ce8f80f9adfa1e565dfe7bf5a524170b8360df6713456e6119"
+}

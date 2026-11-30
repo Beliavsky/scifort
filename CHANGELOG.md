@@ -1,3 +1,15 @@
+## 2026-11-30 - Single-shape continuous probability interfaces
+
+- Add all eight probability methods for 20 single-shape continuous families,
+  including Pareto, generalized Pareto, inverse gamma/Gaussian, chi and Nakagami.
+- Supply scalar, bulk and elementwise C calls plus Python broadcasting/output
+  buffers: 480 available symbols, reusing 60 established scalars and adding 420.
+- Preserve native shape domains and parameter order; use SciPy's `mu` spelling
+  for inverse-Gaussian bridges while retaining native `mu_shape`.
+- Document shape/buffer/status contracts and the native array-argument review.
+- Add native/C, SciPy, C11/C++17, affine/related-distribution, shape-domain,
+  broadcasting, tail, endpoint and quantile round-trip checks.
+
 ## 2026-11-30 - Continuous location/scale probability interfaces
 
 - Add all eight probability methods for 20 additional continuous families,

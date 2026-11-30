@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genlogistic_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_cdf_vec_f64",
+        "scifort_genlogistic_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_isf_f64",
+        "scifort_genlogistic_isf_vec_f64",
+        "scifort_genlogistic_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_logcdf_f64",
+        "scifort_genlogistic_logcdf_vec_f64",
+        "scifort_genlogistic_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_logpdf_f64",
+        "scifort_genlogistic_logpdf_vec_f64",
+        "scifort_genlogistic_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_logsf_f64",
+        "scifort_genlogistic_logsf_vec_f64",
+        "scifort_genlogistic_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genlogistic_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_pdf_vec_f64",
+        "scifort_genlogistic_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genlogistic_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_ppf_vec_f64",
+        "scifort_genlogistic_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genlogistic_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genlogistic_sf_f64",
+        "scifort_genlogistic_sf_vec_f64",
+        "scifort_genlogistic_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/genlogistic_probability_bridge.f90",
+  "source_sha256": "0a908faa3ca5fc5212a2a5c78c79a0adac2c9d125800a4f0b84a7753971f6518"
+}

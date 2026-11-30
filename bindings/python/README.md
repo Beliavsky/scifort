@@ -3810,3 +3810,72 @@ numerical helper, generator/runtime or build script changed. The focused scope
 covers the additive interfaces and three localized numerical fixes, including
 their affected likelihood integration. The full numerical suite was not rerun;
 run it once on the final state before merge/release.
+
+## Single-shape continuous probability families
+
+Twenty further continuous families provide all eight probability methods, with
+a required shape parameter and default `loc=0.0`, `scale=1.0`. These cover
+Pareto, power-law, triangular, generalized Pareto, Lomax, chi, inverse gamma,
+inverse Gaussian, log-Laplace, Bradford, truncated exponential, Fisk, double
+Weibull, alpha, fatigue-life, generalized logistic, generalized normal,
+Nakagami, power-normal and log-gamma.
+
+See [shape domains, calling contracts and examples](../../docs/single_shape_probability.md).
+Shape, observation/probability, location and scale inputs broadcast. The
+inverse-Gaussian shape is spelled `mu` at this boundary; native Fortran retains
+`mu_shape`. Native mathematical behavior and intentional endpoint differences
+are preserved, with no numerical source changes.
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_single_shape_probability.py -v
+```
+
+Validation on 2026-11-30: ten single-shape probability tests, ten original
+continuous-binding tests, six location/scale probability regressions and seven
+discrete-probability regressions passed (33 test methods) against checked and
+optimized Windows DLLs. Together these suites exercise all 71 reviewed scalar
+probability groups. GNU Fortran 17.0.0 20260510 (experimental) compiled the
+417-source closure with `-O0 -g -fcheck=all -fbacktrace` and `-O3`, respectively;
+both profiles used `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared
+-fPIC`. GCC/G++ 17.0.0 20260510 (experimental) compiled C11/C++17 clients with
+`-Wall -Wextra -Werror`.
+
+```text
+python bindings/python/build_library.py --checked
+python bindings/python/build_library.py
+python -m unittest discover -s bindings/python/tests -p test_single_shape_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+python -m unittest discover -s bindings/python/tests -p test_location_scale_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_discrete_probability.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The new native comparison program checked 3,840 native/C results per profile,
+including all 160 new methods in scalar, uniform and elementwise forms with
+nonfinite inputs, probability endpoints and invalid shape/location/scale
+elements. C11/C++17 clients called all 480 available entry points in each
+profile. Existing binding regressions cover the previously exposed continuous
+and discrete probability groups against the same DLL builds.
+
+Independent references use SciPy 1.15.3, with mathematical infinity limits and
+the preserved power-law endpoint difference described in the
+[contracts](../../docs/single_shape_probability.md). Shape-domain/boundary
+checks include negative/zero generalized-Pareto shapes, triangular endpoint
+modes, invalid zero/negative/nonfinite shapes and shape-dependent density
+limits. Affine and related-distribution identities, shape broadcasting,
+caller-owned output, strides/endian conversion, empty calls, numerical NaNs,
+NULL-pointer and oversized-length guards, tails and quantile round trips passed.
+For alpha, fatigue-life and inverse gamma, deep log-CDFs remained finite when
+ordinary CDFs underflowed, agreeing with independent normal-tail or closed-form
+identities rather than underflowed SciPy distribution log-CDF values.
+
+All 548 generated artifacts passed the official consistency check. Static
+review preserved existing method specifications/header includes and verified
+one FPM definition per symbol: 60 scalar definitions reused and 420 symbols
+added. New Fortran ASCII/line limits, local documentation links and diff
+formatting passed checks. The 20 reviewed native modules have no assumed-shape
+array dummies. Native numerical sources, public signatures, generator/runtime
+and build scripts are unchanged; no new dependency or numerical approximation
+was introduced. The focused scope covers all additive probability interfaces
+and their existing integration paths. The full numerical suite was not rerun;
+run it once on the final state before merge/release.

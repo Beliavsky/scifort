@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genpareto_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genpareto_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "genpareto_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "genpareto_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "genpareto_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "genpareto_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genpareto_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genpareto_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genpareto_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genpareto_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "genpareto_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/genpareto_probability_bridge.f90",
+  "source_sha256": "01e593dd70330c20e9caadfdad70fd5341e02ef1864ee30bca602c7c6d311ba8"
+}

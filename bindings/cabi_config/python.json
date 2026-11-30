@@ -483,6 +483,186 @@
         "scale": 1.0
       },
       "existing_functions": {}
+    },
+    "pareto": {
+      "manifest": "bindings/cabi_config/pareto.json",
+      "prefix": "pareto_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "powerlaw": {
+      "manifest": "bindings/cabi_config/powerlaw.json",
+      "prefix": "powerlaw_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "triang": {
+      "manifest": "bindings/cabi_config/triang.json",
+      "prefix": "triang_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "genpareto": {
+      "manifest": "bindings/cabi_config/genpareto.json",
+      "prefix": "genpareto_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "lomax": {
+      "manifest": "bindings/cabi_config/lomax.json",
+      "prefix": "lomax_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "chi": {
+      "manifest": "bindings/cabi_config/chi.json",
+      "prefix": "chi_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "invgamma": {
+      "manifest": "bindings/cabi_config/invgamma.json",
+      "prefix": "invgamma_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "invgauss": {
+      "manifest": "bindings/cabi_config/invgauss.json",
+      "prefix": "invgauss_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "loglaplace": {
+      "manifest": "bindings/cabi_config/loglaplace.json",
+      "prefix": "loglaplace_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "bradford": {
+      "manifest": "bindings/cabi_config/bradford.json",
+      "prefix": "bradford_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "truncexpon": {
+      "manifest": "bindings/cabi_config/truncexpon.json",
+      "prefix": "truncexpon_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "fisk": {
+      "manifest": "bindings/cabi_config/fisk.json",
+      "prefix": "fisk_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "dweibull": {
+      "manifest": "bindings/cabi_config/dweibull.json",
+      "prefix": "dweibull_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "alpha": {
+      "manifest": "bindings/cabi_config/alpha.json",
+      "prefix": "alpha_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "fatiguelife": {
+      "manifest": "bindings/cabi_config/fatiguelife.json",
+      "prefix": "fatiguelife_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "genlogistic": {
+      "manifest": "bindings/cabi_config/genlogistic.json",
+      "prefix": "genlogistic_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "gennorm": {
+      "manifest": "bindings/cabi_config/gennorm.json",
+      "prefix": "gennorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "nakagami": {
+      "manifest": "bindings/cabi_config/nakagami.json",
+      "prefix": "nakagami_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "powernorm": {
+      "manifest": "bindings/cabi_config/powernorm.json",
+      "prefix": "powernorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "loggamma": {
+      "manifest": "bindings/cabi_config/loggamma.json",
+      "prefix": "loggamma_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
     }
   },
   "array_groups": {

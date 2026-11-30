@@ -13162,3 +13162,17 @@ numerical provenance and license notices continue to apply. Independent
 references use the installed SciPy public API; native/C comparisons validate
 scalar, uniform and elementwise calling forms. No new dependency or
 third-party license text is imported.
+
+### Single-shape continuous probability interfaces (2026-11-30)
+
+The 20 single-shape family bridges, policies and interface tests are original
+MIT SciFort code forwarding to existing native probability methods. They add
+no density formula, numerical coefficient, quantile algorithm or third-party
+implementation. Existing numerical provenance and notices remain applicable.
+The native array-argument review found no assumed-shape dummies in these 20
+modules. Native public names and parameter order are retained; inverse-Gaussian
+bridges spell the native `mu_shape` parameter as SciPy's `mu` without changing
+its mathematical meaning or binary64 calling convention. Independent references
+use the installed SciPy public API and identities between existing families.
+Native/C comparisons validate all three calling forms. No new dependency or
+third-party license text is imported.

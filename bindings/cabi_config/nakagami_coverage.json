@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_nakagami_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_cdf_vec_f64",
+        "scifort_nakagami_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_isf_f64",
+        "scifort_nakagami_isf_vec_f64",
+        "scifort_nakagami_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_logcdf_f64",
+        "scifort_nakagami_logcdf_vec_f64",
+        "scifort_nakagami_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_logpdf_f64",
+        "scifort_nakagami_logpdf_vec_f64",
+        "scifort_nakagami_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_logsf_f64",
+        "scifort_nakagami_logsf_vec_f64",
+        "scifort_nakagami_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_nakagami_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_pdf_vec_f64",
+        "scifort_nakagami_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_nakagami_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_ppf_vec_f64",
+        "scifort_nakagami_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "nu",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nakagami_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nakagami_sf_f64",
+        "scifort_nakagami_sf_vec_f64",
+        "scifort_nakagami_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/nakagami_probability_bridge.f90",
+  "source_sha256": "fde32c6169c8fc9ee51046025e4fb7a8728364caac2458148df967912654badb"
+}

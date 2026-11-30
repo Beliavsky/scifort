@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncexpon_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncexpon_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "truncexpon_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "truncexpon_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "truncexpon_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "truncexpon_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncexpon_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncexpon_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncexpon_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncexpon_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "truncexpon_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/truncexpon_probability_bridge.f90",
+  "source_sha256": "be25d00516e965119cbe28553887ef36629700834e184b814d383a13d282dd0d"
+}

@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_triang_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "triang_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_cdf_vec_f64",
+        "scifort_triang_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "triang_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_isf_f64",
+        "scifort_triang_isf_vec_f64",
+        "scifort_triang_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "triang_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_logcdf_f64",
+        "scifort_triang_logcdf_vec_f64",
+        "scifort_triang_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "triang_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_logpdf_f64",
+        "scifort_triang_logpdf_vec_f64",
+        "scifort_triang_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "triang_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_logsf_f64",
+        "scifort_triang_logsf_vec_f64",
+        "scifort_triang_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_triang_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "triang_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_pdf_vec_f64",
+        "scifort_triang_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_triang_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "triang_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_ppf_vec_f64",
+        "scifort_triang_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "triang_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_triang_sf_f64",
+        "scifort_triang_sf_vec_f64",
+        "scifort_triang_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/triang_probability_bridge.f90",
+  "source_sha256": "32586b608ac60eeccd46c2246c08bc0b801ef4f68bc2c4e3effb7bbf0b58d1a4"
+}

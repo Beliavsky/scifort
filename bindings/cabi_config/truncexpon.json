@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/truncexpon_probability_bridge.f90",
+  "module": "scifort_truncexpon_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_truncexpon",
+  "header_guard": "SCIFORT_GENERATED_TRUNCEXPON_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "b": "positive finite standardized upper endpoint",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "truncexpon_pdf": {
+      "vector_symbol": "scifort_truncexpon_pdf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_truncexpon_pdf_f64"
+    },
+    "truncexpon_logpdf": {
+      "vector_symbol": "scifort_truncexpon_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_truncexpon_logpdf_f64"
+    },
+    "truncexpon_cdf": {
+      "vector_symbol": "scifort_truncexpon_cdf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_truncexpon_cdf_f64"
+    },
+    "truncexpon_sf": {
+      "vector_symbol": "scifort_truncexpon_sf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_truncexpon_sf_f64"
+    },
+    "truncexpon_logcdf": {
+      "vector_symbol": "scifort_truncexpon_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_truncexpon_logcdf_f64"
+    },
+    "truncexpon_logsf": {
+      "vector_symbol": "scifort_truncexpon_logsf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_truncexpon_logsf_f64"
+    },
+    "truncexpon_ppf": {
+      "vector_symbol": "scifort_truncexpon_ppf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_truncexpon_ppf_f64"
+    },
+    "truncexpon_isf": {
+      "vector_symbol": "scifort_truncexpon_isf_vec_f64",
+      "elementwise_symbol": "scifort_truncexpon_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_truncexpon_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/truncexpon_generated.f90",
+    "header": "include/scifort_generated_truncexpon.h",
+    "coverage": "bindings/cabi_config/truncexpon_coverage.json"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_bradford_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_cdf_vec_f64",
+        "scifort_bradford_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_isf_f64",
+        "scifort_bradford_isf_vec_f64",
+        "scifort_bradford_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_logcdf_f64",
+        "scifort_bradford_logcdf_vec_f64",
+        "scifort_bradford_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_logpdf_f64",
+        "scifort_bradford_logpdf_vec_f64",
+        "scifort_bradford_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_logsf_f64",
+        "scifort_bradford_logsf_vec_f64",
+        "scifort_bradford_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_bradford_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_pdf_vec_f64",
+        "scifort_bradford_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_bradford_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_ppf_vec_f64",
+        "scifort_bradford_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bradford_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bradford_sf_f64",
+        "scifort_bradford_sf_vec_f64",
+        "scifort_bradford_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/bradford_probability_bridge.f90",
+  "source_sha256": "9eda86ba6075565797e6aa8cfddfd8e61366953b88bf51051d519253ddc53b87"
+}
