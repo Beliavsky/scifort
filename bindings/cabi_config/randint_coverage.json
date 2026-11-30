@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "low",
+        "high",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_randint_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "randint_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_cdf_vec_f64",
+        "scifort_randint_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "low",
+        "high",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "randint_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_isf_f64",
+        "scifort_randint_isf_vec_f64",
+        "scifort_randint_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "low",
+        "high",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "randint_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_logcdf_f64",
+        "scifort_randint_logcdf_vec_f64",
+        "scifort_randint_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "low",
+        "high",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "randint_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_logpmf_f64",
+        "scifort_randint_logpmf_vec_f64",
+        "scifort_randint_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "low",
+        "high",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "randint_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_logsf_f64",
+        "scifort_randint_logsf_vec_f64",
+        "scifort_randint_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "low",
+        "high",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_randint_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "randint_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_pmf_vec_f64",
+        "scifort_randint_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "low",
+        "high",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_randint_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "randint_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_ppf_vec_f64",
+        "scifort_randint_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "low",
+        "high",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "randint_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_randint_sf_f64",
+        "scifort_randint_sf_vec_f64",
+        "scifort_randint_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/randint_probability_bridge.f90",
+  "source_sha256": "23ad0ee4128851ab5b99ed6982df55c21845934c69f54f4b9719637845880b39"
+}

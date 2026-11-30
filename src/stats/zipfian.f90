@@ -5,7 +5,7 @@
 module scifort_zipfian
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
     use scifort_kinds, only : dp
-    use scifort_math, only : negative_infinity, quiet_nan
+    use scifort_math, only : floor_real, negative_infinity, quiet_nan
     implicit none
     private
 
@@ -83,7 +83,7 @@ contains
         real(dp), intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y, count, total
-        count = floor(k - optional_loc(loc))
+        count = floor_real(k - optional_loc(loc))
         if (.not. valid_parameters(a, n) .or. ieee_is_nan(count)) then
             y = quiet_nan(k)
         else if (count < 1.0_dp) then
@@ -110,7 +110,7 @@ contains
         real(dp), intent(in) :: n !! positive integer upper support bound
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y, count, total
-        count = floor(k - optional_loc(loc))
+        count = floor_real(k - optional_loc(loc))
         if (.not. valid_parameters(a, n) .or. ieee_is_nan(count)) then
             y = quiet_nan(k)
         else if (count < 1.0_dp) then

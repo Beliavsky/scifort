@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "bernoulli_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bernoulli_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bernoulli_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bernoulli_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "bernoulli_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/bernoulli_probability_bridge.f90",
+  "source_sha256": "10631c88593de69740d149f49df603c2978f9453f7eac231087752a3d0fe0667"
+}

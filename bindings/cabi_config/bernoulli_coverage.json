@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_bernoulli_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_cdf_vec_f64",
+        "scifort_bernoulli_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_isf_f64",
+        "scifort_bernoulli_isf_vec_f64",
+        "scifort_bernoulli_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_logcdf_f64",
+        "scifort_bernoulli_logcdf_vec_f64",
+        "scifort_bernoulli_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_logpmf_f64",
+        "scifort_bernoulli_logpmf_vec_f64",
+        "scifort_bernoulli_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_logsf_f64",
+        "scifort_bernoulli_logsf_vec_f64",
+        "scifort_bernoulli_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_bernoulli_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_pmf_vec_f64",
+        "scifort_bernoulli_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_bernoulli_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_ppf_vec_f64",
+        "scifort_bernoulli_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "bernoulli_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_bernoulli_sf_f64",
+        "scifort_bernoulli_sf_vec_f64",
+        "scifort_bernoulli_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/bernoulli_probability_bridge.f90",
+  "source_sha256": "10631c88593de69740d149f49df603c2978f9453f7eac231087752a3d0fe0667"
+}

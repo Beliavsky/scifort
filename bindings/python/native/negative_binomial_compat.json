@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "negative_binomial_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "negative_binomial_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "negative_binomial_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "negative_binomial_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "negative_binomial_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/negative_binomial_probability_bridge.f90",
+  "source_sha256": "84896ed6378707659a2ad78ff31c8ac8b4bf25fe0e3ff332d396b73ff2dfff19"
+}

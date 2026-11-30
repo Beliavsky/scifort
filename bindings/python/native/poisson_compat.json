@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "mu",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_poisson_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "poisson_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "poisson_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "poisson_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "poisson_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "mu",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_poisson_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "mu",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_poisson_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "poisson_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/poisson_probability_bridge.f90",
+  "source_sha256": "caacade442240d4f4d18c99271a5def1113d0f8a0fd08317638c89c72b2f3ebe"
+}

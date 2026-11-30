@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_planck_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "planck_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_cdf_vec_f64",
+        "scifort_planck_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_isf_f64",
+        "scifort_planck_isf_vec_f64",
+        "scifort_planck_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_logcdf_f64",
+        "scifort_planck_logcdf_vec_f64",
+        "scifort_planck_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_logpmf_f64",
+        "scifort_planck_logpmf_vec_f64",
+        "scifort_planck_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_logsf_f64",
+        "scifort_planck_logsf_vec_f64",
+        "scifort_planck_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_planck_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "planck_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_pmf_vec_f64",
+        "scifort_planck_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lambda_",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_planck_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "planck_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_ppf_vec_f64",
+        "scifort_planck_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_sf_f64",
+        "scifort_planck_sf_vec_f64",
+        "scifort_planck_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/planck_probability_bridge.f90",
+  "source_sha256": "60e5f8a3925191901b293a91813e20aeaead8730f60906d76da1bba1f51e6fc0"
+}

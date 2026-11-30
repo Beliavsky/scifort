@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "a",
+        "n",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_zipfian_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_cdf_vec_f64",
+        "scifort_zipfian_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_isf_f64",
+        "scifort_zipfian_isf_vec_f64",
+        "scifort_zipfian_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_logcdf_f64",
+        "scifort_zipfian_logcdf_vec_f64",
+        "scifort_zipfian_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_logpmf_f64",
+        "scifort_zipfian_logpmf_vec_f64",
+        "scifort_zipfian_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_logsf_f64",
+        "scifort_zipfian_logsf_vec_f64",
+        "scifort_zipfian_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "n",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_zipfian_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_pmf_vec_f64",
+        "scifort_zipfian_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "n",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_zipfian_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_ppf_vec_f64",
+        "scifort_zipfian_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipfian_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipfian_sf_f64",
+        "scifort_zipfian_sf_vec_f64",
+        "scifort_zipfian_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/zipfian_probability_bridge.f90",
+  "source_sha256": "0a1f1cf63d878143191c5502ec7a477ce83c597001b19fd46d2cfe1ab0831d0e"
+}

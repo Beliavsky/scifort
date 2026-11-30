@@ -1141,3 +1141,13 @@ existing state-codec and synthetic-status policies. It exposes independent
 sample/probability lengths for Poisson-binomial sampling and supplies required
 location/scale values through thin native bridges. No parser or runtime
 extension is needed. See [sampling contracts](../../docs/sampling_shapes.md).
+
+
+Twenty scalar-parameter discrete probability policies exercise the existing
+scalar, pointer-bulk and explicit-shape elementwise backends (480 available
+symbols: 60 established scalar symbols reused and 420 new symbols).
+Thin elemental bridges resolve native real generic overloads, normalize the
+varying argument to `k`/`q`, and escape `lambda_`. Python parameter-name adapters
+retain SciPy's `M`/`N` spelling without changing generator/runtime rules. No
+extra uniform numerical filter is imposed, so all forms retain native results.
+See [discrete probability contracts](../../docs/discrete_probability.md).

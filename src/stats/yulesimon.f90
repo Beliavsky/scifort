@@ -6,7 +6,7 @@ module scifort_yulesimon
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
     use scifort_kinds, only : dp
     use scifort_log_gamma, only : log_beta
-    use scifort_math, only : expm1_safe, negative_infinity, positive_infinity, quiet_nan
+    use scifort_math, only : floor_real, expm1_safe, negative_infinity, positive_infinity, quiet_nan
     implicit none
     private
 
@@ -242,7 +242,7 @@ contains
         real(dp), intent(in) :: k !! observation
         real(dp), intent(in), optional :: loc !! support shift
         real(dp) :: count
-        count = floor(k - optional_loc(loc))
+        count = floor_real(k - optional_loc(loc))
     end function
 
     pure elemental function optional_loc(loc) result(value)

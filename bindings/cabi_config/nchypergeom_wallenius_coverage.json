@@ -1,0 +1,153 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nchypergeom_wallenius_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_cdf_vec_f64",
+        "scifort_nchypergeom_wallenius_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_isf_f64",
+        "scifort_nchypergeom_wallenius_isf_vec_f64",
+        "scifort_nchypergeom_wallenius_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_logcdf_f64",
+        "scifort_nchypergeom_wallenius_logcdf_vec_f64",
+        "scifort_nchypergeom_wallenius_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_logpmf_f64",
+        "scifort_nchypergeom_wallenius_logpmf_vec_f64",
+        "scifort_nchypergeom_wallenius_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_logsf_f64",
+        "scifort_nchypergeom_wallenius_logsf_vec_f64",
+        "scifort_nchypergeom_wallenius_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nchypergeom_wallenius_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_pmf_vec_f64",
+        "scifort_nchypergeom_wallenius_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nchypergeom_wallenius_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_ppf_vec_f64",
+        "scifort_nchypergeom_wallenius_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_wallenius_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_sf_f64",
+        "scifort_nchypergeom_wallenius_sf_vec_f64",
+        "scifort_nchypergeom_wallenius_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/nchypergeom_wallenius_probability_bridge.f90",
+  "source_sha256": "8c02449dc7d81303e9ab5758ecea348c55159f70738f8d028fd3efd4ea280fe1"
+}

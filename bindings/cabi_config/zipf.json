@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/zipf_probability_bridge.f90",
+  "module": "scifort_zipf_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_zipf",
+  "header_guard": "SCIFORT_GENERATED_ZIPF_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "a": "power exponent, strictly greater than one",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "zipf_pmf": {
+      "vector_symbol": "scifort_zipf_pmf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_zipf_pmf_f64"
+    },
+    "zipf_logpmf": {
+      "symbol": "scifort_zipf_logpmf_f64",
+      "vector_symbol": "scifort_zipf_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "zipf_cdf": {
+      "vector_symbol": "scifort_zipf_cdf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_zipf_cdf_f64"
+    },
+    "zipf_sf": {
+      "symbol": "scifort_zipf_sf_f64",
+      "vector_symbol": "scifort_zipf_sf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "zipf_logcdf": {
+      "symbol": "scifort_zipf_logcdf_f64",
+      "vector_symbol": "scifort_zipf_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "zipf_logsf": {
+      "symbol": "scifort_zipf_logsf_f64",
+      "vector_symbol": "scifort_zipf_logsf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "zipf_ppf": {
+      "vector_symbol": "scifort_zipf_ppf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_zipf_ppf_f64"
+    },
+    "zipf_isf": {
+      "symbol": "scifort_zipf_isf_f64",
+      "vector_symbol": "scifort_zipf_isf_vec_f64",
+      "elementwise_symbol": "scifort_zipf_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/zipf_generated.f90",
+    "header": "include/scifort_generated_zipf.h",
+    "coverage": "bindings/cabi_config/zipf_coverage.json"
+  }
+}

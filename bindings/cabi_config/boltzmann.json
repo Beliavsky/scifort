@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/boltzmann_probability_bridge.f90",
+  "module": "scifort_boltzmann_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_boltzmann",
+  "header_guard": "SCIFORT_GENERATED_BOLTZMANN_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "lambda_": "positive exponential rate",
+    "n": "positive integer support size",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "boltzmann_pmf": {
+      "vector_symbol": "scifort_boltzmann_pmf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_boltzmann_pmf_f64"
+    },
+    "boltzmann_logpmf": {
+      "symbol": "scifort_boltzmann_logpmf_f64",
+      "vector_symbol": "scifort_boltzmann_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "boltzmann_cdf": {
+      "vector_symbol": "scifort_boltzmann_cdf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_boltzmann_cdf_f64"
+    },
+    "boltzmann_sf": {
+      "symbol": "scifort_boltzmann_sf_f64",
+      "vector_symbol": "scifort_boltzmann_sf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "boltzmann_logcdf": {
+      "symbol": "scifort_boltzmann_logcdf_f64",
+      "vector_symbol": "scifort_boltzmann_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "boltzmann_logsf": {
+      "symbol": "scifort_boltzmann_logsf_f64",
+      "vector_symbol": "scifort_boltzmann_logsf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "boltzmann_ppf": {
+      "vector_symbol": "scifort_boltzmann_ppf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_boltzmann_ppf_f64"
+    },
+    "boltzmann_isf": {
+      "symbol": "scifort_boltzmann_isf_f64",
+      "vector_symbol": "scifort_boltzmann_isf_vec_f64",
+      "elementwise_symbol": "scifort_boltzmann_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/boltzmann_generated.f90",
+    "header": "include/scifort_generated_boltzmann.h",
+    "coverage": "bindings/cabi_config/boltzmann_coverage.json"
+  }
+}

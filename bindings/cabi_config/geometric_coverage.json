@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_geometric_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_cdf_vec_f64",
+        "scifort_geometric_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_isf_f64",
+        "scifort_geometric_isf_vec_f64",
+        "scifort_geometric_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_logcdf_f64",
+        "scifort_geometric_logcdf_vec_f64",
+        "scifort_geometric_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_logpmf_f64",
+        "scifort_geometric_logpmf_vec_f64",
+        "scifort_geometric_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_logsf_f64",
+        "scifort_geometric_logsf_vec_f64",
+        "scifort_geometric_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_geometric_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_pmf_vec_f64",
+        "scifort_geometric_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_geometric_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_ppf_vec_f64",
+        "scifort_geometric_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_sf_f64",
+        "scifort_geometric_sf_vec_f64",
+        "scifort_geometric_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/geometric_probability_bridge.f90",
+  "source_sha256": "2b5f7243af285db54b880ce93f7ea1c40868cf0a24e9036bf52b6364fea16a1e"
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/planck_probability_bridge.f90",
+  "module": "scifort_planck_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_planck",
+  "header_guard": "SCIFORT_GENERATED_PLANCK_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "lambda_": "positive exponential rate",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "planck_pmf": {
+      "vector_symbol": "scifort_planck_pmf_vec_f64",
+      "elementwise_symbol": "scifort_planck_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_planck_pmf_f64"
+    },
+    "planck_logpmf": {
+      "symbol": "scifort_planck_logpmf_f64",
+      "vector_symbol": "scifort_planck_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_planck_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "planck_cdf": {
+      "vector_symbol": "scifort_planck_cdf_vec_f64",
+      "elementwise_symbol": "scifort_planck_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_planck_cdf_f64"
+    },
+    "planck_sf": {
+      "symbol": "scifort_planck_sf_f64",
+      "vector_symbol": "scifort_planck_sf_vec_f64",
+      "elementwise_symbol": "scifort_planck_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "planck_logcdf": {
+      "symbol": "scifort_planck_logcdf_f64",
+      "vector_symbol": "scifort_planck_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_planck_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "planck_logsf": {
+      "symbol": "scifort_planck_logsf_f64",
+      "vector_symbol": "scifort_planck_logsf_vec_f64",
+      "elementwise_symbol": "scifort_planck_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "planck_ppf": {
+      "vector_symbol": "scifort_planck_ppf_vec_f64",
+      "elementwise_symbol": "scifort_planck_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_planck_ppf_f64"
+    },
+    "planck_isf": {
+      "symbol": "scifort_planck_isf_f64",
+      "vector_symbol": "scifort_planck_isf_vec_f64",
+      "elementwise_symbol": "scifort_planck_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/planck_generated.f90",
+    "header": "include/scifort_generated_planck.h",
+    "coverage": "bindings/cabi_config/planck_coverage.json"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "yulesimon_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "yulesimon_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "yulesimon_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "yulesimon_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "yulesimon_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/yulesimon_probability_bridge.f90",
+  "source_sha256": "962d8bc15a46afcaf015665e2c6de3ad4c54269e60ac28b343430b27911304aa"
+}

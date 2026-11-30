@@ -3675,3 +3675,66 @@ diff were checked. Native executable statements and declarations are unchanged.
 The focused scope covers every new adapter and shared RNG/binding integration;
 the full numerical suite was not rerun because no numerical algorithm or
 build/test script changed. Run the full suite once before merge/release.
+
+
+## Scalar-parameter discrete probabilities
+
+All 20 scalar-parameter discrete families provide PMF/log-PMF, CDF/SF,
+log-CDF/log-SF and PPF/ISF methods, with scalar, array and broadcasting calls.
+See [discrete probability contracts and parameter order](../../docs/discrete_probability.md).
+
+```python
+api.binomial.pmf([0, 1, 2], n=5, p=0.4)
+api.hypergeom.cdf([0, 1, 2], M=12, n=5, N=4)
+api.boltzmann.ppf([0.2, 0.5, 0.8], lambda_=0.7, N=5)
+```
+
+Native formulas are preserved; nonfinite-flooring and integer-range validation
+fixes for four families are described in the linked contracts. Numerical NaNs
+are retained with call-level bulk/elementwise status zero.
+Use `out=` for disjoint, aligned, writable, contiguous float64 arrays. Shape
+parameters are required and `loc` defaults to zero. The existing continuous
+tests retain their PDF checks; the new discrete suite checks PMF conventions.
+
+Validation on 2026-11-29: seven discrete-probability tests, ten continuous binding
+regressions and eight discrete-likelihood regressions passed (25 test methods)
+against checked and optimized Windows DLLs. GNU Fortran 17.0.0 20260510
+(experimental) used `-O0 -g -fcheck=all -fbacktrace` and `-O3`, respectively,
+with `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GCC/G++ 17.0.0 20260510 (experimental) compiled C11/C++17 clients with
+`-Wall -Wextra -Werror`.
+
+Commands used:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_discrete_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+python -m unittest discover -s bindings/python/tests -p test_likelihood_discrete.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The native comparison program checked 3,840 native/C results per profile,
+including all 160 methods in scalar, uniform and elementwise forms, with NaN,
+infinity, support/probability endpoints and invalid parameters. C/C++ clients
+called every one of the 480 available entry points in both profiles. The
+four-family native nonfinite/range regression program also passed in both
+profiles. Existing tabulated native references and identities for the affected
+families were additionally checked with direct checked and optimized source
+compilation. Independent ordinary references use SciPy 1.15.3; mathematical
+limits are used where SciPy itself produces NaN at infinite observations.
+
+Broadcasting, lattice flooring, integer location shifts, parameter-name
+adapters, tails, quantile inequalities, affected sampling streams, zero-length
+calls, buffer/alias validation, NULL-pointer guards and rejected C lengths all
+passed. All existing generated method specifications and header includes were
+preserved. Static symbol review confirmed one FPM definition per symbol,
+reusing 60 established scalar definitions and adding 420 symbols. The
+297-source standalone build adds 20 family bridges, 20 generated wrappers and
+20 scalar compatibility supplements, without changing the generator/runtime or
+build scripts. All 308 generated artifacts, ASCII policy, new Fortran line
+limits, documentation links and diff formatting passed checks.
+
+The focused scope covers every new method and the four changed numerical
+families, their quantile/sampling paths, and existing binding/likelihood
+integration. No shared numerical helper changed. The full numerical suite was
+not rerun; it remains required once before merge/release.

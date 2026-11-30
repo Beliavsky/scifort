@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/nchypergeom_wallenius_probability_bridge.f90",
+  "module": "scifort_nchypergeom_wallenius_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_nchypergeom_wallenius",
+  "header_guard": "SCIFORT_GENERATED_NCHYPERGEOM_WALLENIUS_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "m": "positive integer population size",
+    "n": "integer number of Type-I objects",
+    "draws": "integer sample size",
+    "odds": "strictly positive Type-I odds ratio",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "nchypergeom_wallenius_pmf": {
+      "vector_symbol": "scifort_nchypergeom_wallenius_pmf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_nchypergeom_wallenius_pmf_f64"
+    },
+    "nchypergeom_wallenius_logpmf": {
+      "symbol": "scifort_nchypergeom_wallenius_logpmf_f64",
+      "vector_symbol": "scifort_nchypergeom_wallenius_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "nchypergeom_wallenius_cdf": {
+      "vector_symbol": "scifort_nchypergeom_wallenius_cdf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_nchypergeom_wallenius_cdf_f64"
+    },
+    "nchypergeom_wallenius_sf": {
+      "symbol": "scifort_nchypergeom_wallenius_sf_f64",
+      "vector_symbol": "scifort_nchypergeom_wallenius_sf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "nchypergeom_wallenius_logcdf": {
+      "symbol": "scifort_nchypergeom_wallenius_logcdf_f64",
+      "vector_symbol": "scifort_nchypergeom_wallenius_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "nchypergeom_wallenius_logsf": {
+      "symbol": "scifort_nchypergeom_wallenius_logsf_f64",
+      "vector_symbol": "scifort_nchypergeom_wallenius_logsf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "nchypergeom_wallenius_ppf": {
+      "vector_symbol": "scifort_nchypergeom_wallenius_ppf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_nchypergeom_wallenius_ppf_f64"
+    },
+    "nchypergeom_wallenius_isf": {
+      "symbol": "scifort_nchypergeom_wallenius_isf_f64",
+      "vector_symbol": "scifort_nchypergeom_wallenius_isf_vec_f64",
+      "elementwise_symbol": "scifort_nchypergeom_wallenius_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/nchypergeom_wallenius_generated.f90",
+    "header": "include/scifort_generated_nchypergeom_wallenius.h",
+    "coverage": "bindings/cabi_config/nchypergeom_wallenius_coverage.json"
+  }
+}

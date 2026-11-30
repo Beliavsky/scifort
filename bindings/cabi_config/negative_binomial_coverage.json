@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_negative_binomial_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_cdf_vec_f64",
+        "scifort_negative_binomial_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_isf_f64",
+        "scifort_negative_binomial_isf_vec_f64",
+        "scifort_negative_binomial_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_logcdf_f64",
+        "scifort_negative_binomial_logcdf_vec_f64",
+        "scifort_negative_binomial_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_logpmf_f64",
+        "scifort_negative_binomial_logpmf_vec_f64",
+        "scifort_negative_binomial_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_logsf_f64",
+        "scifort_negative_binomial_logsf_vec_f64",
+        "scifort_negative_binomial_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_negative_binomial_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_pmf_vec_f64",
+        "scifort_negative_binomial_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_negative_binomial_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_ppf_vec_f64",
+        "scifort_negative_binomial_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "negative_binomial_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_negative_binomial_sf_f64",
+        "scifort_negative_binomial_sf_vec_f64",
+        "scifort_negative_binomial_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/negative_binomial_probability_bridge.f90",
+  "source_sha256": "84896ed6378707659a2ad78ff31c8ac8b4bf25fe0e3ff332d396b73ff2dfff19"
+}

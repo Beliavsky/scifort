@@ -4,6 +4,7 @@ from ._generated import API
 from .censored import CensoredLikelihoods
 from .fitting import BoundedFits, FitResult
 from .likelihood import Likelihoods
+from .discrete import configure_discrete
 from .sampling import Sampling
 from .random import RandomState
 from .kde import GaussianKDE
@@ -16,6 +17,7 @@ class Scifort(API):
     """Configured library interfaces with explicit, independent RNG streams."""
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        configure_discrete(self)
         self.censored = CensoredLikelihoods(self)
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)

@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/betabinom_probability_bridge.f90",
+  "module": "scifort_betabinom_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_betabinom",
+  "header_guard": "SCIFORT_GENERATED_BETABINOM_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "n": "nonnegative integer number of trials",
+    "a": "positive first beta shape",
+    "b": "positive second beta shape",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "betabinom_pmf": {
+      "vector_symbol": "scifort_betabinom_pmf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_betabinom_pmf_f64"
+    },
+    "betabinom_logpmf": {
+      "symbol": "scifort_betabinom_logpmf_f64",
+      "vector_symbol": "scifort_betabinom_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "betabinom_cdf": {
+      "vector_symbol": "scifort_betabinom_cdf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_betabinom_cdf_f64"
+    },
+    "betabinom_sf": {
+      "symbol": "scifort_betabinom_sf_f64",
+      "vector_symbol": "scifort_betabinom_sf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "betabinom_logcdf": {
+      "symbol": "scifort_betabinom_logcdf_f64",
+      "vector_symbol": "scifort_betabinom_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "betabinom_logsf": {
+      "symbol": "scifort_betabinom_logsf_f64",
+      "vector_symbol": "scifort_betabinom_logsf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "betabinom_ppf": {
+      "vector_symbol": "scifort_betabinom_ppf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_betabinom_ppf_f64"
+    },
+    "betabinom_isf": {
+      "symbol": "scifort_betabinom_isf_f64",
+      "vector_symbol": "scifort_betabinom_isf_vec_f64",
+      "elementwise_symbol": "scifort_betabinom_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/betabinom_generated.f90",
+    "header": "include/scifort_generated_betabinom.h",
+    "coverage": "bindings/cabi_config/betabinom_coverage.json"
+  }
+}

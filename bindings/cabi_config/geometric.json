@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/geometric_probability_bridge.f90",
+  "module": "scifort_geometric_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_geometric",
+  "header_guard": "SCIFORT_GENERATED_GEOMETRIC_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "p": "success probability in (0, 1]",
+    "loc": "shift of the support required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "geometric_pmf": {
+      "vector_symbol": "scifort_geometric_pmf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_geometric_pmf_f64"
+    },
+    "geometric_logpmf": {
+      "symbol": "scifort_geometric_logpmf_f64",
+      "vector_symbol": "scifort_geometric_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "geometric_cdf": {
+      "vector_symbol": "scifort_geometric_cdf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_geometric_cdf_f64"
+    },
+    "geometric_sf": {
+      "symbol": "scifort_geometric_sf_f64",
+      "vector_symbol": "scifort_geometric_sf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "geometric_logcdf": {
+      "symbol": "scifort_geometric_logcdf_f64",
+      "vector_symbol": "scifort_geometric_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "geometric_logsf": {
+      "symbol": "scifort_geometric_logsf_f64",
+      "vector_symbol": "scifort_geometric_logsf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "geometric_ppf": {
+      "vector_symbol": "scifort_geometric_ppf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_geometric_ppf_f64"
+    },
+    "geometric_isf": {
+      "symbol": "scifort_geometric_isf_f64",
+      "vector_symbol": "scifort_geometric_isf_vec_f64",
+      "elementwise_symbol": "scifort_geometric_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/geometric_generated.f90",
+    "header": "include/scifort_generated_geometric.h",
+    "coverage": "bindings/cabi_config/geometric_coverage.json"
+  }
+}

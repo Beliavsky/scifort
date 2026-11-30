@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/randint_probability_bridge.f90",
+  "module": "scifort_randint_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_randint",
+  "header_guard": "SCIFORT_GENERATED_RANDINT_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "low": "integer lower shape bound, inclusive",
+    "high": "integer upper shape bound, exclusive and > low",
+    "loc": "real support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "randint_pmf": {
+      "vector_symbol": "scifort_randint_pmf_vec_f64",
+      "elementwise_symbol": "scifort_randint_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_randint_pmf_f64"
+    },
+    "randint_logpmf": {
+      "symbol": "scifort_randint_logpmf_f64",
+      "vector_symbol": "scifort_randint_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_randint_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "randint_cdf": {
+      "vector_symbol": "scifort_randint_cdf_vec_f64",
+      "elementwise_symbol": "scifort_randint_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_randint_cdf_f64"
+    },
+    "randint_sf": {
+      "symbol": "scifort_randint_sf_f64",
+      "vector_symbol": "scifort_randint_sf_vec_f64",
+      "elementwise_symbol": "scifort_randint_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "randint_logcdf": {
+      "symbol": "scifort_randint_logcdf_f64",
+      "vector_symbol": "scifort_randint_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_randint_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "randint_logsf": {
+      "symbol": "scifort_randint_logsf_f64",
+      "vector_symbol": "scifort_randint_logsf_vec_f64",
+      "elementwise_symbol": "scifort_randint_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "randint_ppf": {
+      "vector_symbol": "scifort_randint_ppf_vec_f64",
+      "elementwise_symbol": "scifort_randint_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_randint_ppf_f64"
+    },
+    "randint_isf": {
+      "symbol": "scifort_randint_isf_f64",
+      "vector_symbol": "scifort_randint_isf_vec_f64",
+      "elementwise_symbol": "scifort_randint_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/randint_generated.f90",
+    "header": "include/scifort_generated_randint.h",
+    "coverage": "bindings/cabi_config/randint_coverage.json"
+  }
+}

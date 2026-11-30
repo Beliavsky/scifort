@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/yulesimon_probability_bridge.f90",
+  "module": "scifort_yulesimon_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_yulesimon",
+  "header_guard": "SCIFORT_GENERATED_YULESIMON_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "alpha": "positive Yule-Simon shape",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "yulesimon_pmf": {
+      "vector_symbol": "scifort_yulesimon_pmf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_yulesimon_pmf_f64"
+    },
+    "yulesimon_logpmf": {
+      "symbol": "scifort_yulesimon_logpmf_f64",
+      "vector_symbol": "scifort_yulesimon_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "yulesimon_cdf": {
+      "vector_symbol": "scifort_yulesimon_cdf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_yulesimon_cdf_f64"
+    },
+    "yulesimon_sf": {
+      "symbol": "scifort_yulesimon_sf_f64",
+      "vector_symbol": "scifort_yulesimon_sf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "yulesimon_logcdf": {
+      "symbol": "scifort_yulesimon_logcdf_f64",
+      "vector_symbol": "scifort_yulesimon_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "yulesimon_logsf": {
+      "symbol": "scifort_yulesimon_logsf_f64",
+      "vector_symbol": "scifort_yulesimon_logsf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "yulesimon_ppf": {
+      "vector_symbol": "scifort_yulesimon_ppf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_yulesimon_ppf_f64"
+    },
+    "yulesimon_isf": {
+      "symbol": "scifort_yulesimon_isf_f64",
+      "vector_symbol": "scifort_yulesimon_isf_vec_f64",
+      "elementwise_symbol": "scifort_yulesimon_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/yulesimon_generated.f90",
+    "header": "include/scifort_generated_yulesimon.h",
+    "coverage": "bindings/cabi_config/yulesimon_coverage.json"
+  }
+}

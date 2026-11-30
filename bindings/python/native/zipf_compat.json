@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "zipf_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "zipf_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "zipf_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "zipf_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "zipf_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/zipf_probability_bridge.f90",
+  "source_sha256": "037f6a635ccbcfedcac2d2be22c733c1200fb3e1eadc4a8ad1d484bc6d95fdc3"
+}

@@ -13131,3 +13131,18 @@ or third-party implementation is added. Existing numerical provenance and
 notices apply. Native/C sample and serialized-state comparisons validate the
 interface, with existing uniform-stream and multivariate sampling regressions.
 No new runtime dependency or third-party license text is imported.
+
+
+### Scalar-parameter discrete probability interfaces (2026-11-29)
+
+The 20 family bridges, policies, Python parameter-name adapters and interface
+tests are original MIT SciFort code forwarding to existing public native
+probability procedures. No probability formula, numerical constant, quantile
+search, summation rule or third-party implementation is added. Native changes
+document Wallenius work-output shapes/bounds and fix validation/flooring order
+for nonfinite observations in beta-negative-binomial, Yule-Simon, Zipfian and
+Skellam tails, using the existing original SciFort real-floor helper. Range
+guards prevent invalid summation/index conversions. Existing numerical provenance
+and notices apply. Independent references use the installed SciPy public API;
+native/C comparisons check all three calling forms. No new dependency or
+third-party license text is imported.

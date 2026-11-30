@@ -143,6 +143,166 @@
         "scale": 1.0
       },
       "existing_functions": {}
+    },
+    "bernoulli": {
+      "manifest": "bindings/cabi_config/bernoulli.json",
+      "prefix": "bernoulli_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "poisson": {
+      "manifest": "bindings/cabi_config/poisson.json",
+      "prefix": "poisson_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "geometric": {
+      "manifest": "bindings/cabi_config/geometric.json",
+      "prefix": "geometric_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "binomial": {
+      "manifest": "bindings/cabi_config/binomial.json",
+      "prefix": "binomial_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "negative_binomial": {
+      "manifest": "bindings/cabi_config/negative_binomial.json",
+      "prefix": "negative_binomial_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "randint": {
+      "manifest": "bindings/cabi_config/randint.json",
+      "prefix": "randint_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "planck": {
+      "manifest": "bindings/cabi_config/planck.json",
+      "prefix": "planck_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "dlaplace": {
+      "manifest": "bindings/cabi_config/dlaplace.json",
+      "prefix": "dlaplace_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "logser": {
+      "manifest": "bindings/cabi_config/logser.json",
+      "prefix": "logser_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "betabinom": {
+      "manifest": "bindings/cabi_config/betabinom.json",
+      "prefix": "betabinom_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "hypergeom": {
+      "manifest": "bindings/cabi_config/hypergeom.json",
+      "prefix": "hypergeom_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "nhypergeom": {
+      "manifest": "bindings/cabi_config/nhypergeom.json",
+      "prefix": "nhypergeom_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "boltzmann": {
+      "manifest": "bindings/cabi_config/boltzmann.json",
+      "prefix": "boltzmann_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "betanbinom": {
+      "manifest": "bindings/cabi_config/betanbinom.json",
+      "prefix": "betanbinom_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "yulesimon": {
+      "manifest": "bindings/cabi_config/yulesimon.json",
+      "prefix": "yulesimon_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "zipf": {
+      "manifest": "bindings/cabi_config/zipf.json",
+      "prefix": "zipf_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "zipfian": {
+      "manifest": "bindings/cabi_config/zipfian.json",
+      "prefix": "zipfian_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "skellam": {
+      "manifest": "bindings/cabi_config/skellam.json",
+      "prefix": "skellam_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "nchypergeom_fisher": {
+      "manifest": "bindings/cabi_config/nchypergeom_fisher.json",
+      "prefix": "nchypergeom_fisher_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
+    },
+    "nchypergeom_wallenius": {
+      "manifest": "bindings/cabi_config/nchypergeom_wallenius.json",
+      "prefix": "nchypergeom_wallenius_",
+      "defaults": {
+        "loc": 0.0
+      },
+      "existing_functions": {}
     }
   },
   "array_groups": {

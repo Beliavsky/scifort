@@ -306,11 +306,13 @@ contains
     end subroutine tails
 
     pure subroutine build_logpmf(m,n,draws,odds,logp)
+        !! Build log masses from the sequential urn process for validated parameters.
+        !! Outputs are allocated with bounds 0:draws; 0<=n<=m and 0<=draws<=m.
         integer, intent(in) :: m !! population size
         integer, intent(in) :: n !! Type-I population count
         integer, intent(in) :: draws !! number of sequential draws
         real(dp), intent(in) :: odds !! positive Type-I odds ratio
-        real(dp), allocatable, intent(out) :: logp(:) !! log PMF indexed by Type-I count
+        real(dp), allocatable, intent(out) :: logp(:) !! shape (draws+1), bounds 0:draws; log PMF by Type-I count
         real(dp), allocatable :: cur(:), nxt(:)
         real(dp) :: den, loga, logb
         integer :: j, x, xmin, xmax, aleft, bleft
@@ -337,12 +339,14 @@ contains
     end subroutine build_logpmf
 
     pure subroutine build_pmf_derivative(m,n,draws,odds,p,dpdw)
+        !! Propagate masses and their odds derivatives through sequential urn draws.
+        !! Outputs are allocated with bounds 0:draws; 0<=n<=m and 0<=draws<=m.
         integer, intent(in) :: m !! population size
         integer, intent(in) :: n !! Type-I population count
         integer, intent(in) :: draws !! number of sequential draws
         real(dp), intent(in) :: odds !! positive Type-I odds ratio
-        real(dp), allocatable, intent(out) :: p(:) !! PMF indexed by Type-I count
-        real(dp), allocatable, intent(out) :: dpdw(:) !! odds derivative of PMF
+        real(dp), allocatable, intent(out) :: p(:) !! shape (draws+1), bounds 0:draws; PMF by Type-I count
+        real(dp), allocatable, intent(out) :: dpdw(:) !! shape (draws+1), bounds 0:draws; odds derivative of PMF
         real(dp), allocatable :: cur(:), nxt(:), dcur(:), dnxt(:)
         real(dp) :: den, q, dq
         integer :: j, x, xmin, xmax, aleft, bleft

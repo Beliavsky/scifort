@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/skellam_probability_bridge.f90",
+  "module": "scifort_skellam_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_skellam",
+  "header_guard": "SCIFORT_GENERATED_SKELLAM_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "mu1": "positive first Poisson mean",
+    "mu2": "positive second Poisson mean",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "skellam_pmf": {
+      "vector_symbol": "scifort_skellam_pmf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_skellam_pmf_f64"
+    },
+    "skellam_logpmf": {
+      "symbol": "scifort_skellam_logpmf_f64",
+      "vector_symbol": "scifort_skellam_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "skellam_cdf": {
+      "vector_symbol": "scifort_skellam_cdf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_skellam_cdf_f64"
+    },
+    "skellam_sf": {
+      "symbol": "scifort_skellam_sf_f64",
+      "vector_symbol": "scifort_skellam_sf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "skellam_logcdf": {
+      "symbol": "scifort_skellam_logcdf_f64",
+      "vector_symbol": "scifort_skellam_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "skellam_logsf": {
+      "symbol": "scifort_skellam_logsf_f64",
+      "vector_symbol": "scifort_skellam_logsf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "skellam_ppf": {
+      "vector_symbol": "scifort_skellam_ppf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_skellam_ppf_f64"
+    },
+    "skellam_isf": {
+      "symbol": "scifort_skellam_isf_f64",
+      "vector_symbol": "scifort_skellam_isf_vec_f64",
+      "elementwise_symbol": "scifort_skellam_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/skellam_generated.f90",
+    "header": "include/scifort_generated_skellam.h",
+    "coverage": "bindings/cabi_config/skellam_coverage.json"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_skellam_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_cdf_vec_f64",
+        "scifort_skellam_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_isf_f64",
+        "scifort_skellam_isf_vec_f64",
+        "scifort_skellam_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_logcdf_f64",
+        "scifort_skellam_logcdf_vec_f64",
+        "scifort_skellam_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_logpmf_f64",
+        "scifort_skellam_logpmf_vec_f64",
+        "scifort_skellam_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_logsf_f64",
+        "scifort_skellam_logsf_vec_f64",
+        "scifort_skellam_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_skellam_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_pmf_vec_f64",
+        "scifort_skellam_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_skellam_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_ppf_vec_f64",
+        "scifort_skellam_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_sf_f64",
+        "scifort_skellam_sf_vec_f64",
+        "scifort_skellam_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/skellam_probability_bridge.f90",
+  "source_sha256": "05fcf2c642143f7e4ee7161359191c05e34323922d5398be9b6c533e567f9061"
+}

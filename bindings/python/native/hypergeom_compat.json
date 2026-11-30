@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "hypergeom_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_hypergeom_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "hypergeom_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hypergeom_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hypergeom_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hypergeom_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "hypergeom_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_hypergeom_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "draws",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "hypergeom_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_hypergeom_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "hypergeom_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/hypergeom_probability_bridge.f90",
+  "source_sha256": "27b3c3b7b08f265c669a0cd01362af271e8eecd83e87487caa31a661a7ccf266"
+}

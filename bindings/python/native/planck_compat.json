@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "planck_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "planck_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "planck_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "planck_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lambda_",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "planck_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_planck_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "planck_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/planck_probability_bridge.f90",
+  "source_sha256": "60e5f8a3925191901b293a91813e20aeaead8730f60906d76da1bba1f51e6fc0"
+}

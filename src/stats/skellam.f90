@@ -5,7 +5,7 @@
 module scifort_skellam
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
     use scifort_kinds, only : dp
-    use scifort_math, only : negative_infinity, positive_infinity, quiet_nan
+    use scifort_math, only : floor_real, negative_infinity, positive_infinity, quiet_nan
     use scifort_ncx2, only : ncx2_cdf, ncx2_sf
     implicit none
     private
@@ -82,17 +82,22 @@ contains
         y = skellam_pmf_real(real(k,dp),mu1,mu2,loc)
     end function skellam_pmf_int
     pure elemental function skellam_cdf_real(k, mu1, mu2, loc) result(y)
+        !! Preserve nonfinite observations before the bounded integer-order evaluation.
+        !! Finite shifted counts outside [-huge(0)-1,huge(0)-1] return NaN.
         real(dp), intent(in) :: k !! upper limit of P(X <= k); shifted floor is used
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y, count
         integer :: n
-        count = floor(k-optional_loc(loc))
-        if (.not. valid_shapes(mu1,mu2) .or. ieee_is_nan(count)) then
+        count = floor_real(k-optional_loc(loc))
+        if (.not. valid_shapes(mu1,mu2) .or. ieee_is_nan(count) .or. &
+                .not. ieee_is_finite(optional_loc(loc))) then
             y = quiet_nan(k)
         else if (.not. ieee_is_finite(count)) then
             if (count < 0.0_dp) then; y=0.0_dp; else; y=1.0_dp; end if
+        else if (count > real(huge(0)-1,dp) .or. count < real(-huge(0)-1,dp)) then
+            y=quiet_nan(k)
         else
             n = int(count)
             if (n >= 0) then
@@ -111,17 +116,22 @@ contains
         y=skellam_cdf_real(real(k,dp),mu1,mu2,loc)
     end function skellam_cdf_int
     pure elemental function skellam_sf_real(k, mu1, mu2, loc) result(y)
+        !! Preserve nonfinite observations before the bounded integer-order evaluation.
+        !! Finite shifted counts outside [-huge(0)-1,huge(0)-1] return NaN.
         real(dp), intent(in) :: k !! lower limit of P(X > k); shifted floor is used
         real(dp), intent(in) :: mu1 !! positive first Poisson mean
         real(dp), intent(in) :: mu2 !! positive second Poisson mean
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y, count
         integer :: n
-        count=floor(k-optional_loc(loc))
-        if (.not.valid_shapes(mu1,mu2) .or. ieee_is_nan(count)) then
+        count=floor_real(k-optional_loc(loc))
+        if (.not.valid_shapes(mu1,mu2) .or. ieee_is_nan(count) .or. &
+                .not. ieee_is_finite(optional_loc(loc))) then
             y=quiet_nan(k)
         else if (.not.ieee_is_finite(count)) then
             if (count<0.0_dp) then; y=1.0_dp; else; y=0.0_dp; end if
+        else if (count > real(huge(0)-1,dp) .or. count < real(-huge(0)-1,dp)) then
+            y=quiet_nan(k)
         else
             n=int(count)
             if (n>=0) then

@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "skellam_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "skellam_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "skellam_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "skellam_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "mu1",
+        "mu2",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "skellam_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_skellam_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "skellam_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/skellam_probability_bridge.f90",
+  "source_sha256": "05fcf2c642143f7e4ee7161359191c05e34323922d5398be9b6c533e567f9061"
+}

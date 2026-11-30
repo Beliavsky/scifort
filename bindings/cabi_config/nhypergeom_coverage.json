@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nhypergeom_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_cdf_vec_f64",
+        "scifort_nhypergeom_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_isf_f64",
+        "scifort_nhypergeom_isf_vec_f64",
+        "scifort_nhypergeom_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_logcdf_f64",
+        "scifort_nhypergeom_logcdf_vec_f64",
+        "scifort_nhypergeom_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_logpmf_f64",
+        "scifort_nhypergeom_logpmf_vec_f64",
+        "scifort_nhypergeom_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_logsf_f64",
+        "scifort_nhypergeom_logsf_vec_f64",
+        "scifort_nhypergeom_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nhypergeom_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_pmf_vec_f64",
+        "scifort_nhypergeom_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nhypergeom_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_ppf_vec_f64",
+        "scifort_nhypergeom_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "r",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nhypergeom_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nhypergeom_sf_f64",
+        "scifort_nhypergeom_sf_vec_f64",
+        "scifort_nhypergeom_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/nhypergeom_probability_bridge.f90",
+  "source_sha256": "7b072c72f4a28c8358ec6bc8ee10e8a5c7061a2994c684f6016b19b0be4e2373"
+}

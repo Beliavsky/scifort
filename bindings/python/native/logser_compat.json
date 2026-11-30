@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "logser_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_logser_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "logser_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "logser_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "logser_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "logser_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "logser_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_logser_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "logser_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_logser_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "logser_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/logser_probability_bridge.f90",
+  "source_sha256": "2c34ca8c9df9c5e5c9fcef176f7d62303b7d4c4c0fa52d99708ae24e312a2b46"
+}

@@ -6,7 +6,7 @@ module scifort_betanbinom
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
     use scifort_kinds, only : dp
     use scifort_log_gamma, only : log_beta
-    use scifort_math, only : expm1_safe, negative_infinity, positive_infinity, quiet_nan
+    use scifort_math, only : floor_real, expm1_safe, negative_infinity, positive_infinity, quiet_nan
     implicit none
     private
 
@@ -83,19 +83,24 @@ contains
         y = betanbinom_pmf_real(real(k, dp), real(n, dp), a, b, loc)
     end function
     pure elemental function betanbinom_logcdf_real(k, n, a, b, loc) result(y)
+        !! Sum the lower tail, preserving nonfinite observations before integer conversion.
+        !! Finite nonnegative shifted counts above huge(0) return NaN.
         real(dp), intent(in) :: k !! upper limit of log(P(X <= k)); shifted floor is used
         real(dp), intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y, count
-        count = floor(k - optional_loc(loc))
-        if (.not. valid_parameters(n, a, b) .or. ieee_is_nan(count)) then
+        count = floor_real(k - optional_loc(loc))
+        if (.not. valid_parameters(n, a, b) .or. ieee_is_nan(count) .or. &
+                .not. ieee_is_finite(optional_loc(loc))) then
             y = quiet_nan(k)
         else if (count < 0.0_dp) then
             y = negative_infinity(k)
         else if (.not. ieee_is_finite(count)) then
             y = 0.0_dp
+        else if (count > real(huge(0), dp)) then
+            y = quiet_nan(k)
         else
             y = log_forward_sum(int(count), n, a, b)
         end if
@@ -135,19 +140,24 @@ contains
         y = betanbinom_cdf_real(real(k, dp), real(n, dp), a, b, loc)
     end function
     pure elemental function betanbinom_logsf_real(k, n, a, b, loc) result(y)
+        !! Evaluate the upper log tail without converting nonfinite observations to integers.
+        !! Finite nonnegative shifted counts above huge(0) return NaN.
         real(dp), intent(in) :: k !! lower limit of log(P(X > k)); shifted floor is used
         real(dp), intent(in) :: n !! positive integer success count
         real(dp), intent(in) :: a !! positive first beta shape
         real(dp), intent(in) :: b !! positive second beta shape
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y, count, lcdf
-        count = floor(k - optional_loc(loc))
-        if (.not. valid_parameters(n, a, b) .or. ieee_is_nan(count)) then
+        count = floor_real(k - optional_loc(loc))
+        if (.not. valid_parameters(n, a, b) .or. ieee_is_nan(count) .or. &
+                .not. ieee_is_finite(optional_loc(loc))) then
             y = quiet_nan(k)
         else if (count < 0.0_dp) then
             y = 0.0_dp
         else if (.not. ieee_is_finite(count)) then
             y = negative_infinity(k)
+        else if (count > real(huge(0), dp)) then
+            y = quiet_nan(k)
         else
             lcdf = log_forward_sum(int(count), n, a, b)
             if (lcdf >= 0.0_dp) then

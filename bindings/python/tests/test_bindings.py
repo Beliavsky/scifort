@@ -15,12 +15,13 @@ from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from build_library import build, FAMILIES
+from build_library import build, FAMILIES as ALL_FAMILIES
 import build_library as builder
 from scifort import Scifort
 
 SCIPY_NAMES = dict(normal='norm', exponential='expon', weibull='weibull_min', lognormal='lognorm')
 SHAPES = dict(weibull=(1.7,), lognormal=(.8,), gamma=(2.3,), beta=(2.3, 3.1), t=(5.,), chi2=(5.,))
+FAMILIES = ('beta', 'cauchy', 'chi2', 'exponential', 'gamma', 'laplace', 'logistic', 'lognormal', 'normal', 't', 'weibull')
 METHODS = ('pdf', 'logpdf', 'cdf', 'sf', 'logcdf', 'logsf', 'ppf', 'isf')
 
 
@@ -334,7 +335,8 @@ class BindingTests(unittest.TestCase):
                 self.assertEqual(func(np.empty((0,1)), [np.inf]*3).shape, (0,3))
 
     def test_generated_build_plan_and_stale_source_guard(self):
-        self.assertEqual(set(FAMILIES), set(builder.PLAN['families']))
+        self.assertEqual(set(ALL_FAMILIES), set(builder.PLAN['families']))
+        self.assertTrue(set(FAMILIES).issubset(ALL_FAMILIES))
         self.assertIn('chi2', FAMILIES)
         for _, api in self.apis:
             for family in FAMILIES:

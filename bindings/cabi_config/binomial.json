@@ -1,0 +1,96 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/binomial_probability_bridge.f90",
+  "module": "scifort_binomial_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_binomial",
+  "header_guard": "SCIFORT_GENERATED_BINOMIAL_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "n": "number of trials, a nonnegative integer",
+    "p": "success probability in [0, 1]",
+    "loc": "integer shift of the support required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "binomial_pmf": {
+      "vector_symbol": "scifort_binomial_pmf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_binomial_pmf_f64"
+    },
+    "binomial_logpmf": {
+      "symbol": "scifort_binomial_logpmf_f64",
+      "vector_symbol": "scifort_binomial_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "binomial_cdf": {
+      "vector_symbol": "scifort_binomial_cdf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_binomial_cdf_f64"
+    },
+    "binomial_sf": {
+      "symbol": "scifort_binomial_sf_f64",
+      "vector_symbol": "scifort_binomial_sf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "binomial_logcdf": {
+      "symbol": "scifort_binomial_logcdf_f64",
+      "vector_symbol": "scifort_binomial_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "binomial_logsf": {
+      "symbol": "scifort_binomial_logsf_f64",
+      "vector_symbol": "scifort_binomial_logsf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "binomial_ppf": {
+      "vector_symbol": "scifort_binomial_ppf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_binomial_ppf_f64"
+    },
+    "binomial_isf": {
+      "symbol": "scifort_binomial_isf_f64",
+      "vector_symbol": "scifort_binomial_isf_vec_f64",
+      "elementwise_symbol": "scifort_binomial_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/binomial_generated.f90",
+    "header": "include/scifort_generated_binomial.h",
+    "coverage": "bindings/cabi_config/binomial_coverage.json"
+  }
+}

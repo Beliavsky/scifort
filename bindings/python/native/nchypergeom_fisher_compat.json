@@ -1,0 +1,82 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "nchypergeom_fisher_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "nchypergeom_fisher_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "nchypergeom_fisher_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "nchypergeom_fisher_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "nchypergeom_fisher_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/nchypergeom_fisher_probability_bridge.f90",
+  "source_sha256": "6629c129a60d9267f069580faaba160056623d05275460ac2dc0ca019ef97b0b"
+}

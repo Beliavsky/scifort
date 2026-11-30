@@ -1,0 +1,153 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nchypergeom_fisher_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_cdf_vec_f64",
+        "scifort_nchypergeom_fisher_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_isf_f64",
+        "scifort_nchypergeom_fisher_isf_vec_f64",
+        "scifort_nchypergeom_fisher_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_logcdf_f64",
+        "scifort_nchypergeom_fisher_logcdf_vec_f64",
+        "scifort_nchypergeom_fisher_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_logpmf_f64",
+        "scifort_nchypergeom_fisher_logpmf_vec_f64",
+        "scifort_nchypergeom_fisher_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_logsf_f64",
+        "scifort_nchypergeom_fisher_logsf_vec_f64",
+        "scifort_nchypergeom_fisher_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nchypergeom_fisher_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_pmf_vec_f64",
+        "scifort_nchypergeom_fisher_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_nchypergeom_fisher_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_ppf_vec_f64",
+        "scifort_nchypergeom_fisher_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "nchypergeom_fisher_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nchypergeom_fisher_sf_f64",
+        "scifort_nchypergeom_fisher_sf_vec_f64",
+        "scifort_nchypergeom_fisher_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/nchypergeom_fisher_probability_bridge.f90",
+  "source_sha256": "6629c129a60d9267f069580faaba160056623d05275460ac2dc0ca019ef97b0b"
+}

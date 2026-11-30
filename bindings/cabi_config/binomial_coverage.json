@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_binomial_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_cdf_vec_f64",
+        "scifort_binomial_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_isf_f64",
+        "scifort_binomial_isf_vec_f64",
+        "scifort_binomial_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_logcdf_f64",
+        "scifort_binomial_logcdf_vec_f64",
+        "scifort_binomial_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_logpmf_f64",
+        "scifort_binomial_logpmf_vec_f64",
+        "scifort_binomial_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_logsf_f64",
+        "scifort_binomial_logsf_vec_f64",
+        "scifort_binomial_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_binomial_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_pmf_vec_f64",
+        "scifort_binomial_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "p",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_binomial_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_ppf_vec_f64",
+        "scifort_binomial_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "binomial_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_binomial_sf_f64",
+        "scifort_binomial_sf_vec_f64",
+        "scifort_binomial_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/binomial_probability_bridge.f90",
+  "source_sha256": "6d9ec5cdc76e752e55f9e75393954e5cc911d6ffefaa2b630d24c93d4d11ae98"
+}

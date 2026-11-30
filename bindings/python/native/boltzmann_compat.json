@@ -1,0 +1,76 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "boltzmann_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "boltzmann_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "boltzmann_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "boltzmann_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "boltzmann_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/boltzmann_probability_bridge.f90",
+  "source_sha256": "c8fd592772b556d618d1bcedd80e8b58b38794f9b72de9a741591cc2102cad32"
+}

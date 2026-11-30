@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/logser_probability_bridge.f90",
+  "module": "scifort_logser_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_logser",
+  "header_guard": "SCIFORT_GENERATED_LOGSER_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "p": "probability parameter strictly between 0 and 1",
+    "loc": "support shift required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "logser_pmf": {
+      "vector_symbol": "scifort_logser_pmf_vec_f64",
+      "elementwise_symbol": "scifort_logser_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_logser_pmf_f64"
+    },
+    "logser_logpmf": {
+      "symbol": "scifort_logser_logpmf_f64",
+      "vector_symbol": "scifort_logser_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_logser_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "logser_cdf": {
+      "vector_symbol": "scifort_logser_cdf_vec_f64",
+      "elementwise_symbol": "scifort_logser_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_logser_cdf_f64"
+    },
+    "logser_sf": {
+      "symbol": "scifort_logser_sf_f64",
+      "vector_symbol": "scifort_logser_sf_vec_f64",
+      "elementwise_symbol": "scifort_logser_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "logser_logcdf": {
+      "symbol": "scifort_logser_logcdf_f64",
+      "vector_symbol": "scifort_logser_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_logser_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "logser_logsf": {
+      "symbol": "scifort_logser_logsf_f64",
+      "vector_symbol": "scifort_logser_logsf_vec_f64",
+      "elementwise_symbol": "scifort_logser_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "logser_ppf": {
+      "vector_symbol": "scifort_logser_ppf_vec_f64",
+      "elementwise_symbol": "scifort_logser_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_logser_ppf_f64"
+    },
+    "logser_isf": {
+      "symbol": "scifort_logser_isf_f64",
+      "vector_symbol": "scifort_logser_isf_vec_f64",
+      "elementwise_symbol": "scifort_logser_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/logser_generated.f90",
+    "header": "include/scifort_generated_logser.h",
+    "coverage": "bindings/cabi_config/logser_coverage.json"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/poisson_probability_bridge.f90",
+  "module": "scifort_poisson_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_poisson",
+  "header_guard": "SCIFORT_GENERATED_POISSON_H",
+  "argument_docs": {
+    "k": "count or tail threshold; native lattice rules apply",
+    "mu": "mean, >= 0",
+    "loc": "integer shift of the support required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "poisson_pmf": {
+      "vector_symbol": "scifort_poisson_pmf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_pmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_poisson_pmf_f64"
+    },
+    "poisson_logpmf": {
+      "symbol": "scifort_poisson_logpmf_f64",
+      "vector_symbol": "scifort_poisson_logpmf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_logpmf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "poisson_cdf": {
+      "vector_symbol": "scifort_poisson_cdf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_cdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_poisson_cdf_f64"
+    },
+    "poisson_sf": {
+      "symbol": "scifort_poisson_sf_f64",
+      "vector_symbol": "scifort_poisson_sf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_sf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "poisson_logcdf": {
+      "symbol": "scifort_poisson_logcdf_f64",
+      "vector_symbol": "scifort_poisson_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_logcdf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "poisson_logsf": {
+      "symbol": "scifort_poisson_logsf_f64",
+      "vector_symbol": "scifort_poisson_logsf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_logsf_elementwise_f64",
+      "array_argument": "k",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "poisson_ppf": {
+      "vector_symbol": "scifort_poisson_ppf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_poisson_ppf_f64"
+    },
+    "poisson_isf": {
+      "symbol": "scifort_poisson_isf_f64",
+      "vector_symbol": "scifort_poisson_isf_vec_f64",
+      "elementwise_symbol": "scifort_poisson_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/poisson_generated.f90",
+    "header": "include/scifort_generated_poisson.h",
+    "coverage": "bindings/cabi_config/poisson_coverage.json"
+  }
+}

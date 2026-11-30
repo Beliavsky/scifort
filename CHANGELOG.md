@@ -1,3 +1,17 @@
+## 2026-11-29 - Complete scalar-parameter discrete probability interfaces
+
+- Add PMF/log-PMF, CDF/SF, log tails and quantiles for all 20 scalar-parameter
+  discrete families: 160 methods and 480 available scalar/bulk/elementwise C
+  symbols, preserving 60 existing scalar symbols and adding 420 symbols.
+- Add Python broadcasting, output buffers and SciPy-compatible M/N parameter
+  spelling; preserve native family names and binary64 numerical results.
+- Preserve native NaN/infinity/endpoint behavior across all three calling forms;
+  document buffer, length, numerical-status and Wallenius work-array contracts.
+- Add focused SciPy, native/C, C11/C++17, lattice, tail and transport checks.
+- Fix premature integer flooring of NaN/infinity in beta-negative-binomial,
+  Yule-Simon, Zipfian and Skellam tails. Guard beta-negative-binomial summation
+  and Skellam integer-order evaluation against out-of-range finite counts.
+
 ## 2026-11-29 - Complete univariate bulk sampling interfaces
 
 - Add explicit-state C/Python bulk sampling for all 130 univariate families

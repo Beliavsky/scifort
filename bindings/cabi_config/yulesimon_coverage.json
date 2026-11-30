@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_yulesimon_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_cdf_vec_f64",
+        "scifort_yulesimon_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_isf_f64",
+        "scifort_yulesimon_isf_vec_f64",
+        "scifort_yulesimon_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_logcdf_f64",
+        "scifort_yulesimon_logcdf_vec_f64",
+        "scifort_yulesimon_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_logpmf_f64",
+        "scifort_yulesimon_logpmf_vec_f64",
+        "scifort_yulesimon_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_logsf_f64",
+        "scifort_yulesimon_logsf_vec_f64",
+        "scifort_yulesimon_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_yulesimon_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_pmf_vec_f64",
+        "scifort_yulesimon_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "alpha",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_yulesimon_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_ppf_vec_f64",
+        "scifort_yulesimon_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "alpha",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "yulesimon_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_yulesimon_sf_f64",
+        "scifort_yulesimon_sf_vec_f64",
+        "scifort_yulesimon_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/yulesimon_probability_bridge.f90",
+  "source_sha256": "962d8bc15a46afcaf015665e2c6de3ad4c54269e60ac28b343430b27911304aa"
+}

@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "geometric_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "geometric_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "geometric_logpmf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "geometric_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_pmf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "geometric_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_geometric_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "geometric_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/geometric_probability_bridge.f90",
+  "source_sha256": "2b5f7243af285db54b880ce93f7ea1c40868cf0a24e9036bf52b6364fea16a1e"
+}

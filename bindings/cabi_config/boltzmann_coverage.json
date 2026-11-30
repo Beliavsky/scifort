@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_boltzmann_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_cdf_vec_f64",
+        "scifort_boltzmann_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_isf_f64",
+        "scifort_boltzmann_isf_vec_f64",
+        "scifort_boltzmann_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_logcdf_f64",
+        "scifort_boltzmann_logcdf_vec_f64",
+        "scifort_boltzmann_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_logpmf_f64",
+        "scifort_boltzmann_logpmf_vec_f64",
+        "scifort_boltzmann_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_logsf_f64",
+        "scifort_boltzmann_logsf_vec_f64",
+        "scifort_boltzmann_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_boltzmann_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_pmf_vec_f64",
+        "scifort_boltzmann_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_boltzmann_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_ppf_vec_f64",
+        "scifort_boltzmann_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "lambda_",
+        "n",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "boltzmann_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_boltzmann_sf_f64",
+        "scifort_boltzmann_sf_vec_f64",
+        "scifort_boltzmann_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/boltzmann_probability_bridge.f90",
+  "source_sha256": "c8fd592772b556d618d1bcedd80e8b58b38794f9b72de9a741591cc2102cad32"
+}

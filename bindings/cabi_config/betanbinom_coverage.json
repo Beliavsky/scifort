@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_betanbinom_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_cdf_vec_f64",
+        "scifort_betanbinom_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_isf_f64",
+        "scifort_betanbinom_isf_vec_f64",
+        "scifort_betanbinom_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_logcdf_f64",
+        "scifort_betanbinom_logcdf_vec_f64",
+        "scifort_betanbinom_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_logpmf_f64",
+        "scifort_betanbinom_logpmf_vec_f64",
+        "scifort_betanbinom_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_logsf_f64",
+        "scifort_betanbinom_logsf_vec_f64",
+        "scifort_betanbinom_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_betanbinom_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_pmf_vec_f64",
+        "scifort_betanbinom_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_betanbinom_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_ppf_vec_f64",
+        "scifort_betanbinom_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "a",
+        "b",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betanbinom_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betanbinom_sf_f64",
+        "scifort_betanbinom_sf_vec_f64",
+        "scifort_betanbinom_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/betanbinom_probability_bridge.f90",
+  "source_sha256": "b050f8d7e3dea130132eebe42490ac86ef02bd285062c493151eadc2867c0ad9"
+}

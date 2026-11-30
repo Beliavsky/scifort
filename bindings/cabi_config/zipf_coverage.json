@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_zipf_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_cdf_vec_f64",
+        "scifort_zipf_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_isf_f64",
+        "scifort_zipf_isf_vec_f64",
+        "scifort_zipf_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_logcdf_f64",
+        "scifort_zipf_logcdf_vec_f64",
+        "scifort_zipf_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_logpmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_logpmf_f64",
+        "scifort_zipf_logpmf_vec_f64",
+        "scifort_zipf_logpmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_logsf_f64",
+        "scifort_zipf_logsf_vec_f64",
+        "scifort_zipf_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_zipf_pmf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_pmf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_pmf_vec_f64",
+        "scifort_zipf_pmf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "loc"
+      ],
+      "existing_scalar_symbol": "scifort_zipf_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_ppf_vec_f64",
+        "scifort_zipf_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "a",
+        "loc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "zipf_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_zipf_sf_f64",
+        "scifort_zipf_sf_vec_f64",
+        "scifort_zipf_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/zipf_probability_bridge.f90",
+  "source_sha256": "037f6a635ccbcfedcac2d2be22c733c1200fb3e1eadc4a8ad1d484bc6d95fdc3"
+}
