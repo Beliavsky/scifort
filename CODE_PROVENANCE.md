@@ -13195,3 +13195,16 @@ The localized generalized half-logistic endpoint guard returns its existing
 mathematical CDF/SF limits exactly at the lower support boundary, avoiding
 roundoff in the existing log-tail identity. No coefficient, approximation or
 third-party implementation is introduced by this correction.
+
+### Probability interfaces with multiple shape parameters (2026-11-30)
+
+The 20 family bridges, policies and interface tests are original MIT SciFort
+forwarding code calling existing public native probability methods. No density
+formula, coefficient, quantile algorithm or third-party implementation is
+imported. Native shape domains, parameter order, numerical behavior and
+existing provenance/notices are retained. Review of public/private procedures
+in all 20 native modules found no assumed-shape array dummies requiring new
+constraints. Independent tests use the installed SciPy public API, identities
+between existing families and the existing truncated-Pareto defining formula
+for its negative-exponent SciFort extension. Native/C comparisons exercise
+all three calling forms. No new dependency or third-party license is added.

@@ -1,11 +1,11 @@
 {
   "counts": {
     "array_adapters": 1033,
-    "bulk": 800,
-    "elementwise": 800,
-    "exports": 1911,
-    "python": 1833,
-    "scalar": 800
+    "bulk": 960,
+    "elementwise": 960,
+    "exports": 2071,
+    "python": 1993,
+    "scalar": 960
   },
   "procedures": [
     {
@@ -649,6 +649,86 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_betaprime_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_cdf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_cdf",
+      "python": "betaprime.cdf",
+      "scalar": "scifort_betaprime_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_betaprime_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_isf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_isf",
+      "python": "betaprime.isf",
+      "scalar": "scifort_betaprime_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_betaprime_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_logcdf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_logcdf",
+      "python": "betaprime.logcdf",
+      "scalar": "scifort_betaprime_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_betaprime_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_logpdf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_logpdf",
+      "python": "betaprime.logpdf",
+      "scalar": "scifort_betaprime_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_betaprime_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_logsf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_logsf",
+      "python": "betaprime.logsf",
+      "scalar": "scifort_betaprime_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_betaprime_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_pdf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_pdf",
+      "python": "betaprime.pdf",
+      "scalar": "scifort_betaprime_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_betaprime_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_ppf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_ppf",
+      "python": "betaprime.ppf",
+      "scalar": "scifort_betaprime_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_betaprime_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_betaprime_sf_elementwise_f64",
+      "module": "scifort_betaprime_probability_bridge",
+      "procedure": "betaprime_sf",
+      "python": "betaprime.sf",
+      "scalar": "scifort_betaprime_sf_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_binomial_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_binomial_cdf_elementwise_f64",
@@ -886,6 +966,166 @@
       "procedure": "bradford_sf",
       "python": "bradford.sf",
       "scalar": "scifort_bradford_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr12_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_cdf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_cdf",
+      "python": "burr12.cdf",
+      "scalar": "scifort_burr12_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_burr12_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_isf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_isf",
+      "python": "burr12.isf",
+      "scalar": "scifort_burr12_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr12_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_logcdf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_logcdf",
+      "python": "burr12.logcdf",
+      "scalar": "scifort_burr12_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr12_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_logpdf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_logpdf",
+      "python": "burr12.logpdf",
+      "scalar": "scifort_burr12_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr12_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_logsf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_logsf",
+      "python": "burr12.logsf",
+      "scalar": "scifort_burr12_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr12_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_pdf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_pdf",
+      "python": "burr12.pdf",
+      "scalar": "scifort_burr12_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_burr12_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_ppf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_ppf",
+      "python": "burr12.ppf",
+      "scalar": "scifort_burr12_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_burr12_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr12_sf_elementwise_f64",
+      "module": "scifort_burr12_probability_bridge",
+      "procedure": "burr12_sf",
+      "python": "burr12.sf",
+      "scalar": "scifort_burr12_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_cdf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_cdf",
+      "python": "burr.cdf",
+      "scalar": "scifort_burr_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_burr_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_isf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_isf",
+      "python": "burr.isf",
+      "scalar": "scifort_burr_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_logcdf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_logcdf",
+      "python": "burr.logcdf",
+      "scalar": "scifort_burr_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_logpdf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_logpdf",
+      "python": "burr.logpdf",
+      "scalar": "scifort_burr_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_logsf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_logsf",
+      "python": "burr.logsf",
+      "scalar": "scifort_burr_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_burr_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_pdf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_pdf",
+      "python": "burr.pdf",
+      "scalar": "scifort_burr_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_burr_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_ppf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_ppf",
+      "python": "burr.ppf",
+      "scalar": "scifort_burr_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_burr_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_burr_sf_elementwise_f64",
+      "module": "scifort_burr_probability_bridge",
+      "procedure": "burr_sf",
+      "python": "burr.sf",
+      "scalar": "scifort_burr_sf_f64",
       "scalar_generated": true
     },
     {
@@ -3825,6 +4065,86 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_crystalball_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_cdf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_cdf",
+      "python": "crystalball.cdf",
+      "scalar": "scifort_crystalball_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_crystalball_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_isf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_isf",
+      "python": "crystalball.isf",
+      "scalar": "scifort_crystalball_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_crystalball_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_logcdf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_logcdf",
+      "python": "crystalball.logcdf",
+      "scalar": "scifort_crystalball_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_crystalball_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_logpdf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_logpdf",
+      "python": "crystalball.logpdf",
+      "scalar": "scifort_crystalball_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_crystalball_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_logsf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_logsf",
+      "python": "crystalball.logsf",
+      "scalar": "scifort_crystalball_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_crystalball_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_pdf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_pdf",
+      "python": "crystalball.pdf",
+      "scalar": "scifort_crystalball_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_crystalball_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_ppf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_ppf",
+      "python": "crystalball.ppf",
+      "scalar": "scifort_crystalball_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_crystalball_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_crystalball_sf_elementwise_f64",
+      "module": "scifort_crystalball_probability_bridge",
+      "procedure": "crystalball_sf",
+      "python": "crystalball.sf",
+      "scalar": "scifort_crystalball_sf_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_dgamma_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_dgamma_cdf_elementwise_f64",
@@ -4589,6 +4909,86 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_dpareto_lognorm_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_cdf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_cdf",
+      "python": "dpareto_lognorm.cdf",
+      "scalar": "scifort_dpareto_lognorm_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_dpareto_lognorm_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_isf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_isf",
+      "python": "dpareto_lognorm.isf",
+      "scalar": "scifort_dpareto_lognorm_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_dpareto_lognorm_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_logcdf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_logcdf",
+      "python": "dpareto_lognorm.logcdf",
+      "scalar": "scifort_dpareto_lognorm_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_dpareto_lognorm_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_logpdf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_logpdf",
+      "python": "dpareto_lognorm.logpdf",
+      "scalar": "scifort_dpareto_lognorm_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_dpareto_lognorm_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_logsf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_logsf",
+      "python": "dpareto_lognorm.logsf",
+      "scalar": "scifort_dpareto_lognorm_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_dpareto_lognorm_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_pdf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_pdf",
+      "python": "dpareto_lognorm.pdf",
+      "scalar": "scifort_dpareto_lognorm_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_dpareto_lognorm_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_ppf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_ppf",
+      "python": "dpareto_lognorm.ppf",
+      "scalar": "scifort_dpareto_lognorm_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_dpareto_lognorm_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dpareto_lognorm_sf_elementwise_f64",
+      "module": "scifort_dpareto_lognorm_probability_bridge",
+      "procedure": "dpareto_lognorm_sf",
+      "python": "dpareto_lognorm.sf",
+      "scalar": "scifort_dpareto_lognorm_sf_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_dweibull_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_dweibull_cdf_elementwise_f64",
@@ -5022,6 +5422,166 @@
       "procedure": "exponpow_sf",
       "python": "exponpow.sf",
       "scalar": "scifort_exponpow_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_exponweib_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_cdf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_cdf",
+      "python": "exponweib.cdf",
+      "scalar": "scifort_exponweib_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_exponweib_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_isf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_isf",
+      "python": "exponweib.isf",
+      "scalar": "scifort_exponweib_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_exponweib_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_logcdf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_logcdf",
+      "python": "exponweib.logcdf",
+      "scalar": "scifort_exponweib_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_exponweib_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_logpdf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_logpdf",
+      "python": "exponweib.logpdf",
+      "scalar": "scifort_exponweib_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_exponweib_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_logsf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_logsf",
+      "python": "exponweib.logsf",
+      "scalar": "scifort_exponweib_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_exponweib_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_pdf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_pdf",
+      "python": "exponweib.pdf",
+      "scalar": "scifort_exponweib_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_exponweib_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_ppf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_ppf",
+      "python": "exponweib.ppf",
+      "scalar": "scifort_exponweib_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_exponweib_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exponweib_sf_elementwise_f64",
+      "module": "scifort_exponweib_probability_bridge",
+      "procedure": "exponweib_sf",
+      "python": "exponweib.sf",
+      "scalar": "scifort_exponweib_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_f_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_cdf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_cdf",
+      "python": "f.cdf",
+      "scalar": "scifort_f_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_f_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_isf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_isf",
+      "python": "f.isf",
+      "scalar": "scifort_f_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_f_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_logcdf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_logcdf",
+      "python": "f.logcdf",
+      "scalar": "scifort_f_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_f_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_logpdf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_logpdf",
+      "python": "f.logpdf",
+      "scalar": "scifort_f_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_f_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_logsf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_logsf",
+      "python": "f.logsf",
+      "scalar": "scifort_f_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_f_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_pdf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_pdf",
+      "python": "f.pdf",
+      "scalar": "scifort_f_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_f_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_ppf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_ppf",
+      "python": "f.ppf",
+      "scalar": "scifort_f_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_f_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_f_sf_elementwise_f64",
+      "module": "scifort_f_probability_bridge",
+      "procedure": "f_sf",
+      "python": "f.sf",
+      "scalar": "scifort_f_sf_f64",
       "scalar_generated": true
     },
     {
@@ -7069,6 +7629,86 @@
       "python": "kde_bridge.set_bandwidth"
     },
     {
+      "bulk": "scifort_genexpon_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_cdf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_cdf",
+      "python": "genexpon.cdf",
+      "scalar": "scifort_genexpon_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_genexpon_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_isf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_isf",
+      "python": "genexpon.isf",
+      "scalar": "scifort_genexpon_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_genexpon_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_logcdf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_logcdf",
+      "python": "genexpon.logcdf",
+      "scalar": "scifort_genexpon_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_genexpon_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_logpdf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_logpdf",
+      "python": "genexpon.logpdf",
+      "scalar": "scifort_genexpon_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_genexpon_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_logsf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_logsf",
+      "python": "genexpon.logsf",
+      "scalar": "scifort_genexpon_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_genexpon_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_pdf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_pdf",
+      "python": "genexpon.pdf",
+      "scalar": "scifort_genexpon_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_genexpon_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_ppf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_ppf",
+      "python": "genexpon.ppf",
+      "scalar": "scifort_genexpon_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_genexpon_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_genexpon_sf_elementwise_f64",
+      "module": "scifort_genexpon_probability_bridge",
+      "procedure": "genexpon_sf",
+      "python": "genexpon.sf",
+      "scalar": "scifort_genexpon_sf_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_genextreme_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_genextreme_cdf_elementwise_f64",
@@ -7146,6 +7786,86 @@
       "procedure": "genextreme_sf",
       "python": "genextreme.sf",
       "scalar": "scifort_genextreme_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_gengamma_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_cdf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_cdf",
+      "python": "gengamma.cdf",
+      "scalar": "scifort_gengamma_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_gengamma_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_isf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_isf",
+      "python": "gengamma.isf",
+      "scalar": "scifort_gengamma_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_gengamma_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_logcdf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_logcdf",
+      "python": "gengamma.logcdf",
+      "scalar": "scifort_gengamma_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_gengamma_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_logpdf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_logpdf",
+      "python": "gengamma.logpdf",
+      "scalar": "scifort_gengamma_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_gengamma_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_logsf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_logsf",
+      "python": "gengamma.logsf",
+      "scalar": "scifort_gengamma_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_gengamma_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_pdf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_pdf",
+      "python": "gengamma.pdf",
+      "scalar": "scifort_gengamma_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_gengamma_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_ppf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_ppf",
+      "python": "gengamma.ppf",
+      "scalar": "scifort_gengamma_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_gengamma_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_gengamma_sf_elementwise_f64",
+      "module": "scifort_gengamma_probability_bridge",
+      "procedure": "gengamma_sf",
+      "python": "gengamma.sf",
+      "scalar": "scifort_gengamma_sf_f64",
       "scalar_generated": true
     },
     {
@@ -8746,6 +9466,246 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_jf_skew_t_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_cdf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_cdf",
+      "python": "jf_skew_t.cdf",
+      "scalar": "scifort_jf_skew_t_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_jf_skew_t_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_isf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_isf",
+      "python": "jf_skew_t.isf",
+      "scalar": "scifort_jf_skew_t_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_jf_skew_t_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_logcdf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_logcdf",
+      "python": "jf_skew_t.logcdf",
+      "scalar": "scifort_jf_skew_t_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_jf_skew_t_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_logpdf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_logpdf",
+      "python": "jf_skew_t.logpdf",
+      "scalar": "scifort_jf_skew_t_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_jf_skew_t_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_logsf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_logsf",
+      "python": "jf_skew_t.logsf",
+      "scalar": "scifort_jf_skew_t_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_jf_skew_t_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_pdf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_pdf",
+      "python": "jf_skew_t.pdf",
+      "scalar": "scifort_jf_skew_t_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_jf_skew_t_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_ppf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_ppf",
+      "python": "jf_skew_t.ppf",
+      "scalar": "scifort_jf_skew_t_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_jf_skew_t_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_jf_skew_t_sf_elementwise_f64",
+      "module": "scifort_jf_skew_t_probability_bridge",
+      "procedure": "jf_skew_t_sf",
+      "python": "jf_skew_t.sf",
+      "scalar": "scifort_jf_skew_t_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsb_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_cdf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_cdf",
+      "python": "johnsonsb.cdf",
+      "scalar": "scifort_johnsonsb_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_johnsonsb_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_isf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_isf",
+      "python": "johnsonsb.isf",
+      "scalar": "scifort_johnsonsb_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsb_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_logcdf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_logcdf",
+      "python": "johnsonsb.logcdf",
+      "scalar": "scifort_johnsonsb_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsb_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_logpdf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_logpdf",
+      "python": "johnsonsb.logpdf",
+      "scalar": "scifort_johnsonsb_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsb_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_logsf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_logsf",
+      "python": "johnsonsb.logsf",
+      "scalar": "scifort_johnsonsb_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsb_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_pdf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_pdf",
+      "python": "johnsonsb.pdf",
+      "scalar": "scifort_johnsonsb_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_johnsonsb_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_ppf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_ppf",
+      "python": "johnsonsb.ppf",
+      "scalar": "scifort_johnsonsb_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_johnsonsb_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsb_sf_elementwise_f64",
+      "module": "scifort_johnsonsb_probability_bridge",
+      "procedure": "johnsonsb_sf",
+      "python": "johnsonsb.sf",
+      "scalar": "scifort_johnsonsb_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsu_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_cdf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_cdf",
+      "python": "johnsonsu.cdf",
+      "scalar": "scifort_johnsonsu_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_johnsonsu_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_isf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_isf",
+      "python": "johnsonsu.isf",
+      "scalar": "scifort_johnsonsu_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsu_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_logcdf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_logcdf",
+      "python": "johnsonsu.logcdf",
+      "scalar": "scifort_johnsonsu_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsu_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_logpdf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_logpdf",
+      "python": "johnsonsu.logpdf",
+      "scalar": "scifort_johnsonsu_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsu_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_logsf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_logsf",
+      "python": "johnsonsu.logsf",
+      "scalar": "scifort_johnsonsu_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_johnsonsu_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_pdf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_pdf",
+      "python": "johnsonsu.pdf",
+      "scalar": "scifort_johnsonsu_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_johnsonsu_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_ppf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_ppf",
+      "python": "johnsonsu.ppf",
+      "scalar": "scifort_johnsonsu_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_johnsonsu_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_johnsonsu_sf_elementwise_f64",
+      "module": "scifort_johnsonsu_probability_bridge",
+      "procedure": "johnsonsu_sf",
+      "python": "johnsonsu.sf",
+      "scalar": "scifort_johnsonsu_sf_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_kappa3_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_kappa3_cdf_elementwise_f64",
@@ -8823,6 +9783,86 @@
       "procedure": "kappa3_sf",
       "python": "kappa3.sf",
       "scalar": "scifort_kappa3_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_kappa4_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_cdf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_cdf",
+      "python": "kappa4.cdf",
+      "scalar": "scifort_kappa4_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_kappa4_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_isf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_isf",
+      "python": "kappa4.isf",
+      "scalar": "scifort_kappa4_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_kappa4_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_logcdf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_logcdf",
+      "python": "kappa4.logcdf",
+      "scalar": "scifort_kappa4_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_kappa4_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_logpdf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_logpdf",
+      "python": "kappa4.logpdf",
+      "scalar": "scifort_kappa4_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_kappa4_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_logsf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_logsf",
+      "python": "kappa4.logsf",
+      "scalar": "scifort_kappa4_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_kappa4_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_pdf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_pdf",
+      "python": "kappa4.pdf",
+      "scalar": "scifort_kappa4_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_kappa4_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_ppf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_ppf",
+      "python": "kappa4.ppf",
+      "scalar": "scifort_kappa4_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_kappa4_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kappa4_sf_elementwise_f64",
+      "module": "scifort_kappa4_probability_bridge",
+      "procedure": "kappa4_sf",
+      "python": "kappa4.sf",
+      "scalar": "scifort_kappa4_sf_f64",
       "scalar_generated": true
     },
     {
@@ -9938,6 +10978,86 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_loguniform_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_cdf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_cdf",
+      "python": "loguniform.cdf",
+      "scalar": "scifort_loguniform_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_loguniform_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_isf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_isf",
+      "python": "loguniform.isf",
+      "scalar": "scifort_loguniform_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_loguniform_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_logcdf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_logcdf",
+      "python": "loguniform.logcdf",
+      "scalar": "scifort_loguniform_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_loguniform_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_logpdf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_logpdf",
+      "python": "loguniform.logpdf",
+      "scalar": "scifort_loguniform_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_loguniform_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_logsf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_logsf",
+      "python": "loguniform.logsf",
+      "scalar": "scifort_loguniform_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_loguniform_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_pdf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_pdf",
+      "python": "loguniform.pdf",
+      "scalar": "scifort_loguniform_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_loguniform_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_ppf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_ppf",
+      "python": "loguniform.ppf",
+      "scalar": "scifort_loguniform_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_loguniform_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_loguniform_sf_elementwise_f64",
+      "module": "scifort_loguniform_probability_bridge",
+      "procedure": "loguniform_sf",
+      "python": "loguniform.sf",
+      "scalar": "scifort_loguniform_sf_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_lomax_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_lomax_cdf_elementwise_f64",
@@ -10273,6 +11393,86 @@
       "procedure": "maxwell_sf",
       "python": "maxwell.sf",
       "scalar": "scifort_maxwell_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_mielke_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_cdf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_cdf",
+      "python": "mielke.cdf",
+      "scalar": "scifort_mielke_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_mielke_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_isf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_isf",
+      "python": "mielke.isf",
+      "scalar": "scifort_mielke_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_mielke_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_logcdf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_logcdf",
+      "python": "mielke.logcdf",
+      "scalar": "scifort_mielke_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_mielke_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_logpdf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_logpdf",
+      "python": "mielke.logpdf",
+      "scalar": "scifort_mielke_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_mielke_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_logsf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_logsf",
+      "python": "mielke.logsf",
+      "scalar": "scifort_mielke_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_mielke_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_pdf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_pdf",
+      "python": "mielke.pdf",
+      "scalar": "scifort_mielke_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_mielke_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_ppf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_ppf",
+      "python": "mielke.ppf",
+      "scalar": "scifort_mielke_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_mielke_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_mielke_sf_elementwise_f64",
+      "module": "scifort_mielke_probability_bridge",
+      "procedure": "mielke_sf",
+      "python": "mielke.sf",
+      "scalar": "scifort_mielke_sf_f64",
       "scalar_generated": true
     },
     {
@@ -11638,6 +12838,86 @@
       "procedure": "powerlaw_sf",
       "python": "powerlaw.sf",
       "scalar": "scifort_powerlaw_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_powerlognorm_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_cdf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_cdf",
+      "python": "powerlognorm.cdf",
+      "scalar": "scifort_powerlognorm_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_powerlognorm_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_isf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_isf",
+      "python": "powerlognorm.isf",
+      "scalar": "scifort_powerlognorm_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_powerlognorm_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_logcdf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_logcdf",
+      "python": "powerlognorm.logcdf",
+      "scalar": "scifort_powerlognorm_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_powerlognorm_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_logpdf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_logpdf",
+      "python": "powerlognorm.logpdf",
+      "scalar": "scifort_powerlognorm_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_powerlognorm_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_logsf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_logsf",
+      "python": "powerlognorm.logsf",
+      "scalar": "scifort_powerlognorm_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_powerlognorm_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_pdf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_pdf",
+      "python": "powerlognorm.pdf",
+      "scalar": "scifort_powerlognorm_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_powerlognorm_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_ppf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_ppf",
+      "python": "powerlognorm.ppf",
+      "scalar": "scifort_powerlognorm_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_powerlognorm_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_powerlognorm_sf_elementwise_f64",
+      "module": "scifort_powerlognorm_probability_bridge",
+      "procedure": "powerlognorm_sf",
+      "python": "powerlognorm.sf",
+      "scalar": "scifort_powerlognorm_sf_f64",
       "scalar_generated": true
     },
     {
@@ -13506,6 +14786,86 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_trapezoid_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_cdf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_cdf",
+      "python": "trapezoid.cdf",
+      "scalar": "scifort_trapezoid_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_trapezoid_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_isf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_isf",
+      "python": "trapezoid.isf",
+      "scalar": "scifort_trapezoid_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_trapezoid_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_logcdf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_logcdf",
+      "python": "trapezoid.logcdf",
+      "scalar": "scifort_trapezoid_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_trapezoid_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_logpdf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_logpdf",
+      "python": "trapezoid.logpdf",
+      "scalar": "scifort_trapezoid_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_trapezoid_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_logsf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_logsf",
+      "python": "trapezoid.logsf",
+      "scalar": "scifort_trapezoid_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_trapezoid_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_pdf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_pdf",
+      "python": "trapezoid.pdf",
+      "scalar": "scifort_trapezoid_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_trapezoid_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_ppf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_ppf",
+      "python": "trapezoid.ppf",
+      "scalar": "scifort_trapezoid_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_trapezoid_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_trapezoid_sf_elementwise_f64",
+      "module": "scifort_trapezoid_probability_bridge",
+      "procedure": "trapezoid_sf",
+      "python": "trapezoid.sf",
+      "scalar": "scifort_trapezoid_sf_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_triang_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_triang_cdf_elementwise_f64",
@@ -13663,6 +15023,246 @@
       "procedure": "truncexpon_sf",
       "python": "truncexpon.sf",
       "scalar": "scifort_truncexpon_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncnorm_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_cdf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_cdf",
+      "python": "truncnorm.cdf",
+      "scalar": "scifort_truncnorm_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncnorm_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_isf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_isf",
+      "python": "truncnorm.isf",
+      "scalar": "scifort_truncnorm_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncnorm_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_logcdf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_logcdf",
+      "python": "truncnorm.logcdf",
+      "scalar": "scifort_truncnorm_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncnorm_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_logpdf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_logpdf",
+      "python": "truncnorm.logpdf",
+      "scalar": "scifort_truncnorm_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncnorm_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_logsf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_logsf",
+      "python": "truncnorm.logsf",
+      "scalar": "scifort_truncnorm_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncnorm_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_pdf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_pdf",
+      "python": "truncnorm.pdf",
+      "scalar": "scifort_truncnorm_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncnorm_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_ppf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_ppf",
+      "python": "truncnorm.ppf",
+      "scalar": "scifort_truncnorm_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncnorm_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncnorm_sf_elementwise_f64",
+      "module": "scifort_truncnorm_probability_bridge",
+      "procedure": "truncnorm_sf",
+      "python": "truncnorm.sf",
+      "scalar": "scifort_truncnorm_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncpareto_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_cdf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_cdf",
+      "python": "truncpareto.cdf",
+      "scalar": "scifort_truncpareto_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncpareto_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_isf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_isf",
+      "python": "truncpareto.isf",
+      "scalar": "scifort_truncpareto_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncpareto_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_logcdf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_logcdf",
+      "python": "truncpareto.logcdf",
+      "scalar": "scifort_truncpareto_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncpareto_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_logpdf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_logpdf",
+      "python": "truncpareto.logpdf",
+      "scalar": "scifort_truncpareto_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncpareto_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_logsf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_logsf",
+      "python": "truncpareto.logsf",
+      "scalar": "scifort_truncpareto_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncpareto_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_pdf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_pdf",
+      "python": "truncpareto.pdf",
+      "scalar": "scifort_truncpareto_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncpareto_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_ppf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_ppf",
+      "python": "truncpareto.ppf",
+      "scalar": "scifort_truncpareto_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncpareto_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncpareto_sf_elementwise_f64",
+      "module": "scifort_truncpareto_probability_bridge",
+      "procedure": "truncpareto_sf",
+      "python": "truncpareto.sf",
+      "scalar": "scifort_truncpareto_sf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncweibull_min_cdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_cdf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_cdf",
+      "python": "truncweibull_min.cdf",
+      "scalar": "scifort_truncweibull_min_cdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncweibull_min_isf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_isf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_isf",
+      "python": "truncweibull_min.isf",
+      "scalar": "scifort_truncweibull_min_isf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncweibull_min_logcdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_logcdf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_logcdf",
+      "python": "truncweibull_min.logcdf",
+      "scalar": "scifort_truncweibull_min_logcdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncweibull_min_logpdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_logpdf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_logpdf",
+      "python": "truncweibull_min.logpdf",
+      "scalar": "scifort_truncweibull_min_logpdf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncweibull_min_logsf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_logsf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_logsf",
+      "python": "truncweibull_min.logsf",
+      "scalar": "scifort_truncweibull_min_logsf_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_truncweibull_min_pdf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_pdf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_pdf",
+      "python": "truncweibull_min.pdf",
+      "scalar": "scifort_truncweibull_min_pdf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncweibull_min_ppf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_ppf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_ppf",
+      "python": "truncweibull_min.ppf",
+      "scalar": "scifort_truncweibull_min_ppf_f64",
+      "scalar_generated": false
+    },
+    {
+      "bulk": "scifort_truncweibull_min_sf_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_truncweibull_min_sf_elementwise_f64",
+      "module": "scifort_truncweibull_min_probability_bridge",
+      "procedure": "truncweibull_min_sf",
+      "python": "truncweibull_min.sf",
+      "scalar": "scifort_truncweibull_min_sf_f64",
       "scalar_generated": true
     },
     {

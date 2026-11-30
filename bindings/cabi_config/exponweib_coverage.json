@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_exponweib_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_cdf_vec_f64",
+        "scifort_exponweib_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_isf_f64",
+        "scifort_exponweib_isf_vec_f64",
+        "scifort_exponweib_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_logcdf_f64",
+        "scifort_exponweib_logcdf_vec_f64",
+        "scifort_exponweib_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_logpdf_f64",
+        "scifort_exponweib_logpdf_vec_f64",
+        "scifort_exponweib_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_logsf_f64",
+        "scifort_exponweib_logsf_vec_f64",
+        "scifort_exponweib_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_exponweib_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_pdf_vec_f64",
+        "scifort_exponweib_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_exponweib_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_ppf_vec_f64",
+        "scifort_exponweib_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "exponweib_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_exponweib_sf_f64",
+        "scifort_exponweib_sf_vec_f64",
+        "scifort_exponweib_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/exponweib_probability_bridge.f90",
+  "source_sha256": "bf65e65d1c842b5883653b31c401bfd3c9f189389571a6b459e2717e7fa73e93"
+}

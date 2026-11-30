@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_truncpareto_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_cdf_vec_f64",
+        "scifort_truncpareto_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_isf_f64",
+        "scifort_truncpareto_isf_vec_f64",
+        "scifort_truncpareto_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_logcdf_f64",
+        "scifort_truncpareto_logcdf_vec_f64",
+        "scifort_truncpareto_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_logpdf_f64",
+        "scifort_truncpareto_logpdf_vec_f64",
+        "scifort_truncpareto_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_logsf_f64",
+        "scifort_truncpareto_logsf_vec_f64",
+        "scifort_truncpareto_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_truncpareto_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_pdf_vec_f64",
+        "scifort_truncpareto_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_truncpareto_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_ppf_vec_f64",
+        "scifort_truncpareto_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_sf_f64",
+        "scifort_truncpareto_sf_vec_f64",
+        "scifort_truncpareto_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/truncpareto_probability_bridge.f90",
+  "source_sha256": "f9c37ad0202b8a6e08d897abb2ab05c0df2045e9261a22a1be20f0437eb379cc"
+}

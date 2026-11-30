@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_mielke_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_cdf_vec_f64",
+        "scifort_mielke_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_isf_f64",
+        "scifort_mielke_isf_vec_f64",
+        "scifort_mielke_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_logcdf_f64",
+        "scifort_mielke_logcdf_vec_f64",
+        "scifort_mielke_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_logpdf_f64",
+        "scifort_mielke_logpdf_vec_f64",
+        "scifort_mielke_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_logsf_f64",
+        "scifort_mielke_logsf_vec_f64",
+        "scifort_mielke_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_mielke_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_pdf_vec_f64",
+        "scifort_mielke_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_mielke_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_ppf_vec_f64",
+        "scifort_mielke_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_sf_f64",
+        "scifort_mielke_sf_vec_f64",
+        "scifort_mielke_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/mielke_probability_bridge.f90",
+  "source_sha256": "27980cd4e7a6dc8e272e8122e2d619dbe05be33bed475d6fadb3217e259efbbb"
+}

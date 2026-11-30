@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_jf_skew_t_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_cdf_vec_f64",
+        "scifort_jf_skew_t_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_isf_f64",
+        "scifort_jf_skew_t_isf_vec_f64",
+        "scifort_jf_skew_t_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_logcdf_f64",
+        "scifort_jf_skew_t_logcdf_vec_f64",
+        "scifort_jf_skew_t_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_logpdf_f64",
+        "scifort_jf_skew_t_logpdf_vec_f64",
+        "scifort_jf_skew_t_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_logsf_f64",
+        "scifort_jf_skew_t_logsf_vec_f64",
+        "scifort_jf_skew_t_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_jf_skew_t_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_pdf_vec_f64",
+        "scifort_jf_skew_t_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_jf_skew_t_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_ppf_vec_f64",
+        "scifort_jf_skew_t_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_sf_f64",
+        "scifort_jf_skew_t_sf_vec_f64",
+        "scifort_jf_skew_t_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/jf_skew_t_probability_bridge.f90",
+  "source_sha256": "adc4a6b1de0f8e653b35891b54bceead3ef665b0edf8991a875a2c421c502019"
+}

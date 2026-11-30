@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "burr12_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "burr12_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "burr12_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "burr12_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "burr12_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/burr12_probability_bridge.f90",
+  "source_sha256": "756ebcbc6bddd21bbaa2e759a23a8f74725ceaf003b358337bec088e2aad6fa2"
+}

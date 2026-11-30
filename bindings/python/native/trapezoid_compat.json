@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "trapezoid_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_trapezoid_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "trapezoid_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "trapezoid_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "trapezoid_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "trapezoid_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "trapezoid_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_trapezoid_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "trapezoid_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_trapezoid_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "trapezoid_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/trapezoid_probability_bridge.f90",
+  "source_sha256": "aaa79770bac5e66fd8a3c2fcf2e0e27a8e94d1cd102d3e45447065b9275eeed0"
+}

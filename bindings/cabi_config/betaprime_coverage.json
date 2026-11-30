@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_betaprime_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_cdf_vec_f64",
+        "scifort_betaprime_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_isf_f64",
+        "scifort_betaprime_isf_vec_f64",
+        "scifort_betaprime_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_logcdf_f64",
+        "scifort_betaprime_logcdf_vec_f64",
+        "scifort_betaprime_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_logpdf_f64",
+        "scifort_betaprime_logpdf_vec_f64",
+        "scifort_betaprime_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_logsf_f64",
+        "scifort_betaprime_logsf_vec_f64",
+        "scifort_betaprime_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_betaprime_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_pdf_vec_f64",
+        "scifort_betaprime_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_betaprime_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_ppf_vec_f64",
+        "scifort_betaprime_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_sf_f64",
+        "scifort_betaprime_sf_vec_f64",
+        "scifort_betaprime_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/betaprime_probability_bridge.f90",
+  "source_sha256": "5fc4d285d0f18fac47b59f7357e9c8f16240ee396fd271320a017af048e8e0a6"
+}

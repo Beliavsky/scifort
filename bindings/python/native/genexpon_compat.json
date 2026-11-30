@@ -1,0 +1,82 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "genexpon_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "genexpon_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "genexpon_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "genexpon_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "genexpon_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/genexpon_probability_bridge.f90",
+  "source_sha256": "14028874f9f7756faae36faba8eab119da7d80d28a85b367ca801fdc4b255ee2"
+}

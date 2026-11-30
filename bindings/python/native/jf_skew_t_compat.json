@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "jf_skew_t_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "jf_skew_t_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "jf_skew_t_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "jf_skew_t_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "jf_skew_t_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_jf_skew_t_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "jf_skew_t_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/jf_skew_t_probability_bridge.f90",
+  "source_sha256": "adc4a6b1de0f8e653b35891b54bceead3ef665b0edf8991a875a2c421c502019"
+}

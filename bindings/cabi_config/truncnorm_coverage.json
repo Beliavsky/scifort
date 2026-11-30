@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_truncnorm_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_cdf_vec_f64",
+        "scifort_truncnorm_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_isf_f64",
+        "scifort_truncnorm_isf_vec_f64",
+        "scifort_truncnorm_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_logcdf_f64",
+        "scifort_truncnorm_logcdf_vec_f64",
+        "scifort_truncnorm_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_logpdf_f64",
+        "scifort_truncnorm_logpdf_vec_f64",
+        "scifort_truncnorm_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_logsf_f64",
+        "scifort_truncnorm_logsf_vec_f64",
+        "scifort_truncnorm_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_truncnorm_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_pdf_vec_f64",
+        "scifort_truncnorm_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_truncnorm_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_ppf_vec_f64",
+        "scifort_truncnorm_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncnorm_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncnorm_sf_f64",
+        "scifort_truncnorm_sf_vec_f64",
+        "scifort_truncnorm_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/truncnorm_probability_bridge.f90",
+  "source_sha256": "18ff42f6afee3da685bc09021b5de5d0248ad28fa2796715d501ef15e7d525f7"
+}

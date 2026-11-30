@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/genexpon_probability_bridge.f90",
+  "module": "scifort_genexpon_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_genexpon",
+  "header_guard": "SCIFORT_GENERATED_GENEXPON_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "a": "positive first rate parameter",
+    "b": "positive second rate parameter",
+    "c": "positive exponential-decay parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "genexpon_pdf": {
+      "vector_symbol": "scifort_genexpon_pdf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genexpon_pdf_f64"
+    },
+    "genexpon_logpdf": {
+      "vector_symbol": "scifort_genexpon_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genexpon_logpdf_f64"
+    },
+    "genexpon_cdf": {
+      "vector_symbol": "scifort_genexpon_cdf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genexpon_cdf_f64"
+    },
+    "genexpon_sf": {
+      "vector_symbol": "scifort_genexpon_sf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genexpon_sf_f64"
+    },
+    "genexpon_logcdf": {
+      "vector_symbol": "scifort_genexpon_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genexpon_logcdf_f64"
+    },
+    "genexpon_logsf": {
+      "vector_symbol": "scifort_genexpon_logsf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genexpon_logsf_f64"
+    },
+    "genexpon_ppf": {
+      "vector_symbol": "scifort_genexpon_ppf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_genexpon_ppf_f64"
+    },
+    "genexpon_isf": {
+      "vector_symbol": "scifort_genexpon_isf_vec_f64",
+      "elementwise_symbol": "scifort_genexpon_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_genexpon_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/genexpon_generated.f90",
+    "header": "include/scifort_generated_genexpon.h",
+    "coverage": "bindings/cabi_config/genexpon_coverage.json"
+  }
+}

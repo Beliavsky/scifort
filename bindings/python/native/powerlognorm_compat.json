@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "powerlognorm_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "powerlognorm_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "powerlognorm_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "powerlognorm_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "powerlognorm_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/powerlognorm_probability_bridge.f90",
+  "source_sha256": "77832c89f5f0d9a5b773795fc509eb478c17f96213e0c842f6bd4e4953f60829"
+}

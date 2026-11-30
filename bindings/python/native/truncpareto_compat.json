@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "truncpareto_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "truncpareto_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "truncpareto_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "truncpareto_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "truncpareto_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_truncpareto_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "truncpareto_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/truncpareto_probability_bridge.f90",
+  "source_sha256": "f9c37ad0202b8a6e08d897abb2ab05c0df2045e9261a22a1be20f0437eb379cc"
+}

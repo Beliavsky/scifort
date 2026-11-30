@@ -1,3 +1,14 @@
+## 2026-11-30 - Probability interfaces with multiple shape parameters
+
+- Add all eight probability methods for 20 more continuous families, including
+  F, beta-prime, Burr, Johnson, truncated, generalized gamma and kappa laws.
+- Supply scalar, bulk and elementwise C calls and Python broadcasting/output
+  buffers: 480 available symbols, reusing 60 scalars and adding 420 symbols.
+- Preserve native coupled bounds, signed shape domains, parameter order and
+  the negative truncated-Pareto exponent extension.
+- Document shape/domain/memory contracts and add focused numerical and C/C++
+  transport checks; review all native public/private array argument constraints.
+
 ## 2026-11-30 - Complete single-shape continuous probability interfaces
 
 - Add all eight probability methods for the remaining 29 single-shape families,

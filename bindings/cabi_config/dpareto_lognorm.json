@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/dpareto_lognorm_probability_bridge.f90",
+  "module": "scifort_dpareto_lognorm_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_dpareto_lognorm",
+  "header_guard": "SCIFORT_GENERATED_DPARETO_LOGNORM_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "u": "finite lognormal location shape parameter",
+    "s": "positive lognormal scale shape parameter",
+    "a": "positive upper-Pareto shape parameter",
+    "b": "positive lower-Pareto shape parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive outer scale",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "dpareto_lognorm_pdf": {
+      "vector_symbol": "scifort_dpareto_lognorm_pdf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_dpareto_lognorm_pdf_f64"
+    },
+    "dpareto_lognorm_logpdf": {
+      "vector_symbol": "scifort_dpareto_lognorm_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_dpareto_lognorm_logpdf_f64"
+    },
+    "dpareto_lognorm_cdf": {
+      "vector_symbol": "scifort_dpareto_lognorm_cdf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_dpareto_lognorm_cdf_f64"
+    },
+    "dpareto_lognorm_sf": {
+      "vector_symbol": "scifort_dpareto_lognorm_sf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_dpareto_lognorm_sf_f64"
+    },
+    "dpareto_lognorm_logcdf": {
+      "vector_symbol": "scifort_dpareto_lognorm_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_dpareto_lognorm_logcdf_f64"
+    },
+    "dpareto_lognorm_logsf": {
+      "vector_symbol": "scifort_dpareto_lognorm_logsf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_dpareto_lognorm_logsf_f64"
+    },
+    "dpareto_lognorm_ppf": {
+      "vector_symbol": "scifort_dpareto_lognorm_ppf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_dpareto_lognorm_ppf_f64"
+    },
+    "dpareto_lognorm_isf": {
+      "vector_symbol": "scifort_dpareto_lognorm_isf_vec_f64",
+      "elementwise_symbol": "scifort_dpareto_lognorm_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_dpareto_lognorm_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/dpareto_lognorm_generated.f90",
+    "header": "include/scifort_generated_dpareto_lognorm.h",
+    "coverage": "bindings/cabi_config/dpareto_lognorm_coverage.json"
+  }
+}

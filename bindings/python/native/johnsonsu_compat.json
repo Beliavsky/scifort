@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "johnsonsu_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_johnsonsu_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "johnsonsu_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "johnsonsu_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "johnsonsu_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "johnsonsu_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "johnsonsu_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_johnsonsu_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "johnsonsu_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_johnsonsu_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "johnsonsu_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/johnsonsu_probability_bridge.f90",
+  "source_sha256": "8f744a83e0ee436951e1646dc4135514cd0079d250f43f6f3255a8d7543c8b0b"
+}

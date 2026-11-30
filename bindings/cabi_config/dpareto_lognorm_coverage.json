@@ -1,0 +1,161 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_dpareto_lognorm_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_cdf_vec_f64",
+        "scifort_dpareto_lognorm_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_isf_f64",
+        "scifort_dpareto_lognorm_isf_vec_f64",
+        "scifort_dpareto_lognorm_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_logcdf_f64",
+        "scifort_dpareto_lognorm_logcdf_vec_f64",
+        "scifort_dpareto_lognorm_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_logpdf_f64",
+        "scifort_dpareto_lognorm_logpdf_vec_f64",
+        "scifort_dpareto_lognorm_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_logsf_f64",
+        "scifort_dpareto_lognorm_logsf_vec_f64",
+        "scifort_dpareto_lognorm_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_dpareto_lognorm_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_pdf_vec_f64",
+        "scifort_dpareto_lognorm_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_dpareto_lognorm_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_ppf_vec_f64",
+        "scifort_dpareto_lognorm_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "dpareto_lognorm_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_dpareto_lognorm_sf_f64",
+        "scifort_dpareto_lognorm_sf_vec_f64",
+        "scifort_dpareto_lognorm_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/dpareto_lognorm_probability_bridge.f90",
+  "source_sha256": "9d154dd08e3689677622ccb44d4e4fcb65afff7a46e7f6f5ea52cda63b26e3b4"
+}

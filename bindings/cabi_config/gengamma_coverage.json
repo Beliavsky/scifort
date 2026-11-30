@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gengamma_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_cdf_vec_f64",
+        "scifort_gengamma_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_isf_f64",
+        "scifort_gengamma_isf_vec_f64",
+        "scifort_gengamma_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_logcdf_f64",
+        "scifort_gengamma_logcdf_vec_f64",
+        "scifort_gengamma_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_logpdf_f64",
+        "scifort_gengamma_logpdf_vec_f64",
+        "scifort_gengamma_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_logsf_f64",
+        "scifort_gengamma_logsf_vec_f64",
+        "scifort_gengamma_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gengamma_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_pdf_vec_f64",
+        "scifort_gengamma_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gengamma_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_ppf_vec_f64",
+        "scifort_gengamma_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gengamma_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gengamma_sf_f64",
+        "scifort_gengamma_sf_vec_f64",
+        "scifort_gengamma_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/gengamma_probability_bridge.f90",
+  "source_sha256": "d20d80dd92f92c5328cb7e2fd2fc9a3896d16424090dd62042b2df844e46648d"
+}

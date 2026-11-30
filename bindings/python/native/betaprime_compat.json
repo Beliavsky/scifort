@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "betaprime_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "betaprime_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "betaprime_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "betaprime_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "betaprime_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_betaprime_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "betaprime_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/betaprime_probability_bridge.f90",
+  "source_sha256": "5fc4d285d0f18fac47b59f7357e9c8f16240ee396fd271320a017af048e8e0a6"
+}

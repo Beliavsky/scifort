@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_burr12_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_cdf_vec_f64",
+        "scifort_burr12_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_isf_f64",
+        "scifort_burr12_isf_vec_f64",
+        "scifort_burr12_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_logcdf_f64",
+        "scifort_burr12_logcdf_vec_f64",
+        "scifort_burr12_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_logpdf_f64",
+        "scifort_burr12_logpdf_vec_f64",
+        "scifort_burr12_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_logsf_f64",
+        "scifort_burr12_logsf_vec_f64",
+        "scifort_burr12_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_burr12_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_pdf_vec_f64",
+        "scifort_burr12_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_burr12_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_ppf_vec_f64",
+        "scifort_burr12_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "d",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "burr12_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_burr12_sf_f64",
+        "scifort_burr12_sf_vec_f64",
+        "scifort_burr12_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/burr12_probability_bridge.f90",
+  "source_sha256": "756ebcbc6bddd21bbaa2e759a23a8f74725ceaf003b358337bec088e2aad6fa2"
+}

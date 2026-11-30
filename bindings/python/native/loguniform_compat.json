@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "loguniform_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_loguniform_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "loguniform_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "loguniform_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "loguniform_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "loguniform_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "loguniform_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_loguniform_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "loguniform_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_loguniform_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "loguniform_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/loguniform_probability_bridge.f90",
+  "source_sha256": "f817de51eccfd742cfbe12a11c09d0391d62a6ebcc656b9bea08a7c16c99a387"
+}

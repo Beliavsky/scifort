@@ -1,0 +1,153 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genexpon_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_cdf_vec_f64",
+        "scifort_genexpon_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_isf_f64",
+        "scifort_genexpon_isf_vec_f64",
+        "scifort_genexpon_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_logcdf_f64",
+        "scifort_genexpon_logcdf_vec_f64",
+        "scifort_genexpon_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_logpdf_f64",
+        "scifort_genexpon_logpdf_vec_f64",
+        "scifort_genexpon_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_logsf_f64",
+        "scifort_genexpon_logsf_vec_f64",
+        "scifort_genexpon_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genexpon_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_pdf_vec_f64",
+        "scifort_genexpon_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genexpon_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_ppf_vec_f64",
+        "scifort_genexpon_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genexpon_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genexpon_sf_f64",
+        "scifort_genexpon_sf_vec_f64",
+        "scifort_genexpon_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/genexpon_probability_bridge.f90",
+  "source_sha256": "14028874f9f7756faae36faba8eab119da7d80d28a85b367ca801fdc4b255ee2"
+}

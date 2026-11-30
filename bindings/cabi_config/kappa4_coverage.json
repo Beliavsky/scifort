@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_kappa4_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_cdf_vec_f64",
+        "scifort_kappa4_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_isf_f64",
+        "scifort_kappa4_isf_vec_f64",
+        "scifort_kappa4_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_logcdf_f64",
+        "scifort_kappa4_logcdf_vec_f64",
+        "scifort_kappa4_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_logpdf_f64",
+        "scifort_kappa4_logpdf_vec_f64",
+        "scifort_kappa4_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_logsf_f64",
+        "scifort_kappa4_logsf_vec_f64",
+        "scifort_kappa4_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_kappa4_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_pdf_vec_f64",
+        "scifort_kappa4_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_kappa4_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_ppf_vec_f64",
+        "scifort_kappa4_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_sf_f64",
+        "scifort_kappa4_sf_vec_f64",
+        "scifort_kappa4_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/kappa4_probability_bridge.f90",
+  "source_sha256": "84f8025f739d9c364002ac2c975304d0c35384c9f557b2b6dfc8bb4ba00a7164"
+}

@@ -924,6 +924,186 @@
         "scale": 1.0
       },
       "existing_functions": {}
+    },
+    "f": {
+      "manifest": "bindings/cabi_config/f.json",
+      "prefix": "f_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "betaprime": {
+      "manifest": "bindings/cabi_config/betaprime.json",
+      "prefix": "betaprime_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "burr12": {
+      "manifest": "bindings/cabi_config/burr12.json",
+      "prefix": "burr12_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "exponweib": {
+      "manifest": "bindings/cabi_config/exponweib.json",
+      "prefix": "exponweib_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "powerlognorm": {
+      "manifest": "bindings/cabi_config/powerlognorm.json",
+      "prefix": "powerlognorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "truncnorm": {
+      "manifest": "bindings/cabi_config/truncnorm.json",
+      "prefix": "truncnorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "loguniform": {
+      "manifest": "bindings/cabi_config/loguniform.json",
+      "prefix": "loguniform_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "truncpareto": {
+      "manifest": "bindings/cabi_config/truncpareto.json",
+      "prefix": "truncpareto_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "johnsonsb": {
+      "manifest": "bindings/cabi_config/johnsonsb.json",
+      "prefix": "johnsonsb_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "johnsonsu": {
+      "manifest": "bindings/cabi_config/johnsonsu.json",
+      "prefix": "johnsonsu_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "trapezoid": {
+      "manifest": "bindings/cabi_config/trapezoid.json",
+      "prefix": "trapezoid_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "burr": {
+      "manifest": "bindings/cabi_config/burr.json",
+      "prefix": "burr_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "mielke": {
+      "manifest": "bindings/cabi_config/mielke.json",
+      "prefix": "mielke_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "kappa4": {
+      "manifest": "bindings/cabi_config/kappa4.json",
+      "prefix": "kappa4_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "truncweibull_min": {
+      "manifest": "bindings/cabi_config/truncweibull_min.json",
+      "prefix": "truncweibull_min_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "gengamma": {
+      "manifest": "bindings/cabi_config/gengamma.json",
+      "prefix": "gengamma_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "crystalball": {
+      "manifest": "bindings/cabi_config/crystalball.json",
+      "prefix": "crystalball_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "jf_skew_t": {
+      "manifest": "bindings/cabi_config/jf_skew_t.json",
+      "prefix": "jf_skew_t_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "genexpon": {
+      "manifest": "bindings/cabi_config/genexpon.json",
+      "prefix": "genexpon_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "dpareto_lognorm": {
+      "manifest": "bindings/cabi_config/dpareto_lognorm.json",
+      "prefix": "dpareto_lognorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
     }
   },
   "array_groups": {

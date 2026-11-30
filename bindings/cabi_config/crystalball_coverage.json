@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_crystalball_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_cdf_vec_f64",
+        "scifort_crystalball_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_isf_f64",
+        "scifort_crystalball_isf_vec_f64",
+        "scifort_crystalball_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_logcdf_f64",
+        "scifort_crystalball_logcdf_vec_f64",
+        "scifort_crystalball_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_logpdf_f64",
+        "scifort_crystalball_logpdf_vec_f64",
+        "scifort_crystalball_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_logsf_f64",
+        "scifort_crystalball_logsf_vec_f64",
+        "scifort_crystalball_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_crystalball_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_pdf_vec_f64",
+        "scifort_crystalball_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_crystalball_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_ppf_vec_f64",
+        "scifort_crystalball_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "beta",
+        "m",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "crystalball_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_crystalball_sf_f64",
+        "scifort_crystalball_sf_vec_f64",
+        "scifort_crystalball_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/crystalball_probability_bridge.f90",
+  "source_sha256": "1f3437e6be0b23ffe110f693112d9d62e216caca4b739ef3424a5e3315e19fa4"
+}

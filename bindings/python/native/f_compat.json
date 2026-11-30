@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "dfn",
+        "dfd",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "f_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_f_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "f_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "f_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "f_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "f_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "dfn",
+        "dfd",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "f_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_f_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "dfn",
+        "dfd",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "f_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_f_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "f_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/f_probability_bridge.f90",
+  "source_sha256": "beccbf139c2958e95cf6c4ab02baba237c1a5475225c512e14ae45fbc0d0e4c0"
+}

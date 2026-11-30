@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "mielke_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "mielke_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "mielke_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "mielke_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "k",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "mielke_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_mielke_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "mielke_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/mielke_probability_bridge.f90",
+  "source_sha256": "27980cd4e7a6dc8e272e8122e2d619dbe05be33bed475d6fadb3217e259efbbb"
+}

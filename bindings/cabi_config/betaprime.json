@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/betaprime_probability_bridge.f90",
+  "module": "scifort_betaprime_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_betaprime",
+  "header_guard": "SCIFORT_GENERATED_BETAPRIME_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "a": "positive finite first shape parameter",
+    "b": "positive finite second shape parameter",
+    "loc": "lower support endpoint",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "betaprime_pdf": {
+      "vector_symbol": "scifort_betaprime_pdf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_betaprime_pdf_f64"
+    },
+    "betaprime_logpdf": {
+      "vector_symbol": "scifort_betaprime_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_betaprime_logpdf_f64"
+    },
+    "betaprime_cdf": {
+      "vector_symbol": "scifort_betaprime_cdf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_betaprime_cdf_f64"
+    },
+    "betaprime_sf": {
+      "vector_symbol": "scifort_betaprime_sf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_betaprime_sf_f64"
+    },
+    "betaprime_logcdf": {
+      "vector_symbol": "scifort_betaprime_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_betaprime_logcdf_f64"
+    },
+    "betaprime_logsf": {
+      "vector_symbol": "scifort_betaprime_logsf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_betaprime_logsf_f64"
+    },
+    "betaprime_ppf": {
+      "vector_symbol": "scifort_betaprime_ppf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_betaprime_ppf_f64"
+    },
+    "betaprime_isf": {
+      "vector_symbol": "scifort_betaprime_isf_vec_f64",
+      "elementwise_symbol": "scifort_betaprime_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_betaprime_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/betaprime_generated.f90",
+    "header": "include/scifort_generated_betaprime.h",
+    "coverage": "bindings/cabi_config/betaprime_coverage.json"
+  }
+}

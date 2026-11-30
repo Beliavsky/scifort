@@ -3946,3 +3946,65 @@ native numerical edit is the documented generalized half-logistic boundary
 guard. The focused scope covers the changed interfaces and dependent paths;
 the full numerical suite was not rerun. Run it once on the final state before
 merge/release.
+
+## Probability families with multiple shape parameters
+
+Twenty more continuous families expose all eight probability methods through
+C/Python, including F, beta-prime, Burr, Johnson, truncated, generalized gamma,
+kappa, Crystal Ball, Jones-Faddy skew t and double Pareto-lognormal laws.
+All shape arguments are required and broadcast independently with observation,
+location and scale arrays. See the
+[family table, coupled domains and calling contracts](../../docs/multi_shape_probability.md).
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_multi_shape_probability.py -v
+```
+
+Validation of the multiple-shape batch on 2026-11-30: ten new probability tests
+and ten original continuous-binding integration tests passed against checked
+and optimized Windows libraries (20 test methods). New tests cover all 160
+methods of the 20 added families, including shape tuples with two, three and
+four parameters. Complete probability interface coverage is now 120 scalar
+groups: 100 continuous and 20 discrete, with 960 methods in three C forms.
+This coverage count is an interface inventory; unchanged families outside the
+original integration suite were not numerically retested in this batch.
+
+GNU Fortran 17.0.0 20260510 (experimental) compiled the 564-source closure with
+`-O0 -g -fcheck=all -fbacktrace` and `-O3`, respectively. Both profiles used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GCC/G++ 17.0.0 20260510 (experimental) compiled C11/C++17 clients with
+`-Wall -Wextra -Werror`.
+
+```text
+python bindings/python/build_library.py --checked
+python bindings/python/build_library.py
+python -m unittest discover -s bindings/python/tests -p test_multi_shape_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The new native program checked 3,840 native/C values per profile across scalar,
+bulk and elementwise forms. C11/C++17 clients called all 480 symbols per
+profile. Numerical checks cover ordinary SciPy 1.15.3 references, affine and
+related-distribution identities, coupled bounds, signed/zero parameters,
+invalid tuples, support/probability endpoints, NaN/infinity, monotonicity and
+tail quantile round trips. Negative truncated-Pareto exponents use an
+independent closed-form reference. Beta-prime lower density limits and kappa4
+logistic quantiles retain the native behavior documented in the
+[contracts](../../docs/multi_shape_probability.md).
+
+Transport checks cover multidimensional broadcasting of every shape parameter,
+caller-owned outputs, input strides/endian conversion, empty arrays, aliases,
+complex/text rejection, oversized lengths and pointer bulk NULL guards.
+
+All 842 generated artifacts passed the official consistency check. Static
+review retained existing generated class bodies/method specifications and
+header includes, checked one FPM definition per symbol (60 scalars reused,
+420 symbols added), and verified ASCII/Fortran line limits and local links.
+Review of all 20 native modules, including private helpers, found no
+assumed-shape dummies requiring additional constraints. Native numerical
+sources, public signatures, generator/runtime and build scripts are unchanged;
+no new numerical implementation or dependency was added. The focused test
+scope covers the new interfaces and their integration paths. The full
+numerical suite was not rerun; run it once on the final state before
+merge/release.

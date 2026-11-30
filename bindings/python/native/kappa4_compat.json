@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "kappa4_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "kappa4_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "kappa4_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "kappa4_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "h",
+        "k",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "kappa4_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_kappa4_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "kappa4_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/kappa4_probability_bridge.f90",
+  "source_sha256": "84f8025f739d9c364002ac2c975304d0c35384c9f557b2b6dfc8bb4ba00a7164"
+}

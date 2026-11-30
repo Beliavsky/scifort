@@ -1177,3 +1177,9 @@ Native scalar contracts include signed/nonnegative shapes, integer-valued
 counts and unwrapped circular von Mises tails; no generator/runtime change
 is required. A thin Python exponnorm adapter exposes SciPy's `K` spelling.
 See [remaining single-shape contracts](../../docs/remaining_shape_probability.md).
+
+Twenty continuous policies with two to four shape parameters use the same
+scalar, pointer-bulk and explicit-shape elementwise backends. They reuse 60
+scalar symbols and add 420, retaining native parameter order and coupled
+shape validation. No generator/runtime or build-script change is required.
+See [multiple-shape probability contracts](../../docs/multi_shape_probability.md).

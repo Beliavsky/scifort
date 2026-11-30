@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/kappa4_probability_bridge.f90",
+  "module": "scifort_kappa4_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_kappa4",
+  "header_guard": "SCIFORT_GENERATED_KAPPA4_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "h": "finite first kappa shape parameter",
+    "k": "finite second kappa shape parameter",
+    "loc": "location parameter",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "kappa4_pdf": {
+      "vector_symbol": "scifort_kappa4_pdf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_kappa4_pdf_f64"
+    },
+    "kappa4_logpdf": {
+      "vector_symbol": "scifort_kappa4_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kappa4_logpdf_f64"
+    },
+    "kappa4_cdf": {
+      "vector_symbol": "scifort_kappa4_cdf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_kappa4_cdf_f64"
+    },
+    "kappa4_sf": {
+      "vector_symbol": "scifort_kappa4_sf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kappa4_sf_f64"
+    },
+    "kappa4_logcdf": {
+      "vector_symbol": "scifort_kappa4_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kappa4_logcdf_f64"
+    },
+    "kappa4_logsf": {
+      "vector_symbol": "scifort_kappa4_logsf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kappa4_logsf_f64"
+    },
+    "kappa4_ppf": {
+      "vector_symbol": "scifort_kappa4_ppf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_kappa4_ppf_f64"
+    },
+    "kappa4_isf": {
+      "vector_symbol": "scifort_kappa4_isf_vec_f64",
+      "elementwise_symbol": "scifort_kappa4_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kappa4_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/kappa4_generated.f90",
+    "header": "include/scifort_generated_kappa4.h",
+    "coverage": "bindings/cabi_config/kappa4_coverage.json"
+  }
+}

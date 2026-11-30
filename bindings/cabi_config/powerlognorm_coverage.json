@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_powerlognorm_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_cdf_vec_f64",
+        "scifort_powerlognorm_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_isf_f64",
+        "scifort_powerlognorm_isf_vec_f64",
+        "scifort_powerlognorm_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_logcdf_f64",
+        "scifort_powerlognorm_logcdf_vec_f64",
+        "scifort_powerlognorm_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_logpdf_f64",
+        "scifort_powerlognorm_logpdf_vec_f64",
+        "scifort_powerlognorm_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_logsf_f64",
+        "scifort_powerlognorm_logsf_vec_f64",
+        "scifort_powerlognorm_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_powerlognorm_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_pdf_vec_f64",
+        "scifort_powerlognorm_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_powerlognorm_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_ppf_vec_f64",
+        "scifort_powerlognorm_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "c",
+        "s",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "powerlognorm_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_powerlognorm_sf_f64",
+        "scifort_powerlognorm_sf_vec_f64",
+        "scifort_powerlognorm_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/powerlognorm_probability_bridge.f90",
+  "source_sha256": "77832c89f5f0d9a5b773795fc509eb478c17f96213e0c842f6bd4e4953f60829"
+}
