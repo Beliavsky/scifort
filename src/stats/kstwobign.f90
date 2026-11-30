@@ -33,6 +33,8 @@ contains
             z = (x - mu) / sigma
             if (z <= 0.0_dp) then
                 y = 0.0_dp
+            else if (z == positive_infinity(z)) then
+                y = 0.0_dp
             else
                 y = standard_pdf(z) / sigma
             end if

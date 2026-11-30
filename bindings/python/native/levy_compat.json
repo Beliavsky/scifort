@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "levy_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_levy_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "levy_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "levy_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "levy_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "levy_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "levy_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_levy_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "levy_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_levy_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "levy_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/levy_probability_bridge.f90",
+  "source_sha256": "09c8073229fa60f5a9d5c9d316e9ce0bdd7cdfe07658dcc480a9752f988816f0"
+}

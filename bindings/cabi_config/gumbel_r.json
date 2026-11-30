@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/gumbel_r_probability_bridge.f90",
+  "module": "scifort_gumbel_r_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_gumbel_r",
+  "header_guard": "SCIFORT_GENERATED_GUMBEL_R_H",
+  "argument_docs": {
+    "x": "point at which the density is evaluated",
+    "loc": "location parameter; required at this boundary",
+    "scale": "positive scale parameter; required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "gumbel_r_pdf": {
+      "vector_symbol": "scifort_gumbel_r_pdf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_gumbel_r_pdf_f64"
+    },
+    "gumbel_r_logpdf": {
+      "vector_symbol": "scifort_gumbel_r_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gumbel_r_logpdf_f64"
+    },
+    "gumbel_r_cdf": {
+      "vector_symbol": "scifort_gumbel_r_cdf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_gumbel_r_cdf_f64"
+    },
+    "gumbel_r_sf": {
+      "vector_symbol": "scifort_gumbel_r_sf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gumbel_r_sf_f64"
+    },
+    "gumbel_r_logcdf": {
+      "vector_symbol": "scifort_gumbel_r_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gumbel_r_logcdf_f64"
+    },
+    "gumbel_r_logsf": {
+      "vector_symbol": "scifort_gumbel_r_logsf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gumbel_r_logsf_f64"
+    },
+    "gumbel_r_ppf": {
+      "vector_symbol": "scifort_gumbel_r_ppf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_gumbel_r_ppf_f64"
+    },
+    "gumbel_r_isf": {
+      "vector_symbol": "scifort_gumbel_r_isf_vec_f64",
+      "elementwise_symbol": "scifort_gumbel_r_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_gumbel_r_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/gumbel_r_generated.f90",
+    "header": "include/scifort_generated_gumbel_r.h",
+    "coverage": "bindings/cabi_config/gumbel_r_coverage.json"
+  }
+}

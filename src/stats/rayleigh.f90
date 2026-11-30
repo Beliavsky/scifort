@@ -88,8 +88,12 @@ contains
         if (z <= 0.0_dp) then
             y = negative_infinity(x)
         else
-            t = 0.5_dp * z * z
-            y = log(z) - log(sigma) - t
+            if (z == positive_infinity(z)) then
+                y = negative_infinity(x)
+            else
+                t = 0.5_dp * z * z
+                y = log(z) - log(sigma) - t
+            end if
         end if
     end function rayleigh_logpdf
 

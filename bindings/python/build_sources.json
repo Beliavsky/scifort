@@ -29,6 +29,14 @@
     "wishart"
   ],
   "dependencies": {
+    "bindings/python/native/anglit_compat.f90": [
+      "src/c_api/anglit_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/arcsine_compat.f90": [
+      "src/c_api/arcsine_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "bindings/python/native/bernoulli_compat.f90": [
       "src/c_api/bernoulli_probability_bridge.f90",
       "src/kinds.f90"
@@ -61,6 +69,10 @@
       "src/kinds.f90",
       "src/stats/chi2.f90"
     ],
+    "bindings/python/native/cosine_compat.f90": [
+      "src/c_api/cosine_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "bindings/python/native/dlaplace_compat.f90": [
       "src/c_api/dlaplace_probability_bridge.f90",
       "src/kinds.f90"
@@ -77,13 +89,57 @@
       "src/c_api/geometric_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "bindings/python/native/gibrat_compat.f90": [
+      "src/c_api/gibrat_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/gumbel_l_compat.f90": [
+      "src/c_api/gumbel_l_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/gumbel_r_compat.f90": [
+      "src/c_api/gumbel_r_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/halfcauchy_compat.f90": [
+      "src/c_api/halfcauchy_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/halflogistic_compat.f90": [
+      "src/c_api/halflogistic_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/halfnorm_compat.f90": [
+      "src/c_api/halfnorm_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "bindings/python/native/hypergeom_compat.f90": [
       "src/c_api/hypergeom_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/hypsecant_compat.f90": [
+      "src/c_api/hypsecant_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/kstwobign_compat.f90": [
+      "src/c_api/kstwobign_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/landau_compat.f90": [
+      "src/c_api/landau_probability_bridge.f90",
       "src/kinds.f90"
     ],
     "bindings/python/native/laplace_compat.f90": [
       "src/kinds.f90",
       "src/stats/laplace.f90"
+    ],
+    "bindings/python/native/levy_compat.f90": [
+      "src/c_api/levy_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/levy_l_compat.f90": [
+      "src/c_api/levy_l_probability_bridge.f90",
+      "src/kinds.f90"
     ],
     "bindings/python/native/logistic_compat.f90": [
       "src/kinds.f90",
@@ -95,6 +151,14 @@
     ],
     "bindings/python/native/logser_compat.f90": [
       "src/c_api/logser_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/maxwell_compat.f90": [
+      "src/c_api/maxwell_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/moyal_compat.f90": [
+      "src/c_api/moyal_probability_bridge.f90",
       "src/kinds.f90"
     ],
     "bindings/python/native/nchypergeom_fisher_compat.f90": [
@@ -129,6 +193,14 @@
       "src/c_api/randint_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "bindings/python/native/rayleigh_compat.f90": [
+      "src/c_api/rayleigh_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/semicircular_compat.f90": [
+      "src/c_api/semicircular_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "bindings/python/native/skellam_compat.f90": [
       "src/c_api/skellam_probability_bridge.f90",
       "src/kinds.f90"
@@ -136,6 +208,14 @@
     "bindings/python/native/t_compat.f90": [
       "src/kinds.f90",
       "src/stats/student_t.f90"
+    ],
+    "bindings/python/native/uniform_compat.f90": [
+      "src/c_api/uniform_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "bindings/python/native/wald_compat.f90": [
+      "src/c_api/wald_probability_bridge.f90",
+      "src/kinds.f90"
     ],
     "bindings/python/native/weibull_compat.f90": [
       "src/kinds.f90",
@@ -152,6 +232,14 @@
     "bindings/python/native/zipfian_compat.f90": [
       "src/c_api/zipfian_probability_bridge.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/anglit_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/anglit.f90"
+    ],
+    "src/c_api/arcsine_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/arcsine.f90"
     ],
     "src/c_api/bernoulli_probability_bridge.f90": [
       "src/kinds.f90",
@@ -182,6 +270,10 @@
       "src/kinds.f90",
       "src/likelihood.f90"
     ],
+    "src/c_api/cosine_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/cosine.f90"
+    ],
     "src/c_api/discrete_likelihood_bridge.f90": [
       "src/kinds.f90",
       "src/likelihood.f90"
@@ -206,6 +298,14 @@
       "src/math.f90",
       "src/random.f90",
       "src/stats/gaussian_kde.f90"
+    ],
+    "src/c_api/generated/anglit_generated.f90": [
+      "src/c_api/anglit_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/arcsine_generated.f90": [
+      "src/c_api/arcsine_probability_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/bernoulli_generated.f90": [
       "src/c_api/bernoulli_probability_bridge.f90",
@@ -245,6 +345,10 @@
     ],
     "src/c_api/generated/continuous_likelihood_generated.f90": [
       "src/c_api/continuous_likelihood_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/cosine_generated.f90": [
+      "src/c_api/cosine_probability_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/dirichlet_generated.f90": [
@@ -291,8 +395,36 @@
       "src/c_api/geometric_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/gibrat_generated.f90": [
+      "src/c_api/gibrat_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/gumbel_l_generated.f90": [
+      "src/c_api/gumbel_l_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/gumbel_r_generated.f90": [
+      "src/c_api/gumbel_r_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/halfcauchy_generated.f90": [
+      "src/c_api/halfcauchy_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/halflogistic_generated.f90": [
+      "src/c_api/halflogistic_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/halfnorm_generated.f90": [
+      "src/c_api/halfnorm_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/hypergeom_generated.f90": [
       "src/c_api/hypergeom_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/hypsecant_generated.f90": [
+      "src/c_api/hypsecant_probability_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/invwishart_generated.f90": [
@@ -301,9 +433,25 @@
       "src/random.f90",
       "src/stats/invwishart.f90"
     ],
+    "src/c_api/generated/kstwobign_generated.f90": [
+      "src/c_api/kstwobign_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/landau_generated.f90": [
+      "src/c_api/landau_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/laplace_generated.f90": [
       "src/kinds.f90",
       "src/stats/laplace.f90"
+    ],
+    "src/c_api/generated/levy_generated.f90": [
+      "src/c_api/levy_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/levy_l_generated.f90": [
+      "src/c_api/levy_l_probability_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/linalg_generated.f90": [
       "src/kinds.f90",
@@ -340,6 +488,14 @@
       "src/kinds.f90",
       "src/random.f90",
       "src/stats/matrix_t.f90"
+    ],
+    "src/c_api/generated/maxwell_generated.f90": [
+      "src/c_api/maxwell_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/moyal_generated.f90": [
+      "src/c_api/moyal_probability_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/multinomial_generated.f90": [
       "src/c_api/rng_bridge.f90",
@@ -425,11 +581,19 @@
       "src/random.f90",
       "src/stats/random_table.f90"
     ],
+    "src/c_api/generated/rayleigh_generated.f90": [
+      "src/c_api/rayleigh_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/sampling_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/c_api/sampling_bridge.f90",
       "src/kinds.f90",
       "src/random.f90"
+    ],
+    "src/c_api/generated/semicircular_generated.f90": [
+      "src/c_api/semicircular_probability_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/skellam_generated.f90": [
       "src/c_api/skellam_probability_bridge.f90",
@@ -451,6 +615,10 @@
       "src/random.f90",
       "src/stats/uniform_direction.f90"
     ],
+    "src/c_api/generated/uniform_generated.f90": [
+      "src/c_api/uniform_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/unitary_group_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
@@ -462,6 +630,10 @@
       "src/kinds.f90",
       "src/random.f90",
       "src/stats/vonmises_fisher.f90"
+    ],
+    "src/c_api/generated/wald_generated.f90": [
+      "src/c_api/wald_probability_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/weibull_generated.f90": [
       "src/kinds.f90",
@@ -489,9 +661,53 @@
       "src/kinds.f90",
       "src/stats/geometric.f90"
     ],
+    "src/c_api/gibrat_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/gibrat.f90"
+    ],
+    "src/c_api/gumbel_l_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/gumbel_l.f90"
+    ],
+    "src/c_api/gumbel_r_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/gumbel_r.f90"
+    ],
+    "src/c_api/halfcauchy_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/halfcauchy.f90"
+    ],
+    "src/c_api/halflogistic_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/halflogistic.f90"
+    ],
+    "src/c_api/halfnorm_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/halfnorm.f90"
+    ],
     "src/c_api/hypergeom_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/hypergeom.f90"
+    ],
+    "src/c_api/hypsecant_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/hypsecant.f90"
+    ],
+    "src/c_api/kstwobign_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/kstwobign.f90"
+    ],
+    "src/c_api/landau_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/landau.f90"
+    ],
+    "src/c_api/levy_l_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/levy_l.f90"
+    ],
+    "src/c_api/levy_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/levy.f90"
     ],
     "src/c_api/logrank_bridge.f90": [
       "src/empirical_distribution.f90",
@@ -501,6 +717,14 @@
     "src/c_api/logser_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/logser.f90"
+    ],
+    "src/c_api/maxwell_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/maxwell.f90"
+    ],
+    "src/c_api/moyal_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/moyal.f90"
     ],
     "src/c_api/nchypergeom_fisher_probability_bridge.f90": [
       "src/kinds.f90",
@@ -530,6 +754,10 @@
       "src/kinds.f90",
       "src/stats/randint.f90"
     ],
+    "src/c_api/rayleigh_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/rayleigh.f90"
+    ],
     "src/c_api/rng_bridge.f90": [
       "src/random.f90"
     ],
@@ -538,9 +766,21 @@
       "src/random.f90",
       "src/random_variates.f90"
     ],
+    "src/c_api/semicircular_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/semicircular.f90"
+    ],
     "src/c_api/skellam_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/skellam.f90"
+    ],
+    "src/c_api/uniform_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/uniform.f90"
+    ],
+    "src/c_api/wald_probability_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/wald.f90"
     ],
     "src/c_api/yulesimon_probability_bridge.f90": [
       "src/kinds.f90",
@@ -1761,6 +2001,8 @@
     ]
   },
   "families": [
+    "anglit",
+    "arcsine",
     "bernoulli",
     "beta",
     "betabinom",
@@ -1769,15 +2011,29 @@
     "boltzmann",
     "cauchy",
     "chi2",
+    "cosine",
     "dlaplace",
     "exponential",
     "gamma",
     "geometric",
+    "gibrat",
+    "gumbel_l",
+    "gumbel_r",
+    "halfcauchy",
+    "halflogistic",
+    "halfnorm",
     "hypergeom",
+    "hypsecant",
+    "kstwobign",
+    "landau",
     "laplace",
+    "levy",
+    "levy_l",
     "logistic",
     "lognormal",
     "logser",
+    "maxwell",
+    "moyal",
     "nchypergeom_fisher",
     "nchypergeom_wallenius",
     "negative_binomial",
@@ -1786,14 +2042,20 @@
     "planck",
     "poisson",
     "randint",
+    "rayleigh",
+    "semicircular",
     "skellam",
     "t",
+    "uniform",
+    "wald",
     "weibull",
     "yulesimon",
     "zipf",
     "zipfian"
   ],
   "modules": {
+    "cg_python_anglit_compat": "bindings/python/native/anglit_compat.f90",
+    "cg_python_arcsine_compat": "bindings/python/native/arcsine_compat.f90",
     "cg_python_bernoulli_compat": "bindings/python/native/bernoulli_compat.f90",
     "cg_python_beta_compat": "bindings/python/native/beta_compat.f90",
     "cg_python_betabinom_compat": "bindings/python/native/betabinom_compat.f90",
@@ -1802,15 +2064,29 @@
     "cg_python_boltzmann_compat": "bindings/python/native/boltzmann_compat.f90",
     "cg_python_cauchy_compat": "bindings/python/native/cauchy_compat.f90",
     "cg_python_chi2_compat": "bindings/python/native/chi2_compat.f90",
+    "cg_python_cosine_compat": "bindings/python/native/cosine_compat.f90",
     "cg_python_dlaplace_compat": "bindings/python/native/dlaplace_compat.f90",
     "cg_python_exponential_compat": "bindings/python/native/exponential_compat.f90",
     "cg_python_gamma_compat": "bindings/python/native/gamma_compat.f90",
     "cg_python_geometric_compat": "bindings/python/native/geometric_compat.f90",
+    "cg_python_gibrat_compat": "bindings/python/native/gibrat_compat.f90",
+    "cg_python_gumbel_l_compat": "bindings/python/native/gumbel_l_compat.f90",
+    "cg_python_gumbel_r_compat": "bindings/python/native/gumbel_r_compat.f90",
+    "cg_python_halfcauchy_compat": "bindings/python/native/halfcauchy_compat.f90",
+    "cg_python_halflogistic_compat": "bindings/python/native/halflogistic_compat.f90",
+    "cg_python_halfnorm_compat": "bindings/python/native/halfnorm_compat.f90",
     "cg_python_hypergeom_compat": "bindings/python/native/hypergeom_compat.f90",
+    "cg_python_hypsecant_compat": "bindings/python/native/hypsecant_compat.f90",
+    "cg_python_kstwobign_compat": "bindings/python/native/kstwobign_compat.f90",
+    "cg_python_landau_compat": "bindings/python/native/landau_compat.f90",
     "cg_python_laplace_compat": "bindings/python/native/laplace_compat.f90",
+    "cg_python_levy_compat": "bindings/python/native/levy_compat.f90",
+    "cg_python_levy_l_compat": "bindings/python/native/levy_l_compat.f90",
     "cg_python_logistic_compat": "bindings/python/native/logistic_compat.f90",
     "cg_python_lognormal_compat": "bindings/python/native/lognormal_compat.f90",
     "cg_python_logser_compat": "bindings/python/native/logser_compat.f90",
+    "cg_python_maxwell_compat": "bindings/python/native/maxwell_compat.f90",
+    "cg_python_moyal_compat": "bindings/python/native/moyal_compat.f90",
     "cg_python_nchypergeom_fisher_compat": "bindings/python/native/nchypergeom_fisher_compat.f90",
     "cg_python_nchypergeom_wallenius_compat": "bindings/python/native/nchypergeom_wallenius_compat.f90",
     "cg_python_negative_binomial_compat": "bindings/python/native/negative_binomial_compat.f90",
@@ -1819,15 +2095,21 @@
     "cg_python_planck_compat": "bindings/python/native/planck_compat.f90",
     "cg_python_poisson_compat": "bindings/python/native/poisson_compat.f90",
     "cg_python_randint_compat": "bindings/python/native/randint_compat.f90",
+    "cg_python_rayleigh_compat": "bindings/python/native/rayleigh_compat.f90",
+    "cg_python_semicircular_compat": "bindings/python/native/semicircular_compat.f90",
     "cg_python_skellam_compat": "bindings/python/native/skellam_compat.f90",
     "cg_python_t_compat": "bindings/python/native/t_compat.f90",
+    "cg_python_uniform_compat": "bindings/python/native/uniform_compat.f90",
+    "cg_python_wald_compat": "bindings/python/native/wald_compat.f90",
     "cg_python_weibull_compat": "bindings/python/native/weibull_compat.f90",
     "cg_python_yulesimon_compat": "bindings/python/native/yulesimon_compat.f90",
     "cg_python_zipf_compat": "bindings/python/native/zipf_compat.f90",
     "cg_python_zipfian_compat": "bindings/python/native/zipfian_compat.f90",
     "scifort_alpha": "src/stats/alpha.f90",
     "scifort_anglit": "src/stats/anglit.f90",
+    "scifort_anglit_probability_bridge": "src/c_api/anglit_probability_bridge.f90",
     "scifort_arcsine": "src/stats/arcsine.f90",
+    "scifort_arcsine_probability_bridge": "src/c_api/arcsine_probability_bridge.f90",
     "scifort_argus": "src/stats/argus.f90",
     "scifort_bernoulli": "src/stats/bernoulli.f90",
     "scifort_bernoulli_probability_bridge": "src/c_api/bernoulli_probability_bridge.f90",
@@ -1846,6 +2128,8 @@
     "scifort_bradford": "src/stats/bradford.f90",
     "scifort_burr": "src/stats/burr.f90",
     "scifort_burr12": "src/stats/burr12.f90",
+    "scifort_c_api_generated_anglit": "src/c_api/generated/anglit_generated.f90",
+    "scifort_c_api_generated_arcsine": "src/c_api/generated/arcsine_generated.f90",
     "scifort_c_api_generated_bernoulli": "src/c_api/generated/bernoulli_generated.f90",
     "scifort_c_api_generated_beta": "src/c_api/generated/beta_generated.f90",
     "scifort_c_api_generated_betabinom": "src/c_api/generated/betabinom_generated.f90",
@@ -1856,6 +2140,7 @@
     "scifort_c_api_generated_censored": "src/c_api/generated/censored_generated.f90",
     "scifort_c_api_generated_chi2": "src/c_api/generated/chi2_generated.f90",
     "scifort_c_api_generated_continuous_likelihood": "src/c_api/generated/continuous_likelihood_generated.f90",
+    "scifort_c_api_generated_cosine": "src/c_api/generated/cosine_generated.f90",
     "scifort_c_api_generated_dirichlet": "src/c_api/generated/dirichlet_generated.f90",
     "scifort_c_api_generated_dirichlet_multinomial": "src/c_api/generated/dirichlet_multinomial_generated.f90",
     "scifort_c_api_generated_discrete_likelihood": "src/c_api/generated/discrete_likelihood_generated.f90",
@@ -1866,9 +2151,20 @@
     "scifort_c_api_generated_gamma": "src/c_api/generated/gamma_generated.f90",
     "scifort_c_api_generated_gaussian_kde": "src/c_api/generated/gaussian_kde_generated.f90",
     "scifort_c_api_generated_geometric": "src/c_api/generated/geometric_generated.f90",
+    "scifort_c_api_generated_gibrat": "src/c_api/generated/gibrat_generated.f90",
+    "scifort_c_api_generated_gumbel_l": "src/c_api/generated/gumbel_l_generated.f90",
+    "scifort_c_api_generated_gumbel_r": "src/c_api/generated/gumbel_r_generated.f90",
+    "scifort_c_api_generated_halfcauchy": "src/c_api/generated/halfcauchy_generated.f90",
+    "scifort_c_api_generated_halflogistic": "src/c_api/generated/halflogistic_generated.f90",
+    "scifort_c_api_generated_halfnorm": "src/c_api/generated/halfnorm_generated.f90",
     "scifort_c_api_generated_hypergeom": "src/c_api/generated/hypergeom_generated.f90",
+    "scifort_c_api_generated_hypsecant": "src/c_api/generated/hypsecant_generated.f90",
     "scifort_c_api_generated_invwishart": "src/c_api/generated/invwishart_generated.f90",
+    "scifort_c_api_generated_kstwobign": "src/c_api/generated/kstwobign_generated.f90",
+    "scifort_c_api_generated_landau": "src/c_api/generated/landau_generated.f90",
     "scifort_c_api_generated_laplace": "src/c_api/generated/laplace_generated.f90",
+    "scifort_c_api_generated_levy": "src/c_api/generated/levy_generated.f90",
+    "scifort_c_api_generated_levy_l": "src/c_api/generated/levy_l_generated.f90",
     "scifort_c_api_generated_linalg": "src/c_api/generated/linalg_generated.f90",
     "scifort_c_api_generated_logistic": "src/c_api/generated/logistic_generated.f90",
     "scifort_c_api_generated_lognormal": "src/c_api/generated/lognormal_generated.f90",
@@ -1877,6 +2173,8 @@
     "scifort_c_api_generated_matrix_helpers": "src/c_api/generated/matrix_helpers_generated.f90",
     "scifort_c_api_generated_matrix_normal": "src/c_api/generated/matrix_normal_generated.f90",
     "scifort_c_api_generated_matrix_t": "src/c_api/generated/matrix_t_generated.f90",
+    "scifort_c_api_generated_maxwell": "src/c_api/generated/maxwell_generated.f90",
+    "scifort_c_api_generated_moyal": "src/c_api/generated/moyal_generated.f90",
     "scifort_c_api_generated_multinomial": "src/c_api/generated/multinomial_generated.f90",
     "scifort_c_api_generated_multivariate_hypergeom": "src/c_api/generated/multivariate_hypergeom_generated.f90",
     "scifort_c_api_generated_multivariate_normal": "src/c_api/generated/multivariate_normal_generated.f90",
@@ -1894,13 +2192,17 @@
     "scifort_c_api_generated_randint": "src/c_api/generated/randint_generated.f90",
     "scifort_c_api_generated_random_correlation": "src/c_api/generated/random_correlation_generated.f90",
     "scifort_c_api_generated_random_table": "src/c_api/generated/random_table_generated.f90",
+    "scifort_c_api_generated_rayleigh": "src/c_api/generated/rayleigh_generated.f90",
     "scifort_c_api_generated_sampling": "src/c_api/generated/sampling_generated.f90",
+    "scifort_c_api_generated_semicircular": "src/c_api/generated/semicircular_generated.f90",
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
     "scifort_c_api_generated_special_ortho_group": "src/c_api/generated/special_ortho_group_generated.f90",
     "scifort_c_api_generated_student_t": "src/c_api/generated/student_t_generated.f90",
+    "scifort_c_api_generated_uniform": "src/c_api/generated/uniform_generated.f90",
     "scifort_c_api_generated_uniform_direction": "src/c_api/generated/uniform_direction_generated.f90",
     "scifort_c_api_generated_unitary_group": "src/c_api/generated/unitary_group_generated.f90",
     "scifort_c_api_generated_vonmises_fisher": "src/c_api/generated/vonmises_fisher_generated.f90",
+    "scifort_c_api_generated_wald": "src/c_api/generated/wald_generated.f90",
     "scifort_c_api_generated_weibull": "src/c_api/generated/weibull_generated.f90",
     "scifort_c_api_generated_wishart": "src/c_api/generated/wishart_generated.f90",
     "scifort_c_api_generated_yulesimon": "src/c_api/generated/yulesimon_generated.f90",
@@ -1916,6 +2218,7 @@
     "scifort_constants": "src/constants.f90",
     "scifort_continuous_likelihood_bridge": "src/c_api/continuous_likelihood_bridge.f90",
     "scifort_cosine": "src/stats/cosine.f90",
+    "scifort_cosine_probability_bridge": "src/c_api/cosine_probability_bridge.f90",
     "scifort_crystalball": "src/stats/crystalball.f90",
     "scifort_dgamma": "src/stats/dgamma.f90",
     "scifort_digamma": "src/special/digamma.f90",
@@ -1959,16 +2262,23 @@
     "scifort_geometric": "src/stats/geometric.f90",
     "scifort_geometric_probability_bridge": "src/c_api/geometric_probability_bridge.f90",
     "scifort_gibrat": "src/stats/gibrat.f90",
+    "scifort_gibrat_probability_bridge": "src/c_api/gibrat_probability_bridge.f90",
     "scifort_gompertz": "src/stats/gompertz.f90",
     "scifort_gumbel_l": "src/stats/gumbel_l.f90",
+    "scifort_gumbel_l_probability_bridge": "src/c_api/gumbel_l_probability_bridge.f90",
     "scifort_gumbel_r": "src/stats/gumbel_r.f90",
+    "scifort_gumbel_r_probability_bridge": "src/c_api/gumbel_r_probability_bridge.f90",
     "scifort_halfcauchy": "src/stats/halfcauchy.f90",
+    "scifort_halfcauchy_probability_bridge": "src/c_api/halfcauchy_probability_bridge.f90",
     "scifort_halfgennorm": "src/stats/halfgennorm.f90",
     "scifort_halflogistic": "src/stats/halflogistic.f90",
+    "scifort_halflogistic_probability_bridge": "src/c_api/halflogistic_probability_bridge.f90",
     "scifort_halfnorm": "src/stats/halfnorm.f90",
+    "scifort_halfnorm_probability_bridge": "src/c_api/halfnorm_probability_bridge.f90",
     "scifort_hypergeom": "src/stats/hypergeom.f90",
     "scifort_hypergeom_probability_bridge": "src/c_api/hypergeom_probability_bridge.f90",
     "scifort_hypsecant": "src/stats/hypsecant.f90",
+    "scifort_hypsecant_probability_bridge": "src/c_api/hypsecant_probability_bridge.f90",
     "scifort_incomplete_beta": "src/special/incomplete_beta.f90",
     "scifort_incomplete_gamma": "src/special/incomplete_gamma.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
@@ -1985,11 +2295,15 @@
     "scifort_ksone": "src/stats/ksone.f90",
     "scifort_kstwo": "src/stats/kstwo.f90",
     "scifort_kstwobign": "src/stats/kstwobign.f90",
+    "scifort_kstwobign_probability_bridge": "src/c_api/kstwobign_probability_bridge.f90",
     "scifort_landau": "src/stats/landau.f90",
+    "scifort_landau_probability_bridge": "src/c_api/landau_probability_bridge.f90",
     "scifort_laplace": "src/stats/laplace.f90",
     "scifort_laplace_asymmetric": "src/stats/laplace_asymmetric.f90",
     "scifort_levy": "src/stats/levy.f90",
     "scifort_levy_l": "src/stats/levy_l.f90",
+    "scifort_levy_l_probability_bridge": "src/c_api/levy_l_probability_bridge.f90",
+    "scifort_levy_probability_bridge": "src/c_api/levy_probability_bridge.f90",
     "scifort_levy_stable": "src/stats/levy_stable.f90",
     "scifort_likelihood": "src/likelihood.f90",
     "scifort_linalg": "src/linalg.f90",
@@ -2008,8 +2322,10 @@
     "scifort_matrix_normal": "src/stats/matrix_normal.f90",
     "scifort_matrix_t": "src/stats/matrix_t.f90",
     "scifort_maxwell": "src/stats/maxwell.f90",
+    "scifort_maxwell_probability_bridge": "src/c_api/maxwell_probability_bridge.f90",
     "scifort_mielke": "src/stats/mielke.f90",
     "scifort_moyal": "src/stats/moyal.f90",
+    "scifort_moyal_probability_bridge": "src/c_api/moyal_probability_bridge.f90",
     "scifort_multinomial": "src/stats/multinomial.f90",
     "scifort_multivariate_hypergeom": "src/stats/multivariate_hypergeom.f90",
     "scifort_multivariate_integration": "src/stats/multivariate_integration.f90",
@@ -2051,6 +2367,7 @@
     "scifort_random_table": "src/stats/random_table.f90",
     "scifort_random_variates": "src/random_variates.f90",
     "scifort_rayleigh": "src/stats/rayleigh.f90",
+    "scifort_rayleigh_probability_bridge": "src/c_api/rayleigh_probability_bridge.f90",
     "scifort_rdist": "src/stats/rdist.f90",
     "scifort_recipinvgauss": "src/stats/recipinvgauss.f90",
     "scifort_rel_breitwigner": "src/stats/rel_breitwigner.f90",
@@ -2058,6 +2375,7 @@
     "scifort_rng_c_bridge": "src/c_api/rng_bridge.f90",
     "scifort_sampling_bridge": "src/c_api/sampling_bridge.f90",
     "scifort_semicircular": "src/stats/semicircular.f90",
+    "scifort_semicircular_probability_bridge": "src/c_api/semicircular_probability_bridge.f90",
     "scifort_skellam": "src/stats/skellam.f90",
     "scifort_skellam_probability_bridge": "src/c_api/skellam_probability_bridge.f90",
     "scifort_skewcauchy": "src/stats/skewcauchy.f90",
@@ -2075,11 +2393,13 @@
     "scifort_tukeylambda": "src/stats/tukeylambda.f90",
     "scifort_uniform": "src/stats/uniform.f90",
     "scifort_uniform_direction": "src/stats/uniform_direction.f90",
+    "scifort_uniform_probability_bridge": "src/c_api/uniform_probability_bridge.f90",
     "scifort_unitary_group": "src/stats/unitary_group.f90",
     "scifort_vonmises": "src/stats/vonmises.f90",
     "scifort_vonmises_fisher": "src/stats/vonmises_fisher.f90",
     "scifort_vonmises_line": "src/stats/vonmises_line.f90",
     "scifort_wald": "src/stats/wald.f90",
+    "scifort_wald_probability_bridge": "src/c_api/wald_probability_bridge.f90",
     "scifort_weibull": "src/stats/weibull.f90",
     "scifort_weibull_max": "src/stats/weibull_max.f90",
     "scifort_wishart": "src/stats/wishart.f90",
@@ -2095,6 +2415,8 @@
   "pipeline_config": "bindings/cabi_config/pipeline.json",
   "schema_version": 1,
   "source_sha256": {
+    "bindings/python/native/anglit_compat.f90": "66582ba4135bb5b7f439180ca69d624a5ec871c2adbe3cb44ed05570f2b9c968",
+    "bindings/python/native/arcsine_compat.f90": "7e9ddf39fb1312534db519f6539bb305004852f0114092c60709a7a184e527b4",
     "bindings/python/native/bernoulli_compat.f90": "a70b4cf64ab7d7bb2b7d0af4bd6fd2fe19becb6c38dd9d837cac61198aa4c687",
     "bindings/python/native/beta_compat.f90": "806af92cd28cfee91909d75f0486c6ba8543114de3b0d461f61e2cccf1459265",
     "bindings/python/native/betabinom_compat.f90": "57d0eab4b036606a9b6732759eced2648f63f71c08e37245a8b70c25707064cb",
@@ -2103,15 +2425,29 @@
     "bindings/python/native/boltzmann_compat.f90": "05cc67cb058fd6b82905b5a5ff1775d5f19fd08708e3c03314f0cec2076f10e9",
     "bindings/python/native/cauchy_compat.f90": "68304f09f10cfe106fbe5ab0e745dbb53ba68fa9702b50b382a6b60c2b9487b9",
     "bindings/python/native/chi2_compat.f90": "476a5b27df3e1c22a0fa4c3f6ef7c657d004cb5b343173a13d07641fd2ef76f8",
+    "bindings/python/native/cosine_compat.f90": "5651bb581fad477af865f935afd62a8a6baa606b6929e3e03c2f246db62092ce",
     "bindings/python/native/dlaplace_compat.f90": "3239baabb9fc720f0e37829b0d5013fbbda1e362f1e69b920cdb63d44238f9a6",
     "bindings/python/native/exponential_compat.f90": "4fd79589de125c43d0dcf5ec5f9fadfa4ae51382c6667e9938fde876e5e7fd31",
     "bindings/python/native/gamma_compat.f90": "39c615f9ecb4a2c708287643ada75b14c5b51f3ff28a5361e88ba247cb31d93a",
     "bindings/python/native/geometric_compat.f90": "f5296ed53c99b92b279b6034d316b283b9140fed5da3de17be2711f41a7a6d22",
+    "bindings/python/native/gibrat_compat.f90": "a8e2a52ce5073e4d63e7c6e3d3372bd771059662775344b090eff35698059391",
+    "bindings/python/native/gumbel_l_compat.f90": "a80fdf51d90dca694c8bd8b5a795d8fefa613242429d00ca1e2c8eff84c1553c",
+    "bindings/python/native/gumbel_r_compat.f90": "9d45e575e772fe13aca70411cf7e11323829a89080600971ab6f48c58adfcb50",
+    "bindings/python/native/halfcauchy_compat.f90": "b5480eeb97f530681ffa621cf997da4d0dee7e2d30057df236c83f58c6b5f1af",
+    "bindings/python/native/halflogistic_compat.f90": "11850f209ab4050e4833332e4213c1c358354f7ea65a089d05dbd2f80a0b7307",
+    "bindings/python/native/halfnorm_compat.f90": "831676885130ada8a9f3344ac7412865759065eee50f0ad7f81e93ab6baeb198",
     "bindings/python/native/hypergeom_compat.f90": "8aefd19b39c89a1ed56728daf8d1a78fb07fdf0be8bb3da56fabb3c64b23e46e",
+    "bindings/python/native/hypsecant_compat.f90": "e331fa2491e1ab91b5e708e39e445ff66c90a772d0153124afba6e6dce02b735",
+    "bindings/python/native/kstwobign_compat.f90": "c738b6899651b25909a437229c41962df5270a088ce40509edc6ba149b69472f",
+    "bindings/python/native/landau_compat.f90": "9a48489252b35fd16b4195b1e6b829a2cc449b2af40c9832cf6f340e97e12ba4",
     "bindings/python/native/laplace_compat.f90": "d72dfccac182c37d1d30dabaa008fd25636125f56a2abed73b112bfc4957c0ac",
+    "bindings/python/native/levy_compat.f90": "7d830338b847b1444ad6d1f3d65295246686d2bdcee3291cd77def3cbcf8c6db",
+    "bindings/python/native/levy_l_compat.f90": "dbe44438a4e94a462b312696ca9c452ddea7b9d09bcd2d5219c466f22cdcebb7",
     "bindings/python/native/logistic_compat.f90": "7174f642e7852a91ca243608f73eecd8e8ab4519108253c8971848f632a3b267",
     "bindings/python/native/lognormal_compat.f90": "5b61770ab2e5a1bf769279bd1483b871c5c9bd8020c2aaa59177984884fb8414",
     "bindings/python/native/logser_compat.f90": "a6fa11e93ba2d54f4038f34b61de9b2600cd8ae0e222bcd9d0ed954de1ec77f7",
+    "bindings/python/native/maxwell_compat.f90": "2031a239b863ad4a1cc1cf350f5340644852f20744d7c8fbbe6a4741d5b838af",
+    "bindings/python/native/moyal_compat.f90": "cc10835526e6d3d7cd825411d3cf7895aca4f82757142b56862ff0834235001a",
     "bindings/python/native/nchypergeom_fisher_compat.f90": "0192d0c902a4b08f49fcb99b0185bc53aec12f3f970a3fa09eb645d03d690039",
     "bindings/python/native/nchypergeom_wallenius_compat.f90": "bac569c7739cf3fb3d5a813189dfea4419adff7064434358578c3f06c193c95f",
     "bindings/python/native/negative_binomial_compat.f90": "59f19d3763cdae67bf4b2b59687765ac72ed06e47b2efe018903d1d829801002",
@@ -2120,12 +2456,18 @@
     "bindings/python/native/planck_compat.f90": "e677d3756a4014edca96c31b923d984f251db07b410460831024cff05dc06071",
     "bindings/python/native/poisson_compat.f90": "a5d402189750a8a18cae36e6d3721531ab48b315565370e629c227a3e2f503bc",
     "bindings/python/native/randint_compat.f90": "0a01134c2270a851c7026278cc8cf537ee559286938d60406d81f8cecb956113",
+    "bindings/python/native/rayleigh_compat.f90": "9a2a72ca411dc705102507df4bb5628e8a4bf2417abcafe4778ea193acac3f08",
+    "bindings/python/native/semicircular_compat.f90": "a384b41095570c8ad03c69bb92801b56f4f3017f3f87001760c4afd675b022f5",
     "bindings/python/native/skellam_compat.f90": "566052da9618dedf0b68488c1f488a01020ee80d6f5215bf67dbb8b876ba17a5",
     "bindings/python/native/t_compat.f90": "0a2dee93cedfe8931f329b26aec2da734b025c910eed2289499dc583cd053bde",
+    "bindings/python/native/uniform_compat.f90": "2be9a974bef57e369df370fbf93ea2bda0a019e0e0203f4db06e59d31e1d2b6a",
+    "bindings/python/native/wald_compat.f90": "f2b12f63fbf0ace8562adbf951b711d5a8773248a8f377a6e8cac54906418ce6",
     "bindings/python/native/weibull_compat.f90": "5566c9bb3eccfae4f8479959d59365a080731701d1988724a1a972c658b29819",
     "bindings/python/native/yulesimon_compat.f90": "7b061591cf5fd0669ce276d20ec6192a82cc8e3624b840d4b59eb0571c08215d",
     "bindings/python/native/zipf_compat.f90": "0f451348f5aad4f393002fdaeb3d59718a9a03de8a1233656c24a749c0bbe7ea",
     "bindings/python/native/zipfian_compat.f90": "5b8a32bbc2035817257e56c7cdc821af850bc7bb75b35842f66107511229f7b4",
+    "src/c_api/anglit_probability_bridge.f90": "e606ebe699e7d94c1de2b4f8b10537928cc8fc7bf62cb85884fbea91de1f1a92",
+    "src/c_api/arcsine_probability_bridge.f90": "f8fac5a4b866bdfa86955cc5062d73022a89ae04ddd4145b6d9c736f2e29a4f8",
     "src/c_api/bernoulli_probability_bridge.f90": "10631c88593de69740d149f49df603c2978f9453f7eac231087752a3d0fe0667",
     "src/c_api/betabinom_probability_bridge.f90": "67f609611a62a071941e3164e7b0c9beeade421dfad4ed47dad637714d31d210",
     "src/c_api/betanbinom_probability_bridge.f90": "b050f8d7e3dea130132eebe42490ac86ef02bd285062c493151eadc2867c0ad9",
@@ -2133,11 +2475,14 @@
     "src/c_api/boltzmann_probability_bridge.f90": "c8fd592772b556d618d1bcedd80e8b58b38794f9b72de9a741591cc2102cad32",
     "src/c_api/censored_bridge.f90": "ee6ed42e5d7f0124a2732ff399f6098cb7eaca52adb6dabf375e4b6d6c8baf73",
     "src/c_api/continuous_likelihood_bridge.f90": "0dbc7e8100bf113d8e286ba830831d0ed4ca474b78f8e707ffa4aafef8f680f0",
+    "src/c_api/cosine_probability_bridge.f90": "7c6a1e8ae772727c22ba57a105228b3e2de5f3fcc66ecd2bb316403ba7d4bef3",
     "src/c_api/discrete_likelihood_bridge.f90": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded",
     "src/c_api/dlaplace_probability_bridge.f90": "ca3e01474912a41d9f9402be887c7b83bc0eec6f00a76d63a1ba6f66738daa55",
     "src/c_api/ecdf_bridge.f90": "c25caf091f0ecc365243aa873a84d9f49756b557852941ad6c93f9a76b52e776",
     "src/c_api/fit_bridge.f90": "6fe19016dd60cc062f49312c69bb3085f67c48c68cc97a1746619680567ea4f4",
     "src/c_api/gaussian_kde_bridge.f90": "f1649edbafd3f5b327210d46a371c0f6c7e329348dfb0080fc78983fc8edda5e",
+    "src/c_api/generated/anglit_generated.f90": "710078545dff34cfc172f0bb83ddec83527c1a2f475bbaddc12468fe13bc0d5b",
+    "src/c_api/generated/arcsine_generated.f90": "a62d7dd10add6eefdac0a9791e8a4083bfae9d52f159398f8e31a96d22f24560",
     "src/c_api/generated/bernoulli_generated.f90": "98af782d2ccfd0c00db6046a78e2af0c8d138b461572b04e00aa76a25b83adf3",
     "src/c_api/generated/beta_generated.f90": "97750d6e13b3c1736c987da5ad75b007485b7200f3a260d5ce28d23565b94315",
     "src/c_api/generated/betabinom_generated.f90": "e3239579bac2e100cace977a782156cd221c9b8f40b121a3b1e526efdd8a61c2",
@@ -2148,6 +2493,7 @@
     "src/c_api/generated/censored_generated.f90": "572f4668e8ecbeaf3e5f4573aeb31331fc607d8a7d9ce7b94d7a9fc5e47bac42",
     "src/c_api/generated/chi2_generated.f90": "eb77a10fcddecf5889c3580d3e03c8cd9ab4accfcb1188ba9d9ac019a55ed458",
     "src/c_api/generated/continuous_likelihood_generated.f90": "09f45530b4e38c17e345ca7a37f713ce0809fddfdf277a16fa8dab0e0edb33d9",
+    "src/c_api/generated/cosine_generated.f90": "6f7f50e5b8f616ebd1b7115c8f1af40d540faa8fd3b9323a0a186f603c6b0597",
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
     "src/c_api/generated/discrete_likelihood_generated.f90": "3343b289666c90e665a79f4e2d27aaae98244adf82c80230800b95382985c793",
@@ -2158,9 +2504,20 @@
     "src/c_api/generated/gamma_generated.f90": "747fc30a93f32ace72240a720c60bef4c3a5c18d7c167d41de144dae7c521d52",
     "src/c_api/generated/gaussian_kde_generated.f90": "c8b32b1a309be7a895a74e129e2c0e63102beaa2ad0174973309b411b9df359f",
     "src/c_api/generated/geometric_generated.f90": "74f2a9403297e3b62d97a93899c00a642f5372e66ae69a9129dc73203dd2c073",
+    "src/c_api/generated/gibrat_generated.f90": "78c9bee0b1b41b41643ffa0117ee0803046ee540f425300d2007711c109cfa1c",
+    "src/c_api/generated/gumbel_l_generated.f90": "d537d7997592f37cd6fe6176a3c4c30cb198093bf16c9baa6f4b2729377a072b",
+    "src/c_api/generated/gumbel_r_generated.f90": "e417ebe5f1113e01c58fd1de8e950f7839f8756d5d50bc0bb9300f2ce1688713",
+    "src/c_api/generated/halfcauchy_generated.f90": "09d568b7ee7542818d035522355baf252d0c9f5efbe78be4a0a1e11e717eedd6",
+    "src/c_api/generated/halflogistic_generated.f90": "395b61a9513156a552eeb462b267aa13ea3e84479be5a0e09c1f8a2e25afb256",
+    "src/c_api/generated/halfnorm_generated.f90": "6f3502afc872b74e744ad2bc8d96bfaed9c41b656e85e7a02339956545d07fdf",
     "src/c_api/generated/hypergeom_generated.f90": "b78806d449d49b0a7ea186d21bcb84a9a3ecfdd287a10598ce3cf1aca065c2af",
+    "src/c_api/generated/hypsecant_generated.f90": "b761d446b577a240a994bb598db9357747825baecd49f4d32a4dbd4bbedd3d86",
     "src/c_api/generated/invwishart_generated.f90": "af232dee6e64bf8e2e6a47b1039ed6813da70c9a70db657f6aa8a130ddbb252e",
+    "src/c_api/generated/kstwobign_generated.f90": "91bd98a8cf23fc3b586463313083f4e927bc4f2f5adaa3e111c792bbedff9e37",
+    "src/c_api/generated/landau_generated.f90": "7c5d86f6eb8f6bcb30ece9ec2f4c4203702df7df639ce5dd9d079754b8b92f6c",
     "src/c_api/generated/laplace_generated.f90": "5b0bf36703d45e03211e0f6b86f0a3429c6a9e93ae1a9209e6360d4f13510042",
+    "src/c_api/generated/levy_generated.f90": "e64c5246d70e52c387e5dc60a234e23d569494a119f6e864bede805cf034d248",
+    "src/c_api/generated/levy_l_generated.f90": "c9d042cf0ad52ef474bcf04cb93a69c70f3d3d365033f4d17252088498713091",
     "src/c_api/generated/linalg_generated.f90": "567cc92538c53a7a4506fd400838cd16ec2b81975340912b8c1789a0956cd50e",
     "src/c_api/generated/logistic_generated.f90": "238eef1a8c74f312caa813fafb9662a256207e9fe2c5fa9a52c275f367e771ba",
     "src/c_api/generated/lognormal_generated.f90": "8ccda398aa72442b7b2d9656ba677bcea36218f18a71147389addf025f65e4b6",
@@ -2169,6 +2526,8 @@
     "src/c_api/generated/matrix_helpers_generated.f90": "44692a5f0358ff147b968a8d2b95cbf033d87ba02899c3f670c9ee1df0095eb5",
     "src/c_api/generated/matrix_normal_generated.f90": "c2ce9aee5194ba90ad4f698b538ff0c99847a1f480d34033df7f584d7ba08b28",
     "src/c_api/generated/matrix_t_generated.f90": "d130808a974b8cc6737c3fa433cff9968c6180b7deeff39169d127c7de36f931",
+    "src/c_api/generated/maxwell_generated.f90": "256a8fea7c72d751cbe62c648e28db926d8228782e7bd8495abfdf04ca309440",
+    "src/c_api/generated/moyal_generated.f90": "b9fead0529fa2bdd712d8412272569fea31a37d551cfae0e2d5b2f85620c6e70",
     "src/c_api/generated/multinomial_generated.f90": "2eed5dd3ecc0f0d36f8c5829f8b73340c8159a66a5c9c84e1bcc40b6f0556ee3",
     "src/c_api/generated/multivariate_hypergeom_generated.f90": "9cf0a93a336e28e9be94e809f24b0ac3c3d5c070c4a005170359e084066b5719",
     "src/c_api/generated/multivariate_normal_generated.f90": "0a668dfd93c96caa172da481a88575a3b12b73bd4289439ff9cd03600d38c715",
@@ -2186,22 +2545,39 @@
     "src/c_api/generated/randint_generated.f90": "8f6898dcabd883bfd1531e6b5c1961c7735997265d3af35059c3e405c8d2ae71",
     "src/c_api/generated/random_correlation_generated.f90": "3d10bd133c36b38889e12d86a043425b93b2afc36a2968ffe9e968ca67333cc0",
     "src/c_api/generated/random_table_generated.f90": "3ab77e13925e16ac12a9893e6859112e6945b404c34ce7ebe3c2fcfdfd0851cf",
+    "src/c_api/generated/rayleigh_generated.f90": "00bba1ea35cb9516778cef6c39f704565f782e19a55e745b4cfcb3ac9e3e7809",
     "src/c_api/generated/sampling_generated.f90": "91236bc734ce318d95382f987453a8fd2d1188377b2f5c31b926ab5e5e1cc604",
+    "src/c_api/generated/semicircular_generated.f90": "0d6761fc85cbc6e789cda6af0ec154a742044214f33a025774ba3aca2b96ad19",
     "src/c_api/generated/skellam_generated.f90": "3d8c58c80b502ab9ed1baebf52c5b4a0b1db0f5a3396d4d9b661f8b3c4c975b8",
     "src/c_api/generated/special_ortho_group_generated.f90": "9559dcf5f3aa726d01fb8788484722774b543d2709b191fccf8051d7a6890d16",
     "src/c_api/generated/student_t_generated.f90": "c86f8767f5e7114308c357eef3046b69df86442d2a864517b5987d93ee40ebdc",
     "src/c_api/generated/uniform_direction_generated.f90": "b8f02bf1c8ff6966672f907cc8aa3fa756a25db99c5b65e37daf63067ba388e7",
+    "src/c_api/generated/uniform_generated.f90": "fd22c78bcc809c5434d4338fd0b1fe3e151e999d352200fc53ec68a0496ca08e",
     "src/c_api/generated/unitary_group_generated.f90": "a32756436cfdb7aaf487f746dfa674f48af6da2c2f0cb8f3ce981d61ec50cddc",
     "src/c_api/generated/vonmises_fisher_generated.f90": "a5fe2b2f2ec96eaa7bb3538f77dc55b957de9749c56e8847f7a0728f8b91516a",
+    "src/c_api/generated/wald_generated.f90": "77c1d8f05e6e40ce80027fc3f635bf1ab36a34c338f12ffafdc6d782454d84c2",
     "src/c_api/generated/weibull_generated.f90": "6618fbaef1cf4bd7d9b77e62ef14f4617456aeec703a58e8135534e38caef3b8",
     "src/c_api/generated/wishart_generated.f90": "a4da1dbf813ccaa7911e6008138b059878a3e1d3a4bce537e2a738d9382c84ff",
     "src/c_api/generated/yulesimon_generated.f90": "7d5a448dd49692a4fbd795229520b4e1273c918be9be7ebb84a1d2e424ef9a5d",
     "src/c_api/generated/zipf_generated.f90": "2c595dc96d4e8599506083f6a0e11a6afea99a9e4067cad2c7dda8b38050aefe",
     "src/c_api/generated/zipfian_generated.f90": "e79753b87008fe1c121f459110da88931704d86b56ba98e3a5db546abb9b0cd4",
     "src/c_api/geometric_probability_bridge.f90": "2b5f7243af285db54b880ce93f7ea1c40868cf0a24e9036bf52b6364fea16a1e",
+    "src/c_api/gibrat_probability_bridge.f90": "ec9c7f618325bda9fc576b2b73d6cc666ca8d211de35fff013ce8dadc2db5b50",
+    "src/c_api/gumbel_l_probability_bridge.f90": "81b714c0f584ac56b6e8aefb74f66595388abbb80ddaad413c30b5d752e05ec2",
+    "src/c_api/gumbel_r_probability_bridge.f90": "12f0cef737601c30eddf01bed199de72a4add0f06f28f06d1ce964204a69610e",
+    "src/c_api/halfcauchy_probability_bridge.f90": "fc95500517141fa93bbc4328e07fc5a7c7dfa1e4744116d7fed1ab4dab284ae5",
+    "src/c_api/halflogistic_probability_bridge.f90": "78e5cff92b1f929b8b35f158abbe6c6e58d7ca875c06cb034f30391cc707d233",
+    "src/c_api/halfnorm_probability_bridge.f90": "d6767d3b4bb30f6b0a85aa6930e8d419d0d64bb03e21e41001eafbfad64bfc3f",
     "src/c_api/hypergeom_probability_bridge.f90": "27b3c3b7b08f265c669a0cd01362af271e8eecd83e87487caa31a661a7ccf266",
+    "src/c_api/hypsecant_probability_bridge.f90": "d41719928eb61ce3395bb5f07d0671a0980b868a50afbdeeee3c71355c1db34b",
+    "src/c_api/kstwobign_probability_bridge.f90": "7a533d0b8e6812b003bf25542a18b49bd1a870ed5ed59027085ad0ea59029911",
+    "src/c_api/landau_probability_bridge.f90": "8be40a19796304cbd4fb96ed9b58af377c4ec8a3bc548b1e7d9c91fa26fdf948",
+    "src/c_api/levy_l_probability_bridge.f90": "b953de2979492faa230517f94821c519034c51af8c1da022c6caf85e156f3aaa",
+    "src/c_api/levy_probability_bridge.f90": "09c8073229fa60f5a9d5c9d316e9ce0bdd7cdfe07658dcc480a9752f988816f0",
     "src/c_api/logrank_bridge.f90": "a38b942dd17bfb0fff23233d2515419323f54b253f61e8ffd797e47e3c47081e",
     "src/c_api/logser_probability_bridge.f90": "2c34ca8c9df9c5e5c9fcef176f7d62303b7d4c4c0fa52d99708ae24e312a2b46",
+    "src/c_api/maxwell_probability_bridge.f90": "1e5c8afb6826c8c160a3f210030b5f0a967c06de52428a91d4c6c56b0d3a7dd3",
+    "src/c_api/moyal_probability_bridge.f90": "8253d22b0fd69377c65e109da3ef10bdecc8f23daa7a9e723829382a498390b7",
     "src/c_api/nchypergeom_fisher_probability_bridge.f90": "6629c129a60d9267f069580faaba160056623d05275460ac2dc0ca019ef97b0b",
     "src/c_api/nchypergeom_wallenius_probability_bridge.f90": "8c02449dc7d81303e9ab5758ecea348c55159f70738f8d028fd3efd4ea280fe1",
     "src/c_api/negative_binomial_probability_bridge.f90": "84896ed6378707659a2ad78ff31c8ac8b4bf25fe0e3ff332d396b73ff2dfff19",
@@ -2209,9 +2585,13 @@
     "src/c_api/planck_probability_bridge.f90": "60e5f8a3925191901b293a91813e20aeaead8730f60906d76da1bba1f51e6fc0",
     "src/c_api/poisson_probability_bridge.f90": "caacade442240d4f4d18c99271a5def1113d0f8a0fd08317638c89c72b2f3ebe",
     "src/c_api/randint_probability_bridge.f90": "23ad0ee4128851ab5b99ed6982df55c21845934c69f54f4b9719637845880b39",
+    "src/c_api/rayleigh_probability_bridge.f90": "c6edd121402a367e6a0173a944f2094d33cb0fc7ca76890042910998bbe29972",
     "src/c_api/rng_bridge.f90": "964d64258685671cb15562c4bd10b48b7cb21d04f3936f1dd10f14753d799565",
     "src/c_api/sampling_bridge.f90": "f6aae65be51a6188f29fb66efb770c2e966a6d43247e9226d1005eed5c0447ec",
+    "src/c_api/semicircular_probability_bridge.f90": "18f1a8f202a7ebe3fc5ef2b45dccfebc6fab33db3a60fc89002127af3e59e317",
     "src/c_api/skellam_probability_bridge.f90": "05fcf2c642143f7e4ee7161359191c05e34323922d5398be9b6c533e567f9061",
+    "src/c_api/uniform_probability_bridge.f90": "3b54840b22216bead460a3be939d0ade2830f284d38cef87ad55657a3099080b",
+    "src/c_api/wald_probability_bridge.f90": "9e6dfe1d47a5879afa1ce61a3c5549badb23a19f48a15d290a297ac7deac5f46",
     "src/c_api/yulesimon_probability_bridge.f90": "962d8bc15a46afcaf015665e2c6de3ad4c54269e60ac28b343430b27911304aa",
     "src/c_api/zipf_probability_bridge.f90": "037f6a635ccbcfedcac2d2be22c733c1200fb3e1eadc4a8ad1d484bc6d95fdc3",
     "src/c_api/zipfian_probability_bridge.f90": "0a1f1cf63d878143191c5502ec7a477ce83c597001b19fd46d2cfe1ab0831d0e",
@@ -2242,7 +2622,7 @@
     "src/special/zeta.f90": "e62c2ca522ec11ea5b1c4f4f9ea7a238249ee2398e249008c04c2457945dda12",
     "src/stats/alpha.f90": "b1483d3a4b0b320e420cff1025895049bcddf6417e839467594a1deb8eafc7bb",
     "src/stats/anglit.f90": "b9dc7e8b3806e335820dda9b5167e2ce93785682bc2b818dbe9e653adc7fc8ef",
-    "src/stats/arcsine.f90": "f9530b20202a93b41d2fb86631e78ed6c9804e4094a499e1c17f8bec94110a80",
+    "src/stats/arcsine.f90": "ca3ae5eeb5693282e6dfc52e914c02a1faac69e9b9feb8041d1ae5b95a4c909a",
     "src/stats/argus.f90": "4b93d741279291cbb946a6bcb6ce7cb109fa71b44be587d7f36476379c283c98",
     "src/stats/bernoulli.f90": "6f366c3ef9e313ac585cb4fba51ae69ddfcdc2762d64c71c1750bae5be4e2f2c",
     "src/stats/beta.f90": "9a80b597be81fb97ee03e888388fe0f36faf51c6ca8c9f7ab1e5b5260696f049",
@@ -2310,8 +2690,8 @@
     "src/stats/kappa4.f90": "c8fd59bb5762c0589e48c5782ed1807bd20394e7598d712b356dab531f60d543",
     "src/stats/ksone.f90": "cb59d312bb236debcdc3f2d34b2f89a9d351ba819888bf3cebbd3a1f56036ea9",
     "src/stats/kstwo.f90": "c2088337486eddb927fee5132d9b6d87ab2bb9cb8fabeb492c804996bf6e882f",
-    "src/stats/kstwobign.f90": "b9929c84b59c570c41fce0d76408d2756ebb8edcb44f6ddbf25053cd9fb761ea",
-    "src/stats/landau.f90": "87977d8443acbe3130f2c3f50539944f15a8fa6a57f366d266b2efd8a2f4b149",
+    "src/stats/kstwobign.f90": "8002db645df3448977de74f2e15d8a4885b886f6baeab1ea2a7e2b57ea397e92",
+    "src/stats/landau.f90": "27482756f0178a9a2a920da9001d0cdbb280b417cafebc3dc0bc715eeb0f663b",
     "src/stats/laplace.f90": "76bc6f447b5c484c6f67b2f420af84156f370863cfba2b258164f96f7bfd0b57",
     "src/stats/laplace_asymmetric.f90": "9019da3e72d9e84080cce05d4c6210d62ec2642393add16e7aefe593f86f6852",
     "src/stats/levy.f90": "7f9d5832572c1f528760889cbf39f5c7ce52261e1b9ec7cbffadf05bac338433",
@@ -2359,7 +2739,7 @@
     "src/stats/random_correlation.f90": "8dc57eaaa5584c90b30dbf40f27fa3ae6c3dd6af393c80e11b730497820e59cd",
     "src/stats/random_matrix_helpers.f90": "2bf750dff51616605c1b1a616acd5615dce868e9ab75c636040ab9a6b40cc289",
     "src/stats/random_table.f90": "227c362afa5f59f5b8f0822ae174c9de639ab319910ca22812f5bb6a669778b3",
-    "src/stats/rayleigh.f90": "6361b5eb8ed1b3563c7b9f7ef09195744e98f7b9ef6dc4c3b5cf3825c5a0ea4a",
+    "src/stats/rayleigh.f90": "fa3147f4162ae355c2beee29d67808c05b07c8afdfe5e42b8cbfcad0b669ec27",
     "src/stats/rdist.f90": "76b9cb914801afc45c3cc88d783b6f6e4513522a773ec7ad0e1246ee02b1bb46",
     "src/stats/recipinvgauss.f90": "a6bd919a434b5b89bd8d2c98e4ce464725acd34f7ea962214ba7812af74de116",
     "src/stats/rel_breitwigner.f90": "71d0cf84c7d9900febdd425cfe3ec18a939e08cc4cd0bbb5659bd37301f92b0b",
@@ -2395,8 +2775,14 @@
   },
   "sources": [
     "src/kinds.f90",
-    "src/math.f90",
     "src/constants.f90",
+    "src/math.f90",
+    "src/stats/anglit.f90",
+    "src/c_api/anglit_probability_bridge.f90",
+    "bindings/python/native/anglit_compat.f90",
+    "src/stats/arcsine.f90",
+    "src/c_api/arcsine_probability_bridge.f90",
+    "bindings/python/native/arcsine_compat.f90",
     "src/special/log_gamma.f90",
     "src/stats/normal.f90",
     "src/special/incomplete_gamma.f90",
@@ -2423,6 +2809,9 @@
     "src/stats/gamma.f90",
     "src/stats/chi2.f90",
     "bindings/python/native/chi2_compat.f90",
+    "src/stats/cosine.f90",
+    "src/c_api/cosine_probability_bridge.f90",
+    "bindings/python/native/cosine_compat.f90",
     "src/stats/dlaplace.f90",
     "src/c_api/dlaplace_probability_bridge.f90",
     "bindings/python/native/dlaplace_compat.f90",
@@ -2432,18 +2821,60 @@
     "src/stats/geometric.f90",
     "src/c_api/geometric_probability_bridge.f90",
     "bindings/python/native/geometric_compat.f90",
+    "src/stats/lognormal.f90",
+    "src/stats/gibrat.f90",
+    "src/c_api/gibrat_probability_bridge.f90",
+    "bindings/python/native/gibrat_compat.f90",
+    "src/stats/gumbel_l.f90",
+    "src/c_api/gumbel_l_probability_bridge.f90",
+    "bindings/python/native/gumbel_l_compat.f90",
+    "src/stats/gumbel_r.f90",
+    "src/c_api/gumbel_r_probability_bridge.f90",
+    "bindings/python/native/gumbel_r_compat.f90",
+    "src/stats/halfcauchy.f90",
+    "src/c_api/halfcauchy_probability_bridge.f90",
+    "bindings/python/native/halfcauchy_compat.f90",
+    "src/stats/halflogistic.f90",
+    "src/c_api/halflogistic_probability_bridge.f90",
+    "bindings/python/native/halflogistic_compat.f90",
+    "src/stats/halfnorm.f90",
+    "src/c_api/halfnorm_probability_bridge.f90",
+    "bindings/python/native/halfnorm_compat.f90",
     "src/stats/hypergeom.f90",
     "src/c_api/hypergeom_probability_bridge.f90",
     "bindings/python/native/hypergeom_compat.f90",
+    "src/stats/hypsecant.f90",
+    "src/c_api/hypsecant_probability_bridge.f90",
+    "bindings/python/native/hypsecant_compat.f90",
+    "src/stats/kstwobign.f90",
+    "src/c_api/kstwobign_probability_bridge.f90",
+    "bindings/python/native/kstwobign_compat.f90",
+    "src/stats/landau.f90",
+    "src/c_api/landau_probability_bridge.f90",
+    "bindings/python/native/landau_compat.f90",
     "src/stats/laplace.f90",
     "bindings/python/native/laplace_compat.f90",
+    "src/special/digamma.f90",
+    "src/special/elementary.f90",
+    "src/stats/levy.f90",
+    "src/c_api/levy_probability_bridge.f90",
+    "bindings/python/native/levy_compat.f90",
+    "src/stats/levy_l.f90",
+    "src/c_api/levy_l_probability_bridge.f90",
+    "bindings/python/native/levy_l_compat.f90",
     "src/stats/logistic.f90",
     "bindings/python/native/logistic_compat.f90",
-    "src/stats/lognormal.f90",
     "bindings/python/native/lognormal_compat.f90",
     "src/stats/logser.f90",
     "src/c_api/logser_probability_bridge.f90",
     "bindings/python/native/logser_compat.f90",
+    "src/stats/chi.f90",
+    "src/stats/maxwell.f90",
+    "src/c_api/maxwell_probability_bridge.f90",
+    "bindings/python/native/maxwell_compat.f90",
+    "src/stats/moyal.f90",
+    "src/c_api/moyal_probability_bridge.f90",
+    "bindings/python/native/moyal_compat.f90",
     "src/stats/nchypergeom_fisher.f90",
     "src/c_api/nchypergeom_fisher_probability_bridge.f90",
     "bindings/python/native/nchypergeom_fisher_compat.f90",
@@ -2466,19 +2897,30 @@
     "src/stats/randint.f90",
     "src/c_api/randint_probability_bridge.f90",
     "bindings/python/native/randint_compat.f90",
-    "src/special/digamma.f90",
+    "src/stats/rayleigh.f90",
+    "src/c_api/rayleigh_probability_bridge.f90",
+    "bindings/python/native/rayleigh_compat.f90",
+    "src/stats/semicircular.f90",
+    "src/c_api/semicircular_probability_bridge.f90",
+    "bindings/python/native/semicircular_compat.f90",
     "src/stats/ncx2.f90",
     "src/stats/skellam.f90",
     "src/c_api/skellam_probability_bridge.f90",
     "bindings/python/native/skellam_compat.f90",
     "src/stats/student_t.f90",
     "bindings/python/native/t_compat.f90",
+    "src/stats/uniform.f90",
+    "src/c_api/uniform_probability_bridge.f90",
+    "bindings/python/native/uniform_compat.f90",
+    "src/stats/invgauss.f90",
+    "src/stats/wald.f90",
+    "src/c_api/wald_probability_bridge.f90",
+    "bindings/python/native/wald_compat.f90",
     "src/stats/weibull.f90",
     "bindings/python/native/weibull_compat.f90",
     "src/stats/yulesimon.f90",
     "src/c_api/yulesimon_probability_bridge.f90",
     "bindings/python/native/yulesimon_compat.f90",
-    "src/special/elementary.f90",
     "src/special/gamma_family.f90",
     "src/special/complex_zeta.f90",
     "src/special/zeta.f90",
@@ -2488,6 +2930,8 @@
     "src/stats/zipfian.f90",
     "src/c_api/zipfian_probability_bridge.f90",
     "bindings/python/native/zipfian_compat.f90",
+    "src/c_api/generated/anglit_generated.f90",
+    "src/c_api/generated/arcsine_generated.f90",
     "src/c_api/generated/bernoulli_generated.f90",
     "src/c_api/generated/beta_generated.f90",
     "src/c_api/generated/betabinom_generated.f90",
@@ -2504,7 +2948,6 @@
     "src/special/orthogonal_roots.f90",
     "src/stats/gausshyper.f90",
     "src/stats/ksone.f90",
-    "src/stats/landau.f90",
     "src/stats/rel_breitwigner.f90",
     "src/stats/vonmises.f90",
     "src/censored.f90",
@@ -2512,15 +2955,11 @@
     "src/c_api/generated/censored_generated.f90",
     "src/c_api/generated/chi2_generated.f90",
     "src/stats/alpha.f90",
-    "src/stats/anglit.f90",
-    "src/stats/arcsine.f90",
     "src/stats/argus.f90",
     "src/stats/betaprime.f90",
     "src/stats/bradford.f90",
     "src/stats/burr.f90",
     "src/stats/burr12.f90",
-    "src/stats/chi.f90",
-    "src/stats/cosine.f90",
     "src/stats/crystalball.f90",
     "src/stats/dgamma.f90",
     "src/stats/dpareto_lognorm.f90",
@@ -2543,17 +2982,9 @@
     "src/stats/genlogistic.f90",
     "src/stats/gennorm.f90",
     "src/stats/genpareto.f90",
-    "src/stats/gibrat.f90",
     "src/stats/gompertz.f90",
-    "src/stats/gumbel_l.f90",
-    "src/stats/gumbel_r.f90",
-    "src/stats/halfcauchy.f90",
     "src/stats/halfgennorm.f90",
-    "src/stats/halflogistic.f90",
-    "src/stats/halfnorm.f90",
-    "src/stats/hypsecant.f90",
     "src/stats/invgamma.f90",
-    "src/stats/invgauss.f90",
     "src/stats/invweibull.f90",
     "src/stats/irwinhall.f90",
     "src/stats/jf_skew_t.f90",
@@ -2562,18 +2993,13 @@
     "src/stats/kappa3.f90",
     "src/stats/kappa4.f90",
     "src/stats/kstwo.f90",
-    "src/stats/kstwobign.f90",
     "src/stats/laplace_asymmetric.f90",
-    "src/stats/levy.f90",
-    "src/stats/levy_l.f90",
     "src/stats/levy_stable.f90",
     "src/stats/loggamma.f90",
     "src/stats/loglaplace.f90",
     "src/stats/loguniform.f90",
     "src/stats/lomax.f90",
-    "src/stats/maxwell.f90",
     "src/stats/mielke.f90",
-    "src/stats/moyal.f90",
     "src/stats/nakagami.f90",
     "src/stats/ncf.f90",
     "src/stats/nct.f90",
@@ -2584,11 +3010,9 @@
     "src/stats/powerlaw.f90",
     "src/stats/powerlognorm.f90",
     "src/stats/powernorm.f90",
-    "src/stats/rayleigh.f90",
     "src/stats/rdist.f90",
     "src/stats/recipinvgauss.f90",
     "src/stats/rice.f90",
-    "src/stats/semicircular.f90",
     "src/stats/skewcauchy.f90",
     "src/special/owens_t.f90",
     "src/stats/skewnorm.f90",
@@ -2600,14 +3024,13 @@
     "src/stats/truncpareto.f90",
     "src/stats/truncweibull_min.f90",
     "src/stats/tukeylambda.f90",
-    "src/stats/uniform.f90",
     "src/stats/vonmises_line.f90",
-    "src/stats/wald.f90",
     "src/stats/weibull_max.f90",
     "src/stats/wrapcauchy.f90",
     "src/likelihood.f90",
     "src/c_api/continuous_likelihood_bridge.f90",
     "src/c_api/generated/continuous_likelihood_generated.f90",
+    "src/c_api/generated/cosine_generated.f90",
     "src/random.f90",
     "src/c_api/rng_bridge.f90",
     "src/stats/dirichlet.f90",
@@ -2631,11 +3054,22 @@
     "src/c_api/gaussian_kde_bridge.f90",
     "src/c_api/generated/gaussian_kde_generated.f90",
     "src/c_api/generated/geometric_generated.f90",
+    "src/c_api/generated/gibrat_generated.f90",
+    "src/c_api/generated/gumbel_l_generated.f90",
+    "src/c_api/generated/gumbel_r_generated.f90",
+    "src/c_api/generated/halfcauchy_generated.f90",
+    "src/c_api/generated/halflogistic_generated.f90",
+    "src/c_api/generated/halfnorm_generated.f90",
     "src/c_api/generated/hypergeom_generated.f90",
+    "src/c_api/generated/hypsecant_generated.f90",
     "src/stats/wishart.f90",
     "src/stats/invwishart.f90",
     "src/c_api/generated/invwishart_generated.f90",
+    "src/c_api/generated/kstwobign_generated.f90",
+    "src/c_api/generated/landau_generated.f90",
     "src/c_api/generated/laplace_generated.f90",
+    "src/c_api/generated/levy_generated.f90",
+    "src/c_api/generated/levy_l_generated.f90",
     "src/c_api/generated/linalg_generated.f90",
     "src/c_api/generated/logistic_generated.f90",
     "src/c_api/generated/lognormal_generated.f90",
@@ -2647,6 +3081,8 @@
     "src/c_api/generated/matrix_normal_generated.f90",
     "src/stats/matrix_t.f90",
     "src/c_api/generated/matrix_t_generated.f90",
+    "src/c_api/generated/maxwell_generated.f90",
+    "src/c_api/generated/moyal_generated.f90",
     "src/stats/multinomial.f90",
     "src/c_api/generated/multinomial_generated.f90",
     "src/stats/multivariate_hypergeom.f90",
@@ -2672,20 +3108,24 @@
     "src/c_api/generated/random_correlation_generated.f90",
     "src/stats/random_table.f90",
     "src/c_api/generated/random_table_generated.f90",
+    "src/c_api/generated/rayleigh_generated.f90",
     "src/random_variates.f90",
     "src/c_api/sampling_bridge.f90",
     "src/c_api/generated/sampling_generated.f90",
+    "src/c_api/generated/semicircular_generated.f90",
     "src/c_api/generated/skellam_generated.f90",
     "src/stats/special_ortho_group.f90",
     "src/c_api/generated/special_ortho_group_generated.f90",
     "src/c_api/generated/student_t_generated.f90",
     "src/stats/uniform_direction.f90",
     "src/c_api/generated/uniform_direction_generated.f90",
+    "src/c_api/generated/uniform_generated.f90",
     "src/stats/unitary_group.f90",
     "src/c_api/generated/unitary_group_generated.f90",
     "src/special/bessel_i.f90",
     "src/stats/vonmises_fisher.f90",
     "src/c_api/generated/vonmises_fisher_generated.f90",
+    "src/c_api/generated/wald_generated.f90",
     "src/c_api/generated/weibull_generated.f90",
     "src/c_api/generated/wishart_generated.f90",
     "src/c_api/generated/yulesimon_generated.f90",

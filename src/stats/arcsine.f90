@@ -252,7 +252,13 @@ contains
             x = mu
         else
             s = sin(0.5_dp * scifort_pi * p)
-            x = mu + sigma * (1.0_dp - s * s)
+            if (p > 0.5_dp) then
+                ! Reflect the lower-tail quantile to avoid subtracting nearly equal values.
+                s = sin(0.5_dp * scifort_pi * (1.0_dp - p))
+                x = mu + sigma * s * s
+            else
+                x = mu + sigma * (1.0_dp - s * s)
+            end if
         end if
     end function arcsine_isf
 

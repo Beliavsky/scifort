@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_arcsine_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_cdf_vec_f64",
+        "scifort_arcsine_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_isf_f64",
+        "scifort_arcsine_isf_vec_f64",
+        "scifort_arcsine_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_logcdf_f64",
+        "scifort_arcsine_logcdf_vec_f64",
+        "scifort_arcsine_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_logpdf_f64",
+        "scifort_arcsine_logpdf_vec_f64",
+        "scifort_arcsine_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_logsf_f64",
+        "scifort_arcsine_logsf_vec_f64",
+        "scifort_arcsine_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_arcsine_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_pdf_vec_f64",
+        "scifort_arcsine_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_arcsine_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_ppf_vec_f64",
+        "scifort_arcsine_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "arcsine_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_arcsine_sf_f64",
+        "scifort_arcsine_sf_vec_f64",
+        "scifort_arcsine_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/arcsine_probability_bridge.f90",
+  "source_sha256": "f8fac5a4b866bdfa86955cc5062d73022a89ae04ddd4145b6d9c736f2e29a4f8"
+}

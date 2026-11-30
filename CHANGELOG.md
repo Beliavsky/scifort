@@ -1,3 +1,17 @@
+## 2026-11-30 - Continuous location/scale probability interfaces
+
+- Add all eight probability methods for 20 additional continuous families,
+  including uniform, Rayleigh, Gumbel, Levy, Landau and asymptotic Kolmogorov.
+- Supply scalar, bulk and elementwise C calls plus Python broadcasting/output
+  buffers: 480 available symbols, reusing 60 established scalars and adding 420.
+- Document buffer/status contracts and the nonempty Landau polynomial
+  coefficient vector; retain public signatures and existing numerical provenance.
+- Add focused SciPy references, native/C comparisons, C11/C++17 clients,
+  affine identities, tails, quantile round trips and validation checks.
+- Correct positive-infinity density limits for Rayleigh log-PDF and asymptotic
+  Kolmogorov PDF/log-PDF, including their ordinary likelihood reductions.
+- Avoid cancellation in arcsine inverse survival quantiles near probability one.
+
 ## 2026-11-29 - Complete scalar-parameter discrete probability interfaces
 
 - Add PMF/log-PMF, CDF/SF, log tails and quantiles for all 20 scalar-parameter

@@ -123,6 +123,14 @@ class ContinuousLikelihoodTests(unittest.TestCase):
             self.assertEqual(api.likelihood.normal_nnlf([1., 2.]),
                              api.likelihood.t_nnlf([1., 2.], df=np.inf))
 
+    def test_rayleigh_and_kolmogorov_infinite_density_limits(self):
+        for _, _, api in self.builds:
+            for family in ('rayleigh', 'kstwobign'):
+                for method, expected in (('loglikelihood', -np.inf), ('nnlf', np.inf)):
+                    fn = getattr(api.likelihood, family+'_'+method)
+                    self.assertEqual(fn([.5, np.inf]), expected)
+                    self.assertTrue(np.isnan(fn([.5, np.inf], scale=-1.)))
+
     def test_input_types_ranks_aliases_strides_and_defaults(self):
         for _, _, api in self.builds:
             for family, fixture in FIXTURES.items():

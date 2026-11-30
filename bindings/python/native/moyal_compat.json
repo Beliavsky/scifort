@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "moyal_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "moyal_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "moyal_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "moyal_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "moyal_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/moyal_probability_bridge.f90",
+  "source_sha256": "8253d22b0fd69377c65e109da3ef10bdecc8f23daa7a9e723829382a498390b7"
+}

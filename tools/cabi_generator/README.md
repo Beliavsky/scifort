@@ -1151,3 +1151,11 @@ varying argument to `k`/`q`, and escape `lambda_`. Python parameter-name adapter
 retain SciPy's `M`/`N` spelling without changing generator/runtime rules. No
 extra uniform numerical filter is imposed, so all forms retain native results.
 See [discrete probability contracts](../../docs/discrete_probability.md).
+
+Twenty additional continuous location/scale probability policies use the same
+scalar, pointer-bulk and explicit-shape elementwise backends: 480 available
+symbols, reusing 60 established scalars and adding 420 symbols. Their thin
+elemental bridges supply required location/scale arguments and normalize
+probabilities to `q`. Native numerical validation is retained without imposing
+an extra bulk-only parameter filter. No parser, runtime or build-script change
+is required. See [location/scale probability contracts](../../docs/location_scale_probability.md).

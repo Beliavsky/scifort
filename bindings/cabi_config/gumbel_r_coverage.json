@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gumbel_r_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_cdf_vec_f64",
+        "scifort_gumbel_r_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_isf_f64",
+        "scifort_gumbel_r_isf_vec_f64",
+        "scifort_gumbel_r_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_logcdf_f64",
+        "scifort_gumbel_r_logcdf_vec_f64",
+        "scifort_gumbel_r_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_logpdf_f64",
+        "scifort_gumbel_r_logpdf_vec_f64",
+        "scifort_gumbel_r_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_logsf_f64",
+        "scifort_gumbel_r_logsf_vec_f64",
+        "scifort_gumbel_r_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gumbel_r_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_pdf_vec_f64",
+        "scifort_gumbel_r_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_gumbel_r_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_ppf_vec_f64",
+        "scifort_gumbel_r_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_sf_f64",
+        "scifort_gumbel_r_sf_vec_f64",
+        "scifort_gumbel_r_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/gumbel_r_probability_bridge.f90",
+  "source_sha256": "12f0cef737601c30eddf01bed199de72a4add0f06f28f06d1ce964204a69610e"
+}

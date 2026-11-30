@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_moyal_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_cdf_vec_f64",
+        "scifort_moyal_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_isf_f64",
+        "scifort_moyal_isf_vec_f64",
+        "scifort_moyal_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_logcdf_f64",
+        "scifort_moyal_logcdf_vec_f64",
+        "scifort_moyal_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_logpdf_f64",
+        "scifort_moyal_logpdf_vec_f64",
+        "scifort_moyal_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_logsf_f64",
+        "scifort_moyal_logsf_vec_f64",
+        "scifort_moyal_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_moyal_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_pdf_vec_f64",
+        "scifort_moyal_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_moyal_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_ppf_vec_f64",
+        "scifort_moyal_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "moyal_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_moyal_sf_f64",
+        "scifort_moyal_sf_vec_f64",
+        "scifort_moyal_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/moyal_probability_bridge.f90",
+  "source_sha256": "8253d22b0fd69377c65e109da3ef10bdecc8f23daa7a9e723829382a498390b7"
+}

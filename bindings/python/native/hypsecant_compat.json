@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "hypsecant_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_hypsecant_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "hypsecant_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hypsecant_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hypsecant_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "hypsecant_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "hypsecant_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_hypsecant_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "hypsecant_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_hypsecant_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "hypsecant_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/hypsecant_probability_bridge.f90",
+  "source_sha256": "d41719928eb61ce3395bb5f07d0671a0980b868a50afbdeeee3c71355c1db34b"
+}

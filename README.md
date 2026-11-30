@@ -117,7 +117,9 @@ It provides distribution entry points using interoperable types, explicit
 lengths, caller-owned output memory, and integer status codes. Its coverage
 is smaller than the native Fortran API. A generated Python interface provides
 probability functions for eleven continuous families and
-[all 20 scalar-parameter discrete families](docs/discrete_probability.md), multivariate normal/Student-t densities,
+[all 20 scalar-parameter discrete families](docs/discrete_probability.md),
+[20 additional continuous location/scale families](docs/location_scale_probability.md),
+multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier
 estimation, logrank comparisons, [censored likelihoods for 109 families](docs/censored_shapes.md),

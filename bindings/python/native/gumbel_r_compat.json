@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "gumbel_r_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gumbel_r_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gumbel_r_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gumbel_r_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gumbel_r_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gumbel_r_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "gumbel_r_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/gumbel_r_probability_bridge.f90",
+  "source_sha256": "12f0cef737601c30eddf01bed199de72a4add0f06f28f06d1ce964204a69610e"
+}

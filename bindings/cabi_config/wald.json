@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/wald_probability_bridge.f90",
+  "module": "scifort_wald_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_wald",
+  "header_guard": "SCIFORT_GENERATED_WALD_H",
+  "argument_docs": {
+    "x": "point at which the density is evaluated",
+    "loc": "lower support endpoint; required at this boundary",
+    "scale": "positive scale parameter; required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "wald_pdf": {
+      "vector_symbol": "scifort_wald_pdf_vec_f64",
+      "elementwise_symbol": "scifort_wald_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_wald_pdf_f64"
+    },
+    "wald_logpdf": {
+      "vector_symbol": "scifort_wald_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_wald_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_wald_logpdf_f64"
+    },
+    "wald_cdf": {
+      "vector_symbol": "scifort_wald_cdf_vec_f64",
+      "elementwise_symbol": "scifort_wald_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_wald_cdf_f64"
+    },
+    "wald_sf": {
+      "vector_symbol": "scifort_wald_sf_vec_f64",
+      "elementwise_symbol": "scifort_wald_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_wald_sf_f64"
+    },
+    "wald_logcdf": {
+      "vector_symbol": "scifort_wald_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_wald_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_wald_logcdf_f64"
+    },
+    "wald_logsf": {
+      "vector_symbol": "scifort_wald_logsf_vec_f64",
+      "elementwise_symbol": "scifort_wald_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_wald_logsf_f64"
+    },
+    "wald_ppf": {
+      "vector_symbol": "scifort_wald_ppf_vec_f64",
+      "elementwise_symbol": "scifort_wald_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_wald_ppf_f64"
+    },
+    "wald_isf": {
+      "vector_symbol": "scifort_wald_isf_vec_f64",
+      "elementwise_symbol": "scifort_wald_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_wald_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/wald_generated.f90",
+    "header": "include/scifort_generated_wald.h",
+    "coverage": "bindings/cabi_config/wald_coverage.json"
+  }
+}

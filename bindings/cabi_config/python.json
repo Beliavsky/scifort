@@ -303,6 +303,186 @@
         "loc": 0.0
       },
       "existing_functions": {}
+    },
+    "uniform": {
+      "manifest": "bindings/cabi_config/uniform.json",
+      "prefix": "uniform_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "rayleigh": {
+      "manifest": "bindings/cabi_config/rayleigh.json",
+      "prefix": "rayleigh_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "gumbel_r": {
+      "manifest": "bindings/cabi_config/gumbel_r.json",
+      "prefix": "gumbel_r_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "gumbel_l": {
+      "manifest": "bindings/cabi_config/gumbel_l.json",
+      "prefix": "gumbel_l_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "arcsine": {
+      "manifest": "bindings/cabi_config/arcsine.json",
+      "prefix": "arcsine_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "halfnorm": {
+      "manifest": "bindings/cabi_config/halfnorm.json",
+      "prefix": "halfnorm_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "halfcauchy": {
+      "manifest": "bindings/cabi_config/halfcauchy.json",
+      "prefix": "halfcauchy_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "maxwell": {
+      "manifest": "bindings/cabi_config/maxwell.json",
+      "prefix": "maxwell_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "cosine": {
+      "manifest": "bindings/cabi_config/cosine.json",
+      "prefix": "cosine_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "semicircular": {
+      "manifest": "bindings/cabi_config/semicircular.json",
+      "prefix": "semicircular_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "anglit": {
+      "manifest": "bindings/cabi_config/anglit.json",
+      "prefix": "anglit_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "moyal": {
+      "manifest": "bindings/cabi_config/moyal.json",
+      "prefix": "moyal_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "hypsecant": {
+      "manifest": "bindings/cabi_config/hypsecant.json",
+      "prefix": "hypsecant_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "halflogistic": {
+      "manifest": "bindings/cabi_config/halflogistic.json",
+      "prefix": "halflogistic_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "levy": {
+      "manifest": "bindings/cabi_config/levy.json",
+      "prefix": "levy_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "wald": {
+      "manifest": "bindings/cabi_config/wald.json",
+      "prefix": "wald_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "levy_l": {
+      "manifest": "bindings/cabi_config/levy_l.json",
+      "prefix": "levy_l_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "gibrat": {
+      "manifest": "bindings/cabi_config/gibrat.json",
+      "prefix": "gibrat_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "kstwobign": {
+      "manifest": "bindings/cabi_config/kstwobign.json",
+      "prefix": "kstwobign_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "landau": {
+      "manifest": "bindings/cabi_config/landau.json",
+      "prefix": "landau_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
     }
   },
   "array_groups": {

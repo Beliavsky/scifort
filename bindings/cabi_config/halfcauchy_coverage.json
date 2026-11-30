@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_halfcauchy_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_cdf_vec_f64",
+        "scifort_halfcauchy_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_isf_f64",
+        "scifort_halfcauchy_isf_vec_f64",
+        "scifort_halfcauchy_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_logcdf_f64",
+        "scifort_halfcauchy_logcdf_vec_f64",
+        "scifort_halfcauchy_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_logpdf_f64",
+        "scifort_halfcauchy_logpdf_vec_f64",
+        "scifort_halfcauchy_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_logsf_f64",
+        "scifort_halfcauchy_logsf_vec_f64",
+        "scifort_halfcauchy_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_halfcauchy_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_pdf_vec_f64",
+        "scifort_halfcauchy_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_halfcauchy_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_ppf_vec_f64",
+        "scifort_halfcauchy_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "halfcauchy_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_halfcauchy_sf_f64",
+        "scifort_halfcauchy_sf_vec_f64",
+        "scifort_halfcauchy_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/halfcauchy_probability_bridge.f90",
+  "source_sha256": "fc95500517141fa93bbc4328e07fc5a7c7dfa1e4744116d7fed1ab4dab284ae5"
+}

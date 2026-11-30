@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gibrat_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gibrat_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "gibrat_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gibrat_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gibrat_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "gibrat_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gibrat_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gibrat_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "gibrat_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_gibrat_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "gibrat_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/gibrat_probability_bridge.f90",
+  "source_sha256": "ec9c7f618325bda9fc576b2b73d6cc666ca8d211de35fff013ce8dadc2db5b50"
+}

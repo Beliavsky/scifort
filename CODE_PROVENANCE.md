@@ -13146,3 +13146,19 @@ guards prevent invalid summation/index conversions. Existing numerical provenanc
 and notices apply. Independent references use the installed SciPy public API;
 native/C comparisons check all three calling forms. No new dependency or
 third-party license text is imported.
+
+### Continuous location/scale probability interfaces (2026-11-30)
+
+The 20 additional family bridges, policies and interface tests are original MIT
+SciFort interface code calling the existing public native probability methods.
+No probability formula, numerical constant, quantile search or third-party
+implementation is added. Native source edits document the purpose and
+nonempty coefficient-vector shape of Landau's polynomial helper and guard
+positive-infinity density limits in Rayleigh and asymptotic Kolmogorov methods.
+Arcsine inverse survival evaluation uses the complementary lower-tail sine
+identity already underlying its native quantile formula, avoiding subtraction
+of nearly equal values. All existing
+numerical provenance and license notices continue to apply. Independent
+references use the installed SciPy public API; native/C comparisons validate
+scalar, uniform and elementwise calling forms. No new dependency or
+third-party license text is imported.

@@ -3738,3 +3738,75 @@ The focused scope covers every new method and the four changed numerical
 families, their quantile/sampling paths, and existing binding/likelihood
 integration. No shared numerical helper changed. The full numerical suite was
 not rerun; it remains required once before merge/release.
+
+## Additional continuous location/scale probability families
+
+Twenty additional families expose `pdf`, `logpdf`, `cdf`, `sf`, `logcdf`,
+`logsf`, `ppf` and `isf`, with default `loc=0.0`, `scale=1.0`. These include
+uniform, Rayleigh, both Gumbel orientations, half-normal, half-Cauchy, Maxwell,
+arcsine, cosine, semicircular, anglit, Moyal, hyperbolic secant, half-logistic,
+Levy and reflected Levy, Wald, Gibrat, asymptotic Kolmogorov and Landau.
+See [probability contracts and examples](../../docs/location_scale_probability.md).
+
+All methods accept broadcastable real observations/probabilities and parameters,
+preserve native NaN results, and support caller-owned NumPy `out` buffers.
+The 480 available C entry points reuse 60 existing scalar symbols and add 420
+symbols. The numerical implementations are retained with localized corrections
+to Rayleigh/asymptotic-Kolmogorov infinite density limits and arcsine inverse
+survival cancellation near probability one.
+
+Focused checks:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_location_scale_probability.py -v
+```
+
+Validation on 2026-11-30: six location/scale probability tests, ten existing
+continuous-binding tests, seven discrete-probability regressions and nine
+continuous-likelihood tests passed (32 test methods). All ran against checked
+and optimized Windows DLLs built from the 357-source reviewed closure with GNU
+Fortran 17.0.0 20260510 (experimental). Checked flags were
+`-O0 -g -fcheck=all -fbacktrace`; optimized flags were `-O3`. Both builds used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GCC/G++ 17.0.0 20260510 (experimental) compiled C11/C++17 clients with
+`-Wall -Wextra -Werror`.
+
+```text
+python bindings/python/build_library.py --checked
+python bindings/python/build_library.py
+python -m unittest discover -s bindings/python/tests -p test_location_scale_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+python -m unittest discover -s bindings/python/tests -p test_discrete_probability.py -v
+python -m unittest discover -s bindings/python/tests -p test_likelihood_continuous.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The new native comparison program checked 3,840 native/C results per profile
+across all 160 methods and scalar, uniform and elementwise forms, including
+nonfinite inputs, probability endpoints and invalid parameter elements.
+C11/C++17 clients called all 480 available symbols in each profile. Separate
+native regression checks passed for Rayleigh/Kolmogorov infinite density limits
+and the arcsine complementary-quantile identity, including direct checked and
+optimized source compilation. Ordinary-likelihood regressions checked the
+corrected infinite density limits through the Python reduction interfaces.
+
+Independent ordinary references use SciPy 1.15.3; mathematical limits replace
+its NaN infinite-density results where appropriate. Affine identities,
+broadcasting, caller-owned output buffers, shape and stride conversions,
+empty calls, NULL-pointer and oversized-length guards, tails and
+quantile round trips passed. Arcsine endpoint quantiles use representable-value
+brackets and the smaller complementary probability, as described in the
+[numerical limitations](../../docs/location_scale_probability.md).
+
+All 428 generated artifacts passed the official consistency check. Static
+review preserved all existing generated method specifications/header includes
+and verified one FPM definition per C symbol (60 existing scalar symbols reused,
+420 symbols added). Final probability-comment regeneration was verified to
+leave all Fortran declarations and executable statements unchanged; the
+numerical tests were not repeated for those comment-only edits.
+New Fortran ASCII/line limits, documentation links and diff
+formatting passed. Landau's native change is documentation-only; no shared
+numerical helper, generator/runtime or build script changed. The focused scope
+covers the additive interfaces and three localized numerical fixes, including
+their affected likelihood integration. The full numerical suite was not rerun;
+run it once on the final state before merge/release.

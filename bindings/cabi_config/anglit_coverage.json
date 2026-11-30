@@ -1,0 +1,129 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_anglit_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_cdf_vec_f64",
+        "scifort_anglit_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_isf_f64",
+        "scifort_anglit_isf_vec_f64",
+        "scifort_anglit_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_logcdf_f64",
+        "scifort_anglit_logcdf_vec_f64",
+        "scifort_anglit_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_logpdf_f64",
+        "scifort_anglit_logpdf_vec_f64",
+        "scifort_anglit_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_logsf_f64",
+        "scifort_anglit_logsf_vec_f64",
+        "scifort_anglit_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_anglit_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_pdf_vec_f64",
+        "scifort_anglit_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_anglit_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_ppf_vec_f64",
+        "scifort_anglit_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "anglit_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_anglit_sf_f64",
+        "scifort_anglit_sf_vec_f64",
+        "scifort_anglit_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/anglit_probability_bridge.f90",
+  "source_sha256": "e606ebe699e7d94c1de2b4f8b10537928cc8fc7bf62cb85884fbea91de1f1a92"
+}

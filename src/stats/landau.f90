@@ -358,8 +358,10 @@ contains
     end function left_logcdf
 
     pure subroutine polynomial_and_derivative(x, coefficients, value, derivative)
+        !! Evaluate a polynomial and its first derivative by Horner recurrence.
+        !! n = size(coefficients), n >= 1; the dummy uses bounds 0:n-1.
         real(dp), intent(in) :: x !! polynomial argument
-        real(dp), intent(in) :: coefficients(0:) !! coefficients in ascending powers
+        real(dp), intent(in) :: coefficients(0:) !! shape (n); coefficients in ascending powers
         real(dp), intent(out) :: value !! polynomial value
         real(dp), intent(out) :: derivative !! derivative with respect to x
         integer :: k

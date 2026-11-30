@@ -1,0 +1,73 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "uniform_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_uniform_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "uniform_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "uniform_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "uniform_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "uniform_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "uniform_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_uniform_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "uniform_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_uniform_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "uniform_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/uniform_probability_bridge.f90",
+  "source_sha256": "3b54840b22216bead460a3be939d0ade2830f284d38cef87ad55657a3099080b"
+}

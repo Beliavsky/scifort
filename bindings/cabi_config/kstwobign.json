@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/kstwobign_probability_bridge.f90",
+  "module": "scifort_kstwobign_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_kstwobign",
+  "header_guard": "SCIFORT_GENERATED_KSTWOBIGN_H",
+  "argument_docs": {
+    "x": "point at which the density is evaluated",
+    "loc": "lower support endpoint; required at this boundary",
+    "scale": "positive scale parameter; required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "kstwobign_pdf": {
+      "vector_symbol": "scifort_kstwobign_pdf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_kstwobign_pdf_f64"
+    },
+    "kstwobign_logpdf": {
+      "vector_symbol": "scifort_kstwobign_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kstwobign_logpdf_f64"
+    },
+    "kstwobign_cdf": {
+      "vector_symbol": "scifort_kstwobign_cdf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_kstwobign_cdf_f64"
+    },
+    "kstwobign_sf": {
+      "vector_symbol": "scifort_kstwobign_sf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kstwobign_sf_f64"
+    },
+    "kstwobign_logcdf": {
+      "vector_symbol": "scifort_kstwobign_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kstwobign_logcdf_f64"
+    },
+    "kstwobign_logsf": {
+      "vector_symbol": "scifort_kstwobign_logsf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kstwobign_logsf_f64"
+    },
+    "kstwobign_ppf": {
+      "vector_symbol": "scifort_kstwobign_ppf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_kstwobign_ppf_f64"
+    },
+    "kstwobign_isf": {
+      "vector_symbol": "scifort_kstwobign_isf_vec_f64",
+      "elementwise_symbol": "scifort_kstwobign_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_kstwobign_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/kstwobign_generated.f90",
+    "header": "include/scifort_generated_kstwobign.h",
+    "coverage": "bindings/cabi_config/kstwobign_coverage.json"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/moyal_probability_bridge.f90",
+  "module": "scifort_moyal_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_moyal",
+  "header_guard": "SCIFORT_GENERATED_MOYAL_H",
+  "argument_docs": {
+    "x": "point at which the density is evaluated",
+    "loc": "location parameter; required at this boundary",
+    "scale": "positive scale parameter; required at this boundary",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "moyal_pdf": {
+      "vector_symbol": "scifort_moyal_pdf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_moyal_pdf_f64"
+    },
+    "moyal_logpdf": {
+      "vector_symbol": "scifort_moyal_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_moyal_logpdf_f64"
+    },
+    "moyal_cdf": {
+      "vector_symbol": "scifort_moyal_cdf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_moyal_cdf_f64"
+    },
+    "moyal_sf": {
+      "vector_symbol": "scifort_moyal_sf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_moyal_sf_f64"
+    },
+    "moyal_logcdf": {
+      "vector_symbol": "scifort_moyal_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_moyal_logcdf_f64"
+    },
+    "moyal_logsf": {
+      "vector_symbol": "scifort_moyal_logsf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_moyal_logsf_f64"
+    },
+    "moyal_ppf": {
+      "vector_symbol": "scifort_moyal_ppf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_moyal_ppf_f64"
+    },
+    "moyal_isf": {
+      "vector_symbol": "scifort_moyal_isf_vec_f64",
+      "elementwise_symbol": "scifort_moyal_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_moyal_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/moyal_generated.f90",
+    "header": "include/scifort_generated_moyal.h",
+    "coverage": "bindings/cabi_config/moyal_coverage.json"
+  }
+}
