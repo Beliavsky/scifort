@@ -4143,3 +4143,46 @@ numerical suite was not rerun; run it once on the final state before merge/relea
 ```text
 fpm test --profile debug --target test_distribution_special_c_api
 ```
+
+### Core probability special-function validation (2026-11-30)
+
+The [24 core kernel interfaces](../../docs/core_probability_special.md) add
+72 symbols to `api.special` (71 methods and 213 symbols total). Six focused
+Python test methods passed separately with checked and optimized builds using
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, NumPy 2.2.6
+and SciPy 1.15.3. Each profile includes 360 native/C comparisons and C11/C++17
+clients calling all 72 added symbols. Independent references, extreme/log
+tails, inverse residuals, endpoints, NaNs, broadcasting, outputs, layouts,
+empty arrays, and pointer-bulk NULL/length validation passed. Prior-helper
+reference and C-call checks also passed for all 47 earlier methods.
+
+For this forwarding-only change, the tests compiled the changed bridge and
+generated C module against completed matching-profile native-library caches,
+in separate processes to keep Windows DLL dependencies in the correct profile.
+Native source hashes and the 596-source dependency closure are unchanged.
+The checked interface flags were `-O0 -g -fcheck=all -fbacktrace`; optimized
+flags were `-O3`. Both used `-std=f2018 -fimplicit-none
+-Werror=implicit-interface -shared -fPIC`. C clients used `-std=c11` or
+`-std=c++17` with `-Wall -Wextra -Werror`.
+
+Exact local CMD checks (the cache paths are specific to this checkout):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_core_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_core_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+With `SCIFORT_SPECIAL_BASELINE` unset, the same test command uses the regular
+standalone builder and tests both complete current libraries. The optional
+Windows baseline mode is for known unchanged native code; it does not replace
+full builds after numerical/dependency changes. The 902-artifact consistency
+check passed. Static review preserved every old bridge body, Python method
+specification and C declaration, and checked ASCII, line limits, tables and
+local links. Logs are in `build/core_probability_*.log` (not tracked).
+
+No full FPM build or numerical suite was run for this isolated interface
+batch. Run the full suite once on the final code state before merge/release.

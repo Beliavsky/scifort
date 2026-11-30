@@ -13258,3 +13258,15 @@ fixture solutions and check native branch choices separately. Noncentral-t
 inverse references likewise use bracketed stats.nct.cdf roots and stats.nct.ppf,
 avoiding the older legacy inverse accuracy limits. No SciPy,
 CDFLIB, Boost or Cephes implementation source was copied or adapted.
+
+### Core probability special-function interfaces (2026-11-30)
+
+The additional 24 forwarding procedures, configuration, documentation and
+interface tests are original MIT SciFort code. They call the existing
+incomplete-beta, incomplete-gamma and elementary modules without changing
+numerical implementations, constants, convergence rules or public native APIs.
+Existing kernel provenance and notices remain applicable. No implementation
+source or new dependency was imported. Independent tests use installed SciPy
+public APIs and beta/gamma/normal/entropy identities, including exponential
+gamma tails beyond probability underflow. Review of all three native modules,
+including private helpers, found no assumed-shape dummy arrays.

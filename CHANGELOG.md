@@ -1,3 +1,12 @@
+## 2026-11-30 - Core probability special-function interfaces
+
+- Add 24 existing beta/gamma, normal, logistic and entropy kernels to
+  `api.special`, with 72 additional scalar, bulk and elementwise C symbols.
+- Preserve native algorithms and endpoint conventions; document logarithmic
+  gamma-tail SciFort extensions and the native negative-infinite gammaln limit.
+- Add focused reference, tail, buffer, native/C and C11/C++17 interface tests.
+- Review all three native modules for assumed-shape constraints; none are present.
+
 ## 2026-11-30 - Distribution special-function C and Python interfaces
 
 - Expose all 47 central/noncentral distribution special helpers as

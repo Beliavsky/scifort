@@ -1,9 +1,11 @@
 # Distribution special-function interfaces
 
-`api.special` exposes these 47 existing native helpers with the argument order
+`api.special` includes these 47 existing native helpers with the argument order
 used by SciPy's special-function API. All arguments are required. Each method
 has scalar, uniform-parameter bulk and elementwise C entry points, and NumPy
-broadcasting/output-buffer support in Python. There are 141 new C symbols.
+broadcasting/output-buffer support in Python. These helpers have 141 C symbols. Another
+[24 core probability kernels](core_probability_special.md) bring the group
+to 71 methods and 213 C symbols.
 
 The [central native helpers](../src/special/distribution_helpers.f90) and
 [noncentral native helpers](../src/special/noncentral_distribution_helpers.f90)

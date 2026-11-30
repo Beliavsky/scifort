@@ -10,48 +10,72 @@ module scifort_c_api_generated_distribution_special
     use scifort_distribution_special_bridge, only : cg_native_2 => special_bdtri
     use scifort_distribution_special_bridge, only : cg_native_3 => special_bdtrik
     use scifort_distribution_special_bridge, only : cg_native_4 => special_bdtrin
-    use scifort_distribution_special_bridge, only : cg_native_5 => special_btdtria
-    use scifort_distribution_special_bridge, only : cg_native_6 => special_btdtrib
-    use scifort_distribution_special_bridge, only : cg_native_7 => special_chdtr
-    use scifort_distribution_special_bridge, only : cg_native_8 => special_chdtrc
-    use scifort_distribution_special_bridge, only : cg_native_9 => special_chdtri
-    use scifort_distribution_special_bridge, only : cg_native_10 => special_chdtriv
-    use scifort_distribution_special_bridge, only : cg_native_11 => special_chndtr
-    use scifort_distribution_special_bridge, only : cg_native_12 => special_chndtridf
-    use scifort_distribution_special_bridge, only : cg_native_13 => special_chndtrinc
-    use scifort_distribution_special_bridge, only : cg_native_14 => special_chndtrix
-    use scifort_distribution_special_bridge, only : cg_native_15 => special_fdtr
-    use scifort_distribution_special_bridge, only : cg_native_16 => special_fdtrc
-    use scifort_distribution_special_bridge, only : cg_native_17 => special_fdtri
-    use scifort_distribution_special_bridge, only : cg_native_18 => special_fdtridfd
-    use scifort_distribution_special_bridge, only : cg_native_19 => special_gdtr
-    use scifort_distribution_special_bridge, only : cg_native_20 => special_gdtrc
-    use scifort_distribution_special_bridge, only : cg_native_21 => special_gdtria
-    use scifort_distribution_special_bridge, only : cg_native_22 => special_gdtrib
-    use scifort_distribution_special_bridge, only : cg_native_23 => special_gdtrix
-    use scifort_distribution_special_bridge, only : cg_native_24 => special_nbdtr
-    use scifort_distribution_special_bridge, only : cg_native_25 => special_nbdtrc
-    use scifort_distribution_special_bridge, only : cg_native_26 => special_nbdtri
-    use scifort_distribution_special_bridge, only : cg_native_27 => special_nbdtrik
-    use scifort_distribution_special_bridge, only : cg_native_28 => special_nbdtrin
-    use scifort_distribution_special_bridge, only : cg_native_29 => special_ncfdtr
-    use scifort_distribution_special_bridge, only : cg_native_30 => special_ncfdtri
-    use scifort_distribution_special_bridge, only : cg_native_31 => special_ncfdtridfd
-    use scifort_distribution_special_bridge, only : cg_native_32 => special_ncfdtridfn
-    use scifort_distribution_special_bridge, only : cg_native_33 => special_ncfdtrinc
-    use scifort_distribution_special_bridge, only : cg_native_34 => special_nctdtr
-    use scifort_distribution_special_bridge, only : cg_native_35 => special_nctdtridf
-    use scifort_distribution_special_bridge, only : cg_native_36 => special_nctdtrinc
-    use scifort_distribution_special_bridge, only : cg_native_37 => special_nctdtrit
-    use scifort_distribution_special_bridge, only : cg_native_38 => special_nrdtrimn
-    use scifort_distribution_special_bridge, only : cg_native_39 => special_nrdtrisd
-    use scifort_distribution_special_bridge, only : cg_native_40 => special_pdtr
-    use scifort_distribution_special_bridge, only : cg_native_41 => special_pdtrc
-    use scifort_distribution_special_bridge, only : cg_native_42 => special_pdtri
-    use scifort_distribution_special_bridge, only : cg_native_43 => special_pdtrik
-    use scifort_distribution_special_bridge, only : cg_native_44 => special_stdtr
-    use scifort_distribution_special_bridge, only : cg_native_45 => special_stdtridf
-    use scifort_distribution_special_bridge, only : cg_native_46 => special_stdtrit
+    use scifort_distribution_special_bridge, only : cg_native_5 => special_betainc
+    use scifort_distribution_special_bridge, only : cg_native_6 => special_betaincc
+    use scifort_distribution_special_bridge, only : cg_native_7 => special_betainccinv
+    use scifort_distribution_special_bridge, only : cg_native_8 => special_betaincinv
+    use scifort_distribution_special_bridge, only : cg_native_9 => special_betaln
+    use scifort_distribution_special_bridge, only : cg_native_10 => special_btdtria
+    use scifort_distribution_special_bridge, only : cg_native_11 => special_btdtrib
+    use scifort_distribution_special_bridge, only : cg_native_12 => special_chdtr
+    use scifort_distribution_special_bridge, only : cg_native_13 => special_chdtrc
+    use scifort_distribution_special_bridge, only : cg_native_14 => special_chdtri
+    use scifort_distribution_special_bridge, only : cg_native_15 => special_chdtriv
+    use scifort_distribution_special_bridge, only : cg_native_16 => special_chndtr
+    use scifort_distribution_special_bridge, only : cg_native_17 => special_chndtridf
+    use scifort_distribution_special_bridge, only : cg_native_18 => special_chndtrinc
+    use scifort_distribution_special_bridge, only : cg_native_19 => special_chndtrix
+    use scifort_distribution_special_bridge, only : cg_native_20 => special_digamma
+    use scifort_distribution_special_bridge, only : cg_native_21 => special_entr
+    use scifort_distribution_special_bridge, only : cg_native_22 => special_expit
+    use scifort_distribution_special_bridge, only : cg_native_23 => special_fdtr
+    use scifort_distribution_special_bridge, only : cg_native_24 => special_fdtrc
+    use scifort_distribution_special_bridge, only : cg_native_25 => special_fdtri
+    use scifort_distribution_special_bridge, only : cg_native_26 => special_fdtridfd
+    use scifort_distribution_special_bridge, only : cg_native_27 => special_gammainc
+    use scifort_distribution_special_bridge, only : cg_native_28 => special_gammaincc
+    use scifort_distribution_special_bridge, only : cg_native_29 => special_gammainccinv
+    use scifort_distribution_special_bridge, only : cg_native_30 => special_gammaincinv
+    use scifort_distribution_special_bridge, only : cg_native_31 => special_gammaln
+    use scifort_distribution_special_bridge, only : cg_native_32 => special_gdtr
+    use scifort_distribution_special_bridge, only : cg_native_33 => special_gdtrc
+    use scifort_distribution_special_bridge, only : cg_native_34 => special_gdtria
+    use scifort_distribution_special_bridge, only : cg_native_35 => special_gdtrib
+    use scifort_distribution_special_bridge, only : cg_native_36 => special_gdtrix
+    use scifort_distribution_special_bridge, only : cg_native_37 => special_kl_div
+    use scifort_distribution_special_bridge, only : cg_native_38 => special_log_expit
+    use scifort_distribution_special_bridge, only : cg_native_39 => special_log_gammainc
+    use scifort_distribution_special_bridge, only : cg_native_40 => special_log_gammaincc
+    use scifort_distribution_special_bridge, only : cg_native_41 => special_log_ndtr
+    use scifort_distribution_special_bridge, only : cg_native_42 => special_logit
+    use scifort_distribution_special_bridge, only : cg_native_43 => special_nbdtr
+    use scifort_distribution_special_bridge, only : cg_native_44 => special_nbdtrc
+    use scifort_distribution_special_bridge, only : cg_native_45 => special_nbdtri
+    use scifort_distribution_special_bridge, only : cg_native_46 => special_nbdtrik
+    use scifort_distribution_special_bridge, only : cg_native_47 => special_nbdtrin
+    use scifort_distribution_special_bridge, only : cg_native_48 => special_ncfdtr
+    use scifort_distribution_special_bridge, only : cg_native_49 => special_ncfdtri
+    use scifort_distribution_special_bridge, only : cg_native_50 => special_ncfdtridfd
+    use scifort_distribution_special_bridge, only : cg_native_51 => special_ncfdtridfn
+    use scifort_distribution_special_bridge, only : cg_native_52 => special_ncfdtrinc
+    use scifort_distribution_special_bridge, only : cg_native_53 => special_nctdtr
+    use scifort_distribution_special_bridge, only : cg_native_54 => special_nctdtridf
+    use scifort_distribution_special_bridge, only : cg_native_55 => special_nctdtrinc
+    use scifort_distribution_special_bridge, only : cg_native_56 => special_nctdtrit
+    use scifort_distribution_special_bridge, only : cg_native_57 => special_ndtr
+    use scifort_distribution_special_bridge, only : cg_native_58 => special_ndtri
+    use scifort_distribution_special_bridge, only : cg_native_59 => special_ndtri_exp
+    use scifort_distribution_special_bridge, only : cg_native_60 => special_nrdtrimn
+    use scifort_distribution_special_bridge, only : cg_native_61 => special_nrdtrisd
+    use scifort_distribution_special_bridge, only : cg_native_62 => special_pdtr
+    use scifort_distribution_special_bridge, only : cg_native_63 => special_pdtrc
+    use scifort_distribution_special_bridge, only : cg_native_64 => special_pdtri
+    use scifort_distribution_special_bridge, only : cg_native_65 => special_pdtrik
+    use scifort_distribution_special_bridge, only : cg_native_66 => special_psi
+    use scifort_distribution_special_bridge, only : cg_native_67 => special_rel_entr
+    use scifort_distribution_special_bridge, only : cg_native_68 => special_stdtr
+    use scifort_distribution_special_bridge, only : cg_native_69 => special_stdtridf
+    use scifort_distribution_special_bridge, only : cg_native_70 => special_stdtrit
     implicit none
     private
     public :: scifort_bdtr_elementwise_f64
@@ -69,6 +93,21 @@ module scifort_c_api_generated_distribution_special
     public :: scifort_bdtrin_elementwise_f64
     public :: scifort_bdtrin_f64
     public :: scifort_bdtrin_vec_f64
+    public :: scifort_betainc_elementwise_f64
+    public :: scifort_betainc_f64
+    public :: scifort_betainc_vec_f64
+    public :: scifort_betaincc_elementwise_f64
+    public :: scifort_betaincc_f64
+    public :: scifort_betaincc_vec_f64
+    public :: scifort_betainccinv_elementwise_f64
+    public :: scifort_betainccinv_f64
+    public :: scifort_betainccinv_vec_f64
+    public :: scifort_betaincinv_elementwise_f64
+    public :: scifort_betaincinv_f64
+    public :: scifort_betaincinv_vec_f64
+    public :: scifort_betaln_elementwise_f64
+    public :: scifort_betaln_f64
+    public :: scifort_betaln_vec_f64
     public :: scifort_btdtria_elementwise_f64
     public :: scifort_btdtria_f64
     public :: scifort_btdtria_vec_f64
@@ -99,6 +138,15 @@ module scifort_c_api_generated_distribution_special
     public :: scifort_chndtrix_elementwise_f64
     public :: scifort_chndtrix_f64
     public :: scifort_chndtrix_vec_f64
+    public :: scifort_digamma_elementwise_f64
+    public :: scifort_digamma_f64
+    public :: scifort_digamma_vec_f64
+    public :: scifort_entr_elementwise_f64
+    public :: scifort_entr_f64
+    public :: scifort_entr_vec_f64
+    public :: scifort_expit_elementwise_f64
+    public :: scifort_expit_f64
+    public :: scifort_expit_vec_f64
     public :: scifort_fdtr_elementwise_f64
     public :: scifort_fdtr_f64
     public :: scifort_fdtr_vec_f64
@@ -111,6 +159,21 @@ module scifort_c_api_generated_distribution_special
     public :: scifort_fdtridfd_elementwise_f64
     public :: scifort_fdtridfd_f64
     public :: scifort_fdtridfd_vec_f64
+    public :: scifort_gammainc_elementwise_f64
+    public :: scifort_gammainc_f64
+    public :: scifort_gammainc_vec_f64
+    public :: scifort_gammaincc_elementwise_f64
+    public :: scifort_gammaincc_f64
+    public :: scifort_gammaincc_vec_f64
+    public :: scifort_gammainccinv_elementwise_f64
+    public :: scifort_gammainccinv_f64
+    public :: scifort_gammainccinv_vec_f64
+    public :: scifort_gammaincinv_elementwise_f64
+    public :: scifort_gammaincinv_f64
+    public :: scifort_gammaincinv_vec_f64
+    public :: scifort_gammaln_elementwise_f64
+    public :: scifort_gammaln_f64
+    public :: scifort_gammaln_vec_f64
     public :: scifort_gdtr_elementwise_f64
     public :: scifort_gdtr_f64
     public :: scifort_gdtr_vec_f64
@@ -126,6 +189,24 @@ module scifort_c_api_generated_distribution_special
     public :: scifort_gdtrix_elementwise_f64
     public :: scifort_gdtrix_f64
     public :: scifort_gdtrix_vec_f64
+    public :: scifort_kl_div_elementwise_f64
+    public :: scifort_kl_div_f64
+    public :: scifort_kl_div_vec_f64
+    public :: scifort_log_expit_elementwise_f64
+    public :: scifort_log_expit_f64
+    public :: scifort_log_expit_vec_f64
+    public :: scifort_log_gammainc_elementwise_f64
+    public :: scifort_log_gammainc_f64
+    public :: scifort_log_gammainc_vec_f64
+    public :: scifort_log_gammaincc_elementwise_f64
+    public :: scifort_log_gammaincc_f64
+    public :: scifort_log_gammaincc_vec_f64
+    public :: scifort_log_ndtr_elementwise_f64
+    public :: scifort_log_ndtr_f64
+    public :: scifort_log_ndtr_vec_f64
+    public :: scifort_logit_elementwise_f64
+    public :: scifort_logit_f64
+    public :: scifort_logit_vec_f64
     public :: scifort_nbdtr_elementwise_f64
     public :: scifort_nbdtr_f64
     public :: scifort_nbdtr_vec_f64
@@ -168,6 +249,15 @@ module scifort_c_api_generated_distribution_special
     public :: scifort_nctdtrit_elementwise_f64
     public :: scifort_nctdtrit_f64
     public :: scifort_nctdtrit_vec_f64
+    public :: scifort_ndtr_elementwise_f64
+    public :: scifort_ndtr_f64
+    public :: scifort_ndtr_vec_f64
+    public :: scifort_ndtri_elementwise_f64
+    public :: scifort_ndtri_exp_elementwise_f64
+    public :: scifort_ndtri_exp_f64
+    public :: scifort_ndtri_exp_vec_f64
+    public :: scifort_ndtri_f64
+    public :: scifort_ndtri_vec_f64
     public :: scifort_nrdtrimn_elementwise_f64
     public :: scifort_nrdtrimn_f64
     public :: scifort_nrdtrimn_vec_f64
@@ -186,6 +276,12 @@ module scifort_c_api_generated_distribution_special
     public :: scifort_pdtrik_elementwise_f64
     public :: scifort_pdtrik_f64
     public :: scifort_pdtrik_vec_f64
+    public :: scifort_psi_elementwise_f64
+    public :: scifort_psi_f64
+    public :: scifort_psi_vec_f64
+    public :: scifort_rel_entr_elementwise_f64
+    public :: scifort_rel_entr_f64
+    public :: scifort_rel_entr_vec_f64
     public :: scifort_stdtr_elementwise_f64
     public :: scifort_stdtr_f64
     public :: scifort_stdtr_vec_f64
@@ -343,7 +439,7 @@ contains
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! CDF or log probability; see domain; required
         real(c_double) :: cg_result
 
         cg_result=real(cg_native_2( &
@@ -359,7 +455,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! CDF or log probability; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -391,7 +487,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! count threshold; see method domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! count or shape; integer-valued where required; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! target CDF probability in [0,1]; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! CDF or log probability; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -411,7 +507,7 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_bdtrik_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
@@ -427,7 +523,7 @@ contains
         bind(c, name="scifort_bdtrik_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! target CDF probability in [0,1]; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
@@ -459,7 +555,7 @@ contains
         bind(c, name="scifort_bdtrik_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! target CDF probability in [0,1]; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! CDF or log probability; see domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! count or shape; integer-valued where required; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
@@ -482,7 +578,7 @@ contains
         result(cg_result) bind(c, name="scifort_bdtrin_f64")
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
@@ -498,7 +594,7 @@ contains
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
@@ -530,7 +626,7 @@ contains
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! count threshold; see method domain; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! target CDF probability in [0,1]; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! CDF or log probability; see domain; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
@@ -547,29 +643,29 @@ contains
         cg_status=0_c_int
     end subroutine scifort_bdtrin_elementwise_f64
 
-    function scifort_btdtria_f64( &
+    function scifort_betainc_f64( &
         cg_arg_0, cg_arg_1, cg_arg_2) &
-        result(cg_result) bind(c, name="scifort_btdtria_f64")
+        result(cg_result) bind(c, name="scifort_betainc_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
         cg_result=real(cg_native_5( &
-            p=real(cg_arg_0,cg_kind), &
+            a=real(cg_arg_0,cg_kind), &
             b=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
-    end function scifort_btdtria_f64
+    end function scifort_betainc_f64
 
-    subroutine scifort_btdtria_vec_f64( &
+    subroutine scifort_betainc_vec_f64( &
         cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
-        bind(c, name="scifort_btdtria_vec_f64")
+        bind(c, name="scifort_betainc_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -587,21 +683,21 @@ contains
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
             cg_y(cg_i)=real(cg_native_5( &
-                p=real(cg_x(cg_i),cg_kind), &
+                a=real(cg_x(cg_i),cg_kind), &
                 b=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
         end do
         cg_status=0_c_int
-    end subroutine scifort_btdtria_vec_f64
+    end subroutine scifort_betainc_vec_f64
 
-    subroutine scifort_btdtria_elementwise_f64( &
+    subroutine scifort_betainc_elementwise_f64( &
         cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
-        bind(c, name="scifort_btdtria_elementwise_f64")
+        bind(c, name="scifort_betainc_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! probability; see method endpoint contract; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -610,36 +706,36 @@ contains
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
             cg_output(cg_i)=real(cg_native_5( &
-                p=real(cg_arg_0(cg_i),cg_kind), &
+                a=real(cg_arg_0(cg_i),cg_kind), &
                 b=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
         end do
         cg_status=0_c_int
-    end subroutine scifort_btdtria_elementwise_f64
+    end subroutine scifort_betainc_elementwise_f64
 
-    function scifort_btdtrib_f64( &
+    function scifort_betaincc_f64( &
         cg_arg_0, cg_arg_1, cg_arg_2) &
-        result(cg_result) bind(c, name="scifort_btdtrib_f64")
+        result(cg_result) bind(c, name="scifort_betaincc_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
         cg_result=real(cg_native_6( &
             a=real(cg_arg_0,cg_kind), &
-            p=real(cg_arg_1,cg_kind), &
+            b=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
-    end function scifort_btdtrib_f64
+    end function scifort_betaincc_f64
 
-    subroutine scifort_btdtrib_vec_f64( &
+    subroutine scifort_betaincc_vec_f64( &
         cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
-        bind(c, name="scifort_btdtrib_vec_f64")
+        bind(c, name="scifort_betaincc_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -658,20 +754,20 @@ contains
         do cg_i=1,int(cg_count)
             cg_y(cg_i)=real(cg_native_6( &
                 a=real(cg_x(cg_i),cg_kind), &
-                p=real(cg_arg_1,cg_kind), &
+                b=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
         end do
         cg_status=0_c_int
-    end subroutine scifort_btdtrib_vec_f64
+    end subroutine scifort_betaincc_vec_f64
 
-    subroutine scifort_btdtrib_elementwise_f64( &
+    subroutine scifort_betaincc_elementwise_f64( &
         cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
-        bind(c, name="scifort_btdtrib_elementwise_f64")
+        bind(c, name="scifort_betaincc_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive rate or shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! probability; see method endpoint contract; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -681,32 +777,35 @@ contains
         do cg_i=1,int(cg_count)
             cg_output(cg_i)=real(cg_native_6( &
                 a=real(cg_arg_0(cg_i),cg_kind), &
-                p=real(cg_arg_1(cg_i),cg_kind), &
+                b=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
         end do
         cg_status=0_c_int
-    end subroutine scifort_btdtrib_elementwise_f64
+    end subroutine scifort_betaincc_elementwise_f64
 
-    function scifort_chdtr_f64( &
-        cg_arg_0, cg_arg_1) &
-        result(cg_result) bind(c, name="scifort_chdtr_f64")
+    function scifort_betainccinv_f64( &
+        cg_arg_0, cg_arg_1, cg_arg_2) &
+        result(cg_result) bind(c, name="scifort_betainccinv_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! upper-tail probability in [0,1]; required
         real(c_double) :: cg_result
 
         cg_result=real(cg_native_7( &
-            v=real(cg_arg_0,cg_kind), &
-            x=real(cg_arg_1,cg_kind)),c_double)
-    end function scifort_chdtr_f64
+            a=real(cg_arg_0,cg_kind), &
+            b=real(cg_arg_1,cg_kind), &
+            q=real(cg_arg_2,cg_kind)),c_double)
+    end function scifort_betainccinv_f64
 
-    subroutine scifort_chdtr_vec_f64( &
-        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
-        bind(c, name="scifort_chdtr_vec_f64")
+    subroutine scifort_betainccinv_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_betainccinv_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! upper-tail probability in [0,1]; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -724,19 +823,21 @@ contains
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
             cg_y(cg_i)=real(cg_native_7( &
-                v=real(cg_x(cg_i),cg_kind), &
-                x=real(cg_arg_1,cg_kind)),c_double)
+                a=real(cg_x(cg_i),cg_kind), &
+                b=real(cg_arg_1,cg_kind), &
+                q=real(cg_arg_2,cg_kind)),c_double)
         end do
         cg_status=0_c_int
-    end subroutine scifort_chdtr_vec_f64
+    end subroutine scifort_betainccinv_vec_f64
 
-    subroutine scifort_chdtr_elementwise_f64( &
-        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
-        bind(c, name="scifort_chdtr_elementwise_f64")
+    subroutine scifort_betainccinv_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_betainccinv_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive degrees of freedom; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! upper-tail probability in [0,1]; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -745,32 +846,36 @@ contains
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
             cg_output(cg_i)=real(cg_native_7( &
-                v=real(cg_arg_0(cg_i),cg_kind), &
-                x=real(cg_arg_1(cg_i),cg_kind)),c_double)
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                b=real(cg_arg_1(cg_i),cg_kind), &
+                q=real(cg_arg_2(cg_i),cg_kind)),c_double)
         end do
         cg_status=0_c_int
-    end subroutine scifort_chdtr_elementwise_f64
+    end subroutine scifort_betainccinv_elementwise_f64
 
-    function scifort_chdtrc_f64( &
-        cg_arg_0, cg_arg_1) &
-        result(cg_result) bind(c, name="scifort_chdtrc_f64")
+    function scifort_betaincinv_f64( &
+        cg_arg_0, cg_arg_1, cg_arg_2) &
+        result(cg_result) bind(c, name="scifort_betaincinv_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
         cg_result=real(cg_native_8( &
-            v=real(cg_arg_0,cg_kind), &
-            x=real(cg_arg_1,cg_kind)),c_double)
-    end function scifort_chdtrc_f64
+            a=real(cg_arg_0,cg_kind), &
+            b=real(cg_arg_1,cg_kind), &
+            p=real(cg_arg_2,cg_kind)),c_double)
+    end function scifort_betaincinv_f64
 
-    subroutine scifort_chdtrc_vec_f64( &
-        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
-        bind(c, name="scifort_chdtrc_vec_f64")
+    subroutine scifort_betaincinv_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_betaincinv_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -788,6 +893,341 @@ contains
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
             cg_y(cg_i)=real(cg_native_8( &
+                a=real(cg_x(cg_i),cg_kind), &
+                b=real(cg_arg_1,cg_kind), &
+                p=real(cg_arg_2,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_betaincinv_vec_f64
+
+    subroutine scifort_betaincinv_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_betaincinv_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! probability; see method endpoint contract; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_8( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                b=real(cg_arg_1(cg_i),cg_kind), &
+                p=real(cg_arg_2(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_betaincinv_elementwise_f64
+
+    function scifort_betaln_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_betaln_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_9( &
+            a=real(cg_arg_0,cg_kind), &
+            b=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_betaln_f64
+
+    subroutine scifort_betaln_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_betaln_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_9( &
+                a=real(cg_x(cg_i),cg_kind), &
+                b=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_betaln_vec_f64
+
+    subroutine scifort_betaln_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_betaln_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_9( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                b=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_betaln_elementwise_f64
+
+    function scifort_btdtria_f64( &
+        cg_arg_0, cg_arg_1, cg_arg_2) &
+        result(cg_result) bind(c, name="scifort_btdtria_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_10( &
+            p=real(cg_arg_0,cg_kind), &
+            b=real(cg_arg_1,cg_kind), &
+            x=real(cg_arg_2,cg_kind)),c_double)
+    end function scifort_btdtria_f64
+
+    subroutine scifort_btdtria_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_btdtria_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_10( &
+                p=real(cg_x(cg_i),cg_kind), &
+                b=real(cg_arg_1,cg_kind), &
+                x=real(cg_arg_2,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_btdtria_vec_f64
+
+    subroutine scifort_btdtria_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_btdtria_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! probability; see method endpoint contract; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_10( &
+                p=real(cg_arg_0(cg_i),cg_kind), &
+                b=real(cg_arg_1(cg_i),cg_kind), &
+                x=real(cg_arg_2(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_btdtria_elementwise_f64
+
+    function scifort_btdtrib_f64( &
+        cg_arg_0, cg_arg_1, cg_arg_2) &
+        result(cg_result) bind(c, name="scifort_btdtrib_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_11( &
+            a=real(cg_arg_0,cg_kind), &
+            p=real(cg_arg_1,cg_kind), &
+            x=real(cg_arg_2,cg_kind)),c_double)
+    end function scifort_btdtrib_f64
+
+    subroutine scifort_btdtrib_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_btdtrib_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_11( &
+                a=real(cg_x(cg_i),cg_kind), &
+                p=real(cg_arg_1,cg_kind), &
+                x=real(cg_arg_2,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_btdtrib_vec_f64
+
+    subroutine scifort_btdtrib_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_btdtrib_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! probability; see method endpoint contract; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_11( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                p=real(cg_arg_1(cg_i),cg_kind), &
+                x=real(cg_arg_2(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_btdtrib_elementwise_f64
+
+    function scifort_chdtr_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_chdtr_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_12( &
+            v=real(cg_arg_0,cg_kind), &
+            x=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_chdtr_f64
+
+    subroutine scifort_chdtr_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_chdtr_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_12( &
+                v=real(cg_x(cg_i),cg_kind), &
+                x=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_chdtr_vec_f64
+
+    subroutine scifort_chdtr_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_chdtr_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive degrees of freedom; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_12( &
+                v=real(cg_arg_0(cg_i),cg_kind), &
+                x=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_chdtr_elementwise_f64
+
+    function scifort_chdtrc_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_chdtrc_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_13( &
+            v=real(cg_arg_0,cg_kind), &
+            x=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_chdtrc_f64
+
+    subroutine scifort_chdtrc_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_chdtrc_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_13( &
                 v=real(cg_x(cg_i),cg_kind), &
                 x=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -800,7 +1240,7 @@ contains
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive degrees of freedom; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -808,7 +1248,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_8( &
+            cg_output(cg_i)=real(cg_native_13( &
                 v=real(cg_arg_0(cg_i),cg_kind), &
                 x=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -823,7 +1263,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_9( &
+        cg_result=real(cg_native_14( &
             v=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_chdtri_f64
@@ -851,7 +1291,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_9( &
+            cg_y(cg_i)=real(cg_native_14( &
                 v=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -872,7 +1312,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_9( &
+            cg_output(cg_i)=real(cg_native_14( &
                 v=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -884,10 +1324,10 @@ contains
         result(cg_result) bind(c, name="scifort_chdtriv_f64")
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_10( &
+        cg_result=real(cg_native_15( &
             p=real(cg_arg_0,cg_kind), &
             x=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_chdtriv_f64
@@ -898,7 +1338,7 @@ contains
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -915,7 +1355,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_10( &
+            cg_y(cg_i)=real(cg_native_15( &
                 p=real(cg_x(cg_i),cg_kind), &
                 x=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -928,7 +1368,7 @@ contains
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! probability; see method endpoint contract; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -936,7 +1376,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_10( &
+            cg_output(cg_i)=real(cg_native_15( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 x=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -947,12 +1387,12 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_chndtr_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! positive degrees of freedom; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! noncentrality parameter; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_11( &
+        cg_result=real(cg_native_16( &
             x=real(cg_arg_0,cg_kind), &
             df=real(cg_arg_1,cg_kind), &
             nc=real(cg_arg_2,cg_kind)),c_double)
@@ -963,7 +1403,7 @@ contains
         bind(c, name="scifort_chndtr_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! positive degrees of freedom; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! noncentrality parameter; see method domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
@@ -982,7 +1422,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_11( &
+            cg_y(cg_i)=real(cg_native_16( &
                 x=real(cg_x(cg_i),cg_kind), &
                 df=real(cg_arg_1,cg_kind), &
                 nc=real(cg_arg_2,cg_kind)),c_double)
@@ -995,7 +1435,7 @@ contains
         bind(c, name="scifort_chndtr_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive degrees of freedom; see method domain; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! noncentrality parameter; see method domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
@@ -1005,7 +1445,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_11( &
+            cg_output(cg_i)=real(cg_native_16( &
                 x=real(cg_arg_0(cg_i),cg_kind), &
                 df=real(cg_arg_1(cg_i),cg_kind), &
                 nc=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1017,12 +1457,12 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_chndtridf_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
         real(c_double), value, intent(in) :: cg_arg_2 !! noncentrality parameter; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_12( &
+        cg_result=real(cg_native_17( &
             x=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind), &
             nc=real(cg_arg_2,cg_kind)),c_double)
@@ -1033,7 +1473,7 @@ contains
         bind(c, name="scifort_chndtridf_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
         real(c_double), value, intent(in) :: cg_arg_2 !! noncentrality parameter; see method domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
@@ -1052,7 +1492,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_12( &
+            cg_y(cg_i)=real(cg_native_17( &
                 x=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind), &
                 nc=real(cg_arg_2,cg_kind)),c_double)
@@ -1065,7 +1505,7 @@ contains
         bind(c, name="scifort_chndtridf_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! noncentrality parameter; see method domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
@@ -1075,7 +1515,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_12( &
+            cg_output(cg_i)=real(cg_native_17( &
                 x=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind), &
                 nc=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1087,12 +1527,12 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_chndtrinc_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! positive degrees of freedom; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_13( &
+        cg_result=real(cg_native_18( &
             x=real(cg_arg_0,cg_kind), &
             df=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -1103,7 +1543,7 @@ contains
         bind(c, name="scifort_chndtrinc_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! positive degrees of freedom; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
@@ -1122,7 +1562,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_13( &
+            cg_y(cg_i)=real(cg_native_18( &
                 x=real(cg_x(cg_i),cg_kind), &
                 df=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -1135,7 +1575,7 @@ contains
         bind(c, name="scifort_chndtrinc_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive degrees of freedom; see method domain; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
@@ -1145,7 +1585,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_13( &
+            cg_output(cg_i)=real(cg_native_18( &
                 x=real(cg_arg_0(cg_i),cg_kind), &
                 df=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1162,7 +1602,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! noncentrality parameter; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_14( &
+        cg_result=real(cg_native_19( &
             p=real(cg_arg_0,cg_kind), &
             df=real(cg_arg_1,cg_kind), &
             nc=real(cg_arg_2,cg_kind)),c_double)
@@ -1192,7 +1632,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_14( &
+            cg_y(cg_i)=real(cg_native_19( &
                 p=real(cg_x(cg_i),cg_kind), &
                 df=real(cg_arg_1,cg_kind), &
                 nc=real(cg_arg_2,cg_kind)),c_double)
@@ -1215,7 +1655,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_14( &
+            cg_output(cg_i)=real(cg_native_19( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 df=real(cg_arg_1(cg_i),cg_kind), &
                 nc=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1223,29 +1663,23 @@ contains
         cg_status=0_c_int
     end subroutine scifort_chndtrix_elementwise_f64
 
-    function scifort_fdtr_f64( &
-        cg_arg_0, cg_arg_1, cg_arg_2) &
-        result(cg_result) bind(c, name="scifort_fdtr_f64")
+    function scifort_digamma_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_digamma_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive finite denominator degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_15( &
-            dfn=real(cg_arg_0,cg_kind), &
-            dfd=real(cg_arg_1,cg_kind), &
-            x=real(cg_arg_2,cg_kind)),c_double)
-    end function scifort_fdtr_f64
+        cg_result=real(cg_native_20( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_digamma_f64
 
-    subroutine scifort_fdtr_vec_f64( &
-        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
-        bind(c, name="scifort_fdtr_vec_f64")
+    subroutine scifort_digamma_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_digamma_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive finite denominator degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -1262,7 +1696,187 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_15( &
+            cg_y(cg_i)=real(cg_native_20( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_digamma_vec_f64
+
+    subroutine scifort_digamma_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_digamma_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_20( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_digamma_elementwise_f64
+
+    function scifort_entr_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_entr_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_21( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_entr_f64
+
+    subroutine scifort_entr_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_entr_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_21( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_entr_vec_f64
+
+    subroutine scifort_entr_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_entr_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_21( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_entr_elementwise_f64
+
+    function scifort_expit_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_expit_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_22( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_expit_f64
+
+    subroutine scifort_expit_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_expit_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_22( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_expit_vec_f64
+
+    subroutine scifort_expit_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_expit_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_22( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_expit_elementwise_f64
+
+    function scifort_fdtr_f64( &
+        cg_arg_0, cg_arg_1, cg_arg_2) &
+        result(cg_result) bind(c, name="scifort_fdtr_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! positive finite denominator degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_23( &
+            dfn=real(cg_arg_0,cg_kind), &
+            dfd=real(cg_arg_1,cg_kind), &
+            x=real(cg_arg_2,cg_kind)),c_double)
+    end function scifort_fdtr_f64
+
+    subroutine scifort_fdtr_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_fdtr_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! positive finite denominator degrees of freedom; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_23( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 dfd=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -1277,7 +1891,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive finite numerator degrees of freedom; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive finite denominator degrees of freedom; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -1285,7 +1899,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_15( &
+            cg_output(cg_i)=real(cg_native_23( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 dfd=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1299,10 +1913,10 @@ contains
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
         real(c_double), value, intent(in) :: cg_arg_1 !! positive finite denominator degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_16( &
+        cg_result=real(cg_native_24( &
             dfn=real(cg_arg_0,cg_kind), &
             dfd=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
@@ -1315,7 +1929,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
         real(c_double), value, intent(in) :: cg_arg_1 !! positive finite denominator degrees of freedom; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -1332,7 +1946,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_16( &
+            cg_y(cg_i)=real(cg_native_24( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 dfd=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -1347,7 +1961,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive finite numerator degrees of freedom; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive finite denominator degrees of freedom; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -1355,7 +1969,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_16( &
+            cg_output(cg_i)=real(cg_native_24( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 dfd=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1372,7 +1986,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_17( &
+        cg_result=real(cg_native_25( &
             dfn=real(cg_arg_0,cg_kind), &
             dfd=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -1402,7 +2016,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_17( &
+            cg_y(cg_i)=real(cg_native_25( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 dfd=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -1425,7 +2039,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_17( &
+            cg_output(cg_i)=real(cg_native_25( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 dfd=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1439,10 +2053,10 @@ contains
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_18( &
+        cg_result=real(cg_native_26( &
             dfn=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
@@ -1455,7 +2069,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! positive finite numerator degrees of freedom; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -1472,7 +2086,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_18( &
+            cg_y(cg_i)=real(cg_native_26( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -1487,7 +2101,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive finite numerator degrees of freedom; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! probability; see method endpoint contract; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -1495,7 +2109,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_18( &
+            cg_output(cg_i)=real(cg_native_26( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1503,29 +2117,26 @@ contains
         cg_status=0_c_int
     end subroutine scifort_fdtridfd_elementwise_f64
 
-    function scifort_gdtr_f64( &
-        cg_arg_0, cg_arg_1, cg_arg_2) &
-        result(cg_result) bind(c, name="scifort_gdtr_f64")
+    function scifort_gammainc_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_gammainc_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_19( &
+        cg_result=real(cg_native_27( &
             a=real(cg_arg_0,cg_kind), &
-            b=real(cg_arg_1,cg_kind), &
-            x=real(cg_arg_2,cg_kind)),c_double)
-    end function scifort_gdtr_f64
+            x=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_gammainc_f64
 
-    subroutine scifort_gdtr_vec_f64( &
-        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
-        bind(c, name="scifort_gdtr_vec_f64")
+    subroutine scifort_gammainc_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammainc_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -1542,7 +2153,324 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_19( &
+            cg_y(cg_i)=real(cg_native_27( &
+                a=real(cg_x(cg_i),cg_kind), &
+                x=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammainc_vec_f64
+
+    subroutine scifort_gammainc_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammainc_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_27( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                x=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammainc_elementwise_f64
+
+    function scifort_gammaincc_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_gammaincc_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_28( &
+            a=real(cg_arg_0,cg_kind), &
+            x=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_gammaincc_f64
+
+    subroutine scifort_gammaincc_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammaincc_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_28( &
+                a=real(cg_x(cg_i),cg_kind), &
+                x=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammaincc_vec_f64
+
+    subroutine scifort_gammaincc_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammaincc_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_28( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                x=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammaincc_elementwise_f64
+
+    function scifort_gammainccinv_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_gammainccinv_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! upper-tail probability in [0,1]; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_29( &
+            a=real(cg_arg_0,cg_kind), &
+            q=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_gammainccinv_f64
+
+    subroutine scifort_gammainccinv_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammainccinv_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! upper-tail probability in [0,1]; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_29( &
+                a=real(cg_x(cg_i),cg_kind), &
+                q=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammainccinv_vec_f64
+
+    subroutine scifort_gammainccinv_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammainccinv_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! upper-tail probability in [0,1]; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_29( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                q=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammainccinv_elementwise_f64
+
+    function scifort_gammaincinv_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_gammaincinv_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_30( &
+            a=real(cg_arg_0,cg_kind), &
+            p=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_gammaincinv_f64
+
+    subroutine scifort_gammaincinv_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammaincinv_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_30( &
+                a=real(cg_x(cg_i),cg_kind), &
+                p=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammaincinv_vec_f64
+
+    subroutine scifort_gammaincinv_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_gammaincinv_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! probability; see method endpoint contract; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_30( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                p=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammaincinv_elementwise_f64
+
+    function scifort_gammaln_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_gammaln_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_31( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_gammaln_f64
+
+    subroutine scifort_gammaln_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_gammaln_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_31( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammaln_vec_f64
+
+    subroutine scifort_gammaln_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_gammaln_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_31( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_gammaln_elementwise_f64
+
+    function scifort_gdtr_f64( &
+        cg_arg_0, cg_arg_1, cg_arg_2) &
+        result(cg_result) bind(c, name="scifort_gdtr_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_32( &
+            a=real(cg_arg_0,cg_kind), &
+            b=real(cg_arg_1,cg_kind), &
+            x=real(cg_arg_2,cg_kind)),c_double)
+    end function scifort_gdtr_f64
+
+    subroutine scifort_gdtr_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_gdtr_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_32( &
                 a=real(cg_x(cg_i),cg_kind), &
                 b=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -1555,9 +2483,9 @@ contains
         bind(c, name="scifort_gdtr_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive rate or shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -1565,7 +2493,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_19( &
+            cg_output(cg_i)=real(cg_native_32( &
                 a=real(cg_arg_0(cg_i),cg_kind), &
                 b=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1577,12 +2505,12 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_gdtrc_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_20( &
+        cg_result=real(cg_native_33( &
             a=real(cg_arg_0,cg_kind), &
             b=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
@@ -1593,9 +2521,9 @@ contains
         bind(c, name="scifort_gdtrc_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -1612,7 +2540,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_20( &
+            cg_y(cg_i)=real(cg_native_33( &
                 a=real(cg_x(cg_i),cg_kind), &
                 b=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -1625,9 +2553,9 @@ contains
         bind(c, name="scifort_gdtrc_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive rate or shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -1635,7 +2563,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_20( &
+            cg_output(cg_i)=real(cg_native_33( &
                 a=real(cg_arg_0(cg_i),cg_kind), &
                 b=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1648,11 +2576,11 @@ contains
         result(cg_result) bind(c, name="scifort_gdtria_f64")
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_21( &
+        cg_result=real(cg_native_34( &
             p=real(cg_arg_0,cg_kind), &
             b=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
@@ -1664,8 +2592,8 @@ contains
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -1682,7 +2610,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_21( &
+            cg_y(cg_i)=real(cg_native_34( &
                 p=real(cg_x(cg_i),cg_kind), &
                 b=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -1696,8 +2624,8 @@ contains
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! probability; see method endpoint contract; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -1705,7 +2633,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_21( &
+            cg_output(cg_i)=real(cg_native_34( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 b=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1717,12 +2645,12 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_gdtrib_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_22( &
+        cg_result=real(cg_native_35( &
             a=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
@@ -1733,9 +2661,9 @@ contains
         bind(c, name="scifort_gdtrib_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -1752,7 +2680,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_22( &
+            cg_y(cg_i)=real(cg_native_35( &
                 a=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -1765,9 +2693,9 @@ contains
         bind(c, name="scifort_gdtrib_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive rate or shape parameter; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! probability; see method endpoint contract; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -1775,7 +2703,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_22( &
+            cg_output(cg_i)=real(cg_native_35( &
                 a=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1787,12 +2715,12 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_gdtrix_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_23( &
+        cg_result=real(cg_native_36( &
             a=real(cg_arg_0,cg_kind), &
             b=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -1803,8 +2731,8 @@ contains
         bind(c, name="scifort_gdtrix_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! positive rate or shape parameter; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive shape parameter; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! shape; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
@@ -1822,7 +2750,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_23( &
+            cg_y(cg_i)=real(cg_native_36( &
                 a=real(cg_x(cg_i),cg_kind), &
                 b=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -1835,8 +2763,8 @@ contains
         bind(c, name="scifort_gdtrix_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! positive rate or shape parameter; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive shape parameter; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! shape; see method domain; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
@@ -1845,13 +2773,379 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_23( &
+            cg_output(cg_i)=real(cg_native_36( &
                 a=real(cg_arg_0(cg_i),cg_kind), &
                 b=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
         end do
         cg_status=0_c_int
     end subroutine scifort_gdtrix_elementwise_f64
+
+    function scifort_kl_div_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_kl_div_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! second entropy argument; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_37( &
+            x=real(cg_arg_0,cg_kind), &
+            y_arg=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_kl_div_f64
+
+    subroutine scifort_kl_div_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_kl_div_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! second entropy argument; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_37( &
+                x=real(cg_x(cg_i),cg_kind), &
+                y_arg=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_kl_div_vec_f64
+
+    subroutine scifort_kl_div_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_kl_div_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! second entropy argument; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_37( &
+                x=real(cg_arg_0(cg_i),cg_kind), &
+                y_arg=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_kl_div_elementwise_f64
+
+    function scifort_log_expit_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_log_expit_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_38( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_log_expit_f64
+
+    subroutine scifort_log_expit_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_log_expit_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_38( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_expit_vec_f64
+
+    subroutine scifort_log_expit_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_log_expit_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_38( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_expit_elementwise_f64
+
+    function scifort_log_gammainc_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_log_gammainc_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_39( &
+            a=real(cg_arg_0,cg_kind), &
+            x=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_log_gammainc_f64
+
+    subroutine scifort_log_gammainc_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_log_gammainc_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_39( &
+                a=real(cg_x(cg_i),cg_kind), &
+                x=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_gammainc_vec_f64
+
+    subroutine scifort_log_gammainc_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_log_gammainc_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_39( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                x=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_gammainc_elementwise_f64
+
+    function scifort_log_gammaincc_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_log_gammaincc_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_40( &
+            a=real(cg_arg_0,cg_kind), &
+            x=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_log_gammaincc_f64
+
+    subroutine scifort_log_gammaincc_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_log_gammaincc_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! rate or shape; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_40( &
+                a=real(cg_x(cg_i),cg_kind), &
+                x=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_gammaincc_vec_f64
+
+    subroutine scifort_log_gammaincc_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_log_gammaincc_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! rate or shape; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_40( &
+                a=real(cg_arg_0(cg_i),cg_kind), &
+                x=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_gammaincc_elementwise_f64
+
+    function scifort_log_ndtr_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_log_ndtr_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_41( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_log_ndtr_f64
+
+    subroutine scifort_log_ndtr_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_log_ndtr_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_41( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_ndtr_vec_f64
+
+    subroutine scifort_log_ndtr_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_log_ndtr_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_41( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_log_ndtr_elementwise_f64
+
+    function scifort_logit_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_logit_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_42( &
+            p=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_logit_f64
+
+    subroutine scifort_logit_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_logit_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_42( &
+                p=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_logit_vec_f64
+
+    subroutine scifort_logit_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_logit_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! probability; see method endpoint contract; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_42( &
+                p=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_logit_elementwise_f64
 
     function scifort_nbdtr_f64( &
         cg_arg_0, cg_arg_1, cg_arg_2) &
@@ -1862,7 +3156,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_24( &
+        cg_result=real(cg_native_43( &
             k=real(cg_arg_0,cg_kind), &
             n=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -1892,7 +3186,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_24( &
+            cg_y(cg_i)=real(cg_native_43( &
                 k=real(cg_x(cg_i),cg_kind), &
                 n=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -1915,7 +3209,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_24( &
+            cg_output(cg_i)=real(cg_native_43( &
                 k=real(cg_arg_0(cg_i),cg_kind), &
                 n=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1932,7 +3226,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_25( &
+        cg_result=real(cg_native_44( &
             k=real(cg_arg_0,cg_kind), &
             n=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -1962,7 +3256,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_25( &
+            cg_y(cg_i)=real(cg_native_44( &
                 k=real(cg_x(cg_i),cg_kind), &
                 n=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -1985,7 +3279,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_25( &
+            cg_output(cg_i)=real(cg_native_44( &
                 k=real(cg_arg_0(cg_i),cg_kind), &
                 n=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -1999,10 +3293,10 @@ contains
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! CDF or log probability; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_26( &
+        cg_result=real(cg_native_45( &
             k=real(cg_arg_0,cg_kind), &
             n=real(cg_arg_1,cg_kind), &
             y=real(cg_arg_2,cg_kind)),c_double)
@@ -2015,7 +3309,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! CDF or log probability; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -2032,7 +3326,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_26( &
+            cg_y(cg_i)=real(cg_native_45( &
                 k=real(cg_x(cg_i),cg_kind), &
                 n=real(cg_arg_1,cg_kind), &
                 y=real(cg_arg_2,cg_kind)),c_double)
@@ -2047,7 +3341,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! count threshold; see method domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! count or shape; integer-valued where required; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! target CDF probability in [0,1]; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! CDF or log probability; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -2055,7 +3349,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_26( &
+            cg_output(cg_i)=real(cg_native_45( &
                 k=real(cg_arg_0(cg_i),cg_kind), &
                 n=real(cg_arg_1(cg_i),cg_kind), &
                 y=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2067,12 +3361,12 @@ contains
         cg_arg_0, cg_arg_1, cg_arg_2) &
         result(cg_result) bind(c, name="scifort_nbdtrik_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_27( &
+        cg_result=real(cg_native_46( &
             y=real(cg_arg_0,cg_kind), &
             n=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -2083,7 +3377,7 @@ contains
         bind(c, name="scifort_nbdtrik_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! target CDF probability in [0,1]; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_1 !! count or shape; integer-valued where required; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
@@ -2102,7 +3396,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_27( &
+            cg_y(cg_i)=real(cg_native_46( &
                 y=real(cg_x(cg_i),cg_kind), &
                 n=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -2115,7 +3409,7 @@ contains
         bind(c, name="scifort_nbdtrik_elementwise_f64")
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
-        real(c_double), intent(in) :: cg_arg_0(cg_count) !! target CDF probability in [0,1]; per element
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! CDF or log probability; see domain; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! count or shape; integer-valued where required; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
@@ -2125,7 +3419,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_27( &
+            cg_output(cg_i)=real(cg_native_46( &
                 y=real(cg_arg_0(cg_i),cg_kind), &
                 n=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2138,11 +3432,11 @@ contains
         result(cg_result) bind(c, name="scifort_nbdtrin_f64")
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_28( &
+        cg_result=real(cg_native_47( &
             k=real(cg_arg_0,cg_kind), &
             y=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -2154,7 +3448,7 @@ contains
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! CDF or log probability; see domain; required
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
@@ -2172,7 +3466,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_28( &
+            cg_y(cg_i)=real(cg_native_47( &
                 k=real(cg_x(cg_i),cg_kind), &
                 y=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -2186,7 +3480,7 @@ contains
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! count threshold; see method domain; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! target CDF probability in [0,1]; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! CDF or log probability; see domain; per element
         real(c_double), intent(in) :: cg_arg_2(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
@@ -2195,7 +3489,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_28( &
+            cg_output(cg_i)=real(cg_native_47( &
                 k=real(cg_arg_0(cg_i),cg_kind), &
                 y=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2213,7 +3507,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_3 !! nonnegative F variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_29( &
+        cg_result=real(cg_native_48( &
             dfn=real(cg_arg_0,cg_kind), &
             dfd=real(cg_arg_1,cg_kind), &
             nc=real(cg_arg_2,cg_kind), &
@@ -2245,7 +3539,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_29( &
+            cg_y(cg_i)=real(cg_native_48( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 dfd=real(cg_arg_1,cg_kind), &
                 nc=real(cg_arg_2,cg_kind), &
@@ -2270,7 +3564,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_29( &
+            cg_output(cg_i)=real(cg_native_48( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 dfd=real(cg_arg_1(cg_i),cg_kind), &
                 nc=real(cg_arg_2(cg_i),cg_kind), &
@@ -2289,7 +3583,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_3 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_30( &
+        cg_result=real(cg_native_49( &
             dfn=real(cg_arg_0,cg_kind), &
             dfd=real(cg_arg_1,cg_kind), &
             nc=real(cg_arg_2,cg_kind), &
@@ -2321,7 +3615,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_30( &
+            cg_y(cg_i)=real(cg_native_49( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 dfd=real(cg_arg_1,cg_kind), &
                 nc=real(cg_arg_2,cg_kind), &
@@ -2346,7 +3640,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_30( &
+            cg_output(cg_i)=real(cg_native_49( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 dfd=real(cg_arg_1(cg_i),cg_kind), &
                 nc=real(cg_arg_2(cg_i),cg_kind), &
@@ -2365,7 +3659,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_3 !! nonnegative F variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_31( &
+        cg_result=real(cg_native_50( &
             dfn=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind), &
             nc=real(cg_arg_2,cg_kind), &
@@ -2397,7 +3691,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_31( &
+            cg_y(cg_i)=real(cg_native_50( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind), &
                 nc=real(cg_arg_2,cg_kind), &
@@ -2422,7 +3716,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_31( &
+            cg_output(cg_i)=real(cg_native_50( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind), &
                 nc=real(cg_arg_2(cg_i),cg_kind), &
@@ -2441,7 +3735,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_3 !! nonnegative F variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_32( &
+        cg_result=real(cg_native_51( &
             p=real(cg_arg_0,cg_kind), &
             dfd=real(cg_arg_1,cg_kind), &
             nc=real(cg_arg_2,cg_kind), &
@@ -2473,7 +3767,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_32( &
+            cg_y(cg_i)=real(cg_native_51( &
                 p=real(cg_x(cg_i),cg_kind), &
                 dfd=real(cg_arg_1,cg_kind), &
                 nc=real(cg_arg_2,cg_kind), &
@@ -2498,7 +3792,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_32( &
+            cg_output(cg_i)=real(cg_native_51( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 dfd=real(cg_arg_1(cg_i),cg_kind), &
                 nc=real(cg_arg_2(cg_i),cg_kind), &
@@ -2517,7 +3811,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_3 !! nonnegative F variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_33( &
+        cg_result=real(cg_native_52( &
             dfn=real(cg_arg_0,cg_kind), &
             dfd=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind), &
@@ -2549,7 +3843,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_33( &
+            cg_y(cg_i)=real(cg_native_52( &
                 dfn=real(cg_x(cg_i),cg_kind), &
                 dfd=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind), &
@@ -2574,7 +3868,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_33( &
+            cg_output(cg_i)=real(cg_native_52( &
                 dfn=real(cg_arg_0(cg_i),cg_kind), &
                 dfd=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind), &
@@ -2592,7 +3886,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! Student-t variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_34( &
+        cg_result=real(cg_native_53( &
             df=real(cg_arg_0,cg_kind), &
             nc=real(cg_arg_1,cg_kind), &
             t=real(cg_arg_2,cg_kind)),c_double)
@@ -2622,7 +3916,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_34( &
+            cg_y(cg_i)=real(cg_native_53( &
                 df=real(cg_x(cg_i),cg_kind), &
                 nc=real(cg_arg_1,cg_kind), &
                 t=real(cg_arg_2,cg_kind)),c_double)
@@ -2645,7 +3939,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_34( &
+            cg_output(cg_i)=real(cg_native_53( &
                 df=real(cg_arg_0(cg_i),cg_kind), &
                 nc=real(cg_arg_1(cg_i),cg_kind), &
                 t=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2662,7 +3956,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! Student-t variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_35( &
+        cg_result=real(cg_native_54( &
             p=real(cg_arg_0,cg_kind), &
             nc=real(cg_arg_1,cg_kind), &
             t=real(cg_arg_2,cg_kind)),c_double)
@@ -2692,7 +3986,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_35( &
+            cg_y(cg_i)=real(cg_native_54( &
                 p=real(cg_x(cg_i),cg_kind), &
                 nc=real(cg_arg_1,cg_kind), &
                 t=real(cg_arg_2,cg_kind)),c_double)
@@ -2715,7 +4009,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_35( &
+            cg_output(cg_i)=real(cg_native_54( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 nc=real(cg_arg_1(cg_i),cg_kind), &
                 t=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2732,7 +4026,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! Student-t variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_36( &
+        cg_result=real(cg_native_55( &
             df=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind), &
             t=real(cg_arg_2,cg_kind)),c_double)
@@ -2762,7 +4056,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_36( &
+            cg_y(cg_i)=real(cg_native_55( &
                 df=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind), &
                 t=real(cg_arg_2,cg_kind)),c_double)
@@ -2785,7 +4079,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_36( &
+            cg_output(cg_i)=real(cg_native_55( &
                 df=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind), &
                 t=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2802,7 +4096,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_2 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_37( &
+        cg_result=real(cg_native_56( &
             df=real(cg_arg_0,cg_kind), &
             nc=real(cg_arg_1,cg_kind), &
             p=real(cg_arg_2,cg_kind)),c_double)
@@ -2832,7 +4126,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_37( &
+            cg_y(cg_i)=real(cg_native_56( &
                 df=real(cg_x(cg_i),cg_kind), &
                 nc=real(cg_arg_1,cg_kind), &
                 p=real(cg_arg_2,cg_kind)),c_double)
@@ -2855,7 +4149,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_37( &
+            cg_output(cg_i)=real(cg_native_56( &
                 df=real(cg_arg_0(cg_i),cg_kind), &
                 nc=real(cg_arg_1(cg_i),cg_kind), &
                 p=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2863,29 +4157,23 @@ contains
         cg_status=0_c_int
     end subroutine scifort_nctdtrit_elementwise_f64
 
-    function scifort_nrdtrimn_f64( &
-        cg_arg_0, cg_arg_1, cg_arg_2) &
-        result(cg_result) bind(c, name="scifort_nrdtrimn_f64")
+    function scifort_ndtr_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_ndtr_f64")
         !! Forward one scalar evaluation to the native Fortran function.
-        real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive normal standard deviation; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_38( &
-            p=real(cg_arg_0,cg_kind), &
-            std=real(cg_arg_1,cg_kind), &
-            x=real(cg_arg_2,cg_kind)),c_double)
-    end function scifort_nrdtrimn_f64
+        cg_result=real(cg_native_57( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_ndtr_f64
 
-    subroutine scifort_nrdtrimn_vec_f64( &
-        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
-        bind(c, name="scifort_nrdtrimn_vec_f64")
+    subroutine scifort_ndtr_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_ndtr_vec_f64")
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
-        type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! positive normal standard deviation; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -2902,7 +4190,187 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_38( &
+            cg_y(cg_i)=real(cg_native_57( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_ndtr_vec_f64
+
+    subroutine scifort_ndtr_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_ndtr_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_57( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_ndtr_elementwise_f64
+
+    function scifort_ndtri_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_ndtri_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_58( &
+            p=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_ndtri_f64
+
+    subroutine scifort_ndtri_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_ndtri_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_58( &
+                p=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_ndtri_vec_f64
+
+    subroutine scifort_ndtri_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_ndtri_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! probability; see method endpoint contract; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_58( &
+                p=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_ndtri_elementwise_f64
+
+    function scifort_ndtri_exp_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_ndtri_exp_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! CDF or log probability; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_59( &
+            y=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_ndtri_exp_f64
+
+    subroutine scifort_ndtri_exp_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_ndtri_exp_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! CDF or log probability; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_59( &
+                y=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_ndtri_exp_vec_f64
+
+    subroutine scifort_ndtri_exp_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_ndtri_exp_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! CDF or log probability; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_59( &
+                y=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_ndtri_exp_elementwise_f64
+
+    function scifort_nrdtrimn_f64( &
+        cg_arg_0, cg_arg_1, cg_arg_2) &
+        result(cg_result) bind(c, name="scifort_nrdtrimn_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! positive normal standard deviation; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_60( &
+            p=real(cg_arg_0,cg_kind), &
+            std=real(cg_arg_1,cg_kind), &
+            x=real(cg_arg_2,cg_kind)),c_double)
+    end function scifort_nrdtrimn_f64
+
+    subroutine scifort_nrdtrimn_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_arg_2, cg_output, cg_status) &
+        bind(c, name="scifort_nrdtrimn_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! probability; see method endpoint contract; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! positive normal standard deviation; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_60( &
                 p=real(cg_x(cg_i),cg_kind), &
                 std=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -2917,7 +4385,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! probability; see method endpoint contract; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! positive normal standard deviation; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -2925,7 +4393,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_38( &
+            cg_output(cg_i)=real(cg_native_60( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 std=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -2939,10 +4407,10 @@ contains
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! normal mean; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_39( &
+        cg_result=real(cg_native_61( &
             mn=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind), &
             x=real(cg_arg_2,cg_kind)),c_double)
@@ -2955,7 +4423,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! normal mean; required
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
-        real(c_double), value, intent(in) :: cg_arg_2 !! variate or beta argument; see method domain; required
+        real(c_double), value, intent(in) :: cg_arg_2 !! evaluation argument; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -2972,7 +4440,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_39( &
+            cg_y(cg_i)=real(cg_native_61( &
                 mn=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind), &
                 x=real(cg_arg_2,cg_kind)),c_double)
@@ -2987,7 +4455,7 @@ contains
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! normal mean; per element
         real(c_double), intent(in) :: cg_arg_1(cg_count) !! probability; see method endpoint contract; per element
-        real(c_double), intent(in) :: cg_arg_2(cg_count) !! variate or beta argument; see method domain; per element
+        real(c_double), intent(in) :: cg_arg_2(cg_count) !! evaluation argument; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -2995,7 +4463,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_39( &
+            cg_output(cg_i)=real(cg_native_61( &
                 mn=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind), &
                 x=real(cg_arg_2(cg_i),cg_kind)),c_double)
@@ -3011,7 +4479,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_1 !! nonnegative Poisson mean; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_40( &
+        cg_result=real(cg_native_62( &
             k=real(cg_arg_0,cg_kind), &
             m=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_pdtr_f64
@@ -3039,7 +4507,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_40( &
+            cg_y(cg_i)=real(cg_native_62( &
                 k=real(cg_x(cg_i),cg_kind), &
                 m=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -3060,7 +4528,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_40( &
+            cg_output(cg_i)=real(cg_native_62( &
                 k=real(cg_arg_0(cg_i),cg_kind), &
                 m=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -3075,7 +4543,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_1 !! nonnegative Poisson mean; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_41( &
+        cg_result=real(cg_native_63( &
             k=real(cg_arg_0,cg_kind), &
             m=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_pdtrc_f64
@@ -3103,7 +4571,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_41( &
+            cg_y(cg_i)=real(cg_native_63( &
                 k=real(cg_x(cg_i),cg_kind), &
                 m=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -3124,7 +4592,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_41( &
+            cg_output(cg_i)=real(cg_native_63( &
                 k=real(cg_arg_0(cg_i),cg_kind), &
                 m=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -3136,10 +4604,10 @@ contains
         result(cg_result) bind(c, name="scifort_pdtri_f64")
         !! Forward one scalar evaluation to the native Fortran function.
         real(c_double), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! CDF or log probability; see domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_42( &
+        cg_result=real(cg_native_64( &
             k=real(cg_arg_0,cg_kind), &
             y=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_pdtri_f64
@@ -3150,7 +4618,7 @@ contains
         !! Evaluate independent inputs using uniform scalar parameters.
         integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
         type(c_ptr), value, intent(in) :: cg_arg_0 !! count threshold; see method domain; required
-        real(c_double), value, intent(in) :: cg_arg_1 !! target CDF probability in [0,1]; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! CDF or log probability; see domain; required
         type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
         real(c_double), pointer :: cg_x(:), cg_y(:)
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
@@ -3167,7 +4635,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_42( &
+            cg_y(cg_i)=real(cg_native_64( &
                 k=real(cg_x(cg_i),cg_kind), &
                 y=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -3180,7 +4648,7 @@ contains
         !! Evaluate corresponding elements of equally sized input arrays.
         integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
         real(c_double), intent(in) :: cg_arg_0(cg_count) !! count threshold; see method domain; per element
-        real(c_double), intent(in) :: cg_arg_1(cg_count) !! target CDF probability in [0,1]; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! CDF or log probability; see domain; per element
         real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
         integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
         integer :: cg_i
@@ -3188,7 +4656,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_42( &
+            cg_output(cg_i)=real(cg_native_64( &
                 k=real(cg_arg_0(cg_i),cg_kind), &
                 y=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -3203,7 +4671,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_1 !! nonnegative Poisson mean; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_43( &
+        cg_result=real(cg_native_65( &
             p=real(cg_arg_0,cg_kind), &
             m=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_pdtrik_f64
@@ -3231,7 +4699,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_43( &
+            cg_y(cg_i)=real(cg_native_65( &
                 p=real(cg_x(cg_i),cg_kind), &
                 m=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -3252,12 +4720,134 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_43( &
+            cg_output(cg_i)=real(cg_native_65( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 m=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
         cg_status=0_c_int
     end subroutine scifort_pdtrik_elementwise_f64
+
+    function scifort_psi_f64( &
+        cg_arg_0) &
+        result(cg_result) bind(c, name="scifort_psi_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_66( &
+            x=real(cg_arg_0,cg_kind)),c_double)
+    end function scifort_psi_f64
+
+    subroutine scifort_psi_vec_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_psi_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_66( &
+                x=real(cg_x(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_psi_vec_f64
+
+    subroutine scifort_psi_elementwise_f64( &
+        cg_count, cg_arg_0, cg_output, cg_status) &
+        bind(c, name="scifort_psi_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_66( &
+                x=real(cg_arg_0(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_psi_elementwise_f64
+
+    function scifort_rel_entr_f64( &
+        cg_arg_0, cg_arg_1) &
+        result(cg_result) bind(c, name="scifort_rel_entr_f64")
+        !! Forward one scalar evaluation to the native Fortran function.
+        real(c_double), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! second entropy argument; required
+        real(c_double) :: cg_result
+
+        cg_result=real(cg_native_67( &
+            x=real(cg_arg_0,cg_kind), &
+            y_arg=real(cg_arg_1,cg_kind)),c_double)
+    end function scifort_rel_entr_f64
+
+    subroutine scifort_rel_entr_vec_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_rel_entr_vec_f64")
+        !! Evaluate independent inputs using uniform scalar parameters.
+        integer(c_size_t), value, intent(in) :: cg_count !! array length, >= 0
+        type(c_ptr), value, intent(in) :: cg_arg_0 !! evaluation argument; see domain; required
+        real(c_double), value, intent(in) :: cg_arg_1 !! second entropy argument; required
+        type(c_ptr), value, intent(in) :: cg_output !! caller-owned output buffer
+        real(c_double), pointer :: cg_x(:), cg_y(:)
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid call
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        if (cg_count == 0_c_size_t) then
+            cg_status=0_c_int
+            return
+        end if
+        if (.not. c_associated(cg_arg_0)) return
+        if (.not. c_associated(cg_output)) return
+        call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
+        call c_f_pointer(cg_output,cg_y,[int(cg_count)])
+        do cg_i=1,int(cg_count)
+            cg_y(cg_i)=real(cg_native_67( &
+                x=real(cg_x(cg_i),cg_kind), &
+                y_arg=real(cg_arg_1,cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_rel_entr_vec_f64
+
+    subroutine scifort_rel_entr_elementwise_f64( &
+        cg_count, cg_arg_0, cg_arg_1, cg_output, cg_status) &
+        bind(c, name="scifort_rel_entr_elementwise_f64")
+        !! Evaluate corresponding elements of equally sized input arrays.
+        integer(c_size_t), value, intent(in) :: cg_count !! shared length, >= 0
+        real(c_double), intent(in) :: cg_arg_0(cg_count) !! evaluation argument; see domain; per element
+        real(c_double), intent(in) :: cg_arg_1(cg_count) !! second entropy argument; per element
+        real(c_double), intent(inout) :: cg_output(cg_count) !! output buffer
+        integer(c_int), intent(out) :: cg_status !! 0 success; 1 invalid length
+        integer :: cg_i
+
+        cg_status=1_c_int
+        if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
+        do cg_i=1,int(cg_count)
+            cg_output(cg_i)=real(cg_native_67( &
+                x=real(cg_arg_0(cg_i),cg_kind), &
+                y_arg=real(cg_arg_1(cg_i),cg_kind)),c_double)
+        end do
+        cg_status=0_c_int
+    end subroutine scifort_rel_entr_elementwise_f64
 
     function scifort_stdtr_f64( &
         cg_arg_0, cg_arg_1) &
@@ -3267,7 +4857,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_1 !! Student-t variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_44( &
+        cg_result=real(cg_native_68( &
             df=real(cg_arg_0,cg_kind), &
             t=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_stdtr_f64
@@ -3295,7 +4885,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_44( &
+            cg_y(cg_i)=real(cg_native_68( &
                 df=real(cg_x(cg_i),cg_kind), &
                 t=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -3316,7 +4906,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_44( &
+            cg_output(cg_i)=real(cg_native_68( &
                 df=real(cg_arg_0(cg_i),cg_kind), &
                 t=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -3331,7 +4921,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_1 !! Student-t variate; see method domain; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_45( &
+        cg_result=real(cg_native_69( &
             p=real(cg_arg_0,cg_kind), &
             t=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_stdtridf_f64
@@ -3359,7 +4949,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_45( &
+            cg_y(cg_i)=real(cg_native_69( &
                 p=real(cg_x(cg_i),cg_kind), &
                 t=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -3380,7 +4970,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_45( &
+            cg_output(cg_i)=real(cg_native_69( &
                 p=real(cg_arg_0(cg_i),cg_kind), &
                 t=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do
@@ -3395,7 +4985,7 @@ contains
         real(c_double), value, intent(in) :: cg_arg_1 !! probability; see method endpoint contract; required
         real(c_double) :: cg_result
 
-        cg_result=real(cg_native_46( &
+        cg_result=real(cg_native_70( &
             df=real(cg_arg_0,cg_kind), &
             p=real(cg_arg_1,cg_kind)),c_double)
     end function scifort_stdtrit_f64
@@ -3423,7 +5013,7 @@ contains
         call c_f_pointer(cg_arg_0,cg_x,[int(cg_count)])
         call c_f_pointer(cg_output,cg_y,[int(cg_count)])
         do cg_i=1,int(cg_count)
-            cg_y(cg_i)=real(cg_native_46( &
+            cg_y(cg_i)=real(cg_native_70( &
                 df=real(cg_x(cg_i),cg_kind), &
                 p=real(cg_arg_1,cg_kind)),c_double)
         end do
@@ -3444,7 +5034,7 @@ contains
         cg_status=1_c_int
         if (cg_count < 0_c_size_t .or. cg_count > int(huge(0),c_size_t)) return
         do cg_i=1,int(cg_count)
-            cg_output(cg_i)=real(cg_native_46( &
+            cg_output(cg_i)=real(cg_native_70( &
                 df=real(cg_arg_0(cg_i),cg_kind), &
                 p=real(cg_arg_1(cg_i),cg_kind)),c_double)
         end do

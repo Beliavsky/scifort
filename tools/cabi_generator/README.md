@@ -1202,3 +1202,8 @@ and keeps native argument ordering. Required real-valued bridges validate
 integer-valued binary64 counts before the six native integer-argument calls;
 continuous-count parameter inverses remain real. There is no generator or
 runtime extension. See the [helper contracts](../../docs/distribution_special.md).
+
+The same policy now includes 24 core probability special functions (71 methods,
+213 symbols total), forwarding existing beta/gamma, normal, logistic and entropy
+kernels. No backend extension is needed. See the
+[core kernel contracts](../../docs/core_probability_special.md).

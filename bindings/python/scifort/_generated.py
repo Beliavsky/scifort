@@ -9053,6 +9053,36 @@ class Special(Distribution):
                 'elementwise': 'scifort_bdtrin_elementwise_f64',
                 'parameters': ['y', 'p'],
                 'scalar': 'scifort_bdtrin_f64'},
+     'betainc': {'arguments': ['a', 'b', 'x'],
+                 'array': 'a',
+                 'bulk': 'scifort_betainc_vec_f64',
+                 'elementwise': 'scifort_betainc_elementwise_f64',
+                 'parameters': ['b', 'x'],
+                 'scalar': 'scifort_betainc_f64'},
+     'betaincc': {'arguments': ['a', 'b', 'x'],
+                  'array': 'a',
+                  'bulk': 'scifort_betaincc_vec_f64',
+                  'elementwise': 'scifort_betaincc_elementwise_f64',
+                  'parameters': ['b', 'x'],
+                  'scalar': 'scifort_betaincc_f64'},
+     'betainccinv': {'arguments': ['a', 'b', 'q'],
+                     'array': 'a',
+                     'bulk': 'scifort_betainccinv_vec_f64',
+                     'elementwise': 'scifort_betainccinv_elementwise_f64',
+                     'parameters': ['b', 'q'],
+                     'scalar': 'scifort_betainccinv_f64'},
+     'betaincinv': {'arguments': ['a', 'b', 'p'],
+                    'array': 'a',
+                    'bulk': 'scifort_betaincinv_vec_f64',
+                    'elementwise': 'scifort_betaincinv_elementwise_f64',
+                    'parameters': ['b', 'p'],
+                    'scalar': 'scifort_betaincinv_f64'},
+     'betaln': {'arguments': ['a', 'b'],
+                'array': 'a',
+                'bulk': 'scifort_betaln_vec_f64',
+                'elementwise': 'scifort_betaln_elementwise_f64',
+                'parameters': ['b'],
+                'scalar': 'scifort_betaln_f64'},
      'btdtria': {'arguments': ['p', 'b', 'x'],
                  'array': 'p',
                  'bulk': 'scifort_btdtria_vec_f64',
@@ -9113,6 +9143,24 @@ class Special(Distribution):
                   'elementwise': 'scifort_chndtrix_elementwise_f64',
                   'parameters': ['df', 'nc'],
                   'scalar': 'scifort_chndtrix_f64'},
+     'digamma': {'arguments': ['x'],
+                 'array': 'x',
+                 'bulk': 'scifort_digamma_vec_f64',
+                 'elementwise': 'scifort_digamma_elementwise_f64',
+                 'parameters': [],
+                 'scalar': 'scifort_digamma_f64'},
+     'entr': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_entr_vec_f64',
+              'elementwise': 'scifort_entr_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_entr_f64'},
+     'expit': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_expit_vec_f64',
+               'elementwise': 'scifort_expit_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_expit_f64'},
      'fdtr': {'arguments': ['dfn', 'dfd', 'x'],
               'array': 'dfn',
               'bulk': 'scifort_fdtr_vec_f64',
@@ -9137,6 +9185,36 @@ class Special(Distribution):
                   'elementwise': 'scifort_fdtridfd_elementwise_f64',
                   'parameters': ['p', 'x'],
                   'scalar': 'scifort_fdtridfd_f64'},
+     'gammainc': {'arguments': ['a', 'x'],
+                  'array': 'a',
+                  'bulk': 'scifort_gammainc_vec_f64',
+                  'elementwise': 'scifort_gammainc_elementwise_f64',
+                  'parameters': ['x'],
+                  'scalar': 'scifort_gammainc_f64'},
+     'gammaincc': {'arguments': ['a', 'x'],
+                   'array': 'a',
+                   'bulk': 'scifort_gammaincc_vec_f64',
+                   'elementwise': 'scifort_gammaincc_elementwise_f64',
+                   'parameters': ['x'],
+                   'scalar': 'scifort_gammaincc_f64'},
+     'gammainccinv': {'arguments': ['a', 'q'],
+                      'array': 'a',
+                      'bulk': 'scifort_gammainccinv_vec_f64',
+                      'elementwise': 'scifort_gammainccinv_elementwise_f64',
+                      'parameters': ['q'],
+                      'scalar': 'scifort_gammainccinv_f64'},
+     'gammaincinv': {'arguments': ['a', 'p'],
+                     'array': 'a',
+                     'bulk': 'scifort_gammaincinv_vec_f64',
+                     'elementwise': 'scifort_gammaincinv_elementwise_f64',
+                     'parameters': ['p'],
+                     'scalar': 'scifort_gammaincinv_f64'},
+     'gammaln': {'arguments': ['x'],
+                 'array': 'x',
+                 'bulk': 'scifort_gammaln_vec_f64',
+                 'elementwise': 'scifort_gammaln_elementwise_f64',
+                 'parameters': [],
+                 'scalar': 'scifort_gammaln_f64'},
      'gdtr': {'arguments': ['a', 'b', 'x'],
               'array': 'a',
               'bulk': 'scifort_gdtr_vec_f64',
@@ -9167,6 +9245,42 @@ class Special(Distribution):
                 'elementwise': 'scifort_gdtrix_elementwise_f64',
                 'parameters': ['b', 'p'],
                 'scalar': 'scifort_gdtrix_f64'},
+     'kl_div': {'arguments': ['x', 'y_arg'],
+                'array': 'x',
+                'bulk': 'scifort_kl_div_vec_f64',
+                'elementwise': 'scifort_kl_div_elementwise_f64',
+                'parameters': ['y_arg'],
+                'scalar': 'scifort_kl_div_f64'},
+     'log_expit': {'arguments': ['x'],
+                   'array': 'x',
+                   'bulk': 'scifort_log_expit_vec_f64',
+                   'elementwise': 'scifort_log_expit_elementwise_f64',
+                   'parameters': [],
+                   'scalar': 'scifort_log_expit_f64'},
+     'log_gammainc': {'arguments': ['a', 'x'],
+                      'array': 'a',
+                      'bulk': 'scifort_log_gammainc_vec_f64',
+                      'elementwise': 'scifort_log_gammainc_elementwise_f64',
+                      'parameters': ['x'],
+                      'scalar': 'scifort_log_gammainc_f64'},
+     'log_gammaincc': {'arguments': ['a', 'x'],
+                       'array': 'a',
+                       'bulk': 'scifort_log_gammaincc_vec_f64',
+                       'elementwise': 'scifort_log_gammaincc_elementwise_f64',
+                       'parameters': ['x'],
+                       'scalar': 'scifort_log_gammaincc_f64'},
+     'log_ndtr': {'arguments': ['x'],
+                  'array': 'x',
+                  'bulk': 'scifort_log_ndtr_vec_f64',
+                  'elementwise': 'scifort_log_ndtr_elementwise_f64',
+                  'parameters': [],
+                  'scalar': 'scifort_log_ndtr_f64'},
+     'logit': {'arguments': ['p'],
+               'array': 'p',
+               'bulk': 'scifort_logit_vec_f64',
+               'elementwise': 'scifort_logit_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_logit_f64'},
      'nbdtr': {'arguments': ['k', 'n', 'p'],
                'array': 'k',
                'bulk': 'scifort_nbdtr_vec_f64',
@@ -9251,6 +9365,24 @@ class Special(Distribution):
                   'elementwise': 'scifort_nctdtrit_elementwise_f64',
                   'parameters': ['nc', 'p'],
                   'scalar': 'scifort_nctdtrit_f64'},
+     'ndtr': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_ndtr_vec_f64',
+              'elementwise': 'scifort_ndtr_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_ndtr_f64'},
+     'ndtri': {'arguments': ['p'],
+               'array': 'p',
+               'bulk': 'scifort_ndtri_vec_f64',
+               'elementwise': 'scifort_ndtri_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_ndtri_f64'},
+     'ndtri_exp': {'arguments': ['y'],
+                   'array': 'y',
+                   'bulk': 'scifort_ndtri_exp_vec_f64',
+                   'elementwise': 'scifort_ndtri_exp_elementwise_f64',
+                   'parameters': [],
+                   'scalar': 'scifort_ndtri_exp_f64'},
      'nrdtrimn': {'arguments': ['p', 'std', 'x'],
                   'array': 'p',
                   'bulk': 'scifort_nrdtrimn_vec_f64',
@@ -9287,6 +9419,18 @@ class Special(Distribution):
                 'elementwise': 'scifort_pdtrik_elementwise_f64',
                 'parameters': ['m'],
                 'scalar': 'scifort_pdtrik_f64'},
+     'psi': {'arguments': ['x'],
+             'array': 'x',
+             'bulk': 'scifort_psi_vec_f64',
+             'elementwise': 'scifort_psi_elementwise_f64',
+             'parameters': [],
+             'scalar': 'scifort_psi_f64'},
+     'rel_entr': {'arguments': ['x', 'y_arg'],
+                  'array': 'x',
+                  'bulk': 'scifort_rel_entr_vec_f64',
+                  'elementwise': 'scifort_rel_entr_elementwise_f64',
+                  'parameters': ['y_arg'],
+                  'scalar': 'scifort_rel_entr_f64'},
      'stdtr': {'arguments': ['df', 't'],
                'array': 'df',
                'bulk': 'scifort_stdtr_vec_f64',
@@ -9325,6 +9469,26 @@ class Special(Distribution):
     def bdtrin(self, k, y, p, *, out=None):
         """Evaluate special_bdtrin; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('bdtrin', k, (y, p), out)
+
+    def betainc(self, a, b, x, *, out=None):
+        """Evaluate special_betainc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('betainc', a, (b, x), out)
+
+    def betaincc(self, a, b, x, *, out=None):
+        """Evaluate special_betaincc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('betaincc', a, (b, x), out)
+
+    def betainccinv(self, a, b, q, *, out=None):
+        """Evaluate special_betainccinv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('betainccinv', a, (b, q), out)
+
+    def betaincinv(self, a, b, p, *, out=None):
+        """Evaluate special_betaincinv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('betaincinv', a, (b, p), out)
+
+    def betaln(self, a, b, *, out=None):
+        """Evaluate special_betaln; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('betaln', a, (b,), out)
 
     def btdtria(self, p, b, x, *, out=None):
         """Evaluate special_btdtria; broadcastable real inputs, optional array output buffer."""
@@ -9366,6 +9530,18 @@ class Special(Distribution):
         """Evaluate special_chndtrix; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('chndtrix', p, (df, nc), out)
 
+    def digamma(self, x, *, out=None):
+        """Evaluate special_digamma; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('digamma', x, (), out)
+
+    def entr(self, x, *, out=None):
+        """Evaluate special_entr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('entr', x, (), out)
+
+    def expit(self, x, *, out=None):
+        """Evaluate special_expit; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('expit', x, (), out)
+
     def fdtr(self, dfn, dfd, x, *, out=None):
         """Evaluate special_fdtr; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('fdtr', dfn, (dfd, x), out)
@@ -9381,6 +9557,26 @@ class Special(Distribution):
     def fdtridfd(self, dfn, p, x, *, out=None):
         """Evaluate special_fdtridfd; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('fdtridfd', dfn, (p, x), out)
+
+    def gammainc(self, a, x, *, out=None):
+        """Evaluate special_gammainc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gammainc', a, (x,), out)
+
+    def gammaincc(self, a, x, *, out=None):
+        """Evaluate special_gammaincc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gammaincc', a, (x,), out)
+
+    def gammainccinv(self, a, q, *, out=None):
+        """Evaluate special_gammainccinv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gammainccinv', a, (q,), out)
+
+    def gammaincinv(self, a, p, *, out=None):
+        """Evaluate special_gammaincinv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gammaincinv', a, (p,), out)
+
+    def gammaln(self, x, *, out=None):
+        """Evaluate special_gammaln; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gammaln', x, (), out)
 
     def gdtr(self, a, b, x, *, out=None):
         """Evaluate special_gdtr; broadcastable real inputs, optional array output buffer."""
@@ -9401,6 +9597,30 @@ class Special(Distribution):
     def gdtrix(self, a, b, p, *, out=None):
         """Evaluate special_gdtrix; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('gdtrix', a, (b, p), out)
+
+    def kl_div(self, x, y_arg, *, out=None):
+        """Evaluate special_kl_div; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('kl_div', x, (y_arg,), out)
+
+    def log_expit(self, x, *, out=None):
+        """Evaluate special_log_expit; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_expit', x, (), out)
+
+    def log_gammainc(self, a, x, *, out=None):
+        """Evaluate special_log_gammainc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_gammainc', a, (x,), out)
+
+    def log_gammaincc(self, a, x, *, out=None):
+        """Evaluate special_log_gammaincc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_gammaincc', a, (x,), out)
+
+    def log_ndtr(self, x, *, out=None):
+        """Evaluate special_log_ndtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_ndtr', x, (), out)
+
+    def logit(self, p, *, out=None):
+        """Evaluate special_logit; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logit', p, (), out)
 
     def nbdtr(self, k, n, p, *, out=None):
         """Evaluate special_nbdtr; broadcastable real inputs, optional array output buffer."""
@@ -9458,6 +9678,18 @@ class Special(Distribution):
         """Evaluate special_nctdtrit; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('nctdtrit', df, (nc, p), out)
 
+    def ndtr(self, x, *, out=None):
+        """Evaluate special_ndtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ndtr', x, (), out)
+
+    def ndtri(self, p, *, out=None):
+        """Evaluate special_ndtri; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ndtri', p, (), out)
+
+    def ndtri_exp(self, y, *, out=None):
+        """Evaluate special_ndtri_exp; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ndtri_exp', y, (), out)
+
     def nrdtrimn(self, p, std, x, *, out=None):
         """Evaluate special_nrdtrimn; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('nrdtrimn', p, (std, x), out)
@@ -9481,6 +9713,14 @@ class Special(Distribution):
     def pdtrik(self, p, m, *, out=None):
         """Evaluate special_pdtrik; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('pdtrik', p, (m,), out)
+
+    def psi(self, x, *, out=None):
+        """Evaluate special_psi; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('psi', x, (), out)
+
+    def rel_entr(self, x, y_arg, *, out=None):
+        """Evaluate special_rel_entr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('rel_entr', x, (y_arg,), out)
 
     def stdtr(self, df, t, *, out=None):
         """Evaluate special_stdtr; broadcastable real inputs, optional array output buffer."""

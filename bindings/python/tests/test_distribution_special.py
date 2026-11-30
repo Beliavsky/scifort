@@ -87,7 +87,7 @@ class DistributionSpecialTests(unittest.TestCase):
     def test_ordinary_references(self):
         self.assertEqual(len(CASES), 47)
         for _, _, api in self.builds:
-            self.assertEqual(set(api.special._specs), set(CASES))
+            self.assertTrue(set(CASES).issubset(api.special._specs))
             for name, args in CASES.items():
                 with self.subTest(name=name):
                     actual = getattr(api.special, name)(*args)

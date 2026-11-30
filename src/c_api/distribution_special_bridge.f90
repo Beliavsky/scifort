@@ -54,6 +54,33 @@ module scifort_distribution_special_bridge
         native_nctdtridf => nctdtridf, &
         native_nctdtrinc => nctdtrinc, &
         native_nctdtrit => nctdtrit
+    use scifort_incomplete_beta, only : &
+        native_betainc => betainc, &
+        native_betaincc => betaincc, &
+        native_betaincinv => betaincinv, &
+        native_betainccinv => betainccinv
+    use scifort_incomplete_gamma, only : &
+        native_gammainc => gammainc, &
+        native_gammaincc => gammaincc, &
+        native_gammaincinv => gammaincinv, &
+        native_gammainccinv => gammainccinv, &
+        native_log_gammainc => log_gammainc, &
+        native_log_gammaincc => log_gammaincc
+    use scifort_special_elementary, only : &
+        native_betaln => betaln, &
+        native_gammaln => gammaln, &
+        native_digamma => digamma, &
+        native_psi => psi, &
+        native_ndtr => ndtr, &
+        native_ndtri => ndtri, &
+        native_log_ndtr => log_ndtr, &
+        native_ndtri_exp => ndtri_exp, &
+        native_expit => expit, &
+        native_logit => logit, &
+        native_log_expit => log_expit, &
+        native_entr => entr, &
+        native_rel_entr => rel_entr, &
+        native_kl_div => kl_div
     implicit none
     private
     public :: special_bdtr
@@ -103,7 +130,241 @@ module scifort_distribution_special_bridge
     public :: special_nctdtridf
     public :: special_nctdtrinc
     public :: special_nctdtrit
+    public :: special_betainc
+    public :: special_betaincc
+    public :: special_betaincinv
+    public :: special_betainccinv
+    public :: special_gammainc
+    public :: special_gammaincc
+    public :: special_gammaincinv
+    public :: special_gammainccinv
+    public :: special_log_gammainc
+    public :: special_log_gammaincc
+    public :: special_betaln
+    public :: special_gammaln
+    public :: special_digamma
+    public :: special_psi
+    public :: special_ndtr
+    public :: special_ndtri
+    public :: special_log_ndtr
+    public :: special_ndtri_exp
+    public :: special_expit
+    public :: special_logit
+    public :: special_log_expit
+    public :: special_entr
+    public :: special_rel_entr
+    public :: special_kl_div
 contains
+
+    pure elemental function special_betainc(a, b, x) result(value)
+        !! Regularized lower incomplete beta I_x(a,b).
+        real(dp), intent(in) :: a !! first shape, finite and > 0
+        real(dp), intent(in) :: b !! second shape, finite and > 0
+        real(dp), intent(in) :: x !! upper limit of integration in [0, 1]
+        real(dp) :: value
+
+        value = native_betainc(a, b, x)
+    end function special_betainc
+
+    pure elemental function special_betaincc(a, b, x) result(value)
+        !! Regularized upper incomplete beta, evaluated directly.
+        real(dp), intent(in) :: a !! first shape, finite and > 0
+        real(dp), intent(in) :: b !! second shape, finite and > 0
+        real(dp), intent(in) :: x !! lower limit of integration in [0, 1]
+        real(dp) :: value
+
+        value = native_betaincc(a, b, x)
+    end function special_betaincc
+
+    pure elemental function special_betaincinv(a, b, p) result(value)
+        !! Inverse of the lower incomplete beta with respect to x.
+        real(dp), intent(in) :: a !! first shape, finite and > 0
+        real(dp), intent(in) :: b !! second shape, finite and > 0
+        real(dp), intent(in) :: p !! value of I_x(a, b) in [0, 1]
+        real(dp) :: value
+
+        value = native_betaincinv(a, b, p)
+    end function special_betaincinv
+
+    pure elemental function special_betainccinv(a, b, q) result(value)
+        !! Inverse of the upper incomplete beta with respect to x.
+        real(dp), intent(in) :: a !! first shape, finite and > 0
+        real(dp), intent(in) :: b !! second shape, finite and > 0
+        real(dp), intent(in) :: q !! value of 1 - I_x(a, b) in [0, 1]
+        real(dp) :: value
+
+        value = native_betainccinv(a, b, q)
+    end function special_betainccinv
+
+    pure elemental function special_gammainc(a, x) result(value)
+        !! Regularized lower incomplete gamma P(a,x).
+        real(dp), intent(in) :: a !! shape, >= 0
+        real(dp), intent(in) :: x !! upper limit of integration, >= 0
+        real(dp) :: value
+
+        value = native_gammainc(a, x)
+    end function special_gammainc
+
+    pure elemental function special_gammaincc(a, x) result(value)
+        !! Regularized upper incomplete gamma Q(a,x).
+        real(dp), intent(in) :: a !! shape, >= 0
+        real(dp), intent(in) :: x !! lower limit of integration, >= 0
+        real(dp) :: value
+
+        value = native_gammaincc(a, x)
+    end function special_gammaincc
+
+    pure elemental function special_gammaincinv(a, p) result(value)
+        !! Inverse of P(a,x) with respect to x.
+        real(dp), intent(in) :: a !! shape, finite and > 0
+        real(dp), intent(in) :: p !! value of P(a, x) in [0, 1]
+        real(dp) :: value
+
+        value = native_gammaincinv(a, p)
+    end function special_gammaincinv
+
+    pure elemental function special_gammainccinv(a, q) result(value)
+        !! Inverse of Q(a,x) with respect to x.
+        real(dp), intent(in) :: a !! shape, finite and > 0
+        real(dp), intent(in) :: q !! value of Q(a, x) in [0, 1]
+        real(dp) :: value
+
+        value = native_gammainccinv(a, q)
+    end function special_gammainccinv
+
+    pure elemental function special_log_gammainc(a, x) result(value)
+        !! Logarithm of P(a,x); SciFort extension.
+        real(dp), intent(in) :: a !! shape, >= 0
+        real(dp), intent(in) :: x !! upper limit of integration, >= 0
+        real(dp) :: value
+
+        value = native_log_gammainc(a, x)
+    end function special_log_gammainc
+
+    pure elemental function special_log_gammaincc(a, x) result(value)
+        !! Logarithm of Q(a,x); SciFort extension.
+        real(dp), intent(in) :: a !! shape, >= 0
+        real(dp), intent(in) :: x !! lower limit of integration, >= 0
+        real(dp) :: value
+
+        value = native_log_gammaincc(a, x)
+    end function special_log_gammaincc
+
+    pure elemental function special_betaln(a, b) result(value)
+        !! Logarithm of the absolute beta function.
+        real(dp), intent(in) :: a !! first real beta-function argument
+        real(dp), intent(in) :: b !! second real beta-function argument
+        real(dp) :: value
+
+        value = native_betaln(a, b)
+    end function special_betaln
+
+    pure elemental function special_gammaln(x) result(value)
+        !! Logarithm of the absolute gamma function.
+        real(dp), intent(in) :: x !! real argument; returns log(abs(Gamma(x)))
+        real(dp) :: value
+
+        value = native_gammaln(x)
+    end function special_gammaln
+
+    pure elemental function special_digamma(x) result(value)
+        !! Logarithmic derivative of the gamma function.
+        real(dp), intent(in) :: x !! real argument of the digamma function
+        real(dp) :: value
+
+        value = native_digamma(x)
+    end function special_digamma
+
+    pure elemental function special_psi(x) result(value)
+        !! Alias of digamma.
+        real(dp), intent(in) :: x !! real argument; alias of digamma
+        real(dp) :: value
+
+        value = native_psi(x)
+    end function special_psi
+
+    pure elemental function special_ndtr(x) result(value)
+        !! Standard-normal cumulative probability.
+        real(dp), intent(in) :: x !! standard-normal variate
+        real(dp) :: value
+
+        value = native_ndtr(x)
+    end function special_ndtr
+
+    pure elemental function special_ndtri(p) result(value)
+        !! Standard-normal lower-tail quantile.
+        real(dp), intent(in) :: p !! probability in [0, 1]
+        real(dp) :: value
+
+        value = native_ndtri(p)
+    end function special_ndtri
+
+    pure elemental function special_log_ndtr(x) result(value)
+        !! Logarithm of the standard-normal CDF.
+        real(dp), intent(in) :: x !! standard-normal variate
+        real(dp) :: value
+
+        value = native_log_ndtr(x)
+    end function special_log_ndtr
+
+    pure elemental function special_ndtri_exp(y) result(value)
+        !! Standard-normal quantile from a log probability.
+        real(dp), intent(in) :: y !! logarithm of a probability in (-infinity, 0]
+        real(dp) :: value
+
+        value = native_ndtri_exp(y)
+    end function special_ndtri_exp
+
+    pure elemental function special_expit(x) result(value)
+        !! Logistic sigmoid, evaluated without overflow.
+        real(dp), intent(in) :: x !! logistic-transform argument
+        real(dp) :: value
+
+        value = native_expit(x)
+    end function special_expit
+
+    pure elemental function special_logit(p) result(value)
+        !! Inverse logistic sigmoid on [0,1].
+        real(dp), intent(in) :: p !! probability in [0, 1]
+        real(dp) :: value
+
+        value = native_logit(p)
+    end function special_logit
+
+    pure elemental function special_log_expit(x) result(value)
+        !! Logarithm of the logistic sigmoid.
+        real(dp), intent(in) :: x !! logistic-transform argument
+        real(dp) :: value
+
+        value = native_log_expit(x)
+    end function special_log_expit
+
+    pure elemental function special_entr(x) result(value)
+        !! Entropy contribution -x*log(x), with endpoint conventions.
+        real(dp), intent(in) :: x !! nonnegative argument of -x*log(x)
+        real(dp) :: value
+
+        value = native_entr(x)
+    end function special_entr
+
+    pure elemental function special_rel_entr(x, y_arg) result(value)
+        !! Relative entropy contribution x*log(x/y), with endpoint conventions.
+        real(dp), intent(in) :: x !! first relative-entropy argument
+        real(dp), intent(in) :: y_arg !! second relative-entropy argument
+        real(dp) :: value
+
+        value = native_rel_entr(x, y_arg)
+    end function special_rel_entr
+
+    pure elemental function special_kl_div(x, y_arg) result(value)
+        !! Generalized KL contribution x*log(x/y)-x+y.
+        real(dp), intent(in) :: x !! first Kullback-Leibler argument
+        real(dp), intent(in) :: y_arg !! second Kullback-Leibler argument
+        real(dp) :: value
+
+        value = native_kl_div(x, y_arg)
+    end function special_kl_div
+
 
     pure elemental function special_bdtr(k, n, p) result(value)
         !! Evaluate native bdtr; see its parameter/endpoint contract.
