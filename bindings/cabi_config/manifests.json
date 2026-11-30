@@ -156,5 +156,6 @@
   "genhyperbolic.json",
   "gausshyper.json",
   "levy_stable.json",
-  "studentized_range.json"
+  "studentized_range.json",
+  "distribution_special.json"
 ]

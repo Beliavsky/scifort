@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 2143 |
-| scalar | 1032 |
-| bulk | 1032 |
+| exports | 2190 |
+| scalar | 1079 |
+| bulk | 1079 |
 | array_adapters | 1033 |
-| elementwise | 1032 |
-| python | 2065 |
+| elementwise | 1079 |
+| python | 2112 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -709,6 +709,53 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_discrete_likelihood_bridge | likelihood_zipfian_loglikelihood_int |  |  | scifort_zipfian_loglikelihood_int_f64 |  | likelihood_bridge.zipfian_loglikelihood_int |
 | scifort_discrete_likelihood_bridge | likelihood_zipfian_nnlf |  |  | scifort_zipfian_nnlf_f64 |  | likelihood_bridge.zipfian_nnlf |
 | scifort_discrete_likelihood_bridge | likelihood_zipfian_nnlf_int |  |  | scifort_zipfian_nnlf_int_f64 |  | likelihood_bridge.zipfian_nnlf_int |
+| scifort_distribution_special_bridge | special_bdtr | scifort_bdtr_f64 | scifort_bdtr_vec_f64 |  | scifort_bdtr_elementwise_f64 | special.bdtr |
+| scifort_distribution_special_bridge | special_bdtrc | scifort_bdtrc_f64 | scifort_bdtrc_vec_f64 |  | scifort_bdtrc_elementwise_f64 | special.bdtrc |
+| scifort_distribution_special_bridge | special_bdtri | scifort_bdtri_f64 | scifort_bdtri_vec_f64 |  | scifort_bdtri_elementwise_f64 | special.bdtri |
+| scifort_distribution_special_bridge | special_bdtrik | scifort_bdtrik_f64 | scifort_bdtrik_vec_f64 |  | scifort_bdtrik_elementwise_f64 | special.bdtrik |
+| scifort_distribution_special_bridge | special_bdtrin | scifort_bdtrin_f64 | scifort_bdtrin_vec_f64 |  | scifort_bdtrin_elementwise_f64 | special.bdtrin |
+| scifort_distribution_special_bridge | special_btdtria | scifort_btdtria_f64 | scifort_btdtria_vec_f64 |  | scifort_btdtria_elementwise_f64 | special.btdtria |
+| scifort_distribution_special_bridge | special_btdtrib | scifort_btdtrib_f64 | scifort_btdtrib_vec_f64 |  | scifort_btdtrib_elementwise_f64 | special.btdtrib |
+| scifort_distribution_special_bridge | special_chdtr | scifort_chdtr_f64 | scifort_chdtr_vec_f64 |  | scifort_chdtr_elementwise_f64 | special.chdtr |
+| scifort_distribution_special_bridge | special_chdtrc | scifort_chdtrc_f64 | scifort_chdtrc_vec_f64 |  | scifort_chdtrc_elementwise_f64 | special.chdtrc |
+| scifort_distribution_special_bridge | special_chdtri | scifort_chdtri_f64 | scifort_chdtri_vec_f64 |  | scifort_chdtri_elementwise_f64 | special.chdtri |
+| scifort_distribution_special_bridge | special_chdtriv | scifort_chdtriv_f64 | scifort_chdtriv_vec_f64 |  | scifort_chdtriv_elementwise_f64 | special.chdtriv |
+| scifort_distribution_special_bridge | special_chndtr | scifort_chndtr_f64 | scifort_chndtr_vec_f64 |  | scifort_chndtr_elementwise_f64 | special.chndtr |
+| scifort_distribution_special_bridge | special_chndtridf | scifort_chndtridf_f64 | scifort_chndtridf_vec_f64 |  | scifort_chndtridf_elementwise_f64 | special.chndtridf |
+| scifort_distribution_special_bridge | special_chndtrinc | scifort_chndtrinc_f64 | scifort_chndtrinc_vec_f64 |  | scifort_chndtrinc_elementwise_f64 | special.chndtrinc |
+| scifort_distribution_special_bridge | special_chndtrix | scifort_chndtrix_f64 | scifort_chndtrix_vec_f64 |  | scifort_chndtrix_elementwise_f64 | special.chndtrix |
+| scifort_distribution_special_bridge | special_fdtr | scifort_fdtr_f64 | scifort_fdtr_vec_f64 |  | scifort_fdtr_elementwise_f64 | special.fdtr |
+| scifort_distribution_special_bridge | special_fdtrc | scifort_fdtrc_f64 | scifort_fdtrc_vec_f64 |  | scifort_fdtrc_elementwise_f64 | special.fdtrc |
+| scifort_distribution_special_bridge | special_fdtri | scifort_fdtri_f64 | scifort_fdtri_vec_f64 |  | scifort_fdtri_elementwise_f64 | special.fdtri |
+| scifort_distribution_special_bridge | special_fdtridfd | scifort_fdtridfd_f64 | scifort_fdtridfd_vec_f64 |  | scifort_fdtridfd_elementwise_f64 | special.fdtridfd |
+| scifort_distribution_special_bridge | special_gdtr | scifort_gdtr_f64 | scifort_gdtr_vec_f64 |  | scifort_gdtr_elementwise_f64 | special.gdtr |
+| scifort_distribution_special_bridge | special_gdtrc | scifort_gdtrc_f64 | scifort_gdtrc_vec_f64 |  | scifort_gdtrc_elementwise_f64 | special.gdtrc |
+| scifort_distribution_special_bridge | special_gdtria | scifort_gdtria_f64 | scifort_gdtria_vec_f64 |  | scifort_gdtria_elementwise_f64 | special.gdtria |
+| scifort_distribution_special_bridge | special_gdtrib | scifort_gdtrib_f64 | scifort_gdtrib_vec_f64 |  | scifort_gdtrib_elementwise_f64 | special.gdtrib |
+| scifort_distribution_special_bridge | special_gdtrix | scifort_gdtrix_f64 | scifort_gdtrix_vec_f64 |  | scifort_gdtrix_elementwise_f64 | special.gdtrix |
+| scifort_distribution_special_bridge | special_nbdtr | scifort_nbdtr_f64 | scifort_nbdtr_vec_f64 |  | scifort_nbdtr_elementwise_f64 | special.nbdtr |
+| scifort_distribution_special_bridge | special_nbdtrc | scifort_nbdtrc_f64 | scifort_nbdtrc_vec_f64 |  | scifort_nbdtrc_elementwise_f64 | special.nbdtrc |
+| scifort_distribution_special_bridge | special_nbdtri | scifort_nbdtri_f64 | scifort_nbdtri_vec_f64 |  | scifort_nbdtri_elementwise_f64 | special.nbdtri |
+| scifort_distribution_special_bridge | special_nbdtrik | scifort_nbdtrik_f64 | scifort_nbdtrik_vec_f64 |  | scifort_nbdtrik_elementwise_f64 | special.nbdtrik |
+| scifort_distribution_special_bridge | special_nbdtrin | scifort_nbdtrin_f64 | scifort_nbdtrin_vec_f64 |  | scifort_nbdtrin_elementwise_f64 | special.nbdtrin |
+| scifort_distribution_special_bridge | special_ncfdtr | scifort_ncfdtr_f64 | scifort_ncfdtr_vec_f64 |  | scifort_ncfdtr_elementwise_f64 | special.ncfdtr |
+| scifort_distribution_special_bridge | special_ncfdtri | scifort_ncfdtri_f64 | scifort_ncfdtri_vec_f64 |  | scifort_ncfdtri_elementwise_f64 | special.ncfdtri |
+| scifort_distribution_special_bridge | special_ncfdtridfd | scifort_ncfdtridfd_f64 | scifort_ncfdtridfd_vec_f64 |  | scifort_ncfdtridfd_elementwise_f64 | special.ncfdtridfd |
+| scifort_distribution_special_bridge | special_ncfdtridfn | scifort_ncfdtridfn_f64 | scifort_ncfdtridfn_vec_f64 |  | scifort_ncfdtridfn_elementwise_f64 | special.ncfdtridfn |
+| scifort_distribution_special_bridge | special_ncfdtrinc | scifort_ncfdtrinc_f64 | scifort_ncfdtrinc_vec_f64 |  | scifort_ncfdtrinc_elementwise_f64 | special.ncfdtrinc |
+| scifort_distribution_special_bridge | special_nctdtr | scifort_nctdtr_f64 | scifort_nctdtr_vec_f64 |  | scifort_nctdtr_elementwise_f64 | special.nctdtr |
+| scifort_distribution_special_bridge | special_nctdtridf | scifort_nctdtridf_f64 | scifort_nctdtridf_vec_f64 |  | scifort_nctdtridf_elementwise_f64 | special.nctdtridf |
+| scifort_distribution_special_bridge | special_nctdtrinc | scifort_nctdtrinc_f64 | scifort_nctdtrinc_vec_f64 |  | scifort_nctdtrinc_elementwise_f64 | special.nctdtrinc |
+| scifort_distribution_special_bridge | special_nctdtrit | scifort_nctdtrit_f64 | scifort_nctdtrit_vec_f64 |  | scifort_nctdtrit_elementwise_f64 | special.nctdtrit |
+| scifort_distribution_special_bridge | special_nrdtrimn | scifort_nrdtrimn_f64 | scifort_nrdtrimn_vec_f64 |  | scifort_nrdtrimn_elementwise_f64 | special.nrdtrimn |
+| scifort_distribution_special_bridge | special_nrdtrisd | scifort_nrdtrisd_f64 | scifort_nrdtrisd_vec_f64 |  | scifort_nrdtrisd_elementwise_f64 | special.nrdtrisd |
+| scifort_distribution_special_bridge | special_pdtr | scifort_pdtr_f64 | scifort_pdtr_vec_f64 |  | scifort_pdtr_elementwise_f64 | special.pdtr |
+| scifort_distribution_special_bridge | special_pdtrc | scifort_pdtrc_f64 | scifort_pdtrc_vec_f64 |  | scifort_pdtrc_elementwise_f64 | special.pdtrc |
+| scifort_distribution_special_bridge | special_pdtri | scifort_pdtri_f64 | scifort_pdtri_vec_f64 |  | scifort_pdtri_elementwise_f64 | special.pdtri |
+| scifort_distribution_special_bridge | special_pdtrik | scifort_pdtrik_f64 | scifort_pdtrik_vec_f64 |  | scifort_pdtrik_elementwise_f64 | special.pdtrik |
+| scifort_distribution_special_bridge | special_stdtr | scifort_stdtr_f64 | scifort_stdtr_vec_f64 |  | scifort_stdtr_elementwise_f64 | special.stdtr |
+| scifort_distribution_special_bridge | special_stdtridf | scifort_stdtridf_f64 | scifort_stdtridf_vec_f64 |  | scifort_stdtridf_elementwise_f64 | special.stdtridf |
+| scifort_distribution_special_bridge | special_stdtrit | scifort_stdtrit_f64 | scifort_stdtrit_vec_f64 |  | scifort_stdtrit_elementwise_f64 | special.stdtrit |
 | scifort_dlaplace_probability_bridge | dlaplace_cdf | scifort_dlaplace_cdf_f64 | scifort_dlaplace_cdf_vec_f64 |  | scifort_dlaplace_cdf_elementwise_f64 | dlaplace.cdf |
 | scifort_dlaplace_probability_bridge | dlaplace_isf | scifort_dlaplace_isf_f64 | scifort_dlaplace_isf_vec_f64 |  | scifort_dlaplace_isf_elementwise_f64 | dlaplace.isf |
 | scifort_dlaplace_probability_bridge | dlaplace_logcdf | scifort_dlaplace_logcdf_f64 | scifort_dlaplace_logcdf_vec_f64 |  | scifort_dlaplace_logcdf_elementwise_f64 | dlaplace.logcdf |

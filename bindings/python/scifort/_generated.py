@@ -9022,6 +9022,478 @@ class Skewnorm(Distribution):
         """Evaluate skewnorm_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (a, loc, scale), out)
 
+class Special(Distribution):
+    _specs = {'bdtr': {'arguments': ['k', 'n', 'p'],
+              'array': 'k',
+              'bulk': 'scifort_bdtr_vec_f64',
+              'elementwise': 'scifort_bdtr_elementwise_f64',
+              'parameters': ['n', 'p'],
+              'scalar': 'scifort_bdtr_f64'},
+     'bdtrc': {'arguments': ['k', 'n', 'p'],
+               'array': 'k',
+               'bulk': 'scifort_bdtrc_vec_f64',
+               'elementwise': 'scifort_bdtrc_elementwise_f64',
+               'parameters': ['n', 'p'],
+               'scalar': 'scifort_bdtrc_f64'},
+     'bdtri': {'arguments': ['k', 'n', 'y'],
+               'array': 'k',
+               'bulk': 'scifort_bdtri_vec_f64',
+               'elementwise': 'scifort_bdtri_elementwise_f64',
+               'parameters': ['n', 'y'],
+               'scalar': 'scifort_bdtri_f64'},
+     'bdtrik': {'arguments': ['y', 'n', 'p'],
+                'array': 'y',
+                'bulk': 'scifort_bdtrik_vec_f64',
+                'elementwise': 'scifort_bdtrik_elementwise_f64',
+                'parameters': ['n', 'p'],
+                'scalar': 'scifort_bdtrik_f64'},
+     'bdtrin': {'arguments': ['k', 'y', 'p'],
+                'array': 'k',
+                'bulk': 'scifort_bdtrin_vec_f64',
+                'elementwise': 'scifort_bdtrin_elementwise_f64',
+                'parameters': ['y', 'p'],
+                'scalar': 'scifort_bdtrin_f64'},
+     'btdtria': {'arguments': ['p', 'b', 'x'],
+                 'array': 'p',
+                 'bulk': 'scifort_btdtria_vec_f64',
+                 'elementwise': 'scifort_btdtria_elementwise_f64',
+                 'parameters': ['b', 'x'],
+                 'scalar': 'scifort_btdtria_f64'},
+     'btdtrib': {'arguments': ['a', 'p', 'x'],
+                 'array': 'a',
+                 'bulk': 'scifort_btdtrib_vec_f64',
+                 'elementwise': 'scifort_btdtrib_elementwise_f64',
+                 'parameters': ['p', 'x'],
+                 'scalar': 'scifort_btdtrib_f64'},
+     'chdtr': {'arguments': ['v', 'x'],
+               'array': 'v',
+               'bulk': 'scifort_chdtr_vec_f64',
+               'elementwise': 'scifort_chdtr_elementwise_f64',
+               'parameters': ['x'],
+               'scalar': 'scifort_chdtr_f64'},
+     'chdtrc': {'arguments': ['v', 'x'],
+                'array': 'v',
+                'bulk': 'scifort_chdtrc_vec_f64',
+                'elementwise': 'scifort_chdtrc_elementwise_f64',
+                'parameters': ['x'],
+                'scalar': 'scifort_chdtrc_f64'},
+     'chdtri': {'arguments': ['v', 'p'],
+                'array': 'v',
+                'bulk': 'scifort_chdtri_vec_f64',
+                'elementwise': 'scifort_chdtri_elementwise_f64',
+                'parameters': ['p'],
+                'scalar': 'scifort_chdtri_f64'},
+     'chdtriv': {'arguments': ['p', 'x'],
+                 'array': 'p',
+                 'bulk': 'scifort_chdtriv_vec_f64',
+                 'elementwise': 'scifort_chdtriv_elementwise_f64',
+                 'parameters': ['x'],
+                 'scalar': 'scifort_chdtriv_f64'},
+     'chndtr': {'arguments': ['x', 'df', 'nc'],
+                'array': 'x',
+                'bulk': 'scifort_chndtr_vec_f64',
+                'elementwise': 'scifort_chndtr_elementwise_f64',
+                'parameters': ['df', 'nc'],
+                'scalar': 'scifort_chndtr_f64'},
+     'chndtridf': {'arguments': ['x', 'p', 'nc'],
+                   'array': 'x',
+                   'bulk': 'scifort_chndtridf_vec_f64',
+                   'elementwise': 'scifort_chndtridf_elementwise_f64',
+                   'parameters': ['p', 'nc'],
+                   'scalar': 'scifort_chndtridf_f64'},
+     'chndtrinc': {'arguments': ['x', 'df', 'p'],
+                   'array': 'x',
+                   'bulk': 'scifort_chndtrinc_vec_f64',
+                   'elementwise': 'scifort_chndtrinc_elementwise_f64',
+                   'parameters': ['df', 'p'],
+                   'scalar': 'scifort_chndtrinc_f64'},
+     'chndtrix': {'arguments': ['p', 'df', 'nc'],
+                  'array': 'p',
+                  'bulk': 'scifort_chndtrix_vec_f64',
+                  'elementwise': 'scifort_chndtrix_elementwise_f64',
+                  'parameters': ['df', 'nc'],
+                  'scalar': 'scifort_chndtrix_f64'},
+     'fdtr': {'arguments': ['dfn', 'dfd', 'x'],
+              'array': 'dfn',
+              'bulk': 'scifort_fdtr_vec_f64',
+              'elementwise': 'scifort_fdtr_elementwise_f64',
+              'parameters': ['dfd', 'x'],
+              'scalar': 'scifort_fdtr_f64'},
+     'fdtrc': {'arguments': ['dfn', 'dfd', 'x'],
+               'array': 'dfn',
+               'bulk': 'scifort_fdtrc_vec_f64',
+               'elementwise': 'scifort_fdtrc_elementwise_f64',
+               'parameters': ['dfd', 'x'],
+               'scalar': 'scifort_fdtrc_f64'},
+     'fdtri': {'arguments': ['dfn', 'dfd', 'p'],
+               'array': 'dfn',
+               'bulk': 'scifort_fdtri_vec_f64',
+               'elementwise': 'scifort_fdtri_elementwise_f64',
+               'parameters': ['dfd', 'p'],
+               'scalar': 'scifort_fdtri_f64'},
+     'fdtridfd': {'arguments': ['dfn', 'p', 'x'],
+                  'array': 'dfn',
+                  'bulk': 'scifort_fdtridfd_vec_f64',
+                  'elementwise': 'scifort_fdtridfd_elementwise_f64',
+                  'parameters': ['p', 'x'],
+                  'scalar': 'scifort_fdtridfd_f64'},
+     'gdtr': {'arguments': ['a', 'b', 'x'],
+              'array': 'a',
+              'bulk': 'scifort_gdtr_vec_f64',
+              'elementwise': 'scifort_gdtr_elementwise_f64',
+              'parameters': ['b', 'x'],
+              'scalar': 'scifort_gdtr_f64'},
+     'gdtrc': {'arguments': ['a', 'b', 'x'],
+               'array': 'a',
+               'bulk': 'scifort_gdtrc_vec_f64',
+               'elementwise': 'scifort_gdtrc_elementwise_f64',
+               'parameters': ['b', 'x'],
+               'scalar': 'scifort_gdtrc_f64'},
+     'gdtria': {'arguments': ['p', 'b', 'x'],
+                'array': 'p',
+                'bulk': 'scifort_gdtria_vec_f64',
+                'elementwise': 'scifort_gdtria_elementwise_f64',
+                'parameters': ['b', 'x'],
+                'scalar': 'scifort_gdtria_f64'},
+     'gdtrib': {'arguments': ['a', 'p', 'x'],
+                'array': 'a',
+                'bulk': 'scifort_gdtrib_vec_f64',
+                'elementwise': 'scifort_gdtrib_elementwise_f64',
+                'parameters': ['p', 'x'],
+                'scalar': 'scifort_gdtrib_f64'},
+     'gdtrix': {'arguments': ['a', 'b', 'p'],
+                'array': 'a',
+                'bulk': 'scifort_gdtrix_vec_f64',
+                'elementwise': 'scifort_gdtrix_elementwise_f64',
+                'parameters': ['b', 'p'],
+                'scalar': 'scifort_gdtrix_f64'},
+     'nbdtr': {'arguments': ['k', 'n', 'p'],
+               'array': 'k',
+               'bulk': 'scifort_nbdtr_vec_f64',
+               'elementwise': 'scifort_nbdtr_elementwise_f64',
+               'parameters': ['n', 'p'],
+               'scalar': 'scifort_nbdtr_f64'},
+     'nbdtrc': {'arguments': ['k', 'n', 'p'],
+                'array': 'k',
+                'bulk': 'scifort_nbdtrc_vec_f64',
+                'elementwise': 'scifort_nbdtrc_elementwise_f64',
+                'parameters': ['n', 'p'],
+                'scalar': 'scifort_nbdtrc_f64'},
+     'nbdtri': {'arguments': ['k', 'n', 'y'],
+                'array': 'k',
+                'bulk': 'scifort_nbdtri_vec_f64',
+                'elementwise': 'scifort_nbdtri_elementwise_f64',
+                'parameters': ['n', 'y'],
+                'scalar': 'scifort_nbdtri_f64'},
+     'nbdtrik': {'arguments': ['y', 'n', 'p'],
+                 'array': 'y',
+                 'bulk': 'scifort_nbdtrik_vec_f64',
+                 'elementwise': 'scifort_nbdtrik_elementwise_f64',
+                 'parameters': ['n', 'p'],
+                 'scalar': 'scifort_nbdtrik_f64'},
+     'nbdtrin': {'arguments': ['k', 'y', 'p'],
+                 'array': 'k',
+                 'bulk': 'scifort_nbdtrin_vec_f64',
+                 'elementwise': 'scifort_nbdtrin_elementwise_f64',
+                 'parameters': ['y', 'p'],
+                 'scalar': 'scifort_nbdtrin_f64'},
+     'ncfdtr': {'arguments': ['dfn', 'dfd', 'nc', 'f'],
+                'array': 'dfn',
+                'bulk': 'scifort_ncfdtr_vec_f64',
+                'elementwise': 'scifort_ncfdtr_elementwise_f64',
+                'parameters': ['dfd', 'nc', 'f'],
+                'scalar': 'scifort_ncfdtr_f64'},
+     'ncfdtri': {'arguments': ['dfn', 'dfd', 'nc', 'p'],
+                 'array': 'dfn',
+                 'bulk': 'scifort_ncfdtri_vec_f64',
+                 'elementwise': 'scifort_ncfdtri_elementwise_f64',
+                 'parameters': ['dfd', 'nc', 'p'],
+                 'scalar': 'scifort_ncfdtri_f64'},
+     'ncfdtridfd': {'arguments': ['dfn', 'p', 'nc', 'f'],
+                    'array': 'dfn',
+                    'bulk': 'scifort_ncfdtridfd_vec_f64',
+                    'elementwise': 'scifort_ncfdtridfd_elementwise_f64',
+                    'parameters': ['p', 'nc', 'f'],
+                    'scalar': 'scifort_ncfdtridfd_f64'},
+     'ncfdtridfn': {'arguments': ['p', 'dfd', 'nc', 'f'],
+                    'array': 'p',
+                    'bulk': 'scifort_ncfdtridfn_vec_f64',
+                    'elementwise': 'scifort_ncfdtridfn_elementwise_f64',
+                    'parameters': ['dfd', 'nc', 'f'],
+                    'scalar': 'scifort_ncfdtridfn_f64'},
+     'ncfdtrinc': {'arguments': ['dfn', 'dfd', 'p', 'f'],
+                   'array': 'dfn',
+                   'bulk': 'scifort_ncfdtrinc_vec_f64',
+                   'elementwise': 'scifort_ncfdtrinc_elementwise_f64',
+                   'parameters': ['dfd', 'p', 'f'],
+                   'scalar': 'scifort_ncfdtrinc_f64'},
+     'nctdtr': {'arguments': ['df', 'nc', 't'],
+                'array': 'df',
+                'bulk': 'scifort_nctdtr_vec_f64',
+                'elementwise': 'scifort_nctdtr_elementwise_f64',
+                'parameters': ['nc', 't'],
+                'scalar': 'scifort_nctdtr_f64'},
+     'nctdtridf': {'arguments': ['p', 'nc', 't'],
+                   'array': 'p',
+                   'bulk': 'scifort_nctdtridf_vec_f64',
+                   'elementwise': 'scifort_nctdtridf_elementwise_f64',
+                   'parameters': ['nc', 't'],
+                   'scalar': 'scifort_nctdtridf_f64'},
+     'nctdtrinc': {'arguments': ['df', 'p', 't'],
+                   'array': 'df',
+                   'bulk': 'scifort_nctdtrinc_vec_f64',
+                   'elementwise': 'scifort_nctdtrinc_elementwise_f64',
+                   'parameters': ['p', 't'],
+                   'scalar': 'scifort_nctdtrinc_f64'},
+     'nctdtrit': {'arguments': ['df', 'nc', 'p'],
+                  'array': 'df',
+                  'bulk': 'scifort_nctdtrit_vec_f64',
+                  'elementwise': 'scifort_nctdtrit_elementwise_f64',
+                  'parameters': ['nc', 'p'],
+                  'scalar': 'scifort_nctdtrit_f64'},
+     'nrdtrimn': {'arguments': ['p', 'std', 'x'],
+                  'array': 'p',
+                  'bulk': 'scifort_nrdtrimn_vec_f64',
+                  'elementwise': 'scifort_nrdtrimn_elementwise_f64',
+                  'parameters': ['std', 'x'],
+                  'scalar': 'scifort_nrdtrimn_f64'},
+     'nrdtrisd': {'arguments': ['mn', 'p', 'x'],
+                  'array': 'mn',
+                  'bulk': 'scifort_nrdtrisd_vec_f64',
+                  'elementwise': 'scifort_nrdtrisd_elementwise_f64',
+                  'parameters': ['p', 'x'],
+                  'scalar': 'scifort_nrdtrisd_f64'},
+     'pdtr': {'arguments': ['k', 'm'],
+              'array': 'k',
+              'bulk': 'scifort_pdtr_vec_f64',
+              'elementwise': 'scifort_pdtr_elementwise_f64',
+              'parameters': ['m'],
+              'scalar': 'scifort_pdtr_f64'},
+     'pdtrc': {'arguments': ['k', 'm'],
+               'array': 'k',
+               'bulk': 'scifort_pdtrc_vec_f64',
+               'elementwise': 'scifort_pdtrc_elementwise_f64',
+               'parameters': ['m'],
+               'scalar': 'scifort_pdtrc_f64'},
+     'pdtri': {'arguments': ['k', 'y'],
+               'array': 'k',
+               'bulk': 'scifort_pdtri_vec_f64',
+               'elementwise': 'scifort_pdtri_elementwise_f64',
+               'parameters': ['y'],
+               'scalar': 'scifort_pdtri_f64'},
+     'pdtrik': {'arguments': ['p', 'm'],
+                'array': 'p',
+                'bulk': 'scifort_pdtrik_vec_f64',
+                'elementwise': 'scifort_pdtrik_elementwise_f64',
+                'parameters': ['m'],
+                'scalar': 'scifort_pdtrik_f64'},
+     'stdtr': {'arguments': ['df', 't'],
+               'array': 'df',
+               'bulk': 'scifort_stdtr_vec_f64',
+               'elementwise': 'scifort_stdtr_elementwise_f64',
+               'parameters': ['t'],
+               'scalar': 'scifort_stdtr_f64'},
+     'stdtridf': {'arguments': ['p', 't'],
+                  'array': 'p',
+                  'bulk': 'scifort_stdtridf_vec_f64',
+                  'elementwise': 'scifort_stdtridf_elementwise_f64',
+                  'parameters': ['t'],
+                  'scalar': 'scifort_stdtridf_f64'},
+     'stdtrit': {'arguments': ['df', 'p'],
+                 'array': 'df',
+                 'bulk': 'scifort_stdtrit_vec_f64',
+                 'elementwise': 'scifort_stdtrit_elementwise_f64',
+                 'parameters': ['p'],
+                 'scalar': 'scifort_stdtrit_f64'}}
+
+    def bdtr(self, k, n, p, *, out=None):
+        """Evaluate special_bdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('bdtr', k, (n, p), out)
+
+    def bdtrc(self, k, n, p, *, out=None):
+        """Evaluate special_bdtrc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('bdtrc', k, (n, p), out)
+
+    def bdtri(self, k, n, y, *, out=None):
+        """Evaluate special_bdtri; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('bdtri', k, (n, y), out)
+
+    def bdtrik(self, y, n, p, *, out=None):
+        """Evaluate special_bdtrik; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('bdtrik', y, (n, p), out)
+
+    def bdtrin(self, k, y, p, *, out=None):
+        """Evaluate special_bdtrin; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('bdtrin', k, (y, p), out)
+
+    def btdtria(self, p, b, x, *, out=None):
+        """Evaluate special_btdtria; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('btdtria', p, (b, x), out)
+
+    def btdtrib(self, a, p, x, *, out=None):
+        """Evaluate special_btdtrib; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('btdtrib', a, (p, x), out)
+
+    def chdtr(self, v, x, *, out=None):
+        """Evaluate special_chdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chdtr', v, (x,), out)
+
+    def chdtrc(self, v, x, *, out=None):
+        """Evaluate special_chdtrc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chdtrc', v, (x,), out)
+
+    def chdtri(self, v, p, *, out=None):
+        """Evaluate special_chdtri; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chdtri', v, (p,), out)
+
+    def chdtriv(self, p, x, *, out=None):
+        """Evaluate special_chdtriv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chdtriv', p, (x,), out)
+
+    def chndtr(self, x, df, nc, *, out=None):
+        """Evaluate special_chndtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chndtr', x, (df, nc), out)
+
+    def chndtridf(self, x, p, nc, *, out=None):
+        """Evaluate special_chndtridf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chndtridf', x, (p, nc), out)
+
+    def chndtrinc(self, x, df, p, *, out=None):
+        """Evaluate special_chndtrinc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chndtrinc', x, (df, p), out)
+
+    def chndtrix(self, p, df, nc, *, out=None):
+        """Evaluate special_chndtrix; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('chndtrix', p, (df, nc), out)
+
+    def fdtr(self, dfn, dfd, x, *, out=None):
+        """Evaluate special_fdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('fdtr', dfn, (dfd, x), out)
+
+    def fdtrc(self, dfn, dfd, x, *, out=None):
+        """Evaluate special_fdtrc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('fdtrc', dfn, (dfd, x), out)
+
+    def fdtri(self, dfn, dfd, p, *, out=None):
+        """Evaluate special_fdtri; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('fdtri', dfn, (dfd, p), out)
+
+    def fdtridfd(self, dfn, p, x, *, out=None):
+        """Evaluate special_fdtridfd; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('fdtridfd', dfn, (p, x), out)
+
+    def gdtr(self, a, b, x, *, out=None):
+        """Evaluate special_gdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gdtr', a, (b, x), out)
+
+    def gdtrc(self, a, b, x, *, out=None):
+        """Evaluate special_gdtrc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gdtrc', a, (b, x), out)
+
+    def gdtria(self, p, b, x, *, out=None):
+        """Evaluate special_gdtria; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gdtria', p, (b, x), out)
+
+    def gdtrib(self, a, p, x, *, out=None):
+        """Evaluate special_gdtrib; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gdtrib', a, (p, x), out)
+
+    def gdtrix(self, a, b, p, *, out=None):
+        """Evaluate special_gdtrix; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('gdtrix', a, (b, p), out)
+
+    def nbdtr(self, k, n, p, *, out=None):
+        """Evaluate special_nbdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nbdtr', k, (n, p), out)
+
+    def nbdtrc(self, k, n, p, *, out=None):
+        """Evaluate special_nbdtrc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nbdtrc', k, (n, p), out)
+
+    def nbdtri(self, k, n, y, *, out=None):
+        """Evaluate special_nbdtri; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nbdtri', k, (n, y), out)
+
+    def nbdtrik(self, y, n, p, *, out=None):
+        """Evaluate special_nbdtrik; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nbdtrik', y, (n, p), out)
+
+    def nbdtrin(self, k, y, p, *, out=None):
+        """Evaluate special_nbdtrin; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nbdtrin', k, (y, p), out)
+
+    def ncfdtr(self, dfn, dfd, nc, f, *, out=None):
+        """Evaluate special_ncfdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ncfdtr', dfn, (dfd, nc, f), out)
+
+    def ncfdtri(self, dfn, dfd, nc, p, *, out=None):
+        """Evaluate special_ncfdtri; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ncfdtri', dfn, (dfd, nc, p), out)
+
+    def ncfdtridfd(self, dfn, p, nc, f, *, out=None):
+        """Evaluate special_ncfdtridfd; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ncfdtridfd', dfn, (p, nc, f), out)
+
+    def ncfdtridfn(self, p, dfd, nc, f, *, out=None):
+        """Evaluate special_ncfdtridfn; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ncfdtridfn', p, (dfd, nc, f), out)
+
+    def ncfdtrinc(self, dfn, dfd, p, f, *, out=None):
+        """Evaluate special_ncfdtrinc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ncfdtrinc', dfn, (dfd, p, f), out)
+
+    def nctdtr(self, df, nc, t, *, out=None):
+        """Evaluate special_nctdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nctdtr', df, (nc, t), out)
+
+    def nctdtridf(self, p, nc, t, *, out=None):
+        """Evaluate special_nctdtridf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nctdtridf', p, (nc, t), out)
+
+    def nctdtrinc(self, df, p, t, *, out=None):
+        """Evaluate special_nctdtrinc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nctdtrinc', df, (p, t), out)
+
+    def nctdtrit(self, df, nc, p, *, out=None):
+        """Evaluate special_nctdtrit; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nctdtrit', df, (nc, p), out)
+
+    def nrdtrimn(self, p, std, x, *, out=None):
+        """Evaluate special_nrdtrimn; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nrdtrimn', p, (std, x), out)
+
+    def nrdtrisd(self, mn, p, x, *, out=None):
+        """Evaluate special_nrdtrisd; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('nrdtrisd', mn, (p, x), out)
+
+    def pdtr(self, k, m, *, out=None):
+        """Evaluate special_pdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdtr', k, (m,), out)
+
+    def pdtrc(self, k, m, *, out=None):
+        """Evaluate special_pdtrc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdtrc', k, (m,), out)
+
+    def pdtri(self, k, y, *, out=None):
+        """Evaluate special_pdtri; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdtri', k, (y,), out)
+
+    def pdtrik(self, p, m, *, out=None):
+        """Evaluate special_pdtrik; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdtrik', p, (m,), out)
+
+    def stdtr(self, df, t, *, out=None):
+        """Evaluate special_stdtr; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('stdtr', df, (t,), out)
+
+    def stdtridf(self, p, t, *, out=None):
+        """Evaluate special_stdtridf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('stdtridf', p, (t,), out)
+
+    def stdtrit(self, df, p, *, out=None):
+        """Evaluate special_stdtrit; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('stdtrit', df, (p,), out)
+
 class Studentized_range(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
              'array': 'x',
@@ -54654,6 +55126,7 @@ class API(Library):
         self.skellam = Skellam(self._library)
         self.skewcauchy = Skewcauchy(self._library)
         self.skewnorm = Skewnorm(self._library)
+        self.special = Special(self._library)
         self.studentized_range = Studentized_range(self._library)
         self.t = T(self._library)
         self.trapezoid = Trapezoid(self._library)

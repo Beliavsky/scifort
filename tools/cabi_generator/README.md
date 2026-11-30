@@ -1194,3 +1194,11 @@ the expanded source closure. All 109 native
 continuous families and 20 scalar-parameter discrete families now expose
 eight probability methods (129 groups, 1,032 methods). See the
 [final continuous-family contracts](../../docs/final_probability.md).
+
+The `distribution_special` policy exposes 47 native distribution special
+helpers through the existing scalar, pointer-bulk and explicit-shape
+elementwise backends. The generated `special` Python group has no defaults
+and keeps native argument ordering. Required real-valued bridges validate
+integer-valued binary64 counts before the six native integer-argument calls;
+continuous-count parameter inverses remain real. There is no generator or
+runtime extension. See the [helper contracts](../../docs/distribution_special.md).

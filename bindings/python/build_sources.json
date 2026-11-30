@@ -469,6 +469,9 @@
       "src/c_api/skewnorm_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "bindings/python/native/special_compat.f90": [
+      "src/kinds.f90"
+    ],
     "bindings/python/native/studentized_range_compat.f90": [
       "src/c_api/studentized_range_probability_bridge.f90",
       "src/kinds.f90"
@@ -625,6 +628,12 @@
     "src/c_api/discrete_likelihood_bridge.f90": [
       "src/kinds.f90",
       "src/likelihood.f90"
+    ],
+    "src/c_api/distribution_special_bridge.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/distribution_helpers.f90",
+      "src/special/noncentral_distribution_helpers.f90"
     ],
     "src/c_api/dlaplace_probability_bridge.f90": [
       "src/kinds.f90",
@@ -795,6 +804,10 @@
     ],
     "src/c_api/generated/discrete_likelihood_generated.f90": [
       "src/c_api/discrete_likelihood_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/distribution_special_generated.f90": [
+      "src/c_api/distribution_special_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/dlaplace_generated.f90": [
@@ -2069,6 +2082,13 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/special/distribution_helpers.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/special/incomplete_beta.f90",
+      "src/special/incomplete_gamma.f90"
+    ],
     "src/special/elementary.f90": [
       "src/constants.f90",
       "src/kinds.f90",
@@ -2111,6 +2131,14 @@
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/special/noncentral_distribution_helpers.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/stats/ncf.f90",
+      "src/stats/nct.f90",
+      "src/stats/ncx2.f90"
     ],
     "src/special/orthogonal_roots.f90": [
       "src/constants.f90",
@@ -3047,6 +3075,7 @@
     "skellam",
     "skewcauchy",
     "skewnorm",
+    "special",
     "studentized_range",
     "t",
     "trapezoid",
@@ -3178,6 +3207,7 @@
     "cg_python_skellam_compat": "bindings/python/native/skellam_compat.f90",
     "cg_python_skewcauchy_compat": "bindings/python/native/skewcauchy_compat.f90",
     "cg_python_skewnorm_compat": "bindings/python/native/skewnorm_compat.f90",
+    "cg_python_special_compat": "bindings/python/native/special_compat.f90",
     "cg_python_studentized_range_compat": "bindings/python/native/studentized_range_compat.f90",
     "cg_python_t_compat": "bindings/python/native/t_compat.f90",
     "cg_python_trapezoid_compat": "bindings/python/native/trapezoid_compat.f90",
@@ -3251,6 +3281,7 @@
     "scifort_c_api_generated_dirichlet": "src/c_api/generated/dirichlet_generated.f90",
     "scifort_c_api_generated_dirichlet_multinomial": "src/c_api/generated/dirichlet_multinomial_generated.f90",
     "scifort_c_api_generated_discrete_likelihood": "src/c_api/generated/discrete_likelihood_generated.f90",
+    "scifort_c_api_generated_distribution_special": "src/c_api/generated/distribution_special_generated.f90",
     "scifort_c_api_generated_dlaplace": "src/c_api/generated/dlaplace_generated.f90",
     "scifort_c_api_generated_dpareto_lognorm": "src/c_api/generated/dpareto_lognorm_generated.f90",
     "scifort_c_api_generated_dweibull": "src/c_api/generated/dweibull_generated.f90",
@@ -3404,6 +3435,7 @@
     "scifort_dirichlet": "src/stats/dirichlet.f90",
     "scifort_dirichlet_multinomial": "src/stats/dirichlet_multinomial.f90",
     "scifort_discrete_likelihood_bridge": "src/c_api/discrete_likelihood_bridge.f90",
+    "scifort_distribution_special_bridge": "src/c_api/distribution_special_bridge.f90",
     "scifort_dlaplace": "src/stats/dlaplace.f90",
     "scifort_dlaplace_probability_bridge": "src/c_api/dlaplace_probability_bridge.f90",
     "scifort_dpareto_lognorm": "src/stats/dpareto_lognorm.f90",
@@ -3616,7 +3648,9 @@
     "scifort_skewcauchy_probability_bridge": "src/c_api/skewcauchy_probability_bridge.f90",
     "scifort_skewnorm": "src/stats/skewnorm.f90",
     "scifort_skewnorm_probability_bridge": "src/c_api/skewnorm_probability_bridge.f90",
+    "scifort_special_distribution_helpers": "src/special/distribution_helpers.f90",
     "scifort_special_elementary": "src/special/elementary.f90",
+    "scifort_special_noncentral_distribution_helpers": "src/special/noncentral_distribution_helpers.f90",
     "scifort_special_ortho_group": "src/stats/special_ortho_group.f90",
     "scifort_student_t": "src/stats/student_t.f90",
     "scifort_studentized_range": "src/stats/studentized_range.f90",
@@ -3773,6 +3807,7 @@
     "bindings/python/native/skellam_compat.f90": "566052da9618dedf0b68488c1f488a01020ee80d6f5215bf67dbb8b876ba17a5",
     "bindings/python/native/skewcauchy_compat.f90": "08cbe699ece43085f54e20c5724370414e2d57b5e4b02463f90a8ac35365153a",
     "bindings/python/native/skewnorm_compat.f90": "1acefcd203f5e56f17f0712e5ac5367e495a03509a2ea44bfc52a5dd0a8beeca",
+    "bindings/python/native/special_compat.f90": "065907b8f8d8e1088aadb7da947ba4241cceeaf0b9bf7b88479fdf1efcfd5920",
     "bindings/python/native/studentized_range_compat.f90": "6de23f5dd2927f7ebd2677ce64ddd5a3cfc27669c293299f8e94bdcee055a540",
     "bindings/python/native/t_compat.f90": "0a2dee93cedfe8931f329b26aec2da734b025c910eed2289499dc583cd053bde",
     "bindings/python/native/trapezoid_compat.f90": "65e6588ba7c93f639a46958a15b8711d17b062c1309fc843c492614cb8a7dadc",
@@ -3812,6 +3847,7 @@
     "src/c_api/crystalball_probability_bridge.f90": "1f3437e6be0b23ffe110f693112d9d62e216caca4b739ef3424a5e3315e19fa4",
     "src/c_api/dgamma_probability_bridge.f90": "915eaf838af7f74d8bd7fce861e6ce9c3ccec97942f4e59b793fc49eef441b89",
     "src/c_api/discrete_likelihood_bridge.f90": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded",
+    "src/c_api/distribution_special_bridge.f90": "01cd6c7c3b543e2406eb041fd3fc447cb0a0b81bcec22ccadd5b41be50f13db0",
     "src/c_api/dlaplace_probability_bridge.f90": "ca3e01474912a41d9f9402be887c7b83bc0eec6f00a76d63a1ba6f66738daa55",
     "src/c_api/dpareto_lognorm_probability_bridge.f90": "9d154dd08e3689677622ccb44d4e4fcb65afff7a46e7f6f5ea52cda63b26e3b4",
     "src/c_api/dweibull_probability_bridge.f90": "c3f0484be619cc010898dfbc598325b612e2cf81bbf83057cf2f10959ce6fdd3",
@@ -3853,6 +3889,7 @@
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
     "src/c_api/generated/discrete_likelihood_generated.f90": "3343b289666c90e665a79f4e2d27aaae98244adf82c80230800b95382985c793",
+    "src/c_api/generated/distribution_special_generated.f90": "d1ffbb3d66e9feae3c33e90aaf8c29e2bf32661ae273771217b4582df790f3f5",
     "src/c_api/generated/dlaplace_generated.f90": "0266115ba3c9db1b53ed7adfc8b660cf19e40c20d3bdc7a37430d4b2d43afea6",
     "src/c_api/generated/dpareto_lognorm_generated.f90": "bb30e112b8f86b385062dfba77220632cec11c38802a3ebaa40ada5786d6e0ba",
     "src/c_api/generated/dweibull_generated.f90": "f5c34a2574574c50d8198bb6465fd58a7b05018dcacab7959866932339a1315c",
@@ -4092,6 +4129,7 @@
     "src/special/bessel_k.f90": "b03ec89063b912c46e2d0899d79f10eb0375b81cc978ffb2808fc82798d0a53d",
     "src/special/complex_zeta.f90": "69796e872b78de7a593e4558a1b3b3b5da09832af7fa536e5c4300b24ba13a5e",
     "src/special/digamma.f90": "dd412031581245e621853d5ef8cb8347c28364fc4a8aa0c6735546b30aaca1aa",
+    "src/special/distribution_helpers.f90": "17938def7de4d6ed3763f9b5d8759675a71fceb9a58dbce2c5fb72ca0cf22d81",
     "src/special/elementary.f90": "6602603d453eca7cbe570ccc9747d1474dda4022520ba5317c9e4e47fb2d383d",
     "src/special/error_fresnel.f90": "204fedcb22148234e5a9a02cc5451299aebe06b9aa7ee184a61a1ac765cdb1e5",
     "src/special/exponential_integrals.f90": "b5e8ac3e7edde592781165bb0fc0cd4e52cc50be8cfa9b8aa6d06b479f2118d3",
@@ -4099,6 +4137,7 @@
     "src/special/incomplete_beta.f90": "dd7bd608158f5ec852aea0c6282a00d6d8b363316f26c688f986324ea69312a6",
     "src/special/incomplete_gamma.f90": "a875fd5ea91ab4c560738d90e8c0f7e81da35fdf76719f378b26f87c063504c4",
     "src/special/log_gamma.f90": "6b8eef3378bc4fbad5cd20d89749d849b7367b222a61c416eb7a9605271937b8",
+    "src/special/noncentral_distribution_helpers.f90": "38723f3f2ee7d5f3e90a7a74b9de0b4738fa776fb842f514148db7a043f26483",
     "src/special/orthogonal_roots.f90": "963834ff6810298a8a86290c4addb9f7f3581155ef4b9af25268dfa32dd87014",
     "src/special/owens_t.f90": "6a6cd18eb423e609c390823ac487c6d26248b10c23aa4fdd58a474b86d0212c2",
     "src/special/zeta.f90": "e62c2ca522ec11ea5b1c4f4f9ea7a238249ee2398e249008c04c2457945dda12",
@@ -4587,6 +4626,7 @@
     "src/stats/skewnorm.f90",
     "src/c_api/skewnorm_probability_bridge.f90",
     "bindings/python/native/skewnorm_compat.f90",
+    "bindings/python/native/special_compat.f90",
     "src/stats/studentized_range.f90",
     "src/c_api/studentized_range_probability_bridge.f90",
     "bindings/python/native/studentized_range_compat.f90",
@@ -4686,6 +4726,10 @@
     "src/c_api/generated/dirichlet_multinomial_generated.f90",
     "src/c_api/discrete_likelihood_bridge.f90",
     "src/c_api/generated/discrete_likelihood_generated.f90",
+    "src/special/distribution_helpers.f90",
+    "src/special/noncentral_distribution_helpers.f90",
+    "src/c_api/distribution_special_bridge.f90",
+    "src/c_api/generated/distribution_special_generated.f90",
     "src/c_api/generated/dlaplace_generated.f90",
     "src/c_api/generated/dpareto_lognorm_generated.f90",
     "src/c_api/generated/dweibull_generated.f90",

@@ -1,3 +1,16 @@
+## 2026-11-30 - Distribution special-function C and Python interfaces
+
+- Expose all 47 central/noncentral distribution special helpers as
+  `api.special`, with 141 scalar, bulk and elementwise C symbols.
+- Preserve native argument order, endpoint rules, continuous-count inverses
+  and smallest-positive-root conventions; document buffer/domain contracts.
+- Validate integer-valued binary64 counts before converting the six adapters
+  that call native integer arguments; retain native Fortran signatures.
+- Keep binomial/Poisson count flooring in real arithmetic to avoid default-
+  integer overflow at large finite thresholds.
+- Add focused SciPy/independent-CDF references, inverse equations, native/C,
+  C11/C++17, broadcasting, endpoint, large-count and transport checks.
+
 ## 2026-11-30 - Complete continuous probability interfaces
 
 - Add all eight probability methods for the final nine native continuous

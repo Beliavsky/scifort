@@ -1,0 +1,708 @@
+{
+  "generated_symbol_count": 141,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_bdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_bdtr_f64",
+        "scifort_bdtr_vec_f64",
+        "scifort_bdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_bdtrc",
+      "state": "generated",
+      "symbols": [
+        "scifort_bdtrc_f64",
+        "scifort_bdtrc_vec_f64",
+        "scifort_bdtrc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "y"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_bdtri",
+      "state": "generated",
+      "symbols": [
+        "scifort_bdtri_f64",
+        "scifort_bdtri_vec_f64",
+        "scifort_bdtri_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "n",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_bdtrik",
+      "state": "generated",
+      "symbols": [
+        "scifort_bdtrik_f64",
+        "scifort_bdtrik_vec_f64",
+        "scifort_bdtrik_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "y",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_bdtrin",
+      "state": "generated",
+      "symbols": [
+        "scifort_bdtrin_f64",
+        "scifort_bdtrin_vec_f64",
+        "scifort_bdtrin_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "b",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_btdtria",
+      "state": "generated",
+      "symbols": [
+        "scifort_btdtria_f64",
+        "scifort_btdtria_vec_f64",
+        "scifort_btdtria_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "p",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_btdtrib",
+      "state": "generated",
+      "symbols": [
+        "scifort_btdtrib_f64",
+        "scifort_btdtrib_vec_f64",
+        "scifort_btdtrib_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_chdtr_f64",
+        "scifort_chdtr_vec_f64",
+        "scifort_chdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chdtrc",
+      "state": "generated",
+      "symbols": [
+        "scifort_chdtrc_f64",
+        "scifort_chdtrc_vec_f64",
+        "scifort_chdtrc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chdtri",
+      "state": "generated",
+      "symbols": [
+        "scifort_chdtri_f64",
+        "scifort_chdtri_vec_f64",
+        "scifort_chdtri_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chdtriv",
+      "state": "generated",
+      "symbols": [
+        "scifort_chdtriv_f64",
+        "scifort_chdtriv_vec_f64",
+        "scifort_chdtriv_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "df",
+        "nc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chndtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_chndtr_f64",
+        "scifort_chndtr_vec_f64",
+        "scifort_chndtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "p",
+        "nc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chndtridf",
+      "state": "generated",
+      "symbols": [
+        "scifort_chndtridf_f64",
+        "scifort_chndtridf_vec_f64",
+        "scifort_chndtridf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "df",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chndtrinc",
+      "state": "generated",
+      "symbols": [
+        "scifort_chndtrinc_f64",
+        "scifort_chndtrinc_vec_f64",
+        "scifort_chndtrinc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "df",
+        "nc"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_chndtrix",
+      "state": "generated",
+      "symbols": [
+        "scifort_chndtrix_f64",
+        "scifort_chndtrix_vec_f64",
+        "scifort_chndtrix_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "dfd",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_fdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_fdtr_f64",
+        "scifort_fdtr_vec_f64",
+        "scifort_fdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "dfd",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_fdtrc",
+      "state": "generated",
+      "symbols": [
+        "scifort_fdtrc_f64",
+        "scifort_fdtrc_vec_f64",
+        "scifort_fdtrc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "dfd",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_fdtri",
+      "state": "generated",
+      "symbols": [
+        "scifort_fdtri_f64",
+        "scifort_fdtri_vec_f64",
+        "scifort_fdtri_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "p",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_fdtridfd",
+      "state": "generated",
+      "symbols": [
+        "scifort_fdtridfd_f64",
+        "scifort_fdtridfd_vec_f64",
+        "scifort_fdtridfd_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_gdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_gdtr_f64",
+        "scifort_gdtr_vec_f64",
+        "scifort_gdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_gdtrc",
+      "state": "generated",
+      "symbols": [
+        "scifort_gdtrc_f64",
+        "scifort_gdtrc_vec_f64",
+        "scifort_gdtrc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "b",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_gdtria",
+      "state": "generated",
+      "symbols": [
+        "scifort_gdtria_f64",
+        "scifort_gdtria_vec_f64",
+        "scifort_gdtria_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "p",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_gdtrib",
+      "state": "generated",
+      "symbols": [
+        "scifort_gdtrib_f64",
+        "scifort_gdtrib_vec_f64",
+        "scifort_gdtrib_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_gdtrix",
+      "state": "generated",
+      "symbols": [
+        "scifort_gdtrix_f64",
+        "scifort_gdtrix_vec_f64",
+        "scifort_gdtrix_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nbdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_nbdtr_f64",
+        "scifort_nbdtr_vec_f64",
+        "scifort_nbdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nbdtrc",
+      "state": "generated",
+      "symbols": [
+        "scifort_nbdtrc_f64",
+        "scifort_nbdtrc_vec_f64",
+        "scifort_nbdtrc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "n",
+        "y"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nbdtri",
+      "state": "generated",
+      "symbols": [
+        "scifort_nbdtri_f64",
+        "scifort_nbdtri_vec_f64",
+        "scifort_nbdtri_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "n",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nbdtrik",
+      "state": "generated",
+      "symbols": [
+        "scifort_nbdtrik_f64",
+        "scifort_nbdtrik_vec_f64",
+        "scifort_nbdtrik_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "y",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nbdtrin",
+      "state": "generated",
+      "symbols": [
+        "scifort_nbdtrin_f64",
+        "scifort_nbdtrin_vec_f64",
+        "scifort_nbdtrin_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "dfd",
+        "nc",
+        "f"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_ncfdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_ncfdtr_f64",
+        "scifort_ncfdtr_vec_f64",
+        "scifort_ncfdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "dfd",
+        "nc",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_ncfdtri",
+      "state": "generated",
+      "symbols": [
+        "scifort_ncfdtri_f64",
+        "scifort_ncfdtri_vec_f64",
+        "scifort_ncfdtri_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "p",
+        "nc",
+        "f"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_ncfdtridfd",
+      "state": "generated",
+      "symbols": [
+        "scifort_ncfdtridfd_f64",
+        "scifort_ncfdtridfd_vec_f64",
+        "scifort_ncfdtridfd_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "dfd",
+        "nc",
+        "f"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_ncfdtridfn",
+      "state": "generated",
+      "symbols": [
+        "scifort_ncfdtridfn_f64",
+        "scifort_ncfdtridfn_vec_f64",
+        "scifort_ncfdtridfn_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dfn",
+        "dfd",
+        "p",
+        "f"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_ncfdtrinc",
+      "state": "generated",
+      "symbols": [
+        "scifort_ncfdtrinc_f64",
+        "scifort_ncfdtrinc_vec_f64",
+        "scifort_ncfdtrinc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "nc",
+        "t"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nctdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_nctdtr_f64",
+        "scifort_nctdtr_vec_f64",
+        "scifort_nctdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "nc",
+        "t"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nctdtridf",
+      "state": "generated",
+      "symbols": [
+        "scifort_nctdtridf_f64",
+        "scifort_nctdtridf_vec_f64",
+        "scifort_nctdtridf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "p",
+        "t"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nctdtrinc",
+      "state": "generated",
+      "symbols": [
+        "scifort_nctdtrinc_f64",
+        "scifort_nctdtrinc_vec_f64",
+        "scifort_nctdtrinc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "nc",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nctdtrit",
+      "state": "generated",
+      "symbols": [
+        "scifort_nctdtrit_f64",
+        "scifort_nctdtrit_vec_f64",
+        "scifort_nctdtrit_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "std",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nrdtrimn",
+      "state": "generated",
+      "symbols": [
+        "scifort_nrdtrimn_f64",
+        "scifort_nrdtrimn_vec_f64",
+        "scifort_nrdtrimn_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "mn",
+        "p",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_nrdtrisd",
+      "state": "generated",
+      "symbols": [
+        "scifort_nrdtrisd_f64",
+        "scifort_nrdtrisd_vec_f64",
+        "scifort_nrdtrisd_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_pdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_pdtr_f64",
+        "scifort_pdtr_vec_f64",
+        "scifort_pdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "m"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_pdtrc",
+      "state": "generated",
+      "symbols": [
+        "scifort_pdtrc_f64",
+        "scifort_pdtrc_vec_f64",
+        "scifort_pdtrc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "y"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_pdtri",
+      "state": "generated",
+      "symbols": [
+        "scifort_pdtri_f64",
+        "scifort_pdtri_vec_f64",
+        "scifort_pdtri_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "m"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_pdtrik",
+      "state": "generated",
+      "symbols": [
+        "scifort_pdtrik_f64",
+        "scifort_pdtrik_vec_f64",
+        "scifort_pdtrik_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "t"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_stdtr",
+      "state": "generated",
+      "symbols": [
+        "scifort_stdtr_f64",
+        "scifort_stdtr_vec_f64",
+        "scifort_stdtr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "p",
+        "t"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_stdtridf",
+      "state": "generated",
+      "symbols": [
+        "scifort_stdtridf_f64",
+        "scifort_stdtridf_vec_f64",
+        "scifort_stdtridf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_stdtrit",
+      "state": "generated",
+      "symbols": [
+        "scifort_stdtrit_f64",
+        "scifort_stdtrit_vec_f64",
+        "scifort_stdtrit_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 47,
+  "source": "src/c_api/distribution_special_bridge.f90",
+  "source_sha256": "01cd6c7c3b543e2406eb041fd3fc447cb0a0b81bcec22ccadd5b41be50f13db0"
+}

@@ -1185,6 +1185,12 @@
         "scale": 1.0
       },
       "existing_functions": {}
+    },
+    "special": {
+      "manifest": "bindings/cabi_config/distribution_special.json",
+      "prefix": "special_",
+      "defaults": {},
+      "existing_functions": {}
     }
   },
   "array_groups": {

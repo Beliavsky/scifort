@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: MIT
+"""Reviewed ordinary fixtures in native/SciPy special-function argument order."""
+CASES = {
+    'bdtr': (2.2, 5., .3), 'bdtrc': (2.2, 5., .3), 'bdtri': (2.2, 5., .7),
+    'bdtrik': (.2, 10., .4), 'bdtrin': (3., .2, .4),
+    'chdtr': (3., 2.), 'chdtrc': (3., 2.), 'chdtri': (3., .7),
+    'chdtriv': (.2, 5.), 'btdtria': (.3, 2.5, .4), 'btdtrib': (2.5, .3, .4),
+    'fdtr': (3., 4., 2.), 'fdtrc': (3., 4., 2.), 'fdtri': (3., 4., .7),
+    'fdtridfd': (3., .7, 1.5), 'gdtr': (2., 3., 4.), 'gdtrc': (2., 3., 4.),
+    'gdtria': (.7, 3., 4.), 'gdtrib': (2., .7, 1.5), 'gdtrix': (2., 3., .7),
+    'nbdtr': (2., 3., .4), 'nbdtrc': (2., 3., .4), 'nbdtri': (2., 3., .7),
+    'nbdtrik': (.2, 5., .4), 'nbdtrin': (3., .2, .4),
+    'pdtr': (2.2, 3.), 'pdtrc': (2.2, 3.), 'pdtri': (2.2, .7),
+    'pdtrik': (.2, 5.), 'stdtr': (3., 2.), 'stdtrit': (3., .7),
+    'stdtridf': (.9, 2.), 'nrdtrimn': (.1, 2., 3.), 'nrdtrisd': (0., .9, 1.),
+    'chndtr': (5., 4., 2.), 'chndtrix': (.7, 4., 2.),
+    'chndtridf': (5., .48196384244277046, 2.),
+    'chndtrinc': (5., 4., .48196384244277046),
+    'ncfdtr': (5., 10., 2., 1.5), 'ncfdtri': (5., 10., 2., .7),
+    'ncfdtridfd': (5., .5640340505917344, 2., 1.5),
+    'ncfdtridfn': (.5640340505917344, 10., 2., 1.5),
+    'ncfdtrinc': (5., 10., .5640340505917344, 1.5),
+    'nctdtr': (8., 1.25, .5), 'nctdtrit': (8., 1.25, .7),
+    'nctdtridf': (.22372827804528184, 1.25, .5),
+    'nctdtrinc': (8., .22372827804528184, .5),
+}

@@ -13233,3 +13233,28 @@ scaled stable PDF/CDF remain independent cross-checks. Installed source was
 inspected to distinguish reference defects from native behavior; no SciPy
 implementation code was copied into the bridges or reference checks.
 No numerical implementation, dependency or third-party license is imported.
+
+### Distribution special-function interfaces (2026-11-30)
+
+The 47-helper bridge, C/Python policies and interface tests are original MIT
+SciFort forwarding code around the existing central/noncentral helper modules.
+No numerical implementation, coefficient or dependency was imported. Native
+integer-count signatures remain intact; the reviewed binary64 adapters check
+nonnegative integrality and the stable 32-bit/default-integer range before
+conversion. These guards introduce no distribution formula.
+
+Six binomial/Poisson floor expressions now use Fortran real truncation after
+nonnegative-input validation. This implements the same mathematical floor
+without conversion through a bounded default integer. Existing kernel
+provenance remains applicable; no stopping rule or root search changed.
+Both complete native helper modules, including private procedures, were
+reviewed and contain no assumed-shape array dummy arguments.
+
+Independent references use public installed SciPy 1.15.3 special/statistics
+APIs, beta/gamma/normal identities and inverse residuals. Three legacy SciPy
+noncentral-F parameter-inverse fixtures differ from independently evaluated
+CDF roots; tests use bracketed scipy.stats.ncf.cdf roots near the reviewed
+fixture solutions and check native branch choices separately. Noncentral-t
+inverse references likewise use bracketed stats.nct.cdf roots and stats.nct.ppf,
+avoiding the older legacy inverse accuracy limits. No SciPy,
+CDFLIB, Boost or Cephes implementation source was copied or adapted.

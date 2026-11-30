@@ -125,6 +125,10 @@ Continuous-family contracts cover
 [20 families with multiple shape parameters](docs/multi_shape_probability.md), and
 [the final nine continuous families](docs/final_probability.md).
 
+The generated `api.special` group also provides
+[47 distribution special-function helpers](docs/distribution_special.md),
+including CDFs and inverses for variates, shape parameters and noncentrality.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

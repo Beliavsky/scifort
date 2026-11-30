@@ -4082,3 +4082,64 @@ they are not tracked.
 The focused scope covers the forwarding interfaces, dependent integration
 paths and isolated standalone builder change. The full numerical suite was
 not rerun; run it once on the final state before merge/release.
+
+## Distribution special-function helpers
+
+`api.special` provides all 47 existing central/noncentral distribution helpers,
+including variate, shape and noncentrality inverses. Each has scalar, bulk and
+elementwise C entry points (141 new symbols), plus Python broadcasting/output
+buffers. Native argument order and numerical contracts remain intact. See the
+[function table and calling contracts](../../docs/distribution_special.md) for
+integer-count conversion rules, continuous count inverses and root branches.
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_distribution_special.py -v
+```
+
+Validation on 2026-11-30: all nine new distribution-special test methods and
+ten original binding integration methods passed against checked and optimized
+Windows DLLs (19 distinct test methods). GNU Fortran 17.0.0 20260510
+(experimental) compiled the 596-source closure with `-O0 -g -fcheck=all
+-fbacktrace` and `-O3`; both used `-std=f2018 -fimplicit-none
+-Werror=implicit-interface -shared -fPIC`. GCC/G++ 17.0.0 20260510
+(experimental) compiled C11/C++17 clients with `-Wall -Wextra -Werror`.
+
+Each profile ran 705 native/C comparisons plus seven direct large-count
+floor regressions. Each C11/C++17 client exercised all 141 new C symbols.
+Independent references cover all 47 ordinary fixtures, with separate budgets
+for central forward functions, quantiles, parameter inverses and noncentral
+methods. Other checks cover inverse-equation residuals, smallest-root branches,
+CDF/SF identities, reviewed tails, endpoints, normal limits, NaN/infinity,
+integer/fractional/out-of-range counts, parameter broadcasting, caller-owned
+outputs, endian/strided inputs, empty shapes, aliases and raw C NULL/length
+contracts. Legacy noncentral-F/t inverse reference inaccuracies were resolved
+using the independent references described in the contracts, without relaxing
+native numerical contracts or changing their root-search algorithms.
+
+```text
+python bindings\python\build_library.py --checked
+python bindings\python\build_library.py
+python -m unittest discover -s bindings/python/tests -p test_distribution_special.py -v
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+All 902 generated artifacts passed the official consistency check. Static
+review retained every existing generated class body and header include,
+verified 141 unique C definitions in the FPM source tree, checked source ASCII,
+Fortran line limits, JSON and local links, and confirmed that native numerical
+changes are exactly the six real-floor expressions. The noncentral helper
+source is unchanged; both native modules have no assumed-shape array dummies.
+No generator/runtime change, dependency or third-party implementation was
+introduced. Local logs are under `build/distribution_special_*.log` (not tracked).
+
+The selected FPM command below was attempted but stopped during its rebuild
+of unrelated modules in the monolithic library; no FPM test result is claimed.
+The same new native comparison source was compiled and run against both
+complete DLL builds instead. The focused checks cover the new interfaces,
+isolated count-floor change and their dependent integration paths. The full
+numerical suite was not rerun; run it once on the final state before merge/release.
+
+```text
+fpm test --profile debug --target test_distribution_special_c_api
+```

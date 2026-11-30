@@ -1,0 +1,610 @@
+! SPDX-License-Identifier: MIT
+! Copyright (c) 2026 SciFort contributors
+module scifort_distribution_special_bridge
+    !! Required-argument adapters preserving native distribution-helper contracts.
+    use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
+    use scifort_kinds, only : dp
+    use scifort_math, only : quiet_nan
+    use scifort_special_distribution_helpers, only : &
+        native_bdtr => bdtr, &
+        native_bdtrc => bdtrc, &
+        native_bdtri => bdtri, &
+        native_bdtrik => bdtrik, &
+        native_bdtrin => bdtrin, &
+        native_chdtr => chdtr, &
+        native_chdtrc => chdtrc, &
+        native_btdtria => btdtria, &
+        native_btdtrib => btdtrib, &
+        native_chdtri => chdtri, &
+        native_chdtriv => chdtriv, &
+        native_fdtr => fdtr, &
+        native_fdtrc => fdtrc, &
+        native_fdtri => fdtri, &
+        native_fdtridfd => fdtridfd, &
+        native_gdtr => gdtr, &
+        native_gdtrc => gdtrc, &
+        native_gdtria => gdtria, &
+        native_gdtrib => gdtrib, &
+        native_gdtrix => gdtrix, &
+        native_nbdtr => nbdtr, &
+        native_nbdtrc => nbdtrc, &
+        native_nbdtri => nbdtri, &
+        native_nbdtrik => nbdtrik, &
+        native_nbdtrin => nbdtrin, &
+        native_pdtr => pdtr, &
+        native_pdtrc => pdtrc, &
+        native_pdtri => pdtri, &
+        native_pdtrik => pdtrik, &
+        native_nrdtrimn => nrdtrimn, &
+        native_nrdtrisd => nrdtrisd, &
+        native_stdtr => stdtr, &
+        native_stdtridf => stdtridf, &
+        native_stdtrit => stdtrit
+    use scifort_special_noncentral_distribution_helpers, only : &
+        native_chndtr => chndtr, &
+        native_chndtridf => chndtridf, &
+        native_chndtrinc => chndtrinc, &
+        native_chndtrix => chndtrix, &
+        native_ncfdtr => ncfdtr, &
+        native_ncfdtri => ncfdtri, &
+        native_ncfdtridfd => ncfdtridfd, &
+        native_ncfdtridfn => ncfdtridfn, &
+        native_ncfdtrinc => ncfdtrinc, &
+        native_nctdtr => nctdtr, &
+        native_nctdtridf => nctdtridf, &
+        native_nctdtrinc => nctdtrinc, &
+        native_nctdtrit => nctdtrit
+    implicit none
+    private
+    public :: special_bdtr
+    public :: special_bdtrc
+    public :: special_bdtri
+    public :: special_bdtrik
+    public :: special_bdtrin
+    public :: special_chdtr
+    public :: special_chdtrc
+    public :: special_btdtria
+    public :: special_btdtrib
+    public :: special_chdtri
+    public :: special_chdtriv
+    public :: special_fdtr
+    public :: special_fdtrc
+    public :: special_fdtri
+    public :: special_fdtridfd
+    public :: special_gdtr
+    public :: special_gdtrc
+    public :: special_gdtria
+    public :: special_gdtrib
+    public :: special_gdtrix
+    public :: special_nbdtr
+    public :: special_nbdtrc
+    public :: special_nbdtri
+    public :: special_nbdtrik
+    public :: special_nbdtrin
+    public :: special_pdtr
+    public :: special_pdtrc
+    public :: special_pdtri
+    public :: special_pdtrik
+    public :: special_nrdtrimn
+    public :: special_nrdtrisd
+    public :: special_stdtr
+    public :: special_stdtridf
+    public :: special_stdtrit
+    public :: special_chndtr
+    public :: special_chndtridf
+    public :: special_chndtrinc
+    public :: special_chndtrix
+    public :: special_ncfdtr
+    public :: special_ncfdtri
+    public :: special_ncfdtridfd
+    public :: special_ncfdtridfn
+    public :: special_ncfdtrinc
+    public :: special_nctdtr
+    public :: special_nctdtridf
+    public :: special_nctdtrinc
+    public :: special_nctdtrit
+contains
+
+    pure elemental function special_bdtr(k, n, p) result(value)
+        !! Evaluate native bdtr; see its parameter/endpoint contract.
+        !! Count inputs are integer-valued binary64 in [0,2147483647].
+        real(dp), intent(in) :: k !! success-count threshold, finite and >= 0
+        real(dp), intent(in) :: n !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: p !! event probability in [0, 1]
+        real(dp) :: value
+
+        if (.not. valid_count(n)) then
+            value = quiet_nan(k)
+            return
+        end if
+        value = native_bdtr(k, int(n), p)
+    end function special_bdtr
+
+    pure elemental function special_bdtrc(k, n, p) result(value)
+        !! Evaluate native bdtrc; see its parameter/endpoint contract.
+        !! Count inputs are integer-valued binary64 in [0,2147483647].
+        real(dp), intent(in) :: k !! success-count threshold, finite and >= 0
+        real(dp), intent(in) :: n !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: p !! event probability in [0, 1]
+        real(dp) :: value
+
+        if (.not. valid_count(n)) then
+            value = quiet_nan(k)
+            return
+        end if
+        value = native_bdtrc(k, int(n), p)
+    end function special_bdtrc
+
+    pure elemental function special_bdtri(k, n, y) result(value)
+        !! Evaluate native bdtri; see its parameter/endpoint contract.
+        !! Count inputs are integer-valued binary64 in [0,2147483647].
+        real(dp), intent(in) :: k !! success-count threshold, finite and >= 0
+        real(dp), intent(in) :: n !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: y !! target binomial CDF in [0, 1]
+        real(dp) :: value
+
+        if (.not. valid_count(n)) then
+            value = quiet_nan(k)
+            return
+        end if
+        value = native_bdtri(k, int(n), y)
+    end function special_bdtri
+
+    pure elemental function special_bdtrik(y, n, p) result(value)
+        !! Evaluate native bdtrik; see its parameter/endpoint contract.
+        real(dp), intent(in) :: y !! target binomial CDF in [0, 1]
+        real(dp), intent(in) :: n !! number of trials, finite and >= 0
+        real(dp), intent(in) :: p !! Bernoulli success probability in [0, 1]
+        real(dp) :: value
+
+        value = native_bdtrik(y, n, p)
+    end function special_bdtrik
+
+    pure elemental function special_bdtrin(k, y, p) result(value)
+        !! Evaluate native bdtrin; see its parameter/endpoint contract.
+        real(dp), intent(in) :: k !! success threshold, finite and >= 0
+        real(dp), intent(in) :: y !! target binomial CDF in [0, 1]
+        real(dp), intent(in) :: p !! Bernoulli success probability in [0, 1]
+        real(dp) :: value
+
+        value = native_bdtrin(k, y, p)
+    end function special_bdtrin
+
+    pure elemental function special_chdtr(v, x) result(value)
+        !! Evaluate native chdtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: v !! degrees of freedom, > 0
+        real(dp), intent(in) :: x !! variate, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_chdtr(v, x)
+    end function special_chdtr
+
+    pure elemental function special_chdtrc(v, x) result(value)
+        !! Evaluate native chdtrc; see its parameter/endpoint contract.
+        real(dp), intent(in) :: v !! degrees of freedom, > 0
+        real(dp), intent(in) :: x !! variate, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_chdtrc(v, x)
+    end function special_chdtrc
+
+    pure elemental function special_btdtria(p, b, x) result(value)
+        !! Evaluate native btdtria; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! target regularized beta value in [0, 1]
+        real(dp), intent(in) :: b !! second beta shape, finite and > 0
+        real(dp), intent(in) :: x !! beta argument, strictly between 0 and 1
+        real(dp) :: value
+
+        value = native_btdtria(p, b, x)
+    end function special_btdtria
+
+    pure elemental function special_btdtrib(a, p, x) result(value)
+        !! Evaluate native btdtrib; see its parameter/endpoint contract.
+        real(dp), intent(in) :: a !! first beta shape, finite and > 0
+        real(dp), intent(in) :: p !! target regularized beta value in [0, 1]
+        real(dp), intent(in) :: x !! beta argument, strictly between 0 and 1
+        real(dp) :: value
+
+        value = native_btdtrib(a, p, x)
+    end function special_btdtrib
+
+    pure elemental function special_chdtri(v, p) result(value)
+        !! Evaluate native chdtri; see its parameter/endpoint contract.
+        real(dp), intent(in) :: v !! degrees of freedom, finite and > 0
+        real(dp), intent(in) :: p !! upper-tail probability in [0, 1]
+        real(dp) :: value
+
+        value = native_chdtri(v, p)
+    end function special_chdtri
+
+    pure elemental function special_chdtriv(p, x) result(value)
+        !! Evaluate native chdtriv; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! target chi-square CDF in [0, 1]
+        real(dp), intent(in) :: x !! positive chi-square variate
+        real(dp) :: value
+
+        value = native_chdtriv(p, x)
+    end function special_chdtriv
+
+    pure elemental function special_fdtr(dfn, dfd, x) result(value)
+        !! Evaluate native fdtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! numerator degrees of freedom, finite and > 0
+        real(dp), intent(in) :: dfd !! denominator degrees of freedom, finite and > 0
+        real(dp), intent(in) :: x !! variate, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_fdtr(dfn, dfd, x)
+    end function special_fdtr
+
+    pure elemental function special_fdtrc(dfn, dfd, x) result(value)
+        !! Evaluate native fdtrc; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! numerator degrees of freedom, finite and > 0
+        real(dp), intent(in) :: dfd !! denominator degrees of freedom, finite and > 0
+        real(dp), intent(in) :: x !! variate, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_fdtrc(dfn, dfd, x)
+    end function special_fdtrc
+
+    pure elemental function special_fdtri(dfn, dfd, p) result(value)
+        !! Evaluate native fdtri; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! numerator degrees of freedom, finite and > 0
+        real(dp), intent(in) :: dfd !! denominator degrees of freedom, finite and > 0
+        real(dp), intent(in) :: p !! lower-tail probability in [0, 1]
+        real(dp) :: value
+
+        value = native_fdtri(dfn, dfd, p)
+    end function special_fdtri
+
+    pure elemental function special_fdtridfd(dfn, p, x) result(value)
+        !! Evaluate native fdtridfd; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! numerator degrees of freedom, finite and > 0
+        real(dp), intent(in) :: p !! target F CDF in [0, 1]
+        real(dp), intent(in) :: x !! positive finite F variate
+        real(dp) :: value
+
+        value = native_fdtridfd(dfn, p, x)
+    end function special_fdtridfd
+
+    pure elemental function special_gdtr(a, b, x) result(value)
+        !! Evaluate native gdtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: a !! rate parameter, finite and > 0
+        real(dp), intent(in) :: b !! shape parameter, finite and > 0
+        real(dp), intent(in) :: x !! variate, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_gdtr(a, b, x)
+    end function special_gdtr
+
+    pure elemental function special_gdtrc(a, b, x) result(value)
+        !! Evaluate native gdtrc; see its parameter/endpoint contract.
+        real(dp), intent(in) :: a !! rate parameter, finite and > 0
+        real(dp), intent(in) :: b !! shape parameter, finite and > 0
+        real(dp), intent(in) :: x !! variate, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_gdtrc(a, b, x)
+    end function special_gdtrc
+
+    pure elemental function special_gdtria(p, b, x) result(value)
+        !! Evaluate native gdtria; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! lower-tail probability in [0, 1]
+        real(dp), intent(in) :: b !! shape parameter, finite and > 0
+        real(dp), intent(in) :: x !! variate, finite and > 0
+        real(dp) :: value
+
+        value = native_gdtria(p, b, x)
+    end function special_gdtria
+
+    pure elemental function special_gdtrib(a, p, x) result(value)
+        !! Evaluate native gdtrib; see its parameter/endpoint contract.
+        real(dp), intent(in) :: a !! gamma rate, finite and > 0
+        real(dp), intent(in) :: p !! target gamma CDF in [0, 1]
+        real(dp), intent(in) :: x !! positive finite variate
+        real(dp) :: value
+
+        value = native_gdtrib(a, p, x)
+    end function special_gdtrib
+
+    pure elemental function special_gdtrix(a, b, p) result(value)
+        !! Evaluate native gdtrix; see its parameter/endpoint contract.
+        real(dp), intent(in) :: a !! rate parameter, finite and > 0
+        real(dp), intent(in) :: b !! shape parameter, finite and > 0
+        real(dp), intent(in) :: p !! lower-tail probability in [0, 1]
+        real(dp) :: value
+
+        value = native_gdtrix(a, b, p)
+    end function special_gdtrix
+
+    pure elemental function special_nbdtr(k, n, p) result(value)
+        !! Evaluate native nbdtr; see its parameter/endpoint contract.
+        !! Count inputs are integer-valued binary64 in [0,2147483647].
+        real(dp), intent(in) :: k !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: n !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: p !! Bernoulli success probability in [0, 1]
+        real(dp) :: value
+
+        if (.not. valid_count(k) .or. .not. valid_count(n)) then
+            value = quiet_nan(k)
+            return
+        end if
+        value = native_nbdtr(int(k), int(n), p)
+    end function special_nbdtr
+
+    pure elemental function special_nbdtrc(k, n, p) result(value)
+        !! Evaluate native nbdtrc; see its parameter/endpoint contract.
+        !! Count inputs are integer-valued binary64 in [0,2147483647].
+        real(dp), intent(in) :: k !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: n !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: p !! Bernoulli success probability in [0, 1]
+        real(dp) :: value
+
+        if (.not. valid_count(k) .or. .not. valid_count(n)) then
+            value = quiet_nan(k)
+            return
+        end if
+        value = native_nbdtrc(int(k), int(n), p)
+    end function special_nbdtrc
+
+    pure elemental function special_nbdtri(k, n, y) result(value)
+        !! Evaluate native nbdtri; see its parameter/endpoint contract.
+        !! Count inputs are integer-valued binary64 in [0,2147483647].
+        real(dp), intent(in) :: k !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: n !! integer-valued count; native domain restrictions apply
+        real(dp), intent(in) :: y !! target negative-binomial CDF in [0, 1]
+        real(dp) :: value
+
+        if (.not. valid_count(k) .or. .not. valid_count(n)) then
+            value = quiet_nan(k)
+            return
+        end if
+        value = native_nbdtri(int(k), int(n), y)
+    end function special_nbdtri
+
+    pure elemental function special_nbdtrik(y, n, p) result(value)
+        !! Evaluate native nbdtrik; see its parameter/endpoint contract.
+        real(dp), intent(in) :: y !! target negative-binomial CDF in [0, 1]
+        real(dp), intent(in) :: n !! success-shape parameter, finite and > 0
+        real(dp), intent(in) :: p !! Bernoulli success probability in [0, 1]
+        real(dp) :: value
+
+        value = native_nbdtrik(y, n, p)
+    end function special_nbdtrik
+
+    pure elemental function special_nbdtrin(k, y, p) result(value)
+        !! Evaluate native nbdtrin; see its parameter/endpoint contract.
+        real(dp), intent(in) :: k !! failure threshold, finite and >= 0
+        real(dp), intent(in) :: y !! target negative-binomial CDF in [0, 1]
+        real(dp), intent(in) :: p !! Bernoulli success probability in [0, 1]
+        real(dp) :: value
+
+        value = native_nbdtrin(k, y, p)
+    end function special_nbdtrin
+
+    pure elemental function special_pdtr(k, m) result(value)
+        !! Evaluate native pdtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: k !! occurrence-count threshold, >= 0; +infinity allowed
+        real(dp), intent(in) :: m !! Poisson mean, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_pdtr(k, m)
+    end function special_pdtr
+
+    pure elemental function special_pdtrc(k, m) result(value)
+        !! Evaluate native pdtrc; see its parameter/endpoint contract.
+        real(dp), intent(in) :: k !! occurrence-count threshold, >= 0; +infinity allowed
+        real(dp), intent(in) :: m !! Poisson mean, >= 0; +infinity allowed
+        real(dp) :: value
+
+        value = native_pdtrc(k, m)
+    end function special_pdtrc
+
+    pure elemental function special_pdtri(k, y) result(value)
+        !! Evaluate native pdtri; see its parameter/endpoint contract.
+        real(dp), intent(in) :: k !! occurrence-count threshold, finite and >= 0
+        real(dp), intent(in) :: y !! target Poisson CDF in [0, 1]
+        real(dp) :: value
+
+        value = native_pdtri(k, y)
+    end function special_pdtri
+
+    pure elemental function special_pdtrik(p, m) result(value)
+        !! Evaluate native pdtrik; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! target Poisson CDF in [0, 1]
+        real(dp), intent(in) :: m !! Poisson mean, finite and >= 0
+        real(dp) :: value
+
+        value = native_pdtrik(p, m)
+    end function special_pdtrik
+
+    pure elemental function special_nrdtrimn(p, std, x) result(value)
+        !! Evaluate native nrdtrimn; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! normal CDF value in [0, 1]
+        real(dp), intent(in) :: std !! standard deviation, finite and > 0
+        real(dp), intent(in) :: x !! finite quantile
+        real(dp) :: value
+
+        value = native_nrdtrimn(p, std, x)
+    end function special_nrdtrimn
+
+    pure elemental function special_nrdtrisd(mn, p, x) result(value)
+        !! Evaluate native nrdtrisd; see its parameter/endpoint contract.
+        real(dp), intent(in) :: mn !! finite normal mean
+        real(dp), intent(in) :: p !! normal CDF value strictly between 0 and 1
+        real(dp), intent(in) :: x !! finite quantile
+        real(dp) :: value
+
+        value = native_nrdtrisd(mn, p, x)
+    end function special_nrdtrisd
+
+    pure elemental function special_stdtr(df, t) result(value)
+        !! Evaluate native stdtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: df !! degrees of freedom, > 0; +infinity gives normal
+        real(dp), intent(in) :: t !! Student-t variate
+        real(dp) :: value
+
+        value = native_stdtr(df, t)
+    end function special_stdtr
+
+    pure elemental function special_stdtridf(p, t) result(value)
+        !! Evaluate native stdtridf; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! target Student-t CDF in [0, 1]
+        real(dp), intent(in) :: t !! finite Student-t variate
+        real(dp) :: value
+
+        value = native_stdtridf(p, t)
+    end function special_stdtridf
+
+    pure elemental function special_stdtrit(df, p) result(value)
+        !! Evaluate native stdtrit; see its parameter/endpoint contract.
+        real(dp), intent(in) :: df !! degrees of freedom, > 0; +infinity gives normal
+        real(dp), intent(in) :: p !! lower-tail probability in [0, 1]
+        real(dp) :: value
+
+        value = native_stdtrit(df, p)
+    end function special_stdtrit
+
+    pure elemental function special_chndtr(x, df, nc) result(value)
+        !! Evaluate native chndtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: x !! nonnegative chi-square variate; +infinity allowed
+        real(dp), intent(in) :: df !! positive finite degrees of freedom
+        real(dp), intent(in) :: nc !! nonnegative finite noncentrality parameter
+        real(dp) :: value
+
+        value = native_chndtr(x, df, nc)
+    end function special_chndtr
+
+    pure elemental function special_chndtridf(x, p, nc) result(value)
+        !! Evaluate native chndtridf; see its parameter/endpoint contract.
+        real(dp), intent(in) :: x !! positive finite chi-square variate
+        real(dp), intent(in) :: p !! target lower-tail probability in [0, 1]
+        real(dp), intent(in) :: nc !! nonnegative finite noncentrality parameter
+        real(dp) :: value
+
+        value = native_chndtridf(x, p, nc)
+    end function special_chndtridf
+
+    pure elemental function special_chndtrinc(x, df, p) result(value)
+        !! Evaluate native chndtrinc; see its parameter/endpoint contract.
+        real(dp), intent(in) :: x !! positive finite chi-square variate
+        real(dp), intent(in) :: df !! positive finite degrees of freedom
+        real(dp), intent(in) :: p !! target lower-tail probability in [0, 1]
+        real(dp) :: value
+
+        value = native_chndtrinc(x, df, p)
+    end function special_chndtrinc
+
+    pure elemental function special_chndtrix(p, df, nc) result(value)
+        !! Evaluate native chndtrix; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! lower-tail probability in [0, 1]
+        real(dp), intent(in) :: df !! positive finite degrees of freedom
+        real(dp), intent(in) :: nc !! nonnegative finite noncentrality parameter
+        real(dp) :: value
+
+        value = native_chndtrix(p, df, nc)
+    end function special_chndtrix
+
+    pure elemental function special_ncfdtr(dfn, dfd, nc, f) result(value)
+        !! Evaluate native ncfdtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! positive finite numerator degrees of freedom
+        real(dp), intent(in) :: dfd !! positive finite denominator degrees of freedom
+        real(dp), intent(in) :: nc !! nonnegative finite noncentrality parameter
+        real(dp), intent(in) :: f !! nonnegative F variate; +infinity allowed
+        real(dp) :: value
+
+        value = native_ncfdtr(dfn, dfd, nc, f)
+    end function special_ncfdtr
+
+    pure elemental function special_ncfdtri(dfn, dfd, nc, p) result(value)
+        !! Evaluate native ncfdtri; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! positive finite numerator degrees of freedom
+        real(dp), intent(in) :: dfd !! positive finite denominator degrees of freedom
+        real(dp), intent(in) :: nc !! nonnegative finite noncentrality parameter
+        real(dp), intent(in) :: p !! lower-tail probability in [0, 1]
+        real(dp) :: value
+
+        value = native_ncfdtri(dfn, dfd, nc, p)
+    end function special_ncfdtri
+
+    pure elemental function special_ncfdtridfd(dfn, p, nc, f) result(value)
+        !! Evaluate native ncfdtridfd; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! positive finite numerator degrees of freedom
+        real(dp), intent(in) :: p !! target lower-tail probability in (0, 1)
+        real(dp), intent(in) :: nc !! nonnegative finite noncentrality parameter
+        real(dp), intent(in) :: f !! positive finite F variate
+        real(dp) :: value
+
+        value = native_ncfdtridfd(dfn, p, nc, f)
+    end function special_ncfdtridfd
+
+    pure elemental function special_ncfdtridfn(p, dfd, nc, f) result(value)
+        !! Evaluate native ncfdtridfn; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! target lower-tail probability in (0, 1)
+        real(dp), intent(in) :: dfd !! positive finite denominator degrees of freedom
+        real(dp), intent(in) :: nc !! nonnegative finite noncentrality parameter
+        real(dp), intent(in) :: f !! positive finite F variate
+        real(dp) :: value
+
+        value = native_ncfdtridfn(p, dfd, nc, f)
+    end function special_ncfdtridfn
+
+    pure elemental function special_ncfdtrinc(dfn, dfd, p, f) result(value)
+        !! Evaluate native ncfdtrinc; see its parameter/endpoint contract.
+        real(dp), intent(in) :: dfn !! positive finite numerator degrees of freedom
+        real(dp), intent(in) :: dfd !! positive finite denominator degrees of freedom
+        real(dp), intent(in) :: p !! target lower-tail probability in [0, 1]
+        real(dp), intent(in) :: f !! positive finite F variate
+        real(dp) :: value
+
+        value = native_ncfdtrinc(dfn, dfd, p, f)
+    end function special_ncfdtrinc
+
+    pure elemental function special_nctdtr(df, nc, t) result(value)
+        !! Evaluate native nctdtr; see its parameter/endpoint contract.
+        real(dp), intent(in) :: df !! positive finite degrees of freedom
+        real(dp), intent(in) :: nc !! finite noncentrality parameter
+        real(dp), intent(in) :: t !! Student-t variate; infinities allowed
+        real(dp) :: value
+
+        value = native_nctdtr(df, nc, t)
+    end function special_nctdtr
+
+    pure elemental function special_nctdtridf(p, nc, t) result(value)
+        !! Evaluate native nctdtridf; see its parameter/endpoint contract.
+        real(dp), intent(in) :: p !! target lower-tail probability in (0, 1)
+        real(dp), intent(in) :: nc !! finite noncentrality parameter
+        real(dp), intent(in) :: t !! finite Student-t variate
+        real(dp) :: value
+
+        value = native_nctdtridf(p, nc, t)
+    end function special_nctdtridf
+
+    pure elemental function special_nctdtrinc(df, p, t) result(value)
+        !! Evaluate native nctdtrinc; see its parameter/endpoint contract.
+        real(dp), intent(in) :: df !! positive finite degrees of freedom
+        real(dp), intent(in) :: p !! target lower-tail probability in [0, 1]
+        real(dp), intent(in) :: t !! finite Student-t variate
+        real(dp) :: value
+
+        value = native_nctdtrinc(df, p, t)
+    end function special_nctdtrinc
+
+    pure elemental function special_nctdtrit(df, nc, p) result(value)
+        !! Evaluate native nctdtrit; see its parameter/endpoint contract.
+        real(dp), intent(in) :: df !! positive finite degrees of freedom
+        real(dp), intent(in) :: nc !! finite noncentrality parameter
+        real(dp), intent(in) :: p !! lower-tail probability in [0, 1]
+        real(dp) :: value
+
+        value = native_nctdtrit(df, nc, p)
+    end function special_nctdtrit
+
+    pure elemental logical function valid_count(value) result(valid)
+        real(dp), intent(in) :: value !! candidate integer-valued count in [0,2147483647]
+
+        valid = .false.
+        if (.not. ieee_is_finite(value)) return
+        if (value < 0.0_dp .or. value > real(min(huge(0), 2147483647), dp)) return
+        valid = value == aint(value)
+    end function valid_count
+end module scifort_distribution_special_bridge

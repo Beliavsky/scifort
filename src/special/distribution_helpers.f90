@@ -78,7 +78,7 @@ contains
             value = quiet_nan(p)
             return
         end if
-        kf = floor(k)
+        kf = aint(k)
         if (kf > real(n, dp)) then
             value = quiet_nan(p)
         else if (kf == real(n, dp)) then
@@ -102,7 +102,7 @@ contains
             value = quiet_nan(p)
             return
         end if
-        kf = floor(k)
+        kf = aint(k)
         if (kf > real(n, dp)) then
             value = quiet_nan(p)
         else if (kf == real(n, dp)) then
@@ -126,7 +126,7 @@ contains
             p = quiet_nan(y)
             return
         end if
-        kf = floor(k)
+        kf = aint(k)
         if (kf >= real(n, dp)) then
             p = quiet_nan(y)
         else
@@ -193,7 +193,7 @@ contains
                 value = 1.0_dp
             end if
         else
-            shape = floor(k) + 1.0_dp
+            shape = aint(k) + 1.0_dp
             value = gammaincc(shape, m)
         end if
     end function pdtr
@@ -215,7 +215,7 @@ contains
                 value = 0.0_dp
             end if
         else
-            shape = floor(k) + 1.0_dp
+            shape = aint(k) + 1.0_dp
             value = gammainc(shape, m)
         end if
     end function pdtrc
@@ -232,7 +232,7 @@ contains
                 .not. valid_probability(y)) then
             m = quiet_nan(y)
         else
-            shape = floor(k) + 1.0_dp
+            shape = aint(k) + 1.0_dp
             m = gammainccinv(shape, y)
         end if
     end function pdtri
