@@ -1,0 +1,79 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_cdf_f64"
+      ]
+    },
+    {
+      "procedure": "studentized_range_isf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "studentized_range_logcdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "studentized_range_logpdf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "studentized_range_logsf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_pdf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_ppf_f64"
+      ]
+    },
+    {
+      "procedure": "studentized_range_sf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/studentized_range_probability_bridge.f90",
+  "source_sha256": "f87ee7aa390105735ce59623401c7ceba845d4c14cfc0dee05b3cf20d979f6d6"
+}

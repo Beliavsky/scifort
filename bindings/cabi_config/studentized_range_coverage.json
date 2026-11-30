@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_studentized_range_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_cdf_vec_f64",
+        "scifort_studentized_range_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_isf_f64",
+        "scifort_studentized_range_isf_vec_f64",
+        "scifort_studentized_range_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_logcdf_f64",
+        "scifort_studentized_range_logcdf_vec_f64",
+        "scifort_studentized_range_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_logpdf_f64",
+        "scifort_studentized_range_logpdf_vec_f64",
+        "scifort_studentized_range_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_logsf_f64",
+        "scifort_studentized_range_logsf_vec_f64",
+        "scifort_studentized_range_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_studentized_range_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_pdf_vec_f64",
+        "scifort_studentized_range_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_studentized_range_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_ppf_vec_f64",
+        "scifort_studentized_range_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "k",
+        "df",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "studentized_range_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_studentized_range_sf_f64",
+        "scifort_studentized_range_sf_vec_f64",
+        "scifort_studentized_range_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/studentized_range_probability_bridge.f90",
+  "source_sha256": "f87ee7aa390105735ce59623401c7ceba845d4c14cfc0dee05b3cf20d979f6d6"
+}

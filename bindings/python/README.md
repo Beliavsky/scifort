@@ -4008,3 +4008,77 @@ no new numerical implementation or dependency was added. The focused test
 scope covers the new interfaces and their integration paths. The full
 numerical suite was not rerun; run it once on the final state before
 merge/release.
+
+## Final continuous probability families
+
+All eight probability methods now cover all 109 native continuous families,
+plus all 20 scalar-parameter discrete families: 129 groups and 1,032 methods
+in scalar, bulk and elementwise C forms. This batch adds ncx2, ncf, nct,
+geninvgauss, norminvgauss, genhyperbolic, gausshyper, levy_stable and
+studentized_range. See the [shape and calling contracts](../../docs/final_probability.md),
+including S1 stable scaling and existing numerical accuracy limitations.
+The standalone builder now passes compiler arguments in a GCC response file,
+preserving their order and quoting paths with spaces. This avoids Windows'
+command-line length limit for the expanded 591-source closure.
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_final_probability.py -v
+```
+
+The new tests exercise ordinary SciPy references, coupled/signed/zero shape
+domains, infinite-df noncentral t, generalized-hyperbolic boundary values,
+S1 stable scaling, related-distribution identities, tails and quantile round
+trips. Transport checks cover native/C agreement, C11/C++17 clients,
+independent broadcasting of each shape, output buffers, endian/stride
+conversion, empty inputs, alias rejection and raw C length/NULL guards.
+
+Validation of the final continuous-probability batch on 2026-11-30: all eleven
+new probability test methods and ten original binding integration methods
+passed against both checked and optimized Windows libraries. One additional
+real-compiler response-file regression passed, for 22 distinct test methods.
+Initial failures traced to the installed SciPy reference defects documented
+in the contracts. Corrected stable/support references were rerun on both
+profiles; ordinary references and shape-domain checks were also rerun after
+updating the shared reference helper. Native numerical code was unchanged.
+
+GNU Fortran 17.0.0 20260510 (experimental) compiled the complete 591-source
+closure with `-O0 -g -fcheck=all -fbacktrace` and `-O3`. Both profiles used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+GCC/G++ 17.0.0 20260510 (experimental) compiled C11/C++17 clients with
+`-Wall -Wextra -Werror`. The new native program checked 1,728 native/C values
+per profile; each C/C++ client called all 216 symbols. The builder regression
+compiled and ran a real source with spaces in its path and compiler arguments
+longer than 32,767 characters, using the same response-file path as full builds.
+
+The probability tests were partitioned into independent groups to overlap
+quadrature costs. Exact build/check commands and selected test commands were:
+
+```text
+python bindings\python\build_library.py --checked
+python bindings\python\build_library.py
+python -m unittest discover -s bindings/python/tests -p test_final_probability.py -v -k test_endpoints -k test_hyperbolic -k test_layout -k test_raw_c -k test_references
+python -m unittest discover -s bindings/python/tests -p test_final_probability.py -v -k test_related -k test_shape_domains -k test_support
+python -m unittest discover -s bindings/python/tests -p test_final_probability.py -v -k test_native_c -k test_stable_s1 -k test_tails
+python -m unittest discover -s bindings/python/tests -p test_final_probability.py -v -k test_stable_s1 -k test_support
+python -m unittest discover -s bindings/python/tests -p test_final_probability.py -v -k test_references
+python -m unittest discover -s bindings/python/tests -p test_final_probability.py -v -k test_shape_domains
+python -m unittest discover -s bindings/python/tests -p test_bindings.py -v
+python -m unittest discover -s bindings/python/tests -p test_build_library.py -v
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+All 896 pipeline artifacts passed the official consistency check. Static
+review retained all existing generated class bodies/method specifications,
+header includes and native executable code, verified one FPM definition for
+every batch symbol (27 scalars reused, 189 symbols added), and checked new
+policy JSON, ASCII source, Fortran line limits and local documentation links.
+Review of all nine native modules found assumed-shape dummies only in the
+two private Levy-stable point-buffer helpers, whose comments now state their
+extent and active-prefix constraints. Native public signatures and existing
+third-party notices remain intact. No numerical implementation or dependency
+was imported. Local command logs are under `build/final_probability_*.log`;
+they are not tracked.
+
+The focused scope covers the forwarding interfaces, dependent integration
+paths and isolated standalone builder change. The full numerical suite was
+not rerun; run it once on the final state before merge/release.

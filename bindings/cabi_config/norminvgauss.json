@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/norminvgauss_probability_bridge.f90",
+  "module": "scifort_norminvgauss_probability_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_norminvgauss",
+  "header_guard": "SCIFORT_GENERATED_NORMINVGAUSS_H",
+  "argument_docs": {
+    "x": "observation at which the density or tail is evaluated",
+    "a": "positive tail shape with abs(b) < a",
+    "b": "skew shape satisfying abs(b) < a",
+    "loc": "location parameter",
+    "scale": "positive scale parameter",
+    "q": "tail probability in [0,1]"
+  },
+  "functions": {
+    "norminvgauss_pdf": {
+      "vector_symbol": "scifort_norminvgauss_pdf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_pdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_norminvgauss_pdf_f64"
+    },
+    "norminvgauss_logpdf": {
+      "vector_symbol": "scifort_norminvgauss_logpdf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_logpdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_norminvgauss_logpdf_f64"
+    },
+    "norminvgauss_cdf": {
+      "vector_symbol": "scifort_norminvgauss_cdf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_cdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_norminvgauss_cdf_f64"
+    },
+    "norminvgauss_sf": {
+      "vector_symbol": "scifort_norminvgauss_sf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_sf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_norminvgauss_sf_f64"
+    },
+    "norminvgauss_logcdf": {
+      "vector_symbol": "scifort_norminvgauss_logcdf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_logcdf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_norminvgauss_logcdf_f64"
+    },
+    "norminvgauss_logsf": {
+      "vector_symbol": "scifort_norminvgauss_logsf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_logsf_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_norminvgauss_logsf_f64"
+    },
+    "norminvgauss_ppf": {
+      "vector_symbol": "scifort_norminvgauss_ppf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_ppf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "existing_scalar_symbol": "scifort_norminvgauss_ppf_f64"
+    },
+    "norminvgauss_isf": {
+      "vector_symbol": "scifort_norminvgauss_isf_vec_f64",
+      "elementwise_symbol": "scifort_norminvgauss_isf_elementwise_f64",
+      "array_argument": "q",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": [],
+      "symbol": "scifort_norminvgauss_isf_f64"
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/norminvgauss_generated.f90",
+    "header": "include/scifort_generated_norminvgauss.h",
+    "coverage": "bindings/cabi_config/norminvgauss_coverage.json"
+  }
+}

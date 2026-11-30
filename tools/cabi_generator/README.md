@@ -1183,3 +1183,14 @@ scalar, pointer-bulk and explicit-shape elementwise backends. They reuse 60
 scalar symbols and add 420, retaining native parameter order and coupled
 shape validation. No generator/runtime or build-script change is required.
 See [multiple-shape probability contracts](../../docs/multi_shape_probability.md).
+
+The final nine continuous probability policies reuse the same scalar,
+pointer-bulk and explicit-shape elementwise backends. Their 216 symbols
+reuse 27 established scalars and add 189 symbols. Required-argument bridges
+preserve native noncentral, coupled hyperbolic and S1 stable contracts.
+No generator/runtime extension is needed. The standalone library builder
+uses GCC response files to avoid Windows command-line length limits with
+the expanded source closure. All 109 native
+continuous families and 20 scalar-parameter discrete families now expose
+eight probability methods (129 groups, 1,032 methods). See the
+[final continuous-family contracts](../../docs/final_probability.md).

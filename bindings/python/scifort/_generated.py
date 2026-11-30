@@ -2790,6 +2790,88 @@ class Gamma(Distribution):
         """Evaluate gamma_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (a, loc, scale), out)
 
+class Gausshyper(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_gausshyper_cdf_vec_f64',
+             'elementwise': 'scifort_gausshyper_cdf_elementwise_f64',
+             'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+             'scalar': 'scifort_gausshyper_cdf_f64'},
+     'isf': {'arguments': ['q', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_gausshyper_isf_vec_f64',
+             'elementwise': 'scifort_gausshyper_isf_elementwise_f64',
+             'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+             'scalar': 'scifort_gausshyper_isf_f64'},
+     'logcdf': {'arguments': ['x', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_gausshyper_logcdf_vec_f64',
+                'elementwise': 'scifort_gausshyper_logcdf_elementwise_f64',
+                'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+                'scalar': 'scifort_gausshyper_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_gausshyper_logpdf_vec_f64',
+                'elementwise': 'scifort_gausshyper_logpdf_elementwise_f64',
+                'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+                'scalar': 'scifort_gausshyper_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_gausshyper_logsf_vec_f64',
+               'elementwise': 'scifort_gausshyper_logsf_elementwise_f64',
+               'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+               'scalar': 'scifort_gausshyper_logsf_f64'},
+     'pdf': {'arguments': ['x', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_gausshyper_pdf_vec_f64',
+             'elementwise': 'scifort_gausshyper_pdf_elementwise_f64',
+             'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+             'scalar': 'scifort_gausshyper_pdf_f64'},
+     'ppf': {'arguments': ['q', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_gausshyper_ppf_vec_f64',
+             'elementwise': 'scifort_gausshyper_ppf_elementwise_f64',
+             'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+             'scalar': 'scifort_gausshyper_ppf_f64'},
+     'sf': {'arguments': ['x', 'a', 'b', 'c', 'z', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_gausshyper_sf_vec_f64',
+            'elementwise': 'scifort_gausshyper_sf_elementwise_f64',
+            'parameters': ['a', 'b', 'c', 'z', 'loc', 'scale'],
+            'scalar': 'scifort_gausshyper_sf_f64'}}
+
+    def cdf(self, x, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (a, b, c, z, loc, scale), out)
+
+    def isf(self, q, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (a, b, c, z, loc, scale), out)
+
+    def logcdf(self, x, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (a, b, c, z, loc, scale), out)
+
+    def logpdf(self, x, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (a, b, c, z, loc, scale), out)
+
+    def logsf(self, x, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (a, b, c, z, loc, scale), out)
+
+    def pdf(self, x, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (a, b, c, z, loc, scale), out)
+
+    def ppf(self, q, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (a, b, c, z, loc, scale), out)
+
+    def sf(self, x, a, b, c, z, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate gausshyper_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (a, b, c, z, loc, scale), out)
+
 class Genexpon(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'a', 'b', 'c', 'loc', 'scale'],
              'array': 'x',
@@ -3117,6 +3199,170 @@ class Genhalflogistic(Distribution):
     def sf(self, x, c, loc=0.0, scale=1.0, *, out=None):
         """Evaluate genhalflogistic_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (c, loc, scale), out)
+
+class Genhyperbolic(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'p', 'a', 'b', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_genhyperbolic_cdf_vec_f64',
+             'elementwise': 'scifort_genhyperbolic_cdf_elementwise_f64',
+             'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_genhyperbolic_cdf_f64'},
+     'isf': {'arguments': ['q', 'p', 'a', 'b', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_genhyperbolic_isf_vec_f64',
+             'elementwise': 'scifort_genhyperbolic_isf_elementwise_f64',
+             'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_genhyperbolic_isf_f64'},
+     'logcdf': {'arguments': ['x', 'p', 'a', 'b', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_genhyperbolic_logcdf_vec_f64',
+                'elementwise': 'scifort_genhyperbolic_logcdf_elementwise_f64',
+                'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+                'scalar': 'scifort_genhyperbolic_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'p', 'a', 'b', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_genhyperbolic_logpdf_vec_f64',
+                'elementwise': 'scifort_genhyperbolic_logpdf_elementwise_f64',
+                'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+                'scalar': 'scifort_genhyperbolic_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'p', 'a', 'b', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_genhyperbolic_logsf_vec_f64',
+               'elementwise': 'scifort_genhyperbolic_logsf_elementwise_f64',
+               'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+               'scalar': 'scifort_genhyperbolic_logsf_f64'},
+     'pdf': {'arguments': ['x', 'p', 'a', 'b', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_genhyperbolic_pdf_vec_f64',
+             'elementwise': 'scifort_genhyperbolic_pdf_elementwise_f64',
+             'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_genhyperbolic_pdf_f64'},
+     'ppf': {'arguments': ['q', 'p', 'a', 'b', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_genhyperbolic_ppf_vec_f64',
+             'elementwise': 'scifort_genhyperbolic_ppf_elementwise_f64',
+             'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_genhyperbolic_ppf_f64'},
+     'sf': {'arguments': ['x', 'p', 'a', 'b', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_genhyperbolic_sf_vec_f64',
+            'elementwise': 'scifort_genhyperbolic_sf_elementwise_f64',
+            'parameters': ['p', 'a', 'b', 'loc', 'scale'],
+            'scalar': 'scifort_genhyperbolic_sf_f64'}}
+
+    def cdf(self, x, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (p, a, b, loc, scale), out)
+
+    def isf(self, q, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (p, a, b, loc, scale), out)
+
+    def logcdf(self, x, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (p, a, b, loc, scale), out)
+
+    def logpdf(self, x, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (p, a, b, loc, scale), out)
+
+    def logsf(self, x, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (p, a, b, loc, scale), out)
+
+    def pdf(self, x, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (p, a, b, loc, scale), out)
+
+    def ppf(self, q, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (p, a, b, loc, scale), out)
+
+    def sf(self, x, p, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate genhyperbolic_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (p, a, b, loc, scale), out)
+
+class Geninvgauss(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'p', 'b', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_geninvgauss_cdf_vec_f64',
+             'elementwise': 'scifort_geninvgauss_cdf_elementwise_f64',
+             'parameters': ['p', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_geninvgauss_cdf_f64'},
+     'isf': {'arguments': ['q', 'p', 'b', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_geninvgauss_isf_vec_f64',
+             'elementwise': 'scifort_geninvgauss_isf_elementwise_f64',
+             'parameters': ['p', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_geninvgauss_isf_f64'},
+     'logcdf': {'arguments': ['x', 'p', 'b', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_geninvgauss_logcdf_vec_f64',
+                'elementwise': 'scifort_geninvgauss_logcdf_elementwise_f64',
+                'parameters': ['p', 'b', 'loc', 'scale'],
+                'scalar': 'scifort_geninvgauss_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'p', 'b', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_geninvgauss_logpdf_vec_f64',
+                'elementwise': 'scifort_geninvgauss_logpdf_elementwise_f64',
+                'parameters': ['p', 'b', 'loc', 'scale'],
+                'scalar': 'scifort_geninvgauss_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'p', 'b', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_geninvgauss_logsf_vec_f64',
+               'elementwise': 'scifort_geninvgauss_logsf_elementwise_f64',
+               'parameters': ['p', 'b', 'loc', 'scale'],
+               'scalar': 'scifort_geninvgauss_logsf_f64'},
+     'pdf': {'arguments': ['x', 'p', 'b', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_geninvgauss_pdf_vec_f64',
+             'elementwise': 'scifort_geninvgauss_pdf_elementwise_f64',
+             'parameters': ['p', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_geninvgauss_pdf_f64'},
+     'ppf': {'arguments': ['q', 'p', 'b', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_geninvgauss_ppf_vec_f64',
+             'elementwise': 'scifort_geninvgauss_ppf_elementwise_f64',
+             'parameters': ['p', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_geninvgauss_ppf_f64'},
+     'sf': {'arguments': ['x', 'p', 'b', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_geninvgauss_sf_vec_f64',
+            'elementwise': 'scifort_geninvgauss_sf_elementwise_f64',
+            'parameters': ['p', 'b', 'loc', 'scale'],
+            'scalar': 'scifort_geninvgauss_sf_f64'}}
+
+    def cdf(self, x, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (p, b, loc, scale), out)
+
+    def isf(self, q, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (p, b, loc, scale), out)
+
+    def logcdf(self, x, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (p, b, loc, scale), out)
+
+    def logpdf(self, x, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (p, b, loc, scale), out)
+
+    def logsf(self, x, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (p, b, loc, scale), out)
+
+    def pdf(self, x, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (p, b, loc, scale), out)
+
+    def ppf(self, q, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (p, b, loc, scale), out)
+
+    def sf(self, x, p, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate geninvgauss_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (p, b, loc, scale), out)
 
 class Genlogistic(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'c', 'loc', 'scale'],
@@ -5660,6 +5906,88 @@ class Levy_l(Distribution):
         """Evaluate levy_l_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (loc, scale), out)
 
+class Levy_stable(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'alpha', 'beta', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_levy_stable_cdf_vec_f64',
+             'elementwise': 'scifort_levy_stable_cdf_elementwise_f64',
+             'parameters': ['alpha', 'beta', 'loc', 'scale'],
+             'scalar': 'scifort_levy_stable_cdf_f64'},
+     'isf': {'arguments': ['q', 'alpha', 'beta', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_levy_stable_isf_vec_f64',
+             'elementwise': 'scifort_levy_stable_isf_elementwise_f64',
+             'parameters': ['alpha', 'beta', 'loc', 'scale'],
+             'scalar': 'scifort_levy_stable_isf_f64'},
+     'logcdf': {'arguments': ['x', 'alpha', 'beta', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_levy_stable_logcdf_vec_f64',
+                'elementwise': 'scifort_levy_stable_logcdf_elementwise_f64',
+                'parameters': ['alpha', 'beta', 'loc', 'scale'],
+                'scalar': 'scifort_levy_stable_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'alpha', 'beta', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_levy_stable_logpdf_vec_f64',
+                'elementwise': 'scifort_levy_stable_logpdf_elementwise_f64',
+                'parameters': ['alpha', 'beta', 'loc', 'scale'],
+                'scalar': 'scifort_levy_stable_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'alpha', 'beta', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_levy_stable_logsf_vec_f64',
+               'elementwise': 'scifort_levy_stable_logsf_elementwise_f64',
+               'parameters': ['alpha', 'beta', 'loc', 'scale'],
+               'scalar': 'scifort_levy_stable_logsf_f64'},
+     'pdf': {'arguments': ['x', 'alpha', 'beta', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_levy_stable_pdf_vec_f64',
+             'elementwise': 'scifort_levy_stable_pdf_elementwise_f64',
+             'parameters': ['alpha', 'beta', 'loc', 'scale'],
+             'scalar': 'scifort_levy_stable_pdf_f64'},
+     'ppf': {'arguments': ['q', 'alpha', 'beta', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_levy_stable_ppf_vec_f64',
+             'elementwise': 'scifort_levy_stable_ppf_elementwise_f64',
+             'parameters': ['alpha', 'beta', 'loc', 'scale'],
+             'scalar': 'scifort_levy_stable_ppf_f64'},
+     'sf': {'arguments': ['x', 'alpha', 'beta', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_levy_stable_sf_vec_f64',
+            'elementwise': 'scifort_levy_stable_sf_elementwise_f64',
+            'parameters': ['alpha', 'beta', 'loc', 'scale'],
+            'scalar': 'scifort_levy_stable_sf_f64'}}
+
+    def cdf(self, x, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (alpha, beta, loc, scale), out)
+
+    def isf(self, q, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (alpha, beta, loc, scale), out)
+
+    def logcdf(self, x, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (alpha, beta, loc, scale), out)
+
+    def logpdf(self, x, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (alpha, beta, loc, scale), out)
+
+    def logsf(self, x, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (alpha, beta, loc, scale), out)
+
+    def pdf(self, x, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (alpha, beta, loc, scale), out)
+
+    def ppf(self, q, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (alpha, beta, loc, scale), out)
+
+    def sf(self, x, alpha, beta, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate levy_stable_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (alpha, beta, loc, scale), out)
+
 class Loggamma(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'c', 'loc', 'scale'],
              'array': 'x',
@@ -6562,6 +6890,88 @@ class Nakagami(Distribution):
         """Evaluate nakagami_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (nu, loc, scale), out)
 
+class Ncf(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_ncf_cdf_vec_f64',
+             'elementwise': 'scifort_ncf_cdf_elementwise_f64',
+             'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncf_cdf_f64'},
+     'isf': {'arguments': ['q', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_ncf_isf_vec_f64',
+             'elementwise': 'scifort_ncf_isf_elementwise_f64',
+             'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncf_isf_f64'},
+     'logcdf': {'arguments': ['x', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_ncf_logcdf_vec_f64',
+                'elementwise': 'scifort_ncf_logcdf_elementwise_f64',
+                'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+                'scalar': 'scifort_ncf_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_ncf_logpdf_vec_f64',
+                'elementwise': 'scifort_ncf_logpdf_elementwise_f64',
+                'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+                'scalar': 'scifort_ncf_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_ncf_logsf_vec_f64',
+               'elementwise': 'scifort_ncf_logsf_elementwise_f64',
+               'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+               'scalar': 'scifort_ncf_logsf_f64'},
+     'pdf': {'arguments': ['x', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_ncf_pdf_vec_f64',
+             'elementwise': 'scifort_ncf_pdf_elementwise_f64',
+             'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncf_pdf_f64'},
+     'ppf': {'arguments': ['q', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_ncf_ppf_vec_f64',
+             'elementwise': 'scifort_ncf_ppf_elementwise_f64',
+             'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncf_ppf_f64'},
+     'sf': {'arguments': ['x', 'dfn', 'dfd', 'nc', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_ncf_sf_vec_f64',
+            'elementwise': 'scifort_ncf_sf_elementwise_f64',
+            'parameters': ['dfn', 'dfd', 'nc', 'loc', 'scale'],
+            'scalar': 'scifort_ncf_sf_f64'}}
+
+    def cdf(self, x, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (dfn, dfd, nc, loc, scale), out)
+
+    def isf(self, q, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (dfn, dfd, nc, loc, scale), out)
+
+    def logcdf(self, x, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (dfn, dfd, nc, loc, scale), out)
+
+    def logpdf(self, x, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (dfn, dfd, nc, loc, scale), out)
+
+    def logsf(self, x, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (dfn, dfd, nc, loc, scale), out)
+
+    def pdf(self, x, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (dfn, dfd, nc, loc, scale), out)
+
+    def ppf(self, q, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (dfn, dfd, nc, loc, scale), out)
+
+    def sf(self, x, dfn, dfd, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncf_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (dfn, dfd, nc, loc, scale), out)
+
 class Nchypergeom_fisher(Distribution):
     _specs = {'cdf': {'arguments': ['k', 'm', 'n', 'draws', 'odds', 'loc'],
              'array': 'k',
@@ -6725,6 +7135,170 @@ class Nchypergeom_wallenius(Distribution):
     def sf(self, k, m, n, draws, odds, loc=0.0, *, out=None):
         """Evaluate nchypergeom_wallenius_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', k, (m, n, draws, odds, loc), out)
+
+class Nct(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_nct_cdf_vec_f64',
+             'elementwise': 'scifort_nct_cdf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_nct_cdf_f64'},
+     'isf': {'arguments': ['q', 'df', 'nc', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_nct_isf_vec_f64',
+             'elementwise': 'scifort_nct_isf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_nct_isf_f64'},
+     'logcdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_nct_logcdf_vec_f64',
+                'elementwise': 'scifort_nct_logcdf_elementwise_f64',
+                'parameters': ['df', 'nc', 'loc', 'scale'],
+                'scalar': 'scifort_nct_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_nct_logpdf_vec_f64',
+                'elementwise': 'scifort_nct_logpdf_elementwise_f64',
+                'parameters': ['df', 'nc', 'loc', 'scale'],
+                'scalar': 'scifort_nct_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_nct_logsf_vec_f64',
+               'elementwise': 'scifort_nct_logsf_elementwise_f64',
+               'parameters': ['df', 'nc', 'loc', 'scale'],
+               'scalar': 'scifort_nct_logsf_f64'},
+     'pdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_nct_pdf_vec_f64',
+             'elementwise': 'scifort_nct_pdf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_nct_pdf_f64'},
+     'ppf': {'arguments': ['q', 'df', 'nc', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_nct_ppf_vec_f64',
+             'elementwise': 'scifort_nct_ppf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_nct_ppf_f64'},
+     'sf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_nct_sf_vec_f64',
+            'elementwise': 'scifort_nct_sf_elementwise_f64',
+            'parameters': ['df', 'nc', 'loc', 'scale'],
+            'scalar': 'scifort_nct_sf_f64'}}
+
+    def cdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (df, nc, loc, scale), out)
+
+    def isf(self, q, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (df, nc, loc, scale), out)
+
+    def logcdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (df, nc, loc, scale), out)
+
+    def logpdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (df, nc, loc, scale), out)
+
+    def logsf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (df, nc, loc, scale), out)
+
+    def pdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (df, nc, loc, scale), out)
+
+    def ppf(self, q, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (df, nc, loc, scale), out)
+
+    def sf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate nct_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (df, nc, loc, scale), out)
+
+class Ncx2(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_ncx2_cdf_vec_f64',
+             'elementwise': 'scifort_ncx2_cdf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncx2_cdf_f64'},
+     'isf': {'arguments': ['q', 'df', 'nc', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_ncx2_isf_vec_f64',
+             'elementwise': 'scifort_ncx2_isf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncx2_isf_f64'},
+     'logcdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_ncx2_logcdf_vec_f64',
+                'elementwise': 'scifort_ncx2_logcdf_elementwise_f64',
+                'parameters': ['df', 'nc', 'loc', 'scale'],
+                'scalar': 'scifort_ncx2_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_ncx2_logpdf_vec_f64',
+                'elementwise': 'scifort_ncx2_logpdf_elementwise_f64',
+                'parameters': ['df', 'nc', 'loc', 'scale'],
+                'scalar': 'scifort_ncx2_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_ncx2_logsf_vec_f64',
+               'elementwise': 'scifort_ncx2_logsf_elementwise_f64',
+               'parameters': ['df', 'nc', 'loc', 'scale'],
+               'scalar': 'scifort_ncx2_logsf_f64'},
+     'pdf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_ncx2_pdf_vec_f64',
+             'elementwise': 'scifort_ncx2_pdf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncx2_pdf_f64'},
+     'ppf': {'arguments': ['q', 'df', 'nc', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_ncx2_ppf_vec_f64',
+             'elementwise': 'scifort_ncx2_ppf_elementwise_f64',
+             'parameters': ['df', 'nc', 'loc', 'scale'],
+             'scalar': 'scifort_ncx2_ppf_f64'},
+     'sf': {'arguments': ['x', 'df', 'nc', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_ncx2_sf_vec_f64',
+            'elementwise': 'scifort_ncx2_sf_elementwise_f64',
+            'parameters': ['df', 'nc', 'loc', 'scale'],
+            'scalar': 'scifort_ncx2_sf_f64'}}
+
+    def cdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (df, nc, loc, scale), out)
+
+    def isf(self, q, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (df, nc, loc, scale), out)
+
+    def logcdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (df, nc, loc, scale), out)
+
+    def logpdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (df, nc, loc, scale), out)
+
+    def logsf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (df, nc, loc, scale), out)
+
+    def pdf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (df, nc, loc, scale), out)
+
+    def ppf(self, q, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (df, nc, loc, scale), out)
+
+    def sf(self, x, df, nc, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate ncx2_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (df, nc, loc, scale), out)
 
 class Negative_binomial(Distribution):
     _specs = {'cdf': {'arguments': ['k', 'n', 'p', 'loc'],
@@ -6971,6 +7545,88 @@ class Normal(Distribution):
     def sf(self, x, loc=0.0, scale=1.0, *, out=None):
         """Evaluate normal_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (loc, scale), out)
+
+class Norminvgauss(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'a', 'b', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_norminvgauss_cdf_vec_f64',
+             'elementwise': 'scifort_norminvgauss_cdf_elementwise_f64',
+             'parameters': ['a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_norminvgauss_cdf_f64'},
+     'isf': {'arguments': ['q', 'a', 'b', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_norminvgauss_isf_vec_f64',
+             'elementwise': 'scifort_norminvgauss_isf_elementwise_f64',
+             'parameters': ['a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_norminvgauss_isf_f64'},
+     'logcdf': {'arguments': ['x', 'a', 'b', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_norminvgauss_logcdf_vec_f64',
+                'elementwise': 'scifort_norminvgauss_logcdf_elementwise_f64',
+                'parameters': ['a', 'b', 'loc', 'scale'],
+                'scalar': 'scifort_norminvgauss_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'a', 'b', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_norminvgauss_logpdf_vec_f64',
+                'elementwise': 'scifort_norminvgauss_logpdf_elementwise_f64',
+                'parameters': ['a', 'b', 'loc', 'scale'],
+                'scalar': 'scifort_norminvgauss_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'a', 'b', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_norminvgauss_logsf_vec_f64',
+               'elementwise': 'scifort_norminvgauss_logsf_elementwise_f64',
+               'parameters': ['a', 'b', 'loc', 'scale'],
+               'scalar': 'scifort_norminvgauss_logsf_f64'},
+     'pdf': {'arguments': ['x', 'a', 'b', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_norminvgauss_pdf_vec_f64',
+             'elementwise': 'scifort_norminvgauss_pdf_elementwise_f64',
+             'parameters': ['a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_norminvgauss_pdf_f64'},
+     'ppf': {'arguments': ['q', 'a', 'b', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_norminvgauss_ppf_vec_f64',
+             'elementwise': 'scifort_norminvgauss_ppf_elementwise_f64',
+             'parameters': ['a', 'b', 'loc', 'scale'],
+             'scalar': 'scifort_norminvgauss_ppf_f64'},
+     'sf': {'arguments': ['x', 'a', 'b', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_norminvgauss_sf_vec_f64',
+            'elementwise': 'scifort_norminvgauss_sf_elementwise_f64',
+            'parameters': ['a', 'b', 'loc', 'scale'],
+            'scalar': 'scifort_norminvgauss_sf_f64'}}
+
+    def cdf(self, x, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (a, b, loc, scale), out)
+
+    def isf(self, q, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (a, b, loc, scale), out)
+
+    def logcdf(self, x, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (a, b, loc, scale), out)
+
+    def logpdf(self, x, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (a, b, loc, scale), out)
+
+    def logsf(self, x, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (a, b, loc, scale), out)
+
+    def pdf(self, x, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (a, b, loc, scale), out)
+
+    def ppf(self, q, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (a, b, loc, scale), out)
+
+    def sf(self, x, a, b, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate norminvgauss_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (a, b, loc, scale), out)
 
 class Pareto(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'b', 'loc', 'scale'],
@@ -8365,6 +9021,88 @@ class Skewnorm(Distribution):
     def sf(self, x, a, loc=0.0, scale=1.0, *, out=None):
         """Evaluate skewnorm_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (a, loc, scale), out)
+
+class Studentized_range(Distribution):
+    _specs = {'cdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_studentized_range_cdf_vec_f64',
+             'elementwise': 'scifort_studentized_range_cdf_elementwise_f64',
+             'parameters': ['k', 'df', 'loc', 'scale'],
+             'scalar': 'scifort_studentized_range_cdf_f64'},
+     'isf': {'arguments': ['q', 'k', 'df', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_studentized_range_isf_vec_f64',
+             'elementwise': 'scifort_studentized_range_isf_elementwise_f64',
+             'parameters': ['k', 'df', 'loc', 'scale'],
+             'scalar': 'scifort_studentized_range_isf_f64'},
+     'logcdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_studentized_range_logcdf_vec_f64',
+                'elementwise': 'scifort_studentized_range_logcdf_elementwise_f64',
+                'parameters': ['k', 'df', 'loc', 'scale'],
+                'scalar': 'scifort_studentized_range_logcdf_f64'},
+     'logpdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
+                'array': 'x',
+                'bulk': 'scifort_studentized_range_logpdf_vec_f64',
+                'elementwise': 'scifort_studentized_range_logpdf_elementwise_f64',
+                'parameters': ['k', 'df', 'loc', 'scale'],
+                'scalar': 'scifort_studentized_range_logpdf_f64'},
+     'logsf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
+               'array': 'x',
+               'bulk': 'scifort_studentized_range_logsf_vec_f64',
+               'elementwise': 'scifort_studentized_range_logsf_elementwise_f64',
+               'parameters': ['k', 'df', 'loc', 'scale'],
+               'scalar': 'scifort_studentized_range_logsf_f64'},
+     'pdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
+             'array': 'x',
+             'bulk': 'scifort_studentized_range_pdf_vec_f64',
+             'elementwise': 'scifort_studentized_range_pdf_elementwise_f64',
+             'parameters': ['k', 'df', 'loc', 'scale'],
+             'scalar': 'scifort_studentized_range_pdf_f64'},
+     'ppf': {'arguments': ['q', 'k', 'df', 'loc', 'scale'],
+             'array': 'q',
+             'bulk': 'scifort_studentized_range_ppf_vec_f64',
+             'elementwise': 'scifort_studentized_range_ppf_elementwise_f64',
+             'parameters': ['k', 'df', 'loc', 'scale'],
+             'scalar': 'scifort_studentized_range_ppf_f64'},
+     'sf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
+            'array': 'x',
+            'bulk': 'scifort_studentized_range_sf_vec_f64',
+            'elementwise': 'scifort_studentized_range_sf_elementwise_f64',
+            'parameters': ['k', 'df', 'loc', 'scale'],
+            'scalar': 'scifort_studentized_range_sf_f64'}}
+
+    def cdf(self, x, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_cdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cdf', x, (k, df, loc, scale), out)
+
+    def isf(self, q, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_isf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('isf', q, (k, df, loc, scale), out)
+
+    def logcdf(self, x, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_logcdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logcdf', x, (k, df, loc, scale), out)
+
+    def logpdf(self, x, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_logpdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logpdf', x, (k, df, loc, scale), out)
+
+    def logsf(self, x, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_logsf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('logsf', x, (k, df, loc, scale), out)
+
+    def pdf(self, x, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_pdf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pdf', x, (k, df, loc, scale), out)
+
+    def ppf(self, q, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_ppf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ppf', q, (k, df, loc, scale), out)
+
+    def sf(self, x, k, df, loc=0.0, scale=1.0, *, out=None):
+        """Evaluate studentized_range_sf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sf', x, (k, df, loc, scale), out)
 
 class T(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'df', 'loc', 'scale'],
@@ -53840,10 +54578,13 @@ class API(Library):
         self.foldcauchy = Foldcauchy(self._library)
         self.foldnorm = Foldnorm(self._library)
         self.gamma = Gamma(self._library)
+        self.gausshyper = Gausshyper(self._library)
         self.genexpon = Genexpon(self._library)
         self.genextreme = Genextreme(self._library)
         self.gengamma = Gengamma(self._library)
         self.genhalflogistic = Genhalflogistic(self._library)
+        self.genhyperbolic = Genhyperbolic(self._library)
+        self.geninvgauss = Geninvgauss(self._library)
         self.genlogistic = Genlogistic(self._library)
         self.gennorm = Gennorm(self._library)
         self.genpareto = Genpareto(self._library)
@@ -53875,6 +54616,7 @@ class API(Library):
         self.laplace_asymmetric = Laplace_asymmetric(self._library)
         self.levy = Levy(self._library)
         self.levy_l = Levy_l(self._library)
+        self.levy_stable = Levy_stable(self._library)
         self.loggamma = Loggamma(self._library)
         self.logistic = Logistic(self._library)
         self.loglaplace = Loglaplace(self._library)
@@ -53886,11 +54628,15 @@ class API(Library):
         self.mielke = Mielke(self._library)
         self.moyal = Moyal(self._library)
         self.nakagami = Nakagami(self._library)
+        self.ncf = Ncf(self._library)
         self.nchypergeom_fisher = Nchypergeom_fisher(self._library)
         self.nchypergeom_wallenius = Nchypergeom_wallenius(self._library)
+        self.nct = Nct(self._library)
+        self.ncx2 = Ncx2(self._library)
         self.negative_binomial = Negative_binomial(self._library)
         self.nhypergeom = Nhypergeom(self._library)
         self.normal = Normal(self._library)
+        self.norminvgauss = Norminvgauss(self._library)
         self.pareto = Pareto(self._library)
         self.pearson3 = Pearson3(self._library)
         self.planck = Planck(self._library)
@@ -53908,6 +54654,7 @@ class API(Library):
         self.skellam = Skellam(self._library)
         self.skewcauchy = Skewcauchy(self._library)
         self.skewnorm = Skewnorm(self._library)
+        self.studentized_range = Studentized_range(self._library)
         self.t = T(self._library)
         self.trapezoid = Trapezoid(self._library)
         self.triang = Triang(self._library)

@@ -1,0 +1,145 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_norminvgauss_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_cdf_vec_f64",
+        "scifort_norminvgauss_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_isf_f64",
+        "scifort_norminvgauss_isf_vec_f64",
+        "scifort_norminvgauss_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_logcdf_f64",
+        "scifort_norminvgauss_logcdf_vec_f64",
+        "scifort_norminvgauss_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_logpdf_f64",
+        "scifort_norminvgauss_logpdf_vec_f64",
+        "scifort_norminvgauss_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_logsf_f64",
+        "scifort_norminvgauss_logsf_vec_f64",
+        "scifort_norminvgauss_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_norminvgauss_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_pdf_vec_f64",
+        "scifort_norminvgauss_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_norminvgauss_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_ppf_vec_f64",
+        "scifort_norminvgauss_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_norminvgauss_sf_f64",
+        "scifort_norminvgauss_sf_vec_f64",
+        "scifort_norminvgauss_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/norminvgauss_probability_bridge.f90",
+  "source_sha256": "3f7b1df2af507f6c245a3a446eec931cdc34165b695f1d930bf9f17a5ff46a9b"
+}

@@ -116,13 +116,14 @@ An experimental C ABI is declared in [include/scifort.h](include/scifort.h).
 It provides distribution entry points using interoperable types, explicit
 lengths, caller-owned output memory, and integer status codes. Its coverage
 is smaller than the native Fortran API. A generated Python interface provides
-all eight probability methods for 100 continuous families and
+all eight probability methods for all 109 native continuous families and
 [all 20 scalar-parameter discrete families](docs/discrete_probability.md).
 Continuous-family contracts cover
 [location/scale families](docs/location_scale_probability.md),
 [single-shape families](docs/single_shape_probability.md),
 [the remaining single-shape families](docs/remaining_shape_probability.md), and
-[20 families with multiple shape parameters](docs/multi_shape_probability.md).
+[20 families with multiple shape parameters](docs/multi_shape_probability.md), and
+[the final nine continuous families](docs/final_probability.md).
 
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete

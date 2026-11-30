@@ -13208,3 +13208,28 @@ constraints. Independent tests use the installed SciPy public API, identities
 between existing families and the existing truncated-Pareto defining formula
 for its negative-exponent SciFort extension. Native/C comparisons exercise
 all three calling forms. No new dependency or third-party license is added.
+
+### Final continuous probability interfaces (2026-11-30)
+
+The nine remaining continuous-family bridges, policies and interface tests are
+original MIT SciFort forwarding code. They call existing public native methods
+without adding numerical formulas, coefficients or quantile algorithms.
+Existing numerical provenance and notices remain applicable, including the
+retained BSD notices in Levy stable. Review found assumed-shape arguments only
+in Levy stable's two private point-buffer helpers; their comments now state
+buffer extents, active-prefix constraints and empty/full behavior. No native
+executable code or public signature changed. Independent checks use the
+installed SciPy public API and identities between existing distributions,
+including the S1 stable scale shift and finite-df normal-range limit.
+At the negative-p closed generalized-hyperbolic boundary, tests independently
+integrate its defining normal/inverse-gamma mixture using SciPy quadrature;
+the installed SciPy boundary quantile itself fails. Zero-noncentrality F
+references use the central-F identity because installed SciPy ncf.sf gives
+negative values there. These reference checks introduce no library algorithm.
+Other installed-SciPy reference defects are handled with the existing
+Poisson-mixture right-hand density limits at zero, scalar normal-inverse-
+Gaussian survival calls and explicit unit-scale S1 transformations. Direct
+scaled stable PDF/CDF remain independent cross-checks. Installed source was
+inspected to distinguish reference defects from native behavior; no SciPy
+implementation code was copied into the bridges or reference checks.
+No numerical implementation, dependency or third-party license is imported.

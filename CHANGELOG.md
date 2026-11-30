@@ -1,3 +1,19 @@
+## 2026-11-30 - Complete continuous probability interfaces
+
+- Add all eight probability methods for the final nine native continuous
+  families: noncentral chi-square/F/t, generalized inverse Gaussian, normal
+  inverse Gaussian, generalized hyperbolic, Gauss hypergeometric, Levy stable
+  and studentized range.
+- Supply scalar, bulk and elementwise C calls and Python broadcasting/output
+  buffers: 216 available symbols, reusing 27 scalars and adding 189 symbols.
+- Complete probability interfaces for all 109 native continuous families;
+  preserve parameter order, coupled shape domains and numerical limitations.
+- Document S1 stable scaling and native infinite/asymptotic-df behavior;
+  annotate Levy-stable helper buffer extents and active-prefix constraints.
+- Add focused numerical, native/C and C11/C++17 interface checks.
+- Use GCC response files in the standalone Python-library builder so the
+  expanded source closure fits Windows command-line limits.
+
 ## 2026-11-30 - Probability interfaces with multiple shape parameters
 
 - Add all eight probability methods for 20 more continuous families, including

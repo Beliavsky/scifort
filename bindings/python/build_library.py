@@ -26,6 +26,16 @@ FAMILIES = tuple(PLAN['families'])
 SOURCES = tuple(PLAN['sources'])
 
 
+def run_compiler(compiler, arguments, *, cwd, staging):
+    """Use a GCC response file so large source closures fit Windows limits."""
+    response = Path(staging) / 'compiler.rsp'
+    # GCC response files treat both backslashes and quotes as escapes.
+    quoted = ['"' + str(arg).replace('\\', '\\\\').replace('"', '\\"') + '"'
+              for arg in arguments]
+    response.write_text('\n'.join(quoted) + '\n', encoding='utf-8')
+    subprocess.run([compiler, '@' + str(response)], cwd=cwd, check=True)
+
+
 def build(compiler='gfortran', checked=False, directory=None):
     compiler = shutil.which(compiler)
     if not compiler:
@@ -55,9 +65,9 @@ def build(compiler='gfortran', checked=False, directory=None):
         # Keep the final basename in the DLL import table while publishing atomically.
         with tempfile.TemporaryDirectory(prefix='link-', dir=directory) as staging:
             temporary = Path(staging) / library.name
-            subprocess.run([compiler, *flags, '-J', str(directory), '-I', str(directory),
-                            *[str(ROOT / p) for p in SOURCES], '-o', str(temporary)],
-                           cwd=directory, check=True)
+            run_compiler(compiler, [*flags, '-J', str(directory), '-I', str(directory),
+                                   *[str(ROOT / p) for p in SOURCES], '-o', str(temporary)],
+                         cwd=directory, staging=staging)
             temporary.replace(library)
             cache.write_text(json.dumps(metadata, indent=2)+'\n', encoding='utf-8')
     return library, metadata

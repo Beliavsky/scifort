@@ -1104,6 +1104,87 @@
         "scale": 1.0
       },
       "existing_functions": {}
+    },
+    "ncx2": {
+      "manifest": "bindings/cabi_config/ncx2.json",
+      "prefix": "ncx2_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "ncf": {
+      "manifest": "bindings/cabi_config/ncf.json",
+      "prefix": "ncf_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "nct": {
+      "manifest": "bindings/cabi_config/nct.json",
+      "prefix": "nct_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "geninvgauss": {
+      "manifest": "bindings/cabi_config/geninvgauss.json",
+      "prefix": "geninvgauss_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "norminvgauss": {
+      "manifest": "bindings/cabi_config/norminvgauss.json",
+      "prefix": "norminvgauss_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "genhyperbolic": {
+      "manifest": "bindings/cabi_config/genhyperbolic.json",
+      "prefix": "genhyperbolic_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "gausshyper": {
+      "manifest": "bindings/cabi_config/gausshyper.json",
+      "prefix": "gausshyper_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "levy_stable": {
+      "manifest": "bindings/cabi_config/levy_stable.json",
+      "prefix": "levy_stable_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
+    },
+    "studentized_range": {
+      "manifest": "bindings/cabi_config/studentized_range.json",
+      "prefix": "studentized_range_",
+      "defaults": {
+        "loc": 0.0,
+        "scale": 1.0
+      },
+      "existing_functions": {}
     }
   },
   "array_groups": {

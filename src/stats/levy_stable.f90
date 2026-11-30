@@ -680,8 +680,10 @@ contains
     end function unstandardized_x
 
     pure subroutine add_point(points, npoints, x)
-        real(dp), intent(inout) :: points(:) !! point buffer to append to
-        integer, intent(inout) :: npoints !! current number of buffered points
+        !! m = size(points); 0 <= npoints <= m, including an empty buffer.
+        !! Append x when space remains; a full buffer and its count are unchanged.
+        real(dp), intent(inout) :: points(:) !! shape (m); storage with an active prefix
+        integer, intent(inout) :: npoints !! active prefix length; incremented on append
         real(dp), intent(in) :: x !! point to append if capacity permits
 
         if (npoints < size(points)) then
@@ -691,8 +693,10 @@ contains
     end subroutine add_point
 
     pure subroutine sort_points(points, npoints)
-        real(dp), intent(inout) :: points(:) !! point buffer whose active prefix is sorted
-        integer, intent(in) :: npoints !! active number of points
+        !! m = size(points); 0 <= npoints <= m, including an empty buffer.
+        !! Sort only points(1:npoints); the inactive suffix is unchanged.
+        real(dp), intent(inout) :: points(:) !! shape (m); storage whose active prefix is sorted
+        integer, intent(in) :: npoints !! active prefix length in [0,m]
         real(dp) :: key
         integer :: i, j
 

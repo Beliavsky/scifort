@@ -1,0 +1,153 @@
+{
+  "generated_symbol_count": 21,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genhyperbolic_cdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_cdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_cdf_vec_f64",
+        "scifort_genhyperbolic_cdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_isf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_isf_f64",
+        "scifort_genhyperbolic_isf_vec_f64",
+        "scifort_genhyperbolic_isf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_logcdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_logcdf_f64",
+        "scifort_genhyperbolic_logcdf_vec_f64",
+        "scifort_genhyperbolic_logcdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_logpdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_logpdf_f64",
+        "scifort_genhyperbolic_logpdf_vec_f64",
+        "scifort_genhyperbolic_logpdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_logsf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_logsf_f64",
+        "scifort_genhyperbolic_logsf_vec_f64",
+        "scifort_genhyperbolic_logsf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genhyperbolic_pdf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_pdf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_pdf_vec_f64",
+        "scifort_genhyperbolic_pdf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "q",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "existing_scalar_symbol": "scifort_genhyperbolic_ppf_f64",
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_ppf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_ppf_vec_f64",
+        "scifort_genhyperbolic_ppf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_sf",
+      "state": "generated",
+      "symbols": [
+        "scifort_genhyperbolic_sf_f64",
+        "scifort_genhyperbolic_sf_vec_f64",
+        "scifort_genhyperbolic_sf_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/genhyperbolic_probability_bridge.f90",
+  "source_sha256": "dd4d58c63e297d26b6ddfe7f6d1aabbf70e0941d03b882f56e8db4ea1d856dba"
+}

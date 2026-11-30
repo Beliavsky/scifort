@@ -147,5 +147,14 @@
   "crystalball.json",
   "jf_skew_t.json",
   "genexpon.json",
-  "dpareto_lognorm.json"
+  "dpareto_lognorm.json",
+  "ncx2.json",
+  "ncf.json",
+  "nct.json",
+  "geninvgauss.json",
+  "norminvgauss.json",
+  "genhyperbolic.json",
+  "gausshyper.json",
+  "levy_stable.json",
+  "studentized_range.json"
 ]
