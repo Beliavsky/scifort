@@ -13270,3 +13270,19 @@ source or new dependency was imported. Independent tests use installed SciPy
 public APIs and beta/gamma/normal/entropy identities, including exponential
 gamma tails beyond probability underflow. Review of all three native modules,
 including private helpers, found no assumed-shape dummy arrays.
+
+### Stable elementary interfaces and shape comments (2026-11-30)
+
+The 17 additional required-argument forwarders, C/Python policy entries and
+interface tests are original MIT SciFort code around the existing elementary
+kernels. Native generic erf/erfc exports are reused. Native Box-Cox lambda
+arguments are spelled lmbda in the wrappers to permit Python keyword calls.
+No algorithm, coefficient, stopping rule or dependency was imported or changed.
+Existing numerical provenance and source notices remain applicable.
+
+Distribution-module screening found 23 constrained array declarations needing
+clearer shape/capacity comments in private normal polynomial and multivariate
+box-integration helpers. Those edits are comments only, including in the
+MIT/BSD multivariate-integration source; all upstream attribution is retained.
+Independent references call installed SciPy APIs, NumPy logaddexp, and
+error-function/Box-Cox inverse identities; no reference implementation was copied.

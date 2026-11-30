@@ -346,9 +346,11 @@ contains
     end function standard_normal_ppf
 
     pure function normal_polynomial(x, coefficients) result(y)
+        !! Evaluate a polynomial by Horner recurrence.
+        !! nc = size(coefficients), nc >= 1; empty coefficient arrays are invalid.
         implicit none
         real(dp), intent(in) :: x !! polynomial argument
-        real(dp), intent(in) :: coefficients(:) !! coefficients in descending powers, nonempty
+        real(dp), intent(in) :: coefficients(:) !! shape (nc); coefficients in descending powers
         real(dp) :: y
         integer :: i
         y = coefficients(1)
@@ -358,9 +360,11 @@ contains
     end function normal_polynomial
 
     pure function normal_monic_polynomial(x, coefficients) result(y)
+        !! Evaluate a monic polynomial by Horner recurrence.
+        !! nc = size(coefficients), nc >= 1; empty coefficient arrays are invalid.
         implicit none
         real(dp), intent(in) :: x !! polynomial argument
-        real(dp), intent(in) :: coefficients(:) !! descending coefficients excluding leading 1
+        real(dp), intent(in) :: coefficients(:) !! shape (nc); descending coefficients excluding leading 1
         real(dp) :: y
         integer :: i
         y = x+coefficients(1)

@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 213,
+  "generated_symbol_count": 264,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -149,6 +149,34 @@
         "scifort_betaln_f64",
         "scifort_betaln_vec_f64",
         "scifort_betaln_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lmbda"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_boxcox",
+      "state": "generated",
+      "symbols": [
+        "scifort_boxcox_f64",
+        "scifort_boxcox_vec_f64",
+        "scifort_boxcox_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lmbda"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_boxcox1p",
+      "state": "generated",
+      "symbols": [
+        "scifort_boxcox1p_f64",
+        "scifort_boxcox1p_vec_f64",
+        "scifort_boxcox1p_elementwise_f64"
       ]
     },
     {
@@ -328,12 +356,90 @@
         "x"
       ],
       "optional_promoted_to_required": [],
+      "procedure": "special_erf",
+      "state": "generated",
+      "symbols": [
+        "scifort_erf_f64",
+        "scifort_erf_vec_f64",
+        "scifort_erf_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_erfc",
+      "state": "generated",
+      "symbols": [
+        "scifort_erfc_f64",
+        "scifort_erfc_vec_f64",
+        "scifort_erfc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y_arg"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_erfcinv",
+      "state": "generated",
+      "symbols": [
+        "scifort_erfcinv_f64",
+        "scifort_erfcinv_vec_f64",
+        "scifort_erfcinv_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y_arg"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_erfinv",
+      "state": "generated",
+      "symbols": [
+        "scifort_erfinv_f64",
+        "scifort_erfinv_vec_f64",
+        "scifort_erfinv_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
       "procedure": "special_expit",
       "state": "generated",
       "symbols": [
         "scifort_expit_f64",
         "scifort_expit_vec_f64",
         "scifort_expit_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_expm1",
+      "state": "generated",
+      "symbols": [
+        "scifort_expm1_f64",
+        "scifort_expm1_vec_f64",
+        "scifort_expm1_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_exprel",
+      "state": "generated",
+      "symbols": [
+        "scifort_exprel_f64",
+        "scifort_exprel_vec_f64",
+        "scifort_exprel_elementwise_f64"
       ]
     },
     {
@@ -542,6 +648,60 @@
     },
     {
       "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_i0e",
+      "state": "generated",
+      "symbols": [
+        "scifort_i0e_f64",
+        "scifort_i0e_vec_f64",
+        "scifort_i0e_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_i1e",
+      "state": "generated",
+      "symbols": [
+        "scifort_i1e_f64",
+        "scifort_i1e_vec_f64",
+        "scifort_i1e_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y_arg",
+        "lmbda"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_inv_boxcox",
+      "state": "generated",
+      "symbols": [
+        "scifort_inv_boxcox_f64",
+        "scifort_inv_boxcox_vec_f64",
+        "scifort_inv_boxcox_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y_arg",
+        "lmbda"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_inv_boxcox1p",
+      "state": "generated",
+      "symbols": [
+        "scifort_inv_boxcox1p_f64",
+        "scifort_inv_boxcox1p_vec_f64",
+        "scifort_inv_boxcox1p_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
         "x",
         "y_arg"
       ],
@@ -552,6 +712,19 @@
         "scifort_kl_div_f64",
         "scifort_kl_div_vec_f64",
         "scifort_kl_div_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_log1p",
+      "state": "generated",
+      "symbols": [
+        "scifort_log1p_f64",
+        "scifort_log1p_vec_f64",
+        "scifort_log1p_elementwise_f64"
       ]
     },
     {
@@ -963,6 +1136,20 @@
     },
     {
       "arguments": [
+        "x",
+        "exponent_arg"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_powm1",
+      "state": "generated",
+      "symbols": [
+        "scifort_powm1_f64",
+        "scifort_powm1_vec_f64",
+        "scifort_powm1_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
         "x"
       ],
       "optional_promoted_to_required": [],
@@ -986,6 +1173,19 @@
         "scifort_rel_entr_f64",
         "scifort_rel_entr_vec_f64",
         "scifort_rel_entr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_softplus",
+      "state": "generated",
+      "symbols": [
+        "scifort_softplus_f64",
+        "scifort_softplus_vec_f64",
+        "scifort_softplus_elementwise_f64"
       ]
     },
     {
@@ -1029,9 +1229,37 @@
         "scifort_stdtrit_vec_f64",
         "scifort_stdtrit_elementwise_f64"
       ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y_arg"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_xlog1py",
+      "state": "generated",
+      "symbols": [
+        "scifort_xlog1py_f64",
+        "scifort_xlog1py_vec_f64",
+        "scifort_xlog1py_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y_arg"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_xlogy",
+      "state": "generated",
+      "symbols": [
+        "scifort_xlogy_f64",
+        "scifort_xlogy_vec_f64",
+        "scifort_xlogy_elementwise_f64"
+      ]
     }
   ],
-  "public_api_count": 71,
+  "public_api_count": 88,
   "source": "src/c_api/distribution_special_bridge.f90",
-  "source_sha256": "39f729495337123252b8193efc5e3869283f50e0e025f48100e40a0fedb49619"
+  "source_sha256": "b4045cae42462eab50d5d78671d8e4fb127d48c5e301b2e80d477ecfd570d3db"
 }

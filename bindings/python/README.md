@@ -4186,3 +4186,56 @@ local links. Logs are in `build/core_probability_*.log` (not tracked).
 
 No full FPM build or numerical suite was run for this isolated interface
 batch. Run the full suite once on the final code state before merge/release.
+
+### Stable elementary interfaces and shape review (2026-11-30)
+
+The [17 new elementary interfaces](../../docs/stability_special.md) add 51
+symbols (88 special methods and 264 symbols total). The accompanying
+[distribution shape audit](../../docs/distribution_shape_audit.md) clarifies
+23 constrained declarations in 10 private normal/integration helpers. Native
+executable statements, algorithms, constants and source notices are unchanged.
+
+Twelve focused test methods (six new-interface checks and six core-kernel
+regressions) passed in both checked and optimized profiles using GNU
+Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, NumPy 2.2.6 and
+SciPy 1.15.3. Each profile includes 255 new plus 360 previous native/C
+comparisons. C11 and C++17 clients exercise all 51 new and 72 core-kernel C
+symbols. The previous 47 distribution helpers also retain their independent
+ordinary-reference and raw C-call checks.
+
+Tests cover independent reference values, error-function and Box-Cox inverse
+identities, cancellation-prone inputs, scaled-Bessel branch boundaries and
+large arguments, support endpoints, NaNs/infinities, native overflow limits,
+Python broadcasting/keyword calls, layouts, empty arrays, output buffers, and
+C bulk length/NULL validation. Existing bridge bodies, Python specifications
+and C declarations were compared with the previous committed state. Native
+comment-only edits were verified by comparing comment-stripped sources.
+
+Matching-profile completed native-library caches were reused for the focused
+Windows checks; only the changed bridge/generated module was compiled. Profiles
+ran in separate processes. Checked flags were `-O0 -g -fcheck=all -fbacktrace`;
+optimized flags were `-O3`. Both also used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+C/C++ clients used `-std=c11` or `-std=c++17` and `-Wall -Wextra -Werror`.
+
+Exact local CMD checks (cache paths are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_stability_special.py -v
+python -m unittest discover -s bindings/python/tests -p test_core_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_stability_special.py -v
+python -m unittest discover -s bindings/python/tests -p test_core_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+With the baseline variable unset, each test uses regular standalone builds of
+both complete current libraries. The optional baseline mode is suitable only
+when the reused native executable code is known to match, as in this batch.
+The source closure remains 596 files; all 902 generated artifacts passed the
+pipeline consistency check. ASCII, Fortran line limits, Markdown tables and
+local links passed review. Logs are `build/stability_special_*.log` (not tracked).
+No full FPM build or numerical suite was run for this bounded interface and
+comment-only change. Run the full suite once on the final state before merge/release.

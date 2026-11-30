@@ -39,6 +39,11 @@ def reference(name, args):
 
 
 class CoreProbabilitySpecialTests(unittest.TestCase):
+    cases = CASES
+    case_count = 24
+    native_test = 'test/test_core_probability_special_c_api.f90'
+    reference = staticmethod(reference)
+
     @classmethod
     def setUpClass(cls):
         if not shutil.which('gfortran'):
@@ -79,16 +84,16 @@ class CoreProbabilitySpecialTests(unittest.TestCase):
             cls.builds.append((path, metadata, Scifort(path, dll_directories=metadata['dll_directories'])))
 
     def test_reference_values_and_broadcasting(self):
-        self.assertEqual(len(CASES), 24)
+        self.assertEqual(len(self.cases), self.case_count)
         for _, _, api in self.builds:
-            self.assertTrue(set(CASES).issubset(api.special._specs))
-            for name, args in CASES.items():
+            self.assertTrue(set(self.cases).issubset(api.special._specs))
+            for name, args in self.cases.items():
                 with self.subTest(name=name):
                     fn = getattr(api.special, name)
                     rows = np.tile(args, (len(args)+1, 1))
                     for j in range(len(args)):
                         rows[j+1, j] += .01
-                    expected = [reference(name, row) for row in rows]
+                    expected = [self.reference(name, row) for row in rows]
                     actual = fn(*[rows[:, j] for j in range(len(args))])
                     np.testing.assert_allclose(actual, expected, rtol=3e-12, atol=3e-14)
                     np.testing.assert_array_equal(actual, [fn(*row) for row in rows])
@@ -142,7 +147,7 @@ class CoreProbabilitySpecialTests(unittest.TestCase):
                     np.testing.assert_equal(getattr(api.special, name)(*args), expected)
             for name, args in invalid.items():
                 self.assertTrue(np.isnan(getattr(api.special, name)(*args)), name)
-            for name, args in CASES.items():
+            for name, args in self.cases.items():
                 fn = getattr(api.special, name)
                 for j in range(len(args)):
                     values = list(args); values[j] = np.nan
@@ -187,7 +192,7 @@ class CoreProbabilitySpecialTests(unittest.TestCase):
 
     def test_buffers_layouts_and_call_errors(self):
         for _, _, api in self.builds:
-            for name, args in CASES.items():
+            for name, args in self.cases.items():
                 fn = getattr(api.special, name)
                 x = np.array([args[0],args[0]+.01])
                 strided = np.repeat(x,2)[::2]; strided.flags.writeable = False
@@ -233,10 +238,10 @@ class CoreProbabilitySpecialTests(unittest.TestCase):
                 native_libraries = [path]
                 if os.environ.get('SCIFORT_SPECIAL_BASELINE'):
                     native_libraries.append(Path(os.environ['SCIFORT_SPECIAL_BASELINE']).resolve()/'scifort.dll')
-                run([metadata['compiler_path'],*flags,'-I',path.parent,ROOT/'test/test_core_probability_special_c_api.f90',*native_libraries,'-o',exe])
+                run([metadata['compiler_path'],*flags,'-I',path.parent,ROOT/self.native_test,*native_libraries,'-o',exe])
                 run([exe],env=env)
                 calls = []
-                for name,args in CASES.items():
+                for name,args in self.cases.items():
                     declarations = ','.join('a'+str(j)+'[1]={'+str(v)+'}' for j,v in enumerate(args))
                     scalars = ','.join('a'+str(j)+'[0]' for j in range(len(args)))
                     arrays = ','.join('a'+str(j) for j in range(len(args)))

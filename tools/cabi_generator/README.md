@@ -1207,3 +1207,9 @@ The same policy now includes 24 core probability special functions (71 methods,
 213 symbols total), forwarding existing beta/gamma, normal, logistic and entropy
 kernels. No backend extension is needed. See the
 [core kernel contracts](../../docs/core_probability_special.md).
+
+The same `special` group now also covers 17 stable elementary/error/Bessel and
+Box-Cox methods: 88 methods and 264 symbols total. The bridge maps native
+Box-Cox `lambda` to Python-compatible `lmbda`; no backend change is required.
+See [contracts](../../docs/stability_special.md) and the
+[distribution shape audit](../../docs/distribution_shape_audit.md).

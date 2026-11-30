@@ -1,3 +1,13 @@
+## 2026-11-30 - Stable elementary interfaces and distribution shape documentation
+
+- Add 17 error, scaled-Bessel, stable elementary, logarithmic-product and Box-Cox
+  methods to `api.special`, with 51 additional C symbols (88 methods total).
+- Preserve numerical algorithms and native domains; document overflow limitations
+  and use Python-compatible `lmbda` for the native Box-Cox power argument.
+- Clarify 23 constrained assumed-shape declarations in 10 private normal and
+  multivariate-integration helpers; record the wider distribution-module audit.
+- Add focused native/C, C11/C++17, numerical and array-interface checks.
+
 ## 2026-11-30 - Core probability special-function interfaces
 
 - Add 24 existing beta/gamma, normal, logistic and entropy kernels to

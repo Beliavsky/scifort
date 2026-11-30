@@ -80,7 +80,24 @@ module scifort_distribution_special_bridge
         native_log_expit => log_expit, &
         native_entr => entr, &
         native_rel_entr => rel_entr, &
-        native_kl_div => kl_div
+        native_kl_div => kl_div, &
+        native_erf => erf, &
+        native_erfc => erfc, &
+        native_erfinv => erfinv, &
+        native_erfcinv => erfcinv, &
+        native_i0e => i0e, &
+        native_i1e => i1e, &
+        native_expm1 => expm1, &
+        native_log1p => log1p, &
+        native_exprel => exprel, &
+        native_powm1 => powm1, &
+        native_softplus => softplus, &
+        native_xlogy => xlogy, &
+        native_xlog1py => xlog1py, &
+        native_boxcox => boxcox, &
+        native_boxcox1p => boxcox1p, &
+        native_inv_boxcox => inv_boxcox, &
+        native_inv_boxcox1p => inv_boxcox1p
     implicit none
     private
     public :: special_bdtr
@@ -154,7 +171,168 @@ module scifort_distribution_special_bridge
     public :: special_entr
     public :: special_rel_entr
     public :: special_kl_div
+    public :: special_erf
+    public :: special_erfc
+    public :: special_erfinv
+    public :: special_erfcinv
+    public :: special_i0e
+    public :: special_i1e
+    public :: special_expm1
+    public :: special_log1p
+    public :: special_exprel
+    public :: special_powm1
+    public :: special_softplus
+    public :: special_xlogy
+    public :: special_xlog1py
+    public :: special_boxcox
+    public :: special_boxcox1p
+    public :: special_inv_boxcox
+    public :: special_inv_boxcox1p
 contains
+
+    pure elemental function special_erf(x) result(value)
+        !! Error function.
+        real(dp), intent(in) :: x !! real argument of the error function
+        real(dp) :: value
+
+        value = native_erf(x)
+    end function special_erf
+
+    pure elemental function special_erfc(x) result(value)
+        !! Complementary error function, evaluated directly.
+        real(dp), intent(in) :: x !! real argument of the complementary error function
+        real(dp) :: value
+
+        value = native_erfc(x)
+    end function special_erfc
+
+    pure elemental function special_erfinv(y_arg) result(value)
+        !! Inverse error function on [-1,1].
+        real(dp), intent(in) :: y_arg !! value in [-1, 1] whose inverse error function is required
+        real(dp) :: value
+
+        value = native_erfinv(y_arg)
+    end function special_erfinv
+
+    pure elemental function special_erfcinv(y_arg) result(value)
+        !! Inverse complementary error function on [0,2].
+        real(dp), intent(in) :: y_arg !! value in [0, 2] whose inverse erfc is required
+        real(dp) :: value
+
+        value = native_erfcinv(y_arg)
+    end function special_erfcinv
+
+    pure elemental function special_i0e(x) result(value)
+        !! Exponentially scaled modified Bessel I0.
+        real(dp), intent(in) :: x !! real argument; returns exp(-abs(x))*I0(x)
+        real(dp) :: value
+
+        value = native_i0e(x)
+    end function special_i0e
+
+    pure elemental function special_i1e(x) result(value)
+        !! Exponentially scaled modified Bessel I1.
+        real(dp), intent(in) :: x !! real argument; returns exp(-abs(x))*I1(x)
+        real(dp) :: value
+
+        value = native_i1e(x)
+    end function special_i1e
+
+    pure elemental function special_expm1(x) result(value)
+        !! Exponential minus one with small-argument accuracy.
+        real(dp), intent(in) :: x !! real exponent in exp(x)-1
+        real(dp) :: value
+
+        value = native_expm1(x)
+    end function special_expm1
+
+    pure elemental function special_log1p(x) result(value)
+        !! Logarithm of one plus the argument.
+        real(dp), intent(in) :: x !! real argument in log(1+x), with x >= -1
+        real(dp) :: value
+
+        value = native_log1p(x)
+    end function special_log1p
+
+    pure elemental function special_exprel(x) result(value)
+        !! Relative exponential (exp(x)-1)/x, continued at zero.
+        real(dp), intent(in) :: x !! argument of (exp(x) - 1) / x
+        real(dp) :: value
+
+        value = native_exprel(x)
+    end function special_exprel
+
+    pure elemental function special_powm1(x, exponent_arg) result(value)
+        !! Real power minus one with cancellation control.
+        real(dp), intent(in) :: x !! real base in x**exponent_arg - 1
+        real(dp), intent(in) :: exponent_arg !! real exponent
+        real(dp) :: value
+
+        value = native_powm1(x, exponent_arg)
+    end function special_powm1
+
+    pure elemental function special_softplus(x) result(value)
+        !! Stable log(1+exp(x)).
+        real(dp), intent(in) :: x !! real argument of log(1+exp(x))
+        real(dp) :: value
+
+        value = native_softplus(x)
+    end function special_softplus
+
+    pure elemental function special_xlogy(x, y_arg) result(value)
+        !! Product x*log(y), with a zero-multiplier convention.
+        real(dp), intent(in) :: x !! multiplier
+        real(dp), intent(in) :: y_arg !! logarithm argument
+        real(dp) :: value
+
+        value = native_xlogy(x, y_arg)
+    end function special_xlogy
+
+    pure elemental function special_xlog1py(x, y_arg) result(value)
+        !! Product x*log(1+y), with a zero-multiplier convention.
+        real(dp), intent(in) :: x !! multiplier
+        real(dp), intent(in) :: y_arg !! argument in log(1 + y_arg), >= -1
+        real(dp) :: value
+
+        value = native_xlog1py(x, y_arg)
+    end function special_xlog1py
+
+    pure elemental function special_boxcox(x, lmbda) result(value)
+        !! Box-Cox power transform.
+        real(dp), intent(in) :: x !! nonnegative Box-Cox input
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp) :: value
+
+        value = native_boxcox(x, lmbda)
+    end function special_boxcox
+
+    pure elemental function special_boxcox1p(x, lmbda) result(value)
+        !! Box-Cox transform of one plus the input.
+        real(dp), intent(in) :: x !! Box-Cox input shifted by one, x >= -1
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp) :: value
+
+        value = native_boxcox1p(x, lmbda)
+    end function special_boxcox1p
+
+    pure elemental function special_inv_boxcox(y_arg, lmbda) result(value)
+        !! Inverse Box-Cox power transform.
+        real(dp), intent(in) :: y_arg !! transformed Box-Cox value
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp) :: value
+
+        value = native_inv_boxcox(y_arg, lmbda)
+    end function special_inv_boxcox
+
+    pure elemental function special_inv_boxcox1p(y_arg, lmbda) result(value)
+        !! Inverse shifted Box-Cox power transform.
+        real(dp), intent(in) :: y_arg !! transformed Box-Cox value
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp) :: value
+
+        value = native_inv_boxcox1p(y_arg, lmbda)
+    end function special_inv_boxcox1p
+
 
     pure elemental function special_betainc(a, b, x) result(value)
         !! Regularized lower incomplete beta I_x(a,b).

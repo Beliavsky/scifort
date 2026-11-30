@@ -161,9 +161,12 @@ contains
 
     subroutine qmvn_auto(covar, low, high, state, limit, target, probability, &
             estimated_error, n_samples, status)
-        real(dp), intent(in) :: covar(:, :) !! covariance matrix
-        real(dp), intent(in) :: low(:) !! lower limits
-        real(dp), intent(in) :: high(:) !! upper limits
+        !! Integrate a previously validated box, adapting the QMC point count.
+        !! n = size(low), n >= 1; size(high) = n and covar has shape (n,n).
+        !! The public box routine checks these extents before calling this helper.
+        real(dp), intent(in) :: covar(:, :) !! shape (n,n); covariance matrix
+        real(dp), intent(in) :: low(:) !! shape (n); lower limits
+        real(dp), intent(in) :: high(:) !! shape (n); upper limits
         type(rng_state), intent(inout) :: state !! RNG used for randomized shifts
         integer, intent(in) :: limit !! integration point limit
         real(dp), intent(in) :: target !! absolute error target
@@ -231,9 +234,12 @@ contains
 
     subroutine qmvt_auto(covar, low, high, df, state, limit, target, probability, &
             estimated_error, n_samples, status)
-        real(dp), intent(in) :: covar(:, :) !! shape matrix
-        real(dp), intent(in) :: low(:) !! lower limits
-        real(dp), intent(in) :: high(:) !! upper limits
+        !! Integrate a previously validated box, adapting the QMC point count.
+        !! n = size(low), n >= 1; size(high) = n and covar has shape (n,n).
+        !! The public box routine checks these extents before calling this helper.
+        real(dp), intent(in) :: covar(:, :) !! shape (n,n); shape matrix
+        real(dp), intent(in) :: low(:) !! shape (n); lower limits
+        real(dp), intent(in) :: high(:) !! shape (n); upper limits
         real(dp), intent(in) :: df !! degrees of freedom
         type(rng_state), intent(inout) :: state !! RNG used for randomized shifts
         integer, intent(in) :: limit !! integration point limit
@@ -304,9 +310,12 @@ contains
 
     subroutine qmvn_qmc(cho, lo, hi, state, n_qmc, n_batches, probability, &
             estimated_error, n_samples)
-        real(dp), intent(in) :: cho(:, :) !! permuted/scaled lower Cholesky factor
-        real(dp), intent(in) :: lo(:) !! permuted/scaled lower limits
-        real(dp), intent(in) :: hi(:) !! permuted/scaled upper limits
+        !! Estimate a box probability from independently randomized normal batches.
+        !! n = size(lo), n >= 1; size(hi) = n and cho has shape (n,n).
+        !! n_qmc >= 1 and n_batches >= 1; empty coordinate arrays are not permitted.
+        real(dp), intent(in) :: cho(:, :) !! shape (n,n); permuted/scaled lower Cholesky factor
+        real(dp), intent(in) :: lo(:) !! shape (n); permuted/scaled lower limits
+        real(dp), intent(in) :: hi(:) !! shape (n); permuted/scaled upper limits
         type(rng_state), intent(inout) :: state !! RNG used for shifts
         integer, intent(in) :: n_qmc !! low-discrepancy points per batch
         integer, intent(in) :: n_batches !! number of independently shifted batches
@@ -491,12 +500,16 @@ contains
     end subroutine qmvt_qmc
 
     subroutine permuted_cholesky(covar, low, high, cho, new_low, new_high, status)
-        real(dp), intent(in) :: covar(:, :) !! PSD covariance/shape matrix; lower triangle is authoritative
-        real(dp), intent(in) :: low(:) !! lower limits
-        real(dp), intent(in) :: high(:) !! upper limits
-        real(dp), intent(out) :: cho(:, :) !! scaled and permuted Cholesky-like factor
-        real(dp), intent(out) :: new_low(:) !! correspondingly scaled/permuted lower limits
-        real(dp), intent(out) :: new_high(:) !! correspondingly scaled/permuted upper limits
+        !! Scale and permute a symmetric covariance and its matching box bounds.
+        !! n = size(low); all vectors have length n and both matrices have shape (n,n).
+        !! Mismatched extents return invalid-shape status. Empty arrays are accepted
+        !! locally, although the public integration entry points require n >= 1.
+        real(dp), intent(in) :: covar(:, :) !! shape (n,n); PSD covariance/shape matrix; lower triangle is authoritative
+        real(dp), intent(in) :: low(:) !! shape (n); lower limits
+        real(dp), intent(in) :: high(:) !! shape (n); upper limits
+        real(dp), intent(out) :: cho(:, :) !! shape (n,n); scaled and permuted Cholesky-like factor
+        real(dp), intent(out) :: new_low(:) !! shape (n); correspondingly scaled/permuted lower limits
+        real(dp), intent(out) :: new_high(:) !! shape (n); correspondingly scaled/permuted upper limits
         integer, intent(out) :: status !! zero on success
 
         integer :: i
@@ -630,9 +643,12 @@ contains
     end subroutine permuted_cholesky
 
     subroutine validate_box_input(covar, low, high, status)
-        real(dp), intent(in) :: covar(:, :) !! covariance or shape matrix
-        real(dp), intent(in) :: low(:) !! lower bounds
-        real(dp), intent(in) :: high(:) !! upper bounds
+        !! Check candidate box dimensions and values before any indexing.
+        !! For success, n = size(low) >= 1, size(high) = n and covar has shape (n,n).
+        !! Arbitrary candidate extents, including empty arrays, return status safely.
+        real(dp), intent(in) :: covar(:, :) !! shape (n,n) for success; covariance or shape matrix
+        real(dp), intent(in) :: low(:) !! shape (n) for success; lower bounds
+        real(dp), intent(in) :: high(:) !! shape (n) for success; upper bounds
         integer, intent(out) :: status !! zero if dimensions and values are acceptable
 
         integer :: n
@@ -857,7 +873,10 @@ contains
     end function default_limit
 
     pure subroutine swap_rows_prefix(a, row1, row2, last_col)
-        real(dp), intent(inout) :: a(:, :) !! matrix whose row prefixes are swapped
+        !! Swap row entries through last_col in a matrix of shape (r,c).
+        !! r = size(a,1), c = size(a,2). For last_col >= 1, require
+        !! 1 <= row1,row2 <= r and last_col <= c; otherwise no entries are accessed.
+        real(dp), intent(inout) :: a(:, :) !! shape (r,c); matrix whose row prefixes are swapped
         integer, intent(in) :: row1 !! first row
         integer, intent(in) :: row2 !! second row
         integer, intent(in) :: last_col !! last prefix column
@@ -873,7 +892,11 @@ contains
     end subroutine swap_rows_prefix
 
     pure subroutine swap_column_tail(a, col1, col2, first_row, last_row)
-        real(dp), intent(inout) :: a(:, :) !! matrix whose column tails are swapped
+        !! Swap two columns over first_row:last_row in a matrix of shape (r,c).
+        !! r = size(a,1), c = size(a,2). For first_row <= last_row, require
+        !! 1 <= first_row <= last_row <= r and 1 <= col1,col2 <= c.
+        !! An empty row range accesses no entries.
+        real(dp), intent(inout) :: a(:, :) !! shape (r,c); matrix whose column tails are swapped
         integer, intent(in) :: col1 !! first column
         integer, intent(in) :: col2 !! second column
         integer, intent(in) :: first_row !! first row to swap
@@ -890,7 +913,10 @@ contains
     end subroutine swap_column_tail
 
     pure subroutine swap_cross_segment(a, im, k)
-        real(dp), intent(inout) :: a(:, :) !! lower-triangle work matrix
+        !! Swap lower-triangle segments between pivot positions k and im.
+        !! r = size(a,1), c = size(a,2). When im >= k+2, require k >= 1,
+        !! r >= im and c >= im-1; otherwise the segment is empty and accesses no entries.
+        real(dp), intent(inout) :: a(:, :) !! shape (r,c); lower-triangle work matrix
         integer, intent(in) :: im !! pivot row/column moved to k
         integer, intent(in) :: k !! current factorization index
 

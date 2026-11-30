@@ -53,6 +53,16 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_boxcox",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_boxcox1p",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_btdtria",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
@@ -113,7 +123,37 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_erf",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_erfc",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_erfcinv",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_erfinv",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_expit",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_expm1",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_exprel",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -188,7 +228,32 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_i0e",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_i1e",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_inv_boxcox",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_inv_boxcox1p",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_kl_div",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_log1p",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -333,12 +398,22 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_powm1",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_psi",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
     {
       "procedure": "special_rel_entr",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_softplus",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -356,9 +431,19 @@
       "procedure": "special_stdtrit",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
+    },
+    {
+      "procedure": "special_xlog1py",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_xlogy",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
     }
   ],
-  "public_api_count": 71,
+  "public_api_count": 88,
   "source": "src/c_api/distribution_special_bridge.f90",
-  "source_sha256": "39f729495337123252b8193efc5e3869283f50e0e025f48100e40a0fedb49619"
+  "source_sha256": "b4045cae42462eab50d5d78671d8e4fb127d48c5e301b2e80d477ecfd570d3db"
 }

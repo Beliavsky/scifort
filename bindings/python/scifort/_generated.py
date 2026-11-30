@@ -9083,6 +9083,18 @@ class Special(Distribution):
                 'elementwise': 'scifort_betaln_elementwise_f64',
                 'parameters': ['b'],
                 'scalar': 'scifort_betaln_f64'},
+     'boxcox': {'arguments': ['x', 'lmbda'],
+                'array': 'x',
+                'bulk': 'scifort_boxcox_vec_f64',
+                'elementwise': 'scifort_boxcox_elementwise_f64',
+                'parameters': ['lmbda'],
+                'scalar': 'scifort_boxcox_f64'},
+     'boxcox1p': {'arguments': ['x', 'lmbda'],
+                  'array': 'x',
+                  'bulk': 'scifort_boxcox1p_vec_f64',
+                  'elementwise': 'scifort_boxcox1p_elementwise_f64',
+                  'parameters': ['lmbda'],
+                  'scalar': 'scifort_boxcox1p_f64'},
      'btdtria': {'arguments': ['p', 'b', 'x'],
                  'array': 'p',
                  'bulk': 'scifort_btdtria_vec_f64',
@@ -9155,12 +9167,48 @@ class Special(Distribution):
               'elementwise': 'scifort_entr_elementwise_f64',
               'parameters': [],
               'scalar': 'scifort_entr_f64'},
+     'erf': {'arguments': ['x'],
+             'array': 'x',
+             'bulk': 'scifort_erf_vec_f64',
+             'elementwise': 'scifort_erf_elementwise_f64',
+             'parameters': [],
+             'scalar': 'scifort_erf_f64'},
+     'erfc': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_erfc_vec_f64',
+              'elementwise': 'scifort_erfc_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_erfc_f64'},
+     'erfcinv': {'arguments': ['y_arg'],
+                 'array': 'y_arg',
+                 'bulk': 'scifort_erfcinv_vec_f64',
+                 'elementwise': 'scifort_erfcinv_elementwise_f64',
+                 'parameters': [],
+                 'scalar': 'scifort_erfcinv_f64'},
+     'erfinv': {'arguments': ['y_arg'],
+                'array': 'y_arg',
+                'bulk': 'scifort_erfinv_vec_f64',
+                'elementwise': 'scifort_erfinv_elementwise_f64',
+                'parameters': [],
+                'scalar': 'scifort_erfinv_f64'},
      'expit': {'arguments': ['x'],
                'array': 'x',
                'bulk': 'scifort_expit_vec_f64',
                'elementwise': 'scifort_expit_elementwise_f64',
                'parameters': [],
                'scalar': 'scifort_expit_f64'},
+     'expm1': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_expm1_vec_f64',
+               'elementwise': 'scifort_expm1_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_expm1_f64'},
+     'exprel': {'arguments': ['x'],
+                'array': 'x',
+                'bulk': 'scifort_exprel_vec_f64',
+                'elementwise': 'scifort_exprel_elementwise_f64',
+                'parameters': [],
+                'scalar': 'scifort_exprel_f64'},
      'fdtr': {'arguments': ['dfn', 'dfd', 'x'],
               'array': 'dfn',
               'bulk': 'scifort_fdtr_vec_f64',
@@ -9245,12 +9293,42 @@ class Special(Distribution):
                 'elementwise': 'scifort_gdtrix_elementwise_f64',
                 'parameters': ['b', 'p'],
                 'scalar': 'scifort_gdtrix_f64'},
+     'i0e': {'arguments': ['x'],
+             'array': 'x',
+             'bulk': 'scifort_i0e_vec_f64',
+             'elementwise': 'scifort_i0e_elementwise_f64',
+             'parameters': [],
+             'scalar': 'scifort_i0e_f64'},
+     'i1e': {'arguments': ['x'],
+             'array': 'x',
+             'bulk': 'scifort_i1e_vec_f64',
+             'elementwise': 'scifort_i1e_elementwise_f64',
+             'parameters': [],
+             'scalar': 'scifort_i1e_f64'},
+     'inv_boxcox': {'arguments': ['y_arg', 'lmbda'],
+                    'array': 'y_arg',
+                    'bulk': 'scifort_inv_boxcox_vec_f64',
+                    'elementwise': 'scifort_inv_boxcox_elementwise_f64',
+                    'parameters': ['lmbda'],
+                    'scalar': 'scifort_inv_boxcox_f64'},
+     'inv_boxcox1p': {'arguments': ['y_arg', 'lmbda'],
+                      'array': 'y_arg',
+                      'bulk': 'scifort_inv_boxcox1p_vec_f64',
+                      'elementwise': 'scifort_inv_boxcox1p_elementwise_f64',
+                      'parameters': ['lmbda'],
+                      'scalar': 'scifort_inv_boxcox1p_f64'},
      'kl_div': {'arguments': ['x', 'y_arg'],
                 'array': 'x',
                 'bulk': 'scifort_kl_div_vec_f64',
                 'elementwise': 'scifort_kl_div_elementwise_f64',
                 'parameters': ['y_arg'],
                 'scalar': 'scifort_kl_div_f64'},
+     'log1p': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_log1p_vec_f64',
+               'elementwise': 'scifort_log1p_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_log1p_f64'},
      'log_expit': {'arguments': ['x'],
                    'array': 'x',
                    'bulk': 'scifort_log_expit_vec_f64',
@@ -9419,6 +9497,12 @@ class Special(Distribution):
                 'elementwise': 'scifort_pdtrik_elementwise_f64',
                 'parameters': ['m'],
                 'scalar': 'scifort_pdtrik_f64'},
+     'powm1': {'arguments': ['x', 'exponent_arg'],
+               'array': 'x',
+               'bulk': 'scifort_powm1_vec_f64',
+               'elementwise': 'scifort_powm1_elementwise_f64',
+               'parameters': ['exponent_arg'],
+               'scalar': 'scifort_powm1_f64'},
      'psi': {'arguments': ['x'],
              'array': 'x',
              'bulk': 'scifort_psi_vec_f64',
@@ -9431,6 +9515,12 @@ class Special(Distribution):
                   'elementwise': 'scifort_rel_entr_elementwise_f64',
                   'parameters': ['y_arg'],
                   'scalar': 'scifort_rel_entr_f64'},
+     'softplus': {'arguments': ['x'],
+                  'array': 'x',
+                  'bulk': 'scifort_softplus_vec_f64',
+                  'elementwise': 'scifort_softplus_elementwise_f64',
+                  'parameters': [],
+                  'scalar': 'scifort_softplus_f64'},
      'stdtr': {'arguments': ['df', 't'],
                'array': 'df',
                'bulk': 'scifort_stdtr_vec_f64',
@@ -9448,7 +9538,19 @@ class Special(Distribution):
                  'bulk': 'scifort_stdtrit_vec_f64',
                  'elementwise': 'scifort_stdtrit_elementwise_f64',
                  'parameters': ['p'],
-                 'scalar': 'scifort_stdtrit_f64'}}
+                 'scalar': 'scifort_stdtrit_f64'},
+     'xlog1py': {'arguments': ['x', 'y_arg'],
+                 'array': 'x',
+                 'bulk': 'scifort_xlog1py_vec_f64',
+                 'elementwise': 'scifort_xlog1py_elementwise_f64',
+                 'parameters': ['y_arg'],
+                 'scalar': 'scifort_xlog1py_f64'},
+     'xlogy': {'arguments': ['x', 'y_arg'],
+               'array': 'x',
+               'bulk': 'scifort_xlogy_vec_f64',
+               'elementwise': 'scifort_xlogy_elementwise_f64',
+               'parameters': ['y_arg'],
+               'scalar': 'scifort_xlogy_f64'}}
 
     def bdtr(self, k, n, p, *, out=None):
         """Evaluate special_bdtr; broadcastable real inputs, optional array output buffer."""
@@ -9489,6 +9591,14 @@ class Special(Distribution):
     def betaln(self, a, b, *, out=None):
         """Evaluate special_betaln; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('betaln', a, (b,), out)
+
+    def boxcox(self, x, lmbda, *, out=None):
+        """Evaluate special_boxcox; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('boxcox', x, (lmbda,), out)
+
+    def boxcox1p(self, x, lmbda, *, out=None):
+        """Evaluate special_boxcox1p; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('boxcox1p', x, (lmbda,), out)
 
     def btdtria(self, p, b, x, *, out=None):
         """Evaluate special_btdtria; broadcastable real inputs, optional array output buffer."""
@@ -9538,9 +9648,33 @@ class Special(Distribution):
         """Evaluate special_entr; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('entr', x, (), out)
 
+    def erf(self, x, *, out=None):
+        """Evaluate special_erf; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('erf', x, (), out)
+
+    def erfc(self, x, *, out=None):
+        """Evaluate special_erfc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('erfc', x, (), out)
+
+    def erfcinv(self, y_arg, *, out=None):
+        """Evaluate special_erfcinv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('erfcinv', y_arg, (), out)
+
+    def erfinv(self, y_arg, *, out=None):
+        """Evaluate special_erfinv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('erfinv', y_arg, (), out)
+
     def expit(self, x, *, out=None):
         """Evaluate special_expit; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('expit', x, (), out)
+
+    def expm1(self, x, *, out=None):
+        """Evaluate special_expm1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('expm1', x, (), out)
+
+    def exprel(self, x, *, out=None):
+        """Evaluate special_exprel; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('exprel', x, (), out)
 
     def fdtr(self, dfn, dfd, x, *, out=None):
         """Evaluate special_fdtr; broadcastable real inputs, optional array output buffer."""
@@ -9598,9 +9732,29 @@ class Special(Distribution):
         """Evaluate special_gdtrix; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('gdtrix', a, (b, p), out)
 
+    def i0e(self, x, *, out=None):
+        """Evaluate special_i0e; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('i0e', x, (), out)
+
+    def i1e(self, x, *, out=None):
+        """Evaluate special_i1e; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('i1e', x, (), out)
+
+    def inv_boxcox(self, y_arg, lmbda, *, out=None):
+        """Evaluate special_inv_boxcox; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('inv_boxcox', y_arg, (lmbda,), out)
+
+    def inv_boxcox1p(self, y_arg, lmbda, *, out=None):
+        """Evaluate special_inv_boxcox1p; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('inv_boxcox1p', y_arg, (lmbda,), out)
+
     def kl_div(self, x, y_arg, *, out=None):
         """Evaluate special_kl_div; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('kl_div', x, (y_arg,), out)
+
+    def log1p(self, x, *, out=None):
+        """Evaluate special_log1p; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log1p', x, (), out)
 
     def log_expit(self, x, *, out=None):
         """Evaluate special_log_expit; broadcastable real inputs, optional array output buffer."""
@@ -9714,6 +9868,10 @@ class Special(Distribution):
         """Evaluate special_pdtrik; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('pdtrik', p, (m,), out)
 
+    def powm1(self, x, exponent_arg, *, out=None):
+        """Evaluate special_powm1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('powm1', x, (exponent_arg,), out)
+
     def psi(self, x, *, out=None):
         """Evaluate special_psi; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('psi', x, (), out)
@@ -9721,6 +9879,10 @@ class Special(Distribution):
     def rel_entr(self, x, y_arg, *, out=None):
         """Evaluate special_rel_entr; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('rel_entr', x, (y_arg,), out)
+
+    def softplus(self, x, *, out=None):
+        """Evaluate special_softplus; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('softplus', x, (), out)
 
     def stdtr(self, df, t, *, out=None):
         """Evaluate special_stdtr; broadcastable real inputs, optional array output buffer."""
@@ -9733,6 +9895,14 @@ class Special(Distribution):
     def stdtrit(self, df, p, *, out=None):
         """Evaluate special_stdtrit; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('stdtrit', df, (p,), out)
+
+    def xlog1py(self, x, y_arg, *, out=None):
+        """Evaluate special_xlog1py; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('xlog1py', x, (y_arg,), out)
+
+    def xlogy(self, x, y_arg, *, out=None):
+        """Evaluate special_xlogy; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('xlogy', x, (y_arg,), out)
 
 class Studentized_range(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
