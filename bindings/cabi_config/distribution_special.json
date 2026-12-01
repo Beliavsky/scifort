@@ -8,16 +8,16 @@
   "header_guard": "SCIFORT_GENERATED_DISTRIBUTION_SPECIAL_H",
   "argument_docs": {
     "k": "count threshold; see method domain",
-    "n": "count or shape; integer-valued where required",
+    "n": "count, shape or order; see domain",
     "p": "probability; see method endpoint contract",
     "y": "CDF or log probability; see domain",
-    "v": "positive degrees of freedom",
+    "v": "degrees of freedom or parameter",
     "x": "evaluation argument; see domain",
     "a": "rate or shape; see method domain",
     "b": "shape; see method domain",
     "df": "positive degrees of freedom; see method domain",
     "t": "Student-t variate; see method domain",
-    "m": "nonnegative Poisson mean",
+    "m": "increment or Poisson mean; see domain",
     "mn": "normal mean",
     "std": "positive normal standard deviation",
     "dfn": "positive finite numerator degrees of freedom",
@@ -27,7 +27,11 @@
     "q": "upper-tail probability in [0,1]",
     "y_arg": "input value; see method domain",
     "lmbda": "Box-Cox power parameter",
-    "exponent_arg": "real exponent; see method domain"
+    "exponent_arg": "real exponent; see method domain",
+    "d": "integer matrix dimension, >= 1",
+    "c": "denominator parameter; see domain",
+    "z": "real hypergeometric argument",
+    "h": "real threshold"
   },
   "functions": {
     "special_bdtr": {
@@ -818,6 +822,177 @@
       "vector_symbol": "scifort_inv_boxcox1p_vec_f64",
       "elementwise_symbol": "scifort_inv_boxcox1p_elementwise_f64",
       "array_argument": "y_arg",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_gamma": {
+      "symbol": "scifort_gamma_f64",
+      "vector_symbol": "scifort_gamma_vec_f64",
+      "elementwise_symbol": "scifort_gamma_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_gammasgn": {
+      "symbol": "scifort_gammasgn_f64",
+      "vector_symbol": "scifort_gammasgn_vec_f64",
+      "elementwise_symbol": "scifort_gammasgn_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_loggamma": {
+      "symbol": "scifort_loggamma_f64",
+      "vector_symbol": "scifort_loggamma_vec_f64",
+      "elementwise_symbol": "scifort_loggamma_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_multigammaln": {
+      "symbol": "scifort_multigammaln_f64",
+      "vector_symbol": "scifort_multigammaln_vec_f64",
+      "elementwise_symbol": "scifort_multigammaln_elementwise_f64",
+      "array_argument": "a",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_rgamma": {
+      "symbol": "scifort_rgamma_f64",
+      "vector_symbol": "scifort_rgamma_vec_f64",
+      "elementwise_symbol": "scifort_rgamma_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_beta": {
+      "symbol": "scifort_beta_f64",
+      "vector_symbol": "scifort_beta_vec_f64",
+      "elementwise_symbol": "scifort_beta_elementwise_f64",
+      "array_argument": "a",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_binom": {
+      "symbol": "scifort_binom_f64",
+      "vector_symbol": "scifort_binom_vec_f64",
+      "elementwise_symbol": "scifort_binom_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_poch": {
+      "symbol": "scifort_poch_f64",
+      "vector_symbol": "scifort_poch_vec_f64",
+      "elementwise_symbol": "scifort_poch_elementwise_f64",
+      "array_argument": "a",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_polygamma": {
+      "symbol": "scifort_polygamma_f64",
+      "vector_symbol": "scifort_polygamma_vec_f64",
+      "elementwise_symbol": "scifort_polygamma_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_comb": {
+      "symbol": "scifort_comb_f64",
+      "vector_symbol": "scifort_comb_vec_f64",
+      "elementwise_symbol": "scifort_comb_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_factorial": {
+      "symbol": "scifort_factorial_f64",
+      "vector_symbol": "scifort_factorial_vec_f64",
+      "elementwise_symbol": "scifort_factorial_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_factorial2": {
+      "symbol": "scifort_factorial2_f64",
+      "vector_symbol": "scifort_factorial2_vec_f64",
+      "elementwise_symbol": "scifort_factorial2_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_factorialk": {
+      "symbol": "scifort_factorialk_f64",
+      "vector_symbol": "scifort_factorialk_vec_f64",
+      "elementwise_symbol": "scifort_factorialk_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_perm": {
+      "symbol": "scifort_perm_f64",
+      "vector_symbol": "scifort_perm_vec_f64",
+      "elementwise_symbol": "scifort_perm_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_hyp0f1": {
+      "symbol": "scifort_hyp0f1_f64",
+      "vector_symbol": "scifort_hyp0f1_vec_f64",
+      "elementwise_symbol": "scifort_hyp0f1_elementwise_f64",
+      "array_argument": "v",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_hyp1f1": {
+      "symbol": "scifort_hyp1f1_f64",
+      "vector_symbol": "scifort_hyp1f1_vec_f64",
+      "elementwise_symbol": "scifort_hyp1f1_elementwise_f64",
+      "array_argument": "a",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_hyp2f1": {
+      "symbol": "scifort_hyp2f1_f64",
+      "vector_symbol": "scifort_hyp2f1_vec_f64",
+      "elementwise_symbol": "scifort_hyp2f1_elementwise_f64",
+      "array_argument": "a",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_hyperu": {
+      "symbol": "scifort_hyperu_f64",
+      "vector_symbol": "scifort_hyperu_vec_f64",
+      "elementwise_symbol": "scifort_hyperu_elementwise_f64",
+      "array_argument": "a",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_owens_t": {
+      "symbol": "scifort_owens_t_f64",
+      "vector_symbol": "scifort_owens_t_vec_f64",
+      "elementwise_symbol": "scifort_owens_t_elementwise_f64",
+      "array_argument": "h",
       "array_style": "pointer",
       "finite": [],
       "positive": []

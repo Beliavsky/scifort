@@ -12,8 +12,7 @@ and `fit.f90`: 166 files and 1,130 intent declarations with colon array bounds.
 The count includes allocatable output declarations, whose extents are determined
 by the procedure, as well as assumed-shape inputs and outputs.
 
-Eight files implement broader statistics facilities outside this distribution
-batch: the three `power_transform_*` files, `probability_plot`, `qmc`,
+Eight files were deferred by this initial distribution review: the three `power_transform_*` files, `probability_plot`, `qmc`,
 `qmc_lloyd`, `sample_distance` and `sensitivity_analysis`. Their documentation
 was not edited. These files produced 247 declarations without an explicit
 `shape (...)` comment and remain candidates for later statistics-focused review;
@@ -84,3 +83,7 @@ to confirm that the integration and normal edits change no executable code.
 Trailing shape comments, dimension definitions, index ranges, ASCII, line limits
 and local links were checked. Numerical tests were not rerun solely for these
 comment edits; focused tests cover the concurrently added foreign interfaces.
+
+The three power-transform files have since received a
+[complete rank-adapter and engine documentation pass](power_transform_shapes.md).
+The counts above retain the original screening baseline.

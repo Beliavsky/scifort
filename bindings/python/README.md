@@ -4239,3 +4239,63 @@ pipeline consistency check. ASCII, Fortran line limits, Markdown tables and
 local links passed review. Logs are `build/stability_special_*.log` (not tracked).
 No full FPM build or numerical suite was run for this bounded interface and
 comment-only change. Run the full suite once on the final state before merge/release.
+
+### Gamma/probability interfaces and transform contracts (2026-11-30)
+
+The [19 added real special functions](../../docs/gamma_probability_special.md)
+bring `api.special` to 107 methods and 321 C symbols. The accompanying
+[power-transform review](../../docs/power_transform_shapes.md) documents all
+90 rank-specific Box-Cox/Yeo-Johnson likelihood adapters and 23 engine helpers.
+Native algorithms, executable statements and source notices are unchanged.
+
+Seven focused test methods passed in checked and optimized GNU
+Fortran/GCC/G++ 17.0.0 20260510 (experimental) builds, using Python 3.13.3,
+NumPy 2.2.6 and SciPy 1.15.3. Each profile ran 285 new native/C comparisons
+plus 360 core-kernel and 255 stable-elementary comparisons: 900 total.
+C11/C++17 clients each exercised 57 new, 72 core and 51 stable-elementary
+symbols. Embedded regressions cover all earlier 88 special methods, including
+ordinary references, endpoint/NaN behavior, array layouts, outputs and raw C
+buffer/length contracts. Four integer-argument adapters additionally cover
+fractional/nonfinite/out-of-range rejection, uniform invalid parameters,
+signed lower limits, permitted upper limits, native n+1 capacity and status-zero
+numerical NaNs. No huge native reflection arrays are allocated by those tests.
+
+Independent references include SciPy public APIs, gamma/polygamma and Owen-T
+identities, polynomial/asymptotic hypergeometric cases and factorial limits.
+Six fixed hyperu values were generated with mpmath 1.3.0 at 70 decimal digits:
+this avoids observed SciPy ordinary-reference inaccuracies without changing
+native budgets. The double-factorial overflow-boundary reference uses an exact
+Python integer rounded once to binary64. Saved constants add no test dependency.
+
+The optional Windows focused mode compiled the current bridge/generated module
+and five newly required native sources against matching completed native-library
+caches, in separate processes for the two profiles. The test helper follows the
+official generated dependency order when a baseline lacks required modules.
+Checked flags were `-O0 -g -fcheck=all -fbacktrace`; optimized flags were `-O3`.
+Both also used `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+Clients used `-std=c11` or `-std=c++17` with `-Wall -Wextra -Werror`.
+
+Exact local CMD validation commands (baseline cache names are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_gamma_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_gamma_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+With the baseline variable unset, the same test command uses regular standalone
+builds of both complete current libraries. Use focused baseline mode only when
+reused native executable code is known to match. The generated closure increased
+from 596 to 601 existing source files; all 902 generated artifacts passed the
+consistency check. Static review preserved every earlier bridge body, Python
+method specification and C declaration, verified comment-only transform edits,
+and checked the rank-adapter summaries/dummies, ASCII, line limits, tables and
+local links. Logs are `build/gamma_probability_special_*.log` (not tracked).
+
+No full FPM build or numerical suite was run for this bounded interface and
+comment-only batch. The full suite remains a final-state pre-merge/release check.
+Existing terminating fit and NaN-policy paths are documented, not newly exposed
+through the C ABI.

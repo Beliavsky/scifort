@@ -1,3 +1,16 @@
+## 2026-11-30 - Gamma/probability interfaces and power-transform shape contracts
+
+- Add 19 real gamma, combinatorial, factorial, hypergeometric and Owen-T methods
+  to `api.special`: 57 new C symbols, 107 methods and 321 symbols total.
+- Guard integer-valued orders/dimensions before conversion, reserving native
+  increment capacity; preserve floating, pole, endpoint and NaN contracts.
+- Document all 90 rank-specific Box-Cox/Yeo-Johnson likelihood adapters and
+  23 engine helpers, including output shapes, empty extents and capacities.
+- Retain native fitting/error termination behavior and document it explicitly;
+  native numerical code is unchanged.
+- Add native/C, C11/C++17 and independent reference checks, including saved
+  high-precision hyperu values and exact-integer double-factorial references.
+
 ## 2026-11-30 - Stable elementary interfaces and distribution shape documentation
 
 - Add 17 error, scaled-Bessel, stable elementary, logarithmic-product and Box-Cox

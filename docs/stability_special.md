@@ -1,9 +1,11 @@
 # Stable elementary probability interfaces
 
-`api.special` exposes 17 additional existing native functions, bringing the group
-to 88 methods and 264 C symbols. All arguments are required binary64 values.
-Each method has scalar, uniform-parameter bulk and elementwise C entry points,
-and Python broadcasting with optional caller-owned output arrays.
+This page documents 17 stable elementary functions in `api.special`.
+The full group contains 107 methods and 321 C symbols; see also the
+[19 gamma/probability special methods](gamma_probability_special.md).
+All mathematical arguments are required binary64 values. Each method has scalar,
+uniform-parameter bulk and elementwise C entry points, plus Python broadcasting
+and optional caller-owned output arrays.
 
 | Signature, in interface argument order | Computes |
 | --- | --- |

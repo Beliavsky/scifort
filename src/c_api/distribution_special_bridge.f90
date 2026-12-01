@@ -98,6 +98,30 @@ module scifort_distribution_special_bridge
         native_boxcox1p => boxcox1p, &
         native_inv_boxcox => inv_boxcox, &
         native_inv_boxcox1p => inv_boxcox1p
+    use scifort_gamma_family, only : &
+        native_gamma => gamma, &
+        native_gammasgn => gammasgn, &
+        native_loggamma => loggamma, &
+        native_multigammaln => multigammaln, &
+        native_rgamma => rgamma
+    use scifort_gamma_combinatorics, only : &
+        native_beta => beta, &
+        native_binom => binom, &
+        native_poch => poch, &
+        native_polygamma => polygamma
+    use scifort_factorials, only : &
+        native_comb => comb, &
+        native_factorial => factorial, &
+        native_factorial2 => factorial2, &
+        native_factorialk => factorialk, &
+        native_perm => perm
+    use scifort_hypergeometric, only : &
+        native_hyp0f1 => hyp0f1, &
+        native_hyp1f1 => hyp1f1, &
+        native_hyp2f1 => hyp2f1, &
+        native_hyperu => hyperu
+    use scifort_owens_t, only : &
+        native_owens_t => owens_t
     implicit none
     private
     public :: special_bdtr
@@ -188,7 +212,217 @@ module scifort_distribution_special_bridge
     public :: special_boxcox1p
     public :: special_inv_boxcox
     public :: special_inv_boxcox1p
+    public :: special_gamma
+    public :: special_gammasgn
+    public :: special_loggamma
+    public :: special_multigammaln
+    public :: special_rgamma
+    public :: special_beta
+    public :: special_binom
+    public :: special_poch
+    public :: special_polygamma
+    public :: special_comb
+    public :: special_factorial
+    public :: special_factorial2
+    public :: special_factorialk
+    public :: special_perm
+    public :: special_hyp0f1
+    public :: special_hyp1f1
+    public :: special_hyp2f1
+    public :: special_hyperu
+    public :: special_owens_t
 contains
+
+    pure elemental function special_gamma(x) result(value)
+        !! Real gamma function.
+        real(dp), intent(in) :: x !! real gamma argument
+        real(dp) :: value
+
+        value = native_gamma(x)
+    end function special_gamma
+
+    pure elemental function special_gammasgn(x) result(value)
+        !! Sign of the real gamma function.
+        real(dp), intent(in) :: x !! real gamma argument
+        real(dp) :: value
+
+        value = native_gammasgn(x)
+    end function special_gammasgn
+
+    pure elemental function special_loggamma(x) result(value)
+        !! Real log-gamma branch; negative inputs give NaN.
+        real(dp), intent(in) :: x !! real argument; negative values use SciPy's NaN real branch
+        real(dp) :: value
+
+        value = native_loggamma(x)
+    end function special_loggamma
+
+    pure elemental function special_multigammaln(a, d) result(value)
+        !! Logarithm of the multivariate gamma function.
+        !! Integer inputs are checked before native default-integer conversion.
+        real(dp), intent(in) :: a !! multivariate-gamma argument, greater than (d-1)/2
+        real(dp), intent(in) :: d !! positive matrix dimension
+        real(dp) :: value
+
+        if (.not. valid_special_integer(d, .true.)) then
+            value = quiet_nan(0.0_dp)
+            return
+        end if
+        value = native_multigammaln(a, int(d))
+    end function special_multigammaln
+
+    pure elemental function special_rgamma(x) result(value)
+        !! Real reciprocal gamma function.
+        real(dp), intent(in) :: x !! real argument of the reciprocal gamma function
+        real(dp) :: value
+
+        value = native_rgamma(x)
+    end function special_rgamma
+
+    pure elemental function special_beta(a, b) result(value)
+        !! Real beta function, including native pole conventions.
+        real(dp), intent(in) :: a !! first real beta-function argument
+        real(dp), intent(in) :: b !! second real beta-function argument
+        real(dp) :: value
+
+        value = native_beta(a, b)
+    end function special_beta
+
+    pure elemental function special_binom(n, k) result(value)
+        !! Generalized real binomial coefficient.
+        real(dp), intent(in) :: n !! generalized upper binomial argument
+        real(dp), intent(in) :: k !! generalized lower binomial argument
+        real(dp) :: value
+
+        value = native_binom(n, k)
+    end function special_binom
+
+    pure elemental function special_poch(a, m) result(value)
+        !! Pochhammer rising factorial of real order.
+        real(dp), intent(in) :: a !! initial value of the rising factorial
+        real(dp), intent(in) :: m !! real increment/order of the rising factorial
+        real(dp) :: value
+
+        value = native_poch(a, m)
+    end function special_poch
+
+    pure elemental function special_polygamma(n, x) result(value)
+        !! Integer-order polygamma on the real axis.
+        !! Integer inputs are checked before native default-integer conversion.
+        real(dp), intent(in) :: n !! derivative order, nonnegative
+        real(dp), intent(in) :: x !! real argument of the polygamma function
+        real(dp) :: value
+
+        if (.not. valid_special_integer(n, .true.)) then
+            value = quiet_nan(0.0_dp)
+            return
+        end if
+        value = native_polygamma(int(n), x)
+    end function special_polygamma
+
+    pure elemental function special_comb(n, k) result(value)
+        !! Floating combinations without repetition.
+        real(dp), intent(in) :: n !! number of available objects in the floating SciPy convention
+        real(dp), intent(in) :: k !! number selected in the floating SciPy convention
+        real(dp) :: value
+
+        value = native_comb(n, k)
+    end function special_comb
+
+    pure elemental function special_factorial(n) result(value)
+        !! Floating real-axis factorial with zero negative extension.
+        real(dp), intent(in) :: n !! real factorial argument; negative values use zero extension
+        real(dp) :: value
+
+        value = native_factorial(n)
+    end function special_factorial
+
+    pure elemental function special_factorial2(n) result(value)
+        !! Integer double factorial returned in binary64.
+        !! Integer inputs are checked before native default-integer conversion.
+        real(dp), intent(in) :: n !! integer double-factorial argument; negative values return zero
+        real(dp) :: value
+
+        if (.not. valid_special_integer(n, .false.)) then
+            value = quiet_nan(0.0_dp)
+            return
+        end if
+        value = native_factorial2(int(n))
+    end function special_factorial2
+
+    pure elemental function special_factorialk(n, k) result(value)
+        !! Integer multifactorial returned in binary64.
+        !! Integer inputs are checked before native default-integer conversion.
+        real(dp), intent(in) :: n !! integer multifactorial argument; negative values return zero
+        real(dp), intent(in) :: k !! positive multifactorial step/order
+        real(dp) :: value
+
+        if (.not. valid_special_integer(n, .false.) .or. &
+                .not. valid_special_integer(k, .false.)) then
+            value = quiet_nan(0.0_dp)
+            return
+        end if
+        value = native_factorialk(int(n), int(k))
+    end function special_factorialk
+
+    pure elemental function special_perm(n, k) result(value)
+        !! Floating permutations without repetition.
+        real(dp), intent(in) :: n !! number of available objects in the floating SciPy convention
+        real(dp), intent(in) :: k !! number selected in the floating SciPy convention
+        real(dp) :: value
+
+        value = native_perm(n, k)
+    end function special_perm
+
+    pure elemental function special_hyp0f1(v, z) result(value)
+        !! Real hypergeometric 0F1.
+        real(dp), intent(in) :: v !! denominator parameter; nonpositive integers are poles
+        real(dp), intent(in) :: z !! real hypergeometric argument
+        real(dp) :: value
+
+        value = native_hyp0f1(v, z)
+    end function special_hyp0f1
+
+    pure elemental function special_hyp1f1(a, b, z) result(value)
+        !! Real Kummer hypergeometric 1F1.
+        real(dp), intent(in) :: a !! real numerator parameter
+        real(dp), intent(in) :: b !! real denominator parameter
+        real(dp), intent(in) :: z !! real hypergeometric argument
+        real(dp) :: value
+
+        value = native_hyp1f1(a, b, z)
+    end function special_hyp1f1
+
+    pure elemental function special_hyp2f1(a, b, c, z) result(value)
+        !! Real Gauss hypergeometric 2F1.
+        real(dp), intent(in) :: a !! first real numerator parameter
+        real(dp), intent(in) :: b !! second real numerator parameter
+        real(dp), intent(in) :: c !! real denominator parameter; nonpositive integers are poles
+        real(dp), intent(in) :: z !! real Gauss-hypergeometric argument
+        real(dp) :: value
+
+        value = native_hyp2f1(a, b, c, z)
+    end function special_hyp2f1
+
+    pure elemental function special_hyperu(a, b, x) result(value)
+        !! Real Tricomi confluent hypergeometric U.
+        real(dp), intent(in) :: a !! first real parameter
+        real(dp), intent(in) :: b !! second real parameter
+        real(dp), intent(in) :: x !! real argument; x >= 0 is on the principal real branch
+        real(dp) :: value
+
+        value = native_hyperu(a, b, x)
+    end function special_hyperu
+
+    pure elemental function special_owens_t(h, a) result(value)
+        !! Owen T function of a threshold and slope.
+        real(dp), intent(in) :: h !! first Owen-T argument
+        real(dp), intent(in) :: a !! slope parameter; any real value
+        real(dp) :: value
+
+        value = native_owens_t(h, a)
+    end function special_owens_t
+
 
     pure elemental function special_erf(x) result(value)
         !! Error function.
@@ -1046,4 +1280,16 @@ contains
         if (value < 0.0_dp .or. value > real(min(huge(0), 2147483647), dp)) return
         valid = value == aint(value)
     end function valid_count
+    pure elemental logical function valid_special_integer(value, reserve_increment) result(valid)
+        real(dp), intent(in) :: value !! candidate default-integer argument in binary64
+        logical, intent(in) :: reserve_increment !! reserve one unit for native n+1 or loop increment
+        real(dp) :: maximum
+
+        valid = .false.
+        if (.not. ieee_is_finite(value)) return
+        maximum = real(min(huge(0), 2147483647), dp)
+        if (reserve_increment) maximum = maximum - 1.0_dp
+        if (value < -real(min(huge(0), 2147483647), dp) .or. value > maximum) return
+        valid = value == aint(value)
+    end function valid_special_integer
 end module scifort_distribution_special_bridge

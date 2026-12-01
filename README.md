@@ -125,11 +125,12 @@ Continuous-family contracts cover
 [20 families with multiple shape parameters](docs/multi_shape_probability.md), and
 [the final nine continuous families](docs/final_probability.md).
 
-The generated `api.special` group also provides
-[88 probability special functions](docs/distribution_special.md), including
-[core beta/gamma, normal, logistic and entropy kernels](docs/core_probability_special.md) and
-[stable elementary functions and Box-Cox transforms](docs/stability_special.md),
-including CDFs and inverses for variates, shape parameters and noncentrality.
+The generated `api.special` group provides
+[107 probability special functions](docs/distribution_special.md).
+These cover distribution CDFs and inverses for variates, shapes and noncentrality,
+[core beta/gamma, normal, logistic and entropy kernels](docs/core_probability_special.md),
+[stable elementary functions and Box-Cox transforms](docs/stability_special.md), and
+[gamma, combinatorial and hypergeometric kernels](docs/gamma_probability_special.md).
 
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete

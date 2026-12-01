@@ -634,9 +634,14 @@
       "src/math.f90",
       "src/special/distribution_helpers.f90",
       "src/special/elementary.f90",
+      "src/special/factorials.f90",
+      "src/special/gamma_combinatorics.f90",
+      "src/special/gamma_family.f90",
+      "src/special/hypergeometric.f90",
       "src/special/incomplete_beta.f90",
       "src/special/incomplete_gamma.f90",
-      "src/special/noncentral_distribution_helpers.f90"
+      "src/special/noncentral_distribution_helpers.f90",
+      "src/special/owens_t.f90"
     ],
     "src/c_api/dlaplace_probability_bridge.f90": [
       "src/kinds.f90",
@@ -2070,10 +2075,22 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/special/bessel_jy.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/special/bessel_k.f90": [
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/special/bessel_order.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/bessel_i.f90",
+      "src/special/bessel_k.f90"
     ],
     "src/special/complex_zeta.f90": [
       "src/constants.f90",
@@ -2110,11 +2127,33 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/special/factorials.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/gamma_combinatorics.f90",
+      "src/special/gamma_family.f90"
+    ],
+    "src/special/gamma_combinatorics.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/special/gamma_family.f90",
+      "src/special/zeta.f90"
+    ],
     "src/special/gamma_family.f90": [
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90",
       "src/special/elementary.f90"
+    ],
+    "src/special/hypergeometric.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/bessel_jy.f90",
+      "src/special/bessel_order.f90",
+      "src/special/elementary.f90",
+      "src/special/gamma_family.f90"
     ],
     "src/special/incomplete_beta.f90": [
       "src/constants.f90",
@@ -3241,7 +3280,9 @@
     "scifort_bernoulli": "src/stats/bernoulli.f90",
     "scifort_bernoulli_probability_bridge": "src/c_api/bernoulli_probability_bridge.f90",
     "scifort_bessel_i": "src/special/bessel_i.f90",
+    "scifort_bessel_jy": "src/special/bessel_jy.f90",
     "scifort_bessel_k": "src/special/bessel_k.f90",
+    "scifort_bessel_order": "src/special/bessel_order.f90",
     "scifort_beta": "src/stats/beta.f90",
     "scifort_betabinom": "src/stats/betabinom.f90",
     "scifort_betabinom_probability_bridge": "src/c_api/betabinom_probability_bridge.f90",
@@ -3460,6 +3501,7 @@
     "scifort_exponweib_probability_bridge": "src/c_api/exponweib_probability_bridge.f90",
     "scifort_f_distribution": "src/stats/f_distribution.f90",
     "scifort_f_probability_bridge": "src/c_api/f_probability_bridge.f90",
+    "scifort_factorials": "src/special/factorials.f90",
     "scifort_fatiguelife": "src/stats/fatiguelife.f90",
     "scifort_fatiguelife_probability_bridge": "src/c_api/fatiguelife_probability_bridge.f90",
     "scifort_fisk": "src/stats/fisk.f90",
@@ -3471,6 +3513,7 @@
     "scifort_foldnorm": "src/stats/foldnorm.f90",
     "scifort_foldnorm_probability_bridge": "src/c_api/foldnorm_probability_bridge.f90",
     "scifort_gamma": "src/stats/gamma.f90",
+    "scifort_gamma_combinatorics": "src/special/gamma_combinatorics.f90",
     "scifort_gamma_family": "src/special/gamma_family.f90",
     "scifort_gausshyper": "src/stats/gausshyper.f90",
     "scifort_gausshyper_probability_bridge": "src/c_api/gausshyper_probability_bridge.f90",
@@ -3514,6 +3557,7 @@
     "scifort_halfnorm_probability_bridge": "src/c_api/halfnorm_probability_bridge.f90",
     "scifort_hypergeom": "src/stats/hypergeom.f90",
     "scifort_hypergeom_probability_bridge": "src/c_api/hypergeom_probability_bridge.f90",
+    "scifort_hypergeometric": "src/special/hypergeometric.f90",
     "scifort_hypsecant": "src/stats/hypsecant.f90",
     "scifort_hypsecant_probability_bridge": "src/c_api/hypsecant_probability_bridge.f90",
     "scifort_incomplete_beta": "src/special/incomplete_beta.f90",
@@ -3850,7 +3894,7 @@
     "src/c_api/crystalball_probability_bridge.f90": "1f3437e6be0b23ffe110f693112d9d62e216caca4b739ef3424a5e3315e19fa4",
     "src/c_api/dgamma_probability_bridge.f90": "915eaf838af7f74d8bd7fce861e6ce9c3ccec97942f4e59b793fc49eef441b89",
     "src/c_api/discrete_likelihood_bridge.f90": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded",
-    "src/c_api/distribution_special_bridge.f90": "b4045cae42462eab50d5d78671d8e4fb127d48c5e301b2e80d477ecfd570d3db",
+    "src/c_api/distribution_special_bridge.f90": "52d30ac9465a960eef41f7bb9b969694e18cf737ef7d8aeff6ca08eadb414a00",
     "src/c_api/dlaplace_probability_bridge.f90": "ca3e01474912a41d9f9402be887c7b83bc0eec6f00a76d63a1ba6f66738daa55",
     "src/c_api/dpareto_lognorm_probability_bridge.f90": "9d154dd08e3689677622ccb44d4e4fcb65afff7a46e7f6f5ea52cda63b26e3b4",
     "src/c_api/dweibull_probability_bridge.f90": "c3f0484be619cc010898dfbc598325b612e2cf81bbf83057cf2f10959ce6fdd3",
@@ -3892,7 +3936,7 @@
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
     "src/c_api/generated/discrete_likelihood_generated.f90": "3343b289666c90e665a79f4e2d27aaae98244adf82c80230800b95382985c793",
-    "src/c_api/generated/distribution_special_generated.f90": "7501af476268f7673d8c7e80ac139550d416c6cbc285239ae179201902851a97",
+    "src/c_api/generated/distribution_special_generated.f90": "b0a5015bb475ea2bc5a1fa2095eb17388f9f4b5580030aceafa5ef6488dc5b9a",
     "src/c_api/generated/dlaplace_generated.f90": "0266115ba3c9db1b53ed7adfc8b660cf19e40c20d3bdc7a37430d4b2d43afea6",
     "src/c_api/generated/dpareto_lognorm_generated.f90": "bb30e112b8f86b385062dfba77220632cec11c38802a3ebaa40ada5786d6e0ba",
     "src/c_api/generated/dweibull_generated.f90": "f5c34a2574574c50d8198bb6465fd58a7b05018dcacab7959866932339a1315c",
@@ -4129,14 +4173,19 @@
     "src/random.f90": "47d6780213372febbbaabea82cf8acb52acb5425e9eced867f4750a8d6a3d098",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/special/bessel_i.f90": "f0aa031e16f412e7744dcfe5e4c4b8057b9ad458fe88af11e6ccb31f1b753fea",
+    "src/special/bessel_jy.f90": "09225d0b9c6e4061c55d6c15a70583d4b0d3a3e56889f561ccddb3a3b7e10683",
     "src/special/bessel_k.f90": "b03ec89063b912c46e2d0899d79f10eb0375b81cc978ffb2808fc82798d0a53d",
+    "src/special/bessel_order.f90": "b4f1e401b55a880fd77357e67c9f44fa123664c2c21a75ba356d9f14f0365cd1",
     "src/special/complex_zeta.f90": "69796e872b78de7a593e4558a1b3b3b5da09832af7fa536e5c4300b24ba13a5e",
     "src/special/digamma.f90": "dd412031581245e621853d5ef8cb8347c28364fc4a8aa0c6735546b30aaca1aa",
     "src/special/distribution_helpers.f90": "17938def7de4d6ed3763f9b5d8759675a71fceb9a58dbce2c5fb72ca0cf22d81",
     "src/special/elementary.f90": "6602603d453eca7cbe570ccc9747d1474dda4022520ba5317c9e4e47fb2d383d",
     "src/special/error_fresnel.f90": "204fedcb22148234e5a9a02cc5451299aebe06b9aa7ee184a61a1ac765cdb1e5",
     "src/special/exponential_integrals.f90": "b5e8ac3e7edde592781165bb0fc0cd4e52cc50be8cfa9b8aa6d06b479f2118d3",
+    "src/special/factorials.f90": "d5475f5c938ac86be15a61479092a32f88d30bf95d53885a5b0888978137b9fa",
+    "src/special/gamma_combinatorics.f90": "a81eb09edee484527e34ce2c8a0f9072e4ecdcd85ae6db112a7fa762f7658adb",
     "src/special/gamma_family.f90": "911428c3a9d68f2110aab4056eba1ce143e2b9d60edc958a9037169e9625ee22",
+    "src/special/hypergeometric.f90": "6ac1936abcb93508d607082e92faeb1aff7303ee2a00e6effb3e30bb6a7b110c",
     "src/special/incomplete_beta.f90": "dd7bd608158f5ec852aea0c6282a00d6d8b363316f26c688f986324ea69312a6",
     "src/special/incomplete_gamma.f90": "a875fd5ea91ab4c560738d90e8c0f7e81da35fdf76719f378b26f87c063504c4",
     "src/special/log_gamma.f90": "6b8eef3378bc4fbad5cd20d89749d849b7367b222a61c416eb7a9605271937b8",
@@ -4730,6 +4779,12 @@
     "src/c_api/discrete_likelihood_bridge.f90",
     "src/c_api/generated/discrete_likelihood_generated.f90",
     "src/special/distribution_helpers.f90",
+    "src/special/gamma_combinatorics.f90",
+    "src/special/factorials.f90",
+    "src/special/bessel_jy.f90",
+    "src/special/bessel_i.f90",
+    "src/special/bessel_order.f90",
+    "src/special/hypergeometric.f90",
     "src/special/noncentral_distribution_helpers.f90",
     "src/c_api/distribution_special_bridge.f90",
     "src/c_api/generated/distribution_special_generated.f90",
@@ -4881,7 +4936,6 @@
     "src/c_api/generated/uniform_generated.f90",
     "src/stats/unitary_group.f90",
     "src/c_api/generated/unitary_group_generated.f90",
-    "src/special/bessel_i.f90",
     "src/stats/vonmises_fisher.f90",
     "src/c_api/generated/vonmises_fisher_generated.f90",
     "src/c_api/generated/vonmises_generated.f90",

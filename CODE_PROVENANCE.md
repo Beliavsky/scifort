@@ -13286,3 +13286,31 @@ box-integration helpers. Those edits are comments only, including in the
 MIT/BSD multivariate-integration source; all upstream attribution is retained.
 Independent references call installed SciPy APIs, NumPy logaddexp, and
 error-function/Box-Cox inverse identities; no reference implementation was copied.
+
+### Gamma/probability interfaces and power-transform documentation (2026-11-30)
+
+The 19 required-argument forwarding functions, interface policies and tests are
+original MIT SciFort code. They reuse the existing gamma-family,
+gamma-combinatorics, factorial, hypergeometric and Owen-T implementations.
+Real overloads are selected without changing native names or algorithms;
+comb uses its default floating mode without repetition. Native integer arguments
+are checked for finite integrality and a stable/default-integer conversion
+range; polygamma and multigammaln reserve room for native increments.
+No third-party source, numerical algorithm or coefficient was imported.
+Existing native source provenance and license notices remain applicable,
+including the unchanged Bessel dependencies newly included in the C-library
+build closure.
+
+Six fixed Tricomi U references were computed with installed mpmath 1.3.0 at
+70 decimal digits for exact binary64 fixture inputs. Installed SciPy 1.15.3
+ordinary hyperu values differ from these by up to about 1.34e-11 relative;
+the native values agree within 5e-15. Independent constants are saved in the
+test rather than relaxing numerical budgets or adding a package dependency.
+The near-overflow double-factorial reference is the Python exact integer
+2**150*150!, rounded once to binary64. Other references use public installed
+SciPy APIs and mathematical identities. No reference implementation was copied.
+
+The 90 rank-adapter and 23 engine-procedure documentation changes in the three
+power-transform files are comments only. Required dummy shapes, result extents,
+empty cases, capacities and existing terminating error paths are explained;
+no new foreign interfaces or numerical changes are introduced in those files.

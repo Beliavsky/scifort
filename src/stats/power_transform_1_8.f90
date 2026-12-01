@@ -82,10 +82,15 @@ module scifort_power_transform_1_8
 contains
 
     pure function boxcox_llf_rank1(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-1 sample array.
+        !! ni = size(data,i), i=1,...,1; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns NaN.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:) !! shape (n1); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,1]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: values
         integer :: axis_value
         logical :: ok
@@ -102,18 +107,28 @@ contains
     end function boxcox_llf_rank1
 
     pure function boxcox_llf_all_rank1(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-1 sample array.
+        !! ni = size(data,i), i=1,...,1; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:) !! shape (n1); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank1
 
     pure function boxcox_llf_keepdims_rank1(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-1 sample array.
+        !! ni = size(data,i), i=1,...,1; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 1.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:) !! shape (n1); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,1]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:)
         integer :: axis_value
         integer :: d
@@ -142,10 +157,15 @@ contains
     end function boxcox_llf_keepdims_rank1
 
     pure function boxcox_llf_rank2(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-2 sample array.
+        !! ni = size(data,i), i=1,...,2; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:) !! shape (n1,n2); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,2]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:)
         integer :: axis_value
         logical :: ok
@@ -162,18 +182,28 @@ contains
     end function boxcox_llf_rank2
 
     pure function boxcox_llf_all_rank2(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-2 sample array.
+        !! ni = size(data,i), i=1,...,2; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:) !! shape (n1,n2); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank2
 
     pure function boxcox_llf_keepdims_rank2(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-2 sample array.
+        !! ni = size(data,i), i=1,...,2; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 2.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:) !! shape (n1,n2); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,2]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:)
         integer :: axis_value
         integer :: d
@@ -202,10 +232,15 @@ contains
     end function boxcox_llf_keepdims_rank2
 
     pure function boxcox_llf_rank3(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-3 sample array.
+        !! ni = size(data,i), i=1,...,3; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:) !! shape (n1,...,n3); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,3]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:)
         integer :: axis_value
         logical :: ok
@@ -222,18 +257,28 @@ contains
     end function boxcox_llf_rank3
 
     pure function boxcox_llf_all_rank3(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-3 sample array.
+        !! ni = size(data,i), i=1,...,3; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:) !! shape (n1,...,n3); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank3
 
     pure function boxcox_llf_keepdims_rank3(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-3 sample array.
+        !! ni = size(data,i), i=1,...,3; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 3.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:) !! shape (n1,...,n3); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,3]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:)
         integer :: axis_value
         integer :: d
@@ -262,10 +307,15 @@ contains
     end function boxcox_llf_keepdims_rank3
 
     pure function boxcox_llf_rank4(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-4 sample array.
+        !! ni = size(data,i), i=1,...,4; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:) !! shape (n1,...,n4); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,4]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:)
         integer :: axis_value
         logical :: ok
@@ -282,18 +332,28 @@ contains
     end function boxcox_llf_rank4
 
     pure function boxcox_llf_all_rank4(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-4 sample array.
+        !! ni = size(data,i), i=1,...,4; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:) !! shape (n1,...,n4); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank4
 
     pure function boxcox_llf_keepdims_rank4(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-4 sample array.
+        !! ni = size(data,i), i=1,...,4; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 4.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:) !! shape (n1,...,n4); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,4]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -322,10 +382,15 @@ contains
     end function boxcox_llf_keepdims_rank4
 
     pure function boxcox_llf_rank5(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-5 sample array.
+        !! ni = size(data,i), i=1,...,5; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:) !! shape (n1,...,n5); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,5]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -342,18 +407,28 @@ contains
     end function boxcox_llf_rank5
 
     pure function boxcox_llf_all_rank5(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-5 sample array.
+        !! ni = size(data,i), i=1,...,5; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:) !! shape (n1,...,n5); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank5
 
     pure function boxcox_llf_keepdims_rank5(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-5 sample array.
+        !! ni = size(data,i), i=1,...,5; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 5.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:) !! shape (n1,...,n5); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,5]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -382,10 +457,15 @@ contains
     end function boxcox_llf_keepdims_rank5
 
     pure function boxcox_llf_rank6(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-6 sample array.
+        !! ni = size(data,i), i=1,...,6; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:) !! shape (n1,...,n6); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,6]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -402,18 +482,28 @@ contains
     end function boxcox_llf_rank6
 
     pure function boxcox_llf_all_rank6(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-6 sample array.
+        !! ni = size(data,i), i=1,...,6; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:) !! shape (n1,...,n6); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank6
 
     pure function boxcox_llf_keepdims_rank6(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-6 sample array.
+        !! ni = size(data,i), i=1,...,6; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 6.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:) !! shape (n1,...,n6); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,6]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -442,10 +532,15 @@ contains
     end function boxcox_llf_keepdims_rank6
 
     pure function boxcox_llf_rank7(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-7 sample array.
+        !! ni = size(data,i), i=1,...,7; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:) !! shape (n1,...,n7); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,7]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -462,18 +557,28 @@ contains
     end function boxcox_llf_rank7
 
     pure function boxcox_llf_all_rank7(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-7 sample array.
+        !! ni = size(data,i), i=1,...,7; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:) !! shape (n1,...,n7); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank7
 
     pure function boxcox_llf_keepdims_rank7(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-7 sample array.
+        !! ni = size(data,i), i=1,...,7; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 7.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:) !! shape (n1,...,n7); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,7]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -502,10 +607,15 @@ contains
     end function boxcox_llf_keepdims_rank7
 
     pure function boxcox_llf_rank8(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-8 sample array.
+        !! ni = size(data,i), i=1,...,8; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:) !! shape (n1,...,n8); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,8]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -522,18 +632,28 @@ contains
     end function boxcox_llf_rank8
 
     pure function boxcox_llf_all_rank8(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-8 sample array.
+        !! ni = size(data,i), i=1,...,8; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:) !! shape (n1,...,n8); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = boxcox_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function boxcox_llf_all_rank8
 
     pure function boxcox_llf_keepdims_rank8(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Box-Cox log-likelihood for a rank-8 sample array.
+        !! ni = size(data,i), i=1,...,8; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 8.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Box-Cox power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:) !! shape (n1,...,n8); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,8]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -562,10 +682,15 @@ contains
     end function boxcox_llf_keepdims_rank8
 
     pure function yeojohnson_llf_rank1(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-1 sample array.
+        !! ni = size(data,i), i=1,...,1; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns NaN.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:) !! shape (n1); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,1]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: values
         integer :: axis_value
         logical :: ok
@@ -582,18 +707,28 @@ contains
     end function yeojohnson_llf_rank1
 
     pure function yeojohnson_llf_all_rank1(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-1 sample array.
+        !! ni = size(data,i), i=1,...,1; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:) !! shape (n1); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank1
 
     pure function yeojohnson_llf_keepdims_rank1(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-1 sample array.
+        !! ni = size(data,i), i=1,...,1; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 1.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:) !! shape (n1); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,1]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:)
         integer :: axis_value
         integer :: d
@@ -622,10 +757,15 @@ contains
     end function yeojohnson_llf_keepdims_rank1
 
     pure function yeojohnson_llf_rank2(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-2 sample array.
+        !! ni = size(data,i), i=1,...,2; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:) !! shape (n1,n2); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,2]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:)
         integer :: axis_value
         logical :: ok
@@ -642,18 +782,28 @@ contains
     end function yeojohnson_llf_rank2
 
     pure function yeojohnson_llf_all_rank2(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-2 sample array.
+        !! ni = size(data,i), i=1,...,2; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:) !! shape (n1,n2); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank2
 
     pure function yeojohnson_llf_keepdims_rank2(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-2 sample array.
+        !! ni = size(data,i), i=1,...,2; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 2.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:) !! shape (n1,n2); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,2]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:)
         integer :: axis_value
         integer :: d
@@ -682,10 +832,15 @@ contains
     end function yeojohnson_llf_keepdims_rank2
 
     pure function yeojohnson_llf_rank3(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-3 sample array.
+        !! ni = size(data,i), i=1,...,3; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:) !! shape (n1,...,n3); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,3]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:)
         integer :: axis_value
         logical :: ok
@@ -702,18 +857,28 @@ contains
     end function yeojohnson_llf_rank3
 
     pure function yeojohnson_llf_all_rank3(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-3 sample array.
+        !! ni = size(data,i), i=1,...,3; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:) !! shape (n1,...,n3); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank3
 
     pure function yeojohnson_llf_keepdims_rank3(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-3 sample array.
+        !! ni = size(data,i), i=1,...,3; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 3.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:) !! shape (n1,...,n3); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,3]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:)
         integer :: axis_value
         integer :: d
@@ -742,10 +907,15 @@ contains
     end function yeojohnson_llf_keepdims_rank3
 
     pure function yeojohnson_llf_rank4(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-4 sample array.
+        !! ni = size(data,i), i=1,...,4; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:) !! shape (n1,...,n4); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,4]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:)
         integer :: axis_value
         logical :: ok
@@ -762,18 +932,28 @@ contains
     end function yeojohnson_llf_rank4
 
     pure function yeojohnson_llf_all_rank4(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-4 sample array.
+        !! ni = size(data,i), i=1,...,4; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:) !! shape (n1,...,n4); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank4
 
     pure function yeojohnson_llf_keepdims_rank4(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-4 sample array.
+        !! ni = size(data,i), i=1,...,4; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 4.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:) !! shape (n1,...,n4); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,4]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -802,10 +982,15 @@ contains
     end function yeojohnson_llf_keepdims_rank4
 
     pure function yeojohnson_llf_rank5(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-5 sample array.
+        !! ni = size(data,i), i=1,...,5; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:) !! shape (n1,...,n5); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,5]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -822,18 +1007,28 @@ contains
     end function yeojohnson_llf_rank5
 
     pure function yeojohnson_llf_all_rank5(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-5 sample array.
+        !! ni = size(data,i), i=1,...,5; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:) !! shape (n1,...,n5); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank5
 
     pure function yeojohnson_llf_keepdims_rank5(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-5 sample array.
+        !! ni = size(data,i), i=1,...,5; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 5.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:) !! shape (n1,...,n5); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,5]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -862,10 +1057,15 @@ contains
     end function yeojohnson_llf_keepdims_rank5
 
     pure function yeojohnson_llf_rank6(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-6 sample array.
+        !! ni = size(data,i), i=1,...,6; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:) !! shape (n1,...,n6); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,6]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -882,18 +1082,28 @@ contains
     end function yeojohnson_llf_rank6
 
     pure function yeojohnson_llf_all_rank6(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-6 sample array.
+        !! ni = size(data,i), i=1,...,6; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:) !! shape (n1,...,n6); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank6
 
     pure function yeojohnson_llf_keepdims_rank6(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-6 sample array.
+        !! ni = size(data,i), i=1,...,6; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 6.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:) !! shape (n1,...,n6); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,6]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -922,10 +1132,15 @@ contains
     end function yeojohnson_llf_keepdims_rank6
 
     pure function yeojohnson_llf_rank7(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-7 sample array.
+        !! ni = size(data,i), i=1,...,7; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:) !! shape (n1,...,n7); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,7]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -942,18 +1157,28 @@ contains
     end function yeojohnson_llf_rank7
 
     pure function yeojohnson_llf_all_rank7(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-7 sample array.
+        !! ni = size(data,i), i=1,...,7; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:) !! shape (n1,...,n7); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank7
 
     pure function yeojohnson_llf_keepdims_rank7(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-7 sample array.
+        !! ni = size(data,i), i=1,...,7; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 7.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:) !! shape (n1,...,n7); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,7]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:,:)
         integer :: axis_value
         integer :: d
@@ -982,10 +1207,15 @@ contains
     end function yeojohnson_llf_keepdims_rank7
 
     pure function yeojohnson_llf_rank8(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-8 sample array.
+        !! ni = size(data,i), i=1,...,8; zero extents are permitted.
+        !! Reduce along axis (default 1); the result omits that dimension.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:) !! shape (n1,...,n8); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,8]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:,:)
         integer :: axis_value
         logical :: ok
@@ -1002,18 +1232,28 @@ contains
     end function yeojohnson_llf_rank8
 
     pure function yeojohnson_llf_all_rank8(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-8 sample array.
+        !! ni = size(data,i), i=1,...,8; zero extents are permitted.
+        !! Flatten all observations in Fortran order and return one scalar.
+        !! Empty samples return NaN.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:) !! shape (n1,...,n8); observations, with arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         value = yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy)
     end function yeojohnson_llf_all_rank8
 
     pure function yeojohnson_llf_keepdims_rank8(lmbda, data, axis, nan_policy) result(values)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:)
-        integer, intent(in), optional :: axis
-        character(len=*), intent(in), optional :: nan_policy
+        !! Yeo-Johnson log-likelihood for a rank-8 sample array.
+        !! ni = size(data,i), i=1,...,8; zero extents are permitted.
+        !! Reduce along axis (default 1); the result keeps rank 8.
+        !! The reduced extent is 1; all other extents match data.
+        !! An invalid axis returns a result with every extent zero.
+        !! An empty reduction slice gives NaN; empty retained extents give no values.
+        real(dp), intent(in) :: lmbda !! Yeo-Johnson power parameter
+        real(dp), intent(in) :: data(:,:,:,:,:,:,:,:) !! shape (n1,...,n8); observations, with arbitrary extents
+        integer, intent(in), optional :: axis !! reduction dimension in [1,8]; default 1
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp), allocatable :: values(:,:,:,:,:,:,:,:)
         integer :: axis_value
         integer :: d

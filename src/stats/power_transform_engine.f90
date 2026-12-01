@@ -91,9 +91,11 @@ contains
     end function yeojohnson
 
     pure function boxcox_llf_vector(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda !! Box-Cox parameter
-        real(dp), intent(in) :: data(:) !! one reduction slice
-        character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
+        !! Evaluate one Box-Cox likelihood slice; n = size(data) may be zero.
+        !! An empty sample after NaN filtering returns NaN.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: data(:) !! shape (n); observations in one reduction slice
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
 
         real(dp), allocatable :: x(:)
@@ -153,9 +155,11 @@ contains
     end function boxcox_llf_vector
 
     pure function yeojohnson_llf_vector(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda !! Yeo-Johnson parameter
-        real(dp), intent(in) :: data(:) !! one reduction slice
-        character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
+        !! Evaluate one Yeo-Johnson likelihood slice; n = size(data) may be zero.
+        !! An empty sample after NaN filtering returns NaN.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: data(:) !! shape (n); observations in one reduction slice
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
 
         real(dp), allocatable :: x(:)
@@ -198,9 +202,12 @@ contains
     end function yeojohnson_llf_vector
 
     subroutine boxcox_fit(x, y, lmbda)
-        real(dp), intent(in) :: x(:) !! positive finite one-dimensional sample
-        real(dp), allocatable, intent(out) :: y(:) !! transformed sample
-        real(dp), intent(out) :: lmbda !! maximum-likelihood transform parameter
+        !! Fit and apply a Box-Cox transform; n = size(x) >= 0.
+        !! The allocated output has length n. Empty input gives empty y and NaN lmbda.
+        !! Nonempty input must be finite, positive and nonconstant; violations terminate.
+        real(dp), intent(in) :: x(:) !! shape (n); input observations
+        real(dp), allocatable, intent(out) :: y(:) !! shape (n); allocated transformed observations
+        real(dp), intent(out) :: lmbda !! transform power parameter
 
         if (size(x) == 0) then
             allocate(y(0))
@@ -218,9 +225,12 @@ contains
     end subroutine boxcox_fit
 
     subroutine yeojohnson_fit(x, y, lmbda)
-        real(dp), intent(in) :: x(:) !! finite one-dimensional sample
-        real(dp), allocatable, intent(out) :: y(:) !! transformed sample
-        real(dp), intent(out) :: lmbda !! maximum-likelihood transform parameter
+        !! Fit and apply a Yeo-Johnson transform; n = size(x) >= 0.
+        !! The allocated output has length n. Empty input gives empty y and NaN lmbda.
+        !! Nonempty input must be finite; violations terminate.
+        real(dp), intent(in) :: x(:) !! shape (n); input observations
+        real(dp), allocatable, intent(out) :: y(:) !! shape (n); allocated transformed observations
+        real(dp), intent(out) :: lmbda !! transform power parameter
 
         if (size(x) == 0) then
             allocate(y(0))
@@ -235,9 +245,12 @@ contains
     end subroutine yeojohnson_fit
 
     function boxcox_normmax(x, method, brack) result(lmbda)
-        real(dp), intent(in) :: x(:) !! positive finite sample
-        character(len=*), intent(in), optional :: method !! pearsonr or mle
-        real(dp), intent(in), optional :: brack(2) !! initial search interval
+        !! Optimize the Box-Cox parameter for n = size(x) >= 1 observations.
+        !! Nonempty, finite, positive data and an increasing bracket are required;
+        !! invalid inputs terminate under the existing native error contract.
+        real(dp), intent(in) :: x(:) !! shape (n); finite positive nonempty sample
+        character(len=*), intent(in), optional :: method !! pearsonr or mle objective selector
+        real(dp), intent(in), optional :: brack(2) !! increasing search bracket, default [-2,2]
         real(dp) :: lmbda
 
         character(len=16) :: method_value
@@ -260,8 +273,10 @@ contains
     end function boxcox_normmax
 
     function boxcox_normmax_all(x, brack) result(values)
-        real(dp), intent(in) :: x(:) !! positive finite sample
-        real(dp), intent(in), optional :: brack(2) !! initial search interval
+        !! Return Pearson-correlation and MLE Box-Cox powers, in that order.
+        !! n = size(x) >= 1; input and bracket rules are those of boxcox_normmax.
+        real(dp), intent(in) :: x(:) !! shape (n); finite positive nonempty sample
+        real(dp), intent(in), optional :: brack(2) !! increasing search bracket, default [-2,2]
         real(dp) :: values(2)
 
         values(1) = boxcox_normmax(x, method='pearsonr', brack=brack)
@@ -269,8 +284,11 @@ contains
     end function boxcox_normmax_all
 
     function yeojohnson_normmax(x, brack) result(lmbda)
-        real(dp), intent(in) :: x(:) !! finite sample
-        real(dp), intent(in), optional :: brack(2) !! initial search interval
+        !! Optimize the Yeo-Johnson parameter for n = size(x) >= 1 observations.
+        !! Finite nonempty data and an increasing bracket are required;
+        !! invalid inputs terminate under the existing native error contract.
+        real(dp), intent(in) :: x(:) !! shape (n); finite nonempty sample
+        real(dp), intent(in), optional :: brack(2) !! increasing search bracket, default [-2,2]
         real(dp) :: lmbda
 
         real(dp) :: interval(2)
@@ -291,9 +309,12 @@ contains
     end function yeojohnson_normmax
 
     pure function boxcox_llf_all_assumed_rank(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(..)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Flatten a rank-1 through rank-15 array and return its Box-Cox likelihood.
+        !! ni = size(data,i); extents are unrestricted, including zero.
+        !! Unsupported ranks and empty samples give NaN.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: data(..) !! rank-r observations; arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         integer, allocatable :: dims(:)
         real(dp), allocatable :: flat(:)
@@ -307,9 +328,12 @@ contains
     end function boxcox_llf_all_assumed_rank
 
     pure function yeojohnson_llf_all_assumed_rank(lmbda, data, nan_policy) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(..)
-        character(len=*), intent(in), optional :: nan_policy
+        !! Flatten a rank-1 through rank-15 array and return its Yeo-Johnson likelihood.
+        !! ni = size(data,i); extents are unrestricted, including zero.
+        !! Unsupported ranks and empty samples give NaN.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: data(..) !! rank-r observations; arbitrary extents
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
         real(dp) :: value
         integer, allocatable :: dims(:)
         real(dp), allocatable :: flat(:)
@@ -323,38 +347,59 @@ contains
     end function yeojohnson_llf_all_assumed_rank
 
     pure subroutine boxcox_llf_reduce_assumed_rank(lmbda, data, axis, nan_policy, reduced, out_shape, ok)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(..)
-        integer, intent(in) :: axis
-        character(len=*), intent(in), optional :: nan_policy
-        real(dp), allocatable, intent(out) :: reduced(:)
-        integer, intent(out) :: out_shape(:)
-        logical, intent(out) :: ok
+        !! Reduce one axis of a rank-r array, with r in [1,15].
+        !! ni = size(data,i); require 1 <= axis <= r and size(out_shape) = r-1 for success.
+        !! On success, out_shape lists retained extents and reduced has length
+        !! product(out_shape), or one for r=1. Empty reduction slices give NaN;
+        !! empty retained extents give an empty reduced array.
+        !! Invalid rank/axis/output capacity sets ok false, allocates reduced(0),
+        !! and zeroes the supplied out_shape without changing its length.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: data(..) !! rank-r observations; arbitrary extents
+        integer, intent(in) :: axis !! reduction dimension, in [1,r] for success
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
+        real(dp), allocatable, intent(out) :: reduced(:) !! allocated reduction values; empty on invalid shape
+        integer, intent(out) :: out_shape(:) !! shape (r-1) for success; retained extents; any candidate capacity is checked
+        logical, intent(out) :: ok !! true when rank, axis and output capacity are valid
 
         call reduce_llf_assumed_rank(lmbda, data, axis, nan_policy, reduced, out_shape, ok, .false.)
     end subroutine boxcox_llf_reduce_assumed_rank
 
     pure subroutine yeojohnson_llf_reduce_assumed_rank(lmbda, data, axis, nan_policy, reduced, out_shape, ok)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(..)
-        integer, intent(in) :: axis
-        character(len=*), intent(in), optional :: nan_policy
-        real(dp), allocatable, intent(out) :: reduced(:)
-        integer, intent(out) :: out_shape(:)
-        logical, intent(out) :: ok
+        !! Reduce one axis of a rank-r array, with r in [1,15].
+        !! ni = size(data,i); require 1 <= axis <= r and size(out_shape) = r-1 for success.
+        !! On success, out_shape lists retained extents and reduced has length
+        !! product(out_shape), or one for r=1. Empty reduction slices give NaN;
+        !! empty retained extents give an empty reduced array.
+        !! Invalid rank/axis/output capacity sets ok false, allocates reduced(0),
+        !! and zeroes the supplied out_shape without changing its length.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: data(..) !! rank-r observations; arbitrary extents
+        integer, intent(in) :: axis !! reduction dimension, in [1,r] for success
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
+        real(dp), allocatable, intent(out) :: reduced(:) !! allocated reduction values; empty on invalid shape
+        integer, intent(out) :: out_shape(:) !! shape (r-1) for success; retained extents; any candidate capacity is checked
+        logical, intent(out) :: ok !! true when rank, axis and output capacity are valid
 
         call reduce_llf_assumed_rank(lmbda, data, axis, nan_policy, reduced, out_shape, ok, .true.)
     end subroutine yeojohnson_llf_reduce_assumed_rank
 
     pure subroutine reduce_llf_assumed_rank(lmbda, data, axis, nan_policy, reduced, out_shape, ok, is_yj)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: data(..)
-        integer, intent(in) :: axis
-        character(len=*), intent(in), optional :: nan_policy
-        real(dp), allocatable, intent(out) :: reduced(:)
-        integer, intent(out) :: out_shape(:)
-        logical, intent(out) :: ok
-        logical, intent(in) :: is_yj
+        !! Reduce one axis of a rank-r array, with r in [1,15].
+        !! ni = size(data,i); require 1 <= axis <= r and size(out_shape) = r-1 for success.
+        !! On success, out_shape lists retained extents and reduced has length
+        !! product(out_shape), or one for r=1. Empty reduction slices give NaN;
+        !! empty retained extents give an empty reduced array.
+        !! Invalid rank/axis/output capacity sets ok false, allocates reduced(0),
+        !! and zeroes the supplied out_shape without changing its length.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: data(..) !! rank-r observations; arbitrary extents
+        integer, intent(in) :: axis !! reduction dimension, in [1,r] for success
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
+        real(dp), allocatable, intent(out) :: reduced(:) !! allocated reduction values; empty on invalid shape
+        integer, intent(out) :: out_shape(:) !! shape (r-1) for success; retained extents; any candidate capacity is checked
+        logical, intent(out) :: ok !! true when rank, axis and output capacity are valid
+        logical, intent(in) :: is_yj !! select Yeo-Johnson rather than Box-Cox
 
         integer :: base_index
         integer :: coordinate
@@ -422,11 +467,14 @@ contains
     end subroutine reduce_llf_assumed_rank
 
     pure subroutine prepare_sample(data, nan_policy, x, policy, sentinel)
-        real(dp), intent(in) :: data(:)
-        character(len=*), intent(in), optional :: nan_policy
-        real(dp), allocatable, intent(out) :: x(:)
-        character(len=16), intent(out) :: policy
-        real(dp), intent(out) :: sentinel
+        !! Prepare n = size(data) observations under the selected NaN policy.
+        !! The allocated x has length m, 0 <= m <= n; omitted NaNs reduce m.
+        !! Propagation of a NaN returns empty x and a NaN sentinel.
+        real(dp), intent(in) :: data(:) !! shape (n); observations in one reduction slice
+        character(len=*), intent(in), optional :: nan_policy !! propagate (default), omit, or raise for NaN observations
+        real(dp), allocatable, intent(out) :: x(:) !! shape (m); allocated observations after NaN handling
+        character(len=16), intent(out) :: policy !! normalized NaN-handling policy
+        real(dp), intent(out) :: sentinel !! zero on prepared input; NaN when propagation rejects the sample
 
         policy = 'propagate'
         if (present(nan_policy)) policy = lowercase(trim(adjustl(nan_policy)))
@@ -452,7 +500,9 @@ contains
     end subroutine prepare_sample
 
     pure function population_variance(x) result(value)
-        real(dp), intent(in) :: x(:)
+        !! Compute population variance for n = size(x), using one-pass updates.
+        !! The input length is unrestricted; an empty vector gives NaN.
+        real(dp), intent(in) :: x(:) !! arbitrary-length observations
         real(dp) :: value
         real(dp) :: delta
         real(dp) :: mean_value
@@ -474,27 +524,33 @@ contains
     end function population_variance
 
     function optimize_boxcox(x, method, initial) result(best_x)
-        real(dp), intent(in) :: x(:)
-        character(len=*), intent(in) :: method
-        real(dp), intent(in) :: initial(2)
+        !! Forward a validated Box-Cox sample and bracket to the scalar search.
+        !! n = size(x) >= 1; the public normmax entry validates the sample.
+        real(dp), intent(in) :: x(:) !! arbitrary-length observations
+        character(len=*), intent(in) :: method !! pearsonr or mle objective selector
+        real(dp), intent(in) :: initial(2) !! increasing initial search bracket
         real(dp) :: best_x
 
         best_x = grid_golden_search(x, initial, method, .false.)
     end function optimize_boxcox
 
     function optimize_yeojohnson(x, initial) result(best_x)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: initial(2)
+        !! Forward a validated Yeo-Johnson sample and bracket to the scalar search.
+        !! n = size(x) >= 1; the public normmax entry validates the sample.
+        real(dp), intent(in) :: x(:) !! arbitrary-length observations
+        real(dp), intent(in) :: initial(2) !! increasing initial search bracket
         real(dp) :: best_x
 
         best_x = grid_golden_search(x, initial, 'mle', .true.)
     end function optimize_yeojohnson
 
     function grid_golden_search(x, initial, method, is_yj) result(best_x)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: initial(2)
-        character(len=*), intent(in) :: method
-        logical, intent(in) :: is_yj
+        !! Expand a coarse parameter grid, then refine its best interval.
+        !! n = size(x) >= 1 for validated callers; initial must be increasing.
+        real(dp), intent(in) :: x(:) !! arbitrary-length observations
+        real(dp), intent(in) :: initial(2) !! increasing initial search bracket
+        character(len=*), intent(in) :: method !! pearsonr or mle objective selector
+        logical, intent(in) :: is_yj !! select Yeo-Johnson rather than Box-Cox
         real(dp) :: best_x
 
         real(dp) :: a
@@ -574,10 +630,12 @@ contains
     end function grid_golden_search
 
     function objective_value(lmbda, x, method, is_yj) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: x(:)
-        character(len=*), intent(in) :: method
-        logical, intent(in) :: is_yj
+        !! Evaluate the selected transform-fit objective for n = size(x) values.
+        !! No independent length constraint is imposed; failed likelihoods give -infinity.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: x(:) !! arbitrary-length observations
+        character(len=*), intent(in) :: method !! pearsonr or mle objective selector
+        logical, intent(in) :: is_yj !! select Yeo-Johnson rather than Box-Cox
         real(dp) :: value
 
         if (is_yj) then
@@ -592,8 +650,10 @@ contains
     end function objective_value
 
     function boxcox_pearson_objective(lmbda, x) result(value)
-        real(dp), intent(in) :: lmbda
-        real(dp), intent(in) :: x(:)
+        !! Correlate transformed order statistics with expected normal quantiles.
+        !! n = size(x); lengths below two return -infinity before indexing.
+        real(dp), intent(in) :: lmbda !! transform power parameter
+        real(dp), intent(in) :: x(:) !! arbitrary-length observations
         real(dp) :: value
 
         integer :: i
@@ -629,8 +689,10 @@ contains
     end function boxcox_pearson_objective
 
     pure function correlation(x, y) result(value)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: y(:)
+        !! Compute Pearson correlation for paired vectors of shape (n).
+        !! n = size(x), size(y) = n, n >= 1; constant vectors return NaN.
+        real(dp), intent(in) :: x(:) !! shape (n); first paired sample
+        real(dp), intent(in) :: y(:) !! shape (n); second paired sample
         real(dp) :: value
         real(dp) :: mx
         real(dp) :: my
@@ -651,14 +713,17 @@ contains
     end function correlation
 
     subroutine sort_real(values)
-        real(dp), intent(inout) :: values(:)
+        !! Sort an arbitrary-length vector in place; empty input is permitted.
+        real(dp), intent(inout) :: values(:) !! observations sorted in place
         if (size(values) > 1) call quicksort_real(values, 1, size(values))
     end subroutine sort_real
 
     recursive subroutine quicksort_real(values, left, right)
-        real(dp), intent(inout) :: values(:)
-        integer, intent(in) :: left
-        integer, intent(in) :: right
+        !! Sort an active vector segment in place.
+        !! n = size(values); require 1 <= left <= right <= n before choosing a pivot.
+        real(dp), intent(inout) :: values(:) !! shape (n); vector containing the active segment
+        integer, intent(in) :: left !! first active index, inclusive
+        integer, intent(in) :: right !! last active index, inclusive
         integer :: i
         integer :: j
         real(dp) :: pivot
@@ -707,9 +772,12 @@ contains
     end function lowercase
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..)
-        real(dp), allocatable, intent(out) :: flat(:)
-        integer, allocatable, intent(out) :: dims(:)
+        !! Flatten supported ranks in column-major order and copy their extents.
+        !! For rank r in [1,15], ni = size(x,i) may be zero, flat has length size(x)
+        !! and dims has length r. Unsupported ranks give both outputs length zero.
+        real(dp), intent(in) :: x(..) !! input array; supported ranks 1 through 15
+        real(dp), allocatable, intent(out) :: flat(:) !! allocated column-major values, length size(x) for supported ranks
+        integer, allocatable, intent(out) :: dims(:) !! allocated input extents; length rank(x) for supported ranks
 
         select rank (x)
         rank (1); dims = shape(x); flat = reshape(x, [size(x)])

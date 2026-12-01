@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 264,
+  "generated_symbol_count": 321,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -80,6 +80,20 @@
     {
       "arguments": [
         "a",
+        "b"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_beta",
+      "state": "generated",
+      "symbols": [
+        "scifort_beta_f64",
+        "scifort_beta_vec_f64",
+        "scifort_beta_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
         "b",
         "x"
       ],
@@ -149,6 +163,20 @@
         "scifort_betaln_f64",
         "scifort_betaln_vec_f64",
         "scifort_betaln_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "k"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_binom",
+      "state": "generated",
+      "symbols": [
+        "scifort_binom_f64",
+        "scifort_binom_vec_f64",
+        "scifort_binom_elementwise_f64"
       ]
     },
     {
@@ -327,6 +355,20 @@
     },
     {
       "arguments": [
+        "n",
+        "k"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_comb",
+      "state": "generated",
+      "symbols": [
+        "scifort_comb_f64",
+        "scifort_comb_vec_f64",
+        "scifort_comb_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
         "x"
       ],
       "optional_promoted_to_required": [],
@@ -444,6 +486,46 @@
     },
     {
       "arguments": [
+        "n"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_factorial",
+      "state": "generated",
+      "symbols": [
+        "scifort_factorial_f64",
+        "scifort_factorial_vec_f64",
+        "scifort_factorial_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_factorial2",
+      "state": "generated",
+      "symbols": [
+        "scifort_factorial2_f64",
+        "scifort_factorial2_vec_f64",
+        "scifort_factorial2_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "k"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_factorialk",
+      "state": "generated",
+      "symbols": [
+        "scifort_factorialk_f64",
+        "scifort_factorialk_vec_f64",
+        "scifort_factorialk_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
         "dfn",
         "dfd",
         "x"
@@ -500,6 +582,19 @@
         "scifort_fdtridfd_f64",
         "scifort_fdtridfd_vec_f64",
         "scifort_fdtridfd_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_gamma",
+      "state": "generated",
+      "symbols": [
+        "scifort_gamma_f64",
+        "scifort_gamma_vec_f64",
+        "scifort_gamma_elementwise_f64"
       ]
     },
     {
@@ -569,6 +664,19 @@
         "scifort_gammaln_f64",
         "scifort_gammaln_vec_f64",
         "scifort_gammaln_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_gammasgn",
+      "state": "generated",
+      "symbols": [
+        "scifort_gammasgn_f64",
+        "scifort_gammasgn_vec_f64",
+        "scifort_gammasgn_elementwise_f64"
       ]
     },
     {
@@ -644,6 +752,66 @@
         "scifort_gdtrix_f64",
         "scifort_gdtrix_vec_f64",
         "scifort_gdtrix_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "z"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_hyp0f1",
+      "state": "generated",
+      "symbols": [
+        "scifort_hyp0f1_f64",
+        "scifort_hyp0f1_vec_f64",
+        "scifort_hyp0f1_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "z"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_hyp1f1",
+      "state": "generated",
+      "symbols": [
+        "scifort_hyp1f1_f64",
+        "scifort_hyp1f1_vec_f64",
+        "scifort_hyp1f1_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "z"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_hyp2f1",
+      "state": "generated",
+      "symbols": [
+        "scifort_hyp2f1_f64",
+        "scifort_hyp2f1_vec_f64",
+        "scifort_hyp2f1_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_hyperu",
+      "state": "generated",
+      "symbols": [
+        "scifort_hyperu_f64",
+        "scifort_hyperu_vec_f64",
+        "scifort_hyperu_elementwise_f64"
       ]
     },
     {
@@ -783,6 +951,19 @@
     },
     {
       "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_loggamma",
+      "state": "generated",
+      "symbols": [
+        "scifort_loggamma_f64",
+        "scifort_loggamma_vec_f64",
+        "scifort_loggamma_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
         "p"
       ],
       "optional_promoted_to_required": [],
@@ -792,6 +973,20 @@
         "scifort_logit_f64",
         "scifort_logit_vec_f64",
         "scifort_logit_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "d"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_multigammaln",
+      "state": "generated",
+      "symbols": [
+        "scifort_multigammaln_f64",
+        "scifort_multigammaln_vec_f64",
+        "scifort_multigammaln_elementwise_f64"
       ]
     },
     {
@@ -1080,6 +1275,20 @@
     },
     {
       "arguments": [
+        "h",
+        "a"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_owens_t",
+      "state": "generated",
+      "symbols": [
+        "scifort_owens_t_f64",
+        "scifort_owens_t_vec_f64",
+        "scifort_owens_t_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
         "k",
         "m"
       ],
@@ -1136,6 +1345,48 @@
     },
     {
       "arguments": [
+        "n",
+        "k"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_perm",
+      "state": "generated",
+      "symbols": [
+        "scifort_perm_f64",
+        "scifort_perm_vec_f64",
+        "scifort_perm_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "m"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_poch",
+      "state": "generated",
+      "symbols": [
+        "scifort_poch_f64",
+        "scifort_poch_vec_f64",
+        "scifort_poch_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_polygamma",
+      "state": "generated",
+      "symbols": [
+        "scifort_polygamma_f64",
+        "scifort_polygamma_vec_f64",
+        "scifort_polygamma_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
         "x",
         "exponent_arg"
       ],
@@ -1173,6 +1424,19 @@
         "scifort_rel_entr_f64",
         "scifort_rel_entr_vec_f64",
         "scifort_rel_entr_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "special_rgamma",
+      "state": "generated",
+      "symbols": [
+        "scifort_rgamma_f64",
+        "scifort_rgamma_vec_f64",
+        "scifort_rgamma_elementwise_f64"
       ]
     },
     {
@@ -1259,7 +1523,7 @@
       ]
     }
   ],
-  "public_api_count": 88,
+  "public_api_count": 107,
   "source": "src/c_api/distribution_special_bridge.f90",
-  "source_sha256": "b4045cae42462eab50d5d78671d8e4fb127d48c5e301b2e80d477ecfd570d3db"
+  "source_sha256": "52d30ac9465a960eef41f7bb9b969694e18cf737ef7d8aeff6ca08eadb414a00"
 }

@@ -1,11 +1,12 @@
 # Core probability special-function interfaces
 
-`api.special` also exposes these 24 existing native kernels. Together with the
-[47 distribution helpers](distribution_special.md), the group contains 71
-methods and 213 C symbols from those two batches. Another
-[17 stable elementary functions](stability_special.md) bring the group to
-88 methods and 264 symbols. Every method has scalar, uniform-parameter bulk,
-and elementwise forms. All mathematical arguments are required binary64 values.
+This page documents 24 existing core kernels in `api.special`. The full group
+has 107 methods and 321 C symbols, including
+[47 distribution helpers](distribution_special.md),
+[17 stable elementary functions](stability_special.md) and
+[19 gamma/probability special methods](gamma_probability_special.md).
+Every method has scalar, uniform-parameter bulk and elementwise forms.
+All mathematical arguments are required binary64 values.
 
 | Signature, in native argument order | Computes |
 | --- | --- |

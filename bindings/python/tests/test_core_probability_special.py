@@ -14,7 +14,7 @@ import numpy as np
 from scipy import special
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from build_library import build
+from build_library import PLAN, build
 from scifort import Scifort, _generated
 from test_multivariate_t import run
 
@@ -50,7 +50,7 @@ class CoreProbabilitySpecialTests(unittest.TestCase):
             raise unittest.SkipTest('gfortran required')
         cls.builds = []
         # Optional focused mode reuses completed native libraries. Only these
-        # forwarding/generated modules changed; no numerical source changed.
+        # forwarding/generated modules changed; native algorithms are unchanged.
         baseline_path = os.environ.get('SCIFORT_SPECIAL_BASELINE')
         baselines = [baseline_path] if baseline_path else None
         if baselines is not None:
@@ -67,10 +67,15 @@ class CoreProbabilitySpecialTests(unittest.TestCase):
                 path = folder/'core_probability.dll'
                 flags = ['-O0','-g','-fcheck=all','-fbacktrace'] if checked else ['-O3']
                 flags += ['-std=f2018','-fimplicit-none','-Werror=implicit-interface','-shared','-fPIC']
+                # Add newly required native modules absent from the baseline,
+                # in the official dependency order, together with current adapters.
+                needed = {source for module, source in PLAN['modules'].items()
+                          if not (baseline/(module+'.mod')).exists()}
+                needed.update({'src/c_api/distribution_special_bridge.f90',
+                               'src/c_api/generated/distribution_special_generated.f90'})
+                sources = [ROOT/source for source in PLAN['sources'] if source in needed]
                 run([metadata['compiler_path'],*flags,'-I',folder,'-J',folder,
-                     ROOT/'src/c_api/distribution_special_bridge.f90',
-                     ROOT/'src/c_api/generated/distribution_special_generated.f90',
-                     baseline/'scifort.dll','-o',path])
+                     *sources,baseline/'scifort.dll','-o',path])
                 cls._dll_handles = getattr(cls,'_dll_handles',[])
                 for directory in [str(baseline), *metadata['dll_directories']]:
                     cls._dll_handles.append(os.add_dll_directory(directory))

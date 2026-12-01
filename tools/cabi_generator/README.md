@@ -1213,3 +1213,11 @@ Box-Cox methods: 88 methods and 264 symbols total. The bridge maps native
 Box-Cox `lambda` to Python-compatible `lmbda`; no backend change is required.
 See [contracts](../../docs/stability_special.md) and the
 [distribution shape audit](../../docs/distribution_shape_audit.md).
+
+The special policy additionally exposes 19 real gamma/combinatorial/factorial,
+hypergeometric and Owen-T functions (107 methods, 321 symbols total). Four
+functions have guarded binary64-to-default-integer adapters; polygamma orders
+and multigammaln dimensions reserve one integer unit for native increments.
+No generator backend extension is required. See
+[contracts](../../docs/gamma_probability_special.md) and
+[power-transform shape documentation](../../docs/power_transform_shapes.md).
