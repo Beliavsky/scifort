@@ -5,6 +5,7 @@ import math
 from pprint import pformat
 
 import generate
+import generate_reductions
 
 
 def prepare(policy, root, py_name):
@@ -17,7 +18,7 @@ def prepare(policy, root, py_name):
         if group in policy['groups'] or group in {'api', 'library', 'distribution', 'path', 'arraygroup'}:
             raise ValueError(f'{group}: reserved or duplicate array group')
         if (not isinstance(settings, dict) or set(settings) -
-                {'prefix', 'dimension_defaults', 'dimension_sources', 'zero_based_indices', 'output_dimensions'} !=
+                {'prefix', 'dimension_defaults', 'dimension_sources', 'zero_based_indices', 'output_dimensions', 'reductions'} !=
                 {'manifests', 'defaults'}):
             raise ValueError('array groups need manifests and defaults')
         prefix = settings.get('prefix', '')
@@ -234,8 +235,14 @@ def prepare(policy, root, py_name):
             raise ValueError('unused output dimension policies')
         if set(defaults) != used_defaults:
             raise ValueError('unused array method defaults')
+        reduction_specs, reduction_methods = generate_reductions.prepare(
+            settings.get('reductions', {}), specs, defaults, prefix, py_name)
         cls = group.capitalize()
-        lines += [f'class {cls}(ArrayGroup):',
-                  '    _specs = ' + pformat(specs, width=96).replace('\n', '\n    '), '', *methods]
+        base = 'ReductionGroup' if reduction_specs else 'ArrayGroup'
+        lines += [f'class {cls}({base}):',
+                  '    _specs = ' + pformat(specs, width=96).replace('\n', '\n    '), '']
+        if reduction_specs:
+            lines += ['    _reduction_specs = ' + pformat(reduction_specs, width=96).replace('\n', '\n    '), '']
+        lines += [*methods, *reduction_methods]
         groups.append((group, cls))
     return lines, groups, protected

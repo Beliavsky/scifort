@@ -4600,3 +4600,63 @@ All seven methods passed in each final checked and optimized run using GNU
 Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, NumPy 2.2.6
 and SciPy 1.15.3. All 917 generated artifacts passed the pipeline consistency
 check. No full FPM build/test or complete current DLL build was run.
+
+
+### Generated multidimensional reduction facades (2026-12-02)
+
+Both power-transform multidimensional methods are now generated from the
+[opt-in reduction policy](../../tools/cabi_generator/README.md#opt-in-multidimensional-reduction-facades).
+The public PowerTransforms class inherits them for compatibility. The new
+_reductions.py helper factors the existing NumPy shape/axis/packing logic;
+the shared _runtime.py, thirteen raw method specifications, native numerical
+sources, all C symbols, source closure and interface coverage remain unchanged.
+Only the opted-in generated group changes its base class and adds metadata
+and convenience methods. The two public convenience signatures are preserved.
+
+The generator fixture uses differently named weighted sums and compares every
+supported axis/all-elements reduction with NumPy sum, including keepdims,
+empty arrays, negative axes, packing, result shapes, scalar output objects,
+aliases, invalid options and overflow before allocation. Its native fixture
+is compiled with bounds checks and optimization. Policy tests reject unknown
+or colliding methods, wrong roles/types/dimensions, unsupported conversions,
+invalid ranks and result-capacity mismatches. Opt-out tests verify no helper
+artifact or raw specification/runtime change for an ordinary array group.
+
+Exact CMD verification commands (baseline names are checkout-specific):
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_power_transform_nd_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_power_transform_nd_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The existing seven power-transform checks also exercise the generated-method
+registration and rerun all seven prior transform interface methods, native
+reference/error regressions and C11/C++17 clients. The two matching baseline
+profiles run in separate processes. Checked Fortran flags are
+`-O0 -g -fcheck=all -fbacktrace`; optimized flags are `-O3`, with
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+The independent sum fixture uses the same checked/optimized levels with
+`-std=f2018 -Werror=implicit-interface -shared -fPIC`.
+C clients use `-std=c11`/`-std=c++17 -Wall -Wextra -Werror`.
+
+The generator is an isolated executable tool; its entire test suite and the
+opted-in group's native/Python integration cover this bounded change. No full
+FPM build/test or complete current library build is performed. The full
+numerical suite remains a final-state pre-merge/release check. Local logs are
+`build/reduction_all_generator_tests.log`,
+`build/reduction_metadata_checked_tests.log`,
+`build/reduction_metadata_optimized_tests.log` and
+`build/reduction_metadata_check.log` (not tracked).
+
+All 104 generator tests passed, including the new independent checked/optimized
+sum fixture and the existing compiled C/Python generator fixtures. The seven
+power-transform integration methods passed in each checked and optimized run,
+using GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3,
+NumPy 2.2.6 and SciPy 1.15.3. No numerical tolerance was changed.
+
+All 918 generated artifacts passed the final pipeline consistency check.

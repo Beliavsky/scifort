@@ -14,6 +14,7 @@ from scipy import stats
 import test_core_probability_special as core
 import test_power_transform_c_api as previous
 from scifort import Scifort, PowerTransforms
+from scifort._generated import Power_transform
 from scifort._runtime import ArrayResult, Library
 ROOT=core.ROOT
 
@@ -167,6 +168,9 @@ class PowerTransformNDTests(unittest.TestCase):
             getattr(old,name)()
 
     def test_scifort_facade_registration(self):
+        self.assertNotIn('boxcox_llf_nd', PowerTransforms.__dict__)
+        self.assertEqual(set(Power_transform._reduction_specs),
+                         {'boxcox_llf_nd', 'yeojohnson_llf_nd'})
         class Function:
             pass
         class FakeLibrary:

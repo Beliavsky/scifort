@@ -101,6 +101,10 @@ the bridge; they are not inferred from arbitrary prose by the generator.
 All 14 array declarations across five public/private bridge procedures have
 shape comments and dimension definitions.
 
+The NumPy facade is now generated from reviewed reduction-role metadata; the
+public `PowerTransforms` class remains for compatibility. See the
+[generator policy guide](../tools/cabi_generator/README.md#opt-in-multidimensional-reduction-facades).
+
 The index adapter adapts SciFort's existing MIT rank-reduction indexing to
 flat buffers. Existing kernels and native APIs remain unchanged; no external
 implementation or new dependency was imported. See

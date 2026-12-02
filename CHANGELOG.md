@@ -1,3 +1,14 @@
+## 2026-12-02 - Generated multidimensional reduction facades
+
+- Add opt-in Python reduction metadata validated against reviewed native array
+  roles, dimensions, scalar options and result capacities.
+- Generate NumPy axes, keepdims, output shaping and original-input alias checks
+  in a separate helper, preserving raw specifications and the shared runtime.
+- Apply the metadata to both power-transform likelihoods; retain the public
+  PowerTransforms class without duplicated handwritten shape handling.
+- Add independent renamed weighted-sum fixtures and malformed-policy tests;
+  native source, C symbols and assumed-shape contracts remain unchanged.
+
 ## 2026-12-02 - Multidimensional power-transform likelihood interfaces
 
 - Add two flat-buffer C calls for rank-1 through rank-15 Box-Cox/Yeo-Johnson

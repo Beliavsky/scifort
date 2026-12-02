@@ -6053,6 +6053,32 @@
         "power_yeojohnson_llf_reduce": {
           "k": 1
         }
+      },
+      "reductions": {
+        "power_boxcox_llf_reduce": {
+          "name": "boxcox_llf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "k",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "power_yeojohnson_llf_reduce": {
+          "name": "yeojohnson_llf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "k",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        }
       }
     }
   }

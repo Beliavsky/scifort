@@ -13396,3 +13396,15 @@ kernels. Native sources, constants, search rules and third-party notices are
 unchanged. No external implementation or dependency was imported. Independent
 references use installed public SciPy functions, with the exact zero-variance
 singleton endpoint checked mathematically and against native procedures.
+
+
+## 2026-12-02 - Generated NumPy reduction facades
+
+The reduction-role validator, method generator, runtime template and weighted
+sum fixture are original MIT SciFort code. The template factors the existing
+MIT PowerTransforms NumPy packing/axis/output handling into a generic helper;
+it does not introduce or adapt a numerical library implementation. The sum
+fixture is a direct weighted finite sum, checked against installed public NumPy
+sum. All native numerical and C adapter sources, coefficients, third-party
+notices and existing numerical provenance remain unchanged. No new dependency
+or external implementation was imported.

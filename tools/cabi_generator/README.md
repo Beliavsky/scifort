@@ -1260,8 +1260,72 @@ and [generated shape tables](../../docs/power_transform_bridge_shapes.md).
 
 The power_transform_nd policy adds two flat-buffer reduction symbols to the
 existing power_transform Python group. Checked shape products and integer axes
-keep descriptors out of C; the handwritten PowerTransforms facade supplies
+keep descriptors out of C; the PowerTransforms compatibility facade inherits generated support for
 NumPy axes, shaped outputs and original-input alias checks. Existing eleven
 methods and their generated specifications are preserved. No shared backend
 or runtime change is needed. See [contracts](../../docs/power_transform_nd_c_api.md)
 and [shape tables](../../docs/power_transform_nd_bridge_shapes.md).
+
+
+## Opt-in multidimensional reduction facades
+
+A Python array group may add a `reductions` object keyed by the native procedure
+name. Each entry describes reviewed flat-buffer roles, for example:
+
+```json
+"reductions": {
+  "power_boxcox_llf_reduce": {
+    "name": "boxcox_llf_nd",
+    "input": "flat",
+    "shape": "dims",
+    "output": "values",
+    "output_shape": "out_shape",
+    "output_rank": "rank_out",
+    "count": "k",
+    "axis": "axis",
+    "keepdims": "keepdims",
+    "max_rank": 15
+  }
+}
+```
+
+The selected raw procedure must already have a reviewed structured shape
+contract. Input/output values are required rank-one binary64 arrays. Input
+shape and output shape are required rank-one integer arrays of the same
+length; result rank is an integer scalar. Input count, rank-vector length and
+output count must be three distinct dimensions defined by their respective
+buffer lengths. The output-only count dimension needs an `output_dimensions`
+default of one. Axis and keepdims are required integer scalar inputs with raw
+defaults of zero. Output fields are exactly the values, shape and rank roles.
+Additional inputs may be ordinary required/defaulted scalar parameters.
+Other array-conversion policies, handles, optional arrays and state codecs
+cannot be combined with this prototype.
+
+Native semantics require axis zero for all elements, otherwise a one-based
+axis; keepdims is zero or one. Output count is exactly the retained product,
+or one for an all-elements scalar, and the output shape buffer has the input
+rank's length. The generator checks role types and dimension relationships;
+it does not prove the native product/indexing algorithm or infer these
+semantics from comments. Review them against native validation and tests.
+
+A generated method takes `data`, required scalar parameters, `axis=None`,
+`keepdims=False`, defaulted scalar parameters and keyword-only `out=None`.
+It uses NumPy zero-based/negative axes and returns shaped `ArrayResult`
+values, including zero-dimensional scalar arrays. Axis tuples are unsupported.
+`max_rank` must be an integer in [1,15]. Rank, extents and Python-integer
+products are checked before packing and output allocation. `out` is one
+aligned, writable, native float64 Fortran-contiguous ndarray of exact shape;
+its overlap is checked against the original input before any packing copy.
+
+Only opted-in groups inherit `ReductionGroup`. The generator emits the helper
+as `_reductions.py` from `python_reductions.py`; `_runtime.py` stays unchanged.
+Raw `_specs`, raw methods and C symbols are preserved. Public facade subclasses
+can remain for import compatibility without duplicating shape handling.
+The power-transform policy opts in both existing multidimensional likelihoods.
+The independent `test_reductions.py` fixture uses differently named weighted
+sum buffers and parameters, including checked/optimized compilation and NumPy
+sum references. Run the entire generator suite with:
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+```
