@@ -160,5 +160,6 @@
   "distribution_special.json",
   "integrals.json",
   "probability_plot.json",
-  "power_transform.json"
+  "power_transform.json",
+  "power_transform_nd.json"
 ]

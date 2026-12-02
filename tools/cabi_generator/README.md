@@ -1256,3 +1256,12 @@ use native scalar kernels on shape-(n,k) data, returning shape-(k) likelihoods;
 power grids share one shape-(n) sample across k candidate powers. There is no
 backend/runtime extension. See [contracts](../../docs/power_transform_c_api.md)
 and [generated shape tables](../../docs/power_transform_bridge_shapes.md).
+
+
+The power_transform_nd policy adds two flat-buffer reduction symbols to the
+existing power_transform Python group. Checked shape products and integer axes
+keep descriptors out of C; the handwritten PowerTransforms facade supplies
+NumPy axes, shaped outputs and original-input alias checks. Existing eleven
+methods and their generated specifications are preserved. No shared backend
+or runtime change is needed. See [contracts](../../docs/power_transform_nd_c_api.md)
+and [shape tables](../../docs/power_transform_nd_bridge_shapes.md).

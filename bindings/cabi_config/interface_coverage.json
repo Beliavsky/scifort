@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 1053,
+    "array_adapters": 1055,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 2303,
-    "python": 2225,
+    "exports": 2305,
+    "python": 2227,
     "scalar": 1172
   },
   "procedures": [
@@ -14889,6 +14889,18 @@
       "module": "scifort_power_transform_bridge",
       "procedure": "power_yeojohnson_normmax",
       "python": "power_transform.yeojohnson_normmax"
+    },
+    {
+      "array_adapter": "scifort_boxcox_llf_reduce_f64",
+      "module": "scifort_power_transform_nd_bridge",
+      "procedure": "power_boxcox_llf_reduce",
+      "python": "power_transform.boxcox_llf_reduce"
+    },
+    {
+      "array_adapter": "scifort_yeojohnson_llf_reduce_f64",
+      "module": "scifort_power_transform_nd_bridge",
+      "procedure": "power_yeojohnson_llf_reduce",
+      "python": "power_transform.yeojohnson_llf_reduce"
     },
     {
       "bulk": "scifort_powerlaw_cdf_vec_f64",

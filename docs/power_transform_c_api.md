@@ -1,9 +1,11 @@
 # Power-transform fitting and likelihood interfaces
 
-The generated `api.power_transform` group exposes eleven calls using caller-owned
+The `api.power_transform` group retains eleven vector/matrix calls using caller-owned
 arrays, integer options and integer status returns. They forward the existing
 native Box-Cox/Yeo-Johnson engine; its algorithms and public Fortran API remain
-unchanged. See the [C header](../include/scifort_generated_power_transform.h),
+unchanged. Two additional flat-buffer calls and a shaped NumPy facade expose
+[rank-1 through rank-15 reductions](power_transform_nd_c_api.md).
+See the [C header](../include/scifort_generated_power_transform.h),
 [generated bridge shape tables](power_transform_bridge_shapes.md) and
 [native shape review](power_transform_shapes.md).
 
@@ -36,9 +38,8 @@ A zero-row matrix gives k NaNs; a zero-column matrix gives an empty output.
 A power grid has k>=0 independent powers and matching shape-(k) results for
 one shared sample. These methods do not perform NumPy broadcasting. Vector
 likelihoods, column reductions and power grids agree with repeated native
-scalar-slice likelihoods. NaN omission is per sample/column. Higher-rank,
-arbitrary-axis, keepdims and all-elements reductions remain in the native
-Fortran API and are not exposed by this batch.
+scalar-slice likelihoods. NaN omission is per sample/column. Higher-rank, arbitrary-axis, keepdims and all-elements reductions are now
+exposed through the [multidimensional methods](power_transform_nd_c_api.md).
 
 All 24 bridge array declarations, including private validation helpers, have
 shape comments and dimension definitions. Eleven public procedures opt into
@@ -103,8 +104,8 @@ exactly two finite strictly increasing entries. The pair is an expansion seed,
 not a hard bound. Three-entry SciPy brackets and custom optimizer callbacks are
 not supported here. Brackets are validated even for an all-zero Yeo-Johnson
 sample, although that native special case returns before examining a bracket.
-Confidence intervals, SciPy's ymax option and general higher-rank reductions
-are outside this interface batch.
+Confidence intervals and SciPy's ymax option remain outside these interfaces.
+Multidimensional reductions support one axis or all elements, not axis tuples.
 
 ## Memory and examples
 

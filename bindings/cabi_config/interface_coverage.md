@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 2303 |
+| exports | 2305 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1053 |
+| array_adapters | 1055 |
 | elementwise | 1172 |
-| python | 2225 |
+| python | 2227 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1874,6 +1874,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_power_transform_bridge | power_yeojohnson_llf_columns |  |  | scifort_yeojohnson_llf_columns_f64 |  | power_transform.yeojohnson_llf_columns |
 | scifort_power_transform_bridge | power_yeojohnson_llf_grid |  |  | scifort_yeojohnson_llf_grid_f64 |  | power_transform.yeojohnson_llf_grid |
 | scifort_power_transform_bridge | power_yeojohnson_normmax |  |  | scifort_yeojohnson_normmax_f64 |  | power_transform.yeojohnson_normmax |
+| scifort_power_transform_nd_bridge | power_boxcox_llf_reduce |  |  | scifort_boxcox_llf_reduce_f64 |  | power_transform.boxcox_llf_reduce |
+| scifort_power_transform_nd_bridge | power_yeojohnson_llf_reduce |  |  | scifort_yeojohnson_llf_reduce_f64 |  | power_transform.yeojohnson_llf_reduce |
 | scifort_powerlaw_probability_bridge | powerlaw_cdf | scifort_powerlaw_cdf_f64 | scifort_powerlaw_cdf_vec_f64 |  | scifort_powerlaw_cdf_elementwise_f64 | powerlaw.cdf |
 | scifort_powerlaw_probability_bridge | powerlaw_isf | scifort_powerlaw_isf_f64 | scifort_powerlaw_isf_vec_f64 |  | scifort_powerlaw_isf_elementwise_f64 | powerlaw.isf |
 | scifort_powerlaw_probability_bridge | powerlaw_logcdf | scifort_powerlaw_logcdf_f64 | scifort_powerlaw_logcdf_vec_f64 |  | scifort_powerlaw_logcdf_elementwise_f64 | powerlaw.logcdf |

@@ -139,7 +139,9 @@ paired scalar/array `sici` and `shichi` results through `api.integrals`.
 are available through `api.plots` with integer status returns.
 
 [Box-Cox/Yeo-Johnson fitting, likelihood reductions and normality optimization](docs/power_transform_c_api.md)
-are available through `api.power_transform`.
+are available through `api.power_transform`, including
+[rank-1 through rank-15 likelihood reductions](docs/power_transform_nd_c_api.md)
+with Python axes, keepdims and all-elements options.
 
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete

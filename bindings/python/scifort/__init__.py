@@ -7,6 +7,7 @@ from .likelihood import Likelihoods
 from .discrete import configure_discrete
 from .exponnorm import Exponnorm
 from .sampling import Sampling
+from .power_transform import PowerTransforms
 from .random import RandomState
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
@@ -24,6 +25,7 @@ class Scifort(API):
         self.fit = BoundedFits(self)
         self.likelihood = Likelihoods(self)
         self.sampling = Sampling(self)
+        self.power_transform = PowerTransforms(self._library)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""
@@ -43,5 +45,5 @@ class Scifort(API):
 
 
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'Likelihoods',
-           'Sampling', 'ArrayResult', 'RandomState', 'GaussianKDE',
+           'Sampling', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

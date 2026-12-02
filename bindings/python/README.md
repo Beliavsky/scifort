@@ -4539,3 +4539,64 @@ Focused tests cover the new calls and their native transform dependencies;
 the full suite remains a final-state pre-merge/release check. Higher-rank,
 arbitrary-axis, keepdims and all-elements likelihood reductions remain native
 Fortran capabilities beyond this interface batch.
+
+
+### Multidimensional power-transform likelihoods (2026-12-02)
+
+The [multidimensional guide](../../docs/power_transform_nd_c_api.md) documents
+rank-1 through rank-15 Box-Cox/Yeo-Johnson reductions through two flat-buffer
+C symbols. The PowerTransforms facade adds boxcox_llf_nd and yeojohnson_llf_nd
+with NumPy axes, keepdims, all-elements reductions and shaped caller outputs.
+The eleven older generated methods and all four native source files remain
+unchanged. The new bridge documents all 14 array declarations across five
+procedures, including private helpers; two public structured contracts have
+[generated tables](../../docs/power_transform_nd_bridge_shapes.md).
+
+Seven focused test methods cover every rank and axis, both keepdims settings,
+all-elements reductions, empty reduced/retained extents, NaN policies, invalid
+ranks/options/counts, integer overflow and raw negative-extent canaries.
+Independent slicing uses installed public SciPy functions. The exact
+zero-variance singleton endpoint is checked separately: SciPy 1.15.3 can
+leave a finite Box-Cox log-variance residue where SciFort returns infinity.
+No numerical tolerance or native algorithm was changed. Native/C comparisons
+exercise both families over all ranks, axes and keepdims settings. C11/C++17
+clients exercise both new symbols, empty arrays and overflow rejection.
+
+Tests also cover packing, endianness, read-only/strided inputs, output identity,
+original-input alias detection and Python type/shape errors. All seven prior
+power-transform test methods are rerun, including all eleven old calls,
+independent objectives, native reference/error regressions and C/C++ clients.
+The actual Scifort constructor is checked with a symbol-registration stand-in;
+focused mode otherwise instantiates the changed facade against a compiled DLL.
+
+Exact CMD validation commands (baseline names are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_power_transform_nd_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_power_transform_nd_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The profiles use separate processes and matching completed native caches;
+without the baseline variable the test builds both complete current libraries.
+Checked flags are `-O0 -g -fcheck=all -fbacktrace`; optimized flags are `-O3`.
+Both use `-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+C/C++ clients use `-std=c11`/`-std=c++17` and `-Wall -Wextra -Werror`.
+The focused scope covers changed adapters, their native dependencies and
+Python registration; it does not build the complete current DLL or run the
+full FPM suite. A full final-state pre-merge/release run remains required.
+
+Static review preserves every earlier generated class/method and all eleven
+transform specifications. The source closure grows from 613 to 615 files,
+adding only the bridge and generated module; distribution families and other
+array groups are unchanged. Source ASCII, standard line lengths, Markdown
+links and diff whitespace are checked. Logs are retained locally under
+`build/power_transform_nd_*` and are not tracked.
+
+All seven methods passed in each final checked and optimized run using GNU
+Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, NumPy 2.2.6
+and SciPy 1.15.3. All 917 generated artifacts passed the pipeline consistency
+check. No full FPM build/test or complete current DLL build was run.

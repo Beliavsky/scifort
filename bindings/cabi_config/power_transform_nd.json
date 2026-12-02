@@ -1,0 +1,104 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/power_transform_nd_bridge.f90",
+  "module": "scifort_power_transform_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_power_transform_nd",
+  "header_guard": "SCIFORT_GENERATED_POWER_TRANSFORM_ND_H",
+  "functions": {},
+  "argument_docs": {
+    "n": "flat input length, nonnegative",
+    "r": "input rank, 1 through 15",
+    "k": "exact reduced-value count, nonnegative",
+    "flat": "input in Fortran element order",
+    "dims": "nonnegative original array extents",
+    "lmbda": "transform power",
+    "axis": "0 reduces all; otherwise one-based dimension",
+    "keepdims": "0 drops reduced dimensions; 1 retains singleton extents",
+    "nan_policy": "0 propagate; 1 omit; 2 reject NaNs",
+    "values": "reduced values in Fortran element order",
+    "out_shape": "leading rank_out extents followed by zeros",
+    "rank_out": "output rank; zero denotes one scalar result",
+    "status": "0 success; 1 invalid shape/capacity; 2 invalid option or NaNs"
+  },
+  "subroutines": {
+    "power_boxcox_llf_reduce": {
+      "symbol": "scifort_boxcox_llf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "n"
+        ],
+        "dims": [
+          "r"
+        ],
+        "values": [
+          "k"
+        ],
+        "out_shape": [
+          "r"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Reduce native boxcox likelihoods from checked flat data and shape vectors.",
+      "shape_contract": true
+    },
+    "power_yeojohnson_llf_reduce": {
+      "symbol": "scifort_yeojohnson_llf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "n"
+        ],
+        "dims": [
+          "r"
+        ],
+        "values": [
+          "k"
+        ],
+        "out_shape": [
+          "r"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Reduce native yeojohnson likelihoods from checked flat data and shape vectors.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/power_transform_nd_generated.f90",
+    "header": "include/scifort_generated_power_transform_nd.h",
+    "coverage": "bindings/cabi_config/power_transform_nd_coverage.json",
+    "shape_documentation": "docs/power_transform_nd_bridge_shapes.md"
+  }
+}

@@ -13382,3 +13382,17 @@ kernel without changing its algorithm. Native numerical procedures, constants,
 search rules and third-party notices are unchanged. Existing provenance remains
 applicable. Public installed SciPy APIs provide independent likelihood and
 objective references; no external implementation source was copied or adapted.
+
+
+## 2026-12-02 - Multidimensional power-transform C/Python reductions
+
+The flat-buffer bridge, policies, NumPy facade and interface tests are MIT
+SciFort code. Slice indexing in power_transform_nd_bridge.f90 adapts the
+column-major coordinate selection in SciFort's existing MIT
+reduce_llf_assumed_rank in src/stats/power_transform_engine.f90, adding
+overflow-checked products, explicit capacities and status returns. Numerical
+work forwards the existing scalar power-transform likelihood adapters and
+kernels. Native sources, constants, search rules and third-party notices are
+unchanged. No external implementation or dependency was imported. Independent
+references use installed public SciPy functions, with the exact zero-variance
+singleton endpoint checked mathematically and against native procedures.

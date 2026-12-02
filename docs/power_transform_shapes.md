@@ -91,3 +91,10 @@ vector/matrix fitting, optimization and likelihood calls with status returns.
 Its [generated shape tables](power_transform_bridge_shapes.md) cover public
 contracts; all 24 bridge array declarations, including private helpers, are
 documented. The native files and their higher-rank APIs remain unchanged.
+
+
+The [multidimensional likelihood bridge](power_transform_nd_c_api.md) additionally
+exposes ranks 1 through 15 through checked flat buffers, with one-axis, keepdims
+and all-elements reductions. Its [generated tables](power_transform_nd_bridge_shapes.md)
+check two public contracts; all 14 public/private array declarations are
+documented. Native rank/engine procedures are unchanged.

@@ -1,3 +1,14 @@
+## 2026-12-02 - Multidimensional power-transform likelihood interfaces
+
+- Add two flat-buffer C calls for rank-1 through rank-15 Box-Cox/Yeo-Johnson
+  reductions over one axis or all elements, with keepdims and NaN policies.
+- Validate extent products, exact output counts and integer overflow before
+  stride construction, including zero extents and empty retained dimensions.
+- Add NumPy axis/shape handling and caller outputs through PowerTransforms,
+  preserving the eleven existing generated methods and all native kernels.
+- Document 14 public/private array declarations and two structured contracts;
+  cover every rank/axis, endpoints, buffers, native equality and C/C++ clients.
+
 ## 2026-12-02 - Power-transform fitting and likelihood interfaces
 
 - Add eleven C/Python calls for Box-Cox/Yeo-Johnson fits, likelihoods, column

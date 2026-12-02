@@ -1,0 +1,149 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "flat",
+        "dims",
+        "lmbda",
+        "axis",
+        "keepdims",
+        "nan_policy",
+        "values",
+        "out_shape",
+        "rank_out",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "r",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_boxcox_llf_reduce",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "values",
+            "axis": null
+          },
+          "n": {
+            "argument": "flat",
+            "axis": null
+          },
+          "r": {
+            "argument": "dims",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "r"
+        ],
+        "flat": [
+          "n"
+        ],
+        "out_shape": [
+          "r"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_llf_reduce_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "flat",
+        "dims",
+        "lmbda",
+        "axis",
+        "keepdims",
+        "nan_policy",
+        "values",
+        "out_shape",
+        "rank_out",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "r",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_yeojohnson_llf_reduce",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "values",
+            "axis": null
+          },
+          "n": {
+            "argument": "flat",
+            "axis": null
+          },
+          "r": {
+            "argument": "dims",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "r"
+        ],
+        "flat": [
+          "n"
+        ],
+        "out_shape": [
+          "r"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yeojohnson_llf_reduce_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/power_transform_nd_bridge.f90",
+  "source_sha256": "69608bb588c01afe71979fe39350187c216601379c90936b388341598d92b556"
+}

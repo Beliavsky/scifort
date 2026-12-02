@@ -6009,7 +6009,8 @@
     },
     "power_transform": {
       "manifests": [
-        "bindings/cabi_config/power_transform.json"
+        "bindings/cabi_config/power_transform.json",
+        "bindings/cabi_config/power_transform_nd.json"
       ],
       "prefix": "power_",
       "defaults": {
@@ -6033,6 +6034,24 @@
         },
         "power_boxcox_normmax": {
           "method": 0
+        },
+        "power_boxcox_llf_reduce": {
+          "axis": 0,
+          "keepdims": 0,
+          "nan_policy": 0
+        },
+        "power_yeojohnson_llf_reduce": {
+          "axis": 0,
+          "keepdims": 0,
+          "nan_policy": 0
+        }
+      },
+      "output_dimensions": {
+        "power_boxcox_llf_reduce": {
+          "k": 1
+        },
+        "power_yeojohnson_llf_reduce": {
+          "k": 1
         }
       }
     }
