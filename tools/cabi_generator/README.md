@@ -1238,3 +1238,13 @@ extension is needed. See [contracts](../../docs/zeta_integral_special.md).
 The paired integral bridge opts into the existing structured shape prototype.
 Its `n=size(x)>=0` annotations and matching output shapes are checked against
 `integrals.json`; scalar paired policies use empty dimension contracts.
+
+
+The probability_plot policy exposes five named plotting adapters through the
+existing structured array backend. Python api.plots uses output-dimension
+defaults for grid capacity and returns n_used for the meaningful prefix,
+including zero for empty normality plots. Stable integer IDs select native
+names; the bridge validates parameter counts, brackets and native terminating
+input paths. No string/callback/backend extension is introduced. See
+[contracts](../../docs/probability_plot_c_api.md) and the
+[generated shape tables](../../docs/probability_plot_bridge_shapes.md).

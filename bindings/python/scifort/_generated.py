@@ -51527,6 +51527,152 @@ class Ortho_group(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rvs_array', {'state': state, 'n': n, 'n_samples': n_samples}, out)
 
+class Plots(ArrayGroup):
+    _specs = {'boxcox_normplot': {'arguments': ['x',
+                                       'lower',
+                                       'upper',
+                                       'grid',
+                                       'correlations',
+                                       'n_used',
+                                       'status'],
+                         'definitions': {'g': {'argument': 'grid', 'axis': None},
+                                         'n': {'argument': 'x', 'axis': None}},
+                         'dimensions': ['n', 'g'],
+                         'inputs': ['x', 'lower', 'upper'],
+                         'logical_inputs': {},
+                         'metadata': {'correlations': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                      'grid': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'lower': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'n_used': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                      'upper': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                         'minimums': {'g': 0, 'n': 0},
+                         'output_dimensions': {'g': 80},
+                         'outputs': ['grid', 'correlations', 'n_used'],
+                         'shapes': {'correlations': ['g'], 'grid': ['g'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_boxcox_normplot_f64'},
+     'ppcc_max': {'arguments': ['x', 'bracket', 'distribution', 'shape', 'status'],
+                  'definitions': {'b': {'argument': 'bracket', 'axis': None},
+                                  'n': {'argument': 'x', 'axis': None}},
+                  'dimensions': ['n', 'b'],
+                  'inputs': ['x', 'bracket', 'distribution'],
+                  'logical_inputs': {},
+                  'metadata': {'bracket': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'distribution': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'shape': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'b': 0, 'n': 0},
+                  'outputs': ['shape'],
+                  'shapes': {'bracket': ['b'], 'x': ['n']},
+                  'status': 'status',
+                  'symbol': 'scifort_ppcc_max_f64'},
+     'ppcc_plot': {'arguments': ['x',
+                                 'lower',
+                                 'upper',
+                                 'distribution',
+                                 'grid',
+                                 'correlations',
+                                 'n_used',
+                                 'status'],
+                   'definitions': {'g': {'argument': 'grid', 'axis': None},
+                                   'n': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['n', 'g'],
+                   'inputs': ['x', 'lower', 'upper', 'distribution'],
+                   'logical_inputs': {},
+                   'metadata': {'correlations': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'distribution': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'grid': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'lower': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'n_used': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                'upper': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'g': 0, 'n': 0},
+                   'output_dimensions': {'g': 80},
+                   'outputs': ['grid', 'correlations', 'n_used'],
+                   'shapes': {'correlations': ['g'], 'grid': ['g'], 'x': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_ppcc_plot_f64'},
+     'probplot': {'arguments': ['x',
+                                'params',
+                                'distribution',
+                                'fit',
+                                'quantiles',
+                                'ordered',
+                                'slope',
+                                'intercept',
+                                'r',
+                                'status'],
+                  'definitions': {'n': {'argument': 'x', 'axis': None},
+                                  'p': {'argument': 'params', 'axis': None}},
+                  'dimensions': ['n', 'p'],
+                  'inputs': ['x', 'params', 'distribution', 'fit'],
+                  'logical_inputs': {},
+                  'metadata': {'distribution': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'fit': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'intercept': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'ordered': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'params': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'quantiles': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'r': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'slope': {'category': 'real', 'intent': 'out', 'rank': 0},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'n': 0, 'p': 0},
+                  'outputs': ['quantiles', 'ordered', 'slope', 'intercept', 'r'],
+                  'shapes': {'ordered': ['n'], 'params': ['p'], 'quantiles': ['n'], 'x': ['n']},
+                  'status': 'status',
+                  'symbol': 'scifort_probplot_f64'},
+     'yeojohnson_normplot': {'arguments': ['x',
+                                           'lower',
+                                           'upper',
+                                           'grid',
+                                           'correlations',
+                                           'n_used',
+                                           'status'],
+                             'definitions': {'g': {'argument': 'grid', 'axis': None},
+                                             'n': {'argument': 'x', 'axis': None}},
+                             'dimensions': ['n', 'g'],
+                             'inputs': ['x', 'lower', 'upper'],
+                             'logical_inputs': {},
+                             'metadata': {'correlations': {'category': 'real',
+                                                           'intent': 'out',
+                                                           'rank': 1},
+                                          'grid': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                          'lower': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                          'n_used': {'category': 'integer',
+                                                     'intent': 'out',
+                                                     'rank': 0},
+                                          'upper': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'g': 0, 'n': 0},
+                             'output_dimensions': {'g': 80},
+                             'outputs': ['grid', 'correlations', 'n_used'],
+                             'shapes': {'correlations': ['g'], 'grid': ['g'], 'x': ['n']},
+                             'status': 'status',
+                             'symbol': 'scifort_yeojohnson_normplot_f64'}}
+
+    def boxcox_normplot(self, x, lower, upper, *, g=80, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('boxcox_normplot', {'x': x, 'lower': lower, 'upper': upper, 'g': g}, out)
+
+    def ppcc_max(self, x, bracket, distribution=6, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ppcc_max', {'x': x, 'bracket': bracket, 'distribution': distribution}, out)
+
+    def ppcc_plot(self, x, lower, upper, distribution=6, *, g=80, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ppcc_plot', {'x': x, 'lower': lower, 'upper': upper, 'distribution': distribution, 'g': g}, out)
+
+    def probplot(self, x, params, distribution=1, fit=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('probplot', {'x': x, 'params': params, 'distribution': distribution, 'fit': fit}, out)
+
+    def yeojohnson_normplot(self, x, lower, upper, *, g=80, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yeojohnson_normplot', {'x': x, 'lower': lower, 'upper': upper, 'g': g}, out)
+
 class Poisson_binom(ArrayGroup):
     _specs = {'cdf': {'arguments': ['k', 'p', 'loc', 'value', 'status'],
              'definitions': {'n': {'argument': 'p', 'axis': None}},
@@ -56166,6 +56312,7 @@ class API(Library):
         self.multivariate_t = Multivariate_t(self._library)
         self.normal_inverse_gamma = Normal_inverse_gamma(self._library)
         self.ortho_group = Ortho_group(self._library)
+        self.plots = Plots(self._library)
         self.poisson_binom = Poisson_binom(self._library)
         self.random_correlation = Random_correlation(self._library)
         self.random_table = Random_table(self._library)

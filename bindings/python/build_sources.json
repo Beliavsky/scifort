@@ -18,6 +18,7 @@
     "multivariate_t",
     "normal_inverse_gamma",
     "ortho_group",
+    "plots",
     "poisson_binom",
     "random_correlation",
     "random_table",
@@ -1234,6 +1235,10 @@
       "src/c_api/powernorm_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/probability_plot_generated.f90": [
+      "src/c_api/probability_plot_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/randint_generated.f90": [
       "src/c_api/randint_probability_bridge.f90",
       "src/kinds.f90"
@@ -1650,6 +1655,11 @@
     "src/c_api/powernorm_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/powernorm.f90"
+    ],
+    "src/c_api/probability_plot_bridge.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/probability_plot.f90"
     ],
     "src/c_api/randint_probability_bridge.f90": [
       "src/kinds.f90",
@@ -2816,6 +2826,26 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/stats/power_transform.f90": [
+      "src/stats/power_transform_1_8.f90",
+      "src/stats/power_transform_9_15.f90",
+      "src/stats/power_transform_engine.f90"
+    ],
+    "src/stats/power_transform_1_8.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/power_transform_engine.f90"
+    ],
+    "src/stats/power_transform_9_15.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/power_transform_engine.f90"
+    ],
+    "src/stats/power_transform_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/normal.f90"
+    ],
     "src/stats/powerlaw.f90": [
       "src/kinds.f90",
       "src/math.f90"
@@ -2829,6 +2859,21 @@
       "src/kinds.f90",
       "src/math.f90",
       "src/stats/normal.f90"
+    ],
+    "src/stats/probability_plot.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/stats/cauchy.f90",
+      "src/stats/exponential.f90",
+      "src/stats/gamma.f90",
+      "src/stats/laplace.f90",
+      "src/stats/loggamma.f90",
+      "src/stats/logistic.f90",
+      "src/stats/normal.f90",
+      "src/stats/power_transform.f90",
+      "src/stats/student_t.f90",
+      "src/stats/tukeylambda.f90",
+      "src/stats/weibull.f90"
     ],
     "src/stats/randint.f90": [
       "src/kinds.f90",
@@ -3446,6 +3491,7 @@
     "scifort_c_api_generated_powerlaw": "src/c_api/generated/powerlaw_generated.f90",
     "scifort_c_api_generated_powerlognorm": "src/c_api/generated/powerlognorm_generated.f90",
     "scifort_c_api_generated_powernorm": "src/c_api/generated/powernorm_generated.f90",
+    "scifort_c_api_generated_probability_plot": "src/c_api/generated/probability_plot_generated.f90",
     "scifort_c_api_generated_randint": "src/c_api/generated/randint_generated.f90",
     "scifort_c_api_generated_random_correlation": "src/c_api/generated/random_correlation_generated.f90",
     "scifort_c_api_generated_random_table": "src/c_api/generated/random_table_generated.f90",
@@ -3687,12 +3733,18 @@
     "scifort_poisson": "src/stats/poisson.f90",
     "scifort_poisson_binom": "src/stats/poisson_binom.f90",
     "scifort_poisson_probability_bridge": "src/c_api/poisson_probability_bridge.f90",
+    "scifort_power_transform": "src/stats/power_transform.f90",
+    "scifort_power_transform_1_8": "src/stats/power_transform_1_8.f90",
+    "scifort_power_transform_9_15": "src/stats/power_transform_9_15.f90",
+    "scifort_power_transform_engine": "src/stats/power_transform_engine.f90",
     "scifort_powerlaw": "src/stats/powerlaw.f90",
     "scifort_powerlaw_probability_bridge": "src/c_api/powerlaw_probability_bridge.f90",
     "scifort_powerlognorm": "src/stats/powerlognorm.f90",
     "scifort_powerlognorm_probability_bridge": "src/c_api/powerlognorm_probability_bridge.f90",
     "scifort_powernorm": "src/stats/powernorm.f90",
     "scifort_powernorm_probability_bridge": "src/c_api/powernorm_probability_bridge.f90",
+    "scifort_probability_plot": "src/stats/probability_plot.f90",
+    "scifort_probability_plot_bridge": "src/c_api/probability_plot_bridge.f90",
     "scifort_randint": "src/stats/randint.f90",
     "scifort_randint_probability_bridge": "src/c_api/randint_probability_bridge.f90",
     "scifort_random": "src/random.f90",
@@ -4059,6 +4111,7 @@
     "src/c_api/generated/powerlaw_generated.f90": "664ab55bf7e21adbfbd9f60d0d39d58e5a8a7ce7514dfec6c3571308625129e5",
     "src/c_api/generated/powerlognorm_generated.f90": "5d9b4c34eaaed9f42b312b2dfe8a4febd7c8a031225caca6b0dc8fbd46ea6a53",
     "src/c_api/generated/powernorm_generated.f90": "96de04167e35693d6febb7ff7c878a9cd4b4dfa83471869593a86bcbcba1218b",
+    "src/c_api/generated/probability_plot_generated.f90": "dba184d866466c23382049426b499c66547bdd2ed6c42beaab7d5d038135f255",
     "src/c_api/generated/randint_generated.f90": "8f6898dcabd883bfd1531e6b5c1961c7735997265d3af35059c3e405c8d2ae71",
     "src/c_api/generated/random_correlation_generated.f90": "3d10bd133c36b38889e12d86a043425b93b2afc36a2968ffe9e968ca67333cc0",
     "src/c_api/generated/random_table_generated.f90": "3ab77e13925e16ac12a9893e6859112e6945b404c34ce7ebe3c2fcfdfd0851cf",
@@ -4159,6 +4212,7 @@
     "src/c_api/powerlaw_probability_bridge.f90": "a77fd26c249a0a3afd77b243454a9660baad95642e4e6f81965c7ad48a744bd0",
     "src/c_api/powerlognorm_probability_bridge.f90": "77832c89f5f0d9a5b773795fc509eb478c17f96213e0c842f6bd4e4953f60829",
     "src/c_api/powernorm_probability_bridge.f90": "052975ecb1834c413a1b857599b1870091684bc18c77bd9ba1838f9d137eb15f",
+    "src/c_api/probability_plot_bridge.f90": "422f1c915aa3243af5e4061dbc5d91b9ec2e2ce5915dbe9ebed6ef301423c2c2",
     "src/c_api/randint_probability_bridge.f90": "23ad0ee4128851ab5b99ed6982df55c21845934c69f54f4b9719637845880b39",
     "src/c_api/rayleigh_probability_bridge.f90": "c6edd121402a367e6a0173a944f2094d33cb0fc7ca76890042910998bbe29972",
     "src/c_api/rdist_probability_bridge.f90": "155d8327a5c69bc76133f9d3cb158fa8c2f4e48d140f24174316fcbf678b8c0a",
@@ -4333,9 +4387,14 @@
     "src/stats/planck.f90": "57f39f28cf24ffeada428c4678fb971b9467a9bacada0b62c76d56a877fac2d6",
     "src/stats/poisson.f90": "842e98e5ae9a17506a118a22e88a71f09f482bcf853fa9afad31828f7eb84150",
     "src/stats/poisson_binom.f90": "0872d1301897add8d98c8cfcb6cf64f4a77b7c92ed84b80b526e6f5fb7a50863",
+    "src/stats/power_transform.f90": "fff2b2a46087402e2a82f7227c729388e86f6787a12e9d2c60b039096014f3eb",
+    "src/stats/power_transform_1_8.f90": "5b30af6c716e4bee634f8d51c066da8fb5bc4852ddc280f195e0a6d260fcd291",
+    "src/stats/power_transform_9_15.f90": "1e459ba3def37d6ac2f38e88fcc83cefe76d5c96359441d859ce2be4375e6a2c",
+    "src/stats/power_transform_engine.f90": "6a4e897172d97d50afdcdc988c0a3495171666f25199828fc427e8cd95461161",
     "src/stats/powerlaw.f90": "da6f409a73e4568c83ff82a800e5a7e32b3462d40ae16ffb791e770b933e25ec",
     "src/stats/powerlognorm.f90": "b10c078562bcaa4cee0d4f5054a092fd34cf1f696fb6ba32e694dfb0294dd333",
     "src/stats/powernorm.f90": "8b050f81cafaa40a0046335a34fa35abe57e5221d6f2cac618c82c810c84118c",
+    "src/stats/probability_plot.f90": "585c1f2827850420f88add032f9ecd4c62cb12b14cbab9afa4c2f85f818e7ee4",
     "src/stats/randint.f90": "dd19b8eb3c22b74e024c73ffac5ce09064b05ea98d5493ad2ba13088f009ce42",
     "src/stats/random_correlation.f90": "8dc57eaaa5584c90b30dbf40f27fa3ae6c3dd6af393c80e11b730497820e59cd",
     "src/stats/random_matrix_helpers.f90": "2bf750dff51616605c1b1a616acd5615dce868e9ab75c636040ab9a6b40cc289",
@@ -4934,6 +4993,13 @@
     "src/c_api/generated/powerlaw_generated.f90",
     "src/c_api/generated/powerlognorm_generated.f90",
     "src/c_api/generated/powernorm_generated.f90",
+    "src/stats/power_transform_engine.f90",
+    "src/stats/power_transform_1_8.f90",
+    "src/stats/power_transform_9_15.f90",
+    "src/stats/power_transform.f90",
+    "src/stats/probability_plot.f90",
+    "src/c_api/probability_plot_bridge.f90",
+    "src/c_api/generated/probability_plot_generated.f90",
     "src/c_api/generated/randint_generated.f90",
     "src/stats/random_correlation.f90",
     "src/c_api/generated/random_correlation_generated.f90",

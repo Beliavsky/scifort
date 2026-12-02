@@ -5977,6 +5977,35 @@
       ],
       "prefix": "integrals_",
       "defaults": {}
+    },
+    "plots": {
+      "manifests": [
+        "bindings/cabi_config/probability_plot.json"
+      ],
+      "prefix": "plot_",
+      "defaults": {
+        "plot_probplot": {
+          "distribution": 1,
+          "fit": 1
+        },
+        "plot_ppcc_max": {
+          "distribution": 6
+        },
+        "plot_ppcc_plot": {
+          "distribution": 6
+        }
+      },
+      "output_dimensions": {
+        "plot_ppcc_plot": {
+          "g": 80
+        },
+        "plot_boxcox_normplot": {
+          "g": 80
+        },
+        "plot_yeojohnson_normplot": {
+          "g": 80
+        }
+      }
     }
   }
 }

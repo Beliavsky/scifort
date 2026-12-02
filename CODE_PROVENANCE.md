@@ -13360,3 +13360,14 @@ uses 2^-1000 and the positive Dirichlet-series remainder bound
 sum(n^-1000,n>=3)<=3^-1000*(1+3/999). This remainder is below 1e-175 relative
 to the leading term; SciPy returns zero for this representable tail. No
 numerical tolerance was relaxed and no implementation source was copied.
+
+
+## 2026-12-02 - Named probability-plot C/Python adapters
+
+The five public adapters, shared buffer/ID helpers, policies and interface tests
+are original MIT SciFort code. They call the existing probability_plot.f90
+algorithms after checking all relevant named-input termination paths. No native
+procedure body, numerical coefficient, search algorithm or third-party notice
+was changed. Existing native provenance remains applicable. Reference tests use
+public installed SciPy APIs; no reference implementation was imported or
+adapted. Native custom callbacks are retained and not exposed through this ABI.

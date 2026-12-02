@@ -158,5 +158,6 @@
   "levy_stable.json",
   "studentized_range.json",
   "distribution_special.json",
-  "integrals.json"
+  "integrals.json",
+  "probability_plot.json"
 ]

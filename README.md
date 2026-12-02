@@ -135,6 +135,9 @@ These cover distribution CDFs and inverses for variates, shapes and noncentralit
 The [zeta and exponential-integral guide](docs/zeta_integral_special.md) also covers
 paired scalar/array `sici` and `shichi` results through `api.integrals`.
 
+[Named probability plots, PPCC searches/grids and normality plots](docs/probability_plot_c_api.md)
+are available through `api.plots` with integer status returns.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

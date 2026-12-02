@@ -1,3 +1,15 @@
+## 2026-12-02 - Named probability-plot interfaces
+
+- Add five C/Python interfaces for probability plots, PPCC grids/searches and
+  Box-Cox/Yeo-Johnson normality plots, using the existing generation backends.
+- Validate native input-termination paths; document stable distribution IDs,
+  integer fit flags, parameter/bracket counts and the safe PPCC search subset.
+- Return caller-owned grid buffers with n_used to preserve empty native results.
+- Document every bridge array constraint, with checked public shape contracts;
+  retain original native APIs, numerical implementations and callback support.
+- Add all-family references, native/C equality, native behavior regressions,
+  invalid-input/status tests, memory checks and C11/C++17 clients.
+
 ## 2026-12-02 - Zeta and exponential-integral interfaces
 
 - Add eight required-argument special methods (140 methods, 420 C symbols total),

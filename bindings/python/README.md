@@ -4410,3 +4410,68 @@ All 905 generated artifacts passed the pipeline consistency check. Logs are
 
 No full FPM build or numerical suite was run for this bounded interface and
 comment-only batch. The full suite remains a final-state pre-merge/release check.
+
+
+### Named probability plots (2026-12-02)
+
+The [five plotting adapters](../../docs/probability_plot_c_api.md) expose
+probability plots, PPCC search/grids and Box-Cox/Yeo-Johnson normality plots
+through api.plots. Public/native callback APIs and numerical implementations
+are unchanged. Stable distribution IDs and integer fit flags avoid C strings
+and callbacks; validation prevents the existing named-input termination paths.
+Grid output capacity and n_used preserve empty native normality-plot results.
+The bridge documents all 18 array dummies, including the private helper;
+five public procedures use checked structured shape contracts and
+[generated tables](../../docs/probability_plot_bridge_shapes.md).
+
+All six focused test methods passed in checked and optimized GNU Fortran/GCC/
+G++ 17.0.0 20260510 (experimental) builds with Python 3.13.3, NumPy 2.2.6 and
+SciPy 1.15.3. Independent references cover all ten named probability plots,
+all five one-shape PPCC grids and both normality grids. PPCC maximum tests
+compare objective quality because the native and SciPy optimizers differ.
+Native/C values agree exactly for all five interfaces. The existing native
+probability-plot and child-process error tests also passed in both profiles;
+temporary test copies import their actual probability-plot module instead of
+the broad scifort_stats facade. No tracked native test was altered.
+
+C11/C++17 clients exercised all five symbols, extent/option rejection and
+empty calls using valid dummy array storage, matching generated-header rules.
+Additional tests cover native output-length rejection, parameter counts,
+IDs/flags, bracket forms, bounds, nonpositive Box-Cox data, the finite/nonconstant
+PPCC search subset, empty/singleton/nonfinite data, numerical NaNs, g=0,
+capacity prefixes, layouts, output aliases and caller-buffer identity.
+A documentation correction aligns the earlier paired-integral guide with the
+same existing non-NULL-empty-array header contract; no existing ABI changed.
+
+Focused Windows builds compiled missing native/interface modules in official
+dependency order against matching completed native-library caches, using
+separate processes for the two profiles. Checked flags were
+`-O0 -g -fcheck=all -fbacktrace`; optimized flags were `-O3`. Both also used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+Clients used `-std=c11` or `-std=c++17` with `-Wall -Wextra -Werror`.
+
+Exact CMD validation commands (baseline cache names are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_probability_plot_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_probability_plot_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+With the baseline variable unset, the same test command builds both complete
+current libraries. Reuse caches only when native executable code is known to
+match. Focused mode instantiates the changed generated group; it does not build
+the complete current DLL. The closure increased from 604 to 611 sources:
+five existing probability-plot/power-transform files plus the two new bridge/
+generated files. Static review preserves every existing generated Python class,
+method specification and API registration, and verifies unchanged native
+sources, shape comments, ASCII, line lengths and local links. Logs are
+`build/probability_plot_*_tests.log` (not tracked). All 909 generated artifacts
+passed the pipeline consistency check; its log is `build/probability_plot_check.log`.
+
+No full FPM build or numerical suite was run for this bounded interface change.
+The relevant native probability-plot and transform paths are covered by the
+focused tests; the full suite remains a final-state pre-merge/release check.

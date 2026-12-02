@@ -1,0 +1,182 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/probability_plot_bridge.f90",
+  "module": "scifort_probability_plot_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_probability_plot",
+  "header_guard": "SCIFORT_GENERATED_PROBABILITY_PLOT_H",
+  "functions": {},
+  "argument_docs": {
+    "n": "sample length, nonnegative",
+    "p": "parameter-vector length, nonnegative",
+    "b": "bracket length: 0, 2 or 3",
+    "g": "output grid capacity, nonnegative",
+    "x": "sample observations; see method contract",
+    "distribution": "stable named-distribution ID; see API table",
+    "params": "shape followed by optional loc and scale",
+    "fit": "0 disables fitting; 1 enables fitting",
+    "quantiles": "theoretical quantiles",
+    "ordered": "sorted observations",
+    "slope": "least-squares slope, possibly NaN",
+    "intercept": "least-squares intercept, possibly NaN",
+    "r": "Pearson correlation; zero for empty probplot",
+    "bracket": "empty default or finite increasing bracket",
+    "shape": "native PPCC maximizing shape",
+    "lower": "finite lower grid bound when evaluated",
+    "upper": "finite upper grid bound, greater than lower when evaluated",
+    "grid": "grid buffer; only first n_used entries meaningful",
+    "correlations": "correlation buffer; only first n_used entries meaningful",
+    "n_used": "initialized prefix length on success",
+    "status": "0 success; 1 invalid extent; 2 invalid options/data"
+  },
+  "subroutines": {
+    "plot_probplot": {
+      "symbol": "scifort_probplot_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "params": [
+          "p"
+        ],
+        "quantiles": [
+          "n"
+        ],
+        "ordered": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native probplot with validated inputs and caller-owned buffers.",
+      "shape_contract": true
+    },
+    "plot_ppcc_max": {
+      "symbol": "scifort_ppcc_max_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "b",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "bracket": [
+          "b"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native ppcc_max with validated inputs and caller-owned buffers.",
+      "shape_contract": true
+    },
+    "plot_ppcc_plot": {
+      "symbol": "scifort_ppcc_plot_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "g",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "grid": [
+          "g"
+        ],
+        "correlations": [
+          "g"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native ppcc_plot with validated inputs and caller-owned buffers.",
+      "shape_contract": true
+    },
+    "plot_boxcox_normplot": {
+      "symbol": "scifort_boxcox_normplot_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "g",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "grid": [
+          "g"
+        ],
+        "correlations": [
+          "g"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native boxcox_normplot with validated inputs and caller-owned buffers.",
+      "shape_contract": true
+    },
+    "plot_yeojohnson_normplot": {
+      "symbol": "scifort_yeojohnson_normplot_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "g",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "grid": [
+          "g"
+        ],
+        "correlations": [
+          "g"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native yeojohnson_normplot with validated inputs and caller-owned buffers.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/probability_plot_generated.f90",
+    "header": "include/scifort_generated_probability_plot.h",
+    "coverage": "bindings/cabi_config/probability_plot_coverage.json",
+    "shape_documentation": "docs/probability_plot_bridge_shapes.md"
+  }
+}

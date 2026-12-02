@@ -1,0 +1,320 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "lower",
+        "upper",
+        "grid",
+        "correlations",
+        "n_used",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "g"
+      ],
+      "dimensions": {
+        "g": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "plot_boxcox_normplot",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "n_used is zero and all capacity entries are NaN",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "g": {
+            "argument": "grid",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "g": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "correlations": [
+          "g"
+        ],
+        "grid": [
+          "g"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_normplot_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "bracket",
+        "distribution",
+        "shape",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "b"
+      ],
+      "dimensions": {
+        "b": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "plot_ppcc_max",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "b": {
+            "argument": "bracket",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "b": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bracket": [
+          "b"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ppcc_max_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lower",
+        "upper",
+        "distribution",
+        "grid",
+        "correlations",
+        "n_used",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "g"
+      ],
+      "dimensions": {
+        "g": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "plot_ppcc_plot",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "correlations are zero at all g requested shape values",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "g": {
+            "argument": "grid",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "g": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "correlations": [
+          "g"
+        ],
+        "grid": [
+          "g"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ppcc_plot_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "params",
+        "distribution",
+        "fit",
+        "quantiles",
+        "ordered",
+        "slope",
+        "intercept",
+        "r",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "p"
+      ],
+      "dimensions": {
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "plot_probplot",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty, slope/intercept NaN and r zero",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "n": {
+            "argument": "x",
+            "axis": null
+          },
+          "p": {
+            "argument": "params",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ordered": [
+          "n"
+        ],
+        "params": [
+          "p"
+        ],
+        "quantiles": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_probplot_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lower",
+        "upper",
+        "grid",
+        "correlations",
+        "n_used",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "g"
+      ],
+      "dimensions": {
+        "g": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "plot_yeojohnson_normplot",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "n_used is zero and all capacity entries are NaN",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "g": {
+            "argument": "grid",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "g": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "correlations": [
+          "g"
+        ],
+        "grid": [
+          "g"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yeojohnson_normplot_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/probability_plot_bridge.f90",
+  "source_sha256": "422f1c915aa3243af5e4061dbc5d91b9ec2e2ce5915dbe9ebed6ef301423c2c2"
+}

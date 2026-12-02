@@ -57,9 +57,11 @@ contract rather than acquiring invented size restrictions.
 Empty `ppcc_max` samples, invalid brackets/grids, wrong named parameter counts,
 unsupported named families and nonpositive Box-Cox normality-plot inputs can
 execute the existing `error stop` paths. Those paths were documented, not
-changed or newly exposed to C/Python. A future plotting ABI needs a reviewed
-nonterminating error contract plus callback and caller-owned-buffer adapters.
-This batch's [25 error/Bessel interfaces](bessel_probability_special.md) call
+changed. The [named-distribution C/Python bridge](probability_plot_c_api.md)
+now validates
+these input paths and returns status with caller-owned buffers. Native callback
+adapters remain deferred.
+The earlier [25 error/Bessel interfaces](bessel_probability_special.md) call
 scalar special-function kernels instead.
 
 ## Verification and remaining review

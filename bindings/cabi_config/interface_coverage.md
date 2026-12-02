@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 2287 |
+| exports | 2292 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1037 |
+| array_adapters | 1042 |
 | elementwise | 1172 |
-| python | 2209 |
+| python | 2214 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1887,6 +1887,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_powernorm_probability_bridge | powernorm_pdf | scifort_powernorm_pdf_f64 | scifort_powernorm_pdf_vec_f64 |  | scifort_powernorm_pdf_elementwise_f64 | powernorm.pdf |
 | scifort_powernorm_probability_bridge | powernorm_ppf | scifort_powernorm_ppf_f64 | scifort_powernorm_ppf_vec_f64 |  | scifort_powernorm_ppf_elementwise_f64 | powernorm.ppf |
 | scifort_powernorm_probability_bridge | powernorm_sf | scifort_powernorm_sf_f64 | scifort_powernorm_sf_vec_f64 |  | scifort_powernorm_sf_elementwise_f64 | powernorm.sf |
+| scifort_probability_plot_bridge | plot_boxcox_normplot |  |  | scifort_boxcox_normplot_f64 |  | plots.boxcox_normplot |
+| scifort_probability_plot_bridge | plot_ppcc_max |  |  | scifort_ppcc_max_f64 |  | plots.ppcc_max |
+| scifort_probability_plot_bridge | plot_ppcc_plot |  |  | scifort_ppcc_plot_f64 |  | plots.ppcc_plot |
+| scifort_probability_plot_bridge | plot_probplot |  |  | scifort_probplot_f64 |  | plots.probplot |
+| scifort_probability_plot_bridge | plot_yeojohnson_normplot |  |  | scifort_yeojohnson_normplot_f64 |  | plots.yeojohnson_normplot |
 | scifort_randint_probability_bridge | randint_cdf | scifort_randint_cdf_f64 | scifort_randint_cdf_vec_f64 |  | scifort_randint_cdf_elementwise_f64 | randint.cdf |
 | scifort_randint_probability_bridge | randint_isf | scifort_randint_isf_f64 | scifort_randint_isf_vec_f64 |  | scifort_randint_isf_elementwise_f64 | randint.isf |
 | scifort_randint_probability_bridge | randint_logcdf | scifort_randint_logcdf_f64 | scifort_randint_logcdf_vec_f64 |  | scifort_randint_logcdf_elementwise_f64 | randint.logcdf |

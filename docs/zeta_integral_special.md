@@ -68,8 +68,9 @@ Paired C symbols are `scifort_sici_f64`, `scifort_shichi_f64`,
 `scifort_sici_array_f64` and `scifort_shichi_array_f64`; see the
 [generated header](../include/scifort_generated_integrals.h). Array lengths use
 C int, with n>=0. The input and both separate outputs require n contiguous
-doubles and must not overlap. Nonempty buffers must be valid: explicit-shape
-adapters do not validate NULL pointers. Zero-length arrays permit NULL pointers.
+doubles and must not overlap. All array buffers must be valid and non-NULL, even for zero extents, as stated
+in the generated header; use dummy storage for empty C arrays. Explicit-shape
+adapters do not validate NULL pointers.
 Negative lengths return status 1 before numerical evaluation; valid calls give
 status zero, including numerical NaNs/infinities.
 
