@@ -1221,3 +1221,9 @@ and multigammaln dimensions reserve one integer unit for native increments.
 No generator backend extension is required. See
 [contracts](../../docs/gamma_probability_special.md) and
 [power-transform shape documentation](../../docs/power_transform_shapes.md).
+
+The special policy also covers 25 error/Bessel and normalizer methods (132
+methods, 396 symbols total). Six named normalizer helpers are SciFort extensions;
+kn/yn reuse the checked binary64 integer adapter. No backend change is required.
+See [contracts](../../docs/bessel_probability_special.md) and
+[probability-plot shape comments](../../docs/probability_plot_shapes.md).

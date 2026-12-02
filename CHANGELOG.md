@@ -1,3 +1,13 @@
+## 2026-11-30 - Error/Bessel interfaces and probability-plot shape contracts
+
+- Add 25 error/Bessel and normalizer methods to `api.special`: 75 new C symbols,
+  132 methods and 396 symbols total. Label six normalizer methods as SciFort extensions.
+- Preserve native finite-input, endpoint and scaling limits, with checked
+  binary64 integer orders for kn/yn and no numerical algorithm changes.
+- Document 23 probability-plot procedures and 33 array declarations, including
+  allocation, pairing, bracket/callback lengths, empty cases and terminating errors.
+- Add focused independent-reference, native/C, C11/C++17 and array-interface checks.
+
 ## 2026-11-30 - Gamma/probability interfaces and power-transform shape contracts
 
 - Add 19 real gamma, combinatorial, factorial, hypergeometric and Owen-T methods

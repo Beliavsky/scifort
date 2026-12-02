@@ -4299,3 +4299,55 @@ No full FPM build or numerical suite was run for this bounded interface and
 comment-only batch. The full suite remains a final-state pre-merge/release check.
 Existing terminating fit and NaN-policy paths are documented, not newly exposed
 through the C ABI.
+
+
+### Error/Bessel interfaces and probability-plot contracts (2026-11-30)
+
+The [25 added methods](../../docs/bessel_probability_special.md) bring
+`api.special` to 132 methods and 396 C symbols. The accompanying
+[probability-plot review](../../docs/probability_plot_shapes.md) documents all
+23 procedures, including the callback, and 33 colon-bound array declarations.
+Those native edits are comments only; all five special-function kernel files
+are unchanged.
+
+Seven focused test methods passed in each checked and optimized build using
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3,
+NumPy 2.2.6 and SciPy 1.15.3. Each profile exercised 375 new and 900 earlier
+native/C comparisons (1,275 total). C11 and C++17 clients each called 75 new
+and 180 earlier symbols. Embedded regressions cover all 107 previous special
+methods. Checks include independent references, tails, identities, endpoints,
+NaNs, integer-conversion guards, broadcasting, layouts, output buffers and raw
+C call-level errors. Three fixed order-derivative references were generated
+with mpmath 1.3.0 at 70 decimal digits; no new dependency is required.
+
+Focused Windows mode compiled the current interface modules and missing native
+sources against matching completed native-library caches, separately for each
+profile. Checked flags were `-O0 -g -fcheck=all -fbacktrace`; optimized flags
+were `-O3`. Both used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+Clients used `-std=c11` or `-std=c++17` with `-Wall -Wextra -Werror`.
+
+Exact CMD test commands (baseline cache names are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_bessel_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_bessel_probability_special.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+With the baseline variable unset, these tests use regular standalone builds.
+Reuse caches only when their native executable code is known to match. The
+build closure increased from 601 to 602 existing sources, adding the classical
+Bessel module. Static review preserved all previous bridge bodies, Python
+specifications and C declarations, and checked comment-only native edits,
+source ASCII, line limits and local documentation links. Test logs are
+`build/bessel_probability_special_*_tests.log` (not tracked). All 902 generated
+artifacts passed the pipeline consistency check; its log is
+`build/bessel_probability_special_check.log` (not tracked).
+
+No full FPM build or numerical suite was run for this bounded interface and
+comment-only batch. The full suite remains a final-state pre-merge/release check.
+Existing terminating probability-plot error paths remain outside the C ABI.

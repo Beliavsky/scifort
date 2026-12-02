@@ -87,3 +87,7 @@ comment edits; focused tests cover the concurrently added foreign interfaces.
 The three power-transform files have since received a
 [complete rank-adapter and engine documentation pass](power_transform_shapes.md).
 The counts above retain the original screening baseline.
+
+The deferred probability-plot module has since received a
+[complete procedure/array-contract review](probability_plot_shapes.md).
+The original counts above remain the initial screening baseline.

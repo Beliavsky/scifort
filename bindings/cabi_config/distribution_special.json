@@ -31,7 +31,8 @@
     "d": "integer matrix dimension, >= 1",
     "c": "denominator parameter; see domain",
     "z": "real hypergeometric argument",
-    "h": "real threshold"
+    "h": "real threshold",
+    "nu": "real order; see method domain"
   },
   "functions": {
     "special_bdtr": {
@@ -993,6 +994,231 @@
       "vector_symbol": "scifort_owens_t_vec_f64",
       "elementwise_symbol": "scifort_owens_t_elementwise_f64",
       "array_argument": "h",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_dawsn": {
+      "symbol": "scifort_dawsn_f64",
+      "vector_symbol": "scifort_dawsn_vec_f64",
+      "elementwise_symbol": "scifort_dawsn_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_erfi": {
+      "symbol": "scifort_erfi_f64",
+      "vector_symbol": "scifort_erfi_vec_f64",
+      "elementwise_symbol": "scifort_erfi_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_erfcx": {
+      "symbol": "scifort_erfcx_f64",
+      "vector_symbol": "scifort_erfcx_vec_f64",
+      "elementwise_symbol": "scifort_erfcx_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_i0": {
+      "symbol": "scifort_i0_f64",
+      "vector_symbol": "scifort_i0_vec_f64",
+      "elementwise_symbol": "scifort_i0_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_i1": {
+      "symbol": "scifort_i1_f64",
+      "vector_symbol": "scifort_i1_vec_f64",
+      "elementwise_symbol": "scifort_i1_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_j0": {
+      "symbol": "scifort_j0_f64",
+      "vector_symbol": "scifort_j0_vec_f64",
+      "elementwise_symbol": "scifort_j0_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_j1": {
+      "symbol": "scifort_j1_f64",
+      "vector_symbol": "scifort_j1_vec_f64",
+      "elementwise_symbol": "scifort_j1_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_k0": {
+      "symbol": "scifort_k0_f64",
+      "vector_symbol": "scifort_k0_vec_f64",
+      "elementwise_symbol": "scifort_k0_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_k0e": {
+      "symbol": "scifort_k0e_f64",
+      "vector_symbol": "scifort_k0e_vec_f64",
+      "elementwise_symbol": "scifort_k0e_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_k1": {
+      "symbol": "scifort_k1_f64",
+      "vector_symbol": "scifort_k1_vec_f64",
+      "elementwise_symbol": "scifort_k1_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_k1e": {
+      "symbol": "scifort_k1e_f64",
+      "vector_symbol": "scifort_k1e_vec_f64",
+      "elementwise_symbol": "scifort_k1e_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_y0": {
+      "symbol": "scifort_y0_f64",
+      "vector_symbol": "scifort_y0_vec_f64",
+      "elementwise_symbol": "scifort_y0_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_y1": {
+      "symbol": "scifort_y1_f64",
+      "vector_symbol": "scifort_y1_vec_f64",
+      "elementwise_symbol": "scifort_y1_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_iv": {
+      "symbol": "scifort_iv_f64",
+      "vector_symbol": "scifort_iv_vec_f64",
+      "elementwise_symbol": "scifort_iv_elementwise_f64",
+      "array_argument": "v",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_ive": {
+      "symbol": "scifort_ive_f64",
+      "vector_symbol": "scifort_ive_vec_f64",
+      "elementwise_symbol": "scifort_ive_elementwise_f64",
+      "array_argument": "v",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_kn": {
+      "symbol": "scifort_kn_f64",
+      "vector_symbol": "scifort_kn_vec_f64",
+      "elementwise_symbol": "scifort_kn_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_kv": {
+      "symbol": "scifort_kv_f64",
+      "vector_symbol": "scifort_kv_vec_f64",
+      "elementwise_symbol": "scifort_kv_elementwise_f64",
+      "array_argument": "v",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_kve": {
+      "symbol": "scifort_kve_f64",
+      "vector_symbol": "scifort_kve_vec_f64",
+      "elementwise_symbol": "scifort_kve_elementwise_f64",
+      "array_argument": "v",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_yn": {
+      "symbol": "scifort_yn_f64",
+      "vector_symbol": "scifort_yn_vec_f64",
+      "elementwise_symbol": "scifort_yn_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_besseli_ratio": {
+      "symbol": "scifort_besseli_ratio_f64",
+      "vector_symbol": "scifort_besseli_ratio_vec_f64",
+      "elementwise_symbol": "scifort_besseli_ratio_elementwise_f64",
+      "array_argument": "nu",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_log_besseli_scaled": {
+      "symbol": "scifort_log_besseli_scaled_f64",
+      "vector_symbol": "scifort_log_besseli_scaled_vec_f64",
+      "elementwise_symbol": "scifort_log_besseli_scaled_elementwise_f64",
+      "array_argument": "nu",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_log_besselk": {
+      "symbol": "scifort_log_besselk_f64",
+      "vector_symbol": "scifort_log_besselk_vec_f64",
+      "elementwise_symbol": "scifort_log_besselk_elementwise_f64",
+      "array_argument": "nu",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_log_besselk_scaled": {
+      "symbol": "scifort_log_besselk_scaled_f64",
+      "vector_symbol": "scifort_log_besselk_scaled_vec_f64",
+      "elementwise_symbol": "scifort_log_besselk_scaled_elementwise_f64",
+      "array_argument": "nu",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_log_besselk_order_derivative": {
+      "symbol": "scifort_log_besselk_order_derivative_f64",
+      "vector_symbol": "scifort_log_besselk_order_derivative_vec_f64",
+      "elementwise_symbol": "scifort_log_besselk_order_derivative_elementwise_f64",
+      "array_argument": "nu",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_besselk_log_derivative_x": {
+      "symbol": "scifort_besselk_log_derivative_x_f64",
+      "vector_symbol": "scifort_besselk_log_derivative_x_vec_f64",
+      "elementwise_symbol": "scifort_besselk_log_derivative_x_elementwise_f64",
+      "array_argument": "nu",
       "array_style": "pointer",
       "finite": [],
       "positive": []

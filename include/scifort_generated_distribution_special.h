@@ -66,6 +66,26 @@ void scifort_bdtrin_vec_f64(size_t n, const double *arg_k, double arg_y, double 
  * Status 1: rejected length, output unchanged. */
 void scifort_bdtrin_elementwise_f64(size_t n, const double *arg_k, const double *arg_y, const double *arg_p, double *output, int *status);
 
+double scifort_besseli_ratio_f64(double arg_nu, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_besseli_ratio_vec_f64(size_t n, const double *arg_nu, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_besseli_ratio_elementwise_f64(size_t n, const double *arg_nu, const double *arg_x, double *output, int *status);
+
+double scifort_besselk_log_derivative_x_f64(double arg_nu, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_besselk_log_derivative_x_vec_f64(size_t n, const double *arg_nu, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_besselk_log_derivative_x_elementwise_f64(size_t n, const double *arg_nu, const double *arg_x, double *output, int *status);
+
 double scifort_beta_f64(double arg_a, double arg_b);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
 void scifort_beta_vec_f64(size_t n, const double *arg_a, double arg_b, double *output, int *status);
@@ -266,6 +286,16 @@ void scifort_comb_vec_f64(size_t n, const double *arg_n, double arg_k, double *o
  * Status 1: rejected length, output unchanged. */
 void scifort_comb_elementwise_f64(size_t n, const double *arg_n, const double *arg_k, double *output, int *status);
 
+double scifort_dawsn_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_dawsn_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_dawsn_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
 double scifort_digamma_f64(double arg_x);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
 void scifort_digamma_vec_f64(size_t n, const double *arg_x, double *output, int *status);
@@ -315,6 +345,26 @@ void scifort_erfcinv_vec_f64(size_t n, const double *arg_y_arg, double *output, 
  * invalid parameter elements retain native results (usually NaN), status 0.
  * Status 1: rejected length, output unchanged. */
 void scifort_erfcinv_elementwise_f64(size_t n, const double *arg_y_arg, double *output, int *status);
+
+double scifort_erfcx_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_erfcx_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_erfcx_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_erfi_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_erfi_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_erfi_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
 
 double scifort_erfinv_f64(double arg_y_arg);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
@@ -586,6 +636,16 @@ void scifort_hyperu_vec_f64(size_t n, const double *arg_a, double arg_b, double 
  * Status 1: rejected length, output unchanged. */
 void scifort_hyperu_elementwise_f64(size_t n, const double *arg_a, const double *arg_b, const double *arg_x, double *output, int *status);
 
+double scifort_i0_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_i0_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_i0_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
 double scifort_i0e_f64(double arg_x);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
 void scifort_i0e_vec_f64(size_t n, const double *arg_x, double *output, int *status);
@@ -595,6 +655,16 @@ void scifort_i0e_vec_f64(size_t n, const double *arg_x, double *output, int *sta
  * invalid parameter elements retain native results (usually NaN), status 0.
  * Status 1: rejected length, output unchanged. */
 void scifort_i0e_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_i1_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_i1_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_i1_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
 
 double scifort_i1e_f64(double arg_x);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
@@ -626,6 +696,86 @@ void scifort_inv_boxcox1p_vec_f64(size_t n, const double *arg_y_arg, double arg_
  * Status 1: rejected length, output unchanged. */
 void scifort_inv_boxcox1p_elementwise_f64(size_t n, const double *arg_y_arg, const double *arg_lmbda, double *output, int *status);
 
+double scifort_iv_f64(double arg_v, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_iv_vec_f64(size_t n, const double *arg_v, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_iv_elementwise_f64(size_t n, const double *arg_v, const double *arg_x, double *output, int *status);
+
+double scifort_ive_f64(double arg_v, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_ive_vec_f64(size_t n, const double *arg_v, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_ive_elementwise_f64(size_t n, const double *arg_v, const double *arg_x, double *output, int *status);
+
+double scifort_j0_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_j0_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_j0_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_j1_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_j1_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_j1_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_k0_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_k0_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_k0_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_k0e_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_k0e_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_k0e_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_k1_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_k1_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_k1_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_k1e_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_k1e_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_k1e_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
 double scifort_kl_div_f64(double arg_x, double arg_y_arg);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
 void scifort_kl_div_vec_f64(size_t n, const double *arg_x, double arg_y_arg, double *output, int *status);
@@ -636,6 +786,36 @@ void scifort_kl_div_vec_f64(size_t n, const double *arg_x, double arg_y_arg, dou
  * Status 1: rejected length, output unchanged. */
 void scifort_kl_div_elementwise_f64(size_t n, const double *arg_x, const double *arg_y_arg, double *output, int *status);
 
+double scifort_kn_f64(double arg_n, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_kn_vec_f64(size_t n, const double *arg_n, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_kn_elementwise_f64(size_t n, const double *arg_n, const double *arg_x, double *output, int *status);
+
+double scifort_kv_f64(double arg_v, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_kv_vec_f64(size_t n, const double *arg_v, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_kv_elementwise_f64(size_t n, const double *arg_v, const double *arg_x, double *output, int *status);
+
+double scifort_kve_f64(double arg_v, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_kve_vec_f64(size_t n, const double *arg_v, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_kve_elementwise_f64(size_t n, const double *arg_v, const double *arg_x, double *output, int *status);
+
 double scifort_log1p_f64(double arg_x);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
 void scifort_log1p_vec_f64(size_t n, const double *arg_x, double *output, int *status);
@@ -645,6 +825,46 @@ void scifort_log1p_vec_f64(size_t n, const double *arg_x, double *output, int *s
  * invalid parameter elements retain native results (usually NaN), status 0.
  * Status 1: rejected length, output unchanged. */
 void scifort_log1p_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_log_besseli_scaled_f64(double arg_nu, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_log_besseli_scaled_vec_f64(size_t n, const double *arg_nu, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_log_besseli_scaled_elementwise_f64(size_t n, const double *arg_nu, const double *arg_x, double *output, int *status);
+
+double scifort_log_besselk_f64(double arg_nu, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_log_besselk_vec_f64(size_t n, const double *arg_nu, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_log_besselk_elementwise_f64(size_t n, const double *arg_nu, const double *arg_x, double *output, int *status);
+
+double scifort_log_besselk_order_derivative_f64(double arg_nu, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_log_besselk_order_derivative_vec_f64(size_t n, const double *arg_nu, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_log_besselk_order_derivative_elementwise_f64(size_t n, const double *arg_nu, const double *arg_x, double *output, int *status);
+
+double scifort_log_besselk_scaled_f64(double arg_nu, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_log_besselk_scaled_vec_f64(size_t n, const double *arg_nu, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_log_besselk_scaled_elementwise_f64(size_t n, const double *arg_nu, const double *arg_x, double *output, int *status);
 
 double scifort_log_expit_f64(double arg_x);
 /* Pointer bulk: NULL buffers are allowed only for n=0. */
@@ -1085,6 +1305,36 @@ void scifort_xlogy_vec_f64(size_t n, const double *arg_x, double arg_y_arg, doub
  * invalid parameter elements retain native results (usually NaN), status 0.
  * Status 1: rejected length, output unchanged. */
 void scifort_xlogy_elementwise_f64(size_t n, const double *arg_x, const double *arg_y_arg, double *output, int *status);
+
+double scifort_y0_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_y0_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_y0_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_y1_f64(double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_y1_vec_f64(size_t n, const double *arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_y1_elementwise_f64(size_t n, const double *arg_x, double *output, int *status);
+
+double scifort_yn_f64(double arg_n, double arg_x);
+/* Pointer bulk: NULL buffers are allowed only for n=0. */
+void scifort_yn_vec_f64(size_t n, const double *arg_n, double arg_x, double *output, int *status);
+/* Elementwise: all inputs are arrays of n doubles, in native argument order.
+ * Valid aligned non-NULL buffers required even for n=0; output must not
+ * overlap any input. Inputs may overlap each other. No uniform validation:
+ * invalid parameter elements retain native results (usually NaN), status 0.
+ * Status 1: rejected length, output unchanged. */
+void scifort_yn_elementwise_f64(size_t n, const double *arg_n, const double *arg_x, double *output, int *status);
 
 #ifdef __cplusplus
 }

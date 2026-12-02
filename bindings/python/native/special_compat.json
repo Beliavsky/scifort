@@ -28,6 +28,16 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_besseli_ratio",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_besselk_log_derivative_x",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_beta",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
@@ -128,6 +138,11 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_dawsn",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_digamma",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
@@ -149,6 +164,16 @@
     },
     {
       "procedure": "special_erfcinv",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_erfcx",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_erfi",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -288,7 +313,17 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_i0",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_i0e",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_i1",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -308,12 +343,87 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_iv",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_ive",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_j0",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_j1",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_k0",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_k0e",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_k1",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_k1e",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_kl_div",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
     {
+      "procedure": "special_kn",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_kv",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_kve",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_log1p",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_log_besseli_scaled",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_log_besselk",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_log_besselk_order_derivative",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_log_besselk_scaled",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -536,9 +646,24 @@
       "procedure": "special_xlogy",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
+    },
+    {
+      "procedure": "special_y0",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_y1",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_yn",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
     }
   ],
-  "public_api_count": 107,
+  "public_api_count": 132,
   "source": "src/c_api/distribution_special_bridge.f90",
-  "source_sha256": "52d30ac9465a960eef41f7bb9b969694e18cf737ef7d8aeff6ca08eadb414a00"
+  "source_sha256": "2d593bc4bfcc04f92548878017c73c4973cf0d4be7e335bf08bc616c64e977d6"
 }

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 2250 |
-| scalar | 1139 |
-| bulk | 1139 |
+| exports | 2275 |
+| scalar | 1164 |
+| bulk | 1164 |
 | array_adapters | 1033 |
-| elementwise | 1139 |
-| python | 2172 |
+| elementwise | 1164 |
+| python | 2197 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -714,6 +714,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_distribution_special_bridge | special_bdtri | scifort_bdtri_f64 | scifort_bdtri_vec_f64 |  | scifort_bdtri_elementwise_f64 | special.bdtri |
 | scifort_distribution_special_bridge | special_bdtrik | scifort_bdtrik_f64 | scifort_bdtrik_vec_f64 |  | scifort_bdtrik_elementwise_f64 | special.bdtrik |
 | scifort_distribution_special_bridge | special_bdtrin | scifort_bdtrin_f64 | scifort_bdtrin_vec_f64 |  | scifort_bdtrin_elementwise_f64 | special.bdtrin |
+| scifort_distribution_special_bridge | special_besseli_ratio | scifort_besseli_ratio_f64 | scifort_besseli_ratio_vec_f64 |  | scifort_besseli_ratio_elementwise_f64 | special.besseli_ratio |
+| scifort_distribution_special_bridge | special_besselk_log_derivative_x | scifort_besselk_log_derivative_x_f64 | scifort_besselk_log_derivative_x_vec_f64 |  | scifort_besselk_log_derivative_x_elementwise_f64 | special.besselk_log_derivative_x |
 | scifort_distribution_special_bridge | special_beta | scifort_beta_f64 | scifort_beta_vec_f64 |  | scifort_beta_elementwise_f64 | special.beta |
 | scifort_distribution_special_bridge | special_betainc | scifort_betainc_f64 | scifort_betainc_vec_f64 |  | scifort_betainc_elementwise_f64 | special.betainc |
 | scifort_distribution_special_bridge | special_betaincc | scifort_betaincc_f64 | scifort_betaincc_vec_f64 |  | scifort_betaincc_elementwise_f64 | special.betaincc |
@@ -734,11 +736,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_distribution_special_bridge | special_chndtrinc | scifort_chndtrinc_f64 | scifort_chndtrinc_vec_f64 |  | scifort_chndtrinc_elementwise_f64 | special.chndtrinc |
 | scifort_distribution_special_bridge | special_chndtrix | scifort_chndtrix_f64 | scifort_chndtrix_vec_f64 |  | scifort_chndtrix_elementwise_f64 | special.chndtrix |
 | scifort_distribution_special_bridge | special_comb | scifort_comb_f64 | scifort_comb_vec_f64 |  | scifort_comb_elementwise_f64 | special.comb |
+| scifort_distribution_special_bridge | special_dawsn | scifort_dawsn_f64 | scifort_dawsn_vec_f64 |  | scifort_dawsn_elementwise_f64 | special.dawsn |
 | scifort_distribution_special_bridge | special_digamma | scifort_digamma_f64 | scifort_digamma_vec_f64 |  | scifort_digamma_elementwise_f64 | special.digamma |
 | scifort_distribution_special_bridge | special_entr | scifort_entr_f64 | scifort_entr_vec_f64 |  | scifort_entr_elementwise_f64 | special.entr |
 | scifort_distribution_special_bridge | special_erf | scifort_erf_f64 | scifort_erf_vec_f64 |  | scifort_erf_elementwise_f64 | special.erf |
 | scifort_distribution_special_bridge | special_erfc | scifort_erfc_f64 | scifort_erfc_vec_f64 |  | scifort_erfc_elementwise_f64 | special.erfc |
 | scifort_distribution_special_bridge | special_erfcinv | scifort_erfcinv_f64 | scifort_erfcinv_vec_f64 |  | scifort_erfcinv_elementwise_f64 | special.erfcinv |
+| scifort_distribution_special_bridge | special_erfcx | scifort_erfcx_f64 | scifort_erfcx_vec_f64 |  | scifort_erfcx_elementwise_f64 | special.erfcx |
+| scifort_distribution_special_bridge | special_erfi | scifort_erfi_f64 | scifort_erfi_vec_f64 |  | scifort_erfi_elementwise_f64 | special.erfi |
 | scifort_distribution_special_bridge | special_erfinv | scifort_erfinv_f64 | scifort_erfinv_vec_f64 |  | scifort_erfinv_elementwise_f64 | special.erfinv |
 | scifort_distribution_special_bridge | special_expit | scifort_expit_f64 | scifort_expit_vec_f64 |  | scifort_expit_elementwise_f64 | special.expit |
 | scifort_distribution_special_bridge | special_expm1 | scifort_expm1_f64 | scifort_expm1_vec_f64 |  | scifort_expm1_elementwise_f64 | special.expm1 |
@@ -766,12 +771,29 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_distribution_special_bridge | special_hyp1f1 | scifort_hyp1f1_f64 | scifort_hyp1f1_vec_f64 |  | scifort_hyp1f1_elementwise_f64 | special.hyp1f1 |
 | scifort_distribution_special_bridge | special_hyp2f1 | scifort_hyp2f1_f64 | scifort_hyp2f1_vec_f64 |  | scifort_hyp2f1_elementwise_f64 | special.hyp2f1 |
 | scifort_distribution_special_bridge | special_hyperu | scifort_hyperu_f64 | scifort_hyperu_vec_f64 |  | scifort_hyperu_elementwise_f64 | special.hyperu |
+| scifort_distribution_special_bridge | special_i0 | scifort_i0_f64 | scifort_i0_vec_f64 |  | scifort_i0_elementwise_f64 | special.i0 |
 | scifort_distribution_special_bridge | special_i0e | scifort_i0e_f64 | scifort_i0e_vec_f64 |  | scifort_i0e_elementwise_f64 | special.i0e |
+| scifort_distribution_special_bridge | special_i1 | scifort_i1_f64 | scifort_i1_vec_f64 |  | scifort_i1_elementwise_f64 | special.i1 |
 | scifort_distribution_special_bridge | special_i1e | scifort_i1e_f64 | scifort_i1e_vec_f64 |  | scifort_i1e_elementwise_f64 | special.i1e |
 | scifort_distribution_special_bridge | special_inv_boxcox | scifort_inv_boxcox_f64 | scifort_inv_boxcox_vec_f64 |  | scifort_inv_boxcox_elementwise_f64 | special.inv_boxcox |
 | scifort_distribution_special_bridge | special_inv_boxcox1p | scifort_inv_boxcox1p_f64 | scifort_inv_boxcox1p_vec_f64 |  | scifort_inv_boxcox1p_elementwise_f64 | special.inv_boxcox1p |
+| scifort_distribution_special_bridge | special_iv | scifort_iv_f64 | scifort_iv_vec_f64 |  | scifort_iv_elementwise_f64 | special.iv |
+| scifort_distribution_special_bridge | special_ive | scifort_ive_f64 | scifort_ive_vec_f64 |  | scifort_ive_elementwise_f64 | special.ive |
+| scifort_distribution_special_bridge | special_j0 | scifort_j0_f64 | scifort_j0_vec_f64 |  | scifort_j0_elementwise_f64 | special.j0 |
+| scifort_distribution_special_bridge | special_j1 | scifort_j1_f64 | scifort_j1_vec_f64 |  | scifort_j1_elementwise_f64 | special.j1 |
+| scifort_distribution_special_bridge | special_k0 | scifort_k0_f64 | scifort_k0_vec_f64 |  | scifort_k0_elementwise_f64 | special.k0 |
+| scifort_distribution_special_bridge | special_k0e | scifort_k0e_f64 | scifort_k0e_vec_f64 |  | scifort_k0e_elementwise_f64 | special.k0e |
+| scifort_distribution_special_bridge | special_k1 | scifort_k1_f64 | scifort_k1_vec_f64 |  | scifort_k1_elementwise_f64 | special.k1 |
+| scifort_distribution_special_bridge | special_k1e | scifort_k1e_f64 | scifort_k1e_vec_f64 |  | scifort_k1e_elementwise_f64 | special.k1e |
 | scifort_distribution_special_bridge | special_kl_div | scifort_kl_div_f64 | scifort_kl_div_vec_f64 |  | scifort_kl_div_elementwise_f64 | special.kl_div |
+| scifort_distribution_special_bridge | special_kn | scifort_kn_f64 | scifort_kn_vec_f64 |  | scifort_kn_elementwise_f64 | special.kn |
+| scifort_distribution_special_bridge | special_kv | scifort_kv_f64 | scifort_kv_vec_f64 |  | scifort_kv_elementwise_f64 | special.kv |
+| scifort_distribution_special_bridge | special_kve | scifort_kve_f64 | scifort_kve_vec_f64 |  | scifort_kve_elementwise_f64 | special.kve |
 | scifort_distribution_special_bridge | special_log1p | scifort_log1p_f64 | scifort_log1p_vec_f64 |  | scifort_log1p_elementwise_f64 | special.log1p |
+| scifort_distribution_special_bridge | special_log_besseli_scaled | scifort_log_besseli_scaled_f64 | scifort_log_besseli_scaled_vec_f64 |  | scifort_log_besseli_scaled_elementwise_f64 | special.log_besseli_scaled |
+| scifort_distribution_special_bridge | special_log_besselk | scifort_log_besselk_f64 | scifort_log_besselk_vec_f64 |  | scifort_log_besselk_elementwise_f64 | special.log_besselk |
+| scifort_distribution_special_bridge | special_log_besselk_order_derivative | scifort_log_besselk_order_derivative_f64 | scifort_log_besselk_order_derivative_vec_f64 |  | scifort_log_besselk_order_derivative_elementwise_f64 | special.log_besselk_order_derivative |
+| scifort_distribution_special_bridge | special_log_besselk_scaled | scifort_log_besselk_scaled_f64 | scifort_log_besselk_scaled_vec_f64 |  | scifort_log_besselk_scaled_elementwise_f64 | special.log_besselk_scaled |
 | scifort_distribution_special_bridge | special_log_expit | scifort_log_expit_f64 | scifort_log_expit_vec_f64 |  | scifort_log_expit_elementwise_f64 | special.log_expit |
 | scifort_distribution_special_bridge | special_log_gammainc | scifort_log_gammainc_f64 | scifort_log_gammainc_vec_f64 |  | scifort_log_gammainc_elementwise_f64 | special.log_gammainc |
 | scifort_distribution_special_bridge | special_log_gammaincc | scifort_log_gammaincc_f64 | scifort_log_gammaincc_vec_f64 |  | scifort_log_gammaincc_elementwise_f64 | special.log_gammaincc |
@@ -816,6 +838,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_distribution_special_bridge | special_stdtrit | scifort_stdtrit_f64 | scifort_stdtrit_vec_f64 |  | scifort_stdtrit_elementwise_f64 | special.stdtrit |
 | scifort_distribution_special_bridge | special_xlog1py | scifort_xlog1py_f64 | scifort_xlog1py_vec_f64 |  | scifort_xlog1py_elementwise_f64 | special.xlog1py |
 | scifort_distribution_special_bridge | special_xlogy | scifort_xlogy_f64 | scifort_xlogy_vec_f64 |  | scifort_xlogy_elementwise_f64 | special.xlogy |
+| scifort_distribution_special_bridge | special_y0 | scifort_y0_f64 | scifort_y0_vec_f64 |  | scifort_y0_elementwise_f64 | special.y0 |
+| scifort_distribution_special_bridge | special_y1 | scifort_y1_f64 | scifort_y1_vec_f64 |  | scifort_y1_elementwise_f64 | special.y1 |
+| scifort_distribution_special_bridge | special_yn | scifort_yn_f64 | scifort_yn_vec_f64 |  | scifort_yn_elementwise_f64 | special.yn |
 | scifort_dlaplace_probability_bridge | dlaplace_cdf | scifort_dlaplace_cdf_f64 | scifort_dlaplace_cdf_vec_f64 |  | scifort_dlaplace_cdf_elementwise_f64 | dlaplace.cdf |
 | scifort_dlaplace_probability_bridge | dlaplace_isf | scifort_dlaplace_isf_f64 | scifort_dlaplace_isf_vec_f64 |  | scifort_dlaplace_isf_elementwise_f64 | dlaplace.isf |
 | scifort_dlaplace_probability_bridge | dlaplace_logcdf | scifort_dlaplace_logcdf_f64 | scifort_dlaplace_logcdf_vec_f64 |  | scifort_dlaplace_logcdf_elementwise_f64 | dlaplace.logcdf |

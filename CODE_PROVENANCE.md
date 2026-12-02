@@ -13314,3 +13314,26 @@ The 90 rank-adapter and 23 engine-procedure documentation changes in the three
 power-transform files are comments only. Required dummy shapes, result extents,
 empty cases, capacities and existing terminating error paths are explained;
 no new foreign interfaces or numerical changes are introduced in those files.
+
+### Error/Bessel interfaces and probability-plot comments (2026-11-30)
+
+The 25 required-argument bridges, policy additions and interface tests are
+original MIT SciFort code around existing error-Fresnel, classical/ordered
+Bessel, Bessel-I and Bessel-K modules. No numerical algorithm, coefficient,
+stopping rule or dependency was imported or changed. Existing kernel source
+notices and provenance remain applicable. The kn/yn adapters validate integer
+orders before conversion, excluding the asymmetric machine minimum to protect
+native absolute-value operations. Six logarithmic, ratio and derivative helpers
+are documented as SciFort extensions.
+
+Three fixed order derivatives of log(K_nu(x)) were computed using mpmath 1.3.0
+at 70 decimal digits for exact binary64 ordinary fixture inputs. These independent
+constants are saved in tests without adding a package dependency. Other
+references call public installed SciPy APIs and error/Bessel identities; no
+reference implementation was copied or adapted.
+
+All 23 procedures, including the abstract callback, in probability_plot.f90
+received procedure/dummy documentation. The 33 colon-bound declarations include
+allocated outputs as well as assumed-shape inputs. Parameter counts, pairing,
+output sizes, empty cases and existing terminating errors are described;
+comment-stripped executable source is unchanged. No plotting C ABI is added.

@@ -122,6 +122,36 @@ module scifort_distribution_special_bridge
         native_hyperu => hyperu
     use scifort_owens_t, only : &
         native_owens_t => owens_t
+    use scifort_error_fresnel, only : &
+        native_dawsn => dawsn, &
+        native_erfi => erfi, &
+        native_erfcx => erfcx
+    use scifort_bessel_classic, only : &
+        native_i0 => i0, &
+        native_i1 => i1, &
+        native_j0 => j0, &
+        native_j1 => j1, &
+        native_k0 => k0, &
+        native_k0e => k0e, &
+        native_k1 => k1, &
+        native_k1e => k1e, &
+        native_y0 => y0, &
+        native_y1 => y1
+    use scifort_bessel_order, only : &
+        native_iv => iv, &
+        native_ive => ive, &
+        native_kn => kn, &
+        native_kv => kv, &
+        native_kve => kve, &
+        native_yn => yn
+    use scifort_bessel_i, only : &
+        native_besseli_ratio => besseli_ratio, &
+        native_log_besseli_scaled => log_besseli_scaled
+    use scifort_bessel_k, only : &
+        native_log_besselk => log_besselk, &
+        native_log_besselk_scaled => log_besselk_scaled, &
+        native_log_besselk_order_derivative => log_besselk_order_derivative, &
+        native_besselk_log_derivative_x => besselk_log_derivative_x
     implicit none
     private
     public :: special_bdtr
@@ -231,7 +261,253 @@ module scifort_distribution_special_bridge
     public :: special_hyp2f1
     public :: special_hyperu
     public :: special_owens_t
+    public :: special_dawsn
+    public :: special_erfi
+    public :: special_erfcx
+    public :: special_i0
+    public :: special_i1
+    public :: special_j0
+    public :: special_j1
+    public :: special_k0
+    public :: special_k0e
+    public :: special_k1
+    public :: special_k1e
+    public :: special_y0
+    public :: special_y1
+    public :: special_iv
+    public :: special_ive
+    public :: special_kn
+    public :: special_kv
+    public :: special_kve
+    public :: special_yn
+    public :: special_besseli_ratio
+    public :: special_log_besseli_scaled
+    public :: special_log_besselk
+    public :: special_log_besselk_scaled
+    public :: special_log_besselk_order_derivative
+    public :: special_besselk_log_derivative_x
 contains
+
+    pure elemental function special_dawsn(x) result(value)
+        !! Dawson integral on the real line.
+        real(dp), intent(in) :: x !! real argument of Dawson's integral
+        real(dp) :: value
+
+        value = native_dawsn(x)
+    end function special_dawsn
+
+    pure elemental function special_erfi(x) result(value)
+        !! Real imaginary error function.
+        real(dp), intent(in) :: x !! real argument of the imaginary error function
+        real(dp) :: value
+
+        value = native_erfi(x)
+    end function special_erfi
+
+    pure elemental function special_erfcx(x) result(value)
+        !! Exponentially scaled complementary error function.
+        real(dp), intent(in) :: x !! real argument of exp(x**2)*erfc(x)
+        real(dp) :: value
+
+        value = native_erfcx(x)
+    end function special_erfcx
+
+    pure elemental function special_i0(x) result(value)
+        !! Modified Bessel I0.
+        real(dp), intent(in) :: x !! finite real argument for I0
+        real(dp) :: value
+
+        value = native_i0(x)
+    end function special_i0
+
+    pure elemental function special_i1(x) result(value)
+        !! Modified Bessel I1.
+        real(dp), intent(in) :: x !! finite real argument for I1
+        real(dp) :: value
+
+        value = native_i1(x)
+    end function special_i1
+
+    pure elemental function special_j0(x) result(value)
+        !! Bessel J0.
+        real(dp), intent(in) :: x !! real argument of the order-zero Bessel J function
+        real(dp) :: value
+
+        value = native_j0(x)
+    end function special_j0
+
+    pure elemental function special_j1(x) result(value)
+        !! Bessel J1.
+        real(dp), intent(in) :: x !! real argument of the order-one Bessel J function
+        real(dp) :: value
+
+        value = native_j1(x)
+    end function special_j1
+
+    pure elemental function special_k0(x) result(value)
+        !! Modified Bessel K0.
+        real(dp), intent(in) :: x !! nonnegative real argument for K0
+        real(dp) :: value
+
+        value = native_k0(x)
+    end function special_k0
+
+    pure elemental function special_k0e(x) result(value)
+        !! Exponentially scaled modified Bessel K0.
+        real(dp), intent(in) :: x !! nonnegative real argument; returns exp(x)*K0(x)
+        real(dp) :: value
+
+        value = native_k0e(x)
+    end function special_k0e
+
+    pure elemental function special_k1(x) result(value)
+        !! Modified Bessel K1.
+        real(dp), intent(in) :: x !! nonnegative real argument for K1
+        real(dp) :: value
+
+        value = native_k1(x)
+    end function special_k1
+
+    pure elemental function special_k1e(x) result(value)
+        !! Exponentially scaled modified Bessel K1.
+        real(dp), intent(in) :: x !! nonnegative real argument; returns exp(x)*K1(x)
+        real(dp) :: value
+
+        value = native_k1e(x)
+    end function special_k1e
+
+    pure elemental function special_y0(x) result(value)
+        !! Bessel Y0.
+        real(dp), intent(in) :: x !! nonnegative real argument of the order-zero Bessel Y function
+        real(dp) :: value
+
+        value = native_y0(x)
+    end function special_y0
+
+    pure elemental function special_y1(x) result(value)
+        !! Bessel Y1.
+        real(dp), intent(in) :: x !! nonnegative real argument of the order-one Bessel Y function
+        real(dp) :: value
+
+        value = native_y1(x)
+    end function special_y1
+
+    pure elemental function special_iv(v, x) result(value)
+        !! Real ordered modified Bessel I.
+        real(dp), intent(in) :: v !! real order of the modified Bessel I function
+        real(dp), intent(in) :: x !! real argument; negative values require integer order
+        real(dp) :: value
+
+        value = native_iv(v, x)
+    end function special_iv
+
+    pure elemental function special_ive(v, x) result(value)
+        !! Exponentially scaled real ordered modified Bessel I.
+        real(dp), intent(in) :: v !! real order of exp(-abs(x))*I_v(x)
+        real(dp), intent(in) :: x !! real argument; negative values require integer order
+        real(dp) :: value
+
+        value = native_ive(v, x)
+    end function special_ive
+
+    pure elemental function special_kn(n, x) result(value)
+        !! Integer-order modified Bessel K.
+        real(dp), intent(in) :: n !! integer order of the modified Bessel K function
+        real(dp), intent(in) :: x !! nonnegative real argument
+        real(dp) :: value
+
+        if (.not. valid_special_integer(n, .false.)) then
+            value = quiet_nan(0.0_dp)
+            return
+        end if
+        value = native_kn(int(n), x)
+    end function special_kn
+
+    pure elemental function special_kv(v, x) result(value)
+        !! Real ordered modified Bessel K.
+        real(dp), intent(in) :: v !! real order of the modified Bessel K function
+        real(dp), intent(in) :: x !! nonnegative real argument
+        real(dp) :: value
+
+        value = native_kv(v, x)
+    end function special_kv
+
+    pure elemental function special_kve(v, x) result(value)
+        !! Exponentially scaled real ordered modified Bessel K.
+        real(dp), intent(in) :: v !! real order of exp(x)*K_v(x)
+        real(dp), intent(in) :: x !! nonnegative finite real argument
+        real(dp) :: value
+
+        value = native_kve(v, x)
+    end function special_kve
+
+    pure elemental function special_yn(n, x) result(value)
+        !! Integer-order Bessel Y.
+        real(dp), intent(in) :: n !! integer order of the real Bessel Y function
+        real(dp), intent(in) :: x !! nonnegative real argument
+        real(dp) :: value
+
+        if (.not. valid_special_integer(n, .false.)) then
+            value = quiet_nan(0.0_dp)
+            return
+        end if
+        value = native_yn(int(n), x)
+    end function special_yn
+
+    pure elemental function special_besseli_ratio(nu, x) result(value)
+        !! Ratio I_(nu+1)/I_nu; SciFort extension.
+        real(dp), intent(in) :: nu !! denominator order in I_(nu+1)(x)/I_nu(x), >= 0
+        real(dp), intent(in) :: x !! nonnegative finite argument
+        real(dp) :: value
+
+        value = native_besseli_ratio(nu, x)
+    end function special_besseli_ratio
+
+    pure elemental function special_log_besseli_scaled(nu, x) result(value)
+        !! Logarithm of exp(-x)*I_nu(x); SciFort extension.
+        real(dp), intent(in) :: nu !! modified-Bessel order, finite and >= 0
+        real(dp), intent(in) :: x !! nonnegative finite argument
+        real(dp) :: value
+
+        value = native_log_besseli_scaled(nu, x)
+    end function special_log_besseli_scaled
+
+    pure elemental function special_log_besselk(nu, x) result(value)
+        !! Logarithm of K_nu(x); SciFort extension.
+        real(dp), intent(in) :: nu !! real order of K_nu
+        real(dp), intent(in) :: x !! positive real argument
+        real(dp) :: value
+
+        value = native_log_besselk(nu, x)
+    end function special_log_besselk
+
+    pure elemental function special_log_besselk_scaled(nu, x) result(value)
+        !! Logarithm of exp(x)*K_nu(x); SciFort extension.
+        real(dp), intent(in) :: nu !! real order of exp(x)*K_nu(x)
+        real(dp), intent(in) :: x !! positive real argument
+        real(dp) :: value
+
+        value = native_log_besselk_scaled(nu, x)
+    end function special_log_besselk_scaled
+
+    pure elemental function special_log_besselk_order_derivative(nu, x) result(value)
+        !! Order derivative of log(K_nu(x)); SciFort extension.
+        real(dp), intent(in) :: nu !! real order at which d log(K_nu(x))/d nu is evaluated
+        real(dp), intent(in) :: x !! positive real argument
+        real(dp) :: value
+
+        value = native_log_besselk_order_derivative(nu, x)
+    end function special_log_besselk_order_derivative
+
+    pure elemental function special_besselk_log_derivative_x(nu, x) result(value)
+        !! Argument derivative of log(K_nu(x)); SciFort extension.
+        real(dp), intent(in) :: nu !! real order at which d log(K_nu(x))/dx is evaluated
+        real(dp), intent(in) :: x !! positive real argument
+        real(dp) :: value
+
+        value = native_besselk_log_derivative_x(nu, x)
+    end function special_besselk_log_derivative_x
+
 
     pure elemental function special_gamma(x) result(value)
         !! Real gamma function.

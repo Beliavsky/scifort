@@ -1,10 +1,12 @@
 # Real gamma and probability special-function interfaces
 
-This batch adds 19 existing real-valued functions to `api.special`: 107 methods
-and 321 C symbols in total. Every method has scalar, uniform-parameter bulk
+This batch adds 19 existing real-valued functions to `api.special`: 132 methods
+and 396 C symbols in total. Every method has scalar, uniform-parameter bulk
 and elementwise C forms, plus Python broadcasting and optional output buffers.
 All interface arguments are required binary64 values, including integer-valued
 orders/dimensions described below. Native Fortran APIs are unchanged.
+
+See also [25 error/Bessel methods and normalizer helpers](bessel_probability_special.md).
 
 | Signature, in interface/native argument order | Computes |
 | --- | --- |

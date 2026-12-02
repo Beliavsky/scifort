@@ -1,11 +1,11 @@
 {
   "counts": {
     "array_adapters": 1033,
-    "bulk": 1139,
-    "elementwise": 1139,
-    "exports": 2250,
-    "python": 2172,
-    "scalar": 1139
+    "bulk": 1164,
+    "elementwise": 1164,
+    "exports": 2275,
+    "python": 2197,
+    "scalar": 1164
   },
   "procedures": [
     {
@@ -4879,6 +4879,26 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_besseli_ratio_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_besseli_ratio_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_besseli_ratio",
+      "python": "special.besseli_ratio",
+      "scalar": "scifort_besseli_ratio_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_besselk_log_derivative_x_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_besselk_log_derivative_x_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_besselk_log_derivative_x",
+      "python": "special.besselk_log_derivative_x",
+      "scalar": "scifort_besselk_log_derivative_x_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_beta_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_beta_elementwise_f64",
@@ -5079,6 +5099,16 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_dawsn_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_dawsn_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_dawsn",
+      "python": "special.dawsn",
+      "scalar": "scifort_dawsn_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_digamma_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_digamma_elementwise_f64",
@@ -5126,6 +5156,26 @@
       "procedure": "special_erfcinv",
       "python": "special.erfcinv",
       "scalar": "scifort_erfcinv_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_erfcx_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_erfcx_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_erfcx",
+      "python": "special.erfcx",
+      "scalar": "scifort_erfcx_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_erfi_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_erfi_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_erfi",
+      "python": "special.erfi",
+      "scalar": "scifort_erfi_f64",
       "scalar_generated": true
     },
     {
@@ -5399,6 +5449,16 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_i0_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_i0_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_i0",
+      "python": "special.i0",
+      "scalar": "scifort_i0_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_i0e_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_i0e_elementwise_f64",
@@ -5406,6 +5466,16 @@
       "procedure": "special_i0e",
       "python": "special.i0e",
       "scalar": "scifort_i0e_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_i1_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_i1_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_i1",
+      "python": "special.i1",
+      "scalar": "scifort_i1_f64",
       "scalar_generated": true
     },
     {
@@ -5439,6 +5509,86 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_iv_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_iv_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_iv",
+      "python": "special.iv",
+      "scalar": "scifort_iv_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_ive_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_ive_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_ive",
+      "python": "special.ive",
+      "scalar": "scifort_ive_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_j0_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_j0_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_j0",
+      "python": "special.j0",
+      "scalar": "scifort_j0_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_j1_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_j1_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_j1",
+      "python": "special.j1",
+      "scalar": "scifort_j1_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_k0_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_k0_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_k0",
+      "python": "special.k0",
+      "scalar": "scifort_k0_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_k0e_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_k0e_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_k0e",
+      "python": "special.k0e",
+      "scalar": "scifort_k0e_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_k1_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_k1_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_k1",
+      "python": "special.k1",
+      "scalar": "scifort_k1_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_k1e_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_k1e_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_k1e",
+      "python": "special.k1e",
+      "scalar": "scifort_k1e_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_kl_div_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_kl_div_elementwise_f64",
@@ -5449,6 +5599,36 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_kn_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kn_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_kn",
+      "python": "special.kn",
+      "scalar": "scifort_kn_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_kv_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kv_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_kv",
+      "python": "special.kv",
+      "scalar": "scifort_kv_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_kve_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_kve_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_kve",
+      "python": "special.kve",
+      "scalar": "scifort_kve_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_log1p_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_log1p_elementwise_f64",
@@ -5456,6 +5636,46 @@
       "procedure": "special_log1p",
       "python": "special.log1p",
       "scalar": "scifort_log1p_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_log_besseli_scaled_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_log_besseli_scaled_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_log_besseli_scaled",
+      "python": "special.log_besseli_scaled",
+      "scalar": "scifort_log_besseli_scaled_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_log_besselk_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_log_besselk_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_log_besselk",
+      "python": "special.log_besselk",
+      "scalar": "scifort_log_besselk_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_log_besselk_order_derivative_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_log_besselk_order_derivative_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_log_besselk_order_derivative",
+      "python": "special.log_besselk_order_derivative",
+      "scalar": "scifort_log_besselk_order_derivative_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_log_besselk_scaled_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_log_besselk_scaled_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_log_besselk_scaled",
+      "python": "special.log_besselk_scaled",
+      "scalar": "scifort_log_besselk_scaled_f64",
       "scalar_generated": true
     },
     {
@@ -5896,6 +6116,36 @@
       "procedure": "special_xlogy",
       "python": "special.xlogy",
       "scalar": "scifort_xlogy_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_y0_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_y0_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_y0",
+      "python": "special.y0",
+      "scalar": "scifort_y0_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_y1_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_y1_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_y1",
+      "python": "special.y1",
+      "scalar": "scifort_y1_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_yn_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_yn_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_yn",
+      "python": "special.yn",
+      "scalar": "scifort_yn_f64",
       "scalar_generated": true
     },
     {

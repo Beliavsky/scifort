@@ -9053,6 +9053,18 @@ class Special(Distribution):
                 'elementwise': 'scifort_bdtrin_elementwise_f64',
                 'parameters': ['y', 'p'],
                 'scalar': 'scifort_bdtrin_f64'},
+     'besseli_ratio': {'arguments': ['nu', 'x'],
+                       'array': 'nu',
+                       'bulk': 'scifort_besseli_ratio_vec_f64',
+                       'elementwise': 'scifort_besseli_ratio_elementwise_f64',
+                       'parameters': ['x'],
+                       'scalar': 'scifort_besseli_ratio_f64'},
+     'besselk_log_derivative_x': {'arguments': ['nu', 'x'],
+                                  'array': 'nu',
+                                  'bulk': 'scifort_besselk_log_derivative_x_vec_f64',
+                                  'elementwise': 'scifort_besselk_log_derivative_x_elementwise_f64',
+                                  'parameters': ['x'],
+                                  'scalar': 'scifort_besselk_log_derivative_x_f64'},
      'beta': {'arguments': ['a', 'b'],
               'array': 'a',
               'bulk': 'scifort_beta_vec_f64',
@@ -9173,6 +9185,12 @@ class Special(Distribution):
               'elementwise': 'scifort_comb_elementwise_f64',
               'parameters': ['k'],
               'scalar': 'scifort_comb_f64'},
+     'dawsn': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_dawsn_vec_f64',
+               'elementwise': 'scifort_dawsn_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_dawsn_f64'},
      'digamma': {'arguments': ['x'],
                  'array': 'x',
                  'bulk': 'scifort_digamma_vec_f64',
@@ -9203,6 +9221,18 @@ class Special(Distribution):
                  'elementwise': 'scifort_erfcinv_elementwise_f64',
                  'parameters': [],
                  'scalar': 'scifort_erfcinv_f64'},
+     'erfcx': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_erfcx_vec_f64',
+               'elementwise': 'scifort_erfcx_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_erfcx_f64'},
+     'erfi': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_erfi_vec_f64',
+              'elementwise': 'scifort_erfi_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_erfi_f64'},
      'erfinv': {'arguments': ['y_arg'],
                 'array': 'y_arg',
                 'bulk': 'scifort_erfinv_vec_f64',
@@ -9365,12 +9395,24 @@ class Special(Distribution):
                 'elementwise': 'scifort_hyperu_elementwise_f64',
                 'parameters': ['b', 'x'],
                 'scalar': 'scifort_hyperu_f64'},
+     'i0': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_i0_vec_f64',
+            'elementwise': 'scifort_i0_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_i0_f64'},
      'i0e': {'arguments': ['x'],
              'array': 'x',
              'bulk': 'scifort_i0e_vec_f64',
              'elementwise': 'scifort_i0e_elementwise_f64',
              'parameters': [],
              'scalar': 'scifort_i0e_f64'},
+     'i1': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_i1_vec_f64',
+            'elementwise': 'scifort_i1_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_i1_f64'},
      'i1e': {'arguments': ['x'],
              'array': 'x',
              'bulk': 'scifort_i1e_vec_f64',
@@ -9389,18 +9431,108 @@ class Special(Distribution):
                       'elementwise': 'scifort_inv_boxcox1p_elementwise_f64',
                       'parameters': ['lmbda'],
                       'scalar': 'scifort_inv_boxcox1p_f64'},
+     'iv': {'arguments': ['v', 'x'],
+            'array': 'v',
+            'bulk': 'scifort_iv_vec_f64',
+            'elementwise': 'scifort_iv_elementwise_f64',
+            'parameters': ['x'],
+            'scalar': 'scifort_iv_f64'},
+     'ive': {'arguments': ['v', 'x'],
+             'array': 'v',
+             'bulk': 'scifort_ive_vec_f64',
+             'elementwise': 'scifort_ive_elementwise_f64',
+             'parameters': ['x'],
+             'scalar': 'scifort_ive_f64'},
+     'j0': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_j0_vec_f64',
+            'elementwise': 'scifort_j0_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_j0_f64'},
+     'j1': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_j1_vec_f64',
+            'elementwise': 'scifort_j1_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_j1_f64'},
+     'k0': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_k0_vec_f64',
+            'elementwise': 'scifort_k0_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_k0_f64'},
+     'k0e': {'arguments': ['x'],
+             'array': 'x',
+             'bulk': 'scifort_k0e_vec_f64',
+             'elementwise': 'scifort_k0e_elementwise_f64',
+             'parameters': [],
+             'scalar': 'scifort_k0e_f64'},
+     'k1': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_k1_vec_f64',
+            'elementwise': 'scifort_k1_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_k1_f64'},
+     'k1e': {'arguments': ['x'],
+             'array': 'x',
+             'bulk': 'scifort_k1e_vec_f64',
+             'elementwise': 'scifort_k1e_elementwise_f64',
+             'parameters': [],
+             'scalar': 'scifort_k1e_f64'},
      'kl_div': {'arguments': ['x', 'y_arg'],
                 'array': 'x',
                 'bulk': 'scifort_kl_div_vec_f64',
                 'elementwise': 'scifort_kl_div_elementwise_f64',
                 'parameters': ['y_arg'],
                 'scalar': 'scifort_kl_div_f64'},
+     'kn': {'arguments': ['n', 'x'],
+            'array': 'n',
+            'bulk': 'scifort_kn_vec_f64',
+            'elementwise': 'scifort_kn_elementwise_f64',
+            'parameters': ['x'],
+            'scalar': 'scifort_kn_f64'},
+     'kv': {'arguments': ['v', 'x'],
+            'array': 'v',
+            'bulk': 'scifort_kv_vec_f64',
+            'elementwise': 'scifort_kv_elementwise_f64',
+            'parameters': ['x'],
+            'scalar': 'scifort_kv_f64'},
+     'kve': {'arguments': ['v', 'x'],
+             'array': 'v',
+             'bulk': 'scifort_kve_vec_f64',
+             'elementwise': 'scifort_kve_elementwise_f64',
+             'parameters': ['x'],
+             'scalar': 'scifort_kve_f64'},
      'log1p': {'arguments': ['x'],
                'array': 'x',
                'bulk': 'scifort_log1p_vec_f64',
                'elementwise': 'scifort_log1p_elementwise_f64',
                'parameters': [],
                'scalar': 'scifort_log1p_f64'},
+     'log_besseli_scaled': {'arguments': ['nu', 'x'],
+                            'array': 'nu',
+                            'bulk': 'scifort_log_besseli_scaled_vec_f64',
+                            'elementwise': 'scifort_log_besseli_scaled_elementwise_f64',
+                            'parameters': ['x'],
+                            'scalar': 'scifort_log_besseli_scaled_f64'},
+     'log_besselk': {'arguments': ['nu', 'x'],
+                     'array': 'nu',
+                     'bulk': 'scifort_log_besselk_vec_f64',
+                     'elementwise': 'scifort_log_besselk_elementwise_f64',
+                     'parameters': ['x'],
+                     'scalar': 'scifort_log_besselk_f64'},
+     'log_besselk_order_derivative': {'arguments': ['nu', 'x'],
+                                      'array': 'nu',
+                                      'bulk': 'scifort_log_besselk_order_derivative_vec_f64',
+                                      'elementwise': 'scifort_log_besselk_order_derivative_elementwise_f64',
+                                      'parameters': ['x'],
+                                      'scalar': 'scifort_log_besselk_order_derivative_f64'},
+     'log_besselk_scaled': {'arguments': ['nu', 'x'],
+                            'array': 'nu',
+                            'bulk': 'scifort_log_besselk_scaled_vec_f64',
+                            'elementwise': 'scifort_log_besselk_scaled_elementwise_f64',
+                            'parameters': ['x'],
+                            'scalar': 'scifort_log_besselk_scaled_f64'},
      'log_expit': {'arguments': ['x'],
                    'array': 'x',
                    'bulk': 'scifort_log_expit_vec_f64',
@@ -9664,7 +9796,25 @@ class Special(Distribution):
                'bulk': 'scifort_xlogy_vec_f64',
                'elementwise': 'scifort_xlogy_elementwise_f64',
                'parameters': ['y_arg'],
-               'scalar': 'scifort_xlogy_f64'}}
+               'scalar': 'scifort_xlogy_f64'},
+     'y0': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_y0_vec_f64',
+            'elementwise': 'scifort_y0_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_y0_f64'},
+     'y1': {'arguments': ['x'],
+            'array': 'x',
+            'bulk': 'scifort_y1_vec_f64',
+            'elementwise': 'scifort_y1_elementwise_f64',
+            'parameters': [],
+            'scalar': 'scifort_y1_f64'},
+     'yn': {'arguments': ['n', 'x'],
+            'array': 'n',
+            'bulk': 'scifort_yn_vec_f64',
+            'elementwise': 'scifort_yn_elementwise_f64',
+            'parameters': ['x'],
+            'scalar': 'scifort_yn_f64'}}
 
     def bdtr(self, k, n, p, *, out=None):
         """Evaluate special_bdtr; broadcastable real inputs, optional array output buffer."""
@@ -9685,6 +9835,14 @@ class Special(Distribution):
     def bdtrin(self, k, y, p, *, out=None):
         """Evaluate special_bdtrin; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('bdtrin', k, (y, p), out)
+
+    def besseli_ratio(self, nu, x, *, out=None):
+        """Evaluate special_besseli_ratio; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('besseli_ratio', nu, (x,), out)
+
+    def besselk_log_derivative_x(self, nu, x, *, out=None):
+        """Evaluate special_besselk_log_derivative_x; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('besselk_log_derivative_x', nu, (x,), out)
 
     def beta(self, a, b, *, out=None):
         """Evaluate special_beta; broadcastable real inputs, optional array output buffer."""
@@ -9766,6 +9924,10 @@ class Special(Distribution):
         """Evaluate special_comb; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('comb', n, (k,), out)
 
+    def dawsn(self, x, *, out=None):
+        """Evaluate special_dawsn; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('dawsn', x, (), out)
+
     def digamma(self, x, *, out=None):
         """Evaluate special_digamma; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('digamma', x, (), out)
@@ -9785,6 +9947,14 @@ class Special(Distribution):
     def erfcinv(self, y_arg, *, out=None):
         """Evaluate special_erfcinv; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('erfcinv', y_arg, (), out)
+
+    def erfcx(self, x, *, out=None):
+        """Evaluate special_erfcx; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('erfcx', x, (), out)
+
+    def erfi(self, x, *, out=None):
+        """Evaluate special_erfi; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('erfi', x, (), out)
 
     def erfinv(self, y_arg, *, out=None):
         """Evaluate special_erfinv; broadcastable real inputs, optional array output buffer."""
@@ -9894,9 +10064,17 @@ class Special(Distribution):
         """Evaluate special_hyperu; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('hyperu', a, (b, x), out)
 
+    def i0(self, x, *, out=None):
+        """Evaluate special_i0; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('i0', x, (), out)
+
     def i0e(self, x, *, out=None):
         """Evaluate special_i0e; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('i0e', x, (), out)
+
+    def i1(self, x, *, out=None):
+        """Evaluate special_i1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('i1', x, (), out)
 
     def i1e(self, x, *, out=None):
         """Evaluate special_i1e; broadcastable real inputs, optional array output buffer."""
@@ -9910,13 +10088,73 @@ class Special(Distribution):
         """Evaluate special_inv_boxcox1p; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('inv_boxcox1p', y_arg, (lmbda,), out)
 
+    def iv(self, v, x, *, out=None):
+        """Evaluate special_iv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('iv', v, (x,), out)
+
+    def ive(self, v, x, *, out=None):
+        """Evaluate special_ive; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('ive', v, (x,), out)
+
+    def j0(self, x, *, out=None):
+        """Evaluate special_j0; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('j0', x, (), out)
+
+    def j1(self, x, *, out=None):
+        """Evaluate special_j1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('j1', x, (), out)
+
+    def k0(self, x, *, out=None):
+        """Evaluate special_k0; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('k0', x, (), out)
+
+    def k0e(self, x, *, out=None):
+        """Evaluate special_k0e; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('k0e', x, (), out)
+
+    def k1(self, x, *, out=None):
+        """Evaluate special_k1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('k1', x, (), out)
+
+    def k1e(self, x, *, out=None):
+        """Evaluate special_k1e; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('k1e', x, (), out)
+
     def kl_div(self, x, y_arg, *, out=None):
         """Evaluate special_kl_div; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('kl_div', x, (y_arg,), out)
 
+    def kn(self, n, x, *, out=None):
+        """Evaluate special_kn; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('kn', n, (x,), out)
+
+    def kv(self, v, x, *, out=None):
+        """Evaluate special_kv; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('kv', v, (x,), out)
+
+    def kve(self, v, x, *, out=None):
+        """Evaluate special_kve; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('kve', v, (x,), out)
+
     def log1p(self, x, *, out=None):
         """Evaluate special_log1p; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('log1p', x, (), out)
+
+    def log_besseli_scaled(self, nu, x, *, out=None):
+        """Evaluate special_log_besseli_scaled; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_besseli_scaled', nu, (x,), out)
+
+    def log_besselk(self, nu, x, *, out=None):
+        """Evaluate special_log_besselk; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_besselk', nu, (x,), out)
+
+    def log_besselk_order_derivative(self, nu, x, *, out=None):
+        """Evaluate special_log_besselk_order_derivative; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_besselk_order_derivative', nu, (x,), out)
+
+    def log_besselk_scaled(self, nu, x, *, out=None):
+        """Evaluate special_log_besselk_scaled; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('log_besselk_scaled', nu, (x,), out)
 
     def log_expit(self, x, *, out=None):
         """Evaluate special_log_expit; broadcastable real inputs, optional array output buffer."""
@@ -10093,6 +10331,18 @@ class Special(Distribution):
     def xlogy(self, x, y_arg, *, out=None):
         """Evaluate special_xlogy; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('xlogy', x, (y_arg,), out)
+
+    def y0(self, x, *, out=None):
+        """Evaluate special_y0; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('y0', x, (), out)
+
+    def y1(self, x, *, out=None):
+        """Evaluate special_y1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('y1', x, (), out)
+
+    def yn(self, n, x, *, out=None):
+        """Evaluate special_yn; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('yn', n, (x,), out)
 
 class Studentized_range(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],

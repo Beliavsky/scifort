@@ -28,9 +28,11 @@ module scifort_probability_plot
 
     abstract interface
         function probability_plot_ppf(p, params) result(x)
+            !! Quantile callback; parameter length/content are defined by the callback.
+            !! probplot forwards sparams or an empty vector; PPCC passes one shape entry.
             import :: dp
-            real(dp), intent(in) :: p
-            real(dp), intent(in) :: params(:)
+            real(dp), intent(in) :: p !! probability in [0,1]
+            real(dp), intent(in) :: params(:) !! callback-defined parameters; no universal length constraint
             real(dp) :: x
         end function probability_plot_ppf
     end interface
@@ -38,16 +40,21 @@ module scifort_probability_plot
 contains
 
     subroutine probplot(x, osm, osr, slope, intercept, r, dist, sparams, fit, ppf)
-        real(dp), intent(in) :: x(:) !! sample values
-        real(dp), allocatable, intent(out) :: osm(:) !! theoretical quantiles
-        real(dp), allocatable, intent(out) :: osr(:) !! ordered responses
-        real(dp), intent(out), optional :: slope !! least-squares slope
-        real(dp), intent(out), optional :: intercept !! least-squares intercept
-        real(dp), intent(out), optional :: r !! probability-plot correlation
-        character(len=*), intent(in), optional :: dist !! distribution name; default norm
-        real(dp), intent(in), optional :: sparams(:) !! shape(s), then loc and scale
-        logical, intent(in), optional :: fit !! compute least-squares fit; default true
-        procedure(probability_plot_ppf), optional :: ppf !! custom PPF callback
+        !! Build theoretical quantiles and sorted responses, with an optional linear fit.
+        !! m = size(x) >= 0; allocated osm and osr each have shape (m).
+        !! An empty sample gives empty outputs, NaN slope/intercept and correlation zero.
+        !! Named sparams has p entries: nshapes <= p <= nshapes+2, nshapes=0 or 1.
+        !! A custom callback defines its own parameter contract; absent sparams passes length zero.
+        real(dp), intent(in) :: x(:) !! shape (m); sample observations
+        real(dp), allocatable, intent(out) :: osm(:) !! shape (m); allocated theoretical quantiles
+        real(dp), allocatable, intent(out) :: osr(:) !! shape (m); allocated ordered responses
+        real(dp), intent(out), optional :: slope !! least-squares slope; NaN when undefined
+        real(dp), intent(out), optional :: intercept !! least-squares intercept; NaN when undefined
+        real(dp), intent(out), optional :: r !! Pearson correlation; zero for empty probplot, NaN when undefined
+        character(len=*), intent(in), optional :: dist !! named distribution; default norm; ignored with a custom PPF
+        real(dp), intent(in), optional :: sparams(:) !! shape (p); distribution parameters or callback-defined values
+        logical, intent(in), optional :: fit !! compute least-squares coefficients; default true
+        procedure(probability_plot_ppf), optional :: ppf !! custom inverse-CDF callback
 
         real(dp), allocatable :: probs(:)
         real(dp) :: slope_value
@@ -95,10 +102,14 @@ contains
     end subroutine probplot
 
     function ppcc_max(x, brack, dist, ppf) result(shape_value)
-        real(dp), intent(in) :: x(:) !! one-dimensional sample
-        real(dp), intent(in), optional :: brack(:) !! two- or three-point starting bracket
-        character(len=*), intent(in), optional :: dist !! one-shape distribution name
-        procedure(probability_plot_ppf), optional :: ppf !! custom PPF callback
+        !! Maximize a one-shape probability-plot correlation for m = size(x) >= 1.
+        !! Optional brack has shape (b), b=2 or 3, with strictly increasing entries.
+        !! Two entries seed an expanding search; three entries fix the outer interval.
+        !! Invalid sample/bracket/distribution arguments terminate under the native contract.
+        real(dp), intent(in) :: x(:) !! shape (m); nonempty sample
+        real(dp), intent(in), optional :: brack(:) !! shape (b); increasing two- or three-entry bracket
+        character(len=*), intent(in), optional :: dist !! one-shape distribution name; default tukeylambda
+        procedure(probability_plot_ppf), optional :: ppf !! custom inverse-CDF callback
         real(dp) :: shape_value
 
         real(dp) :: interval(2)
@@ -131,14 +142,18 @@ contains
     end function ppcc_max
 
     subroutine ppcc_plot(x, a, b, svals, ppcc, dist, n, ppf)
-        real(dp), intent(in) :: x(:) !! one-dimensional sample
-        real(dp), intent(in) :: a !! lower shape value
-        real(dp), intent(in) :: b !! upper shape value
-        real(dp), allocatable, intent(out) :: svals(:) !! shape grid
-        real(dp), allocatable, intent(out) :: ppcc(:) !! probability-plot correlations
-        character(len=*), intent(in), optional :: dist !! one-shape distribution name
-        integer, intent(in), optional :: n !! number of grid points; default 80
-        procedure(probability_plot_ppf), optional :: ppf !! custom PPF callback
+        !! Evaluate probability-plot correlation on an allocated shape grid.
+        !! m = size(x) >= 0; g is optional n (default 80), g >= 0.
+        !! Allocated svals and ppcc both have shape (g); g=0 gives empty arrays.
+        !! An empty sample gives zero correlations at each requested shape.
+        real(dp), intent(in) :: x(:) !! sample observations; unrestricted length
+        real(dp), intent(in) :: a !! first grid endpoint
+        real(dp), intent(in) :: b !! last grid endpoint; must exceed a
+        real(dp), allocatable, intent(out) :: svals(:) !! shape (g); allocated shape grid
+        real(dp), allocatable, intent(out) :: ppcc(:) !! shape (g); allocated correlations
+        character(len=*), intent(in), optional :: dist !! one-shape distribution name; default tukeylambda
+        integer, intent(in), optional :: n !! number of grid points, nonnegative; default 80
+        procedure(probability_plot_ppf), optional :: ppf !! custom inverse-CDF callback
 
         integer :: i
         integer :: n_value
@@ -160,35 +175,46 @@ contains
     end subroutine ppcc_plot
 
     subroutine boxcox_normplot(x, la, lb, lmbdas, ppcc, n)
-        real(dp), intent(in) :: x(:) !! positive sample
-        real(dp), intent(in) :: la !! lower lambda
-        real(dp), intent(in) :: lb !! upper lambda
-        real(dp), allocatable, intent(out) :: lmbdas(:) !! lambda grid
-        real(dp), allocatable, intent(out) :: ppcc(:) !! normal PPCC values
-        integer, intent(in), optional :: n !! number of grid points; default 80
+        !! Evaluate normal-plot correlation over Box-Cox powers.
+        !! m = size(x); for m>0, g is optional n (default 80), g>=0, and outputs have shape (g).
+        !! Empty x returns both outputs with length zero before grid validation.
+        !! Nonempty x must be positive; nonincreasing power bounds or negative n terminate.
+        real(dp), intent(in) :: x(:) !! sample observations; positive when nonempty
+        real(dp), intent(in) :: la !! lower transform power
+        real(dp), intent(in) :: lb !! upper transform power
+        real(dp), allocatable, intent(out) :: lmbdas(:) !! shape (g) for nonempty x, otherwise (0); allocated powers
+        real(dp), allocatable, intent(out) :: ppcc(:) !! shape (g) for nonempty x, otherwise (0); allocated correlations
+        integer, intent(in), optional :: n !! number of grid points, nonnegative; default 80
 
         call normplot_impl(x, la, lb, lmbdas, ppcc, n, .false.)
     end subroutine boxcox_normplot
 
     subroutine yeojohnson_normplot(x, la, lb, lmbdas, ppcc, n)
-        real(dp), intent(in) :: x(:) !! sample
-        real(dp), intent(in) :: la !! lower lambda
-        real(dp), intent(in) :: lb !! upper lambda
-        real(dp), allocatable, intent(out) :: lmbdas(:) !! lambda grid
-        real(dp), allocatable, intent(out) :: ppcc(:) !! normal PPCC values
-        integer, intent(in), optional :: n !! number of grid points; default 80
+        !! Evaluate normal-plot correlation over Yeo-Johnson powers.
+        !! m = size(x); for m>0, g is optional n (default 80), g>=0, and outputs have shape (g).
+        !! Empty x returns both outputs with length zero before grid validation.
+        !! For nonempty x, nonincreasing power bounds or negative n terminate.
+        real(dp), intent(in) :: x(:) !! sample observations; unrestricted length
+        real(dp), intent(in) :: la !! lower transform power
+        real(dp), intent(in) :: lb !! upper transform power
+        real(dp), allocatable, intent(out) :: lmbdas(:) !! shape (g) for nonempty x, otherwise (0); allocated powers
+        real(dp), allocatable, intent(out) :: ppcc(:) !! shape (g) for nonempty x, otherwise (0); allocated correlations
+        integer, intent(in), optional :: n !! number of grid points, nonnegative; default 80
 
         call normplot_impl(x, la, lb, lmbdas, ppcc, n, .true.)
     end subroutine yeojohnson_normplot
 
     subroutine normplot_impl(x, la, lb, lmbdas, ppcc, n, is_yj)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: la
-        real(dp), intent(in) :: lb
-        real(dp), allocatable, intent(out) :: lmbdas(:)
-        real(dp), allocatable, intent(out) :: ppcc(:)
-        integer, intent(in), optional :: n
-        logical, intent(in) :: is_yj
+        !! Build a power grid and correlate transformed samples with normal quantiles.
+        !! m = size(x); g is optional n (default 80), g>=0 for a nonempty sample.
+        !! Outputs have length g for m>0; empty x gives two empty arrays before validation.
+        real(dp), intent(in) :: x(:) !! sample observations; unrestricted length
+        real(dp), intent(in) :: la !! lower transform power
+        real(dp), intent(in) :: lb !! upper transform power
+        real(dp), allocatable, intent(out) :: lmbdas(:) !! shape (g) for nonempty x, otherwise (0); allocated powers
+        real(dp), allocatable, intent(out) :: ppcc(:) !! shape (g) for nonempty x, otherwise (0); allocated correlations
+        integer, intent(in), optional :: n !! number of grid points, nonnegative; default 80
+        logical, intent(in) :: is_yj !! select Yeo-Johnson rather than Box-Cox
 
         real(dp), allocatable :: transformed(:)
         integer :: i
@@ -218,10 +244,13 @@ contains
     end subroutine normplot_impl
 
     function shape_correlation(x, shape, dist, ppf) result(value)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: shape
-        character(len=*), intent(in), optional :: dist
-        procedure(probability_plot_ppf), optional :: ppf
+        !! Correlate sample order statistics with one-shape distribution quantiles.
+        !! The sample length is unrestricted; lengths below two give NaN.
+        !! Custom PPF calls receive a parameter vector of shape (1), containing shape.
+        real(dp), intent(in) :: x(:) !! sample observations; length independent of other arguments
+        real(dp), intent(in) :: shape !! distribution shape parameter
+        character(len=*), intent(in), optional :: dist !! distribution name; default tukeylambda
+        procedure(probability_plot_ppf), optional :: ppf !! custom inverse-CDF callback
         real(dp) :: value
 
         real(dp), allocatable :: expected(:)
@@ -250,7 +279,9 @@ contains
     end function shape_correlation
 
     function normal_probability_correlation(x) result(value)
-        real(dp), intent(in) :: x(:)
+        !! Correlate sorted observations with Filliben normal quantiles.
+        !! The sample length is unrestricted; lengths below two give NaN.
+        real(dp), intent(in) :: x(:) !! sample observations; length independent of other arguments
         real(dp) :: value
 
         real(dp), allocatable :: expected(:)
@@ -273,11 +304,14 @@ contains
     end function normal_probability_correlation
 
     function maximize_ppcc(x, initial, dist, ppf, fixed_bracket) result(best_x)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: initial(2)
-        character(len=*), intent(in), optional :: dist
-        procedure(probability_plot_ppf), optional :: ppf
-        logical, intent(in) :: fixed_bracket
+        !! Bracket and refine a shape maximizing probability-plot correlation.
+        !! Validated callers pass a nonempty sample and an increasing initial interval.
+        !! The sample length is independent of the fixed two-entry interval.
+        real(dp), intent(in) :: x(:) !! sample observations; length independent of other arguments
+        real(dp), intent(in) :: initial(2) !! increasing search interval
+        character(len=*), intent(in), optional :: dist !! distribution name; default tukeylambda
+        procedure(probability_plot_ppf), optional :: ppf !! custom inverse-CDF callback
+        logical, intent(in) :: fixed_bracket !! retain the initial interval rather than expanding it
         real(dp) :: best_x
 
         real(dp) :: a
@@ -360,10 +394,12 @@ contains
     end function maximize_ppcc
 
     function safe_shape_correlation(x, shape, dist, ppf) result(value)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: shape
-        character(len=*), intent(in), optional :: dist
-        procedure(probability_plot_ppf), optional :: ppf
+        !! Map nonfinite probability-plot correlations to a finite search sentinel.
+        !! The sample length is unrestricted; fewer than two observations use the sentinel.
+        real(dp), intent(in) :: x(:) !! sample observations; length independent of other arguments
+        real(dp), intent(in) :: shape !! distribution shape parameter
+        character(len=*), intent(in), optional :: dist !! distribution name; default tukeylambda
+        procedure(probability_plot_ppf), optional :: ppf !! custom inverse-CDF callback
         real(dp) :: value
 
         value = shape_correlation(x, shape, dist, ppf)
@@ -371,9 +407,13 @@ contains
     end function safe_shape_correlation
 
     function named_ppf(p, dist, sparams) result(x)
-        real(dp), intent(in) :: p
-        character(len=*), intent(in), optional :: dist
-        real(dp), intent(in), optional :: sparams(:)
+        !! Dispatch a quantile call to a supported named distribution.
+        !! pcount = size(sparams) when present, otherwise zero.
+        !! For zero-shape families pcount is in [0,2]; for one-shape families it is in [1,3].
+        !! Optional trailing entries are loc and scale; bad names/counts terminate.
+        real(dp), intent(in) :: p !! quantile probability in [0,1]
+        character(len=*), intent(in), optional :: dist !! distribution name; default norm
+        real(dp), intent(in), optional :: sparams(:) !! shape (pcount); optional shape, loc, scale entries
         real(dp) :: x
 
         character(len=32) :: name
@@ -427,8 +467,10 @@ contains
     end function named_ppf
 
     subroutine validate_shape_distribution(dist, ppf)
-        character(len=*), intent(in), optional :: dist
-        procedure(probability_plot_ppf), optional :: ppf
+        !! Check that a named distribution has one supported shape, or accept a custom PPF.
+        !! Unsupported named families terminate under the existing native contract.
+        character(len=*), intent(in), optional :: dist !! distribution name; default tukeylambda
+        procedure(probability_plot_ppf), optional :: ppf !! custom inverse-CDF callback
         character(len=32) :: name
 
         if (present(ppf)) return
@@ -442,10 +484,13 @@ contains
     end subroutine validate_shape_distribution
 
     subroutine parse_loc_scale(params, nshapes, loc, scale)
-        real(dp), intent(in) :: params(:)
-        integer, intent(in) :: nshapes
-        real(dp), intent(out) :: loc
-        real(dp), intent(out) :: scale
+        !! Read optional loc/scale entries after nshapes leading shape parameters.
+        !! pcount = size(params); require nshapes>=0 and nshapes<=pcount<=nshapes+2.
+        !! Invalid parameter counts terminate; defaults are loc=0 and scale=1.
+        real(dp), intent(in) :: params(:) !! shape (pcount); shapes followed by optional loc/scale
+        integer, intent(in) :: nshapes !! number of leading shape parameters, nonnegative
+        real(dp), intent(out) :: loc !! distribution location; default zero
+        real(dp), intent(out) :: scale !! distribution scale; default one
 
         if (size(params) < nshapes .or. size(params) > nshapes + 2) then
             error stop 'scifort: invalid probability-plot distribution parameter count', quiet=.true.
@@ -457,10 +502,12 @@ contains
     end subroutine parse_loc_scale
 
     subroutine parse_one_shape(params, shape, loc, scale)
-        real(dp), intent(in) :: params(:)
-        real(dp), intent(out) :: shape
-        real(dp), intent(out) :: loc
-        real(dp), intent(out) :: scale
+        !! Read one shape parameter followed by optional loc and scale.
+        !! pcount = size(params) must be in [1,3]; bad counts terminate before indexing.
+        real(dp), intent(in) :: params(:) !! shape (pcount); required shape, then optional loc/scale
+        real(dp), intent(out) :: shape !! distribution shape parameter
+        real(dp), intent(out) :: loc !! distribution location; default zero
+        real(dp), intent(out) :: scale !! distribution scale; default one
 
         if (size(params) < 1 .or. size(params) > 3) then
             error stop 'scifort: one-shape probability distribution requires shape[,loc,scale]', quiet=.true.
@@ -470,8 +517,10 @@ contains
     end subroutine parse_one_shape
 
     subroutine filliben_probabilities(n, probabilities)
-        integer, intent(in) :: n
-        real(dp), allocatable, intent(out) :: probabilities(:)
+        !! Allocate the length-n Filliben order-statistic probability vector.
+        !! n>=0; n=0 gives an empty array and negative n terminates.
+        integer, intent(in) :: n !! requested output length, nonnegative
+        real(dp), allocatable, intent(out) :: probabilities(:) !! shape (n); allocated Filliben probabilities
         integer :: i
 
         if (n < 0) error stop 'scifort: sample size must be nonnegative', quiet=.true.
@@ -485,11 +534,15 @@ contains
     end subroutine filliben_probabilities
 
     subroutine linear_fit(x, y, slope, intercept, r)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: y(:)
-        real(dp), intent(out) :: slope
-        real(dp), intent(out) :: intercept
-        real(dp), intent(out) :: r
+        !! Fit y = intercept + slope*x and return Pearson correlation.
+        !! For a valid fit, m=size(x)=size(y)>=2 and both samples are finite.
+        !! Arbitrary candidate lengths are checked first; invalid inputs return all NaNs.
+        !! Constant x gives all NaNs; constant y gives NaN correlation.
+        real(dp), intent(in) :: x(:) !! shape (m) for a valid fit; first sample
+        real(dp), intent(in) :: y(:) !! shape (m) for a valid fit; paired responses
+        real(dp), intent(out) :: slope !! least-squares slope; NaN when undefined
+        real(dp), intent(out) :: intercept !! least-squares intercept; NaN when undefined
+        real(dp), intent(out) :: r !! Pearson correlation; zero for empty probplot, NaN when undefined
 
         real(dp) :: mx
         real(dp) :: my
@@ -525,8 +578,11 @@ contains
     end subroutine linear_fit
 
     function correlation(x, y) result(value)
-        real(dp), intent(in) :: x(:)
-        real(dp), intent(in) :: y(:)
+        !! Return the Pearson correlation from the guarded linear-fit helper.
+        !! For a finite result, m=size(x)=size(y)>=2 with nonconstant finite samples.
+        !! Other candidate lengths are safe to pass and yield NaN.
+        real(dp), intent(in) :: x(:) !! shape (m) for a finite result; first sample
+        real(dp), intent(in) :: y(:) !! shape (m) for a finite result; paired responses
         real(dp) :: value
         real(dp) :: slope
         real(dp) :: intercept
@@ -535,12 +591,13 @@ contains
     end function correlation
 
     subroutine assign_fit_outputs(slope, intercept, r, slope_value, intercept_value, r_value)
-        real(dp), intent(out), optional :: slope
-        real(dp), intent(out), optional :: intercept
-        real(dp), intent(out), optional :: r
-        real(dp), intent(in) :: slope_value
-        real(dp), intent(in) :: intercept_value
-        real(dp), intent(in) :: r_value
+        !! Copy fit coefficients into whichever optional outputs the caller supplied.
+        real(dp), intent(out), optional :: slope !! least-squares slope; NaN when undefined
+        real(dp), intent(out), optional :: intercept !! least-squares intercept; NaN when undefined
+        real(dp), intent(out), optional :: r !! Pearson correlation; zero for empty probplot, NaN when undefined
+        real(dp), intent(in) :: slope_value !! slope to copy to the optional output
+        real(dp), intent(in) :: intercept_value !! intercept to copy to the optional output
+        real(dp), intent(in) :: r_value !! correlation to copy to the optional output
 
         if (present(slope)) slope = slope_value
         if (present(intercept)) intercept = intercept_value
@@ -548,10 +605,12 @@ contains
     end subroutine assign_fit_outputs
 
     subroutine linspace(a, b, n, values)
-        real(dp), intent(in) :: a
-        real(dp), intent(in) :: b
-        integer, intent(in) :: n
-        real(dp), allocatable, intent(out) :: values(:)
+        !! Allocate n evenly spaced values, including both endpoints when n>=2.
+        !! Require n>=0; n=0 is empty and n=1 contains only the lower endpoint.
+        real(dp), intent(in) :: a !! first grid endpoint
+        real(dp), intent(in) :: b !! last grid endpoint
+        integer, intent(in) :: n !! requested output length, nonnegative
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n); allocated grid values
         integer :: i
 
         allocate(values(n))
@@ -566,7 +625,9 @@ contains
     end subroutine linspace
 
     subroutine sort_real_nan_last(values)
-        real(dp), intent(inout) :: values(:)
+        !! Sort an arbitrary-length vector in place, placing NaNs after other values.
+        !! Empty input is permitted.
+        real(dp), intent(inout) :: values(:) !! observations to sort; arbitrary length
         integer :: i
         integer :: j
         real(dp) :: key
@@ -584,8 +645,9 @@ contains
     end subroutine sort_real_nan_last
 
     function comes_after(a, b) result(answer)
-        real(dp), intent(in) :: a
-        real(dp), intent(in) :: b
+        !! Compare two sort keys with NaNs ordered last.
+        real(dp), intent(in) :: a !! first sort key; NaNs follow finite/infinite values
+        real(dp), intent(in) :: b !! second sort key; NaNs follow finite/infinite values
         logical :: answer
 
         if (ieee_is_nan(a)) then
@@ -598,7 +660,8 @@ contains
     end function comes_after
 
     pure function lowercase(text) result(lower)
-        character(len=*), intent(in) :: text
+        !! Convert ASCII uppercase letters to lowercase without changing text length.
+        character(len=*), intent(in) :: text !! ASCII text to normalize
         character(len=len(text)) :: lower
         integer :: c
         integer :: i
