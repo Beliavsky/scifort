@@ -6006,6 +6006,35 @@
           "g": 80
         }
       }
+    },
+    "power_transform": {
+      "manifests": [
+        "bindings/cabi_config/power_transform.json"
+      ],
+      "prefix": "power_",
+      "defaults": {
+        "power_boxcox_llf": {
+          "nan_policy": 0
+        },
+        "power_boxcox_llf_columns": {
+          "nan_policy": 0
+        },
+        "power_boxcox_llf_grid": {
+          "nan_policy": 0
+        },
+        "power_yeojohnson_llf": {
+          "nan_policy": 0
+        },
+        "power_yeojohnson_llf_columns": {
+          "nan_policy": 0
+        },
+        "power_yeojohnson_llf_grid": {
+          "nan_policy": 0
+        },
+        "power_boxcox_normmax": {
+          "method": 0
+        }
+      }
     }
   }
 }

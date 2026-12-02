@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 2292 |
+| exports | 2303 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1042 |
+| array_adapters | 1053 |
 | elementwise | 1172 |
-| python | 2214 |
+| python | 2225 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1863,6 +1863,17 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_poisson_probability_bridge | poisson_pmf | scifort_poisson_pmf_f64 | scifort_poisson_pmf_vec_f64 |  | scifort_poisson_pmf_elementwise_f64 | poisson.pmf |
 | scifort_poisson_probability_bridge | poisson_ppf | scifort_poisson_ppf_f64 | scifort_poisson_ppf_vec_f64 |  | scifort_poisson_ppf_elementwise_f64 | poisson.ppf |
 | scifort_poisson_probability_bridge | poisson_sf | scifort_poisson_sf_f64 | scifort_poisson_sf_vec_f64 |  | scifort_poisson_sf_elementwise_f64 | poisson.sf |
+| scifort_power_transform_bridge | power_boxcox_fit |  |  | scifort_boxcox_fit_f64 |  | power_transform.boxcox_fit |
+| scifort_power_transform_bridge | power_boxcox_llf |  |  | scifort_boxcox_llf_f64 |  | power_transform.boxcox_llf |
+| scifort_power_transform_bridge | power_boxcox_llf_columns |  |  | scifort_boxcox_llf_columns_f64 |  | power_transform.boxcox_llf_columns |
+| scifort_power_transform_bridge | power_boxcox_llf_grid |  |  | scifort_boxcox_llf_grid_f64 |  | power_transform.boxcox_llf_grid |
+| scifort_power_transform_bridge | power_boxcox_normmax |  |  | scifort_boxcox_normmax_f64 |  | power_transform.boxcox_normmax |
+| scifort_power_transform_bridge | power_boxcox_normmax_all |  |  | scifort_boxcox_normmax_all_f64 |  | power_transform.boxcox_normmax_all |
+| scifort_power_transform_bridge | power_yeojohnson_fit |  |  | scifort_yeojohnson_fit_f64 |  | power_transform.yeojohnson_fit |
+| scifort_power_transform_bridge | power_yeojohnson_llf |  |  | scifort_yeojohnson_llf_f64 |  | power_transform.yeojohnson_llf |
+| scifort_power_transform_bridge | power_yeojohnson_llf_columns |  |  | scifort_yeojohnson_llf_columns_f64 |  | power_transform.yeojohnson_llf_columns |
+| scifort_power_transform_bridge | power_yeojohnson_llf_grid |  |  | scifort_yeojohnson_llf_grid_f64 |  | power_transform.yeojohnson_llf_grid |
+| scifort_power_transform_bridge | power_yeojohnson_normmax |  |  | scifort_yeojohnson_normmax_f64 |  | power_transform.yeojohnson_normmax |
 | scifort_powerlaw_probability_bridge | powerlaw_cdf | scifort_powerlaw_cdf_f64 | scifort_powerlaw_cdf_vec_f64 |  | scifort_powerlaw_cdf_elementwise_f64 | powerlaw.cdf |
 | scifort_powerlaw_probability_bridge | powerlaw_isf | scifort_powerlaw_isf_f64 | scifort_powerlaw_isf_vec_f64 |  | scifort_powerlaw_isf_elementwise_f64 | powerlaw.isf |
 | scifort_powerlaw_probability_bridge | powerlaw_logcdf | scifort_powerlaw_logcdf_f64 | scifort_powerlaw_logcdf_vec_f64 |  | scifort_powerlaw_logcdf_elementwise_f64 | powerlaw.logcdf |

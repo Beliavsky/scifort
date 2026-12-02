@@ -4475,3 +4475,67 @@ passed the pipeline consistency check; its log is `build/probability_plot_check.
 No full FPM build or numerical suite was run for this bounded interface change.
 The relevant native probability-plot and transform paths are covered by the
 focused tests; the full suite remains a final-state pre-merge/release check.
+
+
+### Power-transform fitting and likelihoods (2026-12-02)
+
+The [eleven transform adapters](../../docs/power_transform_c_api.md) expose
+Box-Cox/Yeo-Johnson fits, vector likelihoods, column reductions, power grids
+and normality optimizers through api.power_transform. All four native source
+files are unchanged. The bridge documents 24 array declarations, including
+private validation helpers; eleven public procedures have checked structured
+contracts and [generated shape tables](../../docs/power_transform_bridge_shapes.md).
+No generator/runtime extension or dependency was introduced.
+
+All seven focused test methods passed in checked and optimized builds using
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3,
+NumPy 2.2.6 and SciPy 1.15.3. Public installed SciPy functions provide independent
+likelihood, transform and optimizer-objective references. Column reductions
+and power grids agree with scalar calls; per-column propagation/omission,
+rejected NaNs, empty axes/powers, numerical endpoints and the all-zero
+Yeo-Johnson convention are covered. Native/C equality covers all eleven calls,
+including the native Yeo-Johnson negative-infinity result for a NaN power.
+That convention is documented rather than changed in the wrapper.
+
+C11/C++17 clients exercised all eleven symbols, empty arrays with valid dummy
+storage, and invalid extents. Other checks cover safe fit/search subsets,
+method/NaN-policy IDs, brackets, native output-length guards, layouts, aliases
+and caller-buffer identity. Existing native power-transform reference and
+child-process error tests also passed in both profiles. Their temporary copies
+import the actual scifort_power_transform provider instead of the broad
+scifort_stats facade; no existing tracked test was modified.
+
+Focused Windows mode compiled missing native/interface modules in official
+dependency order against matching completed native-library caches. The two
+profiles ran in separate processes. Checked flags were
+`-O0 -g -fcheck=all -fbacktrace`; optimized flags were `-O3`. Both also used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+C clients used `-std=c11` or `-std=c++17` with `-Wall -Wextra -Werror`.
+
+Exact CMD validation commands (baseline cache names are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_power_transform_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_power_transform_c_api.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+Without the baseline variable, the same test builds both complete current
+libraries. Reuse caches only when their native executable code is known to
+match. Focused mode instantiates the changed generated group; it does not build
+the complete current DLL. The closure increased from 611 to 613 sources,
+adding only the bridge and its generated module. Static review preserves every
+existing Python class/specification and API registration and verifies unchanged
+native sources, shape comments, source ASCII, line lengths and local links.
+All 913 generated artifacts passed the pipeline consistency check. Logs are
+`build/power_transform_*_tests.log` and `build/power_transform_check.log`
+(not tracked).
+
+No full FPM build or numerical suite was run for this bounded interface change.
+Focused tests cover the new calls and their native transform dependencies;
+the full suite remains a final-state pre-merge/release check. Higher-rank,
+arbitrary-axis, keepdims and all-elements likelihood reductions remain native
+Fortran capabilities beyond this interface batch.

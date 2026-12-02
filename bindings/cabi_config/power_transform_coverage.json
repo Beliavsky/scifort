@@ -1,0 +1,620 @@
+{
+  "generated_symbol_count": 11,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "y",
+        "lmbda",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_boxcox_fit",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "y is empty and lmbda is NaN",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lmbda",
+        "nan_policy",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_boxcox_llf",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "the likelihood is NaN",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_llf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lmbda",
+        "nan_policy",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_boxcox_llf_columns",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "each of the k column likelihoods is NaN",
+            "dimension": "n",
+            "value": 0
+          },
+          {
+            "description": "values is empty",
+            "dimension": "k",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "k": {
+            "argument": "data",
+            "axis": 2
+          },
+          "n": {
+            "argument": "data",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n",
+          "k"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_llf_columns_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "powers",
+        "nan_policy",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_boxcox_llf_grid",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "each requested likelihood is NaN",
+            "dimension": "n",
+            "value": 0
+          },
+          {
+            "description": "values is empty; policy validation still applies",
+            "dimension": "k",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "k": {
+            "argument": "powers",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "powers": [
+          "k"
+        ],
+        "values": [
+          "k"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_llf_grid_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "bracket",
+        "method",
+        "lmbda",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "b"
+      ],
+      "dimensions": {
+        "b": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_boxcox_normmax",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "b": {
+            "argument": "bracket",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "b": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bracket": [
+          "b"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_normmax_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "bracket",
+        "pearson",
+        "mle",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "b"
+      ],
+      "dimensions": {
+        "b": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_boxcox_normmax_all",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "b": {
+            "argument": "bracket",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "b": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bracket": [
+          "b"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boxcox_normmax_all_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "lmbda",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_yeojohnson_fit",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "y is empty and lmbda is NaN",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yeojohnson_fit_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lmbda",
+        "nan_policy",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_yeojohnson_llf",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "the likelihood is NaN",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yeojohnson_llf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "data",
+        "lmbda",
+        "nan_policy",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_yeojohnson_llf_columns",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "each of the k column likelihoods is NaN",
+            "dimension": "n",
+            "value": 0
+          },
+          {
+            "description": "values is empty",
+            "dimension": "k",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "k": {
+            "argument": "data",
+            "axis": 2
+          },
+          "n": {
+            "argument": "data",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "data": [
+          "n",
+          "k"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yeojohnson_llf_columns_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "powers",
+        "nan_policy",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "k"
+      ],
+      "dimensions": {
+        "k": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_yeojohnson_llf_grid",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "each requested likelihood is NaN",
+            "dimension": "n",
+            "value": 0
+          },
+          {
+            "description": "values is empty; policy validation still applies",
+            "dimension": "k",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "k": {
+            "argument": "powers",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "powers": [
+          "k"
+        ],
+        "values": [
+          "k"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yeojohnson_llf_grid_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "bracket",
+        "lmbda",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "b"
+      ],
+      "dimensions": {
+        "b": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "power_yeojohnson_normmax",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "b": {
+            "argument": "bracket",
+            "axis": null
+          },
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "b": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "bracket": [
+          "b"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yeojohnson_normmax_f64"
+      ]
+    }
+  ],
+  "public_api_count": 11,
+  "source": "src/c_api/power_transform_bridge.f90",
+  "source_sha256": "e6674f3c21d8adcdc5a6dbe42976a7a8fbeda7b3fa76743ea8d6cf3e9a4138d6"
+}

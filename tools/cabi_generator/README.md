@@ -1248,3 +1248,11 @@ names; the bridge validates parameter counts, brackets and native terminating
 input paths. No string/callback/backend extension is introduced. See
 [contracts](../../docs/probability_plot_c_api.md) and the
 [generated shape tables](../../docs/probability_plot_bridge_shapes.md).
+
+
+The power_transform policy adds eleven status-returning fits, optimizers and
+likelihood calls with the existing structured-array backend. Column reductions
+use native scalar kernels on shape-(n,k) data, returning shape-(k) likelihoods;
+power grids share one shape-(n) sample across k candidate powers. There is no
+backend/runtime extension. See [contracts](../../docs/power_transform_c_api.md)
+and [generated shape tables](../../docs/power_transform_bridge_shapes.md).

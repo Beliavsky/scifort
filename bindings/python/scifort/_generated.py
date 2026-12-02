@@ -51855,6 +51855,232 @@ class Poisson_binom(ArrayGroup):
         """Return the native scalar value."""
         return self._invoke('sf', {'k': k, 'p': p, 'loc': loc}, None)
 
+class Power_transform(ArrayGroup):
+    _specs = {'boxcox_fit': {'arguments': ['x', 'y', 'lmbda', 'status'],
+                    'definitions': {'n': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['n'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'lmbda': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'y': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                    'minimums': {'n': 0},
+                    'outputs': ['y', 'lmbda'],
+                    'shapes': {'x': ['n'], 'y': ['n']},
+                    'status': 'status',
+                    'symbol': 'scifort_boxcox_fit_f64'},
+     'boxcox_llf': {'arguments': ['x', 'lmbda', 'nan_policy', 'value', 'status'],
+                    'definitions': {'n': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['n'],
+                    'inputs': ['x', 'lmbda', 'nan_policy'],
+                    'logical_inputs': {},
+                    'metadata': {'lmbda': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'n': 0},
+                    'outputs': ['value'],
+                    'shapes': {'x': ['n']},
+                    'status': 'status',
+                    'symbol': 'scifort_boxcox_llf_f64'},
+     'boxcox_llf_columns': {'arguments': ['data', 'lmbda', 'nan_policy', 'values', 'status'],
+                            'definitions': {'k': {'argument': 'data', 'axis': 2},
+                                            'n': {'argument': 'data', 'axis': 1}},
+                            'dimensions': ['n', 'k'],
+                            'inputs': ['data', 'lmbda', 'nan_policy'],
+                            'logical_inputs': {},
+                            'metadata': {'data': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                         'lmbda': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                         'nan_policy': {'category': 'integer',
+                                                        'intent': 'in',
+                                                        'rank': 0},
+                                         'values': {'category': 'real',
+                                                    'intent': 'out',
+                                                    'rank': 1}},
+                            'minimums': {'k': 0, 'n': 0},
+                            'outputs': ['values'],
+                            'shapes': {'data': ['n', 'k'], 'values': ['k']},
+                            'status': 'status',
+                            'symbol': 'scifort_boxcox_llf_columns_f64'},
+     'boxcox_llf_grid': {'arguments': ['x', 'powers', 'nan_policy', 'values', 'status'],
+                         'definitions': {'k': {'argument': 'powers', 'axis': None},
+                                         'n': {'argument': 'x', 'axis': None}},
+                         'dimensions': ['n', 'k'],
+                         'inputs': ['x', 'powers', 'nan_policy'],
+                         'logical_inputs': {},
+                         'metadata': {'nan_policy': {'category': 'integer',
+                                                     'intent': 'in',
+                                                     'rank': 0},
+                                      'powers': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'values': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                         'minimums': {'k': 0, 'n': 0},
+                         'outputs': ['values'],
+                         'shapes': {'powers': ['k'], 'values': ['k'], 'x': ['n']},
+                         'status': 'status',
+                         'symbol': 'scifort_boxcox_llf_grid_f64'},
+     'boxcox_normmax': {'arguments': ['x', 'bracket', 'method', 'lmbda', 'status'],
+                        'definitions': {'b': {'argument': 'bracket', 'axis': None},
+                                        'n': {'argument': 'x', 'axis': None}},
+                        'dimensions': ['n', 'b'],
+                        'inputs': ['x', 'bracket', 'method'],
+                        'logical_inputs': {},
+                        'metadata': {'bracket': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'lmbda': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'method': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'b': 0, 'n': 0},
+                        'outputs': ['lmbda'],
+                        'shapes': {'bracket': ['b'], 'x': ['n']},
+                        'status': 'status',
+                        'symbol': 'scifort_boxcox_normmax_f64'},
+     'boxcox_normmax_all': {'arguments': ['x', 'bracket', 'pearson', 'mle', 'status'],
+                            'definitions': {'b': {'argument': 'bracket', 'axis': None},
+                                            'n': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['n', 'b'],
+                            'inputs': ['x', 'bracket'],
+                            'logical_inputs': {},
+                            'metadata': {'bracket': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                         'mle': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                         'pearson': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 0},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'b': 0, 'n': 0},
+                            'outputs': ['pearson', 'mle'],
+                            'shapes': {'bracket': ['b'], 'x': ['n']},
+                            'status': 'status',
+                            'symbol': 'scifort_boxcox_normmax_all_f64'},
+     'yeojohnson_fit': {'arguments': ['x', 'y', 'lmbda', 'status'],
+                        'definitions': {'n': {'argument': 'x', 'axis': None}},
+                        'dimensions': ['n'],
+                        'inputs': ['x'],
+                        'logical_inputs': {},
+                        'metadata': {'lmbda': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'y': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                        'minimums': {'n': 0},
+                        'outputs': ['y', 'lmbda'],
+                        'shapes': {'x': ['n'], 'y': ['n']},
+                        'status': 'status',
+                        'symbol': 'scifort_yeojohnson_fit_f64'},
+     'yeojohnson_llf': {'arguments': ['x', 'lmbda', 'nan_policy', 'value', 'status'],
+                        'definitions': {'n': {'argument': 'x', 'axis': None}},
+                        'dimensions': ['n'],
+                        'inputs': ['x', 'lmbda', 'nan_policy'],
+                        'logical_inputs': {},
+                        'metadata': {'lmbda': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                     'nan_policy': {'category': 'integer',
+                                                    'intent': 'in',
+                                                    'rank': 0},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'n': 0},
+                        'outputs': ['value'],
+                        'shapes': {'x': ['n']},
+                        'status': 'status',
+                        'symbol': 'scifort_yeojohnson_llf_f64'},
+     'yeojohnson_llf_columns': {'arguments': ['data', 'lmbda', 'nan_policy', 'values', 'status'],
+                                'definitions': {'k': {'argument': 'data', 'axis': 2},
+                                                'n': {'argument': 'data', 'axis': 1}},
+                                'dimensions': ['n', 'k'],
+                                'inputs': ['data', 'lmbda', 'nan_policy'],
+                                'logical_inputs': {},
+                                'metadata': {'data': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 2},
+                                             'lmbda': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 0},
+                                             'nan_policy': {'category': 'integer',
+                                                            'intent': 'in',
+                                                            'rank': 0},
+                                             'values': {'category': 'real',
+                                                        'intent': 'out',
+                                                        'rank': 1}},
+                                'minimums': {'k': 0, 'n': 0},
+                                'outputs': ['values'],
+                                'shapes': {'data': ['n', 'k'], 'values': ['k']},
+                                'status': 'status',
+                                'symbol': 'scifort_yeojohnson_llf_columns_f64'},
+     'yeojohnson_llf_grid': {'arguments': ['x', 'powers', 'nan_policy', 'values', 'status'],
+                             'definitions': {'k': {'argument': 'powers', 'axis': None},
+                                             'n': {'argument': 'x', 'axis': None}},
+                             'dimensions': ['n', 'k'],
+                             'inputs': ['x', 'powers', 'nan_policy'],
+                             'logical_inputs': {},
+                             'metadata': {'nan_policy': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'rank': 0},
+                                          'powers': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                          'values': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'k': 0, 'n': 0},
+                             'outputs': ['values'],
+                             'shapes': {'powers': ['k'], 'values': ['k'], 'x': ['n']},
+                             'status': 'status',
+                             'symbol': 'scifort_yeojohnson_llf_grid_f64'},
+     'yeojohnson_normmax': {'arguments': ['x', 'bracket', 'lmbda', 'status'],
+                            'definitions': {'b': {'argument': 'bracket', 'axis': None},
+                                            'n': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['n', 'b'],
+                            'inputs': ['x', 'bracket'],
+                            'logical_inputs': {},
+                            'metadata': {'bracket': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                         'lmbda': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'b': 0, 'n': 0},
+                            'outputs': ['lmbda'],
+                            'shapes': {'bracket': ['b'], 'x': ['n']},
+                            'status': 'status',
+                            'symbol': 'scifort_yeojohnson_normmax_f64'}}
+
+    def boxcox_fit(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('boxcox_fit', {'x': x}, out)
+
+    def boxcox_llf(self, x, lmbda, nan_policy=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('boxcox_llf', {'x': x, 'lmbda': lmbda, 'nan_policy': nan_policy}, out)
+
+    def boxcox_llf_columns(self, data, lmbda, nan_policy=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('boxcox_llf_columns', {'data': data, 'lmbda': lmbda, 'nan_policy': nan_policy}, out)
+
+    def boxcox_llf_grid(self, x, powers, nan_policy=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('boxcox_llf_grid', {'x': x, 'powers': powers, 'nan_policy': nan_policy}, out)
+
+    def boxcox_normmax(self, x, bracket, method=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('boxcox_normmax', {'x': x, 'bracket': bracket, 'method': method}, out)
+
+    def boxcox_normmax_all(self, x, bracket, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('boxcox_normmax_all', {'x': x, 'bracket': bracket}, out)
+
+    def yeojohnson_fit(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yeojohnson_fit', {'x': x}, out)
+
+    def yeojohnson_llf(self, x, lmbda, nan_policy=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yeojohnson_llf', {'x': x, 'lmbda': lmbda, 'nan_policy': nan_policy}, out)
+
+    def yeojohnson_llf_columns(self, data, lmbda, nan_policy=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yeojohnson_llf_columns', {'data': data, 'lmbda': lmbda, 'nan_policy': nan_policy}, out)
+
+    def yeojohnson_llf_grid(self, x, powers, nan_policy=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yeojohnson_llf_grid', {'x': x, 'powers': powers, 'nan_policy': nan_policy}, out)
+
+    def yeojohnson_normmax(self, x, bracket, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yeojohnson_normmax', {'x': x, 'bracket': bracket}, out)
+
 class Random_correlation(ArrayGroup):
     _specs = {'rvs': {'arguments': ['state', 'eigs', 'sample', 'status', 'tol', 'diag_tol'],
              'definitions': {'n': {'argument': 'eigs', 'axis': None}},
@@ -56314,6 +56540,7 @@ class API(Library):
         self.ortho_group = Ortho_group(self._library)
         self.plots = Plots(self._library)
         self.poisson_binom = Poisson_binom(self._library)
+        self.power_transform = Power_transform(self._library)
         self.random_correlation = Random_correlation(self._library)
         self.random_table = Random_table(self._library)
         self.sampling_bridge = Sampling_bridge(self._library)

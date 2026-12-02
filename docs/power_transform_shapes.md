@@ -84,3 +84,10 @@ own checked/optimized interface and independent numerical tests.
 This completes the three probability-transform files deferred by the earlier
 [distribution shape screen](distribution_shape_audit.md); the broader plotting,
 QMC, sample-distance and sensitivity files remain outside this review.
+
+
+The [C/Python transform bridge](power_transform_c_api.md) now exposes eleven
+vector/matrix fitting, optimization and likelihood calls with status returns.
+Its [generated shape tables](power_transform_bridge_shapes.md) cover public
+contracts; all 24 bridge array declarations, including private helpers, are
+documented. The native files and their higher-rank APIs remain unchanged.

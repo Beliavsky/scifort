@@ -13371,3 +13371,14 @@ procedure body, numerical coefficient, search algorithm or third-party notice
 was changed. Existing native provenance remains applicable. Reference tests use
 public installed SciPy APIs; no reference implementation was imported or
 adapted. Native custom callbacks are retained and not exposed through this ABI.
+
+
+## 2026-12-02 - Power-transform C/Python fitting and likelihood adapters
+
+The eleven adapters, validation helpers, policies and interface tests are
+original MIT SciFort code forwarding the existing power_transform_engine.f90
+routines. Column and power-grid calls repeat the native scalar likelihood
+kernel without changing its algorithm. Native numerical procedures, constants,
+search rules and third-party notices are unchanged. Existing provenance remains
+applicable. Public installed SciPy APIs provide independent likelihood and
+objective references; no external implementation source was copied or adapted.

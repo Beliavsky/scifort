@@ -159,5 +159,6 @@
   "studentized_range.json",
   "distribution_special.json",
   "integrals.json",
-  "probability_plot.json"
+  "probability_plot.json",
+  "power_transform.json"
 ]

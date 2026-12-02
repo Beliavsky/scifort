@@ -1,0 +1,298 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/power_transform_bridge.f90",
+  "module": "scifort_power_transform_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_power_transform",
+  "header_guard": "SCIFORT_GENERATED_POWER_TRANSFORM_H",
+  "functions": {},
+  "argument_docs": {
+    "n": "sample length, nonnegative",
+    "k": "number of columns or powers, nonnegative",
+    "b": "bracket length: 0 or 2",
+    "x": "sample observations; see method contract",
+    "y": "transformed observations",
+    "data": "column-major matrix; each column is one sample",
+    "lmbda": "transform power",
+    "powers": "candidate transform powers",
+    "values": "likelihoods in input column/power order",
+    "value": "native log-likelihood, including NaN/infinity",
+    "bracket": "empty default or finite increasing two-entry seed",
+    "method": "0 Pearson correlation; 1 maximum likelihood",
+    "nan_policy": "0 propagate; 1 omit; 2 reject NaNs with status 2",
+    "pearson": "Pearson-correlation maximizing power",
+    "mle": "maximum-likelihood power",
+    "status": "0 success; 1 invalid extent; 2 invalid options/data"
+  },
+  "subroutines": {
+    "power_boxcox_fit": {
+      "symbol": "scifort_boxcox_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native boxcox_fit with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_boxcox_llf": {
+      "symbol": "scifort_boxcox_llf_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native boxcox_llf with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_boxcox_llf_columns": {
+      "symbol": "scifort_boxcox_llf_columns_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n",
+          "k"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native boxcox_llf_columns with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_boxcox_llf_grid": {
+      "symbol": "scifort_boxcox_llf_grid_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "powers": [
+          "k"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native boxcox_llf_grid with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_yeojohnson_fit": {
+      "symbol": "scifort_yeojohnson_fit_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native yeojohnson_fit with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_yeojohnson_llf": {
+      "symbol": "scifort_yeojohnson_llf_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native yeojohnson_llf with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_yeojohnson_llf_columns": {
+      "symbol": "scifort_yeojohnson_llf_columns_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n",
+          "k"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native yeojohnson_llf_columns with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_yeojohnson_llf_grid": {
+      "symbol": "scifort_yeojohnson_llf_grid_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "k",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "powers": [
+          "k"
+        ],
+        "values": [
+          "k"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native yeojohnson_llf_grid with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_boxcox_normmax": {
+      "symbol": "scifort_boxcox_normmax_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "b",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "bracket": [
+          "b"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native boxcox_normmax with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_yeojohnson_normmax": {
+      "symbol": "scifort_yeojohnson_normmax_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "b",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "bracket": [
+          "b"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native yeojohnson_normmax with reviewed shape and status contracts.",
+      "shape_contract": true
+    },
+    "power_boxcox_normmax_all": {
+      "symbol": "scifort_boxcox_normmax_all_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "b",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "bracket": [
+          "b"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native boxcox_normmax_all with reviewed shape and status contracts.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/power_transform_generated.f90",
+    "header": "include/scifort_generated_power_transform.h",
+    "coverage": "bindings/cabi_config/power_transform_coverage.json",
+    "shape_documentation": "docs/power_transform_bridge_shapes.md"
+  }
+}

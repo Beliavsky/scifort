@@ -138,6 +138,9 @@ paired scalar/array `sici` and `shichi` results through `api.integrals`.
 [Named probability plots, PPCC searches/grids and normality plots](docs/probability_plot_c_api.md)
 are available through `api.plots` with integer status returns.
 
+[Box-Cox/Yeo-Johnson fitting, likelihood reductions and normality optimization](docs/power_transform_c_api.md)
+are available through `api.power_transform`.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

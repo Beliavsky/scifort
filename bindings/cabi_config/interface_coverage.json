@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 1042,
+    "array_adapters": 1053,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 2292,
-    "python": 2214,
+    "exports": 2303,
+    "python": 2225,
     "scalar": 1172
   },
   "procedures": [
@@ -14823,6 +14823,72 @@
       "python": "poisson.sf",
       "scalar": "scifort_poisson_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_boxcox_fit_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_boxcox_fit",
+      "python": "power_transform.boxcox_fit"
+    },
+    {
+      "array_adapter": "scifort_boxcox_llf_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_boxcox_llf",
+      "python": "power_transform.boxcox_llf"
+    },
+    {
+      "array_adapter": "scifort_boxcox_llf_columns_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_boxcox_llf_columns",
+      "python": "power_transform.boxcox_llf_columns"
+    },
+    {
+      "array_adapter": "scifort_boxcox_llf_grid_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_boxcox_llf_grid",
+      "python": "power_transform.boxcox_llf_grid"
+    },
+    {
+      "array_adapter": "scifort_boxcox_normmax_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_boxcox_normmax",
+      "python": "power_transform.boxcox_normmax"
+    },
+    {
+      "array_adapter": "scifort_boxcox_normmax_all_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_boxcox_normmax_all",
+      "python": "power_transform.boxcox_normmax_all"
+    },
+    {
+      "array_adapter": "scifort_yeojohnson_fit_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_yeojohnson_fit",
+      "python": "power_transform.yeojohnson_fit"
+    },
+    {
+      "array_adapter": "scifort_yeojohnson_llf_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_yeojohnson_llf",
+      "python": "power_transform.yeojohnson_llf"
+    },
+    {
+      "array_adapter": "scifort_yeojohnson_llf_columns_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_yeojohnson_llf_columns",
+      "python": "power_transform.yeojohnson_llf_columns"
+    },
+    {
+      "array_adapter": "scifort_yeojohnson_llf_grid_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_yeojohnson_llf_grid",
+      "python": "power_transform.yeojohnson_llf_grid"
+    },
+    {
+      "array_adapter": "scifort_yeojohnson_normmax_f64",
+      "module": "scifort_power_transform_bridge",
+      "procedure": "power_yeojohnson_normmax",
+      "python": "power_transform.yeojohnson_normmax"
     },
     {
       "bulk": "scifort_powerlaw_cdf_vec_f64",

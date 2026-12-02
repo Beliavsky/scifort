@@ -20,6 +20,7 @@
     "ortho_group",
     "plots",
     "poisson_binom",
+    "power_transform",
     "random_correlation",
     "random_table",
     "sampling_bridge",
@@ -1223,6 +1224,10 @@
       "src/c_api/poisson_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/power_transform_generated.f90": [
+      "src/c_api/power_transform_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/powerlaw_generated.f90": [
       "src/c_api/powerlaw_probability_bridge.f90",
       "src/kinds.f90"
@@ -1643,6 +1648,10 @@
     "src/c_api/poisson_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/poisson.f90"
+    ],
+    "src/c_api/power_transform_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/power_transform_engine.f90"
     ],
     "src/c_api/powerlaw_probability_bridge.f90": [
       "src/kinds.f90",
@@ -3488,6 +3497,7 @@
     "scifort_c_api_generated_planck": "src/c_api/generated/planck_generated.f90",
     "scifort_c_api_generated_poisson": "src/c_api/generated/poisson_generated.f90",
     "scifort_c_api_generated_poisson_binom": "src/c_api/generated/poisson_binom_generated.f90",
+    "scifort_c_api_generated_power_transform": "src/c_api/generated/power_transform_generated.f90",
     "scifort_c_api_generated_powerlaw": "src/c_api/generated/powerlaw_generated.f90",
     "scifort_c_api_generated_powerlognorm": "src/c_api/generated/powerlognorm_generated.f90",
     "scifort_c_api_generated_powernorm": "src/c_api/generated/powernorm_generated.f90",
@@ -3736,6 +3746,7 @@
     "scifort_power_transform": "src/stats/power_transform.f90",
     "scifort_power_transform_1_8": "src/stats/power_transform_1_8.f90",
     "scifort_power_transform_9_15": "src/stats/power_transform_9_15.f90",
+    "scifort_power_transform_bridge": "src/c_api/power_transform_bridge.f90",
     "scifort_power_transform_engine": "src/stats/power_transform_engine.f90",
     "scifort_powerlaw": "src/stats/powerlaw.f90",
     "scifort_powerlaw_probability_bridge": "src/c_api/powerlaw_probability_bridge.f90",
@@ -4108,6 +4119,7 @@
     "src/c_api/generated/planck_generated.f90": "8c51202a4e78c5ac10b2e7c6b0685c189b2269b8afc1409e96ed886bef06330e",
     "src/c_api/generated/poisson_binom_generated.f90": "c1f17721ad3045772b05378009919e6212aeb9cabe373c4ec60584aca0b420e6",
     "src/c_api/generated/poisson_generated.f90": "997e2e6be992358955d6a2e1da30c254cdf5b4ca769dc0ed5b07a62579bc5e27",
+    "src/c_api/generated/power_transform_generated.f90": "424b4c3c55ba4a1ab858b41c4e370a095787fec53b9ac524ed859559437b0508",
     "src/c_api/generated/powerlaw_generated.f90": "664ab55bf7e21adbfbd9f60d0d39d58e5a8a7ce7514dfec6c3571308625129e5",
     "src/c_api/generated/powerlognorm_generated.f90": "5d9b4c34eaaed9f42b312b2dfe8a4febd7c8a031225caca6b0dc8fbd46ea6a53",
     "src/c_api/generated/powernorm_generated.f90": "96de04167e35693d6febb7ff7c878a9cd4b4dfa83471869593a86bcbcba1218b",
@@ -4209,6 +4221,7 @@
     "src/c_api/pearson3_probability_bridge.f90": "2ada402b13122bec9627ee27ddc3b95ca529cbb6e2274f4befc04e1d3453b4a3",
     "src/c_api/planck_probability_bridge.f90": "60e5f8a3925191901b293a91813e20aeaead8730f60906d76da1bba1f51e6fc0",
     "src/c_api/poisson_probability_bridge.f90": "caacade442240d4f4d18c99271a5def1113d0f8a0fd08317638c89c72b2f3ebe",
+    "src/c_api/power_transform_bridge.f90": "e6674f3c21d8adcdc5a6dbe42976a7a8fbeda7b3fa76743ea8d6cf3e9a4138d6",
     "src/c_api/powerlaw_probability_bridge.f90": "a77fd26c249a0a3afd77b243454a9660baad95642e4e6f81965c7ad48a744bd0",
     "src/c_api/powerlognorm_probability_bridge.f90": "77832c89f5f0d9a5b773795fc509eb478c17f96213e0c842f6bd4e4953f60829",
     "src/c_api/powernorm_probability_bridge.f90": "052975ecb1834c413a1b857599b1870091684bc18c77bd9ba1838f9d137eb15f",
@@ -4990,10 +5003,12 @@
     "src/c_api/generated/planck_generated.f90",
     "src/c_api/generated/poisson_binom_generated.f90",
     "src/c_api/generated/poisson_generated.f90",
+    "src/stats/power_transform_engine.f90",
+    "src/c_api/power_transform_bridge.f90",
+    "src/c_api/generated/power_transform_generated.f90",
     "src/c_api/generated/powerlaw_generated.f90",
     "src/c_api/generated/powerlognorm_generated.f90",
     "src/c_api/generated/powernorm_generated.f90",
-    "src/stats/power_transform_engine.f90",
     "src/stats/power_transform_1_8.f90",
     "src/stats/power_transform_9_15.f90",
     "src/stats/power_transform.f90",

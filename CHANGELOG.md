@@ -1,3 +1,16 @@
+## 2026-12-02 - Power-transform fitting and likelihood interfaces
+
+- Add eleven C/Python calls for Box-Cox/Yeo-Johnson fits, likelihoods, column
+  reductions, power grids and normality optimizers, using existing backends.
+- Validate fitting samples, bracket/method IDs and NaN policies before native
+  terminating paths; retain mathematical NaNs/infinities on valid calls.
+- Preserve empty fits and the native all-zero Yeo-Johnson convention; document
+  the safe fitting subset and column/parameter-grid shape contracts.
+- Document 24 array declarations across public/private bridge procedures,
+  with structured public contracts and generated shape tables.
+- Add independent references, native/C equality, native behavior regressions,
+  memory/status checks and C11/C++17 clients; native algorithms are unchanged.
+
 ## 2026-12-02 - Named probability-plot interfaces
 
 - Add five C/Python interfaces for probability plots, PPCC grids/searches and
