@@ -1,0 +1,97 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/integrals_bridge.f90",
+  "module": "scifort_integrals_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_integrals",
+  "header_guard": "SCIFORT_GENERATED_INTEGRALS_H",
+  "functions": {},
+  "argument_docs": {
+    "x": "real evaluation argument",
+    "si": "sine integral",
+    "ci": "real cosine integral",
+    "shi": "hyperbolic sine integral",
+    "chi": "real hyperbolic cosine integral",
+    "status": "0 valid call; 1 invalid length; numerical NaNs/infinities retained",
+    "n": "number of evaluation points, nonnegative"
+  },
+  "subroutines": {
+    "integrals_sici": {
+      "symbol": "scifort_sici_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired sine/cosine integrals.",
+      "scalar_only": true,
+      "synthetic_status": true,
+      "shape_contract": true
+    },
+    "integrals_sici_array": {
+      "symbol": "scifort_sici_array_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "si": [
+          "n"
+        ],
+        "ci": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired sine/cosine integrals. All buffers have matching length n.",
+      "shape_contract": true
+    },
+    "integrals_shichi": {
+      "symbol": "scifort_shichi_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired hyperbolic sine/cosine integrals.",
+      "scalar_only": true,
+      "synthetic_status": true,
+      "shape_contract": true
+    },
+    "integrals_shichi_array": {
+      "symbol": "scifort_shichi_array_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "shi": [
+          "n"
+        ],
+        "chi": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired hyperbolic sine/cosine integrals. All buffers have matching length n.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/integrals_generated.f90",
+    "header": "include/scifort_generated_integrals.h",
+    "coverage": "bindings/cabi_config/integrals_coverage.json"
+  }
+}

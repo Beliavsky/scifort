@@ -4351,3 +4351,62 @@ artifacts passed the pipeline consistency check; its log is
 No full FPM build or numerical suite was run for this bounded interface and
 comment-only batch. The full suite remains a final-state pre-merge/release check.
 Existing terminating probability-plot error paths remain outside the C ABI.
+
+
+### Zeta and paired exponential integrals (2026-12-02)
+
+The [zeta/integral batch](../../docs/zeta_integral_special.md) adds eight methods
+to `api.special` (140 methods, 420 C symbols total), plus scalar and array
+`sici`/`shichi` methods in `api.integrals` (four C symbols). The existing
+paired-output, scalar-only and structured-shape backends need no extension.
+Native zeta code is unchanged. The native exponential-integral edit documents
+only the private Chebyshev coefficient-capacity constraint. New bridge array
+contracts use n=size(x)>=0 and matching separate output buffers.
+
+All ten focused test methods passed in checked and optimized builds using GNU
+Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, NumPy 2.2.6 and
+SciPy 1.15.3. Each profile ran 160 new native/C comparisons and 1,275 earlier
+comparisons (1,435 total). C11/C++17 clients each exercised 28 new and 255
+previous symbols. Embedded regressions cover all 132 earlier special methods.
+Additional checks cover independent references, real continuation, poles,
+infinities/NaNs, tails and identities, integer conversion, scalar/array
+agreement, paired outputs, empty calls, layouts, output aliases and raw C errors.
+
+Three saved exponent-derivative values and E_100(50) use independent mpmath
+1.3.0 references at 70 decimal digits. SciPy 1.15.3 differs by about 1.3e-7
+relative at E_100(50), while the native result agrees to one binary64 rounding
+unit. Zetac(1000) uses the leading Dirichlet-series term 2^-1000 with a relative
+remainder below 1e-175; installed SciPy returns zero there. Existing numerical
+budgets were retained. Saved constants add no runtime or test dependency.
+
+Focused Windows mode rebuilt the current special interfaces and missing native
+modules in official dependency order against matching completed native-library
+caches. The two profiles ran in separate processes. Checked flags were
+`-O0 -g -fcheck=all -fbacktrace`; optimized flags were `-O3`. Both also used
+`-std=f2018 -fimplicit-none -Werror=implicit-interface -shared -fPIC`.
+C clients used `-std=c11` or `-std=c++17` with `-Wall -Wextra -Werror`.
+
+Exact CMD validation commands (baseline cache names are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_zeta_integral_special.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_zeta_integral_special.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+With the baseline variable unset, the test uses regular standalone builds of
+both complete libraries. Reuse caches only when their native executable code
+is known to match. Focused mode instantiates the changed generated Python
+groups; it does not build the complete current DLL. The native build closure
+increased from 602 to 604 sources, adding only the paired bridge and its
+generated module. Static review preserved every old bridge body, C declaration
+and Python method specification, checked the new API group registration and
+confirmed comment-only native edits, source ASCII, line limits and local links.
+All 905 generated artifacts passed the pipeline consistency check. Logs are
+`build/zeta_integral_*_tests.log` and `build/zeta_integral_check.log` (not tracked).
+
+No full FPM build or numerical suite was run for this bounded interface and
+comment-only batch. The full suite remains a final-state pre-merge/release check.

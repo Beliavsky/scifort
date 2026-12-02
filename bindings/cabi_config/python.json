@@ -5970,6 +5970,13 @@
           "n_samples": 1
         }
       }
+    },
+    "integrals": {
+      "manifests": [
+        "bindings/cabi_config/integrals.json"
+      ],
+      "prefix": "integrals_",
+      "defaults": {}
     }
   }
 }

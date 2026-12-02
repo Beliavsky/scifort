@@ -1,10 +1,12 @@
 # Error and Bessel probability interfaces
 
 This page documents 25 existing native methods exposed under `api.special`.
-The complete group contains 132 methods and 396 C symbols. Each method has
+The complete group contains 140 methods and 420 C symbols. Each method has
 scalar, uniform-parameter bulk and elementwise entry points and NumPy
 broadcasting/output-buffer support. All mathematical inputs are required
 binary64 values, including the integer-valued orders described below.
+
+See also [zeta and exponential-integral interfaces](zeta_integral_special.md).
 
 | Signature, in native argument order | Computes |
 | --- | --- |

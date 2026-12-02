@@ -1,6 +1,6 @@
 # Distribution special-function interfaces
 
-`api.special` contains 132 methods and 396 C symbols. This page documents its
+`api.special` contains 140 methods and 420 C symbols. This page documents its
 47 central/noncentral distribution helpers, using SciPy's argument ordering.
 Related pages cover [24 core probability kernels](core_probability_special.md),
 [17 stable elementary functions](stability_special.md), and
@@ -8,6 +8,8 @@ Related pages cover [24 core probability kernels](core_probability_special.md),
 All mathematical arguments are required. Each method has scalar,
 uniform-parameter bulk and elementwise C entry points, with Python broadcasting
 and caller-owned output buffers.
+
+See also [zeta and exponential-integral interfaces](zeta_integral_special.md).
 
 See also [25 error/Bessel methods and normalizer helpers](bessel_probability_special.md).
 

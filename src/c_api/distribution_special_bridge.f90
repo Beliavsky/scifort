@@ -152,6 +152,14 @@ module scifort_distribution_special_bridge
         native_log_besselk_scaled => log_besselk_scaled, &
         native_log_besselk_order_derivative => log_besselk_order_derivative, &
         native_besselk_log_derivative_x => besselk_log_derivative_x
+    use scifort_zeta, only : native_zeta => zeta
+    use scifort_zeta, only : native_riemann_zeta => zeta
+    use scifort_zeta, only : native_zetac => zetac
+    use scifort_zeta, only : native_hurwitz_zeta => hurwitz_zeta
+    use scifort_zeta, only : native_hurwitz_zeta_derivative => hurwitz_zeta_derivative
+    use scifort_exponential_integrals, only : native_exp1 => exp1
+    use scifort_exponential_integrals, only : native_expi => expi
+    use scifort_exponential_integrals, only : native_expn => expn
     implicit none
     private
     public :: special_bdtr
@@ -286,7 +294,88 @@ module scifort_distribution_special_bridge
     public :: special_log_besselk_scaled
     public :: special_log_besselk_order_derivative
     public :: special_besselk_log_derivative_x
+    public :: special_zeta
+    public :: special_riemann_zeta
+    public :: special_zetac
+    public :: special_hurwitz_zeta
+    public :: special_hurwitz_zeta_derivative
+    public :: special_exp1
+    public :: special_expi
+    public :: special_expn
 contains
+
+    pure elemental function special_zeta(s, q) result(value)
+        !! Real SciPy-style two-argument Hurwitz zeta.
+        real(dp), intent(in) :: s !! real exponent; SciPy-style Hurwitz domain
+        real(dp), intent(in) :: q !! real Hurwitz shift; see endpoint contract
+        real(dp) :: value
+
+        value = native_zeta(s, q)
+    end function special_zeta
+
+    pure elemental function special_riemann_zeta(s) result(value)
+        !! Real Riemann zeta; required-argument spelling of native zeta(s).
+        real(dp), intent(in) :: s !! real Riemann exponent
+        real(dp) :: value
+
+        value = native_riemann_zeta(s)
+    end function special_riemann_zeta
+
+    pure elemental function special_zetac(s) result(value)
+        !! Riemann zeta minus one, evaluated without subtractive cancellation.
+        real(dp), intent(in) :: s !! real Riemann exponent
+        real(dp) :: value
+
+        value = native_zetac(s)
+    end function special_zetac
+
+    pure elemental function special_hurwitz_zeta(s, q) result(value)
+        !! Positive-shift Hurwitz zeta.
+        real(dp), intent(in) :: s !! finite exponent, strictly greater than one
+        real(dp), intent(in) :: q !! finite positive Hurwitz shift
+        real(dp) :: value
+
+        value = native_hurwitz_zeta(s, q)
+    end function special_hurwitz_zeta
+
+    pure elemental function special_hurwitz_zeta_derivative(s, q) result(value)
+        !! Exponent derivative of positive-shift Hurwitz zeta; SciFort extension.
+        real(dp), intent(in) :: s !! finite exponent, strictly greater than one
+        real(dp), intent(in) :: q !! finite positive Hurwitz shift
+        real(dp) :: value
+
+        value = native_hurwitz_zeta_derivative(s, q)
+    end function special_hurwitz_zeta_derivative
+
+    pure elemental function special_exp1(x) result(value)
+        !! Real exponential integral E1.
+        real(dp), intent(in) :: x !! nonnegative real argument
+        real(dp) :: value
+
+        value = native_exp1(x)
+    end function special_exp1
+
+    pure elemental function special_expi(x) result(value)
+        !! Principal real exponential integral Ei.
+        real(dp), intent(in) :: x !! extended real argument
+        real(dp) :: value
+
+        value = native_expi(x)
+    end function special_expi
+
+    pure elemental function special_expn(n, x) result(value)
+        !! Generalized exponential integral E_n with checked integer order.
+        real(dp), intent(in) :: n !! integer-valued nonnegative order
+        real(dp), intent(in) :: x !! nonnegative real argument
+        real(dp) :: value
+
+        if (.not. valid_count(n)) then
+            value = quiet_nan(0.0_dp)
+            return
+        end if
+        value = native_expn(int(n), x)
+    end function special_expn
+
 
     pure elemental function special_dawsn(x) result(value)
         !! Dawson integral on the real line.

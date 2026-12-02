@@ -13337,3 +13337,26 @@ received procedure/dummy documentation. The 33 colon-bound declarations include
 allocated outputs as well as assumed-shape inputs. Parameter counts, pairing,
 output sizes, empty cases and existing terminating errors are described;
 comment-stripped executable source is unchanged. No plotting C ABI is added.
+
+
+## 2026-12-02 - Zeta and paired exponential-integral interfaces
+
+Eight required-argument special forwarders, four paired scalar/array adapters,
+configuration and interface tests are original MIT SciFort code. The zeta and
+exponential-integral algorithms and constants are unchanged. Existing MATH77
+BSD-style notices for sici are retained in full, together with existing native
+provenance. Only the private Chebyshev helper comments changed in numerical
+source. There is no imported implementation or new dependency.
+
+Three fixed Hurwitz-zeta exponent-derivative references were evaluated with
+mpmath 1.3.0 at 70 decimal digits for exact binary64 inputs and saved in the
+test. Other references use public installed SciPy APIs and mathematical
+identities. No reference implementation source was copied or adapted.
+
+The E_100(50) tail reference was independently evaluated with mpmath 1.3.0
+at 70 decimal digits. SciPy 1.15.3 differs by about 1.3e-7 relative there,
+while SciFort agrees to one binary64 rounding unit. The zetac(1000) oracle
+uses 2^-1000 and the positive Dirichlet-series remainder bound
+sum(n^-1000,n>=3)<=3^-1000*(1+3/999). This remainder is below 1e-175 relative
+to the leading term; SciPy returns zero for this representable tail. No
+numerical tolerance was relaxed and no implementation source was copied.

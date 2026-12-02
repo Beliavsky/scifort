@@ -1,12 +1,14 @@
 # Core probability special-function interfaces
 
 This page documents 24 existing core kernels in `api.special`. The full group
-has 132 methods and 396 C symbols, including
+has 140 methods and 420 C symbols, including
 [47 distribution helpers](distribution_special.md),
 [17 stable elementary functions](stability_special.md) and
 [19 gamma/probability special methods](gamma_probability_special.md).
 Every method has scalar, uniform-parameter bulk and elementwise forms.
 All mathematical arguments are required binary64 values.
+
+See also [zeta and exponential-integral interfaces](zeta_integral_special.md).
 
 See also [25 error/Bessel methods and normalizer helpers](bessel_probability_special.md).
 

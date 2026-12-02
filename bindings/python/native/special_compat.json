@@ -183,12 +183,27 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_exp1",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_expi",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_expit",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
     {
       "procedure": "special_expm1",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_expn",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -289,6 +304,16 @@
     },
     {
       "procedure": "special_gdtrix",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_hurwitz_zeta",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_hurwitz_zeta_derivative",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
     },
@@ -618,6 +643,11 @@
       "state": "excluded"
     },
     {
+      "procedure": "special_riemann_zeta",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
       "procedure": "special_softplus",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
@@ -661,9 +691,19 @@
       "procedure": "special_yn",
       "reason": "Provided by the primary C ABI build, not the standalone supplement.",
       "state": "excluded"
+    },
+    {
+      "procedure": "special_zeta",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "special_zetac",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
     }
   ],
-  "public_api_count": 132,
+  "public_api_count": 140,
   "source": "src/c_api/distribution_special_bridge.f90",
-  "source_sha256": "2d593bc4bfcc04f92548878017c73c4973cf0d4be7e335bf08bc616c64e977d6"
+  "source_sha256": "c968077373abec88282e330df24bd9478e020bd64124a18ccbf53b9c7ffbf47b"
 }

@@ -1,11 +1,13 @@
 # Stable elementary probability interfaces
 
 This page documents 17 stable elementary functions in `api.special`.
-The full group contains 132 methods and 396 C symbols; see also the
+The full group contains 140 methods and 420 C symbols; see also the
 [19 gamma/probability special methods](gamma_probability_special.md).
 All mathematical arguments are required binary64 values. Each method has scalar,
 uniform-parameter bulk and elementwise C entry points, plus Python broadcasting
 and optional caller-owned output arrays.
+
+See also [zeta and exponential-integral interfaces](zeta_integral_special.md).
 
 See also [25 error/Bessel methods and normalizer helpers](bessel_probability_special.md).
 

@@ -66,6 +66,7 @@
 #include "scifort_generated_halfnorm.h"
 #include "scifort_generated_hypergeom.h"
 #include "scifort_generated_hypsecant.h"
+#include "scifort_generated_integrals.h"
 #include "scifort_generated_invgamma.h"
 #include "scifort_generated_invgauss.h"
 #include "scifort_generated_invweibull.h"

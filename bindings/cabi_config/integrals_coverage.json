@@ -1,0 +1,169 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "shi",
+        "chi",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integrals_shichi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_shichi_f64"
+      ],
+      "synthetic_status": true
+    },
+    {
+      "arguments": [
+        "x",
+        "shi",
+        "chi",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integrals_shichi_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "both outputs are empty and no arguments are evaluated",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "chi": [
+          "n"
+        ],
+        "shi": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_shichi_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "si",
+        "ci",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integrals_sici",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sici_f64"
+      ],
+      "synthetic_status": true
+    },
+    {
+      "arguments": [
+        "x",
+        "si",
+        "ci",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integrals_sici_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "both outputs are empty and no arguments are evaluated",
+            "dimension": "n",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "n": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ci": [
+          "n"
+        ],
+        "si": [
+          "n"
+        ],
+        "x": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sici_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/integrals_bridge.f90",
+  "source_sha256": "0891d82fa70b93ea3277927204e6f8482c1f6929af61cd592d814f04518e1e10"
+}

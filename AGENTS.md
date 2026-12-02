@@ -139,7 +139,8 @@ Never trade away correctness or provenance merely to add more functions.
   unitary-group sampling, paired normal-inverse-gamma samples and Gaussian-KDE
   bridge procedures, reviewed empirical-distribution bridge procedures, and reviewed
   censored-likelihood, ordinary continuous/discrete-likelihood, univariate-sampling
-  and bounded-fitting bridge procedures.
+  and bounded-fitting bridge procedures, plus reviewed paired real-integral
+  bridge procedures.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

@@ -1227,3 +1227,14 @@ methods, 396 symbols total). Six named normalizer helpers are SciFort extensions
 kn/yn reuse the checked binary64 integer adapter. No backend change is required.
 See [contracts](../../docs/bessel_probability_special.md) and
 [probability-plot shape comments](../../docs/probability_plot_shapes.md).
+
+
+The special policy now includes eight zeta/exponential-integral methods (140
+methods, 420 symbols). The separate integrals policy demonstrates paired scalar
+outputs and matching array outputs with the existing scalar_only/subroutine
+backends. Python api.integrals returns ArrayResult for both forms. No backend
+extension is needed. See [contracts](../../docs/zeta_integral_special.md).
+
+The paired integral bridge opts into the existing structured shape prototype.
+Its `n=size(x)>=0` annotations and matching output shapes are checked against
+`integrals.json`; scalar paired policies use empty dimension contracts.

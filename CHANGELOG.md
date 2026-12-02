@@ -1,3 +1,13 @@
+## 2026-12-02 - Zeta and exponential-integral interfaces
+
+- Add eight required-argument special methods (140 methods, 420 C symbols total),
+  including guarded integer E_n orders and an exponent-derivative extension.
+- Add scalar and matching-array paired sici/shichi adapters through the existing
+  backends, with four C symbols and Python ArrayResult outputs in api.integrals.
+- Document the Chebyshev helper capacity and all paired bridge shapes/empty cases.
+- Preserve native algorithms, coefficients, provenance and endpoint conventions;
+  add independent-reference, native/C, C11/C++17 and memory-contract checks.
+
 ## 2026-11-30 - Error/Bessel interfaces and probability-plot shape contracts
 
 - Add 25 error/Bessel and normalizer methods to `api.special`: 75 new C symbols,

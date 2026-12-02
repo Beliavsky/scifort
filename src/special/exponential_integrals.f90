@@ -355,7 +355,10 @@ contains
     end subroutine sici
 
     pure function chebyshev_value(p, degree, x) result(value)
-        real(dp), intent(in) :: p(:) !! transform pair followed by Chebyshev coefficients
+        !! Evaluate the transformed Chebyshev expansion using backward recurrence.
+        !! d=degree>=0; require size(p)>=d+3 and p(2)/=0. Entries 1:2 define the transform.
+        !! Entry 3 is the constant term and entries 4:d+3 hold the remaining coefficients.
+        real(dp), intent(in) :: p(:) !! shape (k), k>=d+3; transform pair and coefficients
         integer, intent(in) :: degree !! degree of the Chebyshev expansion
         real(dp), intent(in) :: x !! unscaled polynomial argument
         real(dp) :: value

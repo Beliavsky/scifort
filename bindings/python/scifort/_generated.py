@@ -9239,6 +9239,18 @@ class Special(Distribution):
                 'elementwise': 'scifort_erfinv_elementwise_f64',
                 'parameters': [],
                 'scalar': 'scifort_erfinv_f64'},
+     'exp1': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_exp1_vec_f64',
+              'elementwise': 'scifort_exp1_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_exp1_f64'},
+     'expi': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_expi_vec_f64',
+              'elementwise': 'scifort_expi_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_expi_f64'},
      'expit': {'arguments': ['x'],
                'array': 'x',
                'bulk': 'scifort_expit_vec_f64',
@@ -9251,6 +9263,12 @@ class Special(Distribution):
                'elementwise': 'scifort_expm1_elementwise_f64',
                'parameters': [],
                'scalar': 'scifort_expm1_f64'},
+     'expn': {'arguments': ['n', 'x'],
+              'array': 'n',
+              'bulk': 'scifort_expn_vec_f64',
+              'elementwise': 'scifort_expn_elementwise_f64',
+              'parameters': ['x'],
+              'scalar': 'scifort_expn_f64'},
      'exprel': {'arguments': ['x'],
                 'array': 'x',
                 'bulk': 'scifort_exprel_vec_f64',
@@ -9371,6 +9389,18 @@ class Special(Distribution):
                 'elementwise': 'scifort_gdtrix_elementwise_f64',
                 'parameters': ['b', 'p'],
                 'scalar': 'scifort_gdtrix_f64'},
+     'hurwitz_zeta': {'arguments': ['s', 'q'],
+                      'array': 's',
+                      'bulk': 'scifort_hurwitz_zeta_vec_f64',
+                      'elementwise': 'scifort_hurwitz_zeta_elementwise_f64',
+                      'parameters': ['q'],
+                      'scalar': 'scifort_hurwitz_zeta_f64'},
+     'hurwitz_zeta_derivative': {'arguments': ['s', 'q'],
+                                 'array': 's',
+                                 'bulk': 'scifort_hurwitz_zeta_derivative_vec_f64',
+                                 'elementwise': 'scifort_hurwitz_zeta_derivative_elementwise_f64',
+                                 'parameters': ['q'],
+                                 'scalar': 'scifort_hurwitz_zeta_derivative_f64'},
      'hyp0f1': {'arguments': ['v', 'z'],
                 'array': 'v',
                 'bulk': 'scifort_hyp0f1_vec_f64',
@@ -9761,6 +9791,12 @@ class Special(Distribution):
                 'elementwise': 'scifort_rgamma_elementwise_f64',
                 'parameters': [],
                 'scalar': 'scifort_rgamma_f64'},
+     'riemann_zeta': {'arguments': ['s'],
+                      'array': 's',
+                      'bulk': 'scifort_riemann_zeta_vec_f64',
+                      'elementwise': 'scifort_riemann_zeta_elementwise_f64',
+                      'parameters': [],
+                      'scalar': 'scifort_riemann_zeta_f64'},
      'softplus': {'arguments': ['x'],
                   'array': 'x',
                   'bulk': 'scifort_softplus_vec_f64',
@@ -9814,7 +9850,19 @@ class Special(Distribution):
             'bulk': 'scifort_yn_vec_f64',
             'elementwise': 'scifort_yn_elementwise_f64',
             'parameters': ['x'],
-            'scalar': 'scifort_yn_f64'}}
+            'scalar': 'scifort_yn_f64'},
+     'zeta': {'arguments': ['s', 'q'],
+              'array': 's',
+              'bulk': 'scifort_zeta_vec_f64',
+              'elementwise': 'scifort_zeta_elementwise_f64',
+              'parameters': ['q'],
+              'scalar': 'scifort_zeta_f64'},
+     'zetac': {'arguments': ['s'],
+               'array': 's',
+               'bulk': 'scifort_zetac_vec_f64',
+               'elementwise': 'scifort_zetac_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_zetac_f64'}}
 
     def bdtr(self, k, n, p, *, out=None):
         """Evaluate special_bdtr; broadcastable real inputs, optional array output buffer."""
@@ -9960,6 +10008,14 @@ class Special(Distribution):
         """Evaluate special_erfinv; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('erfinv', y_arg, (), out)
 
+    def exp1(self, x, *, out=None):
+        """Evaluate special_exp1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('exp1', x, (), out)
+
+    def expi(self, x, *, out=None):
+        """Evaluate special_expi; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('expi', x, (), out)
+
     def expit(self, x, *, out=None):
         """Evaluate special_expit; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('expit', x, (), out)
@@ -9967,6 +10023,10 @@ class Special(Distribution):
     def expm1(self, x, *, out=None):
         """Evaluate special_expm1; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('expm1', x, (), out)
+
+    def expn(self, n, x, *, out=None):
+        """Evaluate special_expn; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('expn', n, (x,), out)
 
     def exprel(self, x, *, out=None):
         """Evaluate special_exprel; broadcastable real inputs, optional array output buffer."""
@@ -10047,6 +10107,14 @@ class Special(Distribution):
     def gdtrix(self, a, b, p, *, out=None):
         """Evaluate special_gdtrix; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('gdtrix', a, (b, p), out)
+
+    def hurwitz_zeta(self, s, q, *, out=None):
+        """Evaluate special_hurwitz_zeta; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('hurwitz_zeta', s, (q,), out)
+
+    def hurwitz_zeta_derivative(self, s, q, *, out=None):
+        """Evaluate special_hurwitz_zeta_derivative; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('hurwitz_zeta_derivative', s, (q,), out)
 
     def hyp0f1(self, v, z, *, out=None):
         """Evaluate special_hyp0f1; broadcastable real inputs, optional array output buffer."""
@@ -10308,6 +10376,10 @@ class Special(Distribution):
         """Evaluate special_rgamma; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('rgamma', x, (), out)
 
+    def riemann_zeta(self, s, *, out=None):
+        """Evaluate special_riemann_zeta; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('riemann_zeta', s, (), out)
+
     def softplus(self, x, *, out=None):
         """Evaluate special_softplus; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('softplus', x, (), out)
@@ -10343,6 +10415,14 @@ class Special(Distribution):
     def yn(self, n, x, *, out=None):
         """Evaluate special_yn; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('yn', n, (x,), out)
+
+    def zeta(self, s, q, *, out=None):
+        """Evaluate special_zeta; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('zeta', s, (q,), out)
+
+    def zetac(self, s, *, out=None):
+        """Evaluate special_zetac; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('zetac', s, (), out)
 
 class Studentized_range(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
@@ -42313,6 +42393,78 @@ class Fit_bridge(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('zipfian_int', {'data': data, 'lower': lower, 'upper': upper, 'guess': guess, 'has_guess': has_guess, 'max_iter': max_iter, 'tolerance': tolerance}, out)
 
+class Integrals(ArrayGroup):
+    _specs = {'shichi': {'arguments': ['x', 'shi', 'chi', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['x'],
+                'logical_inputs': {},
+                'metadata': {'chi': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'shi': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['shi', 'chi'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_shichi_f64',
+                'synthetic_status': True},
+     'shichi_array': {'arguments': ['x', 'shi', 'chi', 'status'],
+                      'definitions': {'n': {'argument': 'x', 'axis': None}},
+                      'dimensions': ['n'],
+                      'inputs': ['x'],
+                      'logical_inputs': {},
+                      'metadata': {'chi': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'shi': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'n': 0},
+                      'outputs': ['shi', 'chi'],
+                      'shapes': {'chi': ['n'], 'shi': ['n'], 'x': ['n']},
+                      'status': 'status',
+                      'symbol': 'scifort_shichi_array_f64'},
+     'sici': {'arguments': ['x', 'si', 'ci', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['x'],
+              'logical_inputs': {},
+              'metadata': {'ci': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'si': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['si', 'ci'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_sici_f64',
+              'synthetic_status': True},
+     'sici_array': {'arguments': ['x', 'si', 'ci', 'status'],
+                    'definitions': {'n': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['n'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'ci': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'si': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'n': 0},
+                    'outputs': ['si', 'ci'],
+                    'shapes': {'ci': ['n'], 'si': ['n'], 'x': ['n']},
+                    'status': 'status',
+                    'symbol': 'scifort_sici_array_f64'}}
+
+    def shichi(self, x, *, out=None):
+        """Return ArrayResult(call status, outputs); native NaN/infinity is retained."""
+        return self._invoke('shichi', {'x': x}, out)
+
+    def shichi_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('shichi_array', {'x': x}, out)
+
+    def sici(self, x, *, out=None):
+        """Return ArrayResult(call status, outputs); native NaN/infinity is retained."""
+        return self._invoke('sici', {'x': x}, out)
+
+    def sici_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('sici_array', {'x': x}, out)
+
 class Invwishart(ArrayGroup):
     _specs = {'entropy': {'arguments': ['df', 'scale', 'value', 'status'],
                  'definitions': {'p': {'argument': 'scale', 'axis': 1}},
@@ -56001,6 +56153,7 @@ class API(Library):
         self.dirichlet_multinomial = Dirichlet_multinomial(self._library)
         self.ecdf_bridge = Ecdf_bridge(self._library)
         self.fit_bridge = Fit_bridge(self._library)
+        self.integrals = Integrals(self._library)
         self.invwishart = Invwishart(self._library)
         self.kde_bridge = Kde_bridge(self._library)
         self.likelihood_bridge = Likelihood_bridge(self._library)

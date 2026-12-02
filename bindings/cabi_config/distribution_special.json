@@ -24,7 +24,7 @@
     "dfd": "positive finite denominator degrees of freedom",
     "nc": "noncentrality parameter; see method domain",
     "f": "nonnegative F variate; see method domain",
-    "q": "upper-tail probability in [0,1]",
+    "q": "probability or Hurwitz shift; see method domain",
     "y_arg": "input value; see method domain",
     "lmbda": "Box-Cox power parameter",
     "exponent_arg": "real exponent; see method domain",
@@ -32,7 +32,8 @@
     "c": "denominator parameter; see domain",
     "z": "real hypergeometric argument",
     "h": "real threshold",
-    "nu": "real order; see method domain"
+    "nu": "real order; see method domain",
+    "s": "real zeta exponent; see method domain"
   },
   "functions": {
     "special_bdtr": {
@@ -1219,6 +1220,78 @@
       "vector_symbol": "scifort_besselk_log_derivative_x_vec_f64",
       "elementwise_symbol": "scifort_besselk_log_derivative_x_elementwise_f64",
       "array_argument": "nu",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_zeta": {
+      "symbol": "scifort_zeta_f64",
+      "vector_symbol": "scifort_zeta_vec_f64",
+      "elementwise_symbol": "scifort_zeta_elementwise_f64",
+      "array_argument": "s",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_riemann_zeta": {
+      "symbol": "scifort_riemann_zeta_f64",
+      "vector_symbol": "scifort_riemann_zeta_vec_f64",
+      "elementwise_symbol": "scifort_riemann_zeta_elementwise_f64",
+      "array_argument": "s",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_zetac": {
+      "symbol": "scifort_zetac_f64",
+      "vector_symbol": "scifort_zetac_vec_f64",
+      "elementwise_symbol": "scifort_zetac_elementwise_f64",
+      "array_argument": "s",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_hurwitz_zeta": {
+      "symbol": "scifort_hurwitz_zeta_f64",
+      "vector_symbol": "scifort_hurwitz_zeta_vec_f64",
+      "elementwise_symbol": "scifort_hurwitz_zeta_elementwise_f64",
+      "array_argument": "s",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_hurwitz_zeta_derivative": {
+      "symbol": "scifort_hurwitz_zeta_derivative_f64",
+      "vector_symbol": "scifort_hurwitz_zeta_derivative_vec_f64",
+      "elementwise_symbol": "scifort_hurwitz_zeta_derivative_elementwise_f64",
+      "array_argument": "s",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_exp1": {
+      "symbol": "scifort_exp1_f64",
+      "vector_symbol": "scifort_exp1_vec_f64",
+      "elementwise_symbol": "scifort_exp1_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_expi": {
+      "symbol": "scifort_expi_f64",
+      "vector_symbol": "scifort_expi_vec_f64",
+      "elementwise_symbol": "scifort_expi_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "special_expn": {
+      "symbol": "scifort_expn_f64",
+      "vector_symbol": "scifort_expn_vec_f64",
+      "elementwise_symbol": "scifort_expn_elementwise_f64",
+      "array_argument": "n",
       "array_style": "pointer",
       "finite": [],
       "positive": []

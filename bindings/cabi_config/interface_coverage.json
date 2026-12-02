@@ -1,11 +1,11 @@
 {
   "counts": {
-    "array_adapters": 1033,
-    "bulk": 1164,
-    "elementwise": 1164,
-    "exports": 2275,
-    "python": 2197,
-    "scalar": 1164
+    "array_adapters": 1037,
+    "bulk": 1172,
+    "elementwise": 1172,
+    "exports": 2287,
+    "python": 2209,
+    "scalar": 1172
   },
   "procedures": [
     {
@@ -5189,6 +5189,26 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_exp1_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_exp1_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_exp1",
+      "python": "special.exp1",
+      "scalar": "scifort_exp1_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_expi_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_expi_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_expi",
+      "python": "special.expi",
+      "scalar": "scifort_expi_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_expit_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_expit_elementwise_f64",
@@ -5206,6 +5226,16 @@
       "procedure": "special_expm1",
       "python": "special.expm1",
       "scalar": "scifort_expm1_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_expn_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_expn_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_expn",
+      "python": "special.expn",
+      "scalar": "scifort_expn_f64",
       "scalar_generated": true
     },
     {
@@ -5406,6 +5436,26 @@
       "procedure": "special_gdtrix",
       "python": "special.gdtrix",
       "scalar": "scifort_gdtrix_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_hurwitz_zeta_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_hurwitz_zeta_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_hurwitz_zeta",
+      "python": "special.hurwitz_zeta",
+      "scalar": "scifort_hurwitz_zeta_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_hurwitz_zeta_derivative_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_hurwitz_zeta_derivative_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_hurwitz_zeta_derivative",
+      "python": "special.hurwitz_zeta_derivative",
+      "scalar": "scifort_hurwitz_zeta_derivative_f64",
       "scalar_generated": true
     },
     {
@@ -6059,6 +6109,16 @@
       "scalar_generated": true
     },
     {
+      "bulk": "scifort_riemann_zeta_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_riemann_zeta_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_riemann_zeta",
+      "python": "special.riemann_zeta",
+      "scalar": "scifort_riemann_zeta_f64",
+      "scalar_generated": true
+    },
+    {
       "bulk": "scifort_softplus_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_softplus_elementwise_f64",
@@ -6146,6 +6206,26 @@
       "procedure": "special_yn",
       "python": "special.yn",
       "scalar": "scifort_yn_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_zeta_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_zeta_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_zeta",
+      "python": "special.zeta",
+      "scalar": "scifort_zeta_f64",
+      "scalar_generated": true
+    },
+    {
+      "bulk": "scifort_zetac_vec_f64",
+      "bulk_generated": true,
+      "elementwise": "scifort_zetac_elementwise_f64",
+      "module": "scifort_distribution_special_bridge",
+      "procedure": "special_zetac",
+      "python": "special.zetac",
+      "scalar": "scifort_zetac_f64",
       "scalar_generated": true
     },
     {
@@ -10627,6 +10707,30 @@
       "python": "hypsecant.sf",
       "scalar": "scifort_hypsecant_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_shichi_f64",
+      "module": "scifort_integrals_bridge",
+      "procedure": "integrals_shichi",
+      "python": "integrals.shichi"
+    },
+    {
+      "array_adapter": "scifort_shichi_array_f64",
+      "module": "scifort_integrals_bridge",
+      "procedure": "integrals_shichi_array",
+      "python": "integrals.shichi_array"
+    },
+    {
+      "array_adapter": "scifort_sici_f64",
+      "module": "scifort_integrals_bridge",
+      "procedure": "integrals_sici",
+      "python": "integrals.sici"
+    },
+    {
+      "array_adapter": "scifort_sici_array_f64",
+      "module": "scifort_integrals_bridge",
+      "procedure": "integrals_sici_array",
+      "python": "integrals.sici_array"
     },
     {
       "bulk": "scifort_invgamma_cdf_vec_f64",
