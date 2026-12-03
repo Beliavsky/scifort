@@ -19,7 +19,7 @@ def prepare(rules, specs, defaults, prefix, py_name):
                                         'opaque_handles', 'result_argument', 'synthetic_status',
                                         'length_choices', 'integer_limits', 'integer_sums')):
             raise ValueError('reduction roles cannot combine with other array conversion policies')
-        if not isinstance(rule, dict) or set(rule) != fields:
+        if not isinstance(rule, dict) or set(rule) - {'shared_arrays'} != fields:
             raise ValueError('reduction needs explicit array, count, axis and result roles')
         if type(rule['max_rank']) is not int or not 1 <= rule['max_rank'] <= 15:
             raise ValueError('reduction max_rank must be an integer in [1,15]')
@@ -34,7 +34,10 @@ def prepare(rules, specs, defaults, prefix, py_name):
         roles = [rule[k] for k in fields - {'name', 'max_rank'}]
         if len(set(roles)) != len(roles):
             raise ValueError('reduction roles must be distinct')
-        expected = {'input': ('real', 1, 'in'), 'shape': ('integer', 1, 'in'),
+        input_category = spec['metadata'].get(rule['input'], {}).get('category')
+        if input_category not in ('real', 'integer'):
+            raise ValueError('reduction observations must be real or integer')
+        expected = {'input': (input_category, 1, 'in'), 'shape': ('integer', 1, 'in'),
                     'output': ('real', 1, 'out'), 'output_shape': ('integer', 1, 'out'),
                     'output_rank': ('integer', 0, 'out'), 'axis': ('integer', 0, 'in'),
                     'keepdims': ('integer', 0, 'in')}
@@ -56,7 +59,23 @@ def prepare(rules, specs, defaults, prefix, py_name):
                     definition.get('axis') not in (None, 1)):
                 raise ValueError('reduction dimensions must be defined by their buffer lengths')
             sizes[role] = dim
-        if (len(set(sizes.values())) != 3 or set(spec['dimensions']) != set(sizes.values())
+        shared = rule.get('shared_arrays', [])
+        if (not isinstance(shared, list) or any(not isinstance(arg, str) for arg in shared)
+                or len(set(shared)) != len(shared) or ('shared_arrays' in rule and not shared)):
+            raise ValueError('shared_arrays must be a nonempty unique list of input vectors')
+        extra_dimensions = set()
+        for arg in shared:
+            info = spec['metadata'].get(arg, {})
+            if (arg in roles or arg not in spec['inputs'] or info.get('category') != 'real'
+                    or info.get('rank') != 1 or info.get('optional') or arg in defaults.get(native, {})):
+                raise ValueError('shared arrays must be required real input vectors distinct from reduction roles')
+            shape = spec['shapes'][arg]
+            definition = spec['definitions'].get(shape[0], {})
+            if (len(shape) != 1 or shape[0] in set(sizes.values()) | extra_dimensions
+                    or definition.get('argument') != arg or definition.get('axis') not in (None, 1)):
+                raise ValueError('shared arrays require independent dimensions defined by their lengths')
+            extra_dimensions.add(shape[0])
+        if (len(set(sizes.values())) != 3 or set(spec['dimensions']) != set(sizes.values()) | extra_dimensions
                 or sizes['output'] != rule['count']
                 or spec['shapes'][rule['output_shape']] != [sizes['shape']]
                 or spec.get('output_dimensions') != {rule['count']: 1}):
@@ -66,6 +85,10 @@ def prepare(rules, specs, defaults, prefix, py_name):
         residual = [arg for arg in spec['inputs'] if arg not in hidden]
         for arg in residual:
             info = spec['metadata'][arg]
+            if arg in shared:
+                if arg in reserved:
+                    raise ValueError('shared array name conflicts with a Python parameter')
+                continue
             if (arg in reserved or info['rank'] or info['category'] not in ('real', 'integer', 'logical')
                     or info.get('optional')):
                 raise ValueError('reduction additional inputs must be ordinary scalar parameters')

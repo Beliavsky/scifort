@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 2523 |
+| exports | 2607 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1273 |
+| array_adapters | 1357 |
 | elementwise | 1172 |
-| python | 2445 |
+| python | 2529 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -927,6 +927,90 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_discrete_likelihood_bridge | likelihood_zipfian_loglikelihood_int |  |  | scifort_zipfian_loglikelihood_int_f64 |  | likelihood_bridge.zipfian_loglikelihood_int |
 | scifort_discrete_likelihood_bridge | likelihood_zipfian_nnlf |  |  | scifort_zipfian_nnlf_f64 |  | likelihood_bridge.zipfian_nnlf |
 | scifort_discrete_likelihood_bridge | likelihood_zipfian_nnlf_int |  |  | scifort_zipfian_nnlf_int_f64 |  | likelihood_bridge.zipfian_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_bernoulli_loglikelihood |  |  | scifort_bernoulli_loglikelihood_reduce_f64 |  | likelihood_nd.bernoulli_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_bernoulli_loglikelihood_int |  |  | scifort_bernoulli_loglikelihood_reduce_int_f64 |  | likelihood_nd.bernoulli_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_bernoulli_nnlf |  |  | scifort_bernoulli_nnlf_reduce_f64 |  | likelihood_nd.bernoulli_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_bernoulli_nnlf_int |  |  | scifort_bernoulli_nnlf_reduce_int_f64 |  | likelihood_nd.bernoulli_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betabinom_loglikelihood |  |  | scifort_betabinom_loglikelihood_reduce_f64 |  | likelihood_nd.betabinom_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betabinom_loglikelihood_int |  |  | scifort_betabinom_loglikelihood_reduce_int_f64 |  | likelihood_nd.betabinom_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betabinom_nnlf |  |  | scifort_betabinom_nnlf_reduce_f64 |  | likelihood_nd.betabinom_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betabinom_nnlf_int |  |  | scifort_betabinom_nnlf_reduce_int_f64 |  | likelihood_nd.betabinom_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betanbinom_loglikelihood |  |  | scifort_betanbinom_loglikelihood_reduce_f64 |  | likelihood_nd.betanbinom_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betanbinom_loglikelihood_int |  |  | scifort_betanbinom_loglikelihood_reduce_int_f64 |  | likelihood_nd.betanbinom_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betanbinom_nnlf |  |  | scifort_betanbinom_nnlf_reduce_f64 |  | likelihood_nd.betanbinom_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_betanbinom_nnlf_int |  |  | scifort_betanbinom_nnlf_reduce_int_f64 |  | likelihood_nd.betanbinom_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_binomial_loglikelihood |  |  | scifort_binomial_loglikelihood_reduce_f64 |  | likelihood_nd.binomial_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_binomial_loglikelihood_int |  |  | scifort_binomial_loglikelihood_reduce_int_f64 |  | likelihood_nd.binomial_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_binomial_nnlf |  |  | scifort_binomial_nnlf_reduce_f64 |  | likelihood_nd.binomial_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_binomial_nnlf_int |  |  | scifort_binomial_nnlf_reduce_int_f64 |  | likelihood_nd.binomial_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_boltzmann_loglikelihood |  |  | scifort_boltzmann_loglikelihood_reduce_f64 |  | likelihood_nd.boltzmann_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_boltzmann_loglikelihood_int |  |  | scifort_boltzmann_loglikelihood_reduce_int_f64 |  | likelihood_nd.boltzmann_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_boltzmann_nnlf |  |  | scifort_boltzmann_nnlf_reduce_f64 |  | likelihood_nd.boltzmann_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_boltzmann_nnlf_int |  |  | scifort_boltzmann_nnlf_reduce_int_f64 |  | likelihood_nd.boltzmann_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_dlaplace_loglikelihood |  |  | scifort_dlaplace_loglikelihood_reduce_f64 |  | likelihood_nd.dlaplace_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_dlaplace_loglikelihood_int |  |  | scifort_dlaplace_loglikelihood_reduce_int_f64 |  | likelihood_nd.dlaplace_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_dlaplace_nnlf |  |  | scifort_dlaplace_nnlf_reduce_f64 |  | likelihood_nd.dlaplace_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_dlaplace_nnlf_int |  |  | scifort_dlaplace_nnlf_reduce_int_f64 |  | likelihood_nd.dlaplace_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_geometric_loglikelihood |  |  | scifort_geometric_loglikelihood_reduce_f64 |  | likelihood_nd.geometric_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_geometric_loglikelihood_int |  |  | scifort_geometric_loglikelihood_reduce_int_f64 |  | likelihood_nd.geometric_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_geometric_nnlf |  |  | scifort_geometric_nnlf_reduce_f64 |  | likelihood_nd.geometric_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_geometric_nnlf_int |  |  | scifort_geometric_nnlf_reduce_int_f64 |  | likelihood_nd.geometric_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_hypergeom_loglikelihood |  |  | scifort_hypergeom_loglikelihood_reduce_f64 |  | likelihood_nd.hypergeom_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_hypergeom_loglikelihood_int |  |  | scifort_hypergeom_loglikelihood_reduce_int_f64 |  | likelihood_nd.hypergeom_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_hypergeom_nnlf |  |  | scifort_hypergeom_nnlf_reduce_f64 |  | likelihood_nd.hypergeom_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_hypergeom_nnlf_int |  |  | scifort_hypergeom_nnlf_reduce_int_f64 |  | likelihood_nd.hypergeom_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_logser_loglikelihood |  |  | scifort_logser_loglikelihood_reduce_f64 |  | likelihood_nd.logser_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_logser_loglikelihood_int |  |  | scifort_logser_loglikelihood_reduce_int_f64 |  | likelihood_nd.logser_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_logser_nnlf |  |  | scifort_logser_nnlf_reduce_f64 |  | likelihood_nd.logser_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_logser_nnlf_int |  |  | scifort_logser_nnlf_reduce_int_f64 |  | likelihood_nd.logser_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_fisher_loglikelihood |  |  | scifort_nchypergeom_fisher_loglikelihood_reduce_f64 |  | likelihood_nd.nchypergeom_fisher_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_fisher_loglikelihood_int |  |  | scifort_nchypergeom_fisher_loglikelihood_reduce_int_f64 |  | likelihood_nd.nchypergeom_fisher_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_fisher_nnlf |  |  | scifort_nchypergeom_fisher_nnlf_reduce_f64 |  | likelihood_nd.nchypergeom_fisher_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_fisher_nnlf_int |  |  | scifort_nchypergeom_fisher_nnlf_reduce_int_f64 |  | likelihood_nd.nchypergeom_fisher_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_wallenius_loglikelihood |  |  | scifort_nchypergeom_wallenius_loglikelihood_reduce_f64 |  | likelihood_nd.nchypergeom_wallenius_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_wallenius_loglikelihood_int |  |  | scifort_nchypergeom_wallenius_loglikelihood_reduce_int_f64 |  | likelihood_nd.nchypergeom_wallenius_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_wallenius_nnlf |  |  | scifort_nchypergeom_wallenius_nnlf_reduce_f64 |  | likelihood_nd.nchypergeom_wallenius_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nchypergeom_wallenius_nnlf_int |  |  | scifort_nchypergeom_wallenius_nnlf_reduce_int_f64 |  | likelihood_nd.nchypergeom_wallenius_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_negative_binomial_loglikelihood |  |  | scifort_negative_binomial_loglikelihood_reduce_f64 |  | likelihood_nd.negative_binomial_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_negative_binomial_loglikelihood_int |  |  | scifort_negative_binomial_loglikelihood_reduce_int_f64 |  | likelihood_nd.negative_binomial_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_negative_binomial_nnlf |  |  | scifort_negative_binomial_nnlf_reduce_f64 |  | likelihood_nd.negative_binomial_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_negative_binomial_nnlf_int |  |  | scifort_negative_binomial_nnlf_reduce_int_f64 |  | likelihood_nd.negative_binomial_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nhypergeom_loglikelihood |  |  | scifort_nhypergeom_loglikelihood_reduce_f64 |  | likelihood_nd.nhypergeom_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nhypergeom_loglikelihood_int |  |  | scifort_nhypergeom_loglikelihood_reduce_int_f64 |  | likelihood_nd.nhypergeom_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nhypergeom_nnlf |  |  | scifort_nhypergeom_nnlf_reduce_f64 |  | likelihood_nd.nhypergeom_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_nhypergeom_nnlf_int |  |  | scifort_nhypergeom_nnlf_reduce_int_f64 |  | likelihood_nd.nhypergeom_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_planck_loglikelihood |  |  | scifort_planck_loglikelihood_reduce_f64 |  | likelihood_nd.planck_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_planck_loglikelihood_int |  |  | scifort_planck_loglikelihood_reduce_int_f64 |  | likelihood_nd.planck_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_planck_nnlf |  |  | scifort_planck_nnlf_reduce_f64 |  | likelihood_nd.planck_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_planck_nnlf_int |  |  | scifort_planck_nnlf_reduce_int_f64 |  | likelihood_nd.planck_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_binom_loglikelihood |  |  | scifort_poisson_binom_loglikelihood_reduce_f64 |  | likelihood_nd.poisson_binom_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_binom_loglikelihood_int |  |  | scifort_poisson_binom_loglikelihood_reduce_int_f64 |  | likelihood_nd.poisson_binom_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_binom_nnlf |  |  | scifort_poisson_binom_nnlf_reduce_f64 |  | likelihood_nd.poisson_binom_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_binom_nnlf_int |  |  | scifort_poisson_binom_nnlf_reduce_int_f64 |  | likelihood_nd.poisson_binom_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_loglikelihood |  |  | scifort_poisson_loglikelihood_reduce_f64 |  | likelihood_nd.poisson_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_loglikelihood_int |  |  | scifort_poisson_loglikelihood_reduce_int_f64 |  | likelihood_nd.poisson_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_nnlf |  |  | scifort_poisson_nnlf_reduce_f64 |  | likelihood_nd.poisson_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_poisson_nnlf_int |  |  | scifort_poisson_nnlf_reduce_int_f64 |  | likelihood_nd.poisson_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_randint_loglikelihood |  |  | scifort_randint_loglikelihood_reduce_f64 |  | likelihood_nd.randint_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_randint_loglikelihood_int |  |  | scifort_randint_loglikelihood_reduce_int_f64 |  | likelihood_nd.randint_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_randint_nnlf |  |  | scifort_randint_nnlf_reduce_f64 |  | likelihood_nd.randint_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_randint_nnlf_int |  |  | scifort_randint_nnlf_reduce_int_f64 |  | likelihood_nd.randint_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_skellam_loglikelihood |  |  | scifort_skellam_loglikelihood_reduce_f64 |  | likelihood_nd.skellam_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_skellam_loglikelihood_int |  |  | scifort_skellam_loglikelihood_reduce_int_f64 |  | likelihood_nd.skellam_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_skellam_nnlf |  |  | scifort_skellam_nnlf_reduce_f64 |  | likelihood_nd.skellam_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_skellam_nnlf_int |  |  | scifort_skellam_nnlf_reduce_int_f64 |  | likelihood_nd.skellam_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_yulesimon_loglikelihood |  |  | scifort_yulesimon_loglikelihood_reduce_f64 |  | likelihood_nd.yulesimon_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_yulesimon_loglikelihood_int |  |  | scifort_yulesimon_loglikelihood_reduce_int_f64 |  | likelihood_nd.yulesimon_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_yulesimon_nnlf |  |  | scifort_yulesimon_nnlf_reduce_f64 |  | likelihood_nd.yulesimon_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_yulesimon_nnlf_int |  |  | scifort_yulesimon_nnlf_reduce_int_f64 |  | likelihood_nd.yulesimon_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipf_loglikelihood |  |  | scifort_zipf_loglikelihood_reduce_f64 |  | likelihood_nd.zipf_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipf_loglikelihood_int |  |  | scifort_zipf_loglikelihood_reduce_int_f64 |  | likelihood_nd.zipf_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipf_nnlf |  |  | scifort_zipf_nnlf_reduce_f64 |  | likelihood_nd.zipf_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipf_nnlf_int |  |  | scifort_zipf_nnlf_reduce_int_f64 |  | likelihood_nd.zipf_nnlf_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipfian_loglikelihood |  |  | scifort_zipfian_loglikelihood_reduce_f64 |  | likelihood_nd.zipfian_loglikelihood |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipfian_loglikelihood_int |  |  | scifort_zipfian_loglikelihood_reduce_int_f64 |  | likelihood_nd.zipfian_loglikelihood_int |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipfian_nnlf |  |  | scifort_zipfian_nnlf_reduce_f64 |  | likelihood_nd.zipfian_nnlf |
+| scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipfian_nnlf_int |  |  | scifort_zipfian_nnlf_reduce_int_f64 |  | likelihood_nd.zipfian_nnlf_int |
 | scifort_distribution_special_bridge | special_bdtr | scifort_bdtr_f64 | scifort_bdtr_vec_f64 |  | scifort_bdtr_elementwise_f64 | special.bdtr |
 | scifort_distribution_special_bridge | special_bdtrc | scifort_bdtrc_f64 | scifort_bdtrc_vec_f64 |  | scifort_bdtrc_elementwise_f64 | special.bdtrc |
 | scifort_distribution_special_bridge | special_bdtri | scifort_bdtri_f64 | scifort_bdtri_vec_f64 |  | scifort_bdtri_elementwise_f64 | special.bdtri |

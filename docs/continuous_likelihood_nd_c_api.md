@@ -5,7 +5,8 @@ reductions for all 109 continuous families (218 C symbols). This is a
 **SciFort extension**: axis reduction is an interface feature, not a new
 distribution. Each slice calls the existing native vector likelihood routine;
 parameterization, summation order, numerical domains and empty results remain
-unchanged. Existing `api.likelihood` vector methods are unchanged.
+unchanged. Existing `api.likelihood` vector methods are unchanged. The same
+group also includes [typed discrete reductions](discrete_likelihood_nd_c_api.md).
 
 ```python
 import numpy as np

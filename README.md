@@ -150,7 +150,8 @@ estimation, logrank comparisons, [censored likelihoods for 109 families](docs/ce
 [bounded C/Python fits for 109 continuous and 21 discrete families](docs/fit_shapes.md),
 [ordinary likelihoods for 109 continuous](docs/continuous_likelihood_shapes.md)
 (with [axis-aware reductions](docs/continuous_likelihood_nd_c_api.md))
-and [21 discrete families](docs/discrete_likelihood_shapes.md),
+and [21 discrete families](docs/discrete_likelihood_shapes.md)
+(with [typed axis-aware reductions](docs/discrete_likelihood_nd_c_api.md)),
 [bulk sampling for all 130 univariate families](docs/sampling_shapes.md),
 and eight matrix procedures. R, MATLAB, and Octave
 wrappers are planned; see

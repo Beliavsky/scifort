@@ -57,8 +57,10 @@ class ContinuousLikelihoodNDTests(unittest.TestCase):
         self.assertEqual(len(FIXTURES), 109)
         data = np.tile([.2, .4, .7], 4).reshape(2, 3, 2)
         for _, _, nd, bridge, _, _ in self.interfaces:
-            self.assertEqual(len(nd._specs), 218)
-            self.assertEqual(len(nd._reduction_specs), 218)
+            expected_methods = {family+'_'+method for family in FIXTURES for method in METHODS}
+            self.assertEqual(len(expected_methods), 218)
+            self.assertTrue(expected_methods <= nd._specs.keys())
+            self.assertTrue({name+'_nd' for name in expected_methods} <= nd._reduction_specs.keys())
             for family, fixture in FIXTURES.items():
                 p = fixture['params']
                 kw = previous.parameters(family, p)

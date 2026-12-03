@@ -28,6 +28,7 @@
 #include "scifort_generated_dirichlet.h"
 #include "scifort_generated_dirichlet_multinomial.h"
 #include "scifort_generated_discrete_likelihood.h"
+#include "scifort_generated_discrete_likelihood_nd.h"
 #include "scifort_generated_distribution_special.h"
 #include "scifort_generated_dlaplace.h"
 #include "scifort_generated_dpareto_lognorm.h"

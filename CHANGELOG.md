@@ -1,3 +1,16 @@
+## 2026-12-03 - Typed axis-aware discrete likelihood interfaces
+
+- Add 84 C/Python reductions covering log-likelihood and NNLF for all 21
+  discrete families, preserving separate real/integer observation paths.
+- Extend reviewed reduction metadata with integer inputs and independently
+  sized shared real vectors for Poisson-binomial probabilities.
+- Check integer ranges before conversion and output aliases against original
+  shared inputs before copying; retain native mathematical and empty results.
+- Document public/private array constraints and generate 84 structured shape
+  tables; retain native vector kernels, old APIs and existing C symbols.
+- Add compiled generator fixtures, all-family references, native/C agreement,
+  integer/shape/alias checks and C11/C++17 clients.
+
 ## 2026-12-02 - Axis-aware continuous likelihood interfaces
 
 - Add 218 C/Python reduction interfaces covering log-likelihood and NNLF for

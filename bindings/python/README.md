@@ -4745,3 +4745,80 @@ versions were GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), with Python
 3.13.3, NumPy 2.2.6 and SciPy 1.15.3. Static review confirmed all prior classes,
 specifications, API registrations and native code are preserved; source ASCII,
 standard Fortran line lengths, Markdown links and diff whitespace passed.
+
+
+### Typed axis-aware discrete likelihoods (2026-12-03)
+
+The [discrete reduction guide](../../docs/discrete_likelihood_nd_c_api.md)
+adds 84 C entry points and corresponding shaped Python methods for all 21
+families, with real/integer observations and log-likelihood/NNLF paths. They
+join the existing likelihood_nd group; its 218 continuous methods remain
+unchanged. The group now has 302 raw methods and 302 shaped methods. Existing
+vector-only likelihood APIs, native parameter types, numerical kernels and
+C symbols are preserved. Integer observations and integer model arguments are
+range-checked before conversion. Shared Poisson-binomial p vectors have their
+own independent dimension, including zero trials.
+
+The generator adds reviewed shared_arrays metadata and infers integer inputs
+from the existing native declaration. Output alias checks use original
+observation/shared buffers before packing; shared vectors are copied to
+satisfy the disjoint C buffer contract. The base _runtime.py remains unchanged.
+The [generator guide](../../tools/cabi_generator/README.md#integer-reductions-and-shared-vectors)
+records constraints and limitations. Existing continuous/power-transform
+policies are unchanged. The continuous test inventory now checks its 218-method
+subset rather than requiring the combined group's total to stay 218.
+
+All 106 generator tests passed, including a generic compiled integer/shared-
+vector sum fixture in checked/optimized modes. It checks independent lengths,
+empty shared inputs, aliases, byte order, integer limits and invalid metadata.
+Seven integration methods passed in each checked and optimized profile:
+all-family independent PMF/native references, every axis/keepdims choice,
+selected ranks 1-15, layouts, empty signed zeros, integer/shape/product guards,
+variable/invalid probability vectors, aliases, defaults and typed failures.
+C11/C++17 clients check numerical values and negative-length guards for all
+84 symbols. A native Fortran program independently compares typed calls against
+public generic vector routines for ordinary/empty samples, nonfinite locations
+and extreme/off-lattice observations, preserving NaNs and signed zero.
+
+All eight old discrete-vector methods are included, with their native reference
+program and C/C++ clients. Because the shared reduction helper changed, selected
+continuous and power-transform Python reference, empty/NaN, layout and alias
+tests are also rerun. Their native implementations are unchanged, so their
+unaffected standalone programs are not rebuilt solely for this helper change.
+
+Exact CMD verification commands (baseline names are checkout-specific):
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_discrete_likelihood_nd.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_discrete_likelihood_nd.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+Focused Windows mode uses matching completed native caches and compiles current
+missing interface modules in official dependency order. Profiles run in
+separate processes. The new group uses the current focused DLL; old vector
+regressions use the matching complete native cache. Without the baseline
+variable, the test builds both complete current libraries.
+
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, NumPy 2.2.6
+and SciPy 1.15.3 were used. Checked flags are `-O0 -g -fcheck=all -fbacktrace`;
+optimized flags are `-O3`, with `-std=f2018 -fimplicit-none
+-Werror=implicit-interface -shared -fPIC` for the focused libraries. C/C++ clients
+use `-std=c11`/`-std=c++17 -Wall -Wextra -Werror`. Native reference callers use
+their profile's check/optimization flags. No tolerance is relaxed.
+
+The source closure grows from 617 to 619, adding only the bridge and generated
+module. All old generated classes/specifications/API registration are preserved;
+only the existing likelihood_nd class receives new methods. The native bridge
+has 84 public contracts and three private helpers; all 344 array dummies and
+all scalar dummies have FORD comments and shape/empty/capacity definitions.
+Source ASCII, standard Fortran line limits, Markdown links and diff whitespace
+are checked. Logs are `build/discrete_nd_*` (not tracked). No full FPM suite or
+complete current DLL build is run for this bounded adapter/helper change; the
+full numerical suite remains a final-state pre-merge/release check.
+
+All 926 generated artifacts passed the final pipeline consistency check.

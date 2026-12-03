@@ -1290,14 +1290,16 @@ name. Each entry describes reviewed flat-buffer roles, for example:
 ```
 
 The selected raw procedure must already have a reviewed structured shape
-contract. Input/output values are required rank-one binary64 arrays. Input
+contract. Input values are required rank-one binary64 or C-int arrays; output values
+are required rank-one binary64 arrays. Input
 shape and output shape are required rank-one integer arrays of the same
 length; result rank is an integer scalar. Input count, rank-vector length and
 output count must be three distinct dimensions defined by their respective
 buffer lengths. The output-only count dimension needs an `output_dimensions`
 default of one. Axis and keepdims are required integer scalar inputs with raw
 defaults of zero. Output fields are exactly the values, shape and rank roles.
-Additional inputs may be ordinary required/defaulted scalar parameters.
+Additional inputs may be ordinary required/defaulted scalar parameters, or
+explicitly reviewed shared real vectors as described below.
 Other array-conversion policies, handles, optional arrays and state codecs
 cannot be combined with this prototype.
 
@@ -1340,3 +1342,32 @@ Its bridge shares the local checked product/indexing implementation and calls
 the existing native vector adapters. No runtime or generator backend extension
 is needed for this family batch. See [contracts](../../docs/continuous_likelihood_nd_c_api.md)
 and [shape tables](../../docs/continuous_likelihood_nd_bridge_shapes.md).
+
+
+### Integer reductions and shared vectors
+
+The reduction input category is inferred from the reviewed native declaration.
+Integer observations require integer NumPy dtype, exclude booleans/floats and
+are range-checked before C-int conversion. No automatic real/integer method
+selection is introduced; distinct raw procedures and convenience names retain
+their distinct parameter types. Real observation paths retain binary64 behavior.
+
+A rule may add `"shared_arrays": ["p"]`. Each named argument must be a required
+rank-one real input with its own independent dimension defined by its length.
+It cannot be a reduction-role argument, have a configured fill/default or reuse
+another dimension. These lengths join the three reduction dimensions in the
+reviewed raw contract. Extra shared vectors are passed unchanged to every
+slice; they have no observation axis and do not broadcast.
+
+Output aliases are checked against original observations and shared vectors
+before conversions. Shared vectors are then copied into disjoint C buffers,
+so read-only input/input aliases are accepted without hiding output overlap.
+Empty vectors are allowed when their native reviewed contract permits them.
+The typed/shared compiled sum fixture verifies this independently of SciFort.
+
+The discrete_likelihood_nd manifest adds 84 real/integer reduction symbols for
+21 discrete families to the existing likelihood_nd group. Four Poisson-binomial
+procedures use independent shared p vectors. Existing continuous and power-
+transform policies need no metadata edits. See
+[contracts](../../docs/discrete_likelihood_nd_c_api.md) and
+[shape tables](../../docs/discrete_likelihood_nd_bridge_shapes.md).

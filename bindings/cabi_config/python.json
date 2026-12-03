@@ -6083,7 +6083,8 @@
     },
     "likelihood_nd": {
       "manifests": [
-        "bindings/cabi_config/continuous_likelihood_nd.json"
+        "bindings/cabi_config/continuous_likelihood_nd.json",
+        "bindings/cabi_config/discrete_likelihood_nd.json"
       ],
       "prefix": "likelihood_nd_",
       "defaults": {
@@ -7394,6 +7395,426 @@
           "scale": 1.0,
           "axis": 0,
           "keepdims": 0
+        },
+        "likelihood_nd_bernoulli_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_bernoulli_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_bernoulli_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_bernoulli_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_geometric_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_geometric_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_geometric_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_geometric_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_binomial_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_binomial_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_binomial_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_binomial_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_negative_binomial_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_negative_binomial_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_negative_binomial_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_negative_binomial_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_randint_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_randint_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_randint_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_randint_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_planck_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_planck_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_planck_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_planck_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_dlaplace_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_dlaplace_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_dlaplace_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_dlaplace_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_logser_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_logser_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_logser_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_logser_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betabinom_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betabinom_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betabinom_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betabinom_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_hypergeom_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_hypergeom_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_hypergeom_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_hypergeom_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nhypergeom_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nhypergeom_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nhypergeom_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nhypergeom_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_boltzmann_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_boltzmann_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_boltzmann_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_boltzmann_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betanbinom_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betanbinom_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betanbinom_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_betanbinom_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_yulesimon_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_yulesimon_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_yulesimon_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_yulesimon_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipf_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipf_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipf_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipf_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipfian_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipfian_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipfian_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_zipfian_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_skellam_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_skellam_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_skellam_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_skellam_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_fisher_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_fisher_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_fisher_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_fisher_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_wallenius_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_wallenius_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_wallenius_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_nchypergeom_wallenius_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_binom_loglikelihood": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_binom_loglikelihood_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_binom_nnlf": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
+        },
+        "likelihood_nd_poisson_binom_nnlf_int": {
+          "loc": 0.0,
+          "axis": 0,
+          "keepdims": 0
         }
       },
       "output_dimensions": {
@@ -8049,6 +8470,258 @@
           "nout": 1
         },
         "likelihood_nd_landau_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_bernoulli_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_bernoulli_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_bernoulli_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_bernoulli_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_geometric_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_geometric_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_geometric_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_geometric_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_binomial_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_binomial_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_binomial_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_binomial_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_negative_binomial_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_negative_binomial_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_negative_binomial_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_negative_binomial_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_randint_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_randint_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_randint_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_randint_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_planck_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_planck_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_planck_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_planck_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_dlaplace_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_dlaplace_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_dlaplace_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_dlaplace_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_logser_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_logser_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_logser_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_logser_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_betabinom_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_betabinom_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_betabinom_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_betabinom_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_hypergeom_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_hypergeom_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_hypergeom_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_hypergeom_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_nhypergeom_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_nhypergeom_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_nhypergeom_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_nhypergeom_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_boltzmann_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_boltzmann_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_boltzmann_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_boltzmann_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_betanbinom_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_betanbinom_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_betanbinom_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_betanbinom_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_yulesimon_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_yulesimon_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_yulesimon_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_yulesimon_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_zipf_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_zipf_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_zipf_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_zipf_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_zipfian_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_zipfian_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_zipfian_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_zipfian_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_skellam_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_skellam_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_skellam_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_skellam_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_fisher_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_fisher_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_fisher_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_fisher_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_wallenius_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_wallenius_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_wallenius_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_nchypergeom_wallenius_nnlf_int": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_binom_loglikelihood": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_binom_loglikelihood_int": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_binom_nnlf": {
+          "nout": 1
+        },
+        "likelihood_nd_poisson_binom_nnlf_int": {
           "nout": 1
         }
       },
@@ -10668,6 +11341,1026 @@
           "axis": "axis",
           "keepdims": "keepdims",
           "max_rank": 15
+        },
+        "likelihood_nd_bernoulli_loglikelihood": {
+          "name": "bernoulli_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_bernoulli_loglikelihood_int": {
+          "name": "bernoulli_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_bernoulli_nnlf": {
+          "name": "bernoulli_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_bernoulli_nnlf_int": {
+          "name": "bernoulli_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_poisson_loglikelihood": {
+          "name": "poisson_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_poisson_loglikelihood_int": {
+          "name": "poisson_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_poisson_nnlf": {
+          "name": "poisson_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_poisson_nnlf_int": {
+          "name": "poisson_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_geometric_loglikelihood": {
+          "name": "geometric_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_geometric_loglikelihood_int": {
+          "name": "geometric_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_geometric_nnlf": {
+          "name": "geometric_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_geometric_nnlf_int": {
+          "name": "geometric_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_binomial_loglikelihood": {
+          "name": "binomial_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_binomial_loglikelihood_int": {
+          "name": "binomial_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_binomial_nnlf": {
+          "name": "binomial_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_binomial_nnlf_int": {
+          "name": "binomial_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_negative_binomial_loglikelihood": {
+          "name": "negative_binomial_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_negative_binomial_loglikelihood_int": {
+          "name": "negative_binomial_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_negative_binomial_nnlf": {
+          "name": "negative_binomial_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_negative_binomial_nnlf_int": {
+          "name": "negative_binomial_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_randint_loglikelihood": {
+          "name": "randint_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_randint_loglikelihood_int": {
+          "name": "randint_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_randint_nnlf": {
+          "name": "randint_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_randint_nnlf_int": {
+          "name": "randint_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_planck_loglikelihood": {
+          "name": "planck_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_planck_loglikelihood_int": {
+          "name": "planck_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_planck_nnlf": {
+          "name": "planck_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_planck_nnlf_int": {
+          "name": "planck_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_dlaplace_loglikelihood": {
+          "name": "dlaplace_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_dlaplace_loglikelihood_int": {
+          "name": "dlaplace_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_dlaplace_nnlf": {
+          "name": "dlaplace_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_dlaplace_nnlf_int": {
+          "name": "dlaplace_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_logser_loglikelihood": {
+          "name": "logser_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_logser_loglikelihood_int": {
+          "name": "logser_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_logser_nnlf": {
+          "name": "logser_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_logser_nnlf_int": {
+          "name": "logser_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betabinom_loglikelihood": {
+          "name": "betabinom_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betabinom_loglikelihood_int": {
+          "name": "betabinom_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betabinom_nnlf": {
+          "name": "betabinom_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betabinom_nnlf_int": {
+          "name": "betabinom_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_hypergeom_loglikelihood": {
+          "name": "hypergeom_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_hypergeom_loglikelihood_int": {
+          "name": "hypergeom_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_hypergeom_nnlf": {
+          "name": "hypergeom_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_hypergeom_nnlf_int": {
+          "name": "hypergeom_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nhypergeom_loglikelihood": {
+          "name": "nhypergeom_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nhypergeom_loglikelihood_int": {
+          "name": "nhypergeom_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nhypergeom_nnlf": {
+          "name": "nhypergeom_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nhypergeom_nnlf_int": {
+          "name": "nhypergeom_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_boltzmann_loglikelihood": {
+          "name": "boltzmann_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_boltzmann_loglikelihood_int": {
+          "name": "boltzmann_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_boltzmann_nnlf": {
+          "name": "boltzmann_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_boltzmann_nnlf_int": {
+          "name": "boltzmann_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betanbinom_loglikelihood": {
+          "name": "betanbinom_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betanbinom_loglikelihood_int": {
+          "name": "betanbinom_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betanbinom_nnlf": {
+          "name": "betanbinom_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_betanbinom_nnlf_int": {
+          "name": "betanbinom_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_yulesimon_loglikelihood": {
+          "name": "yulesimon_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_yulesimon_loglikelihood_int": {
+          "name": "yulesimon_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_yulesimon_nnlf": {
+          "name": "yulesimon_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_yulesimon_nnlf_int": {
+          "name": "yulesimon_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipf_loglikelihood": {
+          "name": "zipf_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipf_loglikelihood_int": {
+          "name": "zipf_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipf_nnlf": {
+          "name": "zipf_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipf_nnlf_int": {
+          "name": "zipf_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipfian_loglikelihood": {
+          "name": "zipfian_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipfian_loglikelihood_int": {
+          "name": "zipfian_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipfian_nnlf": {
+          "name": "zipfian_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_zipfian_nnlf_int": {
+          "name": "zipfian_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_skellam_loglikelihood": {
+          "name": "skellam_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_skellam_loglikelihood_int": {
+          "name": "skellam_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_skellam_nnlf": {
+          "name": "skellam_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_skellam_nnlf_int": {
+          "name": "skellam_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_fisher_loglikelihood": {
+          "name": "nchypergeom_fisher_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_fisher_loglikelihood_int": {
+          "name": "nchypergeom_fisher_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_fisher_nnlf": {
+          "name": "nchypergeom_fisher_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_fisher_nnlf_int": {
+          "name": "nchypergeom_fisher_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_wallenius_loglikelihood": {
+          "name": "nchypergeom_wallenius_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_wallenius_loglikelihood_int": {
+          "name": "nchypergeom_wallenius_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_wallenius_nnlf": {
+          "name": "nchypergeom_wallenius_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_nchypergeom_wallenius_nnlf_int": {
+          "name": "nchypergeom_wallenius_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15
+        },
+        "likelihood_nd_poisson_binom_loglikelihood": {
+          "name": "poisson_binom_loglikelihood_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15,
+          "shared_arrays": [
+            "p"
+          ]
+        },
+        "likelihood_nd_poisson_binom_loglikelihood_int": {
+          "name": "poisson_binom_loglikelihood_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15,
+          "shared_arrays": [
+            "p"
+          ]
+        },
+        "likelihood_nd_poisson_binom_nnlf": {
+          "name": "poisson_binom_nnlf_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15,
+          "shared_arrays": [
+            "p"
+          ]
+        },
+        "likelihood_nd_poisson_binom_nnlf_int": {
+          "name": "poisson_binom_nnlf_int_nd",
+          "input": "flat",
+          "shape": "dims",
+          "output": "values",
+          "output_shape": "out_shape",
+          "output_rank": "rank_out",
+          "count": "nout",
+          "axis": "axis",
+          "keepdims": "keepdims",
+          "max_rank": 15,
+          "shared_arrays": [
+            "p"
+          ]
         }
       }
     }

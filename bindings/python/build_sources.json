@@ -637,6 +637,10 @@
       "src/kinds.f90",
       "src/likelihood.f90"
     ],
+    "src/c_api/discrete_likelihood_nd_bridge.f90": [
+      "src/c_api/discrete_likelihood_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/distribution_special_bridge.f90": [
       "src/kinds.f90",
       "src/math.f90",
@@ -831,6 +835,10 @@
     ],
     "src/c_api/generated/discrete_likelihood_generated.f90": [
       "src/c_api/discrete_likelihood_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/discrete_likelihood_nd_generated.f90": [
+      "src/c_api/discrete_likelihood_nd_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/distribution_special_generated.f90": [
@@ -3420,6 +3428,7 @@
     "scifort_c_api_generated_dirichlet": "src/c_api/generated/dirichlet_generated.f90",
     "scifort_c_api_generated_dirichlet_multinomial": "src/c_api/generated/dirichlet_multinomial_generated.f90",
     "scifort_c_api_generated_discrete_likelihood": "src/c_api/generated/discrete_likelihood_generated.f90",
+    "scifort_c_api_generated_discrete_likelihood_nd": "src/c_api/generated/discrete_likelihood_nd_generated.f90",
     "scifort_c_api_generated_distribution_special": "src/c_api/generated/distribution_special_generated.f90",
     "scifort_c_api_generated_dlaplace": "src/c_api/generated/dlaplace_generated.f90",
     "scifort_c_api_generated_dpareto_lognorm": "src/c_api/generated/dpareto_lognorm_generated.f90",
@@ -3579,6 +3588,7 @@
     "scifort_dirichlet": "src/stats/dirichlet.f90",
     "scifort_dirichlet_multinomial": "src/stats/dirichlet_multinomial.f90",
     "scifort_discrete_likelihood_bridge": "src/c_api/discrete_likelihood_bridge.f90",
+    "scifort_discrete_likelihood_nd_bridge": "src/c_api/discrete_likelihood_nd_bridge.f90",
     "scifort_distribution_special_bridge": "src/c_api/distribution_special_bridge.f90",
     "scifort_dlaplace": "src/stats/dlaplace.f90",
     "scifort_dlaplace_probability_bridge": "src/c_api/dlaplace_probability_bridge.f90",
@@ -4004,6 +4014,7 @@
     "src/c_api/crystalball_probability_bridge.f90": "1f3437e6be0b23ffe110f693112d9d62e216caca4b739ef3424a5e3315e19fa4",
     "src/c_api/dgamma_probability_bridge.f90": "915eaf838af7f74d8bd7fce861e6ce9c3ccec97942f4e59b793fc49eef441b89",
     "src/c_api/discrete_likelihood_bridge.f90": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded",
+    "src/c_api/discrete_likelihood_nd_bridge.f90": "68c6989612acbedc40923db02dc8a47a319d7d91d234ec018c198ff4f55f5d80",
     "src/c_api/distribution_special_bridge.f90": "c968077373abec88282e330df24bd9478e020bd64124a18ccbf53b9c7ffbf47b",
     "src/c_api/dlaplace_probability_bridge.f90": "ca3e01474912a41d9f9402be887c7b83bc0eec6f00a76d63a1ba6f66738daa55",
     "src/c_api/dpareto_lognorm_probability_bridge.f90": "9d154dd08e3689677622ccb44d4e4fcb65afff7a46e7f6f5ea52cda63b26e3b4",
@@ -4047,6 +4058,7 @@
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
     "src/c_api/generated/dirichlet_multinomial_generated.f90": "5e46f7a6f2b77e15b9b33b4de10224bbec14323b184dc2e47c325468824d226a",
     "src/c_api/generated/discrete_likelihood_generated.f90": "3343b289666c90e665a79f4e2d27aaae98244adf82c80230800b95382985c793",
+    "src/c_api/generated/discrete_likelihood_nd_generated.f90": "085d513cfc8b76fe3ef25d32451b8894eccdc091a912fdf38e2a1e64058ea337",
     "src/c_api/generated/distribution_special_generated.f90": "dd1454b9022bab1ab7a74beea5fb07a4f110498b9baf6064eeb8ea612ae753ce",
     "src/c_api/generated/dlaplace_generated.f90": "0266115ba3c9db1b53ed7adfc8b660cf19e40c20d3bdc7a37430d4b2d43afea6",
     "src/c_api/generated/dpareto_lognorm_generated.f90": "bb30e112b8f86b385062dfba77220632cec11c38802a3ebaa40ada5786d6e0ba",
@@ -4905,6 +4917,8 @@
     "src/c_api/generated/dirichlet_multinomial_generated.f90",
     "src/c_api/discrete_likelihood_bridge.f90",
     "src/c_api/generated/discrete_likelihood_generated.f90",
+    "src/c_api/discrete_likelihood_nd_bridge.f90",
+    "src/c_api/generated/discrete_likelihood_nd_generated.f90",
     "src/special/bessel_classic.f90",
     "src/special/bessel_i.f90",
     "src/special/bessel_order.f90",

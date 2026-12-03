@@ -13424,3 +13424,18 @@ coefficients, termination rules, summation algorithm or third-party notice is
 changed. Independent references use installed public SciPy logpdf functions
 and NumPy axis sums. No external implementation or new dependency was imported.
 The existing numerical provenance and licenses remain applicable.
+
+
+## 2026-12-03 - Typed multidimensional discrete likelihood adapters
+
+The 84 adapters, reduction-plan/index helpers, generator extensions and tests
+are MIT SciFort code. Checked products and column-major indexing adapt the
+local continuous_likelihood_nd_bridge.f90 logic. Parameter types, order and
+comments come from the existing local discrete_likelihood_bridge.f90; each
+slice calls that bridge without reimplementing likelihood mathematics. No
+native distribution/special-function routine, coefficient, third-party notice
+or numerical summation algorithm is changed. Existing native provenance remains
+applicable. Installed public SciPy PMFs and the finite independent-Bernoulli
+convolution used by existing tests provide references. The generic typed/shared
+sum fixture is an elementary finite sum. No external implementation or new
+dependency is imported.

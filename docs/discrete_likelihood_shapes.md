@@ -141,3 +141,10 @@ The same Python facade also provides
 [ordinary continuous likelihoods for 109 families](continuous_likelihood_shapes.md).
 Those methods always use binary64 observations and do not change the discrete
 dtype/range/overload contracts documented here.
+
+
+The [typed multidimensional likelihood interfaces](discrete_likelihood_nd_c_api.md)
+now add one-axis/all-elements reductions and keepdims for all 21 families.
+Integer observations and integer model parameters retain their native types;
+Poisson-binomial probabilities have an independent shared vector length.
+Existing vector contracts and numerical kernels are unchanged.
