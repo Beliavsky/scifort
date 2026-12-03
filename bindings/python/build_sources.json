@@ -29,6 +29,7 @@
     "sampling_bridge",
     "sampling_nd",
     "special_ortho_group",
+    "summary_batch",
     "survival",
     "uniform_direction",
     "unitary_group",
@@ -1364,6 +1365,10 @@
       "src/c_api/studentized_range_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/summary_batch_generated.f90": [
+      "src/c_api/summary_batch_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/trapezoid_generated.f90": [
       "src/c_api/trapezoid_probability_bridge.f90",
       "src/kinds.f90"
@@ -1778,6 +1783,16 @@
     "src/c_api/studentized_range_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/studentized_range.f90"
+    ],
+    "src/c_api/summary_batch_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/dirichlet.f90",
+      "src/stats/dirichlet_multinomial.f90",
+      "src/stats/multinomial.f90",
+      "src/stats/multivariate_hypergeom.f90",
+      "src/stats/normal_inverse_gamma.f90",
+      "src/stats/random_table.f90",
+      "src/stats/vonmises_fisher.f90"
     ],
     "src/c_api/trapezoid_probability_bridge.f90": [
       "src/kinds.f90",
@@ -3581,6 +3596,7 @@
     "scifort_c_api_generated_special_ortho_group": "src/c_api/generated/special_ortho_group_generated.f90",
     "scifort_c_api_generated_student_t": "src/c_api/generated/student_t_generated.f90",
     "scifort_c_api_generated_studentized_range": "src/c_api/generated/studentized_range_generated.f90",
+    "scifort_c_api_generated_summary_batch": "src/c_api/generated/summary_batch_generated.f90",
     "scifort_c_api_generated_trapezoid": "src/c_api/generated/trapezoid_generated.f90",
     "scifort_c_api_generated_triang": "src/c_api/generated/triang_generated.f90",
     "scifort_c_api_generated_truncexpon": "src/c_api/generated/truncexpon_generated.f90",
@@ -3859,6 +3875,7 @@
     "scifort_student_t": "src/stats/student_t.f90",
     "scifort_studentized_range": "src/stats/studentized_range.f90",
     "scifort_studentized_range_probability_bridge": "src/c_api/studentized_range_probability_bridge.f90",
+    "scifort_summary_batch_bridge": "src/c_api/summary_batch_bridge.f90",
     "scifort_trapezoid": "src/stats/trapezoid.f90",
     "scifort_trapezoid_probability_bridge": "src/c_api/trapezoid_probability_bridge.f90",
     "scifort_triang": "src/stats/triang.f90",
@@ -4219,6 +4236,7 @@
     "src/c_api/generated/special_ortho_group_generated.f90": "9559dcf5f3aa726d01fb8788484722774b543d2709b191fccf8051d7a6890d16",
     "src/c_api/generated/student_t_generated.f90": "c86f8767f5e7114308c357eef3046b69df86442d2a864517b5987d93ee40ebdc",
     "src/c_api/generated/studentized_range_generated.f90": "e0f8b5759d978d7a5c6eaa6be8889f1023bcab1fd925826cb110f0b56af5d576",
+    "src/c_api/generated/summary_batch_generated.f90": "bef84b1d0f46d45ffe7f11649a50c73236e5c138e41fda8c5ea58b43308af267",
     "src/c_api/generated/trapezoid_generated.f90": "ffca20d3d5399f19c4ae2ba6206e7e1107cc484dbb7f06ae433e9cd81db3fa98",
     "src/c_api/generated/triang_generated.f90": "f9755e8ece39850bcd282945fa7783c98fc1fc71633dacbd92bec3fc035090d8",
     "src/c_api/generated/truncexpon_generated.f90": "7a4f779881853e3642f0a6a68faa3204b97daacd16191c1112258a091a2bf4cd",
@@ -4320,6 +4338,7 @@
     "src/c_api/skewcauchy_probability_bridge.f90": "009a9f2eaa15b603890a05ed43e379d1c87c3be296e741d38ca9ffe600c14810",
     "src/c_api/skewnorm_probability_bridge.f90": "ddbfcf9067fe1a8cad9e7e77c8fe9b89ebad51cb7b5355f721eaa29cebeca908",
     "src/c_api/studentized_range_probability_bridge.f90": "f87ee7aa390105735ce59623401c7ceba845d4c14cfc0dee05b3cf20d979f6d6",
+    "src/c_api/summary_batch_bridge.f90": "c8a94f25fb7e69a321a6194fc694c2d0b43d720d9060d0d191417c255fa8ba79",
     "src/c_api/trapezoid_probability_bridge.f90": "aaa79770bac5e66fd8a3c2fcf2e0e27a8e94d1cd102d3e45447065b9275eeed0",
     "src/c_api/triang_probability_bridge.f90": "32586b608ac60eeccd46c2246c08bc0b801ef4f68bc2c4e3effb7bbf0b58d1a4",
     "src/c_api/truncexpon_probability_bridge.f90": "be25d00516e965119cbe28553887ef36629700834e184b814d383a13d282dd0d",
@@ -5129,6 +5148,10 @@
     "src/c_api/generated/special_ortho_group_generated.f90",
     "src/c_api/generated/student_t_generated.f90",
     "src/c_api/generated/studentized_range_generated.f90",
+    "src/stats/uniform_direction.f90",
+    "src/stats/vonmises_fisher.f90",
+    "src/c_api/summary_batch_bridge.f90",
+    "src/c_api/generated/summary_batch_generated.f90",
     "src/c_api/generated/trapezoid_generated.f90",
     "src/c_api/generated/triang_generated.f90",
     "src/c_api/generated/truncexpon_generated.f90",
@@ -5136,12 +5159,10 @@
     "src/c_api/generated/truncpareto_generated.f90",
     "src/c_api/generated/truncweibull_min_generated.f90",
     "src/c_api/generated/tukeylambda_generated.f90",
-    "src/stats/uniform_direction.f90",
     "src/c_api/generated/uniform_direction_generated.f90",
     "src/c_api/generated/uniform_generated.f90",
     "src/stats/unitary_group.f90",
     "src/c_api/generated/unitary_group_generated.f90",
-    "src/stats/vonmises_fisher.f90",
     "src/c_api/generated/vonmises_fisher_generated.f90",
     "src/c_api/generated/vonmises_generated.f90",
     "src/c_api/generated/vonmises_line_generated.f90",

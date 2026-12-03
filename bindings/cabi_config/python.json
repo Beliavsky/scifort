@@ -1,4 +1,269 @@
 {
+  "summary_facades": {
+    "group": "summary_batch",
+    "methods": {
+      "dirichlet_mean": {
+        "method": "dirichlet_mean",
+        "parameters": {
+          "alpha": [
+            "k"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "dirichlet_var": {
+        "method": "dirichlet_var",
+        "parameters": {
+          "alpha": [
+            "k"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "dirichlet_cov": {
+        "method": "dirichlet_cov",
+        "parameters": {
+          "alpha": [
+            "k"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "k",
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "dirichlet_entropy": {
+        "method": "dirichlet_entropy",
+        "parameters": {
+          "alpha": [
+            "k"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {}
+      },
+      "multinomial_mean": {
+        "method": "multinomial_mean",
+        "parameters": {
+          "n": [],
+          "p": [
+            "k"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "multinomial_cov": {
+        "method": "multinomial_cov",
+        "parameters": {
+          "n": [],
+          "p": [
+            "k"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "k",
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "multinomial_entropy": {
+        "method": "multinomial_entropy",
+        "parameters": {
+          "n": [],
+          "p": [
+            "k"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {}
+      },
+      "dirichlet_multinomial_mean": {
+        "method": "dirichlet_multinomial_mean",
+        "parameters": {
+          "alpha": [
+            "k"
+          ],
+          "n": []
+        },
+        "outputs": {
+          "value": [
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "dirichlet_multinomial_var": {
+        "method": "dirichlet_multinomial_var",
+        "parameters": {
+          "alpha": [
+            "k"
+          ],
+          "n": []
+        },
+        "outputs": {
+          "value": [
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "dirichlet_multinomial_cov": {
+        "method": "dirichlet_multinomial_cov",
+        "parameters": {
+          "alpha": [
+            "k"
+          ],
+          "n": []
+        },
+        "outputs": {
+          "value": [
+            "k",
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "multivariate_hypergeom_mean": {
+        "method": "multivariate_hypergeom_mean",
+        "parameters": {
+          "m": [
+            "k"
+          ],
+          "n": []
+        },
+        "outputs": {
+          "value": [
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "multivariate_hypergeom_var": {
+        "method": "multivariate_hypergeom_var",
+        "parameters": {
+          "m": [
+            "k"
+          ],
+          "n": []
+        },
+        "outputs": {
+          "value": [
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "multivariate_hypergeom_cov": {
+        "method": "multivariate_hypergeom_cov",
+        "parameters": {
+          "m": [
+            "k"
+          ],
+          "n": []
+        },
+        "outputs": {
+          "value": [
+            "k",
+            "k"
+          ]
+        },
+        "defaults": {}
+      },
+      "random_table_mean": {
+        "method": "random_table_mean",
+        "parameters": {
+          "row": [
+            "n_rows"
+          ],
+          "col": [
+            "n_cols"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "n_rows",
+            "n_cols"
+          ]
+        },
+        "defaults": {}
+      },
+      "vonmises_fisher_entropy": {
+        "method": "vonmises_fisher_entropy",
+        "parameters": {
+          "mu": [
+            "d"
+          ],
+          "kappa": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {}
+      },
+      "normal_inverse_gamma_mean": {
+        "method": "normal_inverse_gamma_mean",
+        "parameters": {
+          "mu": [],
+          "lmbda": [],
+          "a": [],
+          "b": []
+        },
+        "outputs": {
+          "mean_x": [],
+          "mean_s2": []
+        },
+        "defaults": {
+          "mu": 0.0,
+          "lmbda": 1.0,
+          "a": 1.0,
+          "b": 1.0
+        }
+      },
+      "normal_inverse_gamma_var": {
+        "method": "normal_inverse_gamma_var",
+        "parameters": {
+          "mu": [],
+          "lmbda": [],
+          "a": [],
+          "b": []
+        },
+        "outputs": {
+          "var_x": [],
+          "var_s2": []
+        },
+        "defaults": {
+          "mu": 0.0,
+          "lmbda": 1.0,
+          "a": 1.0,
+          "b": 1.0
+        }
+      }
+    }
+  },
   "sampling_facades": {
     "group": "sampling_nd",
     "methods": {
@@ -5876,6 +6141,13 @@
     }
   },
   "array_groups": {
+    "summary_batch": {
+      "manifests": [
+        "bindings/cabi_config/summary_batch.json"
+      ],
+      "prefix": "summary_",
+      "defaults": {}
+    },
     "sampling_nd": {
       "manifests": [
         "bindings/cabi_config/sampling_nd.json"

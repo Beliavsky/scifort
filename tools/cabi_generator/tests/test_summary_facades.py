@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: MIT
+"""Review summary batch/event roles independently of SciFort's numerical modules."""
+import copy
+import subprocess
+import unittest
+
+from test_generator import HERE
+import generate_python
+import generate_summary_facades
+
+
+class SummaryFacadeTests(unittest.TestCase):
+    def setUp(self):
+        shapes = dict(alpha=['k', 'nbatch'], n=['nbatch'], value=['k', 'k', 'nbatch'])
+        self.spec = dict(shapes=shapes, dimensions=['k', 'nbatch'],
+            definitions=dict(k=dict(argument='alpha', axis=1), nbatch=dict(argument='alpha', axis=2)),
+            minimums=dict(k=1, nbatch=0), status='status', inputs=['alpha', 'n'], outputs=['value'],
+            metadata={arg: dict(category='integer' if arg == 'n' else 'real', rank=len(shape),
+                               intent='out' if arg == 'value' else 'in') for arg, shape in shapes.items()})
+        self.metadata = dict(summaries=dict(specs=dict(covariance=self.spec), defaults={}, reductions={}))
+        self.options = dict(group='summaries', methods=dict(covariance=dict(method='covariance',
+            parameters=dict(alpha=['k'], n=[]), outputs=dict(value=['k', 'k']), defaults=dict(n=2))))
+
+    def emit(self, options=None, metadata=None):
+        return generate_summary_facades.prepare(self.options if options is None else options,
+            self.metadata if metadata is None else metadata, generate_python.py_name)
+
+    def test_signature_roles_and_repeatability(self):
+        source = self.emit()
+        self.assertEqual(source, self.emit())
+        self.assertIn('def covariance(self, *, alpha, n=2, out=None):', source)
+        self.assertIn("'integers': ['n']", source)
+        compile(source, 'summary facade', 'exec')
+
+    def test_policy_and_protocol_rejections(self):
+        for bad in ({}, [], dict(group='missing', methods={}), dict(self.options, typo=1)):
+            with self.assertRaises(ValueError):
+                self.emit(bad)
+        mutations = [lambda s: s['shapes'].update(value=['k', 'nbatch']),
+                     lambda s: s['definitions']['nbatch'].update(axis=1),
+                     lambda s: s['minimums'].update(nbatch=1),
+                     lambda s: s['metadata']['value'].update(category='integer'),
+                     lambda s: s['metadata']['n'].update(rank=0),
+                     lambda s: s.update(state_codecs=dict(state=dict(length=6))),
+                     lambda s: s.update(output_dimensions=dict(nbatch=1)),
+                     lambda s: s.update(synthetic_status=True)]
+        for mutate in mutations:
+            metadata = copy.deepcopy(self.metadata)
+            mutate(metadata['summaries']['specs']['covariance'])
+            with self.assertRaises(ValueError):
+                self.emit(metadata=metadata)
+        for field, value in [('defaults', dict(n=True)), ('defaults', dict(n=1.5)),
+                             ('defaults', dict(alpha=1.)), ('method', 'missing'),
+                             ('outputs', dict(value=['k', 'missing']))]:
+            options = copy.deepcopy(self.options)
+            options['methods']['covariance'][field] = value
+            with self.assertRaises(ValueError):
+                self.emit(options)
+
+    def test_independent_numpy_event_packing_and_original_aliases(self):
+        source = self.emit().replace('from ._runtime import ArrayResult',
+                                    'from collections import namedtuple\nArrayResult = namedtuple("ArrayResult", "status outputs")')
+        script = r'''
+import numpy as np
+from types import SimpleNamespace
+scope = {}
+exec(SOURCE, scope)
+class Bridge:
+    def covariance(self, alpha, n):
+        assert alpha.shape == (2, 6) and alpha.flags.f_contiguous
+        np.testing.assert_equal(alpha, [[1, 3, 1, 3, 1, 3], [2, 4, 2, 4, 2, 4]])
+        np.testing.assert_equal(n, [2, 2, 3, 3, 5, 5])
+        result = np.empty((2, 2, 6), order='F')
+        for j in range(6):
+            result[:, :, j] = np.outer(alpha[:, j], alpha[:, j])*n[j]
+        return SimpleNamespace(status=0, outputs=dict(value=result))
+api = scope['SummaryMethods']()
+api._bridge = Bridge()
+alpha = np.array([[[1., 2.]], [[3., 4.]]])
+out = np.empty((2, 3, 2, 2), order='C')
+result = api.covariance(alpha=alpha, n=[2, 3, 5], out=dict(value=out))
+assert result.outputs['value'] is out
+for i in range(2):
+    for j in range(3):
+        np.testing.assert_equal(out[i, j], np.outer(alpha[i, 0], alpha[i, 0])*[2, 3, 5][j])
+alias = np.empty((2, 3, 2, 2))
+original = alias[:, 0:1, 0, :]
+original[...] = alpha
+try:
+    api.covariance(alpha=original, n=[2, 3, 5], out=dict(value=alias))
+except ValueError:
+    pass
+else:
+    raise AssertionError('original input alias was hidden by conversion')
+'''
+        result = subprocess.run(['python', '-c', 'SOURCE='+repr(source)+'\n'+script],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+
+
+if __name__ == '__main__':
+    unittest.main()

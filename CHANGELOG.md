@@ -1,3 +1,15 @@
+## 2026-12-03 - Batched multivariate distribution summaries
+
+- Add 17 native/C adapters and named Python summary methods across Dirichlet,
+  multinomial, Dirichlet-multinomial, multivariate hypergeometric, random-table,
+  von Mises-Fisher and normal-inverse-gamma families.
+- Broadcast leading batch axes while keeping vector/matrix event axes last;
+  retain existing means, variances, covariances, entropy and undefined values.
+- Validate event/full capacities, original-buffer aliases and integer arithmetic
+  before evaluation; document every constrained array and generate shape tables.
+- Add independent/native references, rank/layout/empty tests, guarded errors,
+  C11/C++17 callers and native Fortran checks without changing numerical kernels.
+
 ## 2026-12-03 - Shaped sampling across all univariate families
 
 - Add 130 native/C adapters with per-draw parameter arrays and explicit RNG state.

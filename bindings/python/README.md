@@ -5027,3 +5027,45 @@ build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bi
 
 Every previous generated raw interface class was unchanged; only `Sampling_nd`
 and its API registration were added.
+
+
+## Batched distribution summaries
+
+`api.summary` provides 17 named methods for existing means, variances,
+covariances and entropies across seven multivariate families. Leading batch
+axes broadcast; vector and matrix event axes stay last. All methods return
+`ArrayResult` with shaped output arrays, including separate paired outputs for
+normal-inverse-gamma moments. Optional output dictionaries support aligned,
+writable, contiguous C/Fortran arrays. Count/sum guards run before numerical
+evaluation, while native numerical NaNs remain successful per-column results.
+See [Batched distribution summaries](../../docs/summary_batch_c_api.md) for the
+method inventory, domains, shape contracts and C layout.
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_summary_batch.py -v
+```
+
+The six focused tests passed in both checked (`-O0 -g -fcheck=all -fbacktrace`)
+and optimized (`-O3`) builds with GNU Fortran/GCC/G++ 17.0.0 20260510
+(experimental), using `-std=f2018 -fimplicit-none -Werror=implicit-interface`.
+New adapter modules were linked against unchanged numerical baselines. Python
+3.13.3, NumPy 2.2.6 and SciPy 1.15.3 supplied shape handling and independent
+reference checks. Tests cover all 17 methods, exact existing native/C behavior,
+SciPy summaries, broadcast matrices, mixed valid/invalid slices, empty batches,
+caller outputs, count overflow, alias guards, all C symbols through C11/C++17,
+and a native Fortran client. The full `fpm test` suite was not rerun for these
+bounded interface changes; the final pre-merge suite rule still applies.
+
+The documentation example passed against both compiled builds. All 122 generator
+tests passed, and the strengthened independent alias/protocol checks passed in
+a focused rerun. The complete pipeline generated and checked 947 artifacts and
+a 627-source closure, preserving every previous generated raw interface class:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check
+```
+
+Existing policy subtrees and shared Python runtimes were unchanged. New Fortran
+ASCII/line lengths, Python whitespace, local links and the diff were checked.

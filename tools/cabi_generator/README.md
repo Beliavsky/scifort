@@ -1481,3 +1481,24 @@ conventions belong to that Python layer; the C boundary remains contiguous
 parameter arrays and caller-owned state. See the
 [full contract](../../docs/sampling_nd_c_api.md) and
 [generated shapes](../../docs/sampling_nd_bridge_shapes.md).
+
+
+## Distribution summary batch/event protocol
+
+The opt-in `summary_facades` policy generates `_summaries.py`. Each named
+method identifies a raw adapter, `parameters` and `outputs` maps of event
+shape symbols, and explicit facade `defaults`. Scalar event parameters use an
+empty list; event vectors use one dimension; outputs may have two event axes.
+The raw layout appends `nbatch` after those event dimensions. The generator
+checks exact dimensions/sources, ranks, categories, intents, zero batch minimum,
+output roles and defaults; state, optional, index and other conversion policies
+cannot be mixed into this protocol. Raw array parameters always remain explicit.
+
+The generated facade broadcasts leading batch axes, packs event axes first for
+C, then restores event axes last. It validates original input/output overlap
+before copying and preserves caller outputs on call-level errors. A consumer
+inherits `SummaryMethods` and supplies `_bridge`; SciFort exposes this as
+`api.summary`, backed by `api.summary_batch`. This batch wraps 17 existing
+methods across seven multivariate families. See the
+[complete contract](../../docs/summary_batch_c_api.md) and
+[generated native shapes](../../docs/summary_batch_bridge_shapes.md).

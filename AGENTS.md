@@ -136,12 +136,12 @@ Never trade away correctness or provenance merely to add more functions.
   functions, plus Wishart, inverse-Wishart, matrix-normal, matrix-t and
   Poisson-binomial methods, real orthogonal/correlation matrix samplers,
   fixed-margin random tables, uniform directions, von Mises-Fisher methods,
-  unitary-group sampling, paired normal-inverse-gamma samples and Gaussian-KDE
+  unitary-group sampling, paired normal-inverse-gamma samples and summaries, and Gaussian-KDE
   bridge procedures, reviewed empirical-distribution bridge procedures, and reviewed
   censored-likelihood, ordinary continuous/discrete-likelihood, univariate-sampling
   and bounded-fitting bridge procedures, plus reviewed paired real-integral
   bridge procedures, reviewed probability-plot bridge procedures, and reviewed
-  power-transform bridge procedures.
+  power-transform bridge procedures and reviewed distribution-summary batch bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

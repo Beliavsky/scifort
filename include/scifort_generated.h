@@ -149,6 +149,7 @@
 #include "scifort_generated_special_ortho_group.h"
 #include "scifort_generated_student_t.h"
 #include "scifort_generated_studentized_range.h"
+#include "scifort_generated_summary_batch.h"
 #include "scifort_generated_trapezoid.h"
 #include "scifort_generated_triang.h"
 #include "scifort_generated_truncexpon.h"

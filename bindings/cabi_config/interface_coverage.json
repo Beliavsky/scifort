@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 1965,
+    "array_adapters": 1982,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3215,
-    "python": 3137,
+    "exports": 3232,
+    "python": 3154,
     "scalar": 1172
   },
   "procedures": [
@@ -22496,6 +22496,108 @@
       "python": "studentized_range.sf",
       "scalar": "scifort_studentized_range_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_dirichlet_cov_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_dirichlet_cov",
+      "python": "summary_batch.dirichlet_cov"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_entropy_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_dirichlet_entropy",
+      "python": "summary_batch.dirichlet_entropy"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_mean_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_dirichlet_mean",
+      "python": "summary_batch.dirichlet_mean"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_multinomial_cov_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_dirichlet_multinomial_cov",
+      "python": "summary_batch.dirichlet_multinomial_cov"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_multinomial_mean_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_dirichlet_multinomial_mean",
+      "python": "summary_batch.dirichlet_multinomial_mean"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_multinomial_var_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_dirichlet_multinomial_var",
+      "python": "summary_batch.dirichlet_multinomial_var"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_var_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_dirichlet_var",
+      "python": "summary_batch.dirichlet_var"
+    },
+    {
+      "array_adapter": "scifort_multinomial_cov_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_multinomial_cov",
+      "python": "summary_batch.multinomial_cov"
+    },
+    {
+      "array_adapter": "scifort_multinomial_entropy_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_multinomial_entropy",
+      "python": "summary_batch.multinomial_entropy"
+    },
+    {
+      "array_adapter": "scifort_multinomial_mean_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_multinomial_mean",
+      "python": "summary_batch.multinomial_mean"
+    },
+    {
+      "array_adapter": "scifort_multivariate_hypergeom_cov_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_multivariate_hypergeom_cov",
+      "python": "summary_batch.multivariate_hypergeom_cov"
+    },
+    {
+      "array_adapter": "scifort_multivariate_hypergeom_mean_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_multivariate_hypergeom_mean",
+      "python": "summary_batch.multivariate_hypergeom_mean"
+    },
+    {
+      "array_adapter": "scifort_multivariate_hypergeom_var_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_multivariate_hypergeom_var",
+      "python": "summary_batch.multivariate_hypergeom_var"
+    },
+    {
+      "array_adapter": "scifort_normal_inverse_gamma_mean_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_normal_inverse_gamma_mean",
+      "python": "summary_batch.normal_inverse_gamma_mean"
+    },
+    {
+      "array_adapter": "scifort_normal_inverse_gamma_var_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_normal_inverse_gamma_var",
+      "python": "summary_batch.normal_inverse_gamma_var"
+    },
+    {
+      "array_adapter": "scifort_random_table_mean_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_random_table_mean",
+      "python": "summary_batch.random_table_mean"
+    },
+    {
+      "array_adapter": "scifort_vonmises_fisher_entropy_batch_f64",
+      "module": "scifort_summary_batch_bridge",
+      "procedure": "summary_vonmises_fisher_entropy",
+      "python": "summary_batch.vonmises_fisher_entropy"
     },
     {
       "bulk": "scifort_trapezoid_cdf_vec_f64",

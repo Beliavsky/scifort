@@ -1,3 +1,17 @@
+## 2026-12-03 - Batched distribution summary interfaces
+
+The 17 column adapters, reviewed policies, summary facade, generator validation,
+shape documentation and tests are original MIT SciFort interface work. They
+invoke existing native means, marginal variances, covariances, entropies and
+paired normal-inverse-gamma moment procedures. No numerical formula, new
+approximation, third-party implementation or dependency was imported. Existing
+numerical provenance remains applicable. Count/sum guards preserve the existing
+C-interface bounds before native default-integer arithmetic. Tests compare
+exact native/C results, installed SciPy public summaries, and existing analytic
+normal-inverse-gamma moment formulas. Univariate summary methods are not
+represented as existing coverage; adding those would require native numerical
+work separately from this interface batch.
+
 ## 2026-12-03 - Shaped univariate sampling interfaces
 
 The parameter-array bridge, generator protocol, shaped Python facade and tests

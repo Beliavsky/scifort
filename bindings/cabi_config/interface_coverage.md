@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3215 |
+| exports | 3232 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1965 |
+| array_adapters | 1982 |
 | elementwise | 1172 |
-| python | 3137 |
+| python | 3154 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3060,6 +3060,23 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_studentized_range_probability_bridge | studentized_range_pdf | scifort_studentized_range_pdf_f64 | scifort_studentized_range_pdf_vec_f64 |  | scifort_studentized_range_pdf_elementwise_f64 | studentized_range.pdf |
 | scifort_studentized_range_probability_bridge | studentized_range_ppf | scifort_studentized_range_ppf_f64 | scifort_studentized_range_ppf_vec_f64 |  | scifort_studentized_range_ppf_elementwise_f64 | studentized_range.ppf |
 | scifort_studentized_range_probability_bridge | studentized_range_sf | scifort_studentized_range_sf_f64 | scifort_studentized_range_sf_vec_f64 |  | scifort_studentized_range_sf_elementwise_f64 | studentized_range.sf |
+| scifort_summary_batch_bridge | summary_dirichlet_cov |  |  | scifort_dirichlet_cov_batch_f64 |  | summary_batch.dirichlet_cov |
+| scifort_summary_batch_bridge | summary_dirichlet_entropy |  |  | scifort_dirichlet_entropy_batch_f64 |  | summary_batch.dirichlet_entropy |
+| scifort_summary_batch_bridge | summary_dirichlet_mean |  |  | scifort_dirichlet_mean_batch_f64 |  | summary_batch.dirichlet_mean |
+| scifort_summary_batch_bridge | summary_dirichlet_multinomial_cov |  |  | scifort_dirichlet_multinomial_cov_batch_f64 |  | summary_batch.dirichlet_multinomial_cov |
+| scifort_summary_batch_bridge | summary_dirichlet_multinomial_mean |  |  | scifort_dirichlet_multinomial_mean_batch_f64 |  | summary_batch.dirichlet_multinomial_mean |
+| scifort_summary_batch_bridge | summary_dirichlet_multinomial_var |  |  | scifort_dirichlet_multinomial_var_batch_f64 |  | summary_batch.dirichlet_multinomial_var |
+| scifort_summary_batch_bridge | summary_dirichlet_var |  |  | scifort_dirichlet_var_batch_f64 |  | summary_batch.dirichlet_var |
+| scifort_summary_batch_bridge | summary_multinomial_cov |  |  | scifort_multinomial_cov_batch_f64 |  | summary_batch.multinomial_cov |
+| scifort_summary_batch_bridge | summary_multinomial_entropy |  |  | scifort_multinomial_entropy_batch_f64 |  | summary_batch.multinomial_entropy |
+| scifort_summary_batch_bridge | summary_multinomial_mean |  |  | scifort_multinomial_mean_batch_f64 |  | summary_batch.multinomial_mean |
+| scifort_summary_batch_bridge | summary_multivariate_hypergeom_cov |  |  | scifort_multivariate_hypergeom_cov_batch_f64 |  | summary_batch.multivariate_hypergeom_cov |
+| scifort_summary_batch_bridge | summary_multivariate_hypergeom_mean |  |  | scifort_multivariate_hypergeom_mean_batch_f64 |  | summary_batch.multivariate_hypergeom_mean |
+| scifort_summary_batch_bridge | summary_multivariate_hypergeom_var |  |  | scifort_multivariate_hypergeom_var_batch_f64 |  | summary_batch.multivariate_hypergeom_var |
+| scifort_summary_batch_bridge | summary_normal_inverse_gamma_mean |  |  | scifort_normal_inverse_gamma_mean_batch_f64 |  | summary_batch.normal_inverse_gamma_mean |
+| scifort_summary_batch_bridge | summary_normal_inverse_gamma_var |  |  | scifort_normal_inverse_gamma_var_batch_f64 |  | summary_batch.normal_inverse_gamma_var |
+| scifort_summary_batch_bridge | summary_random_table_mean |  |  | scifort_random_table_mean_batch_f64 |  | summary_batch.random_table_mean |
+| scifort_summary_batch_bridge | summary_vonmises_fisher_entropy |  |  | scifort_vonmises_fisher_entropy_batch_f64 |  | summary_batch.vonmises_fisher_entropy |
 | scifort_trapezoid_probability_bridge | trapezoid_cdf | scifort_trapezoid_cdf_f64 | scifort_trapezoid_cdf_vec_f64 |  | scifort_trapezoid_cdf_elementwise_f64 | trapezoid.cdf |
 | scifort_trapezoid_probability_bridge | trapezoid_isf | scifort_trapezoid_isf_f64 | scifort_trapezoid_isf_vec_f64 |  | scifort_trapezoid_isf_elementwise_f64 | trapezoid.isf |
 | scifort_trapezoid_probability_bridge | trapezoid_logcdf | scifort_trapezoid_logcdf_f64 | scifort_trapezoid_logcdf_vec_f64 |  | scifort_trapezoid_logcdf_elementwise_f64 | trapezoid.logcdf |

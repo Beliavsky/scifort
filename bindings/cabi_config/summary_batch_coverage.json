@@ -1,0 +1,961 @@
+{
+  "generated_symbol_count": 17,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "alpha",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_dirichlet_cov",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "alpha",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "alpha",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dirichlet_cov_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "alpha",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_dirichlet_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "alpha",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "alpha",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dirichlet_entropy_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "alpha",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_dirichlet_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "alpha",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "alpha",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dirichlet_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "alpha",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_dirichlet_multinomial_cov",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "alpha",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "alpha",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dirichlet_multinomial_cov_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "alpha",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_dirichlet_multinomial_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "alpha",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "alpha",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dirichlet_multinomial_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "alpha",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_dirichlet_multinomial_var",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "alpha",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "alpha",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dirichlet_multinomial_var_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "alpha",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_dirichlet_var",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "alpha",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "alpha",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dirichlet_var_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "p",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multinomial_cov",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "n",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multinomial_cov_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "p",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multinomial_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "n",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multinomial_entropy_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "p",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multinomial_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "n",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multinomial_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multivariate_hypergeom_cov",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "m",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "m",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_hypergeom_cov_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multivariate_hypergeom_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "m",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "m",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_hypergeom_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "n",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multivariate_hypergeom_var",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "m",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "m",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_hypergeom_var_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "mu",
+        "lmbda",
+        "a",
+        "b",
+        "mean_x",
+        "mean_s2",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_normal_inverse_gamma_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "mu",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "mean_s2": [
+          "nbatch"
+        ],
+        "mean_x": [
+          "nbatch"
+        ],
+        "mu": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_normal_inverse_gamma_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "mu",
+        "lmbda",
+        "a",
+        "b",
+        "var_x",
+        "var_s2",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_normal_inverse_gamma_var",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "mu",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "mu": [
+          "nbatch"
+        ],
+        "var_s2": [
+          "nbatch"
+        ],
+        "var_x": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_normal_inverse_gamma_var_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "row",
+        "col",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_rows",
+        "n_cols",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n_cols": 1,
+        "n_rows": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_random_table_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cols": {
+            "argument": "col",
+            "axis": 1
+          },
+          "n_rows": {
+            "argument": "row",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "row",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_cols": 1,
+          "n_rows": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "col": [
+          "n_cols",
+          "nbatch"
+        ],
+        "row": [
+          "n_rows",
+          "nbatch"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_random_table_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "mu",
+        "kappa",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "d",
+        "nbatch"
+      ],
+      "dimensions": {
+        "d": 2,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_vonmises_fisher_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "mu",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "mu",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 2,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "kappa": [
+          "nbatch"
+        ],
+        "mu": [
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vonmises_fisher_entropy_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 17,
+  "source": "src/c_api/summary_batch_bridge.f90",
+  "source_sha256": "c8a94f25fb7e69a321a6194fc694c2d0b43d720d9060d0d191417c255fa8ba79"
+}

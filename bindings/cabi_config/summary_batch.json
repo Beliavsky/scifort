@@ -1,0 +1,554 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/summary_batch_bridge.f90",
+  "module": "scifort_summary_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_summary_batch",
+  "header_guard": "SCIFORT_GENERATED_SUMMARY_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "summary_dirichlet_mean": {
+      "symbol": "scifort_dirichlet_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_mean summaries by column."
+    },
+    "summary_dirichlet_var": {
+      "symbol": "scifort_dirichlet_var_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_var summaries by column."
+    },
+    "summary_dirichlet_cov": {
+      "symbol": "scifort_dirichlet_cov_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_cov summaries by column."
+    },
+    "summary_dirichlet_entropy": {
+      "symbol": "scifort_dirichlet_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_entropy summaries by column."
+    },
+    "summary_multinomial_mean": {
+      "symbol": "scifort_multinomial_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multinomial_mean summaries by column."
+    },
+    "summary_multinomial_cov": {
+      "symbol": "scifort_multinomial_cov_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multinomial_cov summaries by column."
+    },
+    "summary_multinomial_entropy": {
+      "symbol": "scifort_multinomial_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multinomial_entropy summaries by column."
+    },
+    "summary_dirichlet_multinomial_mean": {
+      "symbol": "scifort_dirichlet_multinomial_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_multinomial_mean summaries by column."
+    },
+    "summary_dirichlet_multinomial_var": {
+      "symbol": "scifort_dirichlet_multinomial_var_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_multinomial_var summaries by column."
+    },
+    "summary_dirichlet_multinomial_cov": {
+      "symbol": "scifort_dirichlet_multinomial_cov_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_multinomial_cov summaries by column."
+    },
+    "summary_multivariate_hypergeom_mean": {
+      "symbol": "scifort_multivariate_hypergeom_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_hypergeom_mean summaries by column."
+    },
+    "summary_multivariate_hypergeom_var": {
+      "symbol": "scifort_multivariate_hypergeom_var_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_hypergeom_var summaries by column."
+    },
+    "summary_multivariate_hypergeom_cov": {
+      "symbol": "scifort_multivariate_hypergeom_cov_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "k",
+          "k",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_hypergeom_cov summaries by column."
+    },
+    "summary_random_table_mean": {
+      "symbol": "scifort_random_table_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "row": [
+          "n_rows",
+          "nbatch"
+        ],
+        "col": [
+          "n_cols",
+          "nbatch"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent random_table_mean summaries by column."
+    },
+    "summary_vonmises_fisher_entropy": {
+      "symbol": "scifort_vonmises_fisher_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 2
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mu": [
+          "d",
+          "nbatch"
+        ],
+        "kappa": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent vonmises_fisher_entropy summaries by column."
+    },
+    "summary_normal_inverse_gamma_mean": {
+      "symbol": "scifort_normal_inverse_gamma_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mu": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "mean_x": [
+          "nbatch"
+        ],
+        "mean_s2": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent normal_inverse_gamma_mean summaries by column."
+    },
+    "summary_normal_inverse_gamma_var": {
+      "symbol": "scifort_normal_inverse_gamma_var_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mu": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "var_x": [
+          "nbatch"
+        ],
+        "var_s2": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent normal_inverse_gamma_var summaries by column."
+    }
+  },
+  "argument_docs": {
+    "nbatch": "number of independent summary columns, nonnegative",
+    "k": "category count, positive",
+    "d": "direction dimension, >= 2",
+    "n_rows": "row count, positive",
+    "n_cols": "column count, positive",
+    "value": "native summary values; numerical errors retain NaNs",
+    "status": "0 processed; 1 shape/product; 2 unsafe integer arithmetic",
+    "alpha": "finite positive concentration parameters",
+    "n": "total number of trials, >= 0",
+    "p": "category probabilities; final-entry adjustment applies",
+    "m": "nonnegative population counts by category",
+    "row": "nonnegative prescribed row sums",
+    "col": "nonnegative prescribed column sums",
+    "mu": "location (normal-inverse-gamma) or unit direction (von Mises-Fisher)",
+    "kappa": "finite positive concentration parameter",
+    "lmbda": "positive normal precision multiplier; default 1",
+    "a": "inverse-gamma shape; mean requires a > 1",
+    "b": "positive inverse-gamma scale; default 1",
+    "mean_x": "mean of x; NaN when undefined",
+    "mean_s2": "mean of variance component; NaN when undefined",
+    "var_x": "variance of x; NaN when undefined",
+    "var_s2": "variance of variance component; NaN when undefined"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/summary_batch_generated.f90",
+    "header": "include/scifort_generated_summary_batch.h",
+    "coverage": "bindings/cabi_config/summary_batch_coverage.json",
+    "shape_documentation": "docs/summary_batch_bridge_shapes.md"
+  },
+  "excluded": {}
+}
