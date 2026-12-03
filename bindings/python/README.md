@@ -4869,3 +4869,57 @@ integration methods passed in both checked and optimized profiles, and every
 new guide example ran against the optimized focused library. Generation and
 the consistency check passed for all 927 artifacts. Syntax/ASCII, local links,
 diff whitespace and unchanged native/raw/runtime artifacts were checked.
+
+### Axis-aware censored likelihoods (2026-12-03)
+
+`api.censored.FAMILY_loglikelihood_nd` and `FAMILY_nnlf_nd` cover all 109
+continuous families (218 methods). Exact, left, right and paired interval
+groups may have independent reduced lengths and matching retained shapes.
+They support ranks 1-15, NumPy axes, keepdims, omitted/empty groups and caller
+outputs, while calling the existing vector kernels. The raw `api.censored_nd`
+group exposes the 218 corresponding C adapters. Existing vector methods and
+the ordinary likelihood reduction interfaces remain unchanged. See the
+[usage and buffer contract](../../docs/censored_nd_c_api.md).
+
+Focused CMD verification commands (baseline names are local cache identifiers):
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_censored_reductions.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_censored_nd.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_censored_nd.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The focused integration setup compiles only the new bridge and generated module
+against matching completed native caches. GNU Fortran/GCC/G++ 17.0.0 20260510
+(experimental), Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3 are used. Checked
+Fortran flags are `-O0 -g -fcheck=all -fbacktrace`; optimized flags are `-O3`,
+plus `-std=f2018 -fimplicit-none -Werror=implicit-interface`. Shared libraries
+also use `-shared -fPIC`; native callers use the profile flags and both module
+directories. C/C++ clients use `-std=c11`/`-std=c++17 -Wall -Wextra -Werror`.
+The native caller is [test_censored_nd_c_api.f90](../../test/test_censored_nd_c_api.f90).
+No distribution kernels or existing shared runtime changed, so unrelated FPM
+tests were not rerun. The full numerical suite remains the final-state
+pre-merge/release check. Local logs are `build/censored_nd_*` (not tracked).
+
+The final generator suite passed all 113 tests, and the final focused protocol
+run passed three tests. An initial existing opaque-handle concurrency test hit
+a checked-runtime recursion error; its isolated rerun and the final full
+generator rerun passed. Five integration methods passed in each profile;
+the additional empty-extent/overflow guard method passed separately against
+the same compiled libraries, giving six distinct checks per profile. These
+include independent all-family SciPy references, exact native-vector agreement,
+C11/C++17 numerical/guard calls for all 218 symbols and the native Fortran caller.
+The guide examples also ran against the optimized focused library.
+
+Generation and consistency checks passed for all 932 artifacts. All prior
+generated classes, runtime files, coverage records and source ordering were
+preserved. The native closure grows from 619 to 621 sources, adding only the
+bridge and generated adapter. Review checked 218 public contracts, 2,422 array
+dummy shape comments, source ASCII/line limits, documentation links and diff
+whitespace. Existing censored vector procedure bodies/signatures are unchanged.

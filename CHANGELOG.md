@@ -1,3 +1,14 @@
+## 2026-12-03 - Axis-aware censored likelihood interfaces
+
+- Add 218 native/C/Python reductions for all 109 continuous censored families,
+  preserving independent group lengths, paired intervals and vector kernels.
+- Generate high-level axis/keepdims/out methods with existing public aliases;
+  validate retained shapes, products, slice counts and original-buffer aliases.
+- Preserve vector endpoint/tail behavior, signed empty zeros and data/parameter
+  errors; document every constrained array and generate public shape tables.
+- Add all-family references, native comparisons, ranks/layouts/empty cases,
+  raw guards, C11/C++17 clients and generator protocol tests.
+
 ## 2026-12-03 - Generated high-level axis-aware likelihood facade
 
 - Add 260 high-level log-likelihood/NNLF methods for all 130 families, retaining

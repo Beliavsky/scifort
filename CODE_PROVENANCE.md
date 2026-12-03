@@ -13452,3 +13452,18 @@ formula, native Fortran implementation, C symbol, third-party notice or
 assumed-shape contract changes. Existing numerical provenance remains
 applicable. Tests reuse installed public SciPy/NumPy references and unchanged
 native vector adapters. No external implementation or dependency is imported.
+
+
+## 2026-12-03 - Axis-aware censored likelihood adapters
+
+The 218 native adapters, grouped-reduction generator/template, policy and tests
+are MIT SciFort code. Parameter order, aliases and argument descriptions come
+from local censored_bridge.f90 and bindings/python/scifort/censored.py. Private
+checked-product, reduction-plan and slice-index helpers adapt the existing MIT
+discrete_likelihood_nd_bridge.f90 implementation. Every slice calls an existing
+censored vector adapter; no distribution formula, tail method, coefficient,
+summation kernel or third-party notice changes. Existing numerical provenance
+and licenses remain applicable. References reuse public installed SciPy/NumPy
+functions, native vector calls and the existing independent interval reference
+helper; the grouped generator fixture uses elementary finite sums. No external
+implementation or dependency is imported.

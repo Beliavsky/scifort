@@ -18,6 +18,7 @@
 #include "scifort_generated_burr12.h"
 #include "scifort_generated_cauchy.h"
 #include "scifort_generated_censored.h"
+#include "scifort_generated_censored_nd.h"
 #include "scifort_generated_chi.h"
 #include "scifort_generated_chi2.h"
 #include "scifort_generated_continuous_likelihood.h"

@@ -1407,3 +1407,39 @@ handling remain in the existing reduction helper. `_runtime.py` and raw methods
 are unchanged. Without this policy, no facade artifact is emitted. All 260
 ordinary SciFort likelihood methods opt in; no distribution mathematics is
 encoded in the generator. See the [usage guide](../../docs/likelihood_facade_nd.md).
+
+### Grouped censored reductions
+
+The opt-in top-level `censored_reductions` policy emits `_censored_nd.py` from
+`python_censored_reductions.py`, with a `CensoredNDMethods` mixin for an owner
+that supplies the raw group as `_censored_nd`. It is separate from the shared
+runtime, single-input reduction helper and ordinary named facade generator.
+
+```json
+"censored_reductions": {
+  "group": "censored_nd",
+  "methods": {
+    "normal_nnlf_nd": {
+      "method": "normal_nnlf",
+      "parameters": {"loc": "loc", "scale": "scale"}
+    }
+  }
+}
+```
+
+Each raw procedure must match the reviewed five-buffer/four-shape censoring
+protocol: `uncensored`, `left`, `right`, paired `lower`/`upper`, four shape
+vectors, real scalar model parameters, integer axis/keepdims options and the
+value/shape/rank outputs. Six independent dimensions have explicit zero minima
+and reviewed buffer definitions. Output capacity defaults to one for the raw
+all-elements call. Conversion/state/optional-array policies cannot be combined
+with this protocol. The generator rejects inconsistent shapes, categories,
+definitions, defaults, aliases and missing roles before emitting artifacts.
+
+Public aliases cover model arguments exactly once and preserve existing raw
+defaults. The helper checks independent reduced lengths, common retained
+extents, paired endpoint axes, counts, output layout and aliases before making
+disjoint copies. It performs no distribution mathematics. Native adapters call
+existing vector routines. The independent fixture in `test_censored_reductions.py`
+uses named weighted sums to verify packing and shape semantics. See the
+[complete contract](../../docs/censored_nd_c_api.md).

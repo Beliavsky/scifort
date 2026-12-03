@@ -2,13 +2,15 @@
 """Copied-data likelihoods with the native SciFort censoring conventions."""
 import numpy as np
 from ._runtime import Distribution
+from ._censored_nd import CensoredNDMethods
 
 
-class CensoredLikelihoods:
+class CensoredLikelihoods(CensoredNDMethods):
     """Censored likelihoods for 109 reviewed distribution families."""
 
     def __init__(self, api):
         self._bridge = api.censored_bridge
+        self._censored_nd = getattr(api, 'censored_nd', None)
 
     def _evaluate(self, method, uncensored, left, right, interval, parameters):
         arrays = []

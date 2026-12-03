@@ -14,6 +14,7 @@ import sys
 import generate
 import generate_arrays
 import generate_facades
+import generate_censored_reductions
 
 
 def py_name(value):
@@ -25,7 +26,7 @@ def py_name(value):
 
 def artifacts(config_path, root):
     policy = json.loads(config_path.read_text(encoding='utf-8'))
-    if (not isinstance(policy, dict) or set(policy) - {'array_groups', 'reduction_facades'} != {'schema_version', 'output_directory', 'groups'}
+    if (not isinstance(policy, dict) or set(policy) - {'array_groups', 'reduction_facades', 'censored_reductions'} != {'schema_version', 'output_directory', 'groups'}
             or type(policy['schema_version']) is not int or policy['schema_version'] != 1):
         raise ValueError('Python policy requires schema_version=1, output_directory and groups')
     if (not isinstance(policy['output_directory'], str)
@@ -141,6 +142,11 @@ def artifacts(config_path, root):
     facade = generate_facades.prepare(policy.get('reduction_facades', {}), metadata, py_name)
     if facade:
         result[output / '_facades.py'] = facade
+    if 'censored_reductions' in policy:
+        censored = generate_censored_reductions.prepare(policy['censored_reductions'], metadata, py_name)
+        if not censored:
+            raise ValueError('censored_reductions must be an explicit nonempty policy')
+        result[output / '_censored_nd.py'] = censored
     if any(settings.get('reductions') for settings in policy.get('array_groups', {}).values()):
         lines.insert(3, 'from ._reductions import ReductionGroup')
         template = Path(__file__).with_name('python_reductions.py').read_text(encoding='utf-8')

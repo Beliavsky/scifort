@@ -1193,7 +1193,3754 @@
       "existing_functions": {}
     }
   },
+  "censored_reductions": {
+    "group": "censored_nd",
+    "methods": {
+      "normal_loglikelihood_nd": {
+        "method": "normal_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "normal_nnlf_nd": {
+        "method": "normal_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponential_loglikelihood_nd": {
+        "method": "exponential_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponential_nnlf_nd": {
+        "method": "exponential_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "weibull_loglikelihood_nd": {
+        "method": "weibull_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "weibull_nnlf_nd": {
+        "method": "weibull_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "lognormal_loglikelihood_nd": {
+        "method": "lognormal_loglikelihood",
+        "parameters": {
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "lognormal_nnlf_nd": {
+        "method": "lognormal_nnlf",
+        "parameters": {
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gamma_loglikelihood_nd": {
+        "method": "gamma_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gamma_nnlf_nd": {
+        "method": "gamma_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "beta_loglikelihood_nd": {
+        "method": "beta_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "beta_nnlf_nd": {
+        "method": "beta_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "logistic_loglikelihood_nd": {
+        "method": "logistic_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "logistic_nnlf_nd": {
+        "method": "logistic_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "laplace_loglikelihood_nd": {
+        "method": "laplace_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "laplace_nnlf_nd": {
+        "method": "laplace_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "cauchy_loglikelihood_nd": {
+        "method": "cauchy_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "cauchy_nnlf_nd": {
+        "method": "cauchy_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rayleigh_loglikelihood_nd": {
+        "method": "rayleigh_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rayleigh_nnlf_nd": {
+        "method": "rayleigh_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halfnorm_loglikelihood_nd": {
+        "method": "halfnorm_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halfnorm_nnlf_nd": {
+        "method": "halfnorm_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halfcauchy_loglikelihood_nd": {
+        "method": "halfcauchy_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halfcauchy_nnlf_nd": {
+        "method": "halfcauchy_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halflogistic_loglikelihood_nd": {
+        "method": "halflogistic_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halflogistic_nnlf_nd": {
+        "method": "halflogistic_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gumbel_r_loglikelihood_nd": {
+        "method": "gumbel_r_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gumbel_r_nnlf_nd": {
+        "method": "gumbel_r_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gumbel_l_loglikelihood_nd": {
+        "method": "gumbel_l_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gumbel_l_nnlf_nd": {
+        "method": "gumbel_l_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "levy_loglikelihood_nd": {
+        "method": "levy_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "levy_nnlf_nd": {
+        "method": "levy_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "levy_l_loglikelihood_nd": {
+        "method": "levy_l_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "levy_l_nnlf_nd": {
+        "method": "levy_l_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "landau_loglikelihood_nd": {
+        "method": "landau_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "landau_nnlf_nd": {
+        "method": "landau_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "uniform_loglikelihood_nd": {
+        "method": "uniform_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "uniform_nnlf_nd": {
+        "method": "uniform_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "arcsine_loglikelihood_nd": {
+        "method": "arcsine_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "arcsine_nnlf_nd": {
+        "method": "arcsine_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "cosine_loglikelihood_nd": {
+        "method": "cosine_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "cosine_nnlf_nd": {
+        "method": "cosine_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "anglit_loglikelihood_nd": {
+        "method": "anglit_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "anglit_nnlf_nd": {
+        "method": "anglit_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "semicircular_loglikelihood_nd": {
+        "method": "semicircular_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "semicircular_nnlf_nd": {
+        "method": "semicircular_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "maxwell_loglikelihood_nd": {
+        "method": "maxwell_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "maxwell_nnlf_nd": {
+        "method": "maxwell_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "moyal_loglikelihood_nd": {
+        "method": "moyal_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "moyal_nnlf_nd": {
+        "method": "moyal_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "hypsecant_loglikelihood_nd": {
+        "method": "hypsecant_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "hypsecant_nnlf_nd": {
+        "method": "hypsecant_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gibrat_loglikelihood_nd": {
+        "method": "gibrat_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gibrat_nnlf_nd": {
+        "method": "gibrat_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "wald_loglikelihood_nd": {
+        "method": "wald_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "wald_nnlf_nd": {
+        "method": "wald_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kstwobign_loglikelihood_nd": {
+        "method": "kstwobign_loglikelihood",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kstwobign_nnlf_nd": {
+        "method": "kstwobign_nnlf",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "erlang_loglikelihood_nd": {
+        "method": "erlang_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "erlang_nnlf_nd": {
+        "method": "erlang_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "invgamma_loglikelihood_nd": {
+        "method": "invgamma_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "invgamma_nnlf_nd": {
+        "method": "invgamma_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "invgauss_loglikelihood_nd": {
+        "method": "invgauss_loglikelihood",
+        "parameters": {
+          "mu_shape": "mu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "invgauss_nnlf_nd": {
+        "method": "invgauss_nnlf",
+        "parameters": {
+          "mu_shape": "mu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "recipinvgauss_loglikelihood_nd": {
+        "method": "recipinvgauss_loglikelihood",
+        "parameters": {
+          "mu_shape": "mu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "recipinvgauss_nnlf_nd": {
+        "method": "recipinvgauss_nnlf",
+        "parameters": {
+          "mu_shape": "mu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "dgamma_loglikelihood_nd": {
+        "method": "dgamma_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "dgamma_nnlf_nd": {
+        "method": "dgamma_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "dweibull_loglikelihood_nd": {
+        "method": "dweibull_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "dweibull_nnlf_nd": {
+        "method": "dweibull_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "loggamma_loglikelihood_nd": {
+        "method": "loggamma_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "loggamma_nnlf_nd": {
+        "method": "loggamma_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gennorm_loglikelihood_nd": {
+        "method": "gennorm_loglikelihood",
+        "parameters": {
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gennorm_nnlf_nd": {
+        "method": "gennorm_nnlf",
+        "parameters": {
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halfgennorm_loglikelihood_nd": {
+        "method": "halfgennorm_loglikelihood",
+        "parameters": {
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "halfgennorm_nnlf_nd": {
+        "method": "halfgennorm_nnlf",
+        "parameters": {
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "laplace_asymmetric_loglikelihood_nd": {
+        "method": "laplace_asymmetric_loglikelihood",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "laplace_asymmetric_nnlf_nd": {
+        "method": "laplace_asymmetric_nnlf",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genlogistic_loglikelihood_nd": {
+        "method": "genlogistic_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genlogistic_nnlf_nd": {
+        "method": "genlogistic_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gompertz_loglikelihood_nd": {
+        "method": "gompertz_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gompertz_nnlf_nd": {
+        "method": "gompertz_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "invweibull_loglikelihood_nd": {
+        "method": "invweibull_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "invweibull_nnlf_nd": {
+        "method": "invweibull_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "weibull_max_loglikelihood_nd": {
+        "method": "weibull_max_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "weibull_max_nnlf_nd": {
+        "method": "weibull_max_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "fatiguelife_loglikelihood_nd": {
+        "method": "fatiguelife_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "fatiguelife_nnlf_nd": {
+        "method": "fatiguelife_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "powerlaw_loglikelihood_nd": {
+        "method": "powerlaw_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "powerlaw_nnlf_nd": {
+        "method": "powerlaw_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "fisk_loglikelihood_nd": {
+        "method": "fisk_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "fisk_nnlf_nd": {
+        "method": "fisk_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "lomax_loglikelihood_nd": {
+        "method": "lomax_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "lomax_nnlf_nd": {
+        "method": "lomax_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "pareto_loglikelihood_nd": {
+        "method": "pareto_loglikelihood",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "pareto_nnlf_nd": {
+        "method": "pareto_nnlf",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "loglaplace_loglikelihood_nd": {
+        "method": "loglaplace_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "loglaplace_nnlf_nd": {
+        "method": "loglaplace_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kappa3_loglikelihood_nd": {
+        "method": "kappa3_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kappa3_nnlf_nd": {
+        "method": "kappa3_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponpow_loglikelihood_nd": {
+        "method": "exponpow_loglikelihood",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponpow_nnlf_nd": {
+        "method": "exponpow_nnlf",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "powernorm_loglikelihood_nd": {
+        "method": "powernorm_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "powernorm_nnlf_nd": {
+        "method": "powernorm_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genhalflogistic_loglikelihood_nd": {
+        "method": "genhalflogistic_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genhalflogistic_nnlf_nd": {
+        "method": "genhalflogistic_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncexpon_loglikelihood_nd": {
+        "method": "truncexpon_loglikelihood",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncexpon_nnlf_nd": {
+        "method": "truncexpon_nnlf",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "bradford_loglikelihood_nd": {
+        "method": "bradford_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "bradford_nnlf_nd": {
+        "method": "bradford_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "t_loglikelihood_nd": {
+        "method": "t_loglikelihood",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "t_nnlf_nd": {
+        "method": "t_nnlf",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "chi2_loglikelihood_nd": {
+        "method": "chi2_loglikelihood",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "chi2_nnlf_nd": {
+        "method": "chi2_nnlf",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "chi_loglikelihood_nd": {
+        "method": "chi_loglikelihood",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "chi_nnlf_nd": {
+        "method": "chi_nnlf",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "nakagami_loglikelihood_nd": {
+        "method": "nakagami_loglikelihood",
+        "parameters": {
+          "nu": "nu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "nakagami_nnlf_nd": {
+        "method": "nakagami_nnlf",
+        "parameters": {
+          "nu": "nu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rdist_loglikelihood_nd": {
+        "method": "rdist_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rdist_nnlf_nd": {
+        "method": "rdist_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "skewnorm_loglikelihood_nd": {
+        "method": "skewnorm_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "skewnorm_nnlf_nd": {
+        "method": "skewnorm_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "pearson3_loglikelihood_nd": {
+        "method": "pearson3_loglikelihood",
+        "parameters": {
+          "skew": "skew",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "pearson3_nnlf_nd": {
+        "method": "pearson3_nnlf",
+        "parameters": {
+          "skew": "skew",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genextreme_loglikelihood_nd": {
+        "method": "genextreme_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genextreme_nnlf_nd": {
+        "method": "genextreme_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genpareto_loglikelihood_nd": {
+        "method": "genpareto_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genpareto_nnlf_nd": {
+        "method": "genpareto_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "skewcauchy_loglikelihood_nd": {
+        "method": "skewcauchy_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "skewcauchy_nnlf_nd": {
+        "method": "skewcauchy_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "foldnorm_loglikelihood_nd": {
+        "method": "foldnorm_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "foldnorm_nnlf_nd": {
+        "method": "foldnorm_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "foldcauchy_loglikelihood_nd": {
+        "method": "foldcauchy_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "foldcauchy_nnlf_nd": {
+        "method": "foldcauchy_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "tukeylambda_loglikelihood_nd": {
+        "method": "tukeylambda_loglikelihood",
+        "parameters": {
+          "lam": "lam",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "tukeylambda_nnlf_nd": {
+        "method": "tukeylambda_nnlf",
+        "parameters": {
+          "lam": "lam",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kstwo_loglikelihood_nd": {
+        "method": "kstwo_loglikelihood",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kstwo_nnlf_nd": {
+        "method": "kstwo_nnlf",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "ksone_loglikelihood_nd": {
+        "method": "ksone_loglikelihood",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "ksone_nnlf_nd": {
+        "method": "ksone_nnlf",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "irwinhall_loglikelihood_nd": {
+        "method": "irwinhall_loglikelihood",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "irwinhall_nnlf_nd": {
+        "method": "irwinhall_nnlf",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "triang_loglikelihood_nd": {
+        "method": "triang_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "triang_nnlf_nd": {
+        "method": "triang_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "vonmises_loglikelihood_nd": {
+        "method": "vonmises_loglikelihood",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "vonmises_nnlf_nd": {
+        "method": "vonmises_nnlf",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "vonmises_line_loglikelihood_nd": {
+        "method": "vonmises_line_loglikelihood",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "vonmises_line_nnlf_nd": {
+        "method": "vonmises_line_nnlf",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "wrapcauchy_loglikelihood_nd": {
+        "method": "wrapcauchy_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "wrapcauchy_nnlf_nd": {
+        "method": "wrapcauchy_nnlf",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rice_loglikelihood_nd": {
+        "method": "rice_loglikelihood",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rice_nnlf_nd": {
+        "method": "rice_nnlf",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponnorm_loglikelihood_nd": {
+        "method": "exponnorm_loglikelihood",
+        "parameters": {
+          "k": "k",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponnorm_nnlf_nd": {
+        "method": "exponnorm_nnlf",
+        "parameters": {
+          "k": "k",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rel_breitwigner_loglikelihood_nd": {
+        "method": "rel_breitwigner_loglikelihood",
+        "parameters": {
+          "rho": "rho",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "rel_breitwigner_nnlf_nd": {
+        "method": "rel_breitwigner_nnlf",
+        "parameters": {
+          "rho": "rho",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "argus_loglikelihood_nd": {
+        "method": "argus_loglikelihood",
+        "parameters": {
+          "chi": "chi",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "argus_nnlf_nd": {
+        "method": "argus_nnlf",
+        "parameters": {
+          "chi": "chi",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "alpha_loglikelihood_nd": {
+        "method": "alpha_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "alpha_nnlf_nd": {
+        "method": "alpha_nnlf",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "levy_stable_loglikelihood_nd": {
+        "method": "levy_stable_loglikelihood",
+        "parameters": {
+          "alpha": "alpha",
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "levy_stable_nnlf_nd": {
+        "method": "levy_stable_nnlf",
+        "parameters": {
+          "alpha": "alpha",
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "studentized_range_loglikelihood_nd": {
+        "method": "studentized_range_loglikelihood",
+        "parameters": {
+          "k": "k",
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "studentized_range_nnlf_nd": {
+        "method": "studentized_range_nnlf",
+        "parameters": {
+          "k": "k",
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "nct_loglikelihood_nd": {
+        "method": "nct_loglikelihood",
+        "parameters": {
+          "df": "df",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "nct_nnlf_nd": {
+        "method": "nct_nnlf",
+        "parameters": {
+          "df": "df",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "geninvgauss_loglikelihood_nd": {
+        "method": "geninvgauss_loglikelihood",
+        "parameters": {
+          "p": "p",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "geninvgauss_nnlf_nd": {
+        "method": "geninvgauss_nnlf",
+        "parameters": {
+          "p": "p",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "norminvgauss_loglikelihood_nd": {
+        "method": "norminvgauss_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "norminvgauss_nnlf_nd": {
+        "method": "norminvgauss_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genhyperbolic_loglikelihood_nd": {
+        "method": "genhyperbolic_loglikelihood",
+        "parameters": {
+          "p": "p",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genhyperbolic_nnlf_nd": {
+        "method": "genhyperbolic_nnlf",
+        "parameters": {
+          "p": "p",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "ncx2_loglikelihood_nd": {
+        "method": "ncx2_loglikelihood",
+        "parameters": {
+          "df": "df",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "ncx2_nnlf_nd": {
+        "method": "ncx2_nnlf",
+        "parameters": {
+          "df": "df",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "ncf_loglikelihood_nd": {
+        "method": "ncf_loglikelihood",
+        "parameters": {
+          "dfn": "dfn",
+          "dfd": "dfd",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "ncf_nnlf_nd": {
+        "method": "ncf_nnlf",
+        "parameters": {
+          "dfn": "dfn",
+          "dfd": "dfd",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "dpareto_lognorm_loglikelihood_nd": {
+        "method": "dpareto_lognorm_loglikelihood",
+        "parameters": {
+          "u": "u",
+          "s": "s",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "dpareto_lognorm_nnlf_nd": {
+        "method": "dpareto_lognorm_nnlf",
+        "parameters": {
+          "u": "u",
+          "s": "s",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gausshyper_loglikelihood_nd": {
+        "method": "gausshyper_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "c": "c",
+          "z": "z",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gausshyper_nnlf_nd": {
+        "method": "gausshyper_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "c": "c",
+          "z": "z",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kappa4_loglikelihood_nd": {
+        "method": "kappa4_loglikelihood",
+        "parameters": {
+          "h": "h",
+          "k": "k",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "kappa4_nnlf_nd": {
+        "method": "kappa4_nnlf",
+        "parameters": {
+          "h": "h",
+          "k": "k",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "crystalball_loglikelihood_nd": {
+        "method": "crystalball_loglikelihood",
+        "parameters": {
+          "beta": "beta",
+          "m": "m",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "crystalball_nnlf_nd": {
+        "method": "crystalball_nnlf",
+        "parameters": {
+          "beta": "beta",
+          "m": "m",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gengamma_loglikelihood_nd": {
+        "method": "gengamma_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "gengamma_nnlf_nd": {
+        "method": "gengamma_nnlf",
+        "parameters": {
+          "a": "a",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncnorm_loglikelihood_nd": {
+        "method": "truncnorm_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncnorm_nnlf_nd": {
+        "method": "truncnorm_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncweibull_min_loglikelihood_nd": {
+        "method": "truncweibull_min_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncweibull_min_nnlf_nd": {
+        "method": "truncweibull_min_nnlf",
+        "parameters": {
+          "c": "c",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "f_loglikelihood_nd": {
+        "method": "f_loglikelihood",
+        "parameters": {
+          "dfn": "dfn",
+          "dfd": "dfd",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "f_nnlf_nd": {
+        "method": "f_nnlf",
+        "parameters": {
+          "dfn": "dfn",
+          "dfd": "dfd",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "jf_skew_t_loglikelihood_nd": {
+        "method": "jf_skew_t_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "jf_skew_t_nnlf_nd": {
+        "method": "jf_skew_t_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "loguniform_loglikelihood_nd": {
+        "method": "loguniform_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "loguniform_nnlf_nd": {
+        "method": "loguniform_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncpareto_loglikelihood_nd": {
+        "method": "truncpareto_loglikelihood",
+        "parameters": {
+          "b": "b",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "truncpareto_nnlf_nd": {
+        "method": "truncpareto_nnlf",
+        "parameters": {
+          "b": "b",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "johnsonsb_loglikelihood_nd": {
+        "method": "johnsonsb_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "johnsonsb_nnlf_nd": {
+        "method": "johnsonsb_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "johnsonsu_loglikelihood_nd": {
+        "method": "johnsonsu_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "johnsonsu_nnlf_nd": {
+        "method": "johnsonsu_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genexpon_loglikelihood_nd": {
+        "method": "genexpon_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "genexpon_nnlf_nd": {
+        "method": "genexpon_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponweib_loglikelihood_nd": {
+        "method": "exponweib_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "exponweib_nnlf_nd": {
+        "method": "exponweib_nnlf",
+        "parameters": {
+          "a": "a",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "mielke_loglikelihood_nd": {
+        "method": "mielke_loglikelihood",
+        "parameters": {
+          "k": "k",
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "mielke_nnlf_nd": {
+        "method": "mielke_nnlf",
+        "parameters": {
+          "k": "k",
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "powerlognorm_loglikelihood_nd": {
+        "method": "powerlognorm_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "powerlognorm_nnlf_nd": {
+        "method": "powerlognorm_nnlf",
+        "parameters": {
+          "c": "c",
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "betaprime_loglikelihood_nd": {
+        "method": "betaprime_loglikelihood",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "betaprime_nnlf_nd": {
+        "method": "betaprime_nnlf",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "trapezoid_loglikelihood_nd": {
+        "method": "trapezoid_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "trapezoid_nnlf_nd": {
+        "method": "trapezoid_nnlf",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "burr_loglikelihood_nd": {
+        "method": "burr_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "burr_nnlf_nd": {
+        "method": "burr_nnlf",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "burr12_loglikelihood_nd": {
+        "method": "burr12_loglikelihood",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      },
+      "burr12_nnlf_nd": {
+        "method": "burr12_nnlf",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        }
+      }
+    }
+  },
   "array_groups": {
+    "censored_nd": {
+      "manifests": [
+        "bindings/cabi_config/censored_nd.json"
+      ],
+      "prefix": "censored_nd_",
+      "defaults": {
+        "censored_nd_normal_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_normal_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponential_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponential_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_weibull_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_weibull_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_lognormal_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_lognormal_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gamma_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gamma_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_beta_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_beta_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_logistic_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_logistic_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_laplace_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_laplace_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_cauchy_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_cauchy_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rayleigh_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rayleigh_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halfnorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halfnorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halfcauchy_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halfcauchy_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halflogistic_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halflogistic_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gumbel_r_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gumbel_r_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gumbel_l_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gumbel_l_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_levy_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_levy_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_levy_l_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_levy_l_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_landau_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_landau_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_uniform_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_uniform_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_arcsine_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_arcsine_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_cosine_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_cosine_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_anglit_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_anglit_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_semicircular_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_semicircular_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_maxwell_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_maxwell_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_moyal_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_moyal_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_hypsecant_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_hypsecant_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gibrat_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gibrat_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_wald_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_wald_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kstwobign_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kstwobign_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_erlang_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_erlang_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_invgamma_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_invgamma_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_invgauss_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_invgauss_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_recipinvgauss_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_recipinvgauss_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_dgamma_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_dgamma_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_dweibull_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_dweibull_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_loggamma_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_loggamma_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gennorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gennorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halfgennorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_halfgennorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_laplace_asymmetric_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_laplace_asymmetric_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genlogistic_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genlogistic_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gompertz_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gompertz_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_invweibull_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_invweibull_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_weibull_max_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_weibull_max_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_fatiguelife_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_fatiguelife_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_powerlaw_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_powerlaw_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_fisk_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_fisk_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_lomax_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_lomax_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_pareto_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_pareto_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_loglaplace_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_loglaplace_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kappa3_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kappa3_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponpow_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponpow_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_powernorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_powernorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genhalflogistic_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genhalflogistic_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncexpon_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncexpon_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_bradford_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_bradford_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_t_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_t_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_chi2_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_chi2_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_chi_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_chi_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_nakagami_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_nakagami_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rdist_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rdist_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_skewnorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_skewnorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_pearson3_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_pearson3_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genextreme_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genextreme_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genpareto_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genpareto_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_skewcauchy_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_skewcauchy_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_foldnorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_foldnorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_foldcauchy_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_foldcauchy_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_tukeylambda_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_tukeylambda_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kstwo_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kstwo_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_ksone_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_ksone_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_irwinhall_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_irwinhall_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_triang_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_triang_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_vonmises_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_vonmises_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_vonmises_line_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_vonmises_line_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_wrapcauchy_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_wrapcauchy_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rice_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rice_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponnorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponnorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rel_breitwigner_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_rel_breitwigner_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_argus_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_argus_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_alpha_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_alpha_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_levy_stable_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_levy_stable_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_studentized_range_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_studentized_range_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_nct_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_nct_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_geninvgauss_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_geninvgauss_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_norminvgauss_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_norminvgauss_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genhyperbolic_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genhyperbolic_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_ncx2_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_ncx2_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_ncf_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_ncf_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_dpareto_lognorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_dpareto_lognorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gausshyper_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gausshyper_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kappa4_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_kappa4_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_crystalball_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_crystalball_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gengamma_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_gengamma_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncnorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncnorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncweibull_min_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncweibull_min_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_f_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_f_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_jf_skew_t_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_jf_skew_t_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_loguniform_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_loguniform_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncpareto_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_truncpareto_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_johnsonsb_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_johnsonsb_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_johnsonsu_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_johnsonsu_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genexpon_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_genexpon_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponweib_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_exponweib_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_mielke_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_mielke_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_powerlognorm_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_powerlognorm_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_betaprime_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_betaprime_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_trapezoid_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_trapezoid_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_burr_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_burr_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_burr12_loglikelihood": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "censored_nd_burr12_nnlf": {
+          "axis": 0,
+          "keepdims": 0,
+          "loc": 0.0,
+          "scale": 1.0
+        }
+      },
+      "output_dimensions": {
+        "censored_nd_normal_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_normal_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_exponential_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_exponential_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_weibull_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_weibull_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_lognormal_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_lognormal_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gamma_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gamma_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_beta_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_beta_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_logistic_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_logistic_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_laplace_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_laplace_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_cauchy_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_cauchy_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_rayleigh_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_rayleigh_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_halfnorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_halfnorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_halfcauchy_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_halfcauchy_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_halflogistic_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_halflogistic_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gumbel_r_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gumbel_r_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gumbel_l_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gumbel_l_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_levy_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_levy_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_levy_l_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_levy_l_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_landau_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_landau_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_uniform_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_uniform_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_arcsine_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_arcsine_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_cosine_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_cosine_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_anglit_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_anglit_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_semicircular_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_semicircular_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_maxwell_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_maxwell_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_moyal_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_moyal_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_hypsecant_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_hypsecant_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gibrat_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gibrat_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_wald_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_wald_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_kstwobign_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_kstwobign_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_erlang_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_erlang_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_invgamma_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_invgamma_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_invgauss_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_invgauss_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_recipinvgauss_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_recipinvgauss_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_dgamma_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_dgamma_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_dweibull_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_dweibull_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_loggamma_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_loggamma_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gennorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gennorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_halfgennorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_halfgennorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_laplace_asymmetric_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_laplace_asymmetric_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_genlogistic_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_genlogistic_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gompertz_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gompertz_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_invweibull_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_invweibull_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_weibull_max_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_weibull_max_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_fatiguelife_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_fatiguelife_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_powerlaw_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_powerlaw_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_fisk_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_fisk_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_lomax_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_lomax_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_pareto_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_pareto_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_loglaplace_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_loglaplace_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_kappa3_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_kappa3_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_exponpow_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_exponpow_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_powernorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_powernorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_genhalflogistic_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_genhalflogistic_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_truncexpon_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_truncexpon_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_bradford_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_bradford_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_t_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_t_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_chi2_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_chi2_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_chi_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_chi_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_nakagami_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_nakagami_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_rdist_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_rdist_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_skewnorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_skewnorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_pearson3_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_pearson3_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_genextreme_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_genextreme_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_genpareto_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_genpareto_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_skewcauchy_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_skewcauchy_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_foldnorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_foldnorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_foldcauchy_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_foldcauchy_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_tukeylambda_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_tukeylambda_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_kstwo_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_kstwo_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_ksone_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_ksone_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_irwinhall_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_irwinhall_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_triang_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_triang_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_vonmises_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_vonmises_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_vonmises_line_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_vonmises_line_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_wrapcauchy_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_wrapcauchy_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_rice_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_rice_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_exponnorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_exponnorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_rel_breitwigner_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_rel_breitwigner_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_argus_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_argus_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_alpha_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_alpha_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_levy_stable_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_levy_stable_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_studentized_range_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_studentized_range_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_nct_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_nct_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_geninvgauss_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_geninvgauss_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_norminvgauss_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_norminvgauss_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_genhyperbolic_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_genhyperbolic_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_ncx2_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_ncx2_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_ncf_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_ncf_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_dpareto_lognorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_dpareto_lognorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gausshyper_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gausshyper_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_kappa4_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_kappa4_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_crystalball_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_crystalball_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_gengamma_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_gengamma_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_truncnorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_truncnorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_truncweibull_min_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_truncweibull_min_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_f_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_f_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_jf_skew_t_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_jf_skew_t_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_loguniform_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_loguniform_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_truncpareto_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_truncpareto_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_johnsonsb_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_johnsonsb_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_johnsonsu_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_johnsonsu_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_genexpon_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_genexpon_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_exponweib_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_exponweib_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_mielke_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_mielke_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_powerlognorm_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_powerlognorm_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_betaprime_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_betaprime_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_trapezoid_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_trapezoid_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_burr_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_burr_nnlf": {
+          "nout": 1
+        },
+        "censored_nd_burr12_loglikelihood": {
+          "nout": 1
+        },
+        "censored_nd_burr12_nnlf": {
+          "nout": 1
+        }
+      }
+    },
     "linalg": {
       "manifests": [
         "bindings/cabi_config/linalg.json",
