@@ -1,0 +1,7689 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/continuous_likelihood_nd_bridge.f90",
+  "module": "scifort_continuous_likelihood_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_continuous_likelihood_nd",
+  "header_guard": "SCIFORT_GENERATED_CONTINUOUS_LIKELIHOOD_ND_H",
+  "functions": {},
+  "argument_docs": {
+    "nobs": "flat input count, nonnegative",
+    "ndim": "input rank, 1 through 15",
+    "nout": "exact result count, nonnegative",
+    "flat": "observations in Fortran element order",
+    "dims": "nonnegative original extents",
+    "axis": "zero for all elements; otherwise one-based dimension",
+    "keepdims": "zero drops reduced axes; one retains singleton extents",
+    "values": "native likelihood results in Fortran element order",
+    "out_shape": "leading rank_out extents followed by zeros",
+    "rank_out": "result rank; zero denotes a scalar",
+    "status": "0 success; 1 shape/count/overflow error; 2 invalid axis or keepdims",
+    "loc": "location parameter",
+    "scale": "positive scale parameter",
+    "c": "native family shape parameter; see family contract",
+    "s": "native family shape parameter; see family contract",
+    "a": "native family shape parameter; see family contract",
+    "b": "native family shape parameter; see family contract",
+    "d": "native family shape parameter; see family contract",
+    "df": "native family shape parameter; see family contract",
+    "dfn": "native family shape parameter; see family contract",
+    "dfd": "native family shape parameter; see family contract",
+    "mu_shape": "native family shape parameter; see family contract",
+    "beta": "native family shape parameter; see family contract",
+    "nu": "native family shape parameter; see family contract",
+    "kappa": "native family shape parameter; see family contract",
+    "k": "native family shape parameter; see family contract",
+    "h": "native family shape parameter; see family contract",
+    "chi": "native family shape parameter; see family contract",
+    "m": "native family shape parameter; see family contract",
+    "skew": "native family shape parameter; see family contract",
+    "rho": "native family shape parameter; see family contract",
+    "lam": "native family shape parameter; see family contract",
+    "u": "native family shape parameter; see family contract",
+    "n": "native family shape parameter; see family contract",
+    "alpha": "native family shape parameter; see family contract",
+    "nc": "native family shape parameter; see family contract",
+    "p": "native family shape parameter; see family contract",
+    "z": "native family shape parameter; see family contract"
+  },
+  "subroutines": {
+    "likelihood_nd_normal_loglikelihood": {
+      "symbol": "scifort_normal_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native normal loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_normal_nnlf": {
+      "symbol": "scifort_normal_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native normal nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponential_loglikelihood": {
+      "symbol": "scifort_exponential_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponential loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponential_nnlf": {
+      "symbol": "scifort_exponential_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponential nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_logistic_loglikelihood": {
+      "symbol": "scifort_logistic_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native logistic loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_logistic_nnlf": {
+      "symbol": "scifort_logistic_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native logistic nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_laplace_loglikelihood": {
+      "symbol": "scifort_laplace_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native laplace loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_laplace_nnlf": {
+      "symbol": "scifort_laplace_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native laplace nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_cauchy_loglikelihood": {
+      "symbol": "scifort_cauchy_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native cauchy loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_cauchy_nnlf": {
+      "symbol": "scifort_cauchy_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native cauchy nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rayleigh_loglikelihood": {
+      "symbol": "scifort_rayleigh_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rayleigh loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rayleigh_nnlf": {
+      "symbol": "scifort_rayleigh_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rayleigh nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halfnorm_loglikelihood": {
+      "symbol": "scifort_halfnorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halfnorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halfnorm_nnlf": {
+      "symbol": "scifort_halfnorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halfnorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halfcauchy_loglikelihood": {
+      "symbol": "scifort_halfcauchy_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halfcauchy loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halfcauchy_nnlf": {
+      "symbol": "scifort_halfcauchy_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halfcauchy nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halflogistic_loglikelihood": {
+      "symbol": "scifort_halflogistic_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halflogistic loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halflogistic_nnlf": {
+      "symbol": "scifort_halflogistic_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halflogistic nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gumbel_r_loglikelihood": {
+      "symbol": "scifort_gumbel_r_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gumbel_r loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gumbel_r_nnlf": {
+      "symbol": "scifort_gumbel_r_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gumbel_r nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gumbel_l_loglikelihood": {
+      "symbol": "scifort_gumbel_l_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gumbel_l loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gumbel_l_nnlf": {
+      "symbol": "scifort_gumbel_l_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gumbel_l nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_uniform_loglikelihood": {
+      "symbol": "scifort_uniform_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native uniform loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_uniform_nnlf": {
+      "symbol": "scifort_uniform_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native uniform nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_weibull_loglikelihood": {
+      "symbol": "scifort_weibull_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native weibull loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_weibull_nnlf": {
+      "symbol": "scifort_weibull_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native weibull nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_lognormal_loglikelihood": {
+      "symbol": "scifort_lognormal_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native lognormal loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_lognormal_nnlf": {
+      "symbol": "scifort_lognormal_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native lognormal nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gamma_loglikelihood": {
+      "symbol": "scifort_gamma_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gamma loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gamma_nnlf": {
+      "symbol": "scifort_gamma_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gamma nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_beta_loglikelihood": {
+      "symbol": "scifort_beta_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native beta loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_beta_nnlf": {
+      "symbol": "scifort_beta_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native beta nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_invgamma_loglikelihood": {
+      "symbol": "scifort_invgamma_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native invgamma loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_invgamma_nnlf": {
+      "symbol": "scifort_invgamma_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native invgamma nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_betaprime_loglikelihood": {
+      "symbol": "scifort_betaprime_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native betaprime loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_betaprime_nnlf": {
+      "symbol": "scifort_betaprime_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native betaprime nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_burr_loglikelihood": {
+      "symbol": "scifort_burr_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native burr loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_burr_nnlf": {
+      "symbol": "scifort_burr_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native burr nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_burr12_loglikelihood": {
+      "symbol": "scifort_burr12_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native burr12 loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_burr12_nnlf": {
+      "symbol": "scifort_burr12_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native burr12 nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_chi2_loglikelihood": {
+      "symbol": "scifort_chi2_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native chi2 loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_chi2_nnlf": {
+      "symbol": "scifort_chi2_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native chi2 nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_t_loglikelihood": {
+      "symbol": "scifort_t_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native t loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_t_nnlf": {
+      "symbol": "scifort_t_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native t nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_pareto_loglikelihood": {
+      "symbol": "scifort_pareto_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native pareto loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_pareto_nnlf": {
+      "symbol": "scifort_pareto_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native pareto nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_f_loglikelihood": {
+      "symbol": "scifort_f_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native f loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_f_nnlf": {
+      "symbol": "scifort_f_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native f nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_powerlaw_loglikelihood": {
+      "symbol": "scifort_powerlaw_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native powerlaw loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_powerlaw_nnlf": {
+      "symbol": "scifort_powerlaw_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native powerlaw nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_triang_loglikelihood": {
+      "symbol": "scifort_triang_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native triang loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_triang_nnlf": {
+      "symbol": "scifort_triang_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native triang nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genpareto_loglikelihood": {
+      "symbol": "scifort_genpareto_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genpareto loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genpareto_nnlf": {
+      "symbol": "scifort_genpareto_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genpareto nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_arcsine_loglikelihood": {
+      "symbol": "scifort_arcsine_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native arcsine loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_arcsine_nnlf": {
+      "symbol": "scifort_arcsine_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native arcsine nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_lomax_loglikelihood": {
+      "symbol": "scifort_lomax_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native lomax loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_lomax_nnlf": {
+      "symbol": "scifort_lomax_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native lomax nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_chi_loglikelihood": {
+      "symbol": "scifort_chi_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native chi loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_chi_nnlf": {
+      "symbol": "scifort_chi_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native chi nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_maxwell_loglikelihood": {
+      "symbol": "scifort_maxwell_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native maxwell loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_maxwell_nnlf": {
+      "symbol": "scifort_maxwell_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native maxwell nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_cosine_loglikelihood": {
+      "symbol": "scifort_cosine_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native cosine loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_cosine_nnlf": {
+      "symbol": "scifort_cosine_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native cosine nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_semicircular_loglikelihood": {
+      "symbol": "scifort_semicircular_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native semicircular loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_semicircular_nnlf": {
+      "symbol": "scifort_semicircular_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native semicircular nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_anglit_loglikelihood": {
+      "symbol": "scifort_anglit_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native anglit loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_anglit_nnlf": {
+      "symbol": "scifort_anglit_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native anglit nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_moyal_loglikelihood": {
+      "symbol": "scifort_moyal_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native moyal loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_moyal_nnlf": {
+      "symbol": "scifort_moyal_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native moyal nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_hypsecant_loglikelihood": {
+      "symbol": "scifort_hypsecant_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native hypsecant loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_hypsecant_nnlf": {
+      "symbol": "scifort_hypsecant_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native hypsecant nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_invgauss_loglikelihood": {
+      "symbol": "scifort_invgauss_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native invgauss loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_invgauss_nnlf": {
+      "symbol": "scifort_invgauss_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native invgauss nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_levy_loglikelihood": {
+      "symbol": "scifort_levy_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native levy loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_levy_nnlf": {
+      "symbol": "scifort_levy_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native levy nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_loglaplace_loglikelihood": {
+      "symbol": "scifort_loglaplace_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native loglaplace loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_loglaplace_nnlf": {
+      "symbol": "scifort_loglaplace_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native loglaplace nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_bradford_loglikelihood": {
+      "symbol": "scifort_bradford_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native bradford loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_bradford_nnlf": {
+      "symbol": "scifort_bradford_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native bradford nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncexpon_loglikelihood": {
+      "symbol": "scifort_truncexpon_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncexpon loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncexpon_nnlf": {
+      "symbol": "scifort_truncexpon_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncexpon nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_fisk_loglikelihood": {
+      "symbol": "scifort_fisk_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native fisk loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_fisk_nnlf": {
+      "symbol": "scifort_fisk_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native fisk nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_dweibull_loglikelihood": {
+      "symbol": "scifort_dweibull_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native dweibull loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_dweibull_nnlf": {
+      "symbol": "scifort_dweibull_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native dweibull nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_alpha_loglikelihood": {
+      "symbol": "scifort_alpha_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native alpha loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_alpha_nnlf": {
+      "symbol": "scifort_alpha_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native alpha nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_fatiguelife_loglikelihood": {
+      "symbol": "scifort_fatiguelife_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native fatiguelife loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_fatiguelife_nnlf": {
+      "symbol": "scifort_fatiguelife_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native fatiguelife nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genlogistic_loglikelihood": {
+      "symbol": "scifort_genlogistic_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genlogistic loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genlogistic_nnlf": {
+      "symbol": "scifort_genlogistic_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genlogistic nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gennorm_loglikelihood": {
+      "symbol": "scifort_gennorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gennorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gennorm_nnlf": {
+      "symbol": "scifort_gennorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gennorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_nakagami_loglikelihood": {
+      "symbol": "scifort_nakagami_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native nakagami loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_nakagami_nnlf": {
+      "symbol": "scifort_nakagami_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native nakagami nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_powernorm_loglikelihood": {
+      "symbol": "scifort_powernorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native powernorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_powernorm_nnlf": {
+      "symbol": "scifort_powernorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native powernorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_loggamma_loglikelihood": {
+      "symbol": "scifort_loggamma_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native loggamma loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_loggamma_nnlf": {
+      "symbol": "scifort_loggamma_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native loggamma nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_wald_loglikelihood": {
+      "symbol": "scifort_wald_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native wald loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_wald_nnlf": {
+      "symbol": "scifort_wald_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native wald nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gompertz_loglikelihood": {
+      "symbol": "scifort_gompertz_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gompertz loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gompertz_nnlf": {
+      "symbol": "scifort_gompertz_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gompertz nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_invweibull_loglikelihood": {
+      "symbol": "scifort_invweibull_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native invweibull loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_invweibull_nnlf": {
+      "symbol": "scifort_invweibull_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native invweibull nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genhalflogistic_loglikelihood": {
+      "symbol": "scifort_genhalflogistic_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genhalflogistic loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genhalflogistic_nnlf": {
+      "symbol": "scifort_genhalflogistic_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genhalflogistic nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponpow_loglikelihood": {
+      "symbol": "scifort_exponpow_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponpow loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponpow_nnlf": {
+      "symbol": "scifort_exponpow_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponpow nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponweib_loglikelihood": {
+      "symbol": "scifort_exponweib_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponweib loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponweib_nnlf": {
+      "symbol": "scifort_exponweib_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponweib nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_powerlognorm_loglikelihood": {
+      "symbol": "scifort_powerlognorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native powerlognorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_powerlognorm_nnlf": {
+      "symbol": "scifort_powerlognorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native powerlognorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_levy_l_loglikelihood": {
+      "symbol": "scifort_levy_l_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native levy_l loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_levy_l_nnlf": {
+      "symbol": "scifort_levy_l_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native levy_l nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_weibull_max_loglikelihood": {
+      "symbol": "scifort_weibull_max_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native weibull_max loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_weibull_max_nnlf": {
+      "symbol": "scifort_weibull_max_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native weibull_max nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rdist_loglikelihood": {
+      "symbol": "scifort_rdist_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rdist loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rdist_nnlf": {
+      "symbol": "scifort_rdist_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rdist nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_skewcauchy_loglikelihood": {
+      "symbol": "scifort_skewcauchy_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native skewcauchy loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_skewcauchy_nnlf": {
+      "symbol": "scifort_skewcauchy_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native skewcauchy nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_dgamma_loglikelihood": {
+      "symbol": "scifort_dgamma_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native dgamma loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_dgamma_nnlf": {
+      "symbol": "scifort_dgamma_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native dgamma nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_laplace_asymmetric_loglikelihood": {
+      "symbol": "scifort_laplace_asymmetric_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native laplace_asymmetric loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_laplace_asymmetric_nnlf": {
+      "symbol": "scifort_laplace_asymmetric_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native laplace_asymmetric nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncnorm_loglikelihood": {
+      "symbol": "scifort_truncnorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncnorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncnorm_nnlf": {
+      "symbol": "scifort_truncnorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncnorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_loguniform_loglikelihood": {
+      "symbol": "scifort_loguniform_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native loguniform loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_loguniform_nnlf": {
+      "symbol": "scifort_loguniform_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native loguniform nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_foldnorm_loglikelihood": {
+      "symbol": "scifort_foldnorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native foldnorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_foldnorm_nnlf": {
+      "symbol": "scifort_foldnorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native foldnorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_foldcauchy_loglikelihood": {
+      "symbol": "scifort_foldcauchy_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native foldcauchy loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_foldcauchy_nnlf": {
+      "symbol": "scifort_foldcauchy_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native foldcauchy nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_recipinvgauss_loglikelihood": {
+      "symbol": "scifort_recipinvgauss_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native recipinvgauss loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_recipinvgauss_nnlf": {
+      "symbol": "scifort_recipinvgauss_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native recipinvgauss nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncpareto_loglikelihood": {
+      "symbol": "scifort_truncpareto_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncpareto loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncpareto_nnlf": {
+      "symbol": "scifort_truncpareto_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncpareto nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponnorm_loglikelihood": {
+      "symbol": "scifort_exponnorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponnorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_exponnorm_nnlf": {
+      "symbol": "scifort_exponnorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native exponnorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_johnsonsb_loglikelihood": {
+      "symbol": "scifort_johnsonsb_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native johnsonsb loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_johnsonsb_nnlf": {
+      "symbol": "scifort_johnsonsb_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native johnsonsb nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_johnsonsu_loglikelihood": {
+      "symbol": "scifort_johnsonsu_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native johnsonsu loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_johnsonsu_nnlf": {
+      "symbol": "scifort_johnsonsu_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native johnsonsu nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_trapezoid_loglikelihood": {
+      "symbol": "scifort_trapezoid_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native trapezoid loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_trapezoid_nnlf": {
+      "symbol": "scifort_trapezoid_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native trapezoid nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_mielke_loglikelihood": {
+      "symbol": "scifort_mielke_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native mielke loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_mielke_nnlf": {
+      "symbol": "scifort_mielke_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native mielke nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gibrat_loglikelihood": {
+      "symbol": "scifort_gibrat_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gibrat loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gibrat_nnlf": {
+      "symbol": "scifort_gibrat_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gibrat nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_wrapcauchy_loglikelihood": {
+      "symbol": "scifort_wrapcauchy_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native wrapcauchy loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_wrapcauchy_nnlf": {
+      "symbol": "scifort_wrapcauchy_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native wrapcauchy nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genextreme_loglikelihood": {
+      "symbol": "scifort_genextreme_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genextreme loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genextreme_nnlf": {
+      "symbol": "scifort_genextreme_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genextreme nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kappa3_loglikelihood": {
+      "symbol": "scifort_kappa3_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kappa3 loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kappa3_nnlf": {
+      "symbol": "scifort_kappa3_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kappa3 nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kappa4_loglikelihood": {
+      "symbol": "scifort_kappa4_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kappa4 loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kappa4_nnlf": {
+      "symbol": "scifort_kappa4_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kappa4 nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncweibull_min_loglikelihood": {
+      "symbol": "scifort_truncweibull_min_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncweibull_min loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_truncweibull_min_nnlf": {
+      "symbol": "scifort_truncweibull_min_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native truncweibull_min nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gengamma_loglikelihood": {
+      "symbol": "scifort_gengamma_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gengamma loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gengamma_nnlf": {
+      "symbol": "scifort_gengamma_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gengamma nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halfgennorm_loglikelihood": {
+      "symbol": "scifort_halfgennorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halfgennorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_halfgennorm_nnlf": {
+      "symbol": "scifort_halfgennorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native halfgennorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_argus_loglikelihood": {
+      "symbol": "scifort_argus_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native argus loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_argus_nnlf": {
+      "symbol": "scifort_argus_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native argus nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_erlang_loglikelihood": {
+      "symbol": "scifort_erlang_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native erlang loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_erlang_nnlf": {
+      "symbol": "scifort_erlang_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native erlang nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_crystalball_loglikelihood": {
+      "symbol": "scifort_crystalball_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native crystalball loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_crystalball_nnlf": {
+      "symbol": "scifort_crystalball_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native crystalball nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_jf_skew_t_loglikelihood": {
+      "symbol": "scifort_jf_skew_t_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native jf_skew_t loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_jf_skew_t_nnlf": {
+      "symbol": "scifort_jf_skew_t_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native jf_skew_t nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_pearson3_loglikelihood": {
+      "symbol": "scifort_pearson3_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native pearson3 loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_pearson3_nnlf": {
+      "symbol": "scifort_pearson3_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native pearson3 nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rel_breitwigner_loglikelihood": {
+      "symbol": "scifort_rel_breitwigner_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rel_breitwigner loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rel_breitwigner_nnlf": {
+      "symbol": "scifort_rel_breitwigner_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rel_breitwigner nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genexpon_loglikelihood": {
+      "symbol": "scifort_genexpon_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genexpon loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genexpon_nnlf": {
+      "symbol": "scifort_genexpon_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genexpon nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_skewnorm_loglikelihood": {
+      "symbol": "scifort_skewnorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native skewnorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_skewnorm_nnlf": {
+      "symbol": "scifort_skewnorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native skewnorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_tukeylambda_loglikelihood": {
+      "symbol": "scifort_tukeylambda_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native tukeylambda loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_tukeylambda_nnlf": {
+      "symbol": "scifort_tukeylambda_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native tukeylambda nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rice_loglikelihood": {
+      "symbol": "scifort_rice_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rice loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_rice_nnlf": {
+      "symbol": "scifort_rice_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native rice nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_dpareto_lognorm_loglikelihood": {
+      "symbol": "scifort_dpareto_lognorm_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native dpareto_lognorm loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_dpareto_lognorm_nnlf": {
+      "symbol": "scifort_dpareto_lognorm_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native dpareto_lognorm nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_vonmises_loglikelihood": {
+      "symbol": "scifort_vonmises_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native vonmises loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_vonmises_nnlf": {
+      "symbol": "scifort_vonmises_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native vonmises nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_vonmises_line_loglikelihood": {
+      "symbol": "scifort_vonmises_line_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native vonmises_line loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_vonmises_line_nnlf": {
+      "symbol": "scifort_vonmises_line_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native vonmises_line nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kstwobign_loglikelihood": {
+      "symbol": "scifort_kstwobign_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kstwobign loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kstwobign_nnlf": {
+      "symbol": "scifort_kstwobign_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kstwobign nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_irwinhall_loglikelihood": {
+      "symbol": "scifort_irwinhall_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native irwinhall loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_irwinhall_nnlf": {
+      "symbol": "scifort_irwinhall_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native irwinhall nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_ksone_loglikelihood": {
+      "symbol": "scifort_ksone_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native ksone loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_ksone_nnlf": {
+      "symbol": "scifort_ksone_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native ksone nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kstwo_loglikelihood": {
+      "symbol": "scifort_kstwo_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kstwo loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_kstwo_nnlf": {
+      "symbol": "scifort_kstwo_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native kstwo nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_levy_stable_loglikelihood": {
+      "symbol": "scifort_levy_stable_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native levy_stable loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_levy_stable_nnlf": {
+      "symbol": "scifort_levy_stable_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native levy_stable nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_studentized_range_loglikelihood": {
+      "symbol": "scifort_studentized_range_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native studentized_range loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_studentized_range_nnlf": {
+      "symbol": "scifort_studentized_range_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native studentized_range nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_ncx2_loglikelihood": {
+      "symbol": "scifort_ncx2_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native ncx2 loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_ncx2_nnlf": {
+      "symbol": "scifort_ncx2_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native ncx2 nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_ncf_loglikelihood": {
+      "symbol": "scifort_ncf_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native ncf loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_ncf_nnlf": {
+      "symbol": "scifort_ncf_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native ncf nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_geninvgauss_loglikelihood": {
+      "symbol": "scifort_geninvgauss_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native geninvgauss loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_geninvgauss_nnlf": {
+      "symbol": "scifort_geninvgauss_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native geninvgauss nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_norminvgauss_loglikelihood": {
+      "symbol": "scifort_norminvgauss_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native norminvgauss loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_norminvgauss_nnlf": {
+      "symbol": "scifort_norminvgauss_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native norminvgauss nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genhyperbolic_loglikelihood": {
+      "symbol": "scifort_genhyperbolic_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genhyperbolic loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_genhyperbolic_nnlf": {
+      "symbol": "scifort_genhyperbolic_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native genhyperbolic nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_nct_loglikelihood": {
+      "symbol": "scifort_nct_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native nct loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_nct_nnlf": {
+      "symbol": "scifort_nct_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native nct nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gausshyper_loglikelihood": {
+      "symbol": "scifort_gausshyper_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gausshyper loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_gausshyper_nnlf": {
+      "symbol": "scifort_gausshyper_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native gausshyper nnlf.",
+      "shape_contract": true
+    },
+    "likelihood_nd_landau_loglikelihood": {
+      "symbol": "scifort_landau_loglikelihood_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native landau loglikelihood.",
+      "shape_contract": true
+    },
+    "likelihood_nd_landau_nnlf": {
+      "symbol": "scifort_landau_nnlf_reduce_f64",
+      "dimensions": [
+        {
+          "name": "nobs",
+          "minimum": 0
+        },
+        {
+          "name": "ndim",
+          "minimum": 0
+        },
+        {
+          "name": "nout",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "flat": [
+          "nobs"
+        ],
+        "dims": [
+          "ndim"
+        ],
+        "values": [
+          "nout"
+        ],
+        "out_shape": [
+          "ndim"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: multidimensional native landau nnlf.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/continuous_likelihood_nd_generated.f90",
+    "header": "include/scifort_generated_continuous_likelihood_nd.h",
+    "coverage": "bindings/cabi_config/continuous_likelihood_nd_coverage.json",
+    "shape_documentation": "docs/continuous_likelihood_nd_bridge_shapes.md"
+  }
+}

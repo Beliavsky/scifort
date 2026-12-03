@@ -1,3 +1,16 @@
+## 2026-12-02 - Axis-aware continuous likelihood interfaces
+
+- Add 218 C/Python reduction interfaces covering log-likelihood and NNLF for
+  all 109 continuous families, with ranks 1-15, one-axis/all-elements and keepdims.
+- Reuse existing native vector kernels and generated NumPy reduction handling;
+  preserve parameter order, mathematical NaNs/infinities and signed empty zeros.
+- Validate shape products, exact retained capacities, rank and integer overflow
+  in a shared adapter before constructing column-major slice indices.
+- Document every public/private constrained array and all public structured
+  contracts; retain existing scalar/vector APIs and C symbols.
+- Add independent all-family references, exact native comparisons, empty/domain
+  cases, raw status checks, layout/alias coverage and C11/C++17 clients.
+
 ## 2026-12-02 - Generated multidimensional reduction facades
 
 - Add opt-in Python reduction metadata validated against reviewed native array

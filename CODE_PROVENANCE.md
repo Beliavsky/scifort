@@ -13408,3 +13408,19 @@ fixture is a direct weighted finite sum, checked against installed public NumPy
 sum. All native numerical and C adapter sources, coefficients, third-party
 notices and existing numerical provenance remain unchanged. No new dependency
 or external implementation was imported.
+
+
+## 2026-12-02 - Axis-aware continuous likelihood adapters
+
+The 218 public adapters, family dispatch and new interface tests are MIT
+SciFort code. Flat-buffer products and slice-index selection in
+src/c_api/continuous_likelihood_nd_bridge.f90 adapt SciFort's existing MIT
+src/c_api/power_transform_nd_bridge.f90. Family parameter order and argument
+comments come from the existing local continuous_likelihood_bridge.f90;
+parameter dispatch forwards its native vector log-likelihood and NNLF calls.
+Public/private shapes, minimum sizes, exact capacities and zero extents are
+reviewed against the new manifest. No native likelihood/special-function code,
+coefficients, termination rules, summation algorithm or third-party notice is
+changed. Independent references use installed public SciPy logpdf functions
+and NumPy axis sums. No external implementation or new dependency was imported.
+The existing numerical provenance and licenses remain applicable.

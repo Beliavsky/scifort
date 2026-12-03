@@ -1329,3 +1329,14 @@ sum references. Run the entire generator suite with:
 ```bat
 build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
 ```
+
+
+The continuous_likelihood_nd manifest applies the opt-in reduction metadata to
+218 existing continuous likelihood/NNLF methods. All family parameters remain
+scalar; nobs, ndim and nout avoid collisions with native shape parameters n and
+k. The Python likelihood_nd group has 218 raw flat-buffer methods and 218
+shaped convenience methods, generated with the existing backend and helper.
+Its bridge shares the local checked product/indexing implementation and calls
+the existing native vector adapters. No runtime or generator backend extension
+is needed for this family batch. See [contracts](../../docs/continuous_likelihood_nd_c_api.md)
+and [shape tables](../../docs/continuous_likelihood_nd_bridge_shapes.md).

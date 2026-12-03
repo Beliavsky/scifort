@@ -161,5 +161,6 @@
   "integrals.json",
   "probability_plot.json",
   "power_transform.json",
-  "power_transform_nd.json"
+  "power_transform_nd.json",
+  "continuous_likelihood_nd.json"
 ]

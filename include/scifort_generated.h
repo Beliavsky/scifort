@@ -21,6 +21,7 @@
 #include "scifort_generated_chi.h"
 #include "scifort_generated_chi2.h"
 #include "scifort_generated_continuous_likelihood.h"
+#include "scifort_generated_continuous_likelihood_nd.h"
 #include "scifort_generated_cosine.h"
 #include "scifort_generated_crystalball.h"
 #include "scifort_generated_dgamma.h"

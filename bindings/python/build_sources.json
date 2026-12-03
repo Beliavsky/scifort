@@ -9,6 +9,7 @@
     "invwishart",
     "kde_bridge",
     "likelihood_bridge",
+    "likelihood_nd",
     "linalg",
     "matrix_normal",
     "matrix_t",
@@ -616,6 +617,10 @@
       "src/kinds.f90",
       "src/likelihood.f90"
     ],
+    "src/c_api/continuous_likelihood_nd_bridge.f90": [
+      "src/c_api/continuous_likelihood_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/cosine_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/cosine.f90"
@@ -796,6 +801,10 @@
     ],
     "src/c_api/generated/continuous_likelihood_generated.f90": [
       "src/c_api/continuous_likelihood_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/continuous_likelihood_nd_generated.f90": [
+      "src/c_api/continuous_likelihood_nd_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/cosine_generated.f90": [
@@ -3404,6 +3413,7 @@
     "scifort_c_api_generated_chi": "src/c_api/generated/chi_generated.f90",
     "scifort_c_api_generated_chi2": "src/c_api/generated/chi2_generated.f90",
     "scifort_c_api_generated_continuous_likelihood": "src/c_api/generated/continuous_likelihood_generated.f90",
+    "scifort_c_api_generated_continuous_likelihood_nd": "src/c_api/generated/continuous_likelihood_nd_generated.f90",
     "scifort_c_api_generated_cosine": "src/c_api/generated/cosine_generated.f90",
     "scifort_c_api_generated_crystalball": "src/c_api/generated/crystalball_generated.f90",
     "scifort_c_api_generated_dgamma": "src/c_api/generated/dgamma_generated.f90",
@@ -3558,6 +3568,7 @@
     "scifort_confidence_interval": "src/confidence_interval.f90",
     "scifort_constants": "src/constants.f90",
     "scifort_continuous_likelihood_bridge": "src/c_api/continuous_likelihood_bridge.f90",
+    "scifort_continuous_likelihood_nd_bridge": "src/c_api/continuous_likelihood_nd_bridge.f90",
     "scifort_cosine": "src/stats/cosine.f90",
     "scifort_cosine_probability_bridge": "src/c_api/cosine_probability_bridge.f90",
     "scifort_crystalball": "src/stats/crystalball.f90",
@@ -3988,6 +3999,7 @@
     "src/c_api/censored_bridge.f90": "ee6ed42e5d7f0124a2732ff399f6098cb7eaca52adb6dabf375e4b6d6c8baf73",
     "src/c_api/chi_probability_bridge.f90": "e7e77a758fd7f63aa9de3ae070a7ada22a79dac56ff840305ea68343bfec6b9a",
     "src/c_api/continuous_likelihood_bridge.f90": "0dbc7e8100bf113d8e286ba830831d0ed4ca474b78f8e707ffa4aafef8f680f0",
+    "src/c_api/continuous_likelihood_nd_bridge.f90": "ece154631225ebbb2923246511ce9ddaf64269fad6133cc9fdb231f3a629f7c6",
     "src/c_api/cosine_probability_bridge.f90": "7c6a1e8ae772727c22ba57a105228b3e2de5f3fcc66ecd2bb316403ba7d4bef3",
     "src/c_api/crystalball_probability_bridge.f90": "1f3437e6be0b23ffe110f693112d9d62e216caca4b739ef3424a5e3315e19fa4",
     "src/c_api/dgamma_probability_bridge.f90": "915eaf838af7f74d8bd7fce861e6ce9c3ccec97942f4e59b793fc49eef441b89",
@@ -4028,6 +4040,7 @@
     "src/c_api/generated/chi2_generated.f90": "eb77a10fcddecf5889c3580d3e03c8cd9ab4accfcb1188ba9d9ac019a55ed458",
     "src/c_api/generated/chi_generated.f90": "f8780b2b72ca75a90b22d84d8f59f29e3dab318364e1ef4dea1804f13f079605",
     "src/c_api/generated/continuous_likelihood_generated.f90": "09f45530b4e38c17e345ca7a37f713ce0809fddfdf277a16fa8dab0e0edb33d9",
+    "src/c_api/generated/continuous_likelihood_nd_generated.f90": "83f5e3de7aaf82450a87dfc8d2e7e71ab9f810c477ccaa97ba032e1237b167f6",
     "src/c_api/generated/cosine_generated.f90": "6f7f50e5b8f616ebd1b7115c8f1af40d540faa8fd3b9323a0a186f603c6b0597",
     "src/c_api/generated/crystalball_generated.f90": "b96bb3a221cbbc75f1092c781d4929b93b55cf4f18f72d8ed1e00aee5d55b064",
     "src/c_api/generated/dgamma_generated.f90": "afc8e8a877da63507cd71abde3fefb6db8fe130450a682e2d0c4124d2f207553",
@@ -4879,6 +4892,8 @@
     "src/likelihood.f90",
     "src/c_api/continuous_likelihood_bridge.f90",
     "src/c_api/generated/continuous_likelihood_generated.f90",
+    "src/c_api/continuous_likelihood_nd_bridge.f90",
+    "src/c_api/generated/continuous_likelihood_nd_generated.f90",
     "src/c_api/generated/cosine_generated.f90",
     "src/c_api/generated/crystalball_generated.f90",
     "src/c_api/generated/dgamma_generated.f90",

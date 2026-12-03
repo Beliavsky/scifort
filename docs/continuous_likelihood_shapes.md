@@ -217,3 +217,9 @@ meet the disjoint C buffer contract. Inputs are unchanged.
 The low-level `api.likelihood_bridge` group exposes all 218 methods using native
 parameter names and returns `ArrayResult(status, outputs)` with
 `outputs['value']`. This group also retains all 84 discrete typed methods.
+
+
+The separate [multidimensional likelihood group](continuous_likelihood_nd_c_api.md)
+adds one-axis, all-elements and keepdims reductions for these 109 continuous
+families. Existing vector routines and this guide's contracts remain unchanged.
+The new bridge has explicit flat/rank/count contracts and generated shape tables.

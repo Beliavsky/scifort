@@ -4660,3 +4660,88 @@ using GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3,
 NumPy 2.2.6 and SciPy 1.15.3. No numerical tolerance was changed.
 
 All 918 generated artifacts passed the final pipeline consistency check.
+
+
+### Axis-aware continuous likelihoods (2026-12-02)
+
+The [multidimensional likelihood guide](../../docs/continuous_likelihood_nd_c_api.md)
+adds 218 descriptor-free C reductions for log-likelihood and NNLF over all
+109 continuous families. The generated api.likelihood_nd group exposes raw
+flat-buffer calls and shaped NumPy methods with axes, keepdims and scalar
+model parameters. Existing api.likelihood vector methods, their native kernels,
+all prior generated classes/specifications and C symbols remain unchanged.
+Native parameter names are retained, including mu_shape and k; the guide
+lists every family's parameter order and documents SciPy naming differences.
+Axis reduction is labeled a SciFort extension.
+
+The bridge has 218 reviewed public structured contracts and three private
+helpers. All 880 array declarations and scalar dummies have FORD comments;
+minimum sizes, zero extents, exact capacities and dependent shapes are
+specified. Private parameter buffers have exact family-dependent lengths
+from the local 109-entry parameter-count table. Products are checked before
+multiplication or indexing. The [generated shape tables](../../docs/continuous_likelihood_nd_bridge_shapes.md)
+check public lengths against the manifest. No native distribution/likelihood
+procedure is changed.
+
+Independent installed SciPy logpdf sums and unchanged native vector calls
+cover every family/method, all rank-three axes and both keepdims settings.
+Selected families with differing shape parameters exercise ranks 1 through
+15 and every axis, including non-singleton final dimensions. All families
+cover empty reduced/retained extents, invalid scales, NaN/infinite observations,
+raw rank/count/option errors, integer overflow and negative-length canaries.
+Native signed zeros are preserved even for empty slices with invalid models.
+Python checks cover layouts, aliasing, scalar outputs, defaults and result
+metadata. Native Fortran comparisons cover all 218 symbols against public
+vector functions, including every rank-two axis/keepdims choice, NaN,
+infinity, invalid scale and empty signed zero. C11/C++17 clients cover all
+symbols. Additional clients independently check SciPy numerical values,
+valid dummy storage for empty slices, signed zero and untouched zero-count
+result buffers. All nine prior continuous interface methods are also exercised.
+
+Exact CMD checks (baseline cache names are checkout-specific):
+
+```bat
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_continuous_likelihood_nd.py -v
+python -m unittest discover -s bindings/python/tests -p test_continuous_likelihood_nd.py -k c_cpp_numerical_empty_contracts -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_continuous_likelihood_nd.py -v
+python -m unittest discover -s bindings/python/tests -p test_continuous_likelihood_nd.py -k c_cpp_numerical_empty_contracts -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+The additional C numerical/empty client test was added during review after
+the initial eight-test runs started; it is checked separately in each profile
+without repeating the other test methods. Future full discovery includes all
+nine methods, so a separate filtered run is unnecessary then.
+
+Matching completed native caches are reused in focused Windows mode. Changed
+adapters and missing interface dependencies compile in official dependency
+order in separate checked/optimized processes. The new group is instantiated
+against the current focused DLL; old vector-interface regressions link/use
+the matching complete native cache. Constructor registration uses a symbol
+stand-in, not a complete current DLL. With no baseline variable the harness
+builds both complete current libraries.
+
+Checked flags are `-O0 -g -fcheck=all -fbacktrace`; optimized flags are `-O3`.
+Shared libraries also use `-std=f2018 -fimplicit-none
+-Werror=implicit-interface -shared -fPIC`. Native reference programs use their
+profile's optimization/check flags. C/C++ clients use `-std=c11`/`-std=c++17`
+and `-Wall -Wextra -Werror`. No numerical tolerance is relaxed.
+
+The build closure grows from 615 to 617 sources, adding only the new bridge
+and generated module, with one new array group. Numerical kernels, the shared
+Python runtime, the reduction helper and generator backends are unchanged.
+No full FPM suite or complete current DLL build is run for this bounded adapter
+change. The full numerical suite remains a final-state pre-merge/release check.
+The unchanged generator unit suite is not rerun; the complete generation
+pipeline is checked. Local logs are `build/continuous_nd_*` (not tracked).
+
+The initial eight methods passed in each checked and optimized run; the added
+ninth C/C++ numerical/empty-buffer method then passed in both profiles. All
+922 generated artifacts passed the final pipeline consistency check. Compiler
+versions were GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), with Python
+3.13.3, NumPy 2.2.6 and SciPy 1.15.3. Static review confirmed all prior classes,
+specifications, API registrations and native code are preserved; source ASCII,
+standard Fortran line lengths, Markdown links and diff whitespace passed.
