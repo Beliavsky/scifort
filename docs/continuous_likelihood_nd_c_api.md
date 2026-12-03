@@ -8,6 +8,9 @@ parameterization, summation order, numerical domains and empty results remain
 unchanged. Existing `api.likelihood` vector methods are unchanged. The same
 group also includes [typed discrete reductions](discrete_likelihood_nd_c_api.md).
 
+The [high-level facade](likelihood_facade_nd.md) also exposes these reductions
+as `api.likelihood.FAMILY_*_nd` with existing SciPy-style parameter aliases.
+
 ```python
 import numpy as np
 

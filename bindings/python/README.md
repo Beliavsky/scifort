@@ -4822,3 +4822,50 @@ complete current DLL build is run for this bounded adapter/helper change; the
 full numerical suite remains a final-state pre-merge/release check.
 
 All 926 generated artifacts passed the final pipeline consistency check.
+
+### High-level axis-aware likelihood facade (2026-12-03)
+
+`api.likelihood.FAMILY_loglikelihood_nd` and `FAMILY_nnlf_nd` now cover all
+130 families (260 methods), with existing keyword-only model parameters,
+SciPy-style aliases and automatic discrete integer/real dispatch. They return
+shaped `ArrayResult` outputs and accept `axis`, `keepdims` and `out`. Existing
+vector methods retain their signatures and float results. See the
+[usage and buffer guide](../../docs/likelihood_facade_nd.md). Explicitly typed
+`api.likelihood_nd` methods remain available with native parameter names.
+
+The generator emits a separate `_facades.py` mixin from reviewed reduction
+metadata and explicit alias policy. Numerical kernels, C symbols, native array
+constraints, `_runtime.py` and `_reductions.py` are unchanged. The focused
+integration test is `test_likelihood_facade_nd.py`; the complete generator
+suite also includes policy rejection and an independent renamed facade fixture.
+
+Verification commands in CMD (baseline names are local cache identifiers):
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_facades.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_likelihood_facade_nd.py -v
+set SCIFORT_SPECIAL_BASELINE=build\python-bindings\a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_likelihood_facade_nd.py -v
+set SCIFORT_SPECIAL_BASELINE=
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json --check
+```
+
+GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental), Python 3.13.3, NumPy 2.2.6
+and SciPy 1.15.3 are used. Focused native libraries reuse matching completed
+caches with `-O0 -g -fcheck=all -fbacktrace` or `-O3`, plus `-std=f2018
+-fimplicit-none -Werror=implicit-interface -shared -fPIC`. Each profile has its
+own process. The tests cover facade/typed agreement, existing independent
+SciPy/native references, dispatch, original-buffer aliases, layouts, empty
+results and vector compatibility. No full FPM suite is run for this bounded
+Python change; the final-state pre-merge/release numerical check still applies.
+Local logs are `build/likelihood_facade_*` and are not tracked.
+
+The generator suite passed 109 tests; the final focused facade run passed four
+tests, including the additional independent emission fixture. All five
+integration methods passed in both checked and optimized profiles, and every
+new guide example ran against the optimized focused library. Generation and
+the consistency check passed for all 927 artifacts. Syntax/ASCII, local links,
+diff whitespace and unchanged native/raw/runtime artifacts were checked.

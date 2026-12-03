@@ -5,6 +5,10 @@ its continuous methods. This **SciFort extension** adds 84 C entry points:
 log-likelihood and NNLF, each with real or integer observations. Numerical work
 calls the existing native vector kernels; existing vector APIs are unchanged.
 
+The [high-level facade](likelihood_facade_nd.md) also exposes these reductions
+as `api.likelihood.FAMILY_*_nd` with SciPy-style aliases and automatic dtype
+dispatch. The explicitly typed group documented below remains unchanged.
+
 ```python
 import numpy as np
 

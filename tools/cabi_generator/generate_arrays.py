@@ -12,7 +12,7 @@ def prepare(policy, root, py_name):
     options = policy.get('array_groups', {})
     if not isinstance(options, dict):
         raise ValueError('array_groups must be an object')
-    lines, groups, protected = [], [], set()
+    lines, groups, protected, group_metadata = [], [], set(), {}
     for group, settings in sorted(options.items()):
         py_name(group)
         if group in policy['groups'] or group in {'api', 'library', 'distribution', 'path', 'arraygroup'}:
@@ -237,6 +237,8 @@ def prepare(policy, root, py_name):
             raise ValueError('unused array method defaults')
         reduction_specs, reduction_methods = generate_reductions.prepare(
             settings.get('reductions', {}), specs, defaults, prefix, py_name)
+        group_metadata[group] = dict(specs=specs, reductions=reduction_specs,
+            defaults={name[len(prefix):]: values for name, values in defaults.items()})
         cls = group.capitalize()
         base = 'ReductionGroup' if reduction_specs else 'ArrayGroup'
         lines += [f'class {cls}({base}):',
@@ -245,4 +247,4 @@ def prepare(policy, root, py_name):
             lines += ['    _reduction_specs = ' + pformat(reduction_specs, width=96).replace('\n', '\n    '), '']
         lines += [*methods, *reduction_methods]
         groups.append((group, cls))
-    return lines, groups, protected
+    return lines, groups, protected, group_metadata

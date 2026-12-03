@@ -1371,3 +1371,39 @@ procedures use independent shared p vectors. Existing continuous and power-
 transform policies need no metadata edits. See
 [contracts](../../docs/discrete_likelihood_nd_c_api.md) and
 [shape tables](../../docs/discrete_likelihood_nd_bridge_shapes.md).
+
+### Named reduction facades
+
+The optional top-level `reduction_facades` policy emits `_facades.py` mixins
+with keyword-only model parameters and explicit public-to-native aliases:
+
+```json
+"reduction_facades": {
+  "LikelihoodNDMethods": {
+    "group": "likelihood_nd",
+    "methods": {
+      "binomial_nnlf_nd": {
+        "method": "binomial_nnlf_nd",
+        "integer_method": "binomial_nnlf_int_nd",
+        "parameters": {"n": "n", "p": "p", "loc": "loc"}
+      }
+    }
+  }
+}
+```
+
+Each target must already be a reviewed shaped reduction. Aliases must cover
+its model parameters exactly once; defaults come from that group's existing
+policy. An optional integer partner must have matching reduction roles,
+parameters, defaults and declarations, differing only in observation category
+and permitted real-to-integer scalar input categories. Unknown, private,
+reserved and duplicate aliases are rejected. Names retain Python case for
+conventions such as `M`, `N`, `K` and class names.
+
+The public owner inherits the generated class and supplies its reduction group
+as `_nd`. The separate `python_facades.py` template implements range checks,
+typed dispatch and call-status errors; shape, axis, shared-vector and output
+handling remain in the existing reduction helper. `_runtime.py` and raw methods
+are unchanged. Without this policy, no facade artifact is emitted. All 260
+ordinary SciFort likelihood methods opt in; no distribution mathematics is
+encoded in the generator. See the [usage guide](../../docs/likelihood_facade_nd.md).

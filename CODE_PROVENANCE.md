@@ -13439,3 +13439,16 @@ applicable. Installed public SciPy PMFs and the finite independent-Bernoulli
 convolution used by existing tests provide references. The generic typed/shared
 sum fixture is an elementary finite sum. No external implementation or new
 dependency is imported.
+
+
+## 2026-12-03 - Generated high-level likelihood reduction facade
+
+The named-facade generator, runtime template, alias policy and tests are MIT
+SciFort code. All 260 method signatures and parameter aliases come from the
+existing local likelihood.py vector facade; defaults, typed argument categories
+and array roles come from the existing reviewed reduction metadata. The new
+methods call the current continuous/discrete reduction adapters. No numerical
+formula, native Fortran implementation, C symbol, third-party notice or
+assumed-shape contract changes. Existing numerical provenance remains
+applicable. Tests reuse installed public SciPy/NumPy references and unchanged
+native vector adapters. No external implementation or dependency is imported.

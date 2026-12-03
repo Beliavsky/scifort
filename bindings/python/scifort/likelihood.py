@@ -2,12 +2,14 @@
 """Ordinary likelihoods through the native continuous/discrete public APIs."""
 import numpy as np
 from ._runtime import Distribution
+from ._facades import LikelihoodNDMethods
 
 
-class Likelihoods:
+class Likelihoods(LikelihoodNDMethods):
     """Ordinary log likelihood and NNLF for 109 continuous and 21 discrete families."""
     def __init__(self, api):
         self._bridge = api.likelihood_bridge
+        self._nd = getattr(api, 'likelihood_nd', None)
 
     def _evaluate(self, method, data, parameters, integer_parameters=(), vector_p=False):
         # Check integer lists before NumPy can promote mixed signed/large values to float.

@@ -12364,5 +12364,2158 @@
         }
       }
     }
+  },
+  "reduction_facades": {
+    "LikelihoodNDMethods": {
+      "group": "likelihood_nd",
+      "methods": {
+        "bernoulli_loglikelihood_nd": {
+          "method": "bernoulli_loglikelihood_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "bernoulli_loglikelihood_int_nd"
+        },
+        "bernoulli_nnlf_nd": {
+          "method": "bernoulli_nnlf_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "bernoulli_nnlf_int_nd"
+        },
+        "poisson_loglikelihood_nd": {
+          "method": "poisson_loglikelihood_nd",
+          "parameters": {
+            "mu": "mu",
+            "loc": "loc"
+          },
+          "integer_method": "poisson_loglikelihood_int_nd"
+        },
+        "poisson_nnlf_nd": {
+          "method": "poisson_nnlf_nd",
+          "parameters": {
+            "mu": "mu",
+            "loc": "loc"
+          },
+          "integer_method": "poisson_nnlf_int_nd"
+        },
+        "geometric_loglikelihood_nd": {
+          "method": "geometric_loglikelihood_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "geometric_loglikelihood_int_nd"
+        },
+        "geometric_nnlf_nd": {
+          "method": "geometric_nnlf_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "geometric_nnlf_int_nd"
+        },
+        "binomial_loglikelihood_nd": {
+          "method": "binomial_loglikelihood_nd",
+          "parameters": {
+            "n": "n",
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "binomial_loglikelihood_int_nd"
+        },
+        "binomial_nnlf_nd": {
+          "method": "binomial_nnlf_nd",
+          "parameters": {
+            "n": "n",
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "binomial_nnlf_int_nd"
+        },
+        "negative_binomial_loglikelihood_nd": {
+          "method": "negative_binomial_loglikelihood_nd",
+          "parameters": {
+            "n": "n",
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "negative_binomial_loglikelihood_int_nd"
+        },
+        "negative_binomial_nnlf_nd": {
+          "method": "negative_binomial_nnlf_nd",
+          "parameters": {
+            "n": "n",
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "negative_binomial_nnlf_int_nd"
+        },
+        "randint_loglikelihood_nd": {
+          "method": "randint_loglikelihood_nd",
+          "parameters": {
+            "low": "low",
+            "high": "high",
+            "loc": "loc"
+          },
+          "integer_method": "randint_loglikelihood_int_nd"
+        },
+        "randint_nnlf_nd": {
+          "method": "randint_nnlf_nd",
+          "parameters": {
+            "low": "low",
+            "high": "high",
+            "loc": "loc"
+          },
+          "integer_method": "randint_nnlf_int_nd"
+        },
+        "planck_loglikelihood_nd": {
+          "method": "planck_loglikelihood_nd",
+          "parameters": {
+            "lambda_": "lambda_",
+            "loc": "loc"
+          },
+          "integer_method": "planck_loglikelihood_int_nd"
+        },
+        "planck_nnlf_nd": {
+          "method": "planck_nnlf_nd",
+          "parameters": {
+            "lambda_": "lambda_",
+            "loc": "loc"
+          },
+          "integer_method": "planck_nnlf_int_nd"
+        },
+        "dlaplace_loglikelihood_nd": {
+          "method": "dlaplace_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc"
+          },
+          "integer_method": "dlaplace_loglikelihood_int_nd"
+        },
+        "dlaplace_nnlf_nd": {
+          "method": "dlaplace_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc"
+          },
+          "integer_method": "dlaplace_nnlf_int_nd"
+        },
+        "logser_loglikelihood_nd": {
+          "method": "logser_loglikelihood_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "logser_loglikelihood_int_nd"
+        },
+        "logser_nnlf_nd": {
+          "method": "logser_nnlf_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "logser_nnlf_int_nd"
+        },
+        "betabinom_loglikelihood_nd": {
+          "method": "betabinom_loglikelihood_nd",
+          "parameters": {
+            "n": "n",
+            "a": "a",
+            "b": "b",
+            "loc": "loc"
+          },
+          "integer_method": "betabinom_loglikelihood_int_nd"
+        },
+        "betabinom_nnlf_nd": {
+          "method": "betabinom_nnlf_nd",
+          "parameters": {
+            "n": "n",
+            "a": "a",
+            "b": "b",
+            "loc": "loc"
+          },
+          "integer_method": "betabinom_nnlf_int_nd"
+        },
+        "hypergeom_loglikelihood_nd": {
+          "method": "hypergeom_loglikelihood_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "N": "draws",
+            "loc": "loc"
+          },
+          "integer_method": "hypergeom_loglikelihood_int_nd"
+        },
+        "hypergeom_nnlf_nd": {
+          "method": "hypergeom_nnlf_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "N": "draws",
+            "loc": "loc"
+          },
+          "integer_method": "hypergeom_nnlf_int_nd"
+        },
+        "nhypergeom_loglikelihood_nd": {
+          "method": "nhypergeom_loglikelihood_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "r": "r",
+            "loc": "loc"
+          },
+          "integer_method": "nhypergeom_loglikelihood_int_nd"
+        },
+        "nhypergeom_nnlf_nd": {
+          "method": "nhypergeom_nnlf_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "r": "r",
+            "loc": "loc"
+          },
+          "integer_method": "nhypergeom_nnlf_int_nd"
+        },
+        "boltzmann_loglikelihood_nd": {
+          "method": "boltzmann_loglikelihood_nd",
+          "parameters": {
+            "lambda_": "lambda_",
+            "N": "n",
+            "loc": "loc"
+          },
+          "integer_method": "boltzmann_loglikelihood_int_nd"
+        },
+        "boltzmann_nnlf_nd": {
+          "method": "boltzmann_nnlf_nd",
+          "parameters": {
+            "lambda_": "lambda_",
+            "N": "n",
+            "loc": "loc"
+          },
+          "integer_method": "boltzmann_nnlf_int_nd"
+        },
+        "betanbinom_loglikelihood_nd": {
+          "method": "betanbinom_loglikelihood_nd",
+          "parameters": {
+            "n": "n",
+            "a": "a",
+            "b": "b",
+            "loc": "loc"
+          },
+          "integer_method": "betanbinom_loglikelihood_int_nd"
+        },
+        "betanbinom_nnlf_nd": {
+          "method": "betanbinom_nnlf_nd",
+          "parameters": {
+            "n": "n",
+            "a": "a",
+            "b": "b",
+            "loc": "loc"
+          },
+          "integer_method": "betanbinom_nnlf_int_nd"
+        },
+        "yulesimon_loglikelihood_nd": {
+          "method": "yulesimon_loglikelihood_nd",
+          "parameters": {
+            "alpha": "alpha",
+            "loc": "loc"
+          },
+          "integer_method": "yulesimon_loglikelihood_int_nd"
+        },
+        "yulesimon_nnlf_nd": {
+          "method": "yulesimon_nnlf_nd",
+          "parameters": {
+            "alpha": "alpha",
+            "loc": "loc"
+          },
+          "integer_method": "yulesimon_nnlf_int_nd"
+        },
+        "zipf_loglikelihood_nd": {
+          "method": "zipf_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc"
+          },
+          "integer_method": "zipf_loglikelihood_int_nd"
+        },
+        "zipf_nnlf_nd": {
+          "method": "zipf_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc"
+          },
+          "integer_method": "zipf_nnlf_int_nd"
+        },
+        "zipfian_loglikelihood_nd": {
+          "method": "zipfian_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "n": "n",
+            "loc": "loc"
+          },
+          "integer_method": "zipfian_loglikelihood_int_nd"
+        },
+        "zipfian_nnlf_nd": {
+          "method": "zipfian_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "n": "n",
+            "loc": "loc"
+          },
+          "integer_method": "zipfian_nnlf_int_nd"
+        },
+        "skellam_loglikelihood_nd": {
+          "method": "skellam_loglikelihood_nd",
+          "parameters": {
+            "mu1": "mu1",
+            "mu2": "mu2",
+            "loc": "loc"
+          },
+          "integer_method": "skellam_loglikelihood_int_nd"
+        },
+        "skellam_nnlf_nd": {
+          "method": "skellam_nnlf_nd",
+          "parameters": {
+            "mu1": "mu1",
+            "mu2": "mu2",
+            "loc": "loc"
+          },
+          "integer_method": "skellam_nnlf_int_nd"
+        },
+        "nchypergeom_fisher_loglikelihood_nd": {
+          "method": "nchypergeom_fisher_loglikelihood_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "N": "draws",
+            "odds": "odds",
+            "loc": "loc"
+          },
+          "integer_method": "nchypergeom_fisher_loglikelihood_int_nd"
+        },
+        "nchypergeom_fisher_nnlf_nd": {
+          "method": "nchypergeom_fisher_nnlf_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "N": "draws",
+            "odds": "odds",
+            "loc": "loc"
+          },
+          "integer_method": "nchypergeom_fisher_nnlf_int_nd"
+        },
+        "nchypergeom_wallenius_loglikelihood_nd": {
+          "method": "nchypergeom_wallenius_loglikelihood_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "N": "draws",
+            "odds": "odds",
+            "loc": "loc"
+          },
+          "integer_method": "nchypergeom_wallenius_loglikelihood_int_nd"
+        },
+        "nchypergeom_wallenius_nnlf_nd": {
+          "method": "nchypergeom_wallenius_nnlf_nd",
+          "parameters": {
+            "M": "m",
+            "n": "n",
+            "N": "draws",
+            "odds": "odds",
+            "loc": "loc"
+          },
+          "integer_method": "nchypergeom_wallenius_nnlf_int_nd"
+        },
+        "poisson_binom_loglikelihood_nd": {
+          "method": "poisson_binom_loglikelihood_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "poisson_binom_loglikelihood_int_nd"
+        },
+        "poisson_binom_nnlf_nd": {
+          "method": "poisson_binom_nnlf_nd",
+          "parameters": {
+            "p": "p",
+            "loc": "loc"
+          },
+          "integer_method": "poisson_binom_nnlf_int_nd"
+        },
+        "normal_loglikelihood_nd": {
+          "method": "normal_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "normal_nnlf_nd": {
+          "method": "normal_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponential_loglikelihood_nd": {
+          "method": "exponential_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponential_nnlf_nd": {
+          "method": "exponential_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "logistic_loglikelihood_nd": {
+          "method": "logistic_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "logistic_nnlf_nd": {
+          "method": "logistic_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "laplace_loglikelihood_nd": {
+          "method": "laplace_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "laplace_nnlf_nd": {
+          "method": "laplace_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "cauchy_loglikelihood_nd": {
+          "method": "cauchy_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "cauchy_nnlf_nd": {
+          "method": "cauchy_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rayleigh_loglikelihood_nd": {
+          "method": "rayleigh_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rayleigh_nnlf_nd": {
+          "method": "rayleigh_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halfnorm_loglikelihood_nd": {
+          "method": "halfnorm_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halfnorm_nnlf_nd": {
+          "method": "halfnorm_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halfcauchy_loglikelihood_nd": {
+          "method": "halfcauchy_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halfcauchy_nnlf_nd": {
+          "method": "halfcauchy_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halflogistic_loglikelihood_nd": {
+          "method": "halflogistic_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halflogistic_nnlf_nd": {
+          "method": "halflogistic_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gumbel_r_loglikelihood_nd": {
+          "method": "gumbel_r_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gumbel_r_nnlf_nd": {
+          "method": "gumbel_r_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gumbel_l_loglikelihood_nd": {
+          "method": "gumbel_l_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gumbel_l_nnlf_nd": {
+          "method": "gumbel_l_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "uniform_loglikelihood_nd": {
+          "method": "uniform_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "uniform_nnlf_nd": {
+          "method": "uniform_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "weibull_loglikelihood_nd": {
+          "method": "weibull_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "weibull_nnlf_nd": {
+          "method": "weibull_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "lognormal_loglikelihood_nd": {
+          "method": "lognormal_loglikelihood_nd",
+          "parameters": {
+            "s": "s",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "lognormal_nnlf_nd": {
+          "method": "lognormal_nnlf_nd",
+          "parameters": {
+            "s": "s",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gamma_loglikelihood_nd": {
+          "method": "gamma_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gamma_nnlf_nd": {
+          "method": "gamma_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "beta_loglikelihood_nd": {
+          "method": "beta_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "beta_nnlf_nd": {
+          "method": "beta_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "invgamma_loglikelihood_nd": {
+          "method": "invgamma_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "invgamma_nnlf_nd": {
+          "method": "invgamma_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "betaprime_loglikelihood_nd": {
+          "method": "betaprime_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "betaprime_nnlf_nd": {
+          "method": "betaprime_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "burr_loglikelihood_nd": {
+          "method": "burr_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "d": "d",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "burr_nnlf_nd": {
+          "method": "burr_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "d": "d",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "burr12_loglikelihood_nd": {
+          "method": "burr12_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "d": "d",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "burr12_nnlf_nd": {
+          "method": "burr12_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "d": "d",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "chi2_loglikelihood_nd": {
+          "method": "chi2_loglikelihood_nd",
+          "parameters": {
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "chi2_nnlf_nd": {
+          "method": "chi2_nnlf_nd",
+          "parameters": {
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "t_loglikelihood_nd": {
+          "method": "t_loglikelihood_nd",
+          "parameters": {
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "t_nnlf_nd": {
+          "method": "t_nnlf_nd",
+          "parameters": {
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "pareto_loglikelihood_nd": {
+          "method": "pareto_loglikelihood_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "pareto_nnlf_nd": {
+          "method": "pareto_nnlf_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "f_loglikelihood_nd": {
+          "method": "f_loglikelihood_nd",
+          "parameters": {
+            "dfn": "dfn",
+            "dfd": "dfd",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "f_nnlf_nd": {
+          "method": "f_nnlf_nd",
+          "parameters": {
+            "dfn": "dfn",
+            "dfd": "dfd",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "powerlaw_loglikelihood_nd": {
+          "method": "powerlaw_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "powerlaw_nnlf_nd": {
+          "method": "powerlaw_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "triang_loglikelihood_nd": {
+          "method": "triang_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "triang_nnlf_nd": {
+          "method": "triang_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genpareto_loglikelihood_nd": {
+          "method": "genpareto_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genpareto_nnlf_nd": {
+          "method": "genpareto_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "arcsine_loglikelihood_nd": {
+          "method": "arcsine_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "arcsine_nnlf_nd": {
+          "method": "arcsine_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "lomax_loglikelihood_nd": {
+          "method": "lomax_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "lomax_nnlf_nd": {
+          "method": "lomax_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "chi_loglikelihood_nd": {
+          "method": "chi_loglikelihood_nd",
+          "parameters": {
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "chi_nnlf_nd": {
+          "method": "chi_nnlf_nd",
+          "parameters": {
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "maxwell_loglikelihood_nd": {
+          "method": "maxwell_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "maxwell_nnlf_nd": {
+          "method": "maxwell_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "cosine_loglikelihood_nd": {
+          "method": "cosine_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "cosine_nnlf_nd": {
+          "method": "cosine_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "semicircular_loglikelihood_nd": {
+          "method": "semicircular_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "semicircular_nnlf_nd": {
+          "method": "semicircular_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "anglit_loglikelihood_nd": {
+          "method": "anglit_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "anglit_nnlf_nd": {
+          "method": "anglit_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "moyal_loglikelihood_nd": {
+          "method": "moyal_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "moyal_nnlf_nd": {
+          "method": "moyal_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "hypsecant_loglikelihood_nd": {
+          "method": "hypsecant_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "hypsecant_nnlf_nd": {
+          "method": "hypsecant_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "invgauss_loglikelihood_nd": {
+          "method": "invgauss_loglikelihood_nd",
+          "parameters": {
+            "mu": "mu_shape",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "invgauss_nnlf_nd": {
+          "method": "invgauss_nnlf_nd",
+          "parameters": {
+            "mu": "mu_shape",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "levy_loglikelihood_nd": {
+          "method": "levy_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "levy_nnlf_nd": {
+          "method": "levy_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "loglaplace_loglikelihood_nd": {
+          "method": "loglaplace_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "loglaplace_nnlf_nd": {
+          "method": "loglaplace_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "bradford_loglikelihood_nd": {
+          "method": "bradford_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "bradford_nnlf_nd": {
+          "method": "bradford_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncexpon_loglikelihood_nd": {
+          "method": "truncexpon_loglikelihood_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncexpon_nnlf_nd": {
+          "method": "truncexpon_nnlf_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "fisk_loglikelihood_nd": {
+          "method": "fisk_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "fisk_nnlf_nd": {
+          "method": "fisk_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "dweibull_loglikelihood_nd": {
+          "method": "dweibull_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "dweibull_nnlf_nd": {
+          "method": "dweibull_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "alpha_loglikelihood_nd": {
+          "method": "alpha_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "alpha_nnlf_nd": {
+          "method": "alpha_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "fatiguelife_loglikelihood_nd": {
+          "method": "fatiguelife_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "fatiguelife_nnlf_nd": {
+          "method": "fatiguelife_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genlogistic_loglikelihood_nd": {
+          "method": "genlogistic_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genlogistic_nnlf_nd": {
+          "method": "genlogistic_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gennorm_loglikelihood_nd": {
+          "method": "gennorm_loglikelihood_nd",
+          "parameters": {
+            "beta": "beta",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gennorm_nnlf_nd": {
+          "method": "gennorm_nnlf_nd",
+          "parameters": {
+            "beta": "beta",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "nakagami_loglikelihood_nd": {
+          "method": "nakagami_loglikelihood_nd",
+          "parameters": {
+            "nu": "nu",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "nakagami_nnlf_nd": {
+          "method": "nakagami_nnlf_nd",
+          "parameters": {
+            "nu": "nu",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "powernorm_loglikelihood_nd": {
+          "method": "powernorm_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "powernorm_nnlf_nd": {
+          "method": "powernorm_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "loggamma_loglikelihood_nd": {
+          "method": "loggamma_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "loggamma_nnlf_nd": {
+          "method": "loggamma_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "wald_loglikelihood_nd": {
+          "method": "wald_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "wald_nnlf_nd": {
+          "method": "wald_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gompertz_loglikelihood_nd": {
+          "method": "gompertz_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gompertz_nnlf_nd": {
+          "method": "gompertz_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "invweibull_loglikelihood_nd": {
+          "method": "invweibull_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "invweibull_nnlf_nd": {
+          "method": "invweibull_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genhalflogistic_loglikelihood_nd": {
+          "method": "genhalflogistic_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genhalflogistic_nnlf_nd": {
+          "method": "genhalflogistic_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponpow_loglikelihood_nd": {
+          "method": "exponpow_loglikelihood_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponpow_nnlf_nd": {
+          "method": "exponpow_nnlf_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponweib_loglikelihood_nd": {
+          "method": "exponweib_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponweib_nnlf_nd": {
+          "method": "exponweib_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "powerlognorm_loglikelihood_nd": {
+          "method": "powerlognorm_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "s": "s",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "powerlognorm_nnlf_nd": {
+          "method": "powerlognorm_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "s": "s",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "levy_l_loglikelihood_nd": {
+          "method": "levy_l_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "levy_l_nnlf_nd": {
+          "method": "levy_l_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "weibull_max_loglikelihood_nd": {
+          "method": "weibull_max_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "weibull_max_nnlf_nd": {
+          "method": "weibull_max_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rdist_loglikelihood_nd": {
+          "method": "rdist_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rdist_nnlf_nd": {
+          "method": "rdist_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "skewcauchy_loglikelihood_nd": {
+          "method": "skewcauchy_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "skewcauchy_nnlf_nd": {
+          "method": "skewcauchy_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "dgamma_loglikelihood_nd": {
+          "method": "dgamma_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "dgamma_nnlf_nd": {
+          "method": "dgamma_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "laplace_asymmetric_loglikelihood_nd": {
+          "method": "laplace_asymmetric_loglikelihood_nd",
+          "parameters": {
+            "kappa": "kappa",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "laplace_asymmetric_nnlf_nd": {
+          "method": "laplace_asymmetric_nnlf_nd",
+          "parameters": {
+            "kappa": "kappa",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncnorm_loglikelihood_nd": {
+          "method": "truncnorm_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncnorm_nnlf_nd": {
+          "method": "truncnorm_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "loguniform_loglikelihood_nd": {
+          "method": "loguniform_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "loguniform_nnlf_nd": {
+          "method": "loguniform_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "foldnorm_loglikelihood_nd": {
+          "method": "foldnorm_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "foldnorm_nnlf_nd": {
+          "method": "foldnorm_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "foldcauchy_loglikelihood_nd": {
+          "method": "foldcauchy_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "foldcauchy_nnlf_nd": {
+          "method": "foldcauchy_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "recipinvgauss_loglikelihood_nd": {
+          "method": "recipinvgauss_loglikelihood_nd",
+          "parameters": {
+            "mu": "mu_shape",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "recipinvgauss_nnlf_nd": {
+          "method": "recipinvgauss_nnlf_nd",
+          "parameters": {
+            "mu": "mu_shape",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncpareto_loglikelihood_nd": {
+          "method": "truncpareto_loglikelihood_nd",
+          "parameters": {
+            "b": "b",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncpareto_nnlf_nd": {
+          "method": "truncpareto_nnlf_nd",
+          "parameters": {
+            "b": "b",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponnorm_loglikelihood_nd": {
+          "method": "exponnorm_loglikelihood_nd",
+          "parameters": {
+            "K": "k",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "exponnorm_nnlf_nd": {
+          "method": "exponnorm_nnlf_nd",
+          "parameters": {
+            "K": "k",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "johnsonsb_loglikelihood_nd": {
+          "method": "johnsonsb_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "johnsonsb_nnlf_nd": {
+          "method": "johnsonsb_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "johnsonsu_loglikelihood_nd": {
+          "method": "johnsonsu_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "johnsonsu_nnlf_nd": {
+          "method": "johnsonsu_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "trapezoid_loglikelihood_nd": {
+          "method": "trapezoid_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "d": "d",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "trapezoid_nnlf_nd": {
+          "method": "trapezoid_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "d": "d",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "mielke_loglikelihood_nd": {
+          "method": "mielke_loglikelihood_nd",
+          "parameters": {
+            "k": "k",
+            "s": "s",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "mielke_nnlf_nd": {
+          "method": "mielke_nnlf_nd",
+          "parameters": {
+            "k": "k",
+            "s": "s",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gibrat_loglikelihood_nd": {
+          "method": "gibrat_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gibrat_nnlf_nd": {
+          "method": "gibrat_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "wrapcauchy_loglikelihood_nd": {
+          "method": "wrapcauchy_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "wrapcauchy_nnlf_nd": {
+          "method": "wrapcauchy_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genextreme_loglikelihood_nd": {
+          "method": "genextreme_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genextreme_nnlf_nd": {
+          "method": "genextreme_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kappa3_loglikelihood_nd": {
+          "method": "kappa3_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kappa3_nnlf_nd": {
+          "method": "kappa3_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kappa4_loglikelihood_nd": {
+          "method": "kappa4_loglikelihood_nd",
+          "parameters": {
+            "h": "h",
+            "k": "k",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kappa4_nnlf_nd": {
+          "method": "kappa4_nnlf_nd",
+          "parameters": {
+            "h": "h",
+            "k": "k",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncweibull_min_loglikelihood_nd": {
+          "method": "truncweibull_min_loglikelihood_nd",
+          "parameters": {
+            "c": "c",
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "truncweibull_min_nnlf_nd": {
+          "method": "truncweibull_min_nnlf_nd",
+          "parameters": {
+            "c": "c",
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gengamma_loglikelihood_nd": {
+          "method": "gengamma_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gengamma_nnlf_nd": {
+          "method": "gengamma_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halfgennorm_loglikelihood_nd": {
+          "method": "halfgennorm_loglikelihood_nd",
+          "parameters": {
+            "beta": "beta",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "halfgennorm_nnlf_nd": {
+          "method": "halfgennorm_nnlf_nd",
+          "parameters": {
+            "beta": "beta",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "argus_loglikelihood_nd": {
+          "method": "argus_loglikelihood_nd",
+          "parameters": {
+            "chi": "chi",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "argus_nnlf_nd": {
+          "method": "argus_nnlf_nd",
+          "parameters": {
+            "chi": "chi",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "erlang_loglikelihood_nd": {
+          "method": "erlang_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "erlang_nnlf_nd": {
+          "method": "erlang_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "crystalball_loglikelihood_nd": {
+          "method": "crystalball_loglikelihood_nd",
+          "parameters": {
+            "beta": "beta",
+            "m": "m",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "crystalball_nnlf_nd": {
+          "method": "crystalball_nnlf_nd",
+          "parameters": {
+            "beta": "beta",
+            "m": "m",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "jf_skew_t_loglikelihood_nd": {
+          "method": "jf_skew_t_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "jf_skew_t_nnlf_nd": {
+          "method": "jf_skew_t_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "pearson3_loglikelihood_nd": {
+          "method": "pearson3_loglikelihood_nd",
+          "parameters": {
+            "skew": "skew",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "pearson3_nnlf_nd": {
+          "method": "pearson3_nnlf_nd",
+          "parameters": {
+            "skew": "skew",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rel_breitwigner_loglikelihood_nd": {
+          "method": "rel_breitwigner_loglikelihood_nd",
+          "parameters": {
+            "rho": "rho",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rel_breitwigner_nnlf_nd": {
+          "method": "rel_breitwigner_nnlf_nd",
+          "parameters": {
+            "rho": "rho",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genexpon_loglikelihood_nd": {
+          "method": "genexpon_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genexpon_nnlf_nd": {
+          "method": "genexpon_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "c": "c",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "skewnorm_loglikelihood_nd": {
+          "method": "skewnorm_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "skewnorm_nnlf_nd": {
+          "method": "skewnorm_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "tukeylambda_loglikelihood_nd": {
+          "method": "tukeylambda_loglikelihood_nd",
+          "parameters": {
+            "lam": "lam",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "tukeylambda_nnlf_nd": {
+          "method": "tukeylambda_nnlf_nd",
+          "parameters": {
+            "lam": "lam",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rice_loglikelihood_nd": {
+          "method": "rice_loglikelihood_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "rice_nnlf_nd": {
+          "method": "rice_nnlf_nd",
+          "parameters": {
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "dpareto_lognorm_loglikelihood_nd": {
+          "method": "dpareto_lognorm_loglikelihood_nd",
+          "parameters": {
+            "u": "u",
+            "s": "s",
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "dpareto_lognorm_nnlf_nd": {
+          "method": "dpareto_lognorm_nnlf_nd",
+          "parameters": {
+            "u": "u",
+            "s": "s",
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "vonmises_loglikelihood_nd": {
+          "method": "vonmises_loglikelihood_nd",
+          "parameters": {
+            "kappa": "kappa",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "vonmises_nnlf_nd": {
+          "method": "vonmises_nnlf_nd",
+          "parameters": {
+            "kappa": "kappa",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "vonmises_line_loglikelihood_nd": {
+          "method": "vonmises_line_loglikelihood_nd",
+          "parameters": {
+            "kappa": "kappa",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "vonmises_line_nnlf_nd": {
+          "method": "vonmises_line_nnlf_nd",
+          "parameters": {
+            "kappa": "kappa",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kstwobign_loglikelihood_nd": {
+          "method": "kstwobign_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kstwobign_nnlf_nd": {
+          "method": "kstwobign_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "irwinhall_loglikelihood_nd": {
+          "method": "irwinhall_loglikelihood_nd",
+          "parameters": {
+            "n": "n",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "irwinhall_nnlf_nd": {
+          "method": "irwinhall_nnlf_nd",
+          "parameters": {
+            "n": "n",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "ksone_loglikelihood_nd": {
+          "method": "ksone_loglikelihood_nd",
+          "parameters": {
+            "n": "n",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "ksone_nnlf_nd": {
+          "method": "ksone_nnlf_nd",
+          "parameters": {
+            "n": "n",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kstwo_loglikelihood_nd": {
+          "method": "kstwo_loglikelihood_nd",
+          "parameters": {
+            "n": "n",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "kstwo_nnlf_nd": {
+          "method": "kstwo_nnlf_nd",
+          "parameters": {
+            "n": "n",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "levy_stable_loglikelihood_nd": {
+          "method": "levy_stable_loglikelihood_nd",
+          "parameters": {
+            "alpha": "alpha",
+            "beta": "beta",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "levy_stable_nnlf_nd": {
+          "method": "levy_stable_nnlf_nd",
+          "parameters": {
+            "alpha": "alpha",
+            "beta": "beta",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "studentized_range_loglikelihood_nd": {
+          "method": "studentized_range_loglikelihood_nd",
+          "parameters": {
+            "k": "k",
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "studentized_range_nnlf_nd": {
+          "method": "studentized_range_nnlf_nd",
+          "parameters": {
+            "k": "k",
+            "df": "df",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "ncx2_loglikelihood_nd": {
+          "method": "ncx2_loglikelihood_nd",
+          "parameters": {
+            "df": "df",
+            "nc": "nc",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "ncx2_nnlf_nd": {
+          "method": "ncx2_nnlf_nd",
+          "parameters": {
+            "df": "df",
+            "nc": "nc",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "ncf_loglikelihood_nd": {
+          "method": "ncf_loglikelihood_nd",
+          "parameters": {
+            "dfn": "dfn",
+            "dfd": "dfd",
+            "nc": "nc",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "ncf_nnlf_nd": {
+          "method": "ncf_nnlf_nd",
+          "parameters": {
+            "dfn": "dfn",
+            "dfd": "dfd",
+            "nc": "nc",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "geninvgauss_loglikelihood_nd": {
+          "method": "geninvgauss_loglikelihood_nd",
+          "parameters": {
+            "p": "p",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "geninvgauss_nnlf_nd": {
+          "method": "geninvgauss_nnlf_nd",
+          "parameters": {
+            "p": "p",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "norminvgauss_loglikelihood_nd": {
+          "method": "norminvgauss_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "norminvgauss_nnlf_nd": {
+          "method": "norminvgauss_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genhyperbolic_loglikelihood_nd": {
+          "method": "genhyperbolic_loglikelihood_nd",
+          "parameters": {
+            "p": "p",
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "genhyperbolic_nnlf_nd": {
+          "method": "genhyperbolic_nnlf_nd",
+          "parameters": {
+            "p": "p",
+            "a": "a",
+            "b": "b",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "nct_loglikelihood_nd": {
+          "method": "nct_loglikelihood_nd",
+          "parameters": {
+            "df": "df",
+            "nc": "nc",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "nct_nnlf_nd": {
+          "method": "nct_nnlf_nd",
+          "parameters": {
+            "df": "df",
+            "nc": "nc",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gausshyper_loglikelihood_nd": {
+          "method": "gausshyper_loglikelihood_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "c": "c",
+            "z": "z",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "gausshyper_nnlf_nd": {
+          "method": "gausshyper_nnlf_nd",
+          "parameters": {
+            "a": "a",
+            "b": "b",
+            "c": "c",
+            "z": "z",
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "landau_loglikelihood_nd": {
+          "method": "landau_loglikelihood_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        },
+        "landau_nnlf_nd": {
+          "method": "landau_nnlf_nd",
+          "parameters": {
+            "loc": "loc",
+            "scale": "scale"
+          }
+        }
+      }
+    }
   }
 }

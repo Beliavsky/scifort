@@ -1,3 +1,15 @@
+## 2026-12-03 - Generated high-level axis-aware likelihood facade
+
+- Add 260 high-level log-likelihood/NNLF methods for all 130 families, retaining
+  keyword-only model arguments, public aliases and existing vector APIs.
+- Generate the facade from reviewed reduction contracts and explicit alias
+  metadata, validating real/integer partners and preserving native defaults.
+- Dispatch discrete integer observations safely without rounding model
+  parameters; check nested/wide integers before conversion and preserve
+  original-buffer output alias checks through the typed reduction helper.
+- Add all-family facade/typed/reference comparisons and generator-policy tests;
+  native kernels, C symbols and assumed-shape contracts remain unchanged.
+
 ## 2026-12-03 - Typed axis-aware discrete likelihood interfaces
 
 - Add 84 C/Python reductions covering log-likelihood and NNLF for all 21
