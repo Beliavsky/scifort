@@ -1443,3 +1443,21 @@ disjoint copies. It performs no distribution mathematics. Native adapters call
 existing vector routines. The independent fixture in `test_censored_reductions.py`
 uses named weighted sums to verify packing and shape semantics. See the
 [complete contract](../../docs/censored_nd_c_api.md).
+
+
+## Batched bounded fitting protocol
+
+The opt-in top-level `fit_batches` policy generates `_fit_batches.py`. It names
+an existing array group and public methods, each with a raw `method`, explicit
+`parameter_count` (or null for variable length), `censored` flag and optional
+`integer_method`. The generator checks exact argument categories, ranks, intents,
+shapes, dimension sources/minima, status role, outputs and shared defaults before
+emitting methods. Integer partners must match the real protocol and defaults.
+Other conversion or reduction policies cannot be mixed into this protocol.
+
+Ordinary matrices use `n,np,nbatch`; censored matrices use
+`nu,nl,nr,ni,np,nbatch`, independently sized sample groups and paired interval
+matrices. A consumer inherits `FitBatchMethods` and supplies `_batch_bridge`.
+SciFort configures 239 public methods over 260 raw adapters. See the
+[full storage, shape and diagnostic contract](../../docs/fit_batch_c_api.md) and
+[generated native shape table](../../docs/fit_batch_bridge_shapes.md).

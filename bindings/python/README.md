@@ -4923,3 +4923,56 @@ preserved. The native closure grows from 619 to 621 sources, adding only the
 bridge and generated adapter. Review checked 218 public contracts, 2,422 array
 dummy shape comments, source ASCII/line limits, documentation links and diff
 whitespace. Existing censored vector procedure bodies/signatures are unchanged.
+
+
+## Batched bounded fits
+
+`api.fit.FAMILY_batch` fits independent sample slices for all 130 families;
+`api.fit.FAMILY_censored_batch` also accepts independently sized censoring groups
+for 109 continuous families. These methods return `BatchFitResult`, with
+parameters on the last axis and separate shaped optimizer/adapter diagnostics.
+Individual failed fits do not stop later slices. Bounds and controls are shared;
+guesses may be shared or per-slice. Integer discrete observations select the
+integer adapter with checks before conversion. See
+[Batched bounded fitting](../../docs/fit_batch_c_api.md) for examples and the
+complete native/C/Python contract.
+
+Run the focused integration tests with:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_fit_batch.py -v
+```
+
+They exercise checked and optimized builds, all 239 public methods and the
+21 integer partners, exact vector agreement, independent discrete likelihoods,
+normal optima, ranks/axes/layouts, empty batches, per-slice failures, native
+shape checks and C11/C++17 calls to all 260 symbols. Existing numerical kernels
+are unchanged; unrelated module tests do not need repeating for this batch.
+
+Validation for this batch used GNU Fortran/GCC/G++ 17.0.0 20260510
+(experimental), Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3. Newly compiled
+batch adapters were linked against the unchanged numerical library in both
+`-O0 -g -fcheck=all -fbacktrace` and `-O3` configurations, also using
+`-std=f2018 -fimplicit-none -Werror=implicit-interface`. The six focused tests
+passed in both configurations; the final multidimensional-layout and overflow
+client checks also passed separately against those compiled libraries.
+The public Scifort registration test passed separately as well.
+The 116 generator tests passed with:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json
+```
+
+The pipeline regenerated and checked 937 artifacts. The read-only check was:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check
+```
+
+Previous generated raw classes,
+existing vector fitting method bodies and shared Python runtimes were checked
+for unchanged behavior/content. ASCII, free-form line lengths, local links and
+the diff were checked. The full `fpm test` suite was not rerun for these
+bounded interface changes; the repository's final pre-merge suite rule remains
+applicable.

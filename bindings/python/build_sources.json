@@ -5,6 +5,7 @@
     "dirichlet",
     "dirichlet_multinomial",
     "ecdf_bridge",
+    "fit_batch",
     "fit_bridge",
     "integrals",
     "invwishart",
@@ -713,6 +714,11 @@
       "src/kinds.f90",
       "src/stats/fisk.f90"
     ],
+    "src/c_api/fit_batch_bridge.f90": [
+      "src/c_api/fit_bridge.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/c_api/fit_bridge.f90": [
       "src/censored.f90",
       "src/fit.f90",
@@ -901,6 +907,10 @@
     ],
     "src/c_api/generated/fisk_generated.f90": [
       "src/c_api/fisk_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/fit_batch_generated.f90": [
+      "src/c_api/fit_batch_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/fit_generated.f90": [
@@ -3454,6 +3464,7 @@
     "scifort_c_api_generated_fatiguelife": "src/c_api/generated/fatiguelife_generated.f90",
     "scifort_c_api_generated_fisk": "src/c_api/generated/fisk_generated.f90",
     "scifort_c_api_generated_fit": "src/c_api/generated/fit_generated.f90",
+    "scifort_c_api_generated_fit_batch": "src/c_api/generated/fit_batch_generated.f90",
     "scifort_c_api_generated_foldcauchy": "src/c_api/generated/foldcauchy_generated.f90",
     "scifort_c_api_generated_foldnorm": "src/c_api/generated/foldnorm_generated.f90",
     "scifort_c_api_generated_gamma": "src/c_api/generated/gamma_generated.f90",
@@ -3629,6 +3640,7 @@
     "scifort_fisk": "src/stats/fisk.f90",
     "scifort_fisk_probability_bridge": "src/c_api/fisk_probability_bridge.f90",
     "scifort_fit": "src/fit.f90",
+    "scifort_fit_batch_bridge": "src/c_api/fit_batch_bridge.f90",
     "scifort_fit_bridge": "src/c_api/fit_bridge.f90",
     "scifort_foldcauchy": "src/stats/foldcauchy.f90",
     "scifort_foldcauchy_probability_bridge": "src/c_api/foldcauchy_probability_bridge.f90",
@@ -4040,6 +4052,7 @@
     "src/c_api/f_probability_bridge.f90": "beccbf139c2958e95cf6c4ab02baba237c1a5475225c512e14ae45fbc0d0e4c0",
     "src/c_api/fatiguelife_probability_bridge.f90": "862d9117784a53efc2285023aff00e82cff1117f1117cb595f8c812fa54dccb9",
     "src/c_api/fisk_probability_bridge.f90": "558a3d923244cff8154b29a9b5058cacd2b2d6c229c4e15e2592d5452baa3398",
+    "src/c_api/fit_batch_bridge.f90": "78eb32854bf67e7d4fb872748b7605f2278d5e9217f34e6995afb86242be59ab",
     "src/c_api/fit_bridge.f90": "6fe19016dd60cc062f49312c69bb3085f67c48c68cc97a1746619680567ea4f4",
     "src/c_api/foldcauchy_probability_bridge.f90": "19093f2abd6d0dcb129ad771a14fc285675e1a0aa836c8482a8b3e38a32f8fbd",
     "src/c_api/foldnorm_probability_bridge.f90": "af28298eb14ddfd15781e5eca85bf03577075a362efeb2ab9fae8d421abf2e35",
@@ -4086,6 +4099,7 @@
     "src/c_api/generated/f_generated.f90": "96191bc091582288d69643b4409ac2c2a2e5be6060de6a36154578403a55aa98",
     "src/c_api/generated/fatiguelife_generated.f90": "26f890b4eb3b24e19f438e19eb1cc44e6504fc47389497acda3ecf1c5a726a74",
     "src/c_api/generated/fisk_generated.f90": "ed8fd2327df8992c93f5b91fa9935c66515241ff6a194be400bf42b1032650b1",
+    "src/c_api/generated/fit_batch_generated.f90": "e54e67e08e2478631699298dec8f04858989a027c3557531cecf909068fc6152",
     "src/c_api/generated/fit_generated.f90": "6f599b7a8bc0092b05bc3bfe33861f2dfed5cf860a2d9808ae8c7a422770cf82",
     "src/c_api/generated/foldcauchy_generated.f90": "1faf761b8058854bfe9db4ef24c99d0d672e11ac8641a2f8702dcdc33b66c05d",
     "src/c_api/generated/foldnorm_generated.f90": "518e09ec6d39469f174d7a7317e3d3a1b759d24c66860006514f09f02d39ac4e",
@@ -4961,6 +4975,8 @@
     "src/c_api/generated/fisk_generated.f90",
     "src/fit.f90",
     "src/c_api/fit_bridge.f90",
+    "src/c_api/fit_batch_bridge.f90",
+    "src/c_api/generated/fit_batch_generated.f90",
     "src/c_api/generated/fit_generated.f90",
     "src/c_api/generated/foldcauchy_generated.f90",
     "src/c_api/generated/foldnorm_generated.f90",

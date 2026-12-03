@@ -15,6 +15,7 @@ import generate
 import generate_arrays
 import generate_facades
 import generate_censored_reductions
+import generate_fit_batches
 
 
 def py_name(value):
@@ -26,7 +27,7 @@ def py_name(value):
 
 def artifacts(config_path, root):
     policy = json.loads(config_path.read_text(encoding='utf-8'))
-    if (not isinstance(policy, dict) or set(policy) - {'array_groups', 'reduction_facades', 'censored_reductions'} != {'schema_version', 'output_directory', 'groups'}
+    if (not isinstance(policy, dict) or set(policy) - {'array_groups', 'reduction_facades', 'censored_reductions', 'fit_batches'} != {'schema_version', 'output_directory', 'groups'}
             or type(policy['schema_version']) is not int or policy['schema_version'] != 1):
         raise ValueError('Python policy requires schema_version=1, output_directory and groups')
     if (not isinstance(policy['output_directory'], str)
@@ -142,6 +143,8 @@ def artifacts(config_path, root):
     facade = generate_facades.prepare(policy.get('reduction_facades', {}), metadata, py_name)
     if facade:
         result[output / '_facades.py'] = facade
+    if 'fit_batches' in policy:
+        result[output / '_fit_batches.py'] = generate_fit_batches.prepare(policy['fit_batches'], metadata, py_name)
     if 'censored_reductions' in policy:
         censored = generate_censored_reductions.prepare(policy['censored_reductions'], metadata, py_name)
         if not censored:

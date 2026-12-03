@@ -9,6 +9,8 @@ or native public name is changed. This is SciFort's bounded fitting contract;
 SciPy's choice of optimizer and its unrestricted `fit` conventions are not
 implied by the interface.
 
+Independent column fits are described in [Batched bounded fitting](fit_batch_c_api.md).
+
 ## Families and parameter order
 
 Each bound, starting guess and returned parameter vector uses this order.

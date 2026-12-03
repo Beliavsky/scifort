@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 import numpy as np
 from ._runtime import Distribution, ArrayGroup
+from ._fit_batches import FitBatchMethods, BatchFitResult
 
 
 @dataclass(frozen=True)
@@ -16,10 +17,11 @@ class FitResult:
     success: bool
 
 
-class BoundedFits:
+class BoundedFits(FitBatchMethods):
     """130 native families: 109 continuous (also censored) and 21 discrete."""
     def __init__(self, api):
         self._bridge = api.fit_bridge
+        self._batch_bridge = getattr(api, "fit_batch", None)
 
     @staticmethod
     def _vector(values, name):

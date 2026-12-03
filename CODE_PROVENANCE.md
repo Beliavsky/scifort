@@ -1,3 +1,14 @@
+## 2026-12-03 - Batched bounded fit interfaces
+
+The column adapters, generator protocol, Python packing layer, shape documentation
+and tests are original MIT SciFort interface work. They call the existing bounded
+vector fit adapters without changing likelihood formulas, optimizer rules or
+existing public signatures. No third-party implementation or numerical coefficients
+were imported. Existing numerical provenance remains applicable. Tests compare
+native vector results, analytic normal optima, installed SciPy public discrete
+PMF values, and the existing independent Bernoulli-convolution reference for
+Poisson-binomial likelihoods.
+
 ## 2026-11-28 - Positive-shape censored interface batch
 
 The 52 new adapters, reviewed policies, Python methods, shape comments and tests

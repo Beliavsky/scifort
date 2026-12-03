@@ -44,6 +44,7 @@
 #include "scifort_generated_fatiguelife.h"
 #include "scifort_generated_fisk.h"
 #include "scifort_generated_fit.h"
+#include "scifort_generated_fit_batch.h"
 #include "scifort_generated_foldcauchy.h"
 #include "scifort_generated_foldnorm.h"
 #include "scifort_generated_gamma.h"

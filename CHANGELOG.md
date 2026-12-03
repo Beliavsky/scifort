@@ -1,3 +1,13 @@
+## 2026-12-03 - Batched bounded fits across all distribution families
+
+- Add 260 native/C batch adapters and 239 shaped Python methods for 130 ordinary
+  and 109 censored fitting families, including discrete integer dispatch.
+- Preserve vector kernels and per-slice optimizer/adapter diagnostics; continue
+  after individual failures, with shared bounds and optional per-slice guesses.
+- Generate reviewed protocol validation, explicit-shape wrappers and shape tables.
+- Add all-family vector comparisons, independent discrete references, normal
+  optima, ranks/layouts, failure continuation and native/C11/C++17 checks.
+
 ## 2026-12-03 - Axis-aware censored likelihood interfaces
 
 - Add 218 native/C/Python reductions for all 109 continuous censored families,

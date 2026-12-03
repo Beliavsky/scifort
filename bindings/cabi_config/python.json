@@ -1,5 +1,1226 @@
 {
   "schema_version": 1,
+  "fit_batches": {
+    "group": "fit_batch",
+    "methods": {
+      "normal_batch": {
+        "method": "normal",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "normal_censored_batch": {
+        "method": "normal_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "exponential_batch": {
+        "method": "exponential",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "exponential_censored_batch": {
+        "method": "exponential_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "logistic_batch": {
+        "method": "logistic",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "logistic_censored_batch": {
+        "method": "logistic_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "laplace_batch": {
+        "method": "laplace",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "laplace_censored_batch": {
+        "method": "laplace_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "cauchy_batch": {
+        "method": "cauchy",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "cauchy_censored_batch": {
+        "method": "cauchy_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "rayleigh_batch": {
+        "method": "rayleigh",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "rayleigh_censored_batch": {
+        "method": "rayleigh_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "halfnorm_batch": {
+        "method": "halfnorm",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "halfnorm_censored_batch": {
+        "method": "halfnorm_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "halfcauchy_batch": {
+        "method": "halfcauchy",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "halfcauchy_censored_batch": {
+        "method": "halfcauchy_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "halflogistic_batch": {
+        "method": "halflogistic",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "halflogistic_censored_batch": {
+        "method": "halflogistic_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "gumbel_r_batch": {
+        "method": "gumbel_r",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "gumbel_r_censored_batch": {
+        "method": "gumbel_r_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "gumbel_l_batch": {
+        "method": "gumbel_l",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "gumbel_l_censored_batch": {
+        "method": "gumbel_l_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "uniform_batch": {
+        "method": "uniform",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "uniform_censored_batch": {
+        "method": "uniform_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "weibull_batch": {
+        "method": "weibull",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "weibull_censored_batch": {
+        "method": "weibull_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "lognormal_batch": {
+        "method": "lognormal",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "lognormal_censored_batch": {
+        "method": "lognormal_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "gamma_batch": {
+        "method": "gamma",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "gamma_censored_batch": {
+        "method": "gamma_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "beta_batch": {
+        "method": "beta",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "beta_censored_batch": {
+        "method": "beta_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "invgamma_batch": {
+        "method": "invgamma",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "invgamma_censored_batch": {
+        "method": "invgamma_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "betaprime_batch": {
+        "method": "betaprime",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "betaprime_censored_batch": {
+        "method": "betaprime_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "burr_batch": {
+        "method": "burr",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "burr_censored_batch": {
+        "method": "burr_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "burr12_batch": {
+        "method": "burr12",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "burr12_censored_batch": {
+        "method": "burr12_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "chi2_batch": {
+        "method": "chi2",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "chi2_censored_batch": {
+        "method": "chi2_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "t_batch": {
+        "method": "t",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "t_censored_batch": {
+        "method": "t_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "pareto_batch": {
+        "method": "pareto",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "pareto_censored_batch": {
+        "method": "pareto_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "f_batch": {
+        "method": "f",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "f_censored_batch": {
+        "method": "f_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "powerlaw_batch": {
+        "method": "powerlaw",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "powerlaw_censored_batch": {
+        "method": "powerlaw_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "triang_batch": {
+        "method": "triang",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "triang_censored_batch": {
+        "method": "triang_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "genpareto_batch": {
+        "method": "genpareto",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "genpareto_censored_batch": {
+        "method": "genpareto_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "arcsine_batch": {
+        "method": "arcsine",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "arcsine_censored_batch": {
+        "method": "arcsine_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "lomax_batch": {
+        "method": "lomax",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "lomax_censored_batch": {
+        "method": "lomax_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "chi_batch": {
+        "method": "chi",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "chi_censored_batch": {
+        "method": "chi_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "maxwell_batch": {
+        "method": "maxwell",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "maxwell_censored_batch": {
+        "method": "maxwell_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "cosine_batch": {
+        "method": "cosine",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "cosine_censored_batch": {
+        "method": "cosine_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "semicircular_batch": {
+        "method": "semicircular",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "semicircular_censored_batch": {
+        "method": "semicircular_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "anglit_batch": {
+        "method": "anglit",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "anglit_censored_batch": {
+        "method": "anglit_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "moyal_batch": {
+        "method": "moyal",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "moyal_censored_batch": {
+        "method": "moyal_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "hypsecant_batch": {
+        "method": "hypsecant",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "hypsecant_censored_batch": {
+        "method": "hypsecant_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "invgauss_batch": {
+        "method": "invgauss",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "invgauss_censored_batch": {
+        "method": "invgauss_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "levy_batch": {
+        "method": "levy",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "levy_censored_batch": {
+        "method": "levy_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "loglaplace_batch": {
+        "method": "loglaplace",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "loglaplace_censored_batch": {
+        "method": "loglaplace_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "bradford_batch": {
+        "method": "bradford",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "bradford_censored_batch": {
+        "method": "bradford_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "truncexpon_batch": {
+        "method": "truncexpon",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "truncexpon_censored_batch": {
+        "method": "truncexpon_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "fisk_batch": {
+        "method": "fisk",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "fisk_censored_batch": {
+        "method": "fisk_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "dweibull_batch": {
+        "method": "dweibull",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "dweibull_censored_batch": {
+        "method": "dweibull_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "alpha_batch": {
+        "method": "alpha",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "alpha_censored_batch": {
+        "method": "alpha_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "fatiguelife_batch": {
+        "method": "fatiguelife",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "fatiguelife_censored_batch": {
+        "method": "fatiguelife_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "genlogistic_batch": {
+        "method": "genlogistic",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "genlogistic_censored_batch": {
+        "method": "genlogistic_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "gennorm_batch": {
+        "method": "gennorm",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "gennorm_censored_batch": {
+        "method": "gennorm_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "nakagami_batch": {
+        "method": "nakagami",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "nakagami_censored_batch": {
+        "method": "nakagami_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "powernorm_batch": {
+        "method": "powernorm",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "powernorm_censored_batch": {
+        "method": "powernorm_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "loggamma_batch": {
+        "method": "loggamma",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "loggamma_censored_batch": {
+        "method": "loggamma_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "wald_batch": {
+        "method": "wald",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "wald_censored_batch": {
+        "method": "wald_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "gompertz_batch": {
+        "method": "gompertz",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "gompertz_censored_batch": {
+        "method": "gompertz_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "invweibull_batch": {
+        "method": "invweibull",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "invweibull_censored_batch": {
+        "method": "invweibull_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "genhalflogistic_batch": {
+        "method": "genhalflogistic",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "genhalflogistic_censored_batch": {
+        "method": "genhalflogistic_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "exponpow_batch": {
+        "method": "exponpow",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "exponpow_censored_batch": {
+        "method": "exponpow_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "exponweib_batch": {
+        "method": "exponweib",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "exponweib_censored_batch": {
+        "method": "exponweib_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "powerlognorm_batch": {
+        "method": "powerlognorm",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "powerlognorm_censored_batch": {
+        "method": "powerlognorm_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "levy_l_batch": {
+        "method": "levy_l",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "levy_l_censored_batch": {
+        "method": "levy_l_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "weibull_max_batch": {
+        "method": "weibull_max",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "weibull_max_censored_batch": {
+        "method": "weibull_max_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "rdist_batch": {
+        "method": "rdist",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "rdist_censored_batch": {
+        "method": "rdist_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "skewcauchy_batch": {
+        "method": "skewcauchy",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "skewcauchy_censored_batch": {
+        "method": "skewcauchy_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "dgamma_batch": {
+        "method": "dgamma",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "dgamma_censored_batch": {
+        "method": "dgamma_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "laplace_asymmetric_batch": {
+        "method": "laplace_asymmetric",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "laplace_asymmetric_censored_batch": {
+        "method": "laplace_asymmetric_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "truncnorm_batch": {
+        "method": "truncnorm",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "truncnorm_censored_batch": {
+        "method": "truncnorm_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "loguniform_batch": {
+        "method": "loguniform",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "loguniform_censored_batch": {
+        "method": "loguniform_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "foldnorm_batch": {
+        "method": "foldnorm",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "foldnorm_censored_batch": {
+        "method": "foldnorm_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "foldcauchy_batch": {
+        "method": "foldcauchy",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "foldcauchy_censored_batch": {
+        "method": "foldcauchy_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "recipinvgauss_batch": {
+        "method": "recipinvgauss",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "recipinvgauss_censored_batch": {
+        "method": "recipinvgauss_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "truncpareto_batch": {
+        "method": "truncpareto",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "truncpareto_censored_batch": {
+        "method": "truncpareto_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "exponnorm_batch": {
+        "method": "exponnorm",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "exponnorm_censored_batch": {
+        "method": "exponnorm_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "johnsonsb_batch": {
+        "method": "johnsonsb",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "johnsonsb_censored_batch": {
+        "method": "johnsonsb_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "johnsonsu_batch": {
+        "method": "johnsonsu",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "johnsonsu_censored_batch": {
+        "method": "johnsonsu_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "trapezoid_batch": {
+        "method": "trapezoid",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "trapezoid_censored_batch": {
+        "method": "trapezoid_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "mielke_batch": {
+        "method": "mielke",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "mielke_censored_batch": {
+        "method": "mielke_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "gibrat_batch": {
+        "method": "gibrat",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "gibrat_censored_batch": {
+        "method": "gibrat_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "wrapcauchy_batch": {
+        "method": "wrapcauchy",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "wrapcauchy_censored_batch": {
+        "method": "wrapcauchy_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "genextreme_batch": {
+        "method": "genextreme",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "genextreme_censored_batch": {
+        "method": "genextreme_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "kappa3_batch": {
+        "method": "kappa3",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "kappa3_censored_batch": {
+        "method": "kappa3_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "kappa4_batch": {
+        "method": "kappa4",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "kappa4_censored_batch": {
+        "method": "kappa4_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "truncweibull_min_batch": {
+        "method": "truncweibull_min",
+        "parameter_count": 5,
+        "censored": false
+      },
+      "truncweibull_min_censored_batch": {
+        "method": "truncweibull_min_censored",
+        "parameter_count": 5,
+        "censored": true
+      },
+      "gengamma_batch": {
+        "method": "gengamma",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "gengamma_censored_batch": {
+        "method": "gengamma_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "halfgennorm_batch": {
+        "method": "halfgennorm",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "halfgennorm_censored_batch": {
+        "method": "halfgennorm_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "argus_batch": {
+        "method": "argus",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "argus_censored_batch": {
+        "method": "argus_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "erlang_batch": {
+        "method": "erlang",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "erlang_censored_batch": {
+        "method": "erlang_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "crystalball_batch": {
+        "method": "crystalball",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "crystalball_censored_batch": {
+        "method": "crystalball_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "jf_skew_t_batch": {
+        "method": "jf_skew_t",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "jf_skew_t_censored_batch": {
+        "method": "jf_skew_t_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "pearson3_batch": {
+        "method": "pearson3",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "pearson3_censored_batch": {
+        "method": "pearson3_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "rel_breitwigner_batch": {
+        "method": "rel_breitwigner",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "rel_breitwigner_censored_batch": {
+        "method": "rel_breitwigner_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "genexpon_batch": {
+        "method": "genexpon",
+        "parameter_count": 5,
+        "censored": false
+      },
+      "genexpon_censored_batch": {
+        "method": "genexpon_censored",
+        "parameter_count": 5,
+        "censored": true
+      },
+      "skewnorm_batch": {
+        "method": "skewnorm",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "skewnorm_censored_batch": {
+        "method": "skewnorm_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "tukeylambda_batch": {
+        "method": "tukeylambda",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "tukeylambda_censored_batch": {
+        "method": "tukeylambda_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "rice_batch": {
+        "method": "rice",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "rice_censored_batch": {
+        "method": "rice_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "dpareto_lognorm_batch": {
+        "method": "dpareto_lognorm",
+        "parameter_count": 6,
+        "censored": false
+      },
+      "dpareto_lognorm_censored_batch": {
+        "method": "dpareto_lognorm_censored",
+        "parameter_count": 6,
+        "censored": true
+      },
+      "vonmises_batch": {
+        "method": "vonmises",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "vonmises_censored_batch": {
+        "method": "vonmises_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "vonmises_line_batch": {
+        "method": "vonmises_line",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "vonmises_line_censored_batch": {
+        "method": "vonmises_line_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "kstwobign_batch": {
+        "method": "kstwobign",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "kstwobign_censored_batch": {
+        "method": "kstwobign_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "irwinhall_batch": {
+        "method": "irwinhall",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "irwinhall_censored_batch": {
+        "method": "irwinhall_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "ksone_batch": {
+        "method": "ksone",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "ksone_censored_batch": {
+        "method": "ksone_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "kstwo_batch": {
+        "method": "kstwo",
+        "parameter_count": 3,
+        "censored": false
+      },
+      "kstwo_censored_batch": {
+        "method": "kstwo_censored",
+        "parameter_count": 3,
+        "censored": true
+      },
+      "levy_stable_batch": {
+        "method": "levy_stable",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "levy_stable_censored_batch": {
+        "method": "levy_stable_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "studentized_range_batch": {
+        "method": "studentized_range",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "studentized_range_censored_batch": {
+        "method": "studentized_range_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "ncx2_batch": {
+        "method": "ncx2",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "ncx2_censored_batch": {
+        "method": "ncx2_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "ncf_batch": {
+        "method": "ncf",
+        "parameter_count": 5,
+        "censored": false
+      },
+      "ncf_censored_batch": {
+        "method": "ncf_censored",
+        "parameter_count": 5,
+        "censored": true
+      },
+      "geninvgauss_batch": {
+        "method": "geninvgauss",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "geninvgauss_censored_batch": {
+        "method": "geninvgauss_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "norminvgauss_batch": {
+        "method": "norminvgauss",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "norminvgauss_censored_batch": {
+        "method": "norminvgauss_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "genhyperbolic_batch": {
+        "method": "genhyperbolic",
+        "parameter_count": 5,
+        "censored": false
+      },
+      "genhyperbolic_censored_batch": {
+        "method": "genhyperbolic_censored",
+        "parameter_count": 5,
+        "censored": true
+      },
+      "nct_batch": {
+        "method": "nct",
+        "parameter_count": 4,
+        "censored": false
+      },
+      "nct_censored_batch": {
+        "method": "nct_censored",
+        "parameter_count": 4,
+        "censored": true
+      },
+      "gausshyper_batch": {
+        "method": "gausshyper",
+        "parameter_count": 6,
+        "censored": false
+      },
+      "gausshyper_censored_batch": {
+        "method": "gausshyper_censored",
+        "parameter_count": 6,
+        "censored": true
+      },
+      "landau_batch": {
+        "method": "landau",
+        "parameter_count": 2,
+        "censored": false
+      },
+      "landau_censored_batch": {
+        "method": "landau_censored",
+        "parameter_count": 2,
+        "censored": true
+      },
+      "bernoulli_batch": {
+        "method": "bernoulli",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "bernoulli_int"
+      },
+      "poisson_batch": {
+        "method": "poisson",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "poisson_int"
+      },
+      "geometric_batch": {
+        "method": "geometric",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "geometric_int"
+      },
+      "binomial_batch": {
+        "method": "binomial",
+        "parameter_count": 3,
+        "censored": false,
+        "integer_method": "binomial_int"
+      },
+      "negative_binomial_batch": {
+        "method": "negative_binomial",
+        "parameter_count": 3,
+        "censored": false,
+        "integer_method": "negative_binomial_int"
+      },
+      "randint_batch": {
+        "method": "randint",
+        "parameter_count": 3,
+        "censored": false,
+        "integer_method": "randint_int"
+      },
+      "planck_batch": {
+        "method": "planck",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "planck_int"
+      },
+      "dlaplace_batch": {
+        "method": "dlaplace",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "dlaplace_int"
+      },
+      "logser_batch": {
+        "method": "logser",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "logser_int"
+      },
+      "betabinom_batch": {
+        "method": "betabinom",
+        "parameter_count": 4,
+        "censored": false,
+        "integer_method": "betabinom_int"
+      },
+      "hypergeom_batch": {
+        "method": "hypergeom",
+        "parameter_count": 4,
+        "censored": false,
+        "integer_method": "hypergeom_int"
+      },
+      "nhypergeom_batch": {
+        "method": "nhypergeom",
+        "parameter_count": 4,
+        "censored": false,
+        "integer_method": "nhypergeom_int"
+      },
+      "boltzmann_batch": {
+        "method": "boltzmann",
+        "parameter_count": 3,
+        "censored": false,
+        "integer_method": "boltzmann_int"
+      },
+      "betanbinom_batch": {
+        "method": "betanbinom",
+        "parameter_count": 4,
+        "censored": false,
+        "integer_method": "betanbinom_int"
+      },
+      "yulesimon_batch": {
+        "method": "yulesimon",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "yulesimon_int"
+      },
+      "zipf_batch": {
+        "method": "zipf",
+        "parameter_count": 2,
+        "censored": false,
+        "integer_method": "zipf_int"
+      },
+      "zipfian_batch": {
+        "method": "zipfian",
+        "parameter_count": 3,
+        "censored": false,
+        "integer_method": "zipfian_int"
+      },
+      "skellam_batch": {
+        "method": "skellam",
+        "parameter_count": 3,
+        "censored": false,
+        "integer_method": "skellam_int"
+      },
+      "nchypergeom_fisher_batch": {
+        "method": "nchypergeom_fisher",
+        "parameter_count": 5,
+        "censored": false,
+        "integer_method": "nchypergeom_fisher_int"
+      },
+      "nchypergeom_wallenius_batch": {
+        "method": "nchypergeom_wallenius",
+        "parameter_count": 5,
+        "censored": false,
+        "integer_method": "nchypergeom_wallenius_int"
+      },
+      "poisson_binom_batch": {
+        "method": "poisson_binom",
+        "parameter_count": null,
+        "censored": false,
+        "integer_method": "poisson_binom_int"
+      }
+    }
+  },
   "output_directory": "bindings/python/scifort",
   "groups": {
     "normal": {
@@ -2969,6 +4190,1314 @@
     }
   },
   "array_groups": {
+    "fit_batch": {
+      "manifests": [
+        "bindings/cabi_config/fit_batch.json"
+      ],
+      "prefix": "fit_batch_",
+      "defaults": {
+        "fit_batch_normal": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_normal_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponential": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponential_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_logistic": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_logistic_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_laplace": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_laplace_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_cauchy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_cauchy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rayleigh": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rayleigh_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halfnorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halfnorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halfcauchy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halfcauchy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halflogistic": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halflogistic_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gumbel_r": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gumbel_r_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gumbel_l": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gumbel_l_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_uniform": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_uniform_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_weibull": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_weibull_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_lognormal": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_lognormal_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gamma": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gamma_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_beta": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_beta_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_invgamma": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_invgamma_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_betaprime": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_betaprime_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_burr": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_burr_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_burr12": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_burr12_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_chi2": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_chi2_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_t": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_t_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_pareto": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_pareto_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_f": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_f_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_powerlaw": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_powerlaw_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_triang": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_triang_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genpareto": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genpareto_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_arcsine": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_arcsine_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_lomax": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_lomax_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_chi": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_chi_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_maxwell": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_maxwell_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_cosine": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_cosine_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_semicircular": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_semicircular_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_anglit": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_anglit_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_moyal": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_moyal_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_hypsecant": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_hypsecant_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_invgauss": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_invgauss_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_levy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_levy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_loglaplace": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_loglaplace_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_bradford": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_bradford_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncexpon": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncexpon_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_fisk": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_fisk_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dweibull": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dweibull_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_alpha": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_alpha_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_fatiguelife": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_fatiguelife_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genlogistic": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genlogistic_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gennorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gennorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nakagami": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nakagami_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_powernorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_powernorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_loggamma": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_loggamma_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_wald": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_wald_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gompertz": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gompertz_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_invweibull": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_invweibull_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genhalflogistic": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genhalflogistic_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponpow": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponpow_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponweib": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponweib_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_powerlognorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_powerlognorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_levy_l": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_levy_l_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_weibull_max": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_weibull_max_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rdist": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rdist_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_skewcauchy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_skewcauchy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dgamma": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dgamma_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_laplace_asymmetric": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_laplace_asymmetric_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncnorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncnorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_loguniform": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_loguniform_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_foldnorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_foldnorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_foldcauchy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_foldcauchy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_recipinvgauss": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_recipinvgauss_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncpareto": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncpareto_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponnorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_exponnorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_johnsonsb": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_johnsonsb_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_johnsonsu": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_johnsonsu_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_trapezoid": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_trapezoid_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_mielke": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_mielke_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gibrat": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gibrat_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_wrapcauchy": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_wrapcauchy_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genextreme": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genextreme_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kappa3": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kappa3_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kappa4": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kappa4_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncweibull_min": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_truncweibull_min_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gengamma": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gengamma_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halfgennorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_halfgennorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_argus": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_argus_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_erlang": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_erlang_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_crystalball": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_crystalball_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_jf_skew_t": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_jf_skew_t_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_pearson3": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_pearson3_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rel_breitwigner": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rel_breitwigner_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genexpon": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genexpon_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_skewnorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_skewnorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_tukeylambda": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_tukeylambda_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rice": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_rice_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dpareto_lognorm": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dpareto_lognorm_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_vonmises": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_vonmises_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_vonmises_line": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_vonmises_line_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kstwobign": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kstwobign_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_irwinhall": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_irwinhall_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_ksone": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_ksone_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kstwo": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_kstwo_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_levy_stable": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_levy_stable_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_studentized_range": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_studentized_range_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_ncx2": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_ncx2_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_ncf": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_ncf_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_geninvgauss": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_geninvgauss_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_norminvgauss": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_norminvgauss_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genhyperbolic": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_genhyperbolic_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nct": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nct_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gausshyper": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_gausshyper_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_landau": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_landau_censored": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_bernoulli": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_bernoulli_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_poisson": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_poisson_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_geometric": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_geometric_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_binomial": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_binomial_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_negative_binomial": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_negative_binomial_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_randint": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_randint_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_planck": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_planck_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dlaplace": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_dlaplace_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_logser": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_logser_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_betabinom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_betabinom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_hypergeom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_hypergeom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nhypergeom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nhypergeom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_boltzmann": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_boltzmann_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_betanbinom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_betanbinom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_yulesimon": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_yulesimon_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_zipf": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_zipf_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_zipfian": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_zipfian_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_skellam": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_skellam_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nchypergeom_fisher": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nchypergeom_fisher_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nchypergeom_wallenius": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_nchypergeom_wallenius_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_poisson_binom": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        },
+        "fit_batch_poisson_binom_int": {
+          "has_guess": 0,
+          "max_iter": 1000,
+          "tolerance": 1.4901161193847656e-08
+        }
+      }
+    },
     "censored_nd": {
       "manifests": [
         "bindings/cabi_config/censored_nd.json"

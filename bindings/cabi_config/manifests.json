@@ -164,5 +164,6 @@
   "power_transform_nd.json",
   "continuous_likelihood_nd.json",
   "discrete_likelihood_nd.json",
-  "censored_nd.json"
+  "censored_nd.json",
+  "fit_batch.json"
 ]

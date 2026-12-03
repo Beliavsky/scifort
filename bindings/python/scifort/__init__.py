@@ -2,7 +2,7 @@
 """SciFort distributions and matrix procedures through its binary64 C interface."""
 from ._generated import API
 from .censored import CensoredLikelihoods
-from .fitting import BoundedFits, FitResult
+from .fitting import BoundedFits, FitResult, BatchFitResult
 from .likelihood import Likelihoods
 from .discrete import configure_discrete
 from .exponnorm import Exponnorm
@@ -44,6 +44,6 @@ class Scifort(API):
         return GaussianKDE(self, dataset, bw_method=bw_method, weights=weights)
 
 
-__all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'Likelihoods',
+__all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
            'Sampling', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']
