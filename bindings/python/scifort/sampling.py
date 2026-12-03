@@ -2,15 +2,20 @@
 """Native univariate sampling through explicit caller-owned RNG streams."""
 
 
-class Sampling:
+from ._sampling_nd import SamplingNDMethods
+
+
+class Sampling(SamplingNDMethods):
     """Batch sampling for 109 continuous and 21 discrete families.
 
-    Every method takes a library-owned state and a nonnegative sample count.
-    Returns a float64 vector, including for discrete families. Numerical NaNs
+    Vector methods take a library-owned state and a nonnegative sample count.
+    The corresponding *_nd methods accept tuple sizes and broadcast parameters.
+    Both return float64 samples, including for discrete families. Numerical NaNs
     follow the native sampler; call-level extent/state errors raise ValueError.
     """
     def __init__(self, api):
         self._bridge = api.sampling_bridge
+        self._nd_bridge = getattr(api, "sampling_nd", None)
 
     def _draw(self, family, state, size, parameters, out):
         result = getattr(self._bridge, family)(

@@ -165,5 +165,6 @@
   "continuous_likelihood_nd.json",
   "discrete_likelihood_nd.json",
   "censored_nd.json",
-  "fit_batch.json"
+  "fit_batch.json",
+  "sampling_nd.json"
 ]

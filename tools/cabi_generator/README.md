@@ -1461,3 +1461,23 @@ matrices. A consumer inherits `FitBatchMethods` and supplies `_batch_bridge`.
 SciFort configures 239 public methods over 260 raw adapters. See the
 [full storage, shape and diagnostic contract](../../docs/fit_batch_c_api.md) and
 [generated native shape table](../../docs/fit_batch_bridge_shapes.md).
+
+
+## Shaped sampling facade protocol
+
+The opt-in `sampling_facades` policy emits `_sampling_nd.py`. Each reviewed
+method names a raw array adapter, a complete public-to-native `parameters` map,
+finite public `defaults`, and a `probabilities` role (null for ordinary scalar
+parameters). Public aliases may retain conventional uppercase letters.
+
+The generator verifies exact parameter ranks/intents/categories, common
+`n_samples` vector shapes, `n_samples=size(loc)`, a single explicit state codec,
+status and output roles, and zero minimum lengths. An optional probability
+matrix has shape `(n_prob,n_samples)` with `n_prob=size(p,1)`. Other conversion
+or reduction policies are rejected. Defaults apply at the shaped Python layer;
+the raw parameter arrays are always explicit. A consumer inherits
+`SamplingNDMethods` and supplies `_nd_bridge`. Broadcasting and output shape
+conventions belong to that Python layer; the C boundary remains contiguous
+parameter arrays and caller-owned state. See the
+[full contract](../../docs/sampling_nd_c_api.md) and
+[generated shapes](../../docs/sampling_nd_bridge_shapes.md).

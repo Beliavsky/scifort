@@ -27,6 +27,7 @@
     "random_correlation",
     "random_table",
     "sampling_bridge",
+    "sampling_nd",
     "special_ortho_group",
     "survival",
     "uniform_direction",
@@ -1327,6 +1328,12 @@
       "src/kinds.f90",
       "src/random.f90"
     ],
+    "src/c_api/generated/sampling_nd_generated.f90": [
+      "src/c_api/rng_bridge.f90",
+      "src/c_api/sampling_nd_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
     "src/c_api/generated/semicircular_generated.f90": [
       "src/c_api/semicircular_probability_bridge.f90",
       "src/kinds.f90"
@@ -1746,6 +1753,11 @@
       "src/kinds.f90",
       "src/random.f90",
       "src/random_variates.f90"
+    ],
+    "src/c_api/sampling_nd_bridge.f90": [
+      "src/c_api/sampling_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
     ],
     "src/c_api/semicircular_probability_bridge.f90": [
       "src/kinds.f90",
@@ -3561,6 +3573,7 @@
     "scifort_c_api_generated_rel_breitwigner": "src/c_api/generated/rel_breitwigner_generated.f90",
     "scifort_c_api_generated_rice": "src/c_api/generated/rice_generated.f90",
     "scifort_c_api_generated_sampling": "src/c_api/generated/sampling_generated.f90",
+    "scifort_c_api_generated_sampling_nd": "src/c_api/generated/sampling_nd_generated.f90",
     "scifort_c_api_generated_semicircular": "src/c_api/generated/semicircular_generated.f90",
     "scifort_c_api_generated_skellam": "src/c_api/generated/skellam_generated.f90",
     "scifort_c_api_generated_skewcauchy": "src/c_api/generated/skewcauchy_generated.f90",
@@ -3830,6 +3843,7 @@
     "scifort_rice_probability_bridge": "src/c_api/rice_probability_bridge.f90",
     "scifort_rng_c_bridge": "src/c_api/rng_bridge.f90",
     "scifort_sampling_bridge": "src/c_api/sampling_bridge.f90",
+    "scifort_sampling_nd_bridge": "src/c_api/sampling_nd_bridge.f90",
     "scifort_semicircular": "src/stats/semicircular.f90",
     "scifort_semicircular_probability_bridge": "src/c_api/semicircular_probability_bridge.f90",
     "scifort_skellam": "src/stats/skellam.f90",
@@ -4197,6 +4211,7 @@
     "src/c_api/generated/rel_breitwigner_generated.f90": "fd0dff49e74d1d8bad8423995d1f26e9202620b99e71af6c4073ac82d685530e",
     "src/c_api/generated/rice_generated.f90": "40aa5c6159d17fb35b397b90329eb968f8d8aa4fb0992e2156b6a59c443c9a8e",
     "src/c_api/generated/sampling_generated.f90": "91236bc734ce318d95382f987453a8fd2d1188377b2f5c31b926ab5e5e1cc604",
+    "src/c_api/generated/sampling_nd_generated.f90": "06dccbdc5e655f0d3da882e00416ef2b2308cb932961c508aba45c13444fc97c",
     "src/c_api/generated/semicircular_generated.f90": "0d6761fc85cbc6e789cda6af0ec154a742044214f33a025774ba3aca2b96ad19",
     "src/c_api/generated/skellam_generated.f90": "3d8c58c80b502ab9ed1baebf52c5b4a0b1db0f5a3396d4d9b661f8b3c4c975b8",
     "src/c_api/generated/skewcauchy_generated.f90": "ee264af5336e54fef4da943391172451ca242ea88206bdd3f582866fd0cfd80a",
@@ -4299,6 +4314,7 @@
     "src/c_api/rice_probability_bridge.f90": "6b639e1d931869532efac3729520bb77e46cd0ed19c14d44b0b1f97d8f1163a9",
     "src/c_api/rng_bridge.f90": "964d64258685671cb15562c4bd10b48b7cb21d04f3936f1dd10f14753d799565",
     "src/c_api/sampling_bridge.f90": "f6aae65be51a6188f29fb66efb770c2e966a6d43247e9226d1005eed5c0447ec",
+    "src/c_api/sampling_nd_bridge.f90": "59f42bd5c4870c0c8eef85646468f4640fd3bd5f8a4cc14dc3e2a3d81ea7472c",
     "src/c_api/semicircular_probability_bridge.f90": "18f1a8f202a7ebe3fc5ef2b45dccfebc6fab33db3a60fc89002127af3e59e317",
     "src/c_api/skellam_probability_bridge.f90": "05fcf2c642143f7e4ee7161359191c05e34323922d5398be9b6c533e567f9061",
     "src/c_api/skewcauchy_probability_bridge.f90": "009a9f2eaa15b603890a05ed43e379d1c87c3be296e741d38ca9ffe600c14810",
@@ -5103,6 +5119,8 @@
     "src/random_variates.f90",
     "src/c_api/sampling_bridge.f90",
     "src/c_api/generated/sampling_generated.f90",
+    "src/c_api/sampling_nd_bridge.f90",
+    "src/c_api/generated/sampling_nd_generated.f90",
     "src/c_api/generated/semicircular_generated.f90",
     "src/c_api/generated/skellam_generated.f90",
     "src/c_api/generated/skewcauchy_generated.f90",

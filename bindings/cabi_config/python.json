@@ -1,4 +1,1690 @@
 {
+  "sampling_facades": {
+    "group": "sampling_nd",
+    "methods": {
+      "normal_nd": {
+        "method": "normal_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "uniform_nd": {
+        "method": "uniform_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "exponential_nd": {
+        "method": "exponential_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "laplace_nd": {
+        "method": "laplace_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "logistic_nd": {
+        "method": "logistic_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "cauchy_nd": {
+        "method": "cauchy_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "rayleigh_nd": {
+        "method": "rayleigh_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gamma_nd": {
+        "method": "gamma_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "chi2_nd": {
+        "method": "chi2_nd",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "t_nd": {
+        "method": "t_nd",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "lognormal_nd": {
+        "method": "lognormal_nd",
+        "parameters": {
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "weibull_nd": {
+        "method": "weibull_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "pareto_nd": {
+        "method": "pareto_nd",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "beta_nd": {
+        "method": "beta_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "f_nd": {
+        "method": "f_nd",
+        "parameters": {
+          "dfn": "dfn",
+          "dfd": "dfd",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gumbel_r_nd": {
+        "method": "gumbel_r_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gumbel_l_nd": {
+        "method": "gumbel_l_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "powerlaw_nd": {
+        "method": "powerlaw_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "triang_nd": {
+        "method": "triang_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "genpareto_nd": {
+        "method": "genpareto_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "arcsine_nd": {
+        "method": "arcsine_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "halfnorm_nd": {
+        "method": "halfnorm_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "halfcauchy_nd": {
+        "method": "halfcauchy_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "lomax_nd": {
+        "method": "lomax_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "chi_nd": {
+        "method": "chi_nd",
+        "parameters": {
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "maxwell_nd": {
+        "method": "maxwell_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "cosine_nd": {
+        "method": "cosine_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "semicircular_nd": {
+        "method": "semicircular_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "anglit_nd": {
+        "method": "anglit_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "moyal_nd": {
+        "method": "moyal_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "bernoulli_nd": {
+        "method": "bernoulli_nd",
+        "parameters": {
+          "p": "p",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "poisson_nd": {
+        "method": "poisson_nd",
+        "parameters": {
+          "mu": "mu",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "geometric_nd": {
+        "method": "geometric_nd",
+        "parameters": {
+          "p": "p",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "binomial_nd": {
+        "method": "binomial_nd",
+        "parameters": {
+          "n": "n",
+          "p": "p",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "negative_binomial_nd": {
+        "method": "negative_binomial_nd",
+        "parameters": {
+          "n": "n",
+          "p": "p",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "hypsecant_nd": {
+        "method": "hypsecant_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "halflogistic_nd": {
+        "method": "halflogistic_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "invgamma_nd": {
+        "method": "invgamma_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "invgauss_nd": {
+        "method": "invgauss_nd",
+        "parameters": {
+          "mu": "mu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "levy_nd": {
+        "method": "levy_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "loglaplace_nd": {
+        "method": "loglaplace_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "bradford_nd": {
+        "method": "bradford_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "truncexpon_nd": {
+        "method": "truncexpon_nd",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "fisk_nd": {
+        "method": "fisk_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "dweibull_nd": {
+        "method": "dweibull_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "alpha_nd": {
+        "method": "alpha_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "fatiguelife_nd": {
+        "method": "fatiguelife_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "genlogistic_nd": {
+        "method": "genlogistic_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gennorm_nd": {
+        "method": "gennorm_nd",
+        "parameters": {
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "nakagami_nd": {
+        "method": "nakagami_nd",
+        "parameters": {
+          "nu": "nu",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "powernorm_nd": {
+        "method": "powernorm_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "loggamma_nd": {
+        "method": "loggamma_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "wald_nd": {
+        "method": "wald_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gompertz_nd": {
+        "method": "gompertz_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "invweibull_nd": {
+        "method": "invweibull_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "betaprime_nd": {
+        "method": "betaprime_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "burr12_nd": {
+        "method": "burr12_nd",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "genhalflogistic_nd": {
+        "method": "genhalflogistic_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "exponpow_nd": {
+        "method": "exponpow_nd",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "exponweib_nd": {
+        "method": "exponweib_nd",
+        "parameters": {
+          "a": "a",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "powerlognorm_nd": {
+        "method": "powerlognorm_nd",
+        "parameters": {
+          "c": "c",
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "levy_l_nd": {
+        "method": "levy_l_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "weibull_max_nd": {
+        "method": "weibull_max_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "rdist_nd": {
+        "method": "rdist_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "skewcauchy_nd": {
+        "method": "skewcauchy_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "dgamma_nd": {
+        "method": "dgamma_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "laplace_asymmetric_nd": {
+        "method": "laplace_asymmetric_nd",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "truncnorm_nd": {
+        "method": "truncnorm_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "loguniform_nd": {
+        "method": "loguniform_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "foldnorm_nd": {
+        "method": "foldnorm_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "foldcauchy_nd": {
+        "method": "foldcauchy_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "recipinvgauss_nd": {
+        "method": "recipinvgauss_nd",
+        "parameters": {
+          "mu": "mu_shape",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "truncpareto_nd": {
+        "method": "truncpareto_nd",
+        "parameters": {
+          "b": "b",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "exponnorm_nd": {
+        "method": "exponnorm_nd",
+        "parameters": {
+          "K": "k",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "johnsonsb_nd": {
+        "method": "johnsonsb_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "johnsonsu_nd": {
+        "method": "johnsonsu_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "trapezoid_nd": {
+        "method": "trapezoid_nd",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "burr_nd": {
+        "method": "burr_nd",
+        "parameters": {
+          "c": "c",
+          "d": "d",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "mielke_nd": {
+        "method": "mielke_nd",
+        "parameters": {
+          "k": "k",
+          "s": "s",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gibrat_nd": {
+        "method": "gibrat_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "wrapcauchy_nd": {
+        "method": "wrapcauchy_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "genextreme_nd": {
+        "method": "genextreme_nd",
+        "parameters": {
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "kappa3_nd": {
+        "method": "kappa3_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "kappa4_nd": {
+        "method": "kappa4_nd",
+        "parameters": {
+          "h": "h",
+          "k": "k",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "truncweibull_min_nd": {
+        "method": "truncweibull_min_nd",
+        "parameters": {
+          "c": "c",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gengamma_nd": {
+        "method": "gengamma_nd",
+        "parameters": {
+          "a": "a",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "halfgennorm_nd": {
+        "method": "halfgennorm_nd",
+        "parameters": {
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "argus_nd": {
+        "method": "argus_nd",
+        "parameters": {
+          "chi": "chi",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "erlang_nd": {
+        "method": "erlang_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "crystalball_nd": {
+        "method": "crystalball_nd",
+        "parameters": {
+          "beta": "beta",
+          "m": "m",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "jf_skew_t_nd": {
+        "method": "jf_skew_t_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "pearson3_nd": {
+        "method": "pearson3_nd",
+        "parameters": {
+          "skew": "skew",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "rel_breitwigner_nd": {
+        "method": "rel_breitwigner_nd",
+        "parameters": {
+          "rho": "rho",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "genexpon_nd": {
+        "method": "genexpon_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "c": "c",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "skewnorm_nd": {
+        "method": "skewnorm_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "tukeylambda_nd": {
+        "method": "tukeylambda_nd",
+        "parameters": {
+          "lam": "lam",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "rice_nd": {
+        "method": "rice_nd",
+        "parameters": {
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "dpareto_lognorm_nd": {
+        "method": "dpareto_lognorm_nd",
+        "parameters": {
+          "u": "u",
+          "s": "s",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "vonmises_nd": {
+        "method": "vonmises_nd",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "vonmises_line_nd": {
+        "method": "vonmises_line_nd",
+        "parameters": {
+          "kappa": "kappa",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "kstwobign_nd": {
+        "method": "kstwobign_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "irwinhall_nd": {
+        "method": "irwinhall_nd",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "ksone_nd": {
+        "method": "ksone_nd",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "kstwo_nd": {
+        "method": "kstwo_nd",
+        "parameters": {
+          "n": "n",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "ncx2_nd": {
+        "method": "ncx2_nd",
+        "parameters": {
+          "df": "df",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "ncf_nd": {
+        "method": "ncf_nd",
+        "parameters": {
+          "dfn": "dfn",
+          "dfd": "dfd",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "randint_nd": {
+        "method": "randint_nd",
+        "parameters": {
+          "low": "low",
+          "high": "high",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "planck_nd": {
+        "method": "planck_nd",
+        "parameters": {
+          "lambda_": "lambda_",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "dlaplace_nd": {
+        "method": "dlaplace_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "logser_nd": {
+        "method": "logser_nd",
+        "parameters": {
+          "p": "p",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "betabinom_nd": {
+        "method": "betabinom_nd",
+        "parameters": {
+          "n": "n",
+          "a": "a",
+          "b": "b",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "hypergeom_nd": {
+        "method": "hypergeom_nd",
+        "parameters": {
+          "M": "m",
+          "n": "n",
+          "N": "draws",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "nhypergeom_nd": {
+        "method": "nhypergeom_nd",
+        "parameters": {
+          "M": "m",
+          "n": "n",
+          "r": "r",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "boltzmann_nd": {
+        "method": "boltzmann_nd",
+        "parameters": {
+          "lambda_": "lambda_",
+          "N": "n",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "betanbinom_nd": {
+        "method": "betanbinom_nd",
+        "parameters": {
+          "n": "n",
+          "a": "a",
+          "b": "b",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "yulesimon_nd": {
+        "method": "yulesimon_nd",
+        "parameters": {
+          "alpha": "alpha",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "zipf_nd": {
+        "method": "zipf_nd",
+        "parameters": {
+          "a": "a",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "zipfian_nd": {
+        "method": "zipfian_nd",
+        "parameters": {
+          "a": "a",
+          "n": "n",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "geninvgauss_nd": {
+        "method": "geninvgauss_nd",
+        "parameters": {
+          "p": "p",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "norminvgauss_nd": {
+        "method": "norminvgauss_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "skellam_nd": {
+        "method": "skellam_nd",
+        "parameters": {
+          "mu1": "mu1",
+          "mu2": "mu2",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "genhyperbolic_nd": {
+        "method": "genhyperbolic_nd",
+        "parameters": {
+          "p": "p",
+          "a": "a",
+          "b": "b",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "nchypergeom_fisher_nd": {
+        "method": "nchypergeom_fisher_nd",
+        "parameters": {
+          "M": "m",
+          "n": "n",
+          "N": "draws",
+          "odds": "odds",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "nct_nd": {
+        "method": "nct_nd",
+        "parameters": {
+          "df": "df",
+          "nc": "nc",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "gausshyper_nd": {
+        "method": "gausshyper_nd",
+        "parameters": {
+          "a": "a",
+          "b": "b",
+          "c": "c",
+          "z": "z",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "landau_nd": {
+        "method": "landau_nd",
+        "parameters": {
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "nchypergeom_wallenius_nd": {
+        "method": "nchypergeom_wallenius_nd",
+        "parameters": {
+          "M": "m",
+          "n": "n",
+          "N": "draws",
+          "odds": "odds",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": null
+      },
+      "poisson_binom_nd": {
+        "method": "poisson_binom_nd",
+        "parameters": {
+          "p": "p",
+          "loc": "loc"
+        },
+        "defaults": {
+          "loc": 0.0
+        },
+        "probabilities": "p"
+      },
+      "levy_stable_nd": {
+        "method": "levy_stable_nd",
+        "parameters": {
+          "alpha": "alpha",
+          "beta": "beta",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      },
+      "studentized_range_nd": {
+        "method": "studentized_range_nd",
+        "parameters": {
+          "k": "k",
+          "df": "df",
+          "loc": "loc",
+          "scale": "scale"
+        },
+        "defaults": {
+          "loc": 0.0,
+          "scale": 1.0
+        },
+        "probabilities": null
+      }
+    }
+  },
   "schema_version": 1,
   "fit_batches": {
     "group": "fit_batch",
@@ -4190,6 +5876,13 @@
     }
   },
   "array_groups": {
+    "sampling_nd": {
+      "manifests": [
+        "bindings/cabi_config/sampling_nd.json"
+      ],
+      "prefix": "sample_",
+      "defaults": {}
+    },
     "fit_batch": {
       "manifests": [
         "bindings/cabi_config/fit_batch.json"

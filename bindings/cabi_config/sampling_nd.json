@@ -1,0 +1,5043 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/sampling_nd_bridge.f90",
+  "module": "scifort_sampling_nd_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_sampling_nd",
+  "header_guard": "SCIFORT_GENERATED_SAMPLING_ND_H",
+  "functions": {},
+  "subroutines": {
+    "sample_normal_nd": {
+      "symbol": "scifort_normal_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific normal parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_uniform_nd": {
+      "symbol": "scifort_uniform_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific uniform parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_exponential_nd": {
+      "symbol": "scifort_exponential_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific exponential parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_laplace_nd": {
+      "symbol": "scifort_laplace_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific laplace parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_logistic_nd": {
+      "symbol": "scifort_logistic_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific logistic parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_cauchy_nd": {
+      "symbol": "scifort_cauchy_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific cauchy parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_rayleigh_nd": {
+      "symbol": "scifort_rayleigh_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific rayleigh parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gamma_nd": {
+      "symbol": "scifort_gamma_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gamma parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_chi2_nd": {
+      "symbol": "scifort_chi2_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific chi2 parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_t_nd": {
+      "symbol": "scifort_t_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific t parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_lognormal_nd": {
+      "symbol": "scifort_lognormal_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific lognormal parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_weibull_nd": {
+      "symbol": "scifort_weibull_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific weibull parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_pareto_nd": {
+      "symbol": "scifort_pareto_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific pareto parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_beta_nd": {
+      "symbol": "scifort_beta_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific beta parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_f_nd": {
+      "symbol": "scifort_f_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "dfn": [
+          "n_samples"
+        ],
+        "dfd": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific f parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gumbel_r_nd": {
+      "symbol": "scifort_gumbel_r_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gumbel_r parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gumbel_l_nd": {
+      "symbol": "scifort_gumbel_l_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gumbel_l parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_powerlaw_nd": {
+      "symbol": "scifort_powerlaw_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific powerlaw parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_triang_nd": {
+      "symbol": "scifort_triang_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific triang parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_genpareto_nd": {
+      "symbol": "scifort_genpareto_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific genpareto parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_arcsine_nd": {
+      "symbol": "scifort_arcsine_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific arcsine parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_halfnorm_nd": {
+      "symbol": "scifort_halfnorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific halfnorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_halfcauchy_nd": {
+      "symbol": "scifort_halfcauchy_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific halfcauchy parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_lomax_nd": {
+      "symbol": "scifort_lomax_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific lomax parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_chi_nd": {
+      "symbol": "scifort_chi_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific chi parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_maxwell_nd": {
+      "symbol": "scifort_maxwell_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific maxwell parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_cosine_nd": {
+      "symbol": "scifort_cosine_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific cosine parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_semicircular_nd": {
+      "symbol": "scifort_semicircular_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific semicircular parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_anglit_nd": {
+      "symbol": "scifort_anglit_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific anglit parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_moyal_nd": {
+      "symbol": "scifort_moyal_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific moyal parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_bernoulli_nd": {
+      "symbol": "scifort_bernoulli_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific bernoulli parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_poisson_nd": {
+      "symbol": "scifort_poisson_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "mu": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific poisson parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_geometric_nd": {
+      "symbol": "scifort_geometric_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific geometric parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_binomial_nd": {
+      "symbol": "scifort_binomial_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific binomial parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_negative_binomial_nd": {
+      "symbol": "scifort_negative_binomial_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific negative_binomial parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_hypsecant_nd": {
+      "symbol": "scifort_hypsecant_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific hypsecant parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_halflogistic_nd": {
+      "symbol": "scifort_halflogistic_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific halflogistic parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_invgamma_nd": {
+      "symbol": "scifort_invgamma_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific invgamma parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_invgauss_nd": {
+      "symbol": "scifort_invgauss_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "mu_shape": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific invgauss parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_levy_nd": {
+      "symbol": "scifort_levy_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific levy parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_loglaplace_nd": {
+      "symbol": "scifort_loglaplace_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific loglaplace parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_bradford_nd": {
+      "symbol": "scifort_bradford_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific bradford parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_truncexpon_nd": {
+      "symbol": "scifort_truncexpon_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific truncexpon parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_fisk_nd": {
+      "symbol": "scifort_fisk_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific fisk parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_dweibull_nd": {
+      "symbol": "scifort_dweibull_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific dweibull parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_alpha_nd": {
+      "symbol": "scifort_alpha_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific alpha parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_fatiguelife_nd": {
+      "symbol": "scifort_fatiguelife_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific fatiguelife parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_genlogistic_nd": {
+      "symbol": "scifort_genlogistic_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific genlogistic parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gennorm_nd": {
+      "symbol": "scifort_gennorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "beta": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gennorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_nakagami_nd": {
+      "symbol": "scifort_nakagami_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "nu": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific nakagami parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_powernorm_nd": {
+      "symbol": "scifort_powernorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific powernorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_loggamma_nd": {
+      "symbol": "scifort_loggamma_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific loggamma parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_wald_nd": {
+      "symbol": "scifort_wald_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific wald parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gompertz_nd": {
+      "symbol": "scifort_gompertz_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gompertz parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_invweibull_nd": {
+      "symbol": "scifort_invweibull_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific invweibull parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_betaprime_nd": {
+      "symbol": "scifort_betaprime_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific betaprime parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_burr12_nd": {
+      "symbol": "scifort_burr12_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "d": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific burr12 parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_genhalflogistic_nd": {
+      "symbol": "scifort_genhalflogistic_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific genhalflogistic parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_exponpow_nd": {
+      "symbol": "scifort_exponpow_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific exponpow parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_exponweib_nd": {
+      "symbol": "scifort_exponweib_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific exponweib parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_powerlognorm_nd": {
+      "symbol": "scifort_powerlognorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific powerlognorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_levy_l_nd": {
+      "symbol": "scifort_levy_l_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific levy_l parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_weibull_max_nd": {
+      "symbol": "scifort_weibull_max_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific weibull_max parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_rdist_nd": {
+      "symbol": "scifort_rdist_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific rdist parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_skewcauchy_nd": {
+      "symbol": "scifort_skewcauchy_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific skewcauchy parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_dgamma_nd": {
+      "symbol": "scifort_dgamma_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific dgamma parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_laplace_asymmetric_nd": {
+      "symbol": "scifort_laplace_asymmetric_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "kappa": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific laplace_asymmetric parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_truncnorm_nd": {
+      "symbol": "scifort_truncnorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific truncnorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_loguniform_nd": {
+      "symbol": "scifort_loguniform_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific loguniform parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_foldnorm_nd": {
+      "symbol": "scifort_foldnorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific foldnorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_foldcauchy_nd": {
+      "symbol": "scifort_foldcauchy_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific foldcauchy parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_recipinvgauss_nd": {
+      "symbol": "scifort_recipinvgauss_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "mu_shape": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific recipinvgauss parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_truncpareto_nd": {
+      "symbol": "scifort_truncpareto_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific truncpareto parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_exponnorm_nd": {
+      "symbol": "scifort_exponnorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "k": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific exponnorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_johnsonsb_nd": {
+      "symbol": "scifort_johnsonsb_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific johnsonsb parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_johnsonsu_nd": {
+      "symbol": "scifort_johnsonsu_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific johnsonsu parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_trapezoid_nd": {
+      "symbol": "scifort_trapezoid_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "d": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific trapezoid parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_burr_nd": {
+      "symbol": "scifort_burr_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "d": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific burr parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_mielke_nd": {
+      "symbol": "scifort_mielke_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "k": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific mielke parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gibrat_nd": {
+      "symbol": "scifort_gibrat_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gibrat parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_wrapcauchy_nd": {
+      "symbol": "scifort_wrapcauchy_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific wrapcauchy parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_genextreme_nd": {
+      "symbol": "scifort_genextreme_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific genextreme parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_kappa3_nd": {
+      "symbol": "scifort_kappa3_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific kappa3 parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_kappa4_nd": {
+      "symbol": "scifort_kappa4_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "h": [
+          "n_samples"
+        ],
+        "k": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific kappa4 parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_truncweibull_min_nd": {
+      "symbol": "scifort_truncweibull_min_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific truncweibull_min parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gengamma_nd": {
+      "symbol": "scifort_gengamma_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gengamma parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_halfgennorm_nd": {
+      "symbol": "scifort_halfgennorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "beta": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific halfgennorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_argus_nd": {
+      "symbol": "scifort_argus_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "chi": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific argus parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_erlang_nd": {
+      "symbol": "scifort_erlang_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific erlang parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_crystalball_nd": {
+      "symbol": "scifort_crystalball_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "beta": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific crystalball parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_jf_skew_t_nd": {
+      "symbol": "scifort_jf_skew_t_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific jf_skew_t parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_pearson3_nd": {
+      "symbol": "scifort_pearson3_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "skew": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific pearson3 parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_rel_breitwigner_nd": {
+      "symbol": "scifort_rel_breitwigner_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "rho": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific rel_breitwigner parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_genexpon_nd": {
+      "symbol": "scifort_genexpon_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific genexpon parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_skewnorm_nd": {
+      "symbol": "scifort_skewnorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific skewnorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_tukeylambda_nd": {
+      "symbol": "scifort_tukeylambda_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "lam": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific tukeylambda parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_rice_nd": {
+      "symbol": "scifort_rice_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific rice parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_dpareto_lognorm_nd": {
+      "symbol": "scifort_dpareto_lognorm_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "u": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific dpareto_lognorm parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_vonmises_nd": {
+      "symbol": "scifort_vonmises_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "kappa": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific vonmises parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_vonmises_line_nd": {
+      "symbol": "scifort_vonmises_line_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "kappa": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific vonmises_line parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_kstwobign_nd": {
+      "symbol": "scifort_kstwobign_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific kstwobign parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_irwinhall_nd": {
+      "symbol": "scifort_irwinhall_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific irwinhall parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_ksone_nd": {
+      "symbol": "scifort_ksone_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific ksone parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_kstwo_nd": {
+      "symbol": "scifort_kstwo_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific kstwo parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_ncx2_nd": {
+      "symbol": "scifort_ncx2_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "df": [
+          "n_samples"
+        ],
+        "nc": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific ncx2 parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_ncf_nd": {
+      "symbol": "scifort_ncf_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "dfn": [
+          "n_samples"
+        ],
+        "dfd": [
+          "n_samples"
+        ],
+        "nc": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific ncf parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_randint_nd": {
+      "symbol": "scifort_randint_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "low": [
+          "n_samples"
+        ],
+        "high": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific randint parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_planck_nd": {
+      "symbol": "scifort_planck_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "lambda_": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific planck parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_dlaplace_nd": {
+      "symbol": "scifort_dlaplace_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific dlaplace parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_logser_nd": {
+      "symbol": "scifort_logser_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific logser parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_betabinom_nd": {
+      "symbol": "scifort_betabinom_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific betabinom parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_hypergeom_nd": {
+      "symbol": "scifort_hypergeom_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "draws": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific hypergeom parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_nhypergeom_nd": {
+      "symbol": "scifort_nhypergeom_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "r": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific nhypergeom parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_boltzmann_nd": {
+      "symbol": "scifort_boltzmann_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "lambda_": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific boltzmann parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_betanbinom_nd": {
+      "symbol": "scifort_betanbinom_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific betanbinom parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_yulesimon_nd": {
+      "symbol": "scifort_yulesimon_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "alpha": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific yulesimon parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_zipf_nd": {
+      "symbol": "scifort_zipf_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific zipf parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_zipfian_nd": {
+      "symbol": "scifort_zipfian_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific zipfian parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_geninvgauss_nd": {
+      "symbol": "scifort_geninvgauss_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific geninvgauss parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_norminvgauss_nd": {
+      "symbol": "scifort_norminvgauss_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific norminvgauss parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_skellam_nd": {
+      "symbol": "scifort_skellam_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "mu1": [
+          "n_samples"
+        ],
+        "mu2": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific skellam parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_genhyperbolic_nd": {
+      "symbol": "scifort_genhyperbolic_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific genhyperbolic parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_nchypergeom_fisher_nd": {
+      "symbol": "scifort_nchypergeom_fisher_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "draws": [
+          "n_samples"
+        ],
+        "odds": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific nchypergeom_fisher parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_nct_nd": {
+      "symbol": "scifort_nct_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "df": [
+          "n_samples"
+        ],
+        "nc": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific nct parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_gausshyper_nd": {
+      "symbol": "scifort_gausshyper_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "z": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific gausshyper parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_landau_nd": {
+      "symbol": "scifort_landau_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific landau parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_nchypergeom_wallenius_nd": {
+      "symbol": "scifort_nchypergeom_wallenius_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "draws": [
+          "n_samples"
+        ],
+        "odds": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific nchypergeom_wallenius parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_poisson_binom_nd": {
+      "symbol": "scifort_poisson_binom_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        },
+        {
+          "name": "n_prob",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "p": [
+          "n_prob",
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific poisson_binom parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_levy_stable_nd": {
+      "symbol": "scifort_levy_stable_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "alpha": [
+          "n_samples"
+        ],
+        "beta": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific levy_stable parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sample_studentized_range_nd": {
+      "symbol": "scifort_studentized_range_rvs_nd_f64",
+      "dimensions": [
+        {
+          "name": "n_samples",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_samples"
+        ],
+        "k": [
+          "n_samples"
+        ],
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "SciFort extension: sample-specific studentized_range parameters and explicit RNG state.",
+      "shape_contract": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "n_samples": "sample count, >= 0",
+    "n_prob": "number of Bernoulli probabilities per draw, nonnegative",
+    "status": "0 completed; 1 shape/product error; serialized state errors use status 4",
+    "state": "caller-owned int64 RNG recurrence components",
+    "loc": "location; required at the C boundary",
+    "scale": "positive scale; required at the C boundary",
+    "a": "family parameter; see native sampler argument contract",
+    "df": "family parameter; see native sampler argument contract",
+    "s": "family parameter; see native sampler argument contract",
+    "c": "family parameter; see native sampler argument contract",
+    "b": "family parameter; see native sampler argument contract",
+    "dfn": "family parameter; see native sampler argument contract",
+    "dfd": "family parameter; see native sampler argument contract",
+    "p": "family parameter; see native sampler argument contract",
+    "mu": "family parameter; see native sampler argument contract",
+    "mu_shape": "family parameter; see native sampler argument contract",
+    "beta": "family parameter; see native sampler argument contract",
+    "nu": "family parameter; see native sampler argument contract",
+    "d": "family parameter; see native sampler argument contract",
+    "kappa": "family parameter; see native sampler argument contract",
+    "k": "family parameter; see native sampler argument contract",
+    "h": "family parameter; see native sampler argument contract",
+    "chi": "family parameter; see native sampler argument contract",
+    "m": "family parameter; see native sampler argument contract",
+    "skew": "family parameter; see native sampler argument contract",
+    "rho": "family parameter; see native sampler argument contract",
+    "lam": "family parameter; see native sampler argument contract",
+    "u": "family parameter; see native sampler argument contract",
+    "nc": "family parameter; see native sampler argument contract",
+    "low": "family parameter; see native sampler argument contract",
+    "high": "family parameter; see native sampler argument contract",
+    "lambda_": "family parameter; see native sampler argument contract",
+    "draws": "family parameter; see native sampler argument contract",
+    "r": "family parameter; see native sampler argument contract",
+    "alpha": "family parameter; see native sampler argument contract",
+    "mu1": "family parameter; see native sampler argument contract",
+    "mu2": "family parameter; see native sampler argument contract",
+    "odds": "family parameter; see native sampler argument contract",
+    "z": "family parameter; see native sampler argument contract",
+    "samples": "generated random variates; discrete families also return binary64",
+    "n": "family parameter; see native sampler argument contract"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/sampling_nd_generated.f90",
+    "header": "include/scifort_generated_sampling_nd.h",
+    "coverage": "bindings/cabi_config/sampling_nd_coverage.json",
+    "shape_documentation": "docs/sampling_nd_bridge_shapes.md"
+  }
+}

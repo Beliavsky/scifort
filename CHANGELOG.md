@@ -1,3 +1,14 @@
+## 2026-12-03 - Shaped sampling across all univariate families
+
+- Add 130 native/C adapters with per-draw parameter arrays and explicit RNG state.
+- Generate 130 Python `*_nd` methods with tuple sizes, inferred shapes,
+  broadcasting, validated outputs and Poisson-binomial trial-axis handling.
+- Preserve native values, numerical errors and stream advancement in Fortran
+  output order; retain existing vector APIs and numerical kernels.
+- Document every constrained bridge array and generate reviewed shape tables.
+- Add all-family stream comparisons, layouts, invalid parameters, state/alias
+  guards, C11/C++17 callers and native Fortran shape/state checks.
+
 ## 2026-12-03 - Batched bounded fits across all distribution families
 
 - Add 260 native/C batch adapters and 239 shaped Python methods for 130 ordinary

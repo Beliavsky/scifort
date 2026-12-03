@@ -5,6 +5,9 @@ C and Python sampling interfaces. They call the existing public array samplers
 in [random_variates.f90](../src/random_variates.f90). No sampling algorithm,
 quantile approximation or numerical domain has been changed.
 
+For broadcast parameters and multidimensional outputs, see
+[Shaped sampling](sampling_nd_c_api.md). Existing vector methods remain unchanged.
+
 ## Python
 
 ```python

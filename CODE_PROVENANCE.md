@@ -1,3 +1,13 @@
+## 2026-12-03 - Shaped univariate sampling interfaces
+
+The parameter-array bridge, generator protocol, shaped Python facade and tests
+are original MIT SciFort interface work. Each output element delegates to an
+existing one-element vector sampler with explicit native state. No third-party
+implementation, new random algorithm, numerical coefficient or dependency was
+imported. Existing sampler and quantile provenance and numerical limitations
+remain applicable. Tests compare exact vector samples and final native state,
+including invalid parameters, empty probability vectors and deterministic trials.
+
 ## 2026-12-03 - Batched bounded fit interfaces
 
 The column adapters, generator protocol, Python packing layer, shape documentation

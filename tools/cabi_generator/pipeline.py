@@ -301,7 +301,8 @@ def artifacts(config_path, root, *, check=False):
     protected.update(Path(generate_python.__file__).with_name(name).resolve() for name in
                      ('generate_facades.py', 'python_facades.py',
                       'generate_censored_reductions.py', 'python_censored_reductions.py',
-                      'generate_fit_batches.py', 'python_fit_batches.py'))
+                      'generate_fit_batches.py', 'python_fit_batches.py',
+                      'generate_sampling_facades.py', 'python_sampling_facades.py'))
     # Original Fortran files discovered in the source roots must never become outputs.
     protected.update(path for path in indexed if path not in results)
     for path in indexed:

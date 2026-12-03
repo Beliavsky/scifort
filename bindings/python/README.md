@@ -4976,3 +4976,54 @@ for unchanged behavior/content. ASCII, free-form line lengths, local links and
 the diff were checked. The full `fpm test` suite was not rerun for these
 bounded interface changes; the repository's final pre-merge suite rule remains
 applicable.
+
+
+## Shaped sampling
+
+All 130 `api.sampling.FAMILY_nd(state, size=None, *, ..., out=None)` methods
+accept broadcast parameter arrays. `size` may be an integer or tuple; omitting
+it infers the broadcast shape. Output rank is zero through fifteen. Draws visit
+the output in Fortran order through the supplied stream, preserving vector
+sampling values and state advancement. Poisson-binomial puts its Bernoulli
+trial dimension last in Python. Existing vector methods are unchanged.
+See [Shaped sampling](../../docs/sampling_nd_c_api.md) for examples, output
+validation, probability shapes and the native/C buffer contract.
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_sampling_nd.py -v
+```
+
+The focused suite compares every family with existing vector calls and final
+state, tests broadcasting, layouts, inferred/scalar/empty shapes, ranks 0-15,
+invalid parameters, original-buffer aliases and explicit state ownership. It
+also checks all C symbols through C11/C++17 clients and a native Fortran client.
+The existing numerical samplers are unchanged.
+
+Validation on 2026-12-03 used GNU Fortran/GCC/G++ 17.0.0 20260510
+(experimental), Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3. The new bridge and
+C module were compiled against the unchanged numerical baseline in both
+`-O0 -g -fcheck=all -fbacktrace` and `-O3` modes, with
+`-std=f2018 -fimplicit-none -Werror=implicit-interface`. All five initial
+Python integration tests passed in each mode; the added C11/C++17/native client
+test passed against both compiled libraries. The documentation's Python example
+also ran successfully in both modes. The full 119-test generator suite passed:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+```
+
+Old vector method bodies, existing policy subtrees and shared Python runtimes
+were checked for unchanged content. Local links, source ASCII/line lengths and
+the diff were checked. The full `fpm test` suite was not rerun for these bounded
+interface changes; the repository's final pre-merge suite rule still applies.
+
+The complete pipeline regenerated and checked 942 artifacts, including the
+625-source native closure and the new header, coverage report and shape table:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check
+```
+
+Every previous generated raw interface class was unchanged; only `Sampling_nd`
+and its API registration were added.

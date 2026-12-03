@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3085 |
+| exports | 3215 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1835 |
+| array_adapters | 1965 |
 | elementwise | 1172 |
-| python | 3007 |
+| python | 3137 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2877,6 +2877,136 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sampling_bridge | sample_yulesimon |  |  | scifort_yulesimon_rvs_array_f64 |  | sampling_bridge.yulesimon |
 | scifort_sampling_bridge | sample_zipf |  |  | scifort_zipf_rvs_array_f64 |  | sampling_bridge.zipf |
 | scifort_sampling_bridge | sample_zipfian |  |  | scifort_zipfian_rvs_array_f64 |  | sampling_bridge.zipfian |
+| scifort_sampling_nd_bridge | sample_alpha_nd |  |  | scifort_alpha_rvs_nd_f64 |  | sampling_nd.alpha_nd |
+| scifort_sampling_nd_bridge | sample_anglit_nd |  |  | scifort_anglit_rvs_nd_f64 |  | sampling_nd.anglit_nd |
+| scifort_sampling_nd_bridge | sample_arcsine_nd |  |  | scifort_arcsine_rvs_nd_f64 |  | sampling_nd.arcsine_nd |
+| scifort_sampling_nd_bridge | sample_argus_nd |  |  | scifort_argus_rvs_nd_f64 |  | sampling_nd.argus_nd |
+| scifort_sampling_nd_bridge | sample_bernoulli_nd |  |  | scifort_bernoulli_rvs_nd_f64 |  | sampling_nd.bernoulli_nd |
+| scifort_sampling_nd_bridge | sample_beta_nd |  |  | scifort_beta_rvs_nd_f64 |  | sampling_nd.beta_nd |
+| scifort_sampling_nd_bridge | sample_betabinom_nd |  |  | scifort_betabinom_rvs_nd_f64 |  | sampling_nd.betabinom_nd |
+| scifort_sampling_nd_bridge | sample_betanbinom_nd |  |  | scifort_betanbinom_rvs_nd_f64 |  | sampling_nd.betanbinom_nd |
+| scifort_sampling_nd_bridge | sample_betaprime_nd |  |  | scifort_betaprime_rvs_nd_f64 |  | sampling_nd.betaprime_nd |
+| scifort_sampling_nd_bridge | sample_binomial_nd |  |  | scifort_binomial_rvs_nd_f64 |  | sampling_nd.binomial_nd |
+| scifort_sampling_nd_bridge | sample_boltzmann_nd |  |  | scifort_boltzmann_rvs_nd_f64 |  | sampling_nd.boltzmann_nd |
+| scifort_sampling_nd_bridge | sample_bradford_nd |  |  | scifort_bradford_rvs_nd_f64 |  | sampling_nd.bradford_nd |
+| scifort_sampling_nd_bridge | sample_burr12_nd |  |  | scifort_burr12_rvs_nd_f64 |  | sampling_nd.burr12_nd |
+| scifort_sampling_nd_bridge | sample_burr_nd |  |  | scifort_burr_rvs_nd_f64 |  | sampling_nd.burr_nd |
+| scifort_sampling_nd_bridge | sample_cauchy_nd |  |  | scifort_cauchy_rvs_nd_f64 |  | sampling_nd.cauchy_nd |
+| scifort_sampling_nd_bridge | sample_chi2_nd |  |  | scifort_chi2_rvs_nd_f64 |  | sampling_nd.chi2_nd |
+| scifort_sampling_nd_bridge | sample_chi_nd |  |  | scifort_chi_rvs_nd_f64 |  | sampling_nd.chi_nd |
+| scifort_sampling_nd_bridge | sample_cosine_nd |  |  | scifort_cosine_rvs_nd_f64 |  | sampling_nd.cosine_nd |
+| scifort_sampling_nd_bridge | sample_crystalball_nd |  |  | scifort_crystalball_rvs_nd_f64 |  | sampling_nd.crystalball_nd |
+| scifort_sampling_nd_bridge | sample_dgamma_nd |  |  | scifort_dgamma_rvs_nd_f64 |  | sampling_nd.dgamma_nd |
+| scifort_sampling_nd_bridge | sample_dlaplace_nd |  |  | scifort_dlaplace_rvs_nd_f64 |  | sampling_nd.dlaplace_nd |
+| scifort_sampling_nd_bridge | sample_dpareto_lognorm_nd |  |  | scifort_dpareto_lognorm_rvs_nd_f64 |  | sampling_nd.dpareto_lognorm_nd |
+| scifort_sampling_nd_bridge | sample_dweibull_nd |  |  | scifort_dweibull_rvs_nd_f64 |  | sampling_nd.dweibull_nd |
+| scifort_sampling_nd_bridge | sample_erlang_nd |  |  | scifort_erlang_rvs_nd_f64 |  | sampling_nd.erlang_nd |
+| scifort_sampling_nd_bridge | sample_exponential_nd |  |  | scifort_exponential_rvs_nd_f64 |  | sampling_nd.exponential_nd |
+| scifort_sampling_nd_bridge | sample_exponnorm_nd |  |  | scifort_exponnorm_rvs_nd_f64 |  | sampling_nd.exponnorm_nd |
+| scifort_sampling_nd_bridge | sample_exponpow_nd |  |  | scifort_exponpow_rvs_nd_f64 |  | sampling_nd.exponpow_nd |
+| scifort_sampling_nd_bridge | sample_exponweib_nd |  |  | scifort_exponweib_rvs_nd_f64 |  | sampling_nd.exponweib_nd |
+| scifort_sampling_nd_bridge | sample_f_nd |  |  | scifort_f_rvs_nd_f64 |  | sampling_nd.f_nd |
+| scifort_sampling_nd_bridge | sample_fatiguelife_nd |  |  | scifort_fatiguelife_rvs_nd_f64 |  | sampling_nd.fatiguelife_nd |
+| scifort_sampling_nd_bridge | sample_fisk_nd |  |  | scifort_fisk_rvs_nd_f64 |  | sampling_nd.fisk_nd |
+| scifort_sampling_nd_bridge | sample_foldcauchy_nd |  |  | scifort_foldcauchy_rvs_nd_f64 |  | sampling_nd.foldcauchy_nd |
+| scifort_sampling_nd_bridge | sample_foldnorm_nd |  |  | scifort_foldnorm_rvs_nd_f64 |  | sampling_nd.foldnorm_nd |
+| scifort_sampling_nd_bridge | sample_gamma_nd |  |  | scifort_gamma_rvs_nd_f64 |  | sampling_nd.gamma_nd |
+| scifort_sampling_nd_bridge | sample_gausshyper_nd |  |  | scifort_gausshyper_rvs_nd_f64 |  | sampling_nd.gausshyper_nd |
+| scifort_sampling_nd_bridge | sample_genexpon_nd |  |  | scifort_genexpon_rvs_nd_f64 |  | sampling_nd.genexpon_nd |
+| scifort_sampling_nd_bridge | sample_genextreme_nd |  |  | scifort_genextreme_rvs_nd_f64 |  | sampling_nd.genextreme_nd |
+| scifort_sampling_nd_bridge | sample_gengamma_nd |  |  | scifort_gengamma_rvs_nd_f64 |  | sampling_nd.gengamma_nd |
+| scifort_sampling_nd_bridge | sample_genhalflogistic_nd |  |  | scifort_genhalflogistic_rvs_nd_f64 |  | sampling_nd.genhalflogistic_nd |
+| scifort_sampling_nd_bridge | sample_genhyperbolic_nd |  |  | scifort_genhyperbolic_rvs_nd_f64 |  | sampling_nd.genhyperbolic_nd |
+| scifort_sampling_nd_bridge | sample_geninvgauss_nd |  |  | scifort_geninvgauss_rvs_nd_f64 |  | sampling_nd.geninvgauss_nd |
+| scifort_sampling_nd_bridge | sample_genlogistic_nd |  |  | scifort_genlogistic_rvs_nd_f64 |  | sampling_nd.genlogistic_nd |
+| scifort_sampling_nd_bridge | sample_gennorm_nd |  |  | scifort_gennorm_rvs_nd_f64 |  | sampling_nd.gennorm_nd |
+| scifort_sampling_nd_bridge | sample_genpareto_nd |  |  | scifort_genpareto_rvs_nd_f64 |  | sampling_nd.genpareto_nd |
+| scifort_sampling_nd_bridge | sample_geometric_nd |  |  | scifort_geometric_rvs_nd_f64 |  | sampling_nd.geometric_nd |
+| scifort_sampling_nd_bridge | sample_gibrat_nd |  |  | scifort_gibrat_rvs_nd_f64 |  | sampling_nd.gibrat_nd |
+| scifort_sampling_nd_bridge | sample_gompertz_nd |  |  | scifort_gompertz_rvs_nd_f64 |  | sampling_nd.gompertz_nd |
+| scifort_sampling_nd_bridge | sample_gumbel_l_nd |  |  | scifort_gumbel_l_rvs_nd_f64 |  | sampling_nd.gumbel_l_nd |
+| scifort_sampling_nd_bridge | sample_gumbel_r_nd |  |  | scifort_gumbel_r_rvs_nd_f64 |  | sampling_nd.gumbel_r_nd |
+| scifort_sampling_nd_bridge | sample_halfcauchy_nd |  |  | scifort_halfcauchy_rvs_nd_f64 |  | sampling_nd.halfcauchy_nd |
+| scifort_sampling_nd_bridge | sample_halfgennorm_nd |  |  | scifort_halfgennorm_rvs_nd_f64 |  | sampling_nd.halfgennorm_nd |
+| scifort_sampling_nd_bridge | sample_halflogistic_nd |  |  | scifort_halflogistic_rvs_nd_f64 |  | sampling_nd.halflogistic_nd |
+| scifort_sampling_nd_bridge | sample_halfnorm_nd |  |  | scifort_halfnorm_rvs_nd_f64 |  | sampling_nd.halfnorm_nd |
+| scifort_sampling_nd_bridge | sample_hypergeom_nd |  |  | scifort_hypergeom_rvs_nd_f64 |  | sampling_nd.hypergeom_nd |
+| scifort_sampling_nd_bridge | sample_hypsecant_nd |  |  | scifort_hypsecant_rvs_nd_f64 |  | sampling_nd.hypsecant_nd |
+| scifort_sampling_nd_bridge | sample_invgamma_nd |  |  | scifort_invgamma_rvs_nd_f64 |  | sampling_nd.invgamma_nd |
+| scifort_sampling_nd_bridge | sample_invgauss_nd |  |  | scifort_invgauss_rvs_nd_f64 |  | sampling_nd.invgauss_nd |
+| scifort_sampling_nd_bridge | sample_invweibull_nd |  |  | scifort_invweibull_rvs_nd_f64 |  | sampling_nd.invweibull_nd |
+| scifort_sampling_nd_bridge | sample_irwinhall_nd |  |  | scifort_irwinhall_rvs_nd_f64 |  | sampling_nd.irwinhall_nd |
+| scifort_sampling_nd_bridge | sample_jf_skew_t_nd |  |  | scifort_jf_skew_t_rvs_nd_f64 |  | sampling_nd.jf_skew_t_nd |
+| scifort_sampling_nd_bridge | sample_johnsonsb_nd |  |  | scifort_johnsonsb_rvs_nd_f64 |  | sampling_nd.johnsonsb_nd |
+| scifort_sampling_nd_bridge | sample_johnsonsu_nd |  |  | scifort_johnsonsu_rvs_nd_f64 |  | sampling_nd.johnsonsu_nd |
+| scifort_sampling_nd_bridge | sample_kappa3_nd |  |  | scifort_kappa3_rvs_nd_f64 |  | sampling_nd.kappa3_nd |
+| scifort_sampling_nd_bridge | sample_kappa4_nd |  |  | scifort_kappa4_rvs_nd_f64 |  | sampling_nd.kappa4_nd |
+| scifort_sampling_nd_bridge | sample_ksone_nd |  |  | scifort_ksone_rvs_nd_f64 |  | sampling_nd.ksone_nd |
+| scifort_sampling_nd_bridge | sample_kstwo_nd |  |  | scifort_kstwo_rvs_nd_f64 |  | sampling_nd.kstwo_nd |
+| scifort_sampling_nd_bridge | sample_kstwobign_nd |  |  | scifort_kstwobign_rvs_nd_f64 |  | sampling_nd.kstwobign_nd |
+| scifort_sampling_nd_bridge | sample_landau_nd |  |  | scifort_landau_rvs_nd_f64 |  | sampling_nd.landau_nd |
+| scifort_sampling_nd_bridge | sample_laplace_asymmetric_nd |  |  | scifort_laplace_asymmetric_rvs_nd_f64 |  | sampling_nd.laplace_asymmetric_nd |
+| scifort_sampling_nd_bridge | sample_laplace_nd |  |  | scifort_laplace_rvs_nd_f64 |  | sampling_nd.laplace_nd |
+| scifort_sampling_nd_bridge | sample_levy_l_nd |  |  | scifort_levy_l_rvs_nd_f64 |  | sampling_nd.levy_l_nd |
+| scifort_sampling_nd_bridge | sample_levy_nd |  |  | scifort_levy_rvs_nd_f64 |  | sampling_nd.levy_nd |
+| scifort_sampling_nd_bridge | sample_levy_stable_nd |  |  | scifort_levy_stable_rvs_nd_f64 |  | sampling_nd.levy_stable_nd |
+| scifort_sampling_nd_bridge | sample_loggamma_nd |  |  | scifort_loggamma_rvs_nd_f64 |  | sampling_nd.loggamma_nd |
+| scifort_sampling_nd_bridge | sample_logistic_nd |  |  | scifort_logistic_rvs_nd_f64 |  | sampling_nd.logistic_nd |
+| scifort_sampling_nd_bridge | sample_loglaplace_nd |  |  | scifort_loglaplace_rvs_nd_f64 |  | sampling_nd.loglaplace_nd |
+| scifort_sampling_nd_bridge | sample_lognormal_nd |  |  | scifort_lognormal_rvs_nd_f64 |  | sampling_nd.lognormal_nd |
+| scifort_sampling_nd_bridge | sample_logser_nd |  |  | scifort_logser_rvs_nd_f64 |  | sampling_nd.logser_nd |
+| scifort_sampling_nd_bridge | sample_loguniform_nd |  |  | scifort_loguniform_rvs_nd_f64 |  | sampling_nd.loguniform_nd |
+| scifort_sampling_nd_bridge | sample_lomax_nd |  |  | scifort_lomax_rvs_nd_f64 |  | sampling_nd.lomax_nd |
+| scifort_sampling_nd_bridge | sample_maxwell_nd |  |  | scifort_maxwell_rvs_nd_f64 |  | sampling_nd.maxwell_nd |
+| scifort_sampling_nd_bridge | sample_mielke_nd |  |  | scifort_mielke_rvs_nd_f64 |  | sampling_nd.mielke_nd |
+| scifort_sampling_nd_bridge | sample_moyal_nd |  |  | scifort_moyal_rvs_nd_f64 |  | sampling_nd.moyal_nd |
+| scifort_sampling_nd_bridge | sample_nakagami_nd |  |  | scifort_nakagami_rvs_nd_f64 |  | sampling_nd.nakagami_nd |
+| scifort_sampling_nd_bridge | sample_ncf_nd |  |  | scifort_ncf_rvs_nd_f64 |  | sampling_nd.ncf_nd |
+| scifort_sampling_nd_bridge | sample_nchypergeom_fisher_nd |  |  | scifort_nchypergeom_fisher_rvs_nd_f64 |  | sampling_nd.nchypergeom_fisher_nd |
+| scifort_sampling_nd_bridge | sample_nchypergeom_wallenius_nd |  |  | scifort_nchypergeom_wallenius_rvs_nd_f64 |  | sampling_nd.nchypergeom_wallenius_nd |
+| scifort_sampling_nd_bridge | sample_nct_nd |  |  | scifort_nct_rvs_nd_f64 |  | sampling_nd.nct_nd |
+| scifort_sampling_nd_bridge | sample_ncx2_nd |  |  | scifort_ncx2_rvs_nd_f64 |  | sampling_nd.ncx2_nd |
+| scifort_sampling_nd_bridge | sample_negative_binomial_nd |  |  | scifort_negative_binomial_rvs_nd_f64 |  | sampling_nd.negative_binomial_nd |
+| scifort_sampling_nd_bridge | sample_nhypergeom_nd |  |  | scifort_nhypergeom_rvs_nd_f64 |  | sampling_nd.nhypergeom_nd |
+| scifort_sampling_nd_bridge | sample_normal_nd |  |  | scifort_normal_rvs_nd_f64 |  | sampling_nd.normal_nd |
+| scifort_sampling_nd_bridge | sample_norminvgauss_nd |  |  | scifort_norminvgauss_rvs_nd_f64 |  | sampling_nd.norminvgauss_nd |
+| scifort_sampling_nd_bridge | sample_pareto_nd |  |  | scifort_pareto_rvs_nd_f64 |  | sampling_nd.pareto_nd |
+| scifort_sampling_nd_bridge | sample_pearson3_nd |  |  | scifort_pearson3_rvs_nd_f64 |  | sampling_nd.pearson3_nd |
+| scifort_sampling_nd_bridge | sample_planck_nd |  |  | scifort_planck_rvs_nd_f64 |  | sampling_nd.planck_nd |
+| scifort_sampling_nd_bridge | sample_poisson_binom_nd |  |  | scifort_poisson_binom_rvs_nd_f64 |  | sampling_nd.poisson_binom_nd |
+| scifort_sampling_nd_bridge | sample_poisson_nd |  |  | scifort_poisson_rvs_nd_f64 |  | sampling_nd.poisson_nd |
+| scifort_sampling_nd_bridge | sample_powerlaw_nd |  |  | scifort_powerlaw_rvs_nd_f64 |  | sampling_nd.powerlaw_nd |
+| scifort_sampling_nd_bridge | sample_powerlognorm_nd |  |  | scifort_powerlognorm_rvs_nd_f64 |  | sampling_nd.powerlognorm_nd |
+| scifort_sampling_nd_bridge | sample_powernorm_nd |  |  | scifort_powernorm_rvs_nd_f64 |  | sampling_nd.powernorm_nd |
+| scifort_sampling_nd_bridge | sample_randint_nd |  |  | scifort_randint_rvs_nd_f64 |  | sampling_nd.randint_nd |
+| scifort_sampling_nd_bridge | sample_rayleigh_nd |  |  | scifort_rayleigh_rvs_nd_f64 |  | sampling_nd.rayleigh_nd |
+| scifort_sampling_nd_bridge | sample_rdist_nd |  |  | scifort_rdist_rvs_nd_f64 |  | sampling_nd.rdist_nd |
+| scifort_sampling_nd_bridge | sample_recipinvgauss_nd |  |  | scifort_recipinvgauss_rvs_nd_f64 |  | sampling_nd.recipinvgauss_nd |
+| scifort_sampling_nd_bridge | sample_rel_breitwigner_nd |  |  | scifort_rel_breitwigner_rvs_nd_f64 |  | sampling_nd.rel_breitwigner_nd |
+| scifort_sampling_nd_bridge | sample_rice_nd |  |  | scifort_rice_rvs_nd_f64 |  | sampling_nd.rice_nd |
+| scifort_sampling_nd_bridge | sample_semicircular_nd |  |  | scifort_semicircular_rvs_nd_f64 |  | sampling_nd.semicircular_nd |
+| scifort_sampling_nd_bridge | sample_skellam_nd |  |  | scifort_skellam_rvs_nd_f64 |  | sampling_nd.skellam_nd |
+| scifort_sampling_nd_bridge | sample_skewcauchy_nd |  |  | scifort_skewcauchy_rvs_nd_f64 |  | sampling_nd.skewcauchy_nd |
+| scifort_sampling_nd_bridge | sample_skewnorm_nd |  |  | scifort_skewnorm_rvs_nd_f64 |  | sampling_nd.skewnorm_nd |
+| scifort_sampling_nd_bridge | sample_studentized_range_nd |  |  | scifort_studentized_range_rvs_nd_f64 |  | sampling_nd.studentized_range_nd |
+| scifort_sampling_nd_bridge | sample_t_nd |  |  | scifort_t_rvs_nd_f64 |  | sampling_nd.t_nd |
+| scifort_sampling_nd_bridge | sample_trapezoid_nd |  |  | scifort_trapezoid_rvs_nd_f64 |  | sampling_nd.trapezoid_nd |
+| scifort_sampling_nd_bridge | sample_triang_nd |  |  | scifort_triang_rvs_nd_f64 |  | sampling_nd.triang_nd |
+| scifort_sampling_nd_bridge | sample_truncexpon_nd |  |  | scifort_truncexpon_rvs_nd_f64 |  | sampling_nd.truncexpon_nd |
+| scifort_sampling_nd_bridge | sample_truncnorm_nd |  |  | scifort_truncnorm_rvs_nd_f64 |  | sampling_nd.truncnorm_nd |
+| scifort_sampling_nd_bridge | sample_truncpareto_nd |  |  | scifort_truncpareto_rvs_nd_f64 |  | sampling_nd.truncpareto_nd |
+| scifort_sampling_nd_bridge | sample_truncweibull_min_nd |  |  | scifort_truncweibull_min_rvs_nd_f64 |  | sampling_nd.truncweibull_min_nd |
+| scifort_sampling_nd_bridge | sample_tukeylambda_nd |  |  | scifort_tukeylambda_rvs_nd_f64 |  | sampling_nd.tukeylambda_nd |
+| scifort_sampling_nd_bridge | sample_uniform_nd |  |  | scifort_uniform_rvs_nd_f64 |  | sampling_nd.uniform_nd |
+| scifort_sampling_nd_bridge | sample_vonmises_line_nd |  |  | scifort_vonmises_line_rvs_nd_f64 |  | sampling_nd.vonmises_line_nd |
+| scifort_sampling_nd_bridge | sample_vonmises_nd |  |  | scifort_vonmises_rvs_nd_f64 |  | sampling_nd.vonmises_nd |
+| scifort_sampling_nd_bridge | sample_wald_nd |  |  | scifort_wald_rvs_nd_f64 |  | sampling_nd.wald_nd |
+| scifort_sampling_nd_bridge | sample_weibull_max_nd |  |  | scifort_weibull_max_rvs_nd_f64 |  | sampling_nd.weibull_max_nd |
+| scifort_sampling_nd_bridge | sample_weibull_nd |  |  | scifort_weibull_rvs_nd_f64 |  | sampling_nd.weibull_nd |
+| scifort_sampling_nd_bridge | sample_wrapcauchy_nd |  |  | scifort_wrapcauchy_rvs_nd_f64 |  | sampling_nd.wrapcauchy_nd |
+| scifort_sampling_nd_bridge | sample_yulesimon_nd |  |  | scifort_yulesimon_rvs_nd_f64 |  | sampling_nd.yulesimon_nd |
+| scifort_sampling_nd_bridge | sample_zipf_nd |  |  | scifort_zipf_rvs_nd_f64 |  | sampling_nd.zipf_nd |
+| scifort_sampling_nd_bridge | sample_zipfian_nd |  |  | scifort_zipfian_rvs_nd_f64 |  | sampling_nd.zipfian_nd |
 | scifort_semicircular_probability_bridge | semicircular_cdf | scifort_semicircular_cdf_f64 | scifort_semicircular_cdf_vec_f64 |  | scifort_semicircular_cdf_elementwise_f64 | semicircular.cdf |
 | scifort_semicircular_probability_bridge | semicircular_isf | scifort_semicircular_isf_f64 | scifort_semicircular_isf_vec_f64 |  | scifort_semicircular_isf_elementwise_f64 | semicircular.isf |
 | scifort_semicircular_probability_bridge | semicircular_logcdf | scifort_semicircular_logcdf_f64 | scifort_semicircular_logcdf_vec_f64 |  | scifort_semicircular_logcdf_elementwise_f64 | semicircular.logcdf |

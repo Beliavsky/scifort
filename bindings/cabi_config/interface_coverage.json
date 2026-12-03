@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 1835,
+    "array_adapters": 1965,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3085,
-    "python": 3007,
+    "exports": 3215,
+    "python": 3137,
     "scalar": 1172
   },
   "procedures": [
@@ -21203,6 +21203,786 @@
       "module": "scifort_sampling_bridge",
       "procedure": "sample_zipfian",
       "python": "sampling_bridge.zipfian"
+    },
+    {
+      "array_adapter": "scifort_alpha_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_alpha_nd",
+      "python": "sampling_nd.alpha_nd"
+    },
+    {
+      "array_adapter": "scifort_anglit_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_anglit_nd",
+      "python": "sampling_nd.anglit_nd"
+    },
+    {
+      "array_adapter": "scifort_arcsine_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_arcsine_nd",
+      "python": "sampling_nd.arcsine_nd"
+    },
+    {
+      "array_adapter": "scifort_argus_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_argus_nd",
+      "python": "sampling_nd.argus_nd"
+    },
+    {
+      "array_adapter": "scifort_bernoulli_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_bernoulli_nd",
+      "python": "sampling_nd.bernoulli_nd"
+    },
+    {
+      "array_adapter": "scifort_beta_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_beta_nd",
+      "python": "sampling_nd.beta_nd"
+    },
+    {
+      "array_adapter": "scifort_betabinom_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_betabinom_nd",
+      "python": "sampling_nd.betabinom_nd"
+    },
+    {
+      "array_adapter": "scifort_betanbinom_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_betanbinom_nd",
+      "python": "sampling_nd.betanbinom_nd"
+    },
+    {
+      "array_adapter": "scifort_betaprime_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_betaprime_nd",
+      "python": "sampling_nd.betaprime_nd"
+    },
+    {
+      "array_adapter": "scifort_binomial_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_binomial_nd",
+      "python": "sampling_nd.binomial_nd"
+    },
+    {
+      "array_adapter": "scifort_boltzmann_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_boltzmann_nd",
+      "python": "sampling_nd.boltzmann_nd"
+    },
+    {
+      "array_adapter": "scifort_bradford_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_bradford_nd",
+      "python": "sampling_nd.bradford_nd"
+    },
+    {
+      "array_adapter": "scifort_burr12_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_burr12_nd",
+      "python": "sampling_nd.burr12_nd"
+    },
+    {
+      "array_adapter": "scifort_burr_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_burr_nd",
+      "python": "sampling_nd.burr_nd"
+    },
+    {
+      "array_adapter": "scifort_cauchy_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_cauchy_nd",
+      "python": "sampling_nd.cauchy_nd"
+    },
+    {
+      "array_adapter": "scifort_chi2_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_chi2_nd",
+      "python": "sampling_nd.chi2_nd"
+    },
+    {
+      "array_adapter": "scifort_chi_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_chi_nd",
+      "python": "sampling_nd.chi_nd"
+    },
+    {
+      "array_adapter": "scifort_cosine_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_cosine_nd",
+      "python": "sampling_nd.cosine_nd"
+    },
+    {
+      "array_adapter": "scifort_crystalball_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_crystalball_nd",
+      "python": "sampling_nd.crystalball_nd"
+    },
+    {
+      "array_adapter": "scifort_dgamma_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_dgamma_nd",
+      "python": "sampling_nd.dgamma_nd"
+    },
+    {
+      "array_adapter": "scifort_dlaplace_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_dlaplace_nd",
+      "python": "sampling_nd.dlaplace_nd"
+    },
+    {
+      "array_adapter": "scifort_dpareto_lognorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_dpareto_lognorm_nd",
+      "python": "sampling_nd.dpareto_lognorm_nd"
+    },
+    {
+      "array_adapter": "scifort_dweibull_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_dweibull_nd",
+      "python": "sampling_nd.dweibull_nd"
+    },
+    {
+      "array_adapter": "scifort_erlang_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_erlang_nd",
+      "python": "sampling_nd.erlang_nd"
+    },
+    {
+      "array_adapter": "scifort_exponential_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_exponential_nd",
+      "python": "sampling_nd.exponential_nd"
+    },
+    {
+      "array_adapter": "scifort_exponnorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_exponnorm_nd",
+      "python": "sampling_nd.exponnorm_nd"
+    },
+    {
+      "array_adapter": "scifort_exponpow_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_exponpow_nd",
+      "python": "sampling_nd.exponpow_nd"
+    },
+    {
+      "array_adapter": "scifort_exponweib_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_exponweib_nd",
+      "python": "sampling_nd.exponweib_nd"
+    },
+    {
+      "array_adapter": "scifort_f_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_f_nd",
+      "python": "sampling_nd.f_nd"
+    },
+    {
+      "array_adapter": "scifort_fatiguelife_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_fatiguelife_nd",
+      "python": "sampling_nd.fatiguelife_nd"
+    },
+    {
+      "array_adapter": "scifort_fisk_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_fisk_nd",
+      "python": "sampling_nd.fisk_nd"
+    },
+    {
+      "array_adapter": "scifort_foldcauchy_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_foldcauchy_nd",
+      "python": "sampling_nd.foldcauchy_nd"
+    },
+    {
+      "array_adapter": "scifort_foldnorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_foldnorm_nd",
+      "python": "sampling_nd.foldnorm_nd"
+    },
+    {
+      "array_adapter": "scifort_gamma_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gamma_nd",
+      "python": "sampling_nd.gamma_nd"
+    },
+    {
+      "array_adapter": "scifort_gausshyper_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gausshyper_nd",
+      "python": "sampling_nd.gausshyper_nd"
+    },
+    {
+      "array_adapter": "scifort_genexpon_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_genexpon_nd",
+      "python": "sampling_nd.genexpon_nd"
+    },
+    {
+      "array_adapter": "scifort_genextreme_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_genextreme_nd",
+      "python": "sampling_nd.genextreme_nd"
+    },
+    {
+      "array_adapter": "scifort_gengamma_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gengamma_nd",
+      "python": "sampling_nd.gengamma_nd"
+    },
+    {
+      "array_adapter": "scifort_genhalflogistic_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_genhalflogistic_nd",
+      "python": "sampling_nd.genhalflogistic_nd"
+    },
+    {
+      "array_adapter": "scifort_genhyperbolic_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_genhyperbolic_nd",
+      "python": "sampling_nd.genhyperbolic_nd"
+    },
+    {
+      "array_adapter": "scifort_geninvgauss_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_geninvgauss_nd",
+      "python": "sampling_nd.geninvgauss_nd"
+    },
+    {
+      "array_adapter": "scifort_genlogistic_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_genlogistic_nd",
+      "python": "sampling_nd.genlogistic_nd"
+    },
+    {
+      "array_adapter": "scifort_gennorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gennorm_nd",
+      "python": "sampling_nd.gennorm_nd"
+    },
+    {
+      "array_adapter": "scifort_genpareto_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_genpareto_nd",
+      "python": "sampling_nd.genpareto_nd"
+    },
+    {
+      "array_adapter": "scifort_geometric_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_geometric_nd",
+      "python": "sampling_nd.geometric_nd"
+    },
+    {
+      "array_adapter": "scifort_gibrat_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gibrat_nd",
+      "python": "sampling_nd.gibrat_nd"
+    },
+    {
+      "array_adapter": "scifort_gompertz_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gompertz_nd",
+      "python": "sampling_nd.gompertz_nd"
+    },
+    {
+      "array_adapter": "scifort_gumbel_l_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gumbel_l_nd",
+      "python": "sampling_nd.gumbel_l_nd"
+    },
+    {
+      "array_adapter": "scifort_gumbel_r_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_gumbel_r_nd",
+      "python": "sampling_nd.gumbel_r_nd"
+    },
+    {
+      "array_adapter": "scifort_halfcauchy_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_halfcauchy_nd",
+      "python": "sampling_nd.halfcauchy_nd"
+    },
+    {
+      "array_adapter": "scifort_halfgennorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_halfgennorm_nd",
+      "python": "sampling_nd.halfgennorm_nd"
+    },
+    {
+      "array_adapter": "scifort_halflogistic_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_halflogistic_nd",
+      "python": "sampling_nd.halflogistic_nd"
+    },
+    {
+      "array_adapter": "scifort_halfnorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_halfnorm_nd",
+      "python": "sampling_nd.halfnorm_nd"
+    },
+    {
+      "array_adapter": "scifort_hypergeom_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_hypergeom_nd",
+      "python": "sampling_nd.hypergeom_nd"
+    },
+    {
+      "array_adapter": "scifort_hypsecant_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_hypsecant_nd",
+      "python": "sampling_nd.hypsecant_nd"
+    },
+    {
+      "array_adapter": "scifort_invgamma_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_invgamma_nd",
+      "python": "sampling_nd.invgamma_nd"
+    },
+    {
+      "array_adapter": "scifort_invgauss_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_invgauss_nd",
+      "python": "sampling_nd.invgauss_nd"
+    },
+    {
+      "array_adapter": "scifort_invweibull_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_invweibull_nd",
+      "python": "sampling_nd.invweibull_nd"
+    },
+    {
+      "array_adapter": "scifort_irwinhall_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_irwinhall_nd",
+      "python": "sampling_nd.irwinhall_nd"
+    },
+    {
+      "array_adapter": "scifort_jf_skew_t_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_jf_skew_t_nd",
+      "python": "sampling_nd.jf_skew_t_nd"
+    },
+    {
+      "array_adapter": "scifort_johnsonsb_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_johnsonsb_nd",
+      "python": "sampling_nd.johnsonsb_nd"
+    },
+    {
+      "array_adapter": "scifort_johnsonsu_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_johnsonsu_nd",
+      "python": "sampling_nd.johnsonsu_nd"
+    },
+    {
+      "array_adapter": "scifort_kappa3_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_kappa3_nd",
+      "python": "sampling_nd.kappa3_nd"
+    },
+    {
+      "array_adapter": "scifort_kappa4_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_kappa4_nd",
+      "python": "sampling_nd.kappa4_nd"
+    },
+    {
+      "array_adapter": "scifort_ksone_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_ksone_nd",
+      "python": "sampling_nd.ksone_nd"
+    },
+    {
+      "array_adapter": "scifort_kstwo_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_kstwo_nd",
+      "python": "sampling_nd.kstwo_nd"
+    },
+    {
+      "array_adapter": "scifort_kstwobign_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_kstwobign_nd",
+      "python": "sampling_nd.kstwobign_nd"
+    },
+    {
+      "array_adapter": "scifort_landau_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_landau_nd",
+      "python": "sampling_nd.landau_nd"
+    },
+    {
+      "array_adapter": "scifort_laplace_asymmetric_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_laplace_asymmetric_nd",
+      "python": "sampling_nd.laplace_asymmetric_nd"
+    },
+    {
+      "array_adapter": "scifort_laplace_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_laplace_nd",
+      "python": "sampling_nd.laplace_nd"
+    },
+    {
+      "array_adapter": "scifort_levy_l_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_levy_l_nd",
+      "python": "sampling_nd.levy_l_nd"
+    },
+    {
+      "array_adapter": "scifort_levy_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_levy_nd",
+      "python": "sampling_nd.levy_nd"
+    },
+    {
+      "array_adapter": "scifort_levy_stable_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_levy_stable_nd",
+      "python": "sampling_nd.levy_stable_nd"
+    },
+    {
+      "array_adapter": "scifort_loggamma_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_loggamma_nd",
+      "python": "sampling_nd.loggamma_nd"
+    },
+    {
+      "array_adapter": "scifort_logistic_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_logistic_nd",
+      "python": "sampling_nd.logistic_nd"
+    },
+    {
+      "array_adapter": "scifort_loglaplace_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_loglaplace_nd",
+      "python": "sampling_nd.loglaplace_nd"
+    },
+    {
+      "array_adapter": "scifort_lognormal_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_lognormal_nd",
+      "python": "sampling_nd.lognormal_nd"
+    },
+    {
+      "array_adapter": "scifort_logser_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_logser_nd",
+      "python": "sampling_nd.logser_nd"
+    },
+    {
+      "array_adapter": "scifort_loguniform_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_loguniform_nd",
+      "python": "sampling_nd.loguniform_nd"
+    },
+    {
+      "array_adapter": "scifort_lomax_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_lomax_nd",
+      "python": "sampling_nd.lomax_nd"
+    },
+    {
+      "array_adapter": "scifort_maxwell_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_maxwell_nd",
+      "python": "sampling_nd.maxwell_nd"
+    },
+    {
+      "array_adapter": "scifort_mielke_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_mielke_nd",
+      "python": "sampling_nd.mielke_nd"
+    },
+    {
+      "array_adapter": "scifort_moyal_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_moyal_nd",
+      "python": "sampling_nd.moyal_nd"
+    },
+    {
+      "array_adapter": "scifort_nakagami_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_nakagami_nd",
+      "python": "sampling_nd.nakagami_nd"
+    },
+    {
+      "array_adapter": "scifort_ncf_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_ncf_nd",
+      "python": "sampling_nd.ncf_nd"
+    },
+    {
+      "array_adapter": "scifort_nchypergeom_fisher_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_nchypergeom_fisher_nd",
+      "python": "sampling_nd.nchypergeom_fisher_nd"
+    },
+    {
+      "array_adapter": "scifort_nchypergeom_wallenius_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_nchypergeom_wallenius_nd",
+      "python": "sampling_nd.nchypergeom_wallenius_nd"
+    },
+    {
+      "array_adapter": "scifort_nct_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_nct_nd",
+      "python": "sampling_nd.nct_nd"
+    },
+    {
+      "array_adapter": "scifort_ncx2_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_ncx2_nd",
+      "python": "sampling_nd.ncx2_nd"
+    },
+    {
+      "array_adapter": "scifort_negative_binomial_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_negative_binomial_nd",
+      "python": "sampling_nd.negative_binomial_nd"
+    },
+    {
+      "array_adapter": "scifort_nhypergeom_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_nhypergeom_nd",
+      "python": "sampling_nd.nhypergeom_nd"
+    },
+    {
+      "array_adapter": "scifort_normal_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_normal_nd",
+      "python": "sampling_nd.normal_nd"
+    },
+    {
+      "array_adapter": "scifort_norminvgauss_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_norminvgauss_nd",
+      "python": "sampling_nd.norminvgauss_nd"
+    },
+    {
+      "array_adapter": "scifort_pareto_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_pareto_nd",
+      "python": "sampling_nd.pareto_nd"
+    },
+    {
+      "array_adapter": "scifort_pearson3_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_pearson3_nd",
+      "python": "sampling_nd.pearson3_nd"
+    },
+    {
+      "array_adapter": "scifort_planck_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_planck_nd",
+      "python": "sampling_nd.planck_nd"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_poisson_binom_nd",
+      "python": "sampling_nd.poisson_binom_nd"
+    },
+    {
+      "array_adapter": "scifort_poisson_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_poisson_nd",
+      "python": "sampling_nd.poisson_nd"
+    },
+    {
+      "array_adapter": "scifort_powerlaw_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_powerlaw_nd",
+      "python": "sampling_nd.powerlaw_nd"
+    },
+    {
+      "array_adapter": "scifort_powerlognorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_powerlognorm_nd",
+      "python": "sampling_nd.powerlognorm_nd"
+    },
+    {
+      "array_adapter": "scifort_powernorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_powernorm_nd",
+      "python": "sampling_nd.powernorm_nd"
+    },
+    {
+      "array_adapter": "scifort_randint_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_randint_nd",
+      "python": "sampling_nd.randint_nd"
+    },
+    {
+      "array_adapter": "scifort_rayleigh_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_rayleigh_nd",
+      "python": "sampling_nd.rayleigh_nd"
+    },
+    {
+      "array_adapter": "scifort_rdist_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_rdist_nd",
+      "python": "sampling_nd.rdist_nd"
+    },
+    {
+      "array_adapter": "scifort_recipinvgauss_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_recipinvgauss_nd",
+      "python": "sampling_nd.recipinvgauss_nd"
+    },
+    {
+      "array_adapter": "scifort_rel_breitwigner_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_rel_breitwigner_nd",
+      "python": "sampling_nd.rel_breitwigner_nd"
+    },
+    {
+      "array_adapter": "scifort_rice_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_rice_nd",
+      "python": "sampling_nd.rice_nd"
+    },
+    {
+      "array_adapter": "scifort_semicircular_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_semicircular_nd",
+      "python": "sampling_nd.semicircular_nd"
+    },
+    {
+      "array_adapter": "scifort_skellam_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_skellam_nd",
+      "python": "sampling_nd.skellam_nd"
+    },
+    {
+      "array_adapter": "scifort_skewcauchy_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_skewcauchy_nd",
+      "python": "sampling_nd.skewcauchy_nd"
+    },
+    {
+      "array_adapter": "scifort_skewnorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_skewnorm_nd",
+      "python": "sampling_nd.skewnorm_nd"
+    },
+    {
+      "array_adapter": "scifort_studentized_range_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_studentized_range_nd",
+      "python": "sampling_nd.studentized_range_nd"
+    },
+    {
+      "array_adapter": "scifort_t_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_t_nd",
+      "python": "sampling_nd.t_nd"
+    },
+    {
+      "array_adapter": "scifort_trapezoid_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_trapezoid_nd",
+      "python": "sampling_nd.trapezoid_nd"
+    },
+    {
+      "array_adapter": "scifort_triang_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_triang_nd",
+      "python": "sampling_nd.triang_nd"
+    },
+    {
+      "array_adapter": "scifort_truncexpon_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_truncexpon_nd",
+      "python": "sampling_nd.truncexpon_nd"
+    },
+    {
+      "array_adapter": "scifort_truncnorm_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_truncnorm_nd",
+      "python": "sampling_nd.truncnorm_nd"
+    },
+    {
+      "array_adapter": "scifort_truncpareto_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_truncpareto_nd",
+      "python": "sampling_nd.truncpareto_nd"
+    },
+    {
+      "array_adapter": "scifort_truncweibull_min_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_truncweibull_min_nd",
+      "python": "sampling_nd.truncweibull_min_nd"
+    },
+    {
+      "array_adapter": "scifort_tukeylambda_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_tukeylambda_nd",
+      "python": "sampling_nd.tukeylambda_nd"
+    },
+    {
+      "array_adapter": "scifort_uniform_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_uniform_nd",
+      "python": "sampling_nd.uniform_nd"
+    },
+    {
+      "array_adapter": "scifort_vonmises_line_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_vonmises_line_nd",
+      "python": "sampling_nd.vonmises_line_nd"
+    },
+    {
+      "array_adapter": "scifort_vonmises_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_vonmises_nd",
+      "python": "sampling_nd.vonmises_nd"
+    },
+    {
+      "array_adapter": "scifort_wald_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_wald_nd",
+      "python": "sampling_nd.wald_nd"
+    },
+    {
+      "array_adapter": "scifort_weibull_max_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_weibull_max_nd",
+      "python": "sampling_nd.weibull_max_nd"
+    },
+    {
+      "array_adapter": "scifort_weibull_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_weibull_nd",
+      "python": "sampling_nd.weibull_nd"
+    },
+    {
+      "array_adapter": "scifort_wrapcauchy_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_wrapcauchy_nd",
+      "python": "sampling_nd.wrapcauchy_nd"
+    },
+    {
+      "array_adapter": "scifort_yulesimon_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_yulesimon_nd",
+      "python": "sampling_nd.yulesimon_nd"
+    },
+    {
+      "array_adapter": "scifort_zipf_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_zipf_nd",
+      "python": "sampling_nd.zipf_nd"
+    },
+    {
+      "array_adapter": "scifort_zipfian_rvs_nd_f64",
+      "module": "scifort_sampling_nd_bridge",
+      "procedure": "sample_zipfian_nd",
+      "python": "sampling_nd.zipfian_nd"
     },
     {
       "bulk": "scifort_semicircular_cdf_vec_f64",

@@ -1,0 +1,8255 @@
+{
+  "generated_symbol_count": 130,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_alpha_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_alpha_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_anglit_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_anglit_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_arcsine_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_arcsine_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "chi",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_argus_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "chi": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_argus_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "p",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_bernoulli_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bernoulli_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_beta_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_beta_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_betabinom_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betabinom_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "n",
+        "a",
+        "b",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_betanbinom_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betanbinom_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_betaprime_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_betaprime_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "n",
+        "p",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_binomial_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_binomial_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "lambda_",
+        "n",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_boltzmann_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lambda_": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_boltzmann_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_bradford_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_bradford_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "d",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_burr12_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "d": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_burr12_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "d",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_burr_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "d": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_burr_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_cauchy_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cauchy_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "df",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_chi2_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_chi2_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "df",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_chi_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_chi_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_cosine_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cosine_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "beta",
+        "m",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_crystalball_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "beta": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_crystalball_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_dgamma_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dgamma_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_dlaplace_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dlaplace_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "u",
+        "s",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_dpareto_lognorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ],
+        "u": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dpareto_lognorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_dweibull_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dweibull_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_erlang_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_erlang_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_exponential_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_exponential_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "k",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_exponnorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_exponnorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_exponpow_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_exponpow_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_exponweib_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_exponweib_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "dfn",
+        "dfd",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_f_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dfd": [
+          "n_samples"
+        ],
+        "dfn": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_f_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_fatiguelife_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fatiguelife_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_fisk_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fisk_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_foldcauchy_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_foldcauchy_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_foldnorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_foldnorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gamma_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gamma_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "c",
+        "z",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gausshyper_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ],
+        "z": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gausshyper_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_genexpon_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genexpon_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_genextreme_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genextreme_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gengamma_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gengamma_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_genhalflogistic_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genhalflogistic_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "p",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_genhyperbolic_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genhyperbolic_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "p",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_geninvgauss_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_geninvgauss_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_genlogistic_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genlogistic_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "beta",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gennorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "beta": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gennorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_genpareto_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genpareto_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "p",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_geometric_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_geometric_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gibrat_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gibrat_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gompertz_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gompertz_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gumbel_l_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gumbel_l_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_gumbel_r_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gumbel_r_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_halfcauchy_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_halfcauchy_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "beta",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_halfgennorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "beta": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_halfgennorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_halflogistic_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_halflogistic_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_halfnorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_halfnorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "m",
+        "n",
+        "draws",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_hypergeom_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "draws": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypergeom_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_hypsecant_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_hypsecant_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_invgamma_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgamma_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "mu_shape",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_invgauss_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "mu_shape": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invgauss_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_invweibull_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invweibull_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "n",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_irwinhall_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_irwinhall_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_jf_skew_t_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_jf_skew_t_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_johnsonsb_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_johnsonsb_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_johnsonsu_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_johnsonsu_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_kappa3_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kappa3_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "h",
+        "k",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_kappa4_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h": [
+          "n_samples"
+        ],
+        "k": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kappa4_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "n",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_ksone_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ksone_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "n",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_kstwo_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kstwo_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_kstwobign_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kstwobign_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_landau_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_landau_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "kappa",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_laplace_asymmetric_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "kappa": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_laplace_asymmetric_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_laplace_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_laplace_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_levy_l_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_levy_l_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_levy_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_levy_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "alpha",
+        "beta",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_levy_stable_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "n_samples"
+        ],
+        "beta": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_levy_stable_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_loggamma_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loggamma_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_logistic_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logistic_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_loglaplace_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loglaplace_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "s",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_lognormal_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lognormal_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "p",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_logser_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logser_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_loguniform_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_loguniform_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_lomax_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lomax_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_maxwell_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_maxwell_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "k",
+        "s",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_mielke_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mielke_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_moyal_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_moyal_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "nu",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_nakagami_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "nu": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nakagami_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "dfn",
+        "dfd",
+        "nc",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_ncf_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dfd": [
+          "n_samples"
+        ],
+        "dfn": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "nc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ncf_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_nchypergeom_fisher_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "draws": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "odds": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_fisher_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "m",
+        "n",
+        "draws",
+        "odds",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_nchypergeom_wallenius_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "draws": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "odds": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nchypergeom_wallenius_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "df",
+        "nc",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_nct_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "nc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nct_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "df",
+        "nc",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_ncx2_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "nc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ncx2_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "n",
+        "p",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_negative_binomial_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "p": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_negative_binomial_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "m",
+        "n",
+        "r",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_nhypergeom_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "m": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "r": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nhypergeom_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_normal_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_normal_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_norminvgauss_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_norminvgauss_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_pareto_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pareto_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "skew",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_pearson3_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ],
+        "skew": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pearson3_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "lambda_",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_planck_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lambda_": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_planck_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "p",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples",
+        "n_prob"
+      ],
+      "dimensions": {
+        "n_prob": 0,
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_poisson_binom_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_prob": {
+            "argument": "p",
+            "axis": 1
+          },
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_prob": 0,
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "p": [
+          "n_prob",
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "mu",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_poisson_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "mu": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_powerlaw_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powerlaw_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "s",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_powerlognorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "s": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powerlognorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_powernorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_powernorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "low",
+        "high",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_randint_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "high": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "low": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_randint_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_rayleigh_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_rayleigh_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_rdist_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_rdist_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "mu_shape",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_recipinvgauss_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "mu_shape": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_recipinvgauss_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "rho",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_rel_breitwigner_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "rho": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_rel_breitwigner_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_rice_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_rice_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_semicircular_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_semicircular_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "mu1",
+        "mu2",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_skellam_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "mu1": [
+          "n_samples"
+        ],
+        "mu2": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_skellam_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_skewcauchy_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_skewcauchy_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_skewnorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_skewnorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "k",
+        "df",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_studentized_range_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_samples"
+        ],
+        "k": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_studentized_range_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "df",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_t_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_t_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "d",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_trapezoid_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "d": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_trapezoid_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_triang_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_triang_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_truncexpon_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncexpon_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_truncnorm_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncnorm_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "b",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_truncpareto_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncpareto_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "a",
+        "b",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_truncweibull_min_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "b": [
+          "n_samples"
+        ],
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_truncweibull_min_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "lam",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_tukeylambda_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lam": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_tukeylambda_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_uniform_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_uniform_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "kappa",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_vonmises_line_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "kappa": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vonmises_line_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "kappa",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_vonmises_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "kappa": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_vonmises_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_wald_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wald_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_weibull_max_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_weibull_max_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_weibull_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_weibull_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "c",
+        "loc",
+        "scale",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_wrapcauchy_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ],
+        "scale": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wrapcauchy_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "alpha",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_yulesimon_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "alpha": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yulesimon_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_zipf_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipf_rvs_nd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "samples",
+        "a",
+        "n",
+        "loc",
+        "status"
+      ],
+      "dimension_order": [
+        "n_samples"
+      ],
+      "dimensions": {
+        "n_samples": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sample_zipfian_nd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_samples": {
+            "argument": "loc",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_samples": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "n_samples"
+        ],
+        "loc": [
+          "n_samples"
+        ],
+        "n": [
+          "n_samples"
+        ],
+        "samples": [
+          "n_samples"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_zipfian_rvs_nd_f64"
+      ]
+    }
+  ],
+  "public_api_count": 130,
+  "source": "src/c_api/sampling_nd_bridge.f90",
+  "source_sha256": "59f42bd5c4870c0c8eef85646468f4640fd3bd5f8a4cc14dc3e2a3d81ea7472c"
+}
