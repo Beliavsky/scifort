@@ -5327,3 +5327,19 @@ python -m unittest discover -s bindings\python\tests -p test_distribution_batch.
 python -m unittest discover -s bindings\python\tests -p test_multivariate_parameters_batch.py -v
 fpm test --profile debug --target test_distribution_batch
 ```
+
+## Distribution scores
+
+`api.score` broadcasts six native log-density/log-mass derivative routines:
+noncentral F, t and chi-square; Skellam; Fisher and Wallenius noncentral
+hypergeometric. Results contain the log value, named parameter/observation
+derivatives and `point_status`. These methods are SciFort extensions and use
+standardized/unshifted native coordinates. See the
+[contracts, limits and examples](../../docs/score_batch_c_api.md) and
+[checked shape table](../../docs/score_batch_bridge_shapes.md).
+The raw generated group is `api.score_batch`.
+
+```bat
+set PYTHONPATH=bindings\python
+python -m unittest discover -s bindings\python\tests -p test_score_batch.py -v
+```

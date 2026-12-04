@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2048,
+    "array_adapters": 2054,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3298,
-    "python": 3220,
+    "exports": 3304,
+    "python": 3226,
     "scalar": 1172
   },
   "procedures": [
@@ -22379,6 +22379,42 @@
       "module": "scifort_sampling_nd_bridge",
       "procedure": "sample_zipfian_nd",
       "python": "sampling_nd.zipfian_nd"
+    },
+    {
+      "array_adapter": "scifort_ncf_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "ncf_logpdf_derivatives",
+      "python": "score_batch.ncf_logpdf_derivatives"
+    },
+    {
+      "array_adapter": "scifort_nchypergeom_fisher_logpmf_derivative_odds_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "nchypergeom_fisher_logpmf_derivative_odds",
+      "python": "score_batch.nchypergeom_fisher_logpmf_derivative_odds"
+    },
+    {
+      "array_adapter": "scifort_nchypergeom_wallenius_logpmf_derivative_odds_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "nchypergeom_wallenius_logpmf_derivative_odds",
+      "python": "score_batch.nchypergeom_wallenius_logpmf_derivative_odds"
+    },
+    {
+      "array_adapter": "scifort_nct_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "nct_logpdf_derivatives",
+      "python": "score_batch.nct_logpdf_derivatives"
+    },
+    {
+      "array_adapter": "scifort_ncx2_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "ncx2_logpdf_derivatives",
+      "python": "score_batch.ncx2_logpdf_derivatives"
+    },
+    {
+      "array_adapter": "scifort_skellam_logpmf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "skellam_logpmf_derivatives",
+      "python": "score_batch.skellam_logpmf_derivatives"
     },
     {
       "bulk": "scifort_semicircular_cdf_vec_f64",

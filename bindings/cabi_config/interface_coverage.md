@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3298 |
+| exports | 3304 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2048 |
+| array_adapters | 2054 |
 | elementwise | 1172 |
-| python | 3220 |
+| python | 3226 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3073,6 +3073,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sampling_nd_bridge | sample_yulesimon_nd |  |  | scifort_yulesimon_rvs_nd_f64 |  | sampling_nd.yulesimon_nd |
 | scifort_sampling_nd_bridge | sample_zipf_nd |  |  | scifort_zipf_rvs_nd_f64 |  | sampling_nd.zipf_nd |
 | scifort_sampling_nd_bridge | sample_zipfian_nd |  |  | scifort_zipfian_rvs_nd_f64 |  | sampling_nd.zipfian_nd |
+| scifort_score_batch_bridge | ncf_logpdf_derivatives |  |  | scifort_ncf_logpdf_derivatives_batch_f64 |  | score_batch.ncf_logpdf_derivatives |
+| scifort_score_batch_bridge | nchypergeom_fisher_logpmf_derivative_odds |  |  | scifort_nchypergeom_fisher_logpmf_derivative_odds_batch_f64 |  | score_batch.nchypergeom_fisher_logpmf_derivative_odds |
+| scifort_score_batch_bridge | nchypergeom_wallenius_logpmf_derivative_odds |  |  | scifort_nchypergeom_wallenius_logpmf_derivative_odds_batch_f64 |  | score_batch.nchypergeom_wallenius_logpmf_derivative_odds |
+| scifort_score_batch_bridge | nct_logpdf_derivatives |  |  | scifort_nct_logpdf_derivatives_batch_f64 |  | score_batch.nct_logpdf_derivatives |
+| scifort_score_batch_bridge | ncx2_logpdf_derivatives |  |  | scifort_ncx2_logpdf_derivatives_batch_f64 |  | score_batch.ncx2_logpdf_derivatives |
+| scifort_score_batch_bridge | skellam_logpmf_derivatives |  |  | scifort_skellam_logpmf_derivatives_batch_f64 |  | score_batch.skellam_logpmf_derivatives |
 | scifort_semicircular_probability_bridge | semicircular_cdf | scifort_semicircular_cdf_f64 | scifort_semicircular_cdf_vec_f64 |  | scifort_semicircular_cdf_elementwise_f64 | semicircular.cdf |
 | scifort_semicircular_probability_bridge | semicircular_isf | scifort_semicircular_isf_f64 | scifort_semicircular_isf_vec_f64 |  | scifort_semicircular_isf_elementwise_f64 | semicircular.isf |
 | scifort_semicircular_probability_bridge | semicircular_logcdf | scifort_semicircular_logcdf_f64 | scifort_semicircular_logcdf_vec_f64 |  | scifort_semicircular_logcdf_elementwise_f64 | semicircular.logcdf |

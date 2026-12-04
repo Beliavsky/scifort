@@ -13,6 +13,7 @@ from .multivariate_sampling import MultivariateSampling
 from .probability import Probabilities
 from .multivariate_parameters import MultivariateParameters
 from .distribution_batch import PoissonBinomialBatch, NormalInverseGammaBatch
+from .score import Scores
 from .power_transform import PowerTransforms
 from .random import RandomState
 from .kde import GaussianKDE
@@ -38,6 +39,7 @@ class Scifort(API):
         self.multivariate_parameters = MultivariateParameters(self)
         self.poisson_binom_batch = PoissonBinomialBatch(self)
         self.normal_inverse_gamma_batch = NormalInverseGammaBatch(self)
+        self.score = Scores(self)
         self.power_transform = PowerTransforms(self._library)
 
     def rng(self, seed=12345):
@@ -60,5 +62,5 @@ class Scifort(API):
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
-           'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
+           'Scores', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

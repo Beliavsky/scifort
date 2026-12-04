@@ -1,3 +1,17 @@
+## 2026-12-04 - Distribution score batch interfaces
+
+The six assumed-shape adapters, reviewed manifest, generated explicit-shape
+wrappers and Python score facade are original MIT SciFort interface work.
+They call the existing noncentral F/t/chi-square, Skellam and Fisher/Wallenius
+noncentral hypergeometric derivative routines without importing numerical
+implementation code or constants. Existing numerical provenance and notices
+remain applicable. New interface guards protect native integer conversions,
+loop limits and recurrence/workspace capacities; these limits are documented
+separately from mathematical support. Tests use independent public SciPy
+log-density/log-mass evaluations and finite differences, exact rational
+combinatorial weights or ordered draw-type enumeration, and direct native/C
+comparisons. No numerical kernel, license or existing public symbol changed.
+
 ## 2026-12-04 - Distribution parameter batch interfaces
 
 The twelve assumed-shape adapters, reviewed manifest, generated explicit-shape

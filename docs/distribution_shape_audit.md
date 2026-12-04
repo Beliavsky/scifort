@@ -117,3 +117,16 @@ sampler also documents matching output lengths and permitted empties. No native
 numerical or argument-comment edits were needed. New bridge declarations and
 the private capacity helper are documented in the
 [batch contract](distribution_batch_c_api.md).
+
+## Distribution score batches (2026-12-04)
+
+Reviewed all six adapters in
+[`score_batch_bridge.f90`](../src/c_api/score_batch_bridge.f90), including every
+input, derivative output and per-point flag. Each assumed-shape array has the
+matching `(nbatch)` contract, empty extent permission and integer-capacity
+requirements. Scalar guard helpers have no array constraints. The original
+noncentral F/t/chi-square, Skellam and Fisher/Wallenius derivative procedures
+have scalar arguments; Wallenius private allocatable PMF/derivative outputs
+already document their `(draws+1)` shape and `0:draws` bounds. No numerical source
+edit was needed. The [generated table](score_batch_bridge_shapes.md) and
+[interface contract](score_batch_c_api.md) document the reviewed adapters.

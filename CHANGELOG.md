@@ -1,3 +1,15 @@
+## 2026-12-04 - Batched distribution scores
+
+- Add six native/C/Python score interfaces for noncentral F, t and chi-square,
+  Skellam, and Fisher/Wallenius noncentral hypergeometric distributions.
+- Broadcast observations and parameters, return all native derivatives with
+  per-point NaN flags, and support caller-owned output buffers.
+- Guard unsafe integer conversions/recurrences before native evaluation;
+  document standardized coordinates, capacity limits and assumed-shape arrays.
+- Add exact native/C agreement, independent SciPy derivative references,
+  rational finite-population enumeration and compiled C/C++ clients.
+  Native numerical algorithms, generator templates and shared runtime are unchanged.
+
 ## 2026-12-04 - Poisson-binomial and normal-inverse-gamma parameter batches
 
 - Add twelve native/C/Python batch interfaces: eight Poisson-binomial probability

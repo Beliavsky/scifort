@@ -20831,6 +20831,13 @@
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "score_batch": {
+      "manifests": [
+        "bindings/cabi_config/score_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

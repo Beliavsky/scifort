@@ -149,6 +149,7 @@
 #include "scifort_generated_rice.h"
 #include "scifort_generated_sampling.h"
 #include "scifort_generated_sampling_nd.h"
+#include "scifort_generated_score_batch.h"
 #include "scifort_generated_semicircular.h"
 #include "scifort_generated_skellam.h"
 #include "scifort_generated_skewcauchy.h"

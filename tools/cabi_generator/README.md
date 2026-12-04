@@ -1588,3 +1588,10 @@ scores retain their event axis, while paired samples have two scalar outputs
 per parameter slice. The generator itself is unchanged in this batch. See the
 [contract](../../docs/distribution_batch_c_api.md) and
 [reviewed native shapes](../../docs/distribution_batch_bridge_shapes.md).
+
+The reviewed `bindings/cabi_config/score_batch.json` manifest adds six
+standardized distribution score batches. It exercises existing generated
+explicit-shape rank-one inputs and multiple real/integer outputs; generator
+templates are unchanged. See the
+[score batch contract](../../docs/score_batch_c_api.md) for numerical guards and
+[shape annotations](../../docs/score_batch_bridge_shapes.md).
