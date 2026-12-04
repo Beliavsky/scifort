@@ -12,6 +12,7 @@ program test_special_gamma_combinatorics
     real(dp) :: neg_inf
     real(dp) :: pos_inf
     real(dp) :: values(4)
+    integer :: failures = 0
 
     nan_value = ieee_value(1.0_dp, ieee_quiet_nan)
     pos_inf = ieee_value(1.0_dp, ieee_positive_inf)
@@ -45,8 +46,9 @@ program test_special_gamma_combinatorics
         0.5641895835477564_dp, 4.0e-15_dp)
     call check_rel('poch negative noninteger', poch(-0.5_dp, 1.5_dp), &
         -0.28209479177387814_dp, 4.0e-15_dp)
-    call check_close('poch negative integer one', poch(-2.5_dp, 1.0_dp), -2.5_dp, 0.0_dp)
-    call check_close('poch negative integer two', poch(-2.5_dp, 2.0_dp), 3.75_dp, 0.0_dp)
+    ! Log-gamma differences followed by exp need not recover exact binary values.
+    call check_rel('poch negative integer one', poch(-2.5_dp, 1.0_dp), -2.5_dp, 4.0e-15_dp)
+    call check_rel('poch negative integer two', poch(-2.5_dp, 2.0_dp), 3.75_dp, 4.0e-15_dp)
     call check_close('poch integer cancellation', poch(-2.0_dp, 3.0_dp), 0.0_dp, 0.0_dp)
     call check_close('poch negative shift', poch(-3.0_dp, -2.0_dp), 0.05_dp, 2.0e-16_dp)
     ! The log-gamma ratio followed by exp need not recover a binary-exact half.
@@ -67,8 +69,9 @@ program test_special_gamma_combinatorics
     call check_rel('beta negative continuation', beta(-0.5_dp, 1.5_dp), &
         -3.1415926535897927_dp, 5.0e-15_dp)
     call check_true('beta signed zero continuation', sign(1.0_dp, beta(-0.5_dp, 0.5_dp)) < 0.0_dp)
-    call check_close('beta integer cancellation one', beta(-2.0_dp, 1.0_dp), -0.5_dp, 0.0_dp)
-    call check_close('beta integer cancellation two', beta(-2.0_dp, 2.0_dp), 0.5_dp, 0.0_dp)
+    ! Integer cancellation also uses log-gamma differences followed by exp.
+    call check_rel('beta integer cancellation one', beta(-2.0_dp, 1.0_dp), -0.5_dp, 3.0e-15_dp)
+    call check_rel('beta integer cancellation two', beta(-2.0_dp, 2.0_dp), 0.5_dp, 3.0e-15_dp)
     call check_rel('beta integer cancellation three', beta(-4.0_dp, 3.0_dp), &
         -1.0_dp / 12.0_dp, 3.0e-15_dp)
     call check_rel('beta negative general', beta(-2.25_dp, 3.5_dp), &
@@ -105,6 +108,13 @@ program test_special_gamma_combinatorics
     call check_rel('beta elemental first', values(1), -3.1415926535897927_dp, 5.0e-15_dp)
     call check_close('beta elemental last', values(4), 0.2_dp, 2.0e-16_dp)
 
+    values = beta([-2.0_dp, -2.0_dp, 1.0_dp, 2.0_dp], &
+        [1.0_dp, 2.0_dp, -2.0_dp, -2.0_dp])
+    call check_rel('beta elemental cancellation one', values(1), -0.5_dp, 3.0e-15_dp)
+    call check_rel('beta elemental cancellation two', values(2), 0.5_dp, 3.0e-15_dp)
+    call check_rel('beta swapped cancellation one', values(3), -0.5_dp, 3.0e-15_dp)
+    call check_rel('beta swapped cancellation two', values(4), 0.5_dp, 3.0e-15_dp)
+
     values = poch([0.5_dp, -2.5_dp, 3.0_dp, 10.25_dp], &
         [0.5_dp, 2.0_dp, -2.0_dp, -3.5_dp])
     call check_rel('poch elemental first', values(1), 0.5641895835477564_dp, 4.0e-15_dp)
@@ -114,6 +124,10 @@ program test_special_gamma_combinatorics
     call check_rel('polygamma elemental first', values(1), 4.93480220054468_dp, 4.0e-15_dp)
     call check_rel('polygamma elemental last', values(4), 0.10516633568168575_dp, 4.0e-15_dp)
 
+    if (failures > 0) then
+        print '(a,i0)', 'Gamma combinatorics failures: ', failures
+        error stop 1
+    end if
     print *, 'Gamma combinatorics special-function tests passed'
 
 contains
@@ -130,7 +144,7 @@ contains
             print *, ' actual  = ', actual
             print *, ' expected= ', expected
             print *, ' tolerance=', tolerance
-            error stop 1
+            failures = failures + 1
         end if
     end subroutine check_close
 
@@ -147,7 +161,7 @@ contains
             print *, ' actual  = ', actual
             print *, ' expected= ', expected
             print *, ' relative tolerance=', tolerance
-            error stop 1
+            failures = failures + 1
         end if
     end subroutine check_rel
 
@@ -157,7 +171,7 @@ contains
 
         if (.not. condition) then
             print *, 'FAIL ', name
-            error stop 1
+            failures = failures + 1
         end if
     end subroutine check_true
 

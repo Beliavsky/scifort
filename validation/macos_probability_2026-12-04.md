@@ -136,3 +136,42 @@ every symmetric CDF tie. Improving those original tail sums is separate work.
 The full FPM suite was not rerun for this bounded native-module/test change.
 Unchanged gamma implementation and unrelated modules were not modified. The
 existing CI debug step will run the full suite, including the new native test.
+
+## Follow-up: beta integer cancellation assertion
+
+The subsequent macOS job reported `beta integer cancellation one`. Its
+`beta(-2,1) = -0.5` reference is mathematically exact, but the implementation
+evaluates `exp(gammaln(1)-gammaln(3)+gammaln(2))` and applies a negative sign.
+The intermediate logarithms and exponential need not recover an exact binary
+half across math libraries. The supplied log did not include the actual value,
+so the magnitude of the macOS discrepancy has not yet been measured.
+
+An audit of all remaining zero-tolerance assertions in this test found four
+finite gamma-ratio cases: `beta(-2,1)`, `beta(-2,2)`, `poch(-2.5,1)` and
+`poch(-2.5,2)`. They now use relative tolerances `3e-15` for beta and `4e-15`
+for Pochhammer, matching neighboring reference checks. Explicit zero/one
+branches and the small integer binomial direct-product check remain exact.
+Elemental cancellation and both beta argument orders have added coverage.
+Test helpers now report every failing assertion before returning nonzero,
+including actual and expected values for numerical failures.
+
+Only the test and documentation changed in this follow-up. No implementation,
+coefficients, public interface, build plan or provenance notices changed.
+The updated gamma test passed on Windows gfortran 16.2.0 r3 and
+17.0.0 20260510 experimental at both `-O0 -g` and `-O3`, with
+`-fcheck=all -fbacktrace -Werror=implicit-interface -std=f2018` in all cases.
+These checks recompiled the updated test, using the direct imports described
+above, and linked the unchanged dependency objects from the four isolated
+build directories. The compile command for each directory was:
+
+```text
+<compiler> <optimization> -fcheck=all -fbacktrace -Werror=implicit-interface -std=f2018 -I <directory> <directory>/test_gamma.f90 <directory>/*.o -o <directory>/test_gamma.exe
+<directory>/test_gamma.exe
+```
+
+The object wildcard above describes the expanded object list passed to the
+compiler by the validation script; it is not a CMD command to copy verbatim.
+Compiler Explorer Linux gfortran 14.2 and 16.2 also passed the updated test
+with the checked options and API configuration described above. These checks
+cover the only changed executable, so unrelated numerical tests were not rerun.
+Actual macOS behavior still needs confirmation from the next Actions run.

@@ -1,3 +1,11 @@
+## 2026-12-04 - Make remaining gamma-ratio assertions portable
+
+- Replace four remaining zero-tolerance beta/Pochhammer gamma-ratio checks
+  with small relative tolerances; keep explicit endpoint and direct-product
+  checks exact. Numerical implementations are unchanged.
+- Cover elemental and swapped-argument beta cancellation, and report all
+  failures in the gamma-combinatorics test before returning a failing status.
+
 ## 2026-12-04 - Stabilize hypergeometric quantiles and a gamma test
 
 - Search the smaller hypergeometric tail in PPF and ISF so log-gamma rounding
