@@ -34,7 +34,7 @@ jobs:
           "$CC" --version
           "$CXX" --version
 
-      - uses: fortran-lang/setup-fpm@v11
+      - uses: fortran-lang/setup-fpm@v12
         if: runner.os != 'macOS'
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
