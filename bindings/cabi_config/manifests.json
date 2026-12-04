@@ -172,5 +172,6 @@
   "density_batch.json",
   "categorical_density_batch.json",
   "multivariate_sampling_batch.json",
-  "multivariate_probability_batch.json"
+  "multivariate_probability_batch.json",
+  "multivariate_parameters_batch.json"
 ]

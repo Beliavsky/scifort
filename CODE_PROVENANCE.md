@@ -1,3 +1,16 @@
+## 2026-12-04 - Multivariate parameter batch interfaces
+
+The assumed-shape fitting/marginal bridges, reviewed manifest, generated C
+adapters, Python facade and generator validation extensions are original MIT
+SciFort interface work. They call existing native normal fitting and normal/t
+marginal routines without importing or adapting external implementation code.
+Existing numerical provenance and license notices remain applicable. Native
+comparisons preserve fixed-parameter presence, covariance centering/divisor,
+partial failures, matrix triangle and index order; independent tests use simple
+sample moments and matrix selection. Failed marginal batch outputs are
+initialized to NaN explicitly, while original single-point contracts remain
+unchanged. No coefficients, numerical dependency or license changes were made.
+
 ## 2026-12-04 - Multivariate probability batch interfaces
 
 The five assumed-shape adapters, reviewed manifest, generated explicit-shape

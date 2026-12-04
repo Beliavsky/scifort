@@ -599,5 +599,5 @@
   ],
   "public_api_count": 13,
   "source": "src/stats/multivariate_normal.f90",
-  "source_sha256": "a2c7e9874bf81da8b722fc1597a3c854c00ea152962ad93e444044d7c45080b3"
+  "source_sha256": "33bbef5be156160283d47de5b4596220ce1f98f92fd002ed56593e79c05c7bde"
 }

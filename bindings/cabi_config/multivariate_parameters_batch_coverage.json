@@ -1,0 +1,256 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "data",
+        "mean",
+        "cov",
+        "point_status",
+        "status",
+        "has_fixed_mean",
+        "fixed_mean",
+        "has_fixed_cov",
+        "fixed_cov"
+      ],
+      "dimension_order": [
+        "n",
+        "k",
+        "nbatch"
+      ],
+      "dimensions": {
+        "k": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_arrays": {
+        "fixed_cov": "has_fixed_cov",
+        "fixed_mean": "has_fixed_mean"
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "normal_fit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "k": {
+            "argument": "data",
+            "axis": 2
+          },
+          "n": {
+            "argument": "data",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "data",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "k": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "data": [
+          "n",
+          "k",
+          "nbatch"
+        ],
+        "fixed_cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "fixed_mean": [
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_fit_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dimensions",
+        "mean",
+        "cov",
+        "marginal_mean",
+        "marginal_cov",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "m",
+        "nbatch"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normal_marginal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "dimensions",
+            "axis": 1
+          },
+          "n": {
+            "argument": "mean",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "mean",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "dimensions": [
+          "m",
+          "nbatch"
+        ],
+        "marginal_cov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "marginal_mean": [
+          "m",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_marginal_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "dimensions",
+        "loc",
+        "shape",
+        "marginal_loc",
+        "marginal_shape",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "m",
+        "nbatch"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "t_marginal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "dimensions",
+            "axis": 1
+          },
+          "n": {
+            "argument": "loc",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "loc",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dimensions": [
+          "m",
+          "nbatch"
+        ],
+        "loc": [
+          "n",
+          "nbatch"
+        ],
+        "marginal_loc": [
+          "m",
+          "nbatch"
+        ],
+        "marginal_shape": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "shape": [
+          "n",
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_t_marginal_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/multivariate_parameters_batch_bridge.f90",
+  "source_sha256": "777dfc03c236e6684186489d3e51c65b7d4b6eedca5a3c33f4092b5c5d401cae"
+}

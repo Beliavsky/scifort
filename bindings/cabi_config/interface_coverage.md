@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3283 |
+| exports | 3286 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2033 |
+| array_adapters | 2036 |
 | elementwise | 1172 |
-| python | 3205 |
+| python | 3208 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2535,6 +2535,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_multivariate_normal | multivariate_status_invalid_shape |  |  |  |  |  |
 | scifort_multivariate_normal | multivariate_status_linalg_failure |  |  |  |  |  |
 | scifort_multivariate_normal | multivariate_status_success |  |  |  |  |  |
+| scifort_multivariate_parameters_batch_bridge | normal_fit |  |  | scifort_multivariate_normal_fit_batch_f64 |  | multivariate_parameters_batch.normal_fit |
+| scifort_multivariate_parameters_batch_bridge | normal_marginal |  |  | scifort_multivariate_normal_marginal_batch_f64 |  | multivariate_parameters_batch.normal_marginal |
+| scifort_multivariate_parameters_batch_bridge | t_marginal |  |  | scifort_multivariate_t_marginal_batch_f64 |  | multivariate_parameters_batch.t_marginal |
 | scifort_multivariate_probability_batch_bridge | normal_box |  |  | scifort_multivariate_normal_box_batch_f64 |  | multivariate_probability_batch.normal_box |
 | scifort_multivariate_probability_batch_bridge | normal_cdf |  |  | scifort_multivariate_normal_cdf_batch_f64 |  | multivariate_probability_batch.normal_cdf |
 | scifort_multivariate_probability_batch_bridge | normal_logcdf |  |  | scifort_multivariate_normal_logcdf_batch_f64 |  | multivariate_probability_batch.normal_logcdf |

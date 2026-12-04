@@ -373,7 +373,7 @@ contains
         !! Only the lower matrix triangle is used; all entries must be finite.
         !! Invalid input leaves both output arrays unchanged.
         implicit none
-        integer, intent(in) :: dimensions(:) !! shape (m); one-based indices of retained variables; must be unique
+        integer, intent(in) :: dimensions(:) !! shape (m); unique indices in 1:n, in requested order
         real(dp), intent(in) :: mean(:) !! shape (n); original mean vector
         real(dp), intent(in) :: cov(:, :) !! shape (n,n); original covariance matrix; lower triangle is authoritative
         real(dp), intent(out) :: marginal_mean(:) !! shape (m); selected mean vector, in requested order
@@ -600,6 +600,7 @@ contains
         !! @require k >= 1
         !! Optional fixed parameters are held constant; absent parameters are estimated.
         !! Covariance uses divisor k, including when the mean is fixed; k=1 is allowed.
+        !! With a fixed mean, covariance is centered on that mean, not the sample mean.
         !! Fixed covariance is PSD and lower-triangle authoritative; all entries must be finite.
         !! Invalid data/fixed mean gives NaNs in both outputs; invalid fixed covariance
         !! retains the computed/fixed mean and gives a NaN covariance (status 2).

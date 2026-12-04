@@ -194,9 +194,9 @@ def prepare(policy, root, py_name):
                     for arg, dim in rules.items():
                         info = metadata.get(arg, {})
                         if (arg not in inputs or info.get('category') != 'integer'
-                                or info.get('rank') != 1 or not isinstance(dim, str)
+                                or info.get('rank') not in (1, 2) or not isinstance(dim, str)
                                 or dim not in entry['dimensions'] or arg in values):
-                            raise ValueError('zero-based indices need required rank-one integer inputs and a bound dimension')
+                            raise ValueError('zero-based indices need required rank-one/two integer inputs and a bound dimension')
                         if any(arg in entry['policy'].get(key, {}) for key in ('integer_limits', 'integer_sums')):
                             raise ValueError('zero-based indices cannot combine with native integer guards')
                     spec['zero_based_indices'] = rules

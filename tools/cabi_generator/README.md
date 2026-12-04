@@ -737,7 +737,7 @@ names to `{ "integer_input": "bound_dimension" }`. For example:
 }
 ```
 
-Only required rank-one integer input arrays qualify. The bound must be a declared
+Only required rank-one/two integer input arrays qualify. The bound must be a declared
 dimension. Unknown/unused policies, defaults and combinations with native integer
 range/sum guards are rejected. Python checks every index in `[0,n)` before
 narrowing, copies it into widened signed storage, adds one, and passes C-int
@@ -758,7 +758,7 @@ C presence flags with `optional_arrays`:
 }
 ```
 
-Only real rank-one/two `optional, intent(in)` arrays are supported, in selected
+Only real rank-one/two/three `optional, intent(in)` arrays are supported, in selected
 subroutines and array-input functions. Optional scalar/output arrays, unknown
 arguments, flag-name collisions and
 non-identifier flags are rejected. The mapping must be nonempty when supplied.
@@ -1568,3 +1568,13 @@ diagnostic outputs. Numerical errors are per-point; call-level guards precede
 evaluation. Box status zero does not imply convergence to the requested target.
 See the [contract](../../docs/multivariate_probability_batch_c_api.md) and
 [reviewed native shapes](../../docs/multivariate_probability_batch_bridge_shapes.md).
+
+The [multivariate parameter batch manifest](../../bindings/cabi_config/multivariate_parameters_batch.json)
+adds normal fitting and normal/t marginal extraction. Optional rank-three real
+input arrays retain native presence semantics for covariance batches; required
+rank-two integer index arrays use the explicit Python-only zero-based policy.
+Independent fixtures exercise both capabilities without SciFort dependencies.
+The `MultivariateParameters` facade packs trailing row-observation/event axes,
+broadcasts fixed parameters/index lists, and preserves native per-slice fit
+statuses and partial results. See the [contract](../../docs/multivariate_parameters_batch_c_api.md)
+and [reviewed array shapes](../../docs/multivariate_parameters_batch_bridge_shapes.md).

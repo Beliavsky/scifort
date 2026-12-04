@@ -5281,3 +5281,25 @@ set PYTHONPATH=bindings\python
 python -m unittest discover -s bindings\python\tests -p test_probability_batch.py -v
 fpm test --profile debug --target test_multivariate_probability_batch
 ```
+
+## Batched multivariate fitting and marginal parameters
+
+`api.multivariate_parameters.normal_fit(data, fixed_mean=None, fixed_cov=None)`
+fits row observations with trailing data shape `(observations, variables)`.
+Fixed means/covariances broadcast with leading data batches. Covariance uses
+the native maximum-likelihood divisor and is centered on the fixed mean when
+one is supplied. `normal_marginal` and `t_marginal` accept broadcast zero-based
+integer index lists and retain requested order and lower-triangle semantics.
+
+These SciFort extension methods return named parameter arrays and per-slice
+native `point_status`, accepting caller-owned outputs and empty batches.
+Fitting retains native partial failure results; failed marginal slices return
+NaNs. Existing single-point interfaces and numerical kernels are unchanged.
+See the [full contract and examples](../../docs/multivariate_parameters_batch_c_api.md)
+and [reviewed native shapes](../../docs/multivariate_parameters_batch_bridge_shapes.md).
+
+```bat
+set PYTHONPATH=bindings\python
+python -m unittest discover -s bindings\python\tests -p test_multivariate_parameters_batch.py -v
+fpm test --profile debug --target test_multivariate_parameters_batch
+```

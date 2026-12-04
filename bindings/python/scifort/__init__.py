@@ -11,6 +11,7 @@ from .summary import Summaries
 from .density import Densities
 from .multivariate_sampling import MultivariateSampling
 from .probability import Probabilities
+from .multivariate_parameters import MultivariateParameters
 from .power_transform import PowerTransforms
 from .random import RandomState
 from .kde import GaussianKDE
@@ -33,6 +34,7 @@ class Scifort(API):
         self.density = Densities(self)
         self.multivariate_sampling = MultivariateSampling(self)
         self.probability = Probabilities(self)
+        self.multivariate_parameters = MultivariateParameters(self)
         self.power_transform = PowerTransforms(self._library)
 
     def rng(self, seed=12345):
@@ -53,5 +55,6 @@ class Scifort(API):
 
 
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
-           'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
+           'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
+           'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2033,
+    "array_adapters": 2036,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3283,
-    "python": 3205,
+    "exports": 3286,
+    "python": 3208,
     "scalar": 1172
   },
   "procedures": [
@@ -18399,6 +18399,24 @@
       "module": "scifort_multivariate_normal",
       "procedure": "multivariate_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_fit_batch_f64",
+      "module": "scifort_multivariate_parameters_batch_bridge",
+      "procedure": "normal_fit",
+      "python": "multivariate_parameters_batch.normal_fit"
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_marginal_batch_f64",
+      "module": "scifort_multivariate_parameters_batch_bridge",
+      "procedure": "normal_marginal",
+      "python": "multivariate_parameters_batch.normal_marginal"
+    },
+    {
+      "array_adapter": "scifort_multivariate_t_marginal_batch_f64",
+      "module": "scifort_multivariate_parameters_batch_bridge",
+      "procedure": "t_marginal",
+      "python": "multivariate_parameters_batch.t_marginal"
     },
     {
       "array_adapter": "scifort_multivariate_normal_box_batch_f64",

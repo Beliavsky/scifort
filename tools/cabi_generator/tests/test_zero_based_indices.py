@@ -61,6 +61,63 @@ class IndexPolicyTests(fixtures.PythonArrayGeneratorTests):
         self.array['subroutines']['row_sums']['integer_limits']={'indices':dict(minimum=1,maximum=10)}
         with self.assertRaises(ValueError):self.generate()
 
+    def test_rank_three_index_policy_is_rejected(self):
+        source=SOURCE.replace('indices(:) !! shape (nrows)',
+                              'indices(:,:,:) !! shape (nrows,ncols,ncols)')
+        (self.root/'array_ops.f90').write_text(source,encoding='ascii')
+        self.array['subroutines']['row_sums']['shapes']['indices']=['nrows','ncols','ncols']
+        with self.assertRaisesRegex(ValueError, 'rank-one/two'):
+            self.generate()
+
+    @unittest.skipUnless(shutil.which('gfortran') and shutil.which('python'),'compiler/Python required')
+    def test_rank_two_index_conversion_and_bounds(self):
+        source=SOURCE.replace('indices(:) !! shape (nrows)',
+                              'indices(:,:) !! shape (nrows,ncols)')
+        source=source.replace('y(:) !! shape (nrows)', 'y(:,:) !! shape (nrows,ncols)')
+        source=source.replace('integer :: i','integer :: i,j').replace(
+            '    do i=1,size(a,1)\n        y(i)=a(i,indices(i))\n    end do',
+            '    do j=1,size(a,2)\n        do i=1,size(a,1)\n'
+            '            y(i,j)=a(i,indices(i,j))\n        end do\n    end do')
+        (self.root/'array_ops.f90').write_text(source,encoding='ascii')
+        shapes=self.array['subroutines']['row_sums']['shapes']
+        shapes['indices']=['nrows','ncols'];shapes['y']=['nrows','ncols']
+        outputs=self.generate();outputs.update(generate.generate(self.array,self.root))
+        for path,text in outputs.items():
+            path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8')
+        script=self.root/'rank2.py'
+        script.write_text('''import ctypes as C
+import sys
+import numpy as np
+sys.path.insert(0,sys.argv[1])
+from example._generated import Matrices
+api=Matrices(C.CDLL(sys.argv[2]))
+a=np.array([[10.,20.,30.],[40.,50.,60.]])
+indices=np.array([[2,0,1],[1,2,0]],dtype=np.int64)
+indices.flags.writeable=False
+for item in (indices,indices.astype('>i8'),indices.astype(np.uint64),
+             np.repeat(indices,2,axis=1)[:,::2]):
+ result=api.row_sums(a,item)
+ assert result.status==0
+ np.testing.assert_array_equal(result.outputs['y'],[[30.,10.,20.],[50.,60.,40.]])
+ np.testing.assert_array_equal(item,indices)
+for bad in (np.full((2,3),-1),np.full((2,3),3),np.full((2,3),2**64-1,dtype=np.uint64),
+            np.ones((2,3),dtype=float),np.zeros((2,3),dtype=bool),np.zeros((3,2),dtype=int)):
+ output=np.full((2,3),777.,order='F')
+ try:api.row_sums(a,bad,out={'y':output})
+ except (TypeError,ValueError):pass
+ else:raise AssertionError(bad)
+ np.testing.assert_array_equal(output,777.)
+try:api.row_sums(a,indices,out={'y':a})
+except ValueError:pass
+else:raise AssertionError('input/output alias accepted')
+''',encoding='ascii')
+        for index,flags in enumerate((['-O0','-g','-fcheck=all'],['-O3'])):
+            folder=self.root/str(index);folder.mkdir()
+            library=folder/('example.dll' if __import__('os').name=='nt' else 'example.so')
+            run(['gfortran',*flags,'-shared','-fPIC',self.root/'array_ops.f90',
+                 self.root/'array_api.f90','-o',library],folder)
+            run(['python',script,self.root/'python',library],folder)
+
     @unittest.skipUnless(shutil.which('gfortran') and shutil.which('python'),'compiler/Python required')
     def test_compiled_conversion_bounds_layout_and_aliasing(self):
         outputs=self.generate();outputs.update(generate.generate(self.array,self.root))

@@ -412,7 +412,7 @@ contains
         !! Only the lower matrix triangle is used; all entries must be finite.
         !! Invalid input leaves both output arrays unchanged.
         implicit none
-        integer, intent(in) :: dimensions(:) !! shape (m); one-based unique indices of retained variables
+        integer, intent(in) :: dimensions(:) !! shape (m); unique indices in 1:n, in requested order
         real(dp), intent(in) :: loc(:) !! shape (n); original location vector
         real(dp), intent(in) :: shape(:, :) !! shape (n,n); original shape matrix; lower triangle is authoritative
         real(dp), intent(out) :: marginal_loc(:) !! shape (m); selected location vector

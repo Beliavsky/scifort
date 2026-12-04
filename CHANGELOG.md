@@ -1,3 +1,15 @@
+## 2026-12-04 - Batched multivariate fitting and marginal parameters
+
+- Add native/C/Python batch interfaces for normal maximum-likelihood fitting
+  and normal/Student t marginal extraction, preserving all four fixed-parameter
+  fit modes, native partial results and per-slice statuses.
+- Broadcast observation/event batches, validate zero-based Python index lists
+  before conversion and accept caller-owned parameter/status outputs.
+- Extend the reusable generator to optional rank-three real inputs and rank-two
+  integer index translation; add independent fixtures and compiled clients.
+- Document all new assumed-shape contracts and native index/centering details.
+  Existing numerical algorithms, C symbols and runtime code are unchanged.
+
 ## 2026-12-04 - Batched multivariate probabilities and box diagnostics
 
 - Add five explicit-state native/C/Python batch interfaces for normal CDF,

@@ -20809,6 +20809,21 @@
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "multivariate_parameters_batch": {
+      "manifests": [
+        "bindings/cabi_config/multivariate_parameters_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {},
+      "zero_based_indices": {
+        "normal_marginal": {
+          "dimensions": "n"
+        },
+        "t_marginal": {
+          "dimensions": "n"
+        }
+      }
     }
   },
   "reduction_facades": {

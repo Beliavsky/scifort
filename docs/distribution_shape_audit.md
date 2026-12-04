@@ -98,3 +98,12 @@ adapters, with constrained arrays documented in declarations and
 The existing integration helper contracts were inspected; the public box
 procedures now clarify error-estimate and convergence semantics. See the
 [batch probability contract](multivariate_probability_batch_c_api.md).
+
+The next parameter batch adds three reviewed public adapters for normal fitting
+and normal/t marginal extraction. Its private capacity helper documents its
+unrestricted extent-vector length and rejection rules. Native declarations now
+state retained-index ranges explicitly, and the fit description clarifies
+centering on a fixed mean. The existing private normal/t parameter-processing
+and symmetric-copy array contracts were reviewed without executable edits.
+See the [parameter batch contract](multivariate_parameters_batch_c_api.md) and
+[generated shapes](multivariate_parameters_batch_bridge_shapes.md).

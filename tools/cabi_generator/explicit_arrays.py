@@ -244,9 +244,9 @@ def prepare(config, api, identifier, source_lines):
                 raise ValueError(f'{name}: integer intent(inout) arguments are unsupported')
             if arg in promoted and (rank or intent != 'in' or 'optional' not in attrs):
                 raise ValueError(f'{name}: promoted optional inputs must be real/integer scalars')
-            if arg in optional_arrays and (category != 'real' or not 1 <= rank <= 2 or intent != 'in'
+            if arg in optional_arrays and (category != 'real' or not 1 <= rank <= 3 or intent != 'in'
                                           or 'optional' not in attrs):
-                raise ValueError(f'{name}: optional arrays must be real rank-one/two optional intent(in)')
+                raise ValueError(f'{name}: optional arrays must be real rank-one/two/three optional intent(in)')
             metadata[arg] = dict(intent=intent, rank=rank, category=category)
             if (is_function or arg in optional_arrays or arg in promoted) and 'optional' in attrs:
                 metadata[arg]['optional'] = True
@@ -259,7 +259,7 @@ def prepare(config, api, identifier, source_lines):
             info = metadata.get(arg, {})
             if (info.get('category') != 'real' or not info.get('rank')
                     or info.get('intent') != 'in' or not info.get('optional')):
-                raise ValueError(f'{name}: optional arrays must be real rank-one/two optional intent(in)')
+                raise ValueError(f'{name}: optional arrays must be real rank-one/two/three optional intent(in)')
         shapes = policy["shapes"]
         array_names = {a for a, value in metadata.items() if value["rank"]}
         if scalar_only and (array_names or shapes):

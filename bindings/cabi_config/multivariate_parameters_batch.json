@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/multivariate_parameters_batch_bridge.f90",
+  "module": "scifort_multivariate_parameters_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_multivariate_parameters_batch",
+  "header_guard": "SCIFORT_GENERATED_MULTIVARIATE_PARAMETERS_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "normal_fit": {
+      "symbol": "scifort_multivariate_normal_fit_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "data": [
+          "n",
+          "k",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "fixed_mean": [
+          "n",
+          "nbatch"
+        ],
+        "fixed_cov": [
+          "n",
+          "n",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched multivariate normal fit.",
+      "optional_arrays": {
+        "fixed_mean": "has_fixed_mean",
+        "fixed_cov": "has_fixed_cov"
+      }
+    },
+    "normal_marginal": {
+      "symbol": "scifort_multivariate_normal_marginal_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dimensions": [
+          "m",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "marginal_mean": [
+          "m",
+          "nbatch"
+        ],
+        "marginal_cov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched multivariate normal marginal."
+    },
+    "t_marginal": {
+      "symbol": "scifort_multivariate_t_marginal_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "dimensions": [
+          "m",
+          "nbatch"
+        ],
+        "loc": [
+          "n",
+          "nbatch"
+        ],
+        "shape": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "marginal_loc": [
+          "m",
+          "nbatch"
+        ],
+        "marginal_shape": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched multivariate t marginal."
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/multivariate_parameters_batch_generated.f90",
+    "header": "include/scifort_generated_multivariate_parameters_batch.h",
+    "coverage": "bindings/cabi_config/multivariate_parameters_batch_coverage.json",
+    "shape_documentation": "docs/multivariate_parameters_batch_bridge_shapes.md"
+  },
+  "argument_docs": {
+    "has_fixed_mean": "0 estimate means; 1 use fixed means",
+    "has_fixed_cov": "0 estimate covariances; 1 use fixed covariances",
+    "n": "original event dimension, >= 1",
+    "m": "retained event dimension, 1 through n",
+    "k": "observations per fit, >= 1",
+    "nbatch": "number of parameter sets, >= 0",
+    "data": "observations by column in each fit",
+    "mean": "original or fitted mean vectors",
+    "cov": "original or fitted covariance matrices",
+    "loc": "original location vectors",
+    "shape": "original shape matrices; lower triangle authoritative",
+    "dimensions": "one-based unique retained indices in requested order",
+    "marginal_mean": "selected mean vectors; NaN for failed slices",
+    "marginal_cov": "selected covariance matrices; NaN for failed slices",
+    "marginal_loc": "selected location vectors; NaN for failed slices",
+    "marginal_shape": "selected shape matrices; NaN for failed slices",
+    "fixed_mean": "fixed means when present; otherwise estimate means",
+    "fixed_cov": "fixed PSD covariances when present; otherwise estimate",
+    "point_status": "native status for each parameter set",
+    "status": "0 processed; 1 invalid shape or capacity"
+  }
+}
