@@ -107,3 +107,13 @@ centering on a fixed mean. The existing private normal/t parameter-processing
 and symmetric-copy array contracts were reviewed without executable edits.
 See the [parameter batch contract](multivariate_parameters_batch_c_api.md) and
 [generated shapes](multivariate_parameters_batch_bridge_shapes.md).
+
+The Poisson-binomial/normal-inverse-gamma batch adds twelve reviewed adapters
+with [generated shapes](distribution_batch_bridge_shapes.md). The original
+Poisson-binomial public probability/score procedures and private table/tail
+helpers already document constrained arrays; its validator safely accepts
+arbitrary candidate lengths and rejects empty input. The original paired-array
+sampler also documents matching output lengths and permitted empties. No native
+numerical or argument-comment edits were needed. New bridge declarations and
+the private capacity helper are documented in the
+[batch contract](distribution_batch_c_api.md).

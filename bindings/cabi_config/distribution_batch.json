@@ -1,0 +1,481 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/distribution_batch_bridge.f90",
+  "module": "scifort_distribution_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_distribution_batch",
+  "header_guard": "SCIFORT_GENERATED_DISTRIBUTION_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "poisson_binom_pmf": {
+      "symbol": "scifort_poisson_binom_pmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_pmf."
+    },
+    "poisson_binom_logpmf": {
+      "symbol": "scifort_poisson_binom_logpmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_logpmf."
+    },
+    "poisson_binom_cdf": {
+      "symbol": "scifort_poisson_binom_cdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_cdf."
+    },
+    "poisson_binom_sf": {
+      "symbol": "scifort_poisson_binom_sf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_sf."
+    },
+    "poisson_binom_logcdf": {
+      "symbol": "scifort_poisson_binom_logcdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_logcdf."
+    },
+    "poisson_binom_logsf": {
+      "symbol": "scifort_poisson_binom_logsf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_logsf."
+    },
+    "poisson_binom_ppf": {
+      "symbol": "scifort_poisson_binom_ppf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "probability": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_ppf."
+    },
+    "poisson_binom_isf": {
+      "symbol": "scifort_poisson_binom_isf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "probability": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_isf."
+    },
+    "poisson_binom_logpmf_derivative_p": {
+      "symbol": "scifort_poisson_binom_logpmf_derivative_p_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "count": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dpvec": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched poisson_binom_logpmf_derivative_p."
+    },
+    "normal_inverse_gamma_pdf": {
+      "symbol": "scifort_normal_inverse_gamma_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "nbatch"
+        ],
+        "s2": [
+          "nbatch"
+        ],
+        "mu": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched normal_inverse_gamma_pdf."
+    },
+    "normal_inverse_gamma_logpdf": {
+      "symbol": "scifort_normal_inverse_gamma_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "nbatch"
+        ],
+        "s2": [
+          "nbatch"
+        ],
+        "mu": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched normal_inverse_gamma_logpdf."
+    },
+    "normal_inverse_gamma_rvs": {
+      "symbol": "scifort_normal_inverse_gamma_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mu": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "x": [
+          "nbatch"
+        ],
+        "s2": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched normal_inverse_gamma_rvs.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/distribution_batch_generated.f90",
+    "header": "include/scifort_generated_distribution_batch.h",
+    "coverage": "bindings/cabi_config/distribution_batch_coverage.json",
+    "shape_documentation": "docs/distribution_batch_bridge_shapes.md"
+  },
+  "argument_docs": {
+    "n": "number of Bernoulli trials; 1 through INT_MAX-1",
+    "nbatch": "number of evaluations, >= 0",
+    "k": "real observation; tail methods floor after shifting",
+    "p": "finite Bernoulli probabilities in [0,1]",
+    "probability": "tail probabilities in [0,1]",
+    "loc": "finite support shifts",
+    "count": "unshifted integer-valued observations",
+    "logf": "native log probability mass",
+    "dpvec": "native derivatives of log mass with respect to p",
+    "x": "normal components or paired samples",
+    "s2": "variance components or paired samples",
+    "mu": "finite normal locations",
+    "lmbda": "finite positive normal precision multipliers",
+    "a": "finite positive inverse-gamma shapes",
+    "b": "finite positive inverse-gamma scales",
+    "state": "caller-owned RNG components, advanced in slice order",
+    "value": "native probability or log probability",
+    "point_status": "0 no NaN outputs; 1 at least one native NaN",
+    "status": "0 processed; 1 shape/workspace; 4 invalid RNG state"
+  }
+}

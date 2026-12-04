@@ -20824,6 +20824,13 @@
           "dimensions": "n"
         }
       }
+    },
+    "distribution_batch": {
+      "manifests": [
+        "bindings/cabi_config/distribution_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

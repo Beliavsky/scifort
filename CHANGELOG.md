@@ -1,3 +1,16 @@
+## 2026-12-04 - Poisson-binomial and normal-inverse-gamma parameter batches
+
+- Add twelve native/C/Python batch interfaces: eight Poisson-binomial probability
+  and quantile methods, its probability-vector score, normal-inverse-gamma joint
+  PDF/log-PDF and explicit-state paired sampling.
+- Broadcast parameter/trial axes, retain native endpoint/tail/score behavior and
+  RNG advancement, and return per-point NaN flags with caller-owned outputs.
+- Share reviewed Python batch packing with multivariate parameter facades;
+  preserve their signatures and validate original-buffer/state aliases.
+- Document all new assumed-shape arrays and workspace limits; add independent
+  references and native/C/C++/Python transport tests. Numerical kernels and
+  generator/runtime implementations are unchanged.
+
 ## 2026-12-04 - Batched multivariate fitting and marginal parameters
 
 - Add native/C/Python batch interfaces for normal maximum-likelihood fitting

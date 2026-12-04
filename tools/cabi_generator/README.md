@@ -1578,3 +1578,13 @@ The `MultivariateParameters` facade packs trailing row-observation/event axes,
 broadcasts fixed parameters/index lists, and preserves native per-slice fit
 statuses and partial results. See the [contract](../../docs/multivariate_parameters_batch_c_api.md)
 and [reviewed array shapes](../../docs/multivariate_parameters_batch_bridge_shapes.md).
+
+The [distribution batch manifest](../../bindings/cabi_config/distribution_batch.json)
+adds twelve Poisson-binomial and normal-inverse-gamma probability/score/density/
+paired-sampling adapters using the existing explicit-array and state-codec
+protocols. The two family facades use a shared handwritten metadata-driven batch
+packer, also used by multivariate parameter operations. Probability-vector
+scores retain their event axis, while paired samples have two scalar outputs
+per parameter slice. The generator itself is unchanged in this batch. See the
+[contract](../../docs/distribution_batch_c_api.md) and
+[reviewed native shapes](../../docs/distribution_batch_bridge_shapes.md).

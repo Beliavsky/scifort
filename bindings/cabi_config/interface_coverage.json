@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2036,
+    "array_adapters": 2048,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3286,
-    "python": 3208,
+    "exports": 3298,
+    "python": 3220,
     "scalar": 1172
   },
   "procedures": [
@@ -8091,6 +8091,78 @@
       "module": "scifort_discrete_likelihood_nd_bridge",
       "procedure": "likelihood_nd_zipfian_nnlf_int",
       "python": "likelihood_nd.zipfian_nnlf_int"
+    },
+    {
+      "array_adapter": "scifort_normal_inverse_gamma_logpdf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "normal_inverse_gamma_logpdf",
+      "python": "distribution_batch.normal_inverse_gamma_logpdf"
+    },
+    {
+      "array_adapter": "scifort_normal_inverse_gamma_pdf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "normal_inverse_gamma_pdf",
+      "python": "distribution_batch.normal_inverse_gamma_pdf"
+    },
+    {
+      "array_adapter": "scifort_normal_inverse_gamma_rvs_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "normal_inverse_gamma_rvs",
+      "python": "distribution_batch.normal_inverse_gamma_rvs"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_cdf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_cdf",
+      "python": "distribution_batch.poisson_binom_cdf"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_isf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_isf",
+      "python": "distribution_batch.poisson_binom_isf"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_logcdf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_logcdf",
+      "python": "distribution_batch.poisson_binom_logcdf"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_logpmf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_logpmf",
+      "python": "distribution_batch.poisson_binom_logpmf"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_logpmf_derivative_p_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_logpmf_derivative_p",
+      "python": "distribution_batch.poisson_binom_logpmf_derivative_p"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_logsf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_logsf",
+      "python": "distribution_batch.poisson_binom_logsf"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_pmf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_pmf",
+      "python": "distribution_batch.poisson_binom_pmf"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_ppf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_ppf",
+      "python": "distribution_batch.poisson_binom_ppf"
+    },
+    {
+      "array_adapter": "scifort_poisson_binom_sf_batch_f64",
+      "module": "scifort_distribution_batch_bridge",
+      "procedure": "poisson_binom_sf",
+      "python": "distribution_batch.poisson_binom_sf"
     },
     {
       "bulk": "scifort_bdtr_vec_f64",

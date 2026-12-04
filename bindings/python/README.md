@@ -5303,3 +5303,27 @@ set PYTHONPATH=bindings\python
 python -m unittest discover -s bindings\python\tests -p test_multivariate_parameters_batch.py -v
 fpm test --profile debug --target test_multivariate_parameters_batch
 ```
+
+## Poisson-binomial and normal-inverse-gamma parameter batches
+
+`api.poisson_binom_batch` broadcasts trailing trial vectors with observations,
+support shifts and quantile probabilities. It provides PMF/log-PMF, CDF/SF and
+their logarithms, PPF/ISF, and `logpmf_derivative_p` with a trailing trial-axis
+score. `api.normal_inverse_gamma_batch` broadcasts joint `pdf`/`logpdf` inputs
+and draws paired `x`/`s2` samples with explicit state and optional complete `size`.
+
+All twelve SciFort extension methods retain native numerical behavior and
+return named arrays plus per-point NaN flags. Empty batches, original-input
+alias checks and caller-owned outputs are supported. Paired draws consume the
+same stream in Fortran batch order as sequential native calls. The reviewed
+batch packer is shared with the multivariate parameter facade; numerical
+kernels, existing interfaces and generated runtime code are unchanged.
+See the [contract and examples](../../docs/distribution_batch_c_api.md) and
+[reviewed shape tables](../../docs/distribution_batch_bridge_shapes.md).
+
+```bat
+set PYTHONPATH=bindings\python
+python -m unittest discover -s bindings\python\tests -p test_distribution_batch.py -v
+python -m unittest discover -s bindings\python\tests -p test_multivariate_parameters_batch.py -v
+fpm test --profile debug --target test_distribution_batch
+```

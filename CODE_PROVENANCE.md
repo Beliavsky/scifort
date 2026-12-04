@@ -1,3 +1,16 @@
+## 2026-12-04 - Distribution parameter batch interfaces
+
+The twelve assumed-shape adapters, reviewed manifest, generated explicit-shape
+wrappers, Python family facades and shared packing helper are original MIT
+SciFort interface work. They call existing Poisson-binomial probability/score
+and normal-inverse-gamma density/sampling procedures without importing numerical
+code, constants or dependencies. Existing numerical provenance and notices remain
+applicable. Tests use independent rational enumeration of Bernoulli outcomes
+and leave-one-out masses, density factorization into existing normal and
+inverse-gamma public reference functions, and native/saved-uniform comparisons
+for paired RNG consumption. No numerical algorithm, license or existing public
+symbol was changed. Per-point NaN flags are an explicit new adapter contract.
+
 ## 2026-12-04 - Multivariate parameter batch interfaces
 
 The assumed-shape fitting/marginal bridges, reviewed manifest, generated C

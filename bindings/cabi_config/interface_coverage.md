@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3286 |
+| exports | 3298 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2036 |
+| array_adapters | 2048 |
 | elementwise | 1172 |
-| python | 3208 |
+| python | 3220 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1253,6 +1253,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipfian_loglikelihood_int |  |  | scifort_zipfian_loglikelihood_reduce_int_f64 |  | likelihood_nd.zipfian_loglikelihood_int |
 | scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipfian_nnlf |  |  | scifort_zipfian_nnlf_reduce_f64 |  | likelihood_nd.zipfian_nnlf |
 | scifort_discrete_likelihood_nd_bridge | likelihood_nd_zipfian_nnlf_int |  |  | scifort_zipfian_nnlf_reduce_int_f64 |  | likelihood_nd.zipfian_nnlf_int |
+| scifort_distribution_batch_bridge | normal_inverse_gamma_logpdf |  |  | scifort_normal_inverse_gamma_logpdf_batch_f64 |  | distribution_batch.normal_inverse_gamma_logpdf |
+| scifort_distribution_batch_bridge | normal_inverse_gamma_pdf |  |  | scifort_normal_inverse_gamma_pdf_batch_f64 |  | distribution_batch.normal_inverse_gamma_pdf |
+| scifort_distribution_batch_bridge | normal_inverse_gamma_rvs |  |  | scifort_normal_inverse_gamma_rvs_batch_f64 |  | distribution_batch.normal_inverse_gamma_rvs |
+| scifort_distribution_batch_bridge | poisson_binom_cdf |  |  | scifort_poisson_binom_cdf_batch_f64 |  | distribution_batch.poisson_binom_cdf |
+| scifort_distribution_batch_bridge | poisson_binom_isf |  |  | scifort_poisson_binom_isf_batch_f64 |  | distribution_batch.poisson_binom_isf |
+| scifort_distribution_batch_bridge | poisson_binom_logcdf |  |  | scifort_poisson_binom_logcdf_batch_f64 |  | distribution_batch.poisson_binom_logcdf |
+| scifort_distribution_batch_bridge | poisson_binom_logpmf |  |  | scifort_poisson_binom_logpmf_batch_f64 |  | distribution_batch.poisson_binom_logpmf |
+| scifort_distribution_batch_bridge | poisson_binom_logpmf_derivative_p |  |  | scifort_poisson_binom_logpmf_derivative_p_batch_f64 |  | distribution_batch.poisson_binom_logpmf_derivative_p |
+| scifort_distribution_batch_bridge | poisson_binom_logsf |  |  | scifort_poisson_binom_logsf_batch_f64 |  | distribution_batch.poisson_binom_logsf |
+| scifort_distribution_batch_bridge | poisson_binom_pmf |  |  | scifort_poisson_binom_pmf_batch_f64 |  | distribution_batch.poisson_binom_pmf |
+| scifort_distribution_batch_bridge | poisson_binom_ppf |  |  | scifort_poisson_binom_ppf_batch_f64 |  | distribution_batch.poisson_binom_ppf |
+| scifort_distribution_batch_bridge | poisson_binom_sf |  |  | scifort_poisson_binom_sf_batch_f64 |  | distribution_batch.poisson_binom_sf |
 | scifort_distribution_special_bridge | special_bdtr | scifort_bdtr_f64 | scifort_bdtr_vec_f64 |  | scifort_bdtr_elementwise_f64 | special.bdtr |
 | scifort_distribution_special_bridge | special_bdtrc | scifort_bdtrc_f64 | scifort_bdtrc_vec_f64 |  | scifort_bdtrc_elementwise_f64 | special.bdtrc |
 | scifort_distribution_special_bridge | special_bdtri | scifort_bdtri_f64 | scifort_bdtri_vec_f64 |  | scifort_bdtri_elementwise_f64 | special.bdtri |

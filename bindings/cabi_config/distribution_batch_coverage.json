@@ -1,0 +1,786 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "s2",
+        "mu",
+        "lmbda",
+        "a",
+        "b",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normal_inverse_gamma_logpdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "mu",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "mu": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "s2": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_normal_inverse_gamma_logpdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "s2",
+        "mu",
+        "lmbda",
+        "a",
+        "b",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normal_inverse_gamma_pdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "mu",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "mu": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "s2": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_normal_inverse_gamma_pdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "mu",
+        "lmbda",
+        "a",
+        "b",
+        "x",
+        "s2",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normal_inverse_gamma_rvs",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "mu",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "lmbda": [
+          "nbatch"
+        ],
+        "mu": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "s2": [
+          "nbatch"
+        ],
+        "x": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_normal_inverse_gamma_rvs_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_cdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_cdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "probability",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_isf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "probability": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_isf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_logcdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_logcdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_logpmf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_logpmf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "count",
+        "p",
+        "logf",
+        "dpvec",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_logpmf_derivative_p",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "count": [
+          "nbatch"
+        ],
+        "dpvec": [
+          "n",
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_logpmf_derivative_p_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_logsf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_logsf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_pmf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_pmf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "probability",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_ppf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "probability": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_ppf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "k",
+        "p",
+        "loc",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "poisson_binom_sf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "p",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "p",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "k": [
+          "nbatch"
+        ],
+        "loc": [
+          "nbatch"
+        ],
+        "p": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_binom_sf_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/distribution_batch_bridge.f90",
+  "source_sha256": "39c95c8a789fbd1ba341ab59f71d400aba5ad463b1cc9ebc382674ccc8c80e54"
+}
