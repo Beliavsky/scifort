@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3243 |
+| exports | 3255 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1993 |
+| array_adapters | 2005 |
 | elementwise | 1172 |
-| python | 3165 |
+| python | 3177 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1037,6 +1037,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_crystalball_probability_bridge | crystalball_pdf | scifort_crystalball_pdf_f64 | scifort_crystalball_pdf_vec_f64 |  | scifort_crystalball_pdf_elementwise_f64 | crystalball.pdf |
 | scifort_crystalball_probability_bridge | crystalball_ppf | scifort_crystalball_ppf_f64 | scifort_crystalball_ppf_vec_f64 |  | scifort_crystalball_ppf_elementwise_f64 | crystalball.ppf |
 | scifort_crystalball_probability_bridge | crystalball_sf | scifort_crystalball_sf_f64 | scifort_crystalball_sf_vec_f64 |  | scifort_crystalball_sf_elementwise_f64 | crystalball.sf |
+| scifort_density_batch_bridge | density_invwishart_logpdf |  |  | scifort_invwishart_logpdf_batch_f64 |  | density_batch.invwishart_logpdf |
+| scifort_density_batch_bridge | density_invwishart_pdf |  |  | scifort_invwishart_pdf_batch_f64 |  | density_batch.invwishart_pdf |
+| scifort_density_batch_bridge | density_matrix_normal_logpdf |  |  | scifort_matrix_normal_logpdf_batch_f64 |  | density_batch.matrix_normal_logpdf |
+| scifort_density_batch_bridge | density_matrix_normal_pdf |  |  | scifort_matrix_normal_pdf_batch_f64 |  | density_batch.matrix_normal_pdf |
+| scifort_density_batch_bridge | density_matrix_t_logpdf |  |  | scifort_matrix_t_logpdf_batch_f64 |  | density_batch.matrix_t_logpdf |
+| scifort_density_batch_bridge | density_matrix_t_pdf |  |  | scifort_matrix_t_pdf_batch_f64 |  | density_batch.matrix_t_pdf |
+| scifort_density_batch_bridge | density_multivariate_normal_logpdf |  |  | scifort_multivariate_normal_logpdf_batch_f64 |  | density_batch.multivariate_normal_logpdf |
+| scifort_density_batch_bridge | density_multivariate_normal_pdf |  |  | scifort_multivariate_normal_pdf_batch_f64 |  | density_batch.multivariate_normal_pdf |
+| scifort_density_batch_bridge | density_multivariate_t_logpdf |  |  | scifort_multivariate_t_logpdf_batch_f64 |  | density_batch.multivariate_t_logpdf |
+| scifort_density_batch_bridge | density_multivariate_t_pdf |  |  | scifort_multivariate_t_pdf_batch_f64 |  | density_batch.multivariate_t_pdf |
+| scifort_density_batch_bridge | density_wishart_logpdf |  |  | scifort_wishart_logpdf_batch_f64 |  | density_batch.wishart_logpdf |
+| scifort_density_batch_bridge | density_wishart_pdf |  |  | scifort_wishart_pdf_batch_f64 |  | density_batch.wishart_pdf |
 | scifort_dgamma_probability_bridge | dgamma_cdf | scifort_dgamma_cdf_f64 | scifort_dgamma_cdf_vec_f64 |  | scifort_dgamma_cdf_elementwise_f64 | dgamma.cdf |
 | scifort_dgamma_probability_bridge | dgamma_isf | scifort_dgamma_isf_f64 | scifort_dgamma_isf_vec_f64 |  | scifort_dgamma_isf_elementwise_f64 | dgamma.isf |
 | scifort_dgamma_probability_bridge | dgamma_logcdf | scifort_dgamma_logcdf_f64 | scifort_dgamma_logcdf_vec_f64 |  | scifort_dgamma_logcdf_elementwise_f64 | dgamma.logcdf |

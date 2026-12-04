@@ -1,0 +1,525 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/density_batch_bridge.f90",
+  "module": "scifort_density_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_density_batch",
+  "header_guard": "SCIFORT_GENERATED_DENSITY_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "density_wishart_pdf": {
+      "symbol": "scifort_wishart_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent wishart pdf evaluations by slice."
+    },
+    "density_wishart_logpdf": {
+      "symbol": "scifort_wishart_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent wishart logpdf evaluations by slice."
+    },
+    "density_invwishart_pdf": {
+      "symbol": "scifort_invwishart_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent invwishart pdf evaluations by slice."
+    },
+    "density_invwishart_logpdf": {
+      "symbol": "scifort_invwishart_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent invwishart logpdf evaluations by slice."
+    },
+    "density_matrix_normal_pdf": {
+      "symbol": "scifort_matrix_normal_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "rowcov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "colcov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent matrix_normal pdf evaluations by slice."
+    },
+    "density_matrix_normal_logpdf": {
+      "symbol": "scifort_matrix_normal_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "rowcov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "colcov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent matrix_normal logpdf evaluations by slice."
+    },
+    "density_matrix_t_pdf": {
+      "symbol": "scifort_matrix_t_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "row_spread": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "col_spread": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent matrix_t pdf evaluations by slice."
+    },
+    "density_matrix_t_logpdf": {
+      "symbol": "scifort_matrix_t_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "row_spread": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "col_spread": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent matrix_t logpdf evaluations by slice."
+    },
+    "density_multivariate_normal_pdf": {
+      "symbol": "scifort_multivariate_normal_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "d",
+          "nbatch"
+        ],
+        "mean": [
+          "d",
+          "nbatch"
+        ],
+        "cov": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "allow_singular": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_normal pdf evaluations by slice."
+    },
+    "density_multivariate_normal_logpdf": {
+      "symbol": "scifort_multivariate_normal_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "d",
+          "nbatch"
+        ],
+        "mean": [
+          "d",
+          "nbatch"
+        ],
+        "cov": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "allow_singular": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_normal logpdf evaluations by slice."
+    },
+    "density_multivariate_t_pdf": {
+      "symbol": "scifort_multivariate_t_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "d",
+          "nbatch"
+        ],
+        "loc": [
+          "d",
+          "nbatch"
+        ],
+        "shape": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "allow_singular": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_t pdf evaluations by slice."
+    },
+    "density_multivariate_t_logpdf": {
+      "symbol": "scifort_multivariate_t_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "d",
+          "nbatch"
+        ],
+        "loc": [
+          "d",
+          "nbatch"
+        ],
+        "shape": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_t logpdf evaluations by slice."
+    }
+  },
+  "argument_docs": {
+    "p": "matrix dimension, positive",
+    "m": "row dimension, positive",
+    "n": "column dimension, positive",
+    "d": "vector dimension, positive",
+    "nbatch": "number of independent evaluations, nonnegative",
+    "x": "evaluation points or matrices; native support and nonfinite rules apply",
+    "df": "degrees of freedom; native method-specific domain applies",
+    "mean": "finite mean vectors or matrices",
+    "loc": "finite location vectors",
+    "scale": "finite symmetric positive-definite scale matrices",
+    "rowcov": "finite positive-definite row covariance matrices",
+    "colcov": "finite positive-definite column covariance matrices",
+    "row_spread": "finite positive-definite row spread matrices",
+    "col_spread": "finite positive-definite column spread matrices",
+    "cov": "finite PSD covariance; lower triangle defines symmetry",
+    "shape": "finite PSD shape; lower triangle defines symmetry",
+    "allow_singular": "0 rejects singular matrices; 1 permits them",
+    "value": "native density or natural-log density values; numerical errors retain NaNs",
+    "status": "0 processed; 1 invalid shapes/products; 2 invalid singular flags"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/density_batch_generated.f90",
+    "header": "include/scifort_generated_density_batch.h",
+    "coverage": "bindings/cabi_config/density_batch_coverage.json",
+    "shape_documentation": "docs/density_batch_bridge_shapes.md"
+  },
+  "excluded": {}
+}

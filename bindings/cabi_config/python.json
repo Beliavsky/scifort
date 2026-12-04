@@ -20787,6 +20787,13 @@
           ]
         }
       }
+    },
+    "density_batch": {
+      "manifests": [
+        "bindings/cabi_config/density_batch.json"
+      ],
+      "prefix": "density_",
+      "defaults": {}
     }
   },
   "reduction_facades": {
@@ -22939,6 +22946,297 @@
             "scale": "scale"
           }
         }
+      }
+    }
+  },
+  "density_facades": {
+    "group": "density_batch",
+    "methods": {
+      "wishart_pdf": {
+        "method": "wishart_pdf",
+        "parameters": {
+          "x": [
+            "p",
+            "p"
+          ],
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {},
+        "booleans": []
+      },
+      "wishart_logpdf": {
+        "method": "wishart_logpdf",
+        "parameters": {
+          "x": [
+            "p",
+            "p"
+          ],
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {},
+        "booleans": []
+      },
+      "invwishart_pdf": {
+        "method": "invwishart_pdf",
+        "parameters": {
+          "x": [
+            "p",
+            "p"
+          ],
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {},
+        "booleans": []
+      },
+      "invwishart_logpdf": {
+        "method": "invwishart_logpdf",
+        "parameters": {
+          "x": [
+            "p",
+            "p"
+          ],
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {},
+        "booleans": []
+      },
+      "matrix_normal_pdf": {
+        "method": "matrix_normal_pdf",
+        "parameters": {
+          "x": [
+            "m",
+            "n"
+          ],
+          "mean": [
+            "m",
+            "n"
+          ],
+          "rowcov": [
+            "m",
+            "m"
+          ],
+          "colcov": [
+            "n",
+            "n"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {},
+        "booleans": []
+      },
+      "matrix_normal_logpdf": {
+        "method": "matrix_normal_logpdf",
+        "parameters": {
+          "x": [
+            "m",
+            "n"
+          ],
+          "mean": [
+            "m",
+            "n"
+          ],
+          "rowcov": [
+            "m",
+            "m"
+          ],
+          "colcov": [
+            "n",
+            "n"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {},
+        "booleans": []
+      },
+      "matrix_t_pdf": {
+        "method": "matrix_t_pdf",
+        "parameters": {
+          "x": [
+            "m",
+            "n"
+          ],
+          "mean": [
+            "m",
+            "n"
+          ],
+          "row_spread": [
+            "m",
+            "m"
+          ],
+          "col_spread": [
+            "n",
+            "n"
+          ],
+          "df": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {
+          "df": 1.0
+        },
+        "booleans": []
+      },
+      "matrix_t_logpdf": {
+        "method": "matrix_t_logpdf",
+        "parameters": {
+          "x": [
+            "m",
+            "n"
+          ],
+          "mean": [
+            "m",
+            "n"
+          ],
+          "row_spread": [
+            "m",
+            "m"
+          ],
+          "col_spread": [
+            "n",
+            "n"
+          ],
+          "df": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {
+          "df": 1.0
+        },
+        "booleans": []
+      },
+      "multivariate_normal_pdf": {
+        "method": "multivariate_normal_pdf",
+        "parameters": {
+          "x": [
+            "d"
+          ],
+          "mean": [
+            "d"
+          ],
+          "cov": [
+            "d",
+            "d"
+          ],
+          "allow_singular": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {
+          "allow_singular": false
+        },
+        "booleans": [
+          "allow_singular"
+        ]
+      },
+      "multivariate_normal_logpdf": {
+        "method": "multivariate_normal_logpdf",
+        "parameters": {
+          "x": [
+            "d"
+          ],
+          "mean": [
+            "d"
+          ],
+          "cov": [
+            "d",
+            "d"
+          ],
+          "allow_singular": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {
+          "allow_singular": false
+        },
+        "booleans": [
+          "allow_singular"
+        ]
+      },
+      "multivariate_t_pdf": {
+        "method": "multivariate_t_pdf",
+        "parameters": {
+          "x": [
+            "d"
+          ],
+          "loc": [
+            "d"
+          ],
+          "shape": [
+            "d",
+            "d"
+          ],
+          "df": [],
+          "allow_singular": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {
+          "df": 1.0,
+          "allow_singular": false
+        },
+        "booleans": [
+          "allow_singular"
+        ]
+      },
+      "multivariate_t_logpdf": {
+        "method": "multivariate_t_logpdf",
+        "parameters": {
+          "x": [
+            "d"
+          ],
+          "loc": [
+            "d"
+          ],
+          "shape": [
+            "d",
+            "d"
+          ],
+          "df": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {
+          "df": 1.0
+        },
+        "booleans": []
       }
     }
   }

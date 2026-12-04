@@ -1,3 +1,15 @@
+## 2026-12-03 - Broadcast vector/matrix density interfaces
+
+The twelve density bridges, reviewed policies, generated explicit-shape adapters,
+shared event-packing extension, Python facade, documentation and tests are
+original MIT SciFort interface work. They invoke existing native Wishart,
+inverse-Wishart, matrix-normal, matrix-t and multivariate normal/Student t
+PDF/log-PDF procedures. No numerical implementation, coefficient, approximation,
+third-party code or dependency was imported; existing numerical provenance and
+notices remain applicable. Tests compare exact existing native/C calls, installed
+SciPy public densities where available, and the existing scalar Student t
+reduction of matrix t. Native singularity conventions are explicitly retained.
+
 ## 2026-12-03 - Matrix-family summary batches and numeric cube inputs
 
 The eleven matrix-family summary bridges, reviewed manifests, generated

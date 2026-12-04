@@ -25,6 +25,48 @@ class SummaryFacadeTests(unittest.TestCase):
         return generate_summary_facades.prepare(self.options if options is None else options,
             self.metadata if metadata is None else metadata, generate_python.py_name)
 
+    def test_density_boolean_protocol_and_original_storage(self):
+        options = copy.deepcopy(self.options)
+        rule = options['methods']['covariance']
+        rule.update(booleans=['n'], defaults=dict(n=False))
+        def emit():
+            return generate_summary_facades.prepare(options,self.metadata,
+                generate_python.py_name,kind='density')
+        source = emit()
+        self.assertIn('class DensityMethods(_EventFacade):',source)
+        self.assertIn('def covariance(self, *, alpha, n=False, out=None):',source)
+        source = source.replace('from ._runtime import ArrayResult',
+            'from collections import namedtuple\nArrayResult = namedtuple("ArrayResult", "status outputs")')
+        script = r'''
+import numpy as np
+from types import SimpleNamespace
+scope={};exec(SOURCE,scope)
+class Bridge:
+    def covariance(self,alpha,n):
+        assert n.dtype==np.intc
+        np.testing.assert_equal(n,[0,1])
+        return SimpleNamespace(status=0,outputs=dict(value=np.zeros((2,2,2))))
+api=scope['DensityMethods']();api._bridge=Bridge()
+assert api.covariance(alpha=[1.,2.],n=[False,True]).outputs['value'].shape==(2,2,2)
+for bad in (0,1,[0,1],[False,1]):
+    try:api.covariance(alpha=[1.,2.],n=bad)
+    except TypeError:pass
+    else:raise AssertionError('nonboolean flag accepted')
+out=np.zeros((2,2,2));original=out.view(np.bool_).reshape(-1)[:2]
+try:api.covariance(alpha=[1.,2.],n=original,out=dict(value=out))
+except ValueError:pass
+else:raise AssertionError('boolean conversion hid an original alias')
+'''
+        result=subprocess.run(['python','-c','SOURCE='+repr(source)+'\n'+script],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        for bad in (['alpha'], ['n','n'], [dict(n=1)], 'n', ['missing']):
+            rule['booleans']=bad
+            with self.assertRaises(ValueError):emit()
+        rule['booleans']=['n'];rule['defaults']['n']=0
+        with self.assertRaises(ValueError):emit()
+        rule['defaults']['n']=False
+        with self.assertRaises(ValueError):self.emit(options)
+
     def test_signature_roles_and_repeatability(self):
         source = self.emit()
         self.assertEqual(source, self.emit())

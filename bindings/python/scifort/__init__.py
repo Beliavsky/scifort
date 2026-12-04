@@ -8,6 +8,7 @@ from .discrete import configure_discrete
 from .exponnorm import Exponnorm
 from .sampling import Sampling
 from .summary import Summaries
+from .density import Densities
 from .power_transform import PowerTransforms
 from .random import RandomState
 from .kde import GaussianKDE
@@ -27,6 +28,7 @@ class Scifort(API):
         self.likelihood = Likelihoods(self)
         self.sampling = Sampling(self)
         self.summary = Summaries(self)
+        self.density = Densities(self)
         self.power_transform = PowerTransforms(self._library)
 
     def rng(self, seed=12345):
@@ -47,5 +49,5 @@ class Scifort(API):
 
 
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
-           'Sampling', 'Summaries', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
+           'Sampling', 'Summaries', 'Densities', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

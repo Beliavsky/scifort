@@ -5074,3 +5074,55 @@ The `Summary_batch` raw group adds the eleven matrix-family methods. Existing
 method specifications, other raw interface classes and shared Python runtimes
 are unchanged. The summary packing helper now moves both matrix event axes before
 the flattened batch axis; vector packing retains its previous order.
+
+## Batched vector and matrix densities
+
+`api.density` provides twelve PDF/log-PDF methods for Wishart, inverse-Wishart,
+matrix-normal, matrix t, multivariate normal and multivariate Student t. Leading
+batch axes broadcast independently over evaluation points and model parameters;
+vector or matrix event axes stay last. Outputs use `ArrayResult` with a `value`
+array, supporting exact-shape native float64 C/Fortran-contiguous output buffers.
+The original family methods and numerical kernels remain unchanged.
+
+```python
+values = api.density.multivariate_normal_logpdf(
+    x=[[[0., 0.]], [[1., 2.]]], mean=[[0., 0.], [1., 1.], [2., 2.]],
+    cov=[[1., 0.], [0., 1.]])
+assert values.outputs['value'].shape == (2, 3)
+```
+
+Model mean/covariance/spread arrays are explicit; Student t degrees of freedom
+default to one. Supported `allow_singular` options accept Boolean scalars or
+arrays and default to false. Student t log-PDF preserves its native permission
+for singular shapes without that option. Matrix t requires finite positive df;
+only multivariate Student t accepts positive infinity as a normal limit.
+See the [full contract](../../docs/density_batch_c_api.md) for all twelve methods,
+domains, singular conventions, aliases, empty extents, capacities and C layouts.
+
+Focused validation uses:
+
+```text
+python -m unittest discover -s bindings/python/tests -p test_density_batch.py -v
+python -m unittest discover -s bindings/python/tests -p test_summary_batch.py -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check
+```
+
+Five density tests and all eight summary regression tests passed with both
+checked (`-O0 -g -fcheck=all -fbacktrace`) and optimized (`-O3`) GNU Fortran
+17.0.0 20260510 (experimental) builds. Both use
+`-std=f2018 -fimplicit-none -Werror=implicit-interface`; C11/C++17 callers use
+`-Wall -Wextra -Werror`. Focused modules were linked against unchanged numerical
+baselines on Windows. Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3 provided the
+Python and independent reference checks. That SciPy version lacks matrix t,
+so its scalar Student t reduction and exact native rectangular calls are tested.
+The full `fpm test` suite was not rerun for these bounded interface changes;
+the final pre-merge full-suite rule remains applicable.
+
+All 125 generator tests passed. The complete pipeline generated and checked
+956 artifacts and a 631-source build closure. Density examples passed in both
+build profiles; the aggregate public header passed C11/C++17 syntax checks.
+The compatibility audit preserved existing raw classes, summary specifications,
+summary signatures and numerical sources. New Fortran ASCII/line limits,
+reviewed shapes, local links and diff whitespace were checked.

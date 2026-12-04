@@ -1,0 +1,841 @@
+{
+  "generated_symbol_count": 12,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_invwishart_logpdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          },
+          "p": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invwishart_logpdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_invwishart_pdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          },
+          "p": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invwishart_pdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "mean",
+        "rowcov",
+        "colcov",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_matrix_normal_logpdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n": {
+            "argument": "x",
+            "axis": 2
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "colcov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "rowcov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_normal_logpdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "mean",
+        "rowcov",
+        "colcov",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_matrix_normal_pdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n": {
+            "argument": "x",
+            "axis": 2
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "colcov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "rowcov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_normal_pdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "mean",
+        "row_spread",
+        "col_spread",
+        "df",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_matrix_t_logpdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n": {
+            "argument": "x",
+            "axis": 2
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "col_spread": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "row_spread": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_t_logpdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "mean",
+        "row_spread",
+        "col_spread",
+        "df",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_matrix_t_pdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n": {
+            "argument": "x",
+            "axis": 2
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "col_spread": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "mean": [
+          "m",
+          "n",
+          "nbatch"
+        ],
+        "row_spread": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "m",
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_t_pdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "mean",
+        "cov",
+        "allow_singular",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "d",
+        "nbatch"
+      ],
+      "dimensions": {
+        "d": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_multivariate_normal_logpdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "x",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "allow_singular": [
+          "nbatch"
+        ],
+        "cov": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "mean": [
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "d",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_logpdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "mean",
+        "cov",
+        "allow_singular",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "d",
+        "nbatch"
+      ],
+      "dimensions": {
+        "d": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_multivariate_normal_pdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "x",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "allow_singular": [
+          "nbatch"
+        ],
+        "cov": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "mean": [
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "d",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_pdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "shape",
+        "df",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "d",
+        "nbatch"
+      ],
+      "dimensions": {
+        "d": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_multivariate_t_logpdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "x",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "loc": [
+          "d",
+          "nbatch"
+        ],
+        "shape": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "d",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_t_logpdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "loc",
+        "shape",
+        "df",
+        "allow_singular",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "d",
+        "nbatch"
+      ],
+      "dimensions": {
+        "d": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_multivariate_t_pdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "x",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "allow_singular": [
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "loc": [
+          "d",
+          "nbatch"
+        ],
+        "shape": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "d",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_t_pdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_wishart_logpdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          },
+          "p": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wishart_logpdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "density_wishart_pdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "x",
+            "axis": 3
+          },
+          "p": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wishart_pdf_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/c_api/density_batch_bridge.f90",
+  "source_sha256": "8fc6a6f38b6a5467e5ee1de3659bb97aa4321f1e5d5e1a0d79816505cff818c8"
+}

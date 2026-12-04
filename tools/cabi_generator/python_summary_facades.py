@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Broadcast batch axes while keeping reviewed summary event axes last."""
+"""Broadcast batch axes while keeping reviewed parameter event axes last."""
 import math
 
 import numpy as np
@@ -7,17 +7,20 @@ import numpy as np
 from ._runtime import ArrayResult
 
 
-class _SummaryFacade:
-    _summary_specs = {}
+class _EventFacade:
+    _event_specs = {}
 
-    def _summary(self, name, parameters, out):
-        rule = self._summary_specs[name]
+    def _event(self, name, parameters, out):
+        rule = self._event_specs[name]
         originals, dimensions, shapes = {}, {}, []
         maximum = np.iinfo(np.intc).max
         for arg, event in rule['parameters'].items():
             value = np.asarray(parameters[arg])
             integer = arg in rule['integers']
-            if value.dtype.kind not in ('iu' if integer else 'iuf'):
+            boolean = arg in rule.get('booleans', [])
+            if boolean and value.dtype.kind != 'b':
+                raise TypeError(f'{arg} must contain booleans')
+            if not boolean and value.dtype.kind not in ('iu' if integer else 'iuf'):
                 raise TypeError(f'{arg} must contain '+('integers' if integer else 'real numeric parameters'))
             if integer and value.size and (int(value.min()) < np.iinfo(np.intc).min or int(value.max()) > maximum):
                 raise ValueError(f'{arg} must fit C int')
@@ -69,7 +72,7 @@ class _SummaryFacade:
                 dtype=np.intc if arg in rule['integers'] else np.float64, order='F', copy=True)
         result = getattr(self._bridge, rule['method'])(**packed)
         if result.status:
-            raise ValueError(f'Summary batch adapter failed: status {result.status}')
+            raise ValueError(f'Event batch adapter failed: status {result.status}')
         outputs = {}
         for arg, event in rule['outputs'].items():
             event_shape = tuple(dimensions[d] for d in event)

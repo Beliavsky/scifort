@@ -29,7 +29,7 @@ def py_name(value):
 
 def artifacts(config_path, root):
     policy = json.loads(config_path.read_text(encoding='utf-8'))
-    if (not isinstance(policy, dict) or set(policy) - {'array_groups', 'reduction_facades', 'censored_reductions', 'fit_batches', 'sampling_facades', 'summary_facades'} != {'schema_version', 'output_directory', 'groups'}
+    if (not isinstance(policy, dict) or set(policy) - {'array_groups', 'reduction_facades', 'censored_reductions', 'fit_batches', 'sampling_facades', 'summary_facades', 'density_facades'} != {'schema_version', 'output_directory', 'groups'}
             or type(policy['schema_version']) is not int or policy['schema_version'] != 1):
         raise ValueError('Python policy requires schema_version=1, output_directory and groups')
     if (not isinstance(policy['output_directory'], str)
@@ -147,6 +147,9 @@ def artifacts(config_path, root):
         result[output / '_facades.py'] = facade
     if 'summary_facades' in policy:
         result[output / '_summaries.py'] = generate_summary_facades.prepare(policy['summary_facades'], metadata, py_name)
+    if 'density_facades' in policy:
+        result[output / '_densities.py'] = generate_summary_facades.prepare(
+            policy['density_facades'], metadata, py_name, kind='density')
     if 'sampling_facades' in policy:
         result[output / '_sampling_nd.py'] = generate_sampling_facades.prepare(policy['sampling_facades'], metadata, py_name)
     if 'fit_batches' in policy:

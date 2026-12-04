@@ -1,3 +1,15 @@
+## 2026-12-03 - Broadcast matrix and multivariate densities
+
+- Add twelve native/C/Python batch interfaces for PDF/log-PDF evaluation across
+  Wishart, inverse-Wishart, matrix-normal, matrix t, multivariate normal and
+  multivariate Student t, exposed through `api.density`.
+- Reuse the reviewed event/batch protocol with Boolean singular options,
+  original-storage alias checks, output buffers and empty-batch capacity guards.
+- Preserve native domains, singular PDF/log-PDF differences, NaNs, infinities
+  and existing public methods. Document all bridge array shapes and C layouts.
+- Add native/C11/C++17/Python agreement and broadcast tests; retain summary
+  regressions for the shared packing helper. Numerical kernels are unchanged.
+
 ## 2026-12-03 - Matrix-family summary batch interfaces
 
 - Add eleven batched native/C/Python summaries: Wishart and inverse-Wishart

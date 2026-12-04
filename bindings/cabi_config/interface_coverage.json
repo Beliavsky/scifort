@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 1993,
+    "array_adapters": 2005,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3243,
-    "python": 3165,
+    "exports": 3255,
+    "python": 3177,
     "scalar": 1172
   },
   "procedures": [
@@ -6759,6 +6759,78 @@
       "python": "crystalball.sf",
       "scalar": "scifort_crystalball_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_invwishart_logpdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_invwishart_logpdf",
+      "python": "density_batch.invwishart_logpdf"
+    },
+    {
+      "array_adapter": "scifort_invwishart_pdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_invwishart_pdf",
+      "python": "density_batch.invwishart_pdf"
+    },
+    {
+      "array_adapter": "scifort_matrix_normal_logpdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_matrix_normal_logpdf",
+      "python": "density_batch.matrix_normal_logpdf"
+    },
+    {
+      "array_adapter": "scifort_matrix_normal_pdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_matrix_normal_pdf",
+      "python": "density_batch.matrix_normal_pdf"
+    },
+    {
+      "array_adapter": "scifort_matrix_t_logpdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_matrix_t_logpdf",
+      "python": "density_batch.matrix_t_logpdf"
+    },
+    {
+      "array_adapter": "scifort_matrix_t_pdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_matrix_t_pdf",
+      "python": "density_batch.matrix_t_pdf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_logpdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_multivariate_normal_logpdf",
+      "python": "density_batch.multivariate_normal_logpdf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_pdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_multivariate_normal_pdf",
+      "python": "density_batch.multivariate_normal_pdf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_t_logpdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_multivariate_t_logpdf",
+      "python": "density_batch.multivariate_t_logpdf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_t_pdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_multivariate_t_pdf",
+      "python": "density_batch.multivariate_t_pdf"
+    },
+    {
+      "array_adapter": "scifort_wishart_logpdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_wishart_logpdf",
+      "python": "density_batch.wishart_logpdf"
+    },
+    {
+      "array_adapter": "scifort_wishart_pdf_batch_f64",
+      "module": "scifort_density_batch_bridge",
+      "procedure": "density_wishart_pdf",
+      "python": "density_batch.wishart_pdf"
     },
     {
       "bulk": "scifort_dgamma_cdf_vec_f64",

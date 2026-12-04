@@ -1511,3 +1511,27 @@ methods across twelve multivariate families. See the
 [complete contract](../../docs/summary_batch_c_api.md) and
 [generated native shapes](../../docs/summary_batch_bridge_shapes.md) and
 [matrix-family shapes](../../docs/matrix_summary_batch_bridge_shapes.md).
+
+## Vector/matrix density batch protocol
+
+The opt-in `density_facades` policy uses the same reviewed event/batch validation
+and packing template as `summary_facades`, generating `_densities.py` with
+`DensityMethods`. A consumer supplies `_bridge`; SciFort exposes it as
+`api.density` backed by `api.density_batch`. The legacy template filename
+`python_summary_facades.py` now contains the shared `_EventFacade` helper. The
+existing `SummaryMethods._summary_specs` metadata remains available unchanged.
+
+Density rules may additionally declare a `booleans` list. Each entry must name
+an integer input with an empty event shape, transported as an integer vector
+over the batch. Its Python default must be Boolean, and runtime values must
+have Boolean dtype; integer 0/1 inputs are reserved for the raw C interface.
+Original Boolean storage is retained for overlap validation before conversion
+to C int. The bridge validates every flag as 0 or 1 before evaluation. Summary
+rules do not accept this additional policy.
+
+The twelve reviewed PDF/log-PDF bridges preserve native singularity and
+nonfinite behavior without numerical changes. Required model arrays remain
+explicit; only native scalar defaults are promoted at the high-level facade.
+No state, optional-array, logical-conversion or index policies are mixed into
+this event protocol. See the [complete contract](../../docs/density_batch_c_api.md)
+and [reviewed shapes](../../docs/density_batch_bridge_shapes.md).
