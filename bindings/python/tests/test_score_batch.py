@@ -79,6 +79,8 @@ def finite_population(family, m, n, draws, odds):
 class ScoreBatchTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if getattr(cls, '_initialized', False):
+            return
         if not shutil.which('gfortran'):
             raise unittest.SkipTest('gfortran required')
         cls.builds, cls.handles = [], []
@@ -109,6 +111,7 @@ class ScoreBatchTests(unittest.TestCase):
                 cls.builds.append((Scifort(path, dll_directories=meta['dll_directories']),
                                    dict(meta, folder=str(path.parent), path=str(path), baseline=str(path.parent),
                                         baseline_library=str(path))))
+        cls._initialized = True
 
     def test_all_families_broadcast_log_values_and_independent_derivatives(self):
         for api, _ in self.builds:
@@ -278,7 +281,7 @@ class ScoreBatchTests(unittest.TestCase):
         with patch.object(Library, '__init__', lambda self, *a, **kw: setattr(self, '_library', Mock())):
             registered = Scifort('not-loaded')
         self.assertIs(registered.score._bridge, registered.score_batch)
-        self.assertEqual(len(registered.score_batch._specs), 6)
+        self.assertEqual(len(registered.score_batch._specs), 15)
         for api, _ in self.builds:
             namespace = dict(api=api)
             for source in re.findall(r'```python\n(.*?)```', (ROOT/'docs/score_batch_c_api.md').read_text(), re.S):

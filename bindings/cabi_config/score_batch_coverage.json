@@ -1,7 +1,499 @@
 {
-  "generated_symbol_count": 6,
+  "generated_symbol_count": 15,
   "generator_version": "0.3.0",
   "procedures": [
+    {
+      "arguments": [
+        "q",
+        "a",
+        "b",
+        "c",
+        "z",
+        "logf",
+        "da",
+        "db",
+        "dc",
+        "dz_shape",
+        "dq",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "gausshyper_logpdf_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "q",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "c": [
+          "nbatch"
+        ],
+        "da": [
+          "nbatch"
+        ],
+        "db": [
+          "nbatch"
+        ],
+        "dc": [
+          "nbatch"
+        ],
+        "dq": [
+          "nbatch"
+        ],
+        "dz_shape": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "q": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_gausshyper_logpdf_derivatives_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "a",
+        "b",
+        "logf",
+        "dp_shape",
+        "da",
+        "db",
+        "dz",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "genhyperbolic_logpdf_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "da": [
+          "nbatch"
+        ],
+        "db": [
+          "nbatch"
+        ],
+        "dp_shape": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "p": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_genhyperbolic_logpdf_derivatives_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "p",
+        "b",
+        "logf",
+        "dp_shape",
+        "db_shape",
+        "dz",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "geninvgauss_logpdf_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "nbatch"
+        ],
+        "db_shape": [
+          "nbatch"
+        ],
+        "dp_shape": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "p": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_geninvgauss_logpdf_derivatives_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "n",
+        "logf",
+        "dx",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "irwinhall_logpdf_derivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dx": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "x": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_irwinhall_logpdf_derivative_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "n",
+        "logf",
+        "dx",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "ksone_logpdf_derivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dx": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "x": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ksone_logpdf_derivative_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "n",
+        "logf",
+        "dz",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "kstwo_logpdf_derivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dz": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kstwo_logpdf_derivative_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "logf",
+        "dz",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "kstwobign_logpdf_derivative",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dz": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kstwobign_logpdf_derivative_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "logf",
+        "dz",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "landau_logpdf_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dz": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_landau_logpdf_derivatives_batch_f64"
+      ]
+    },
     {
       "arguments": [
         "x",
@@ -347,6 +839,73 @@
     },
     {
       "arguments": [
+        "z",
+        "a",
+        "b",
+        "logf",
+        "da",
+        "db",
+        "dz",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "norminvgauss_logpdf_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "da": [
+          "nbatch"
+        ],
+        "db": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_norminvgauss_logpdf_derivatives_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
         "k",
         "mu1",
         "mu2",
@@ -409,7 +968,7 @@
       ]
     }
   ],
-  "public_api_count": 6,
+  "public_api_count": 15,
   "source": "src/c_api/score_batch_bridge.f90",
-  "source_sha256": "69fb51cd69343a8cdd3bb536b6ceb3871378e5043ad325c3444bfb9a75b5e095"
+  "source_sha256": "46367cb0a83da7412d3fdc4326ed5d008a4fed262ff452ff745dfc7aecda699d"
 }

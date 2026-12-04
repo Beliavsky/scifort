@@ -38,3 +38,48 @@ class Scores:
         """Wallenius noncentral hypergeometric log mass and its odds derivative."""
         return apply_batch(self._bridge, 'nchypergeom_wallenius_logpmf_derivative_odds',
                            dict(count=count, m=m, n=n, draws=draws, odds=odds), out)
+
+    def gausshyper(self, q, a, b, c, z, *, out=None):
+        """Standardized gausshyper log density and native score derivatives."""
+        return apply_batch(self._bridge, 'gausshyper_logpdf_derivatives',
+                           dict(q=q, a=a, b=b, c=c, z=z), out)
+
+    def genhyperbolic(self, z, p, a, b, *, out=None):
+        """Standardized genhyperbolic log density and native score derivatives."""
+        return apply_batch(self._bridge, 'genhyperbolic_logpdf_derivatives',
+                           dict(z=z, p=p, a=a, b=b), out)
+
+    def geninvgauss(self, z, p, b, *, out=None):
+        """Standardized geninvgauss log density and native score derivatives."""
+        return apply_batch(self._bridge, 'geninvgauss_logpdf_derivatives',
+                           dict(z=z, p=p, b=b), out)
+
+    def norminvgauss(self, z, a, b, *, out=None):
+        """Standardized norminvgauss log density and native score derivatives."""
+        return apply_batch(self._bridge, 'norminvgauss_logpdf_derivatives',
+                           dict(z=z, a=a, b=b), out)
+
+    def landau(self, z, *, out=None):
+        """Standardized landau log density and native score derivatives."""
+        return apply_batch(self._bridge, 'landau_logpdf_derivatives',
+                           dict(z=z), out)
+
+    def ksone(self, x, n, *, out=None):
+        """Standardized ksone log density and native score derivatives."""
+        return apply_batch(self._bridge, 'ksone_logpdf_derivative',
+                           dict(x=x, n=n), out)
+
+    def kstwo(self, z, n, *, out=None):
+        """Standardized kstwo log density and native score derivatives."""
+        return apply_batch(self._bridge, 'kstwo_logpdf_derivative',
+                           dict(z=z, n=n), out)
+
+    def kstwobign(self, z, *, out=None):
+        """Standardized kstwobign log density and native score derivatives."""
+        return apply_batch(self._bridge, 'kstwobign_logpdf_derivative',
+                           dict(z=z), out)
+
+    def irwinhall(self, x, n, *, out=None):
+        """Standardized irwinhall log density and native score derivatives."""
+        return apply_batch(self._bridge, 'irwinhall_logpdf_derivative',
+                           dict(x=x, n=n), out)

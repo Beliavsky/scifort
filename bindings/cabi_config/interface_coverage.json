@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2054,
+    "array_adapters": 2063,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3304,
-    "python": 3226,
+    "exports": 3313,
+    "python": 3235,
     "scalar": 1172
   },
   "procedures": [
@@ -22381,6 +22381,54 @@
       "python": "sampling_nd.zipfian_nd"
     },
     {
+      "array_adapter": "scifort_gausshyper_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "gausshyper_logpdf_derivatives",
+      "python": "score_batch.gausshyper_logpdf_derivatives"
+    },
+    {
+      "array_adapter": "scifort_genhyperbolic_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "genhyperbolic_logpdf_derivatives",
+      "python": "score_batch.genhyperbolic_logpdf_derivatives"
+    },
+    {
+      "array_adapter": "scifort_geninvgauss_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "geninvgauss_logpdf_derivatives",
+      "python": "score_batch.geninvgauss_logpdf_derivatives"
+    },
+    {
+      "array_adapter": "scifort_irwinhall_logpdf_derivative_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "irwinhall_logpdf_derivative",
+      "python": "score_batch.irwinhall_logpdf_derivative"
+    },
+    {
+      "array_adapter": "scifort_ksone_logpdf_derivative_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "ksone_logpdf_derivative",
+      "python": "score_batch.ksone_logpdf_derivative"
+    },
+    {
+      "array_adapter": "scifort_kstwo_logpdf_derivative_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "kstwo_logpdf_derivative",
+      "python": "score_batch.kstwo_logpdf_derivative"
+    },
+    {
+      "array_adapter": "scifort_kstwobign_logpdf_derivative_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "kstwobign_logpdf_derivative",
+      "python": "score_batch.kstwobign_logpdf_derivative"
+    },
+    {
+      "array_adapter": "scifort_landau_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "landau_logpdf_derivatives",
+      "python": "score_batch.landau_logpdf_derivatives"
+    },
+    {
       "array_adapter": "scifort_ncf_logpdf_derivatives_batch_f64",
       "module": "scifort_score_batch_bridge",
       "procedure": "ncf_logpdf_derivatives",
@@ -22409,6 +22457,12 @@
       "module": "scifort_score_batch_bridge",
       "procedure": "ncx2_logpdf_derivatives",
       "python": "score_batch.ncx2_logpdf_derivatives"
+    },
+    {
+      "array_adapter": "scifort_norminvgauss_logpdf_derivatives_batch_f64",
+      "module": "scifort_score_batch_bridge",
+      "procedure": "norminvgauss_logpdf_derivatives",
+      "python": "score_batch.norminvgauss_logpdf_derivatives"
     },
     {
       "array_adapter": "scifort_skellam_logpmf_derivatives_batch_f64",

@@ -130,3 +130,16 @@ have scalar arguments; Wallenius private allocatable PMF/derivative outputs
 already document their `(draws+1)` shape and `0:draws` bounds. No numerical source
 edit was needed. The [generated table](score_batch_bridge_shapes.md) and
 [interface contract](score_batch_c_api.md) document the reviewed adapters.
+
+## Specialized score extension (2026-12-04)
+
+Reviewed the nine additional procedures in
+[`score_batch_bridge.f90`](../src/c_api/score_batch_bridge.f90). All input,
+log-density, derivative and point-flag arrays document matching `(nbatch)`
+shapes, empty-batch permission and default-integer length limits. Private score
+guards are scalar. The nine native numerical procedures are scalar; Landau's
+private `polynomial_and_derivative` already documents its assumed-shape
+coefficient vector, minimum length and `0:n-1` bounds. No native shape-comment
+edit was needed. The [shape table](score_batch_bridge_shapes.md) covers all
+fifteen bridge methods; the [contract](score_batch_c_api.md) records integer and
+quadrature capacities separately from distribution support.

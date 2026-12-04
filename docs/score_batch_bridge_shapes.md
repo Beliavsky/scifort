@@ -7,6 +7,147 @@ Source: `src/c_api/score_batch_bridge.f90`; module: `scifort_score_batch_bridge`
 These declared contracts are checked against reviewed C adapter policies.
 They do not prove that the numerical implementation obeys the contract.
 
+## gausshyper_logpdf_derivatives
+
+SciFort extension: batched gausshyper_logpdf_derivatives.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(q)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `q` | `(:)` | `(nbatch)` | standardized observation strictly inside (0,1) |
+| `a` | `(:)` | `(nbatch)` | first or tail shape parameter; see distribution contract |
+| `b` | `(:)` | `(nbatch)` | second beta shape, positive scale-shape or skew shape |
+| `c` | `(:)` | `(nbatch)` | finite hypergeometric tilt exponent |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `da` | `(:)` | `(nbatch)` | derivative of log density with respect to a |
+| `db` | `(:)` | `(nbatch)` | derivative of log density with respect to b |
+| `dc` | `(:)` | `(nbatch)` | derivative with respect to c |
+| `dz_shape` | `(:)` | `(nbatch)` | derivative with respect to z |
+| `dq` | `(:)` | `(nbatch)` | derivative with respect to standardized observation |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## genhyperbolic_logpdf_derivatives
+
+SciFort extension: batched genhyperbolic_logpdf_derivatives.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(z)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
+| `p` | `(:)` | `(nbatch)` | finite real tail-shape parameter |
+| `a` | `(:)` | `(nbatch)` | first or tail shape parameter; see distribution contract |
+| `b` | `(:)` | `(nbatch)` | second beta shape, positive scale-shape or skew shape |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `dp_shape` | `(:)` | `(nbatch)` | derivative with respect to p |
+| `da` | `(:)` | `(nbatch)` | derivative of log density with respect to a |
+| `db` | `(:)` | `(nbatch)` | derivative of log density with respect to b |
+| `dz` | `(:)` | `(nbatch)` | derivative of log density with respect to standardized observation |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## geninvgauss_logpdf_derivatives
+
+SciFort extension: batched geninvgauss_logpdf_derivatives.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(z)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
+| `p` | `(:)` | `(nbatch)` | finite real tail-shape parameter |
+| `b` | `(:)` | `(nbatch)` | second beta shape, positive scale-shape or skew shape |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `dp_shape` | `(:)` | `(nbatch)` | derivative with respect to p |
+| `db_shape` | `(:)` | `(nbatch)` | derivative with respect to b |
+| `dz` | `(:)` | `(nbatch)` | derivative of log density with respect to standardized observation |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## irwinhall_logpdf_derivative
+
+SciFort extension: batched irwinhall_logpdf_derivative.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(x)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:)` | `(nbatch)` | standardized observation; domain depends on distribution |
+| `n` | `(:)` | `(nbatch)` | integer-valued sample size or Type-I population count |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `dx` | `(:)` | `(nbatch)` | derivative of log value with respect to x |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## ksone_logpdf_derivative
+
+SciFort extension: batched ksone_logpdf_derivative.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(x)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:)` | `(nbatch)` | standardized observation; domain depends on distribution |
+| `n` | `(:)` | `(nbatch)` | integer-valued sample size or Type-I population count |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `dx` | `(:)` | `(nbatch)` | derivative of log value with respect to x |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## kstwo_logpdf_derivative
+
+SciFort extension: batched kstwo_logpdf_derivative.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(z)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
+| `n` | `(:)` | `(nbatch)` | integer-valued sample size or Type-I population count |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `dz` | `(:)` | `(nbatch)` | derivative of log density with respect to standardized observation |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## kstwobign_logpdf_derivative
+
+SciFort extension: batched kstwobign_logpdf_derivative.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(z)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `dz` | `(:)` | `(nbatch)` | derivative of log density with respect to standardized observation |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## landau_logpdf_derivatives
+
+SciFort extension: batched landau_logpdf_derivatives.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(z)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `dz` | `(:)` | `(nbatch)` | derivative of log density with respect to standardized observation |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
 ## ncf_logpdf_derivatives
 
 SciFort extension: batched ncf_logpdf_derivatives.
@@ -17,7 +158,7 @@ SciFort extension: batched ncf_logpdf_derivatives.
 
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
-| `x` | `(:)` | `(nbatch)` | positive standardized observation |
+| `x` | `(:)` | `(nbatch)` | standardized observation; domain depends on distribution |
 | `dfn` | `(:)` | `(nbatch)` | finite positive numerator degrees of freedom |
 | `dfd` | `(:)` | `(nbatch)` | finite positive denominator degrees of freedom |
 | `nc` | `(:)` | `(nbatch)` | finite noncentrality; nonnegative for F and chi-square |
@@ -25,7 +166,7 @@ SciFort extension: batched ncf_logpdf_derivatives.
 | `ddfn` | `(:)` | `(nbatch)` | derivative with respect to dfn |
 | `ddfd` | `(:)` | `(nbatch)` | derivative with respect to dfd |
 | `dnc` | `(:)` | `(nbatch)` | derivative of log value with respect to nc |
-| `dx` | `(:)` | `(nbatch)` | derivative of log density with respect to x |
+| `dx` | `(:)` | `(nbatch)` | derivative of log value with respect to x |
 | `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
 
 ## nchypergeom_fisher_logpmf_derivative_odds
@@ -40,7 +181,7 @@ SciFort extension: batched nchypergeom_fisher_logpmf_derivative_odds.
 | --- | --- | --- | --- |
 | `count` | `(:)` | `(nbatch)` | unshifted integer-valued observation |
 | `m` | `(:)` | `(nbatch)` | positive integer-valued population size below INT_MAX |
-| `n` | `(:)` | `(nbatch)` | integer-valued Type-I population count in [0,m] |
+| `n` | `(:)` | `(nbatch)` | integer-valued sample size or Type-I population count |
 | `draws` | `(:)` | `(nbatch)` | integer-valued sample size in [0,m] |
 | `odds` | `(:)` | `(nbatch)` | finite positive Type-I odds ratio |
 | `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
@@ -59,7 +200,7 @@ SciFort extension: batched nchypergeom_wallenius_logpmf_derivative_odds.
 | --- | --- | --- | --- |
 | `count` | `(:)` | `(nbatch)` | unshifted integer-valued observation |
 | `m` | `(:)` | `(nbatch)` | positive integer-valued population size below INT_MAX |
-| `n` | `(:)` | `(nbatch)` | integer-valued Type-I population count in [0,m] |
+| `n` | `(:)` | `(nbatch)` | integer-valued sample size or Type-I population count |
 | `draws` | `(:)` | `(nbatch)` | integer-valued sample size in [0,m] |
 | `odds` | `(:)` | `(nbatch)` | finite positive Type-I odds ratio |
 | `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
@@ -76,13 +217,13 @@ SciFort extension: batched nct_logpdf_derivatives.
 
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
-| `z` | `(:)` | `(nbatch)` | standardized observation |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
 | `df` | `(:)` | `(nbatch)` | positive degrees of freedom; positive infinity also accepted for t |
 | `nc` | `(:)` | `(nbatch)` | finite noncentrality; nonnegative for F and chi-square |
 | `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
 | `ddf` | `(:)` | `(nbatch)` | derivative of log density with respect to df |
 | `dnc` | `(:)` | `(nbatch)` | derivative of log value with respect to nc |
-| `dz` | `(:)` | `(nbatch)` | derivative with respect to standardized observation |
+| `dz` | `(:)` | `(nbatch)` | derivative of log density with respect to standardized observation |
 | `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
 
 ## ncx2_logpdf_derivatives
@@ -95,13 +236,32 @@ SciFort extension: batched ncx2_logpdf_derivatives.
 
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
-| `x` | `(:)` | `(nbatch)` | positive standardized observation |
+| `x` | `(:)` | `(nbatch)` | standardized observation; domain depends on distribution |
 | `df` | `(:)` | `(nbatch)` | positive degrees of freedom; positive infinity also accepted for t |
 | `nc` | `(:)` | `(nbatch)` | finite noncentrality; nonnegative for F and chi-square |
 | `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
 | `ddf` | `(:)` | `(nbatch)` | derivative of log density with respect to df |
 | `dnc` | `(:)` | `(nbatch)` | derivative of log value with respect to nc |
-| `dx` | `(:)` | `(nbatch)` | derivative of log density with respect to x |
+| `dx` | `(:)` | `(nbatch)` | derivative of log value with respect to x |
+| `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
+
+## norminvgauss_logpdf_derivatives
+
+SciFort extension: batched norminvgauss_logpdf_derivatives.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `nbatch` | `size(z)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `z` | `(:)` | `(nbatch)` | standardized observation, or gausshyper tilt > -1 |
+| `a` | `(:)` | `(nbatch)` | first or tail shape parameter; see distribution contract |
+| `b` | `(:)` | `(nbatch)` | second beta shape, positive scale-shape or skew shape |
+| `logf` | `(:)` | `(nbatch)` | native standardized log density or log probability mass |
+| `da` | `(:)` | `(nbatch)` | derivative of log density with respect to a |
+| `db` | `(:)` | `(nbatch)` | derivative of log density with respect to b |
+| `dz` | `(:)` | `(nbatch)` | derivative of log density with respect to standardized observation |
 | `point_status` | `(:)` | `(nbatch)` | 0 no NaN outputs; 1 any NaN or numerical guard rejection |
 
 ## skellam_logpmf_derivatives

@@ -1,3 +1,17 @@
+## 2026-12-04 - Specialized distribution score batch interfaces
+
+The nine added array adapters and Python methods are original MIT SciFort
+interface code calling existing numerical routines. Four scalar observation
+score functions are paired with their existing native log-PDF. No upstream
+implementation, coefficients, dependencies or license changes were introduced.
+Existing provenance for Gauss hypergeometric, generalized hyperbolic/inverse
+Gaussian, normal inverse Gaussian, Landau, Kolmogorov and Irwin-Hall numerical
+kernels remains applicable. Capacity guards are derived from the reviewed
+native integer conversions, array extents and Bessel/double-exponential
+quadrature formulas. Tests use independent public SciPy evaluations, finite
+differences, beta/inverse-Gaussian/triangular identities and exact native/C
+transport comparisons. No numerical kernel or existing C symbol changed.
+
 ## 2026-12-04 - Distribution score batch interfaces
 
 The six assumed-shape adapters, reviewed manifest, generated explicit-shape

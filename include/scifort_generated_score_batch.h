@@ -16,6 +16,70 @@ extern "C" {
  * Invalid individual values follow the native function's behavior.
  * The status pointer must always be valid. */
 
+/* SciFort extension: batched gausshyper_logpdf_derivatives.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_gausshyper_logpdf_derivatives_batch_f64(int arg_nbatch, const double * arg_q, const double * arg_a, const double * arg_b, const double * arg_c, const double * arg_z, double * arg_logf, double * arg_da, double * arg_db, double * arg_dc, double * arg_dz_shape, double * arg_dq, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched genhyperbolic_logpdf_derivatives.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_genhyperbolic_logpdf_derivatives_batch_f64(int arg_nbatch, const double * arg_z, const double * arg_p, const double * arg_a, const double * arg_b, double * arg_logf, double * arg_dp_shape, double * arg_da, double * arg_db, double * arg_dz, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched geninvgauss_logpdf_derivatives.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_geninvgauss_logpdf_derivatives_batch_f64(int arg_nbatch, const double * arg_z, const double * arg_p, const double * arg_b, double * arg_logf, double * arg_dp_shape, double * arg_db_shape, double * arg_dz, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched irwinhall_logpdf_derivative.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_irwinhall_logpdf_derivative_batch_f64(int arg_nbatch, const double * arg_x, const double * arg_n, double * arg_logf, double * arg_dx, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched ksone_logpdf_derivative.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_ksone_logpdf_derivative_batch_f64(int arg_nbatch, const double * arg_x, const double * arg_n, double * arg_logf, double * arg_dx, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched kstwo_logpdf_derivative.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_kstwo_logpdf_derivative_batch_f64(int arg_nbatch, const double * arg_z, const double * arg_n, double * arg_logf, double * arg_dz, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched kstwobign_logpdf_derivative.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_kstwobign_logpdf_derivative_batch_f64(int arg_nbatch, const double * arg_z, double * arg_logf, double * arg_dz, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched landau_logpdf_derivatives.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_landau_logpdf_derivatives_batch_f64(int arg_nbatch, const double * arg_z, double * arg_logf, double * arg_dz, int * arg_point_status, int *arg_status);
+
 /* SciFort extension: batched ncf_logpdf_derivatives.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -55,6 +119,14 @@ void scifort_nct_logpdf_derivatives_batch_f64(int arg_nbatch, const double * arg
  * Invalid extents return status 1 without changing output.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_ncx2_logpdf_derivatives_batch_f64(int arg_nbatch, const double * arg_x, const double * arg_df, const double * arg_nc, double * arg_logf, double * arg_ddf, double * arg_dnc, double * arg_dx, int * arg_point_status, int *arg_status);
+
+/* SciFort extension: batched norminvgauss_logpdf_derivatives.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_norminvgauss_logpdf_derivatives_batch_f64(int arg_nbatch, const double * arg_z, const double * arg_a, const double * arg_b, double * arg_logf, double * arg_da, double * arg_db, double * arg_dz, int * arg_point_status, int *arg_status);
 
 /* SciFort extension: batched skellam_logpmf_derivatives.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.

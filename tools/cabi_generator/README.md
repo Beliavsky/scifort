@@ -1589,7 +1589,7 @@ per parameter slice. The generator itself is unchanged in this batch. See the
 [contract](../../docs/distribution_batch_c_api.md) and
 [reviewed native shapes](../../docs/distribution_batch_bridge_shapes.md).
 
-The reviewed `bindings/cabi_config/score_batch.json` manifest adds six
+The reviewed `bindings/cabi_config/score_batch.json` manifest defines fifteen
 standardized distribution score batches. It exercises existing generated
 explicit-shape rank-one inputs and multiple real/integer outputs; generator
 templates are unchanged. See the

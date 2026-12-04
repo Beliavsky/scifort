@@ -4,36 +4,56 @@ module scifort_c_api_generated_score_batch
     use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
     use scifort_kinds, only : cg_kind => dp
-    use scifort_score_batch_bridge, only : cg_native_0 => ncf_logpdf_derivatives
-    use scifort_score_batch_bridge, only : cg_native_1 => nchypergeom_fisher_logpmf_derivative_odds
-    use scifort_score_batch_bridge, only : cg_native_2 => nchypergeom_wallenius_logpmf_derivative_odds
-    use scifort_score_batch_bridge, only : cg_native_3 => nct_logpdf_derivatives
-    use scifort_score_batch_bridge, only : cg_native_4 => ncx2_logpdf_derivatives
-    use scifort_score_batch_bridge, only : cg_native_5 => skellam_logpmf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_0 => gausshyper_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_1 => genhyperbolic_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_2 => geninvgauss_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_3 => irwinhall_logpdf_derivative
+    use scifort_score_batch_bridge, only : cg_native_4 => ksone_logpdf_derivative
+    use scifort_score_batch_bridge, only : cg_native_5 => kstwo_logpdf_derivative
+    use scifort_score_batch_bridge, only : cg_native_6 => kstwobign_logpdf_derivative
+    use scifort_score_batch_bridge, only : cg_native_7 => landau_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_8 => ncf_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_9 => nchypergeom_fisher_logpmf_derivative_odds
+    use scifort_score_batch_bridge, only : cg_native_10 => nchypergeom_wallenius_logpmf_derivative_odds
+    use scifort_score_batch_bridge, only : cg_native_11 => nct_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_12 => ncx2_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_13 => norminvgauss_logpdf_derivatives
+    use scifort_score_batch_bridge, only : cg_native_14 => skellam_logpmf_derivatives
     implicit none
     private
+    public :: scifort_gausshyper_logpdf_derivatives_batch_f64
+    public :: scifort_genhyperbolic_logpdf_derivatives_batch_f64
+    public :: scifort_geninvgauss_logpdf_derivatives_batch_f64
+    public :: scifort_irwinhall_logpdf_derivative_batch_f64
+    public :: scifort_ksone_logpdf_derivative_batch_f64
+    public :: scifort_kstwo_logpdf_derivative_batch_f64
+    public :: scifort_kstwobign_logpdf_derivative_batch_f64
+    public :: scifort_landau_logpdf_derivatives_batch_f64
     public :: scifort_ncf_logpdf_derivatives_batch_f64
     public :: scifort_nchypergeom_fisher_logpmf_derivative_odds_batch_f64
     public :: scifort_nchypergeom_wallenius_logpmf_derivative_odds_batch_f64
     public :: scifort_nct_logpdf_derivatives_batch_f64
     public :: scifort_ncx2_logpdf_derivatives_batch_f64
+    public :: scifort_norminvgauss_logpdf_derivatives_batch_f64
     public :: scifort_skellam_logpmf_derivatives_batch_f64
 contains
 
-    subroutine scifort_ncf_logpdf_derivatives_batch_f64( &
-        nbatch, x, dfn, dfd, nc, logf, ddfn, ddfd, dnc, dx, point_status, status) &
-        bind(c, name="scifort_ncf_logpdf_derivatives_batch_f64")
-        !! SciFort extension: batched ncf_logpdf_derivatives.
+    subroutine scifort_gausshyper_logpdf_derivatives_batch_f64( &
+        nbatch, q, a, b, c, z, logf, da, db, dc, dz_shape, dq, point_status, status) &
+        bind(c, name="scifort_gausshyper_logpdf_derivatives_batch_f64")
+        !! SciFort extension: batched gausshyper_logpdf_derivatives.
         integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
-        real(c_double), intent(in) :: x(nbatch) !! positive standardized observation
-        real(c_double), intent(in) :: dfn(nbatch) !! finite positive numerator degrees of freedom
-        real(c_double), intent(in) :: dfd(nbatch) !! finite positive denominator degrees of freedom
-        real(c_double), intent(in) :: nc(nbatch) !! finite noncentrality; nonnegative for F and chi-square
+        real(c_double), intent(in) :: q(nbatch) !! standardized observation strictly inside (0,1)
+        real(c_double), intent(in) :: a(nbatch) !! first or tail shape parameter; see distribution contract
+        real(c_double), intent(in) :: b(nbatch) !! second beta shape, positive scale-shape or skew shape
+        real(c_double), intent(in) :: c(nbatch) !! finite hypergeometric tilt exponent
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
         real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
-        real(c_double), intent(inout) :: ddfn(nbatch) !! derivative with respect to dfn
-        real(c_double), intent(inout) :: ddfd(nbatch) !! derivative with respect to dfd
-        real(c_double), intent(inout) :: dnc(nbatch) !! derivative of log value with respect to nc
-        real(c_double), intent(inout) :: dx(nbatch) !! derivative of log density with respect to x
+        real(c_double), intent(inout) :: da(nbatch) !! derivative of log density with respect to a
+        real(c_double), intent(inout) :: db(nbatch) !! derivative of log density with respect to b
+        real(c_double), intent(inout) :: dc(nbatch) !! derivative with respect to c
+        real(c_double), intent(inout) :: dz_shape(nbatch) !! derivative with respect to z
+        real(c_double), intent(inout) :: dq(nbatch) !! derivative with respect to standardized observation
         integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
         integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
         ! Direct array association requires matching native and C kinds.
@@ -47,6 +67,270 @@ contains
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
         call cg_native_0( &
+            q=q, &
+            a=a, &
+            b=b, &
+            c=c, &
+            z=z, &
+            logf=logf, &
+            da=da, &
+            db=db, &
+            dc=dc, &
+            dz_shape=dz_shape, &
+            dq=dq, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_gausshyper_logpdf_derivatives_batch_f64
+
+    subroutine scifort_genhyperbolic_logpdf_derivatives_batch_f64( &
+        nbatch, z, p, a, b, logf, dp_shape, da, db, dz, point_status, status) &
+        bind(c, name="scifort_genhyperbolic_logpdf_derivatives_batch_f64")
+        !! SciFort extension: batched genhyperbolic_logpdf_derivatives.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
+        real(c_double), intent(in) :: p(nbatch) !! finite real tail-shape parameter
+        real(c_double), intent(in) :: a(nbatch) !! first or tail shape parameter; see distribution contract
+        real(c_double), intent(in) :: b(nbatch) !! second beta shape, positive scale-shape or skew shape
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: dp_shape(nbatch) !! derivative with respect to p
+        real(c_double), intent(inout) :: da(nbatch) !! derivative of log density with respect to a
+        real(c_double), intent(inout) :: db(nbatch) !! derivative of log density with respect to b
+        real(c_double), intent(inout) :: dz(nbatch) !! derivative of log density with respect to standardized observation
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_1( &
+            z=z, &
+            p=p, &
+            a=a, &
+            b=b, &
+            logf=logf, &
+            dp_shape=dp_shape, &
+            da=da, &
+            db=db, &
+            dz=dz, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_genhyperbolic_logpdf_derivatives_batch_f64
+
+    subroutine scifort_geninvgauss_logpdf_derivatives_batch_f64( &
+        nbatch, z, p, b, logf, dp_shape, db_shape, dz, point_status, status) &
+        bind(c, name="scifort_geninvgauss_logpdf_derivatives_batch_f64")
+        !! SciFort extension: batched geninvgauss_logpdf_derivatives.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
+        real(c_double), intent(in) :: p(nbatch) !! finite real tail-shape parameter
+        real(c_double), intent(in) :: b(nbatch) !! second beta shape, positive scale-shape or skew shape
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: dp_shape(nbatch) !! derivative with respect to p
+        real(c_double), intent(inout) :: db_shape(nbatch) !! derivative with respect to b
+        real(c_double), intent(inout) :: dz(nbatch) !! derivative of log density with respect to standardized observation
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_2( &
+            z=z, &
+            p=p, &
+            b=b, &
+            logf=logf, &
+            dp_shape=dp_shape, &
+            db_shape=db_shape, &
+            dz=dz, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_geninvgauss_logpdf_derivatives_batch_f64
+
+    subroutine scifort_irwinhall_logpdf_derivative_batch_f64( &
+        nbatch, x, n, logf, dx, point_status, status) &
+        bind(c, name="scifort_irwinhall_logpdf_derivative_batch_f64")
+        !! SciFort extension: batched irwinhall_logpdf_derivative.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: x(nbatch) !! standardized observation; domain depends on distribution
+        real(c_double), intent(in) :: n(nbatch) !! integer-valued sample size or Type-I population count
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: dx(nbatch) !! derivative of log value with respect to x
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_3( &
+            x=x, &
+            n=n, &
+            logf=logf, &
+            dx=dx, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_irwinhall_logpdf_derivative_batch_f64
+
+    subroutine scifort_ksone_logpdf_derivative_batch_f64( &
+        nbatch, x, n, logf, dx, point_status, status) &
+        bind(c, name="scifort_ksone_logpdf_derivative_batch_f64")
+        !! SciFort extension: batched ksone_logpdf_derivative.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: x(nbatch) !! standardized observation; domain depends on distribution
+        real(c_double), intent(in) :: n(nbatch) !! integer-valued sample size or Type-I population count
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: dx(nbatch) !! derivative of log value with respect to x
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_4( &
+            x=x, &
+            n=n, &
+            logf=logf, &
+            dx=dx, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_ksone_logpdf_derivative_batch_f64
+
+    subroutine scifort_kstwo_logpdf_derivative_batch_f64( &
+        nbatch, z, n, logf, dz, point_status, status) &
+        bind(c, name="scifort_kstwo_logpdf_derivative_batch_f64")
+        !! SciFort extension: batched kstwo_logpdf_derivative.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
+        real(c_double), intent(in) :: n(nbatch) !! integer-valued sample size or Type-I population count
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: dz(nbatch) !! derivative of log density with respect to standardized observation
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_5( &
+            z=z, &
+            n=n, &
+            logf=logf, &
+            dz=dz, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_kstwo_logpdf_derivative_batch_f64
+
+    subroutine scifort_kstwobign_logpdf_derivative_batch_f64( &
+        nbatch, z, logf, dz, point_status, status) &
+        bind(c, name="scifort_kstwobign_logpdf_derivative_batch_f64")
+        !! SciFort extension: batched kstwobign_logpdf_derivative.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: dz(nbatch) !! derivative of log density with respect to standardized observation
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_6( &
+            z=z, &
+            logf=logf, &
+            dz=dz, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_kstwobign_logpdf_derivative_batch_f64
+
+    subroutine scifort_landau_logpdf_derivatives_batch_f64( &
+        nbatch, z, logf, dz, point_status, status) &
+        bind(c, name="scifort_landau_logpdf_derivatives_batch_f64")
+        !! SciFort extension: batched landau_logpdf_derivatives.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: dz(nbatch) !! derivative of log density with respect to standardized observation
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_7( &
+            z=z, &
+            logf=logf, &
+            dz=dz, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_landau_logpdf_derivatives_batch_f64
+
+    subroutine scifort_ncf_logpdf_derivatives_batch_f64( &
+        nbatch, x, dfn, dfd, nc, logf, ddfn, ddfd, dnc, dx, point_status, status) &
+        bind(c, name="scifort_ncf_logpdf_derivatives_batch_f64")
+        !! SciFort extension: batched ncf_logpdf_derivatives.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: x(nbatch) !! standardized observation; domain depends on distribution
+        real(c_double), intent(in) :: dfn(nbatch) !! finite positive numerator degrees of freedom
+        real(c_double), intent(in) :: dfd(nbatch) !! finite positive denominator degrees of freedom
+        real(c_double), intent(in) :: nc(nbatch) !! finite noncentrality; nonnegative for F and chi-square
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: ddfn(nbatch) !! derivative with respect to dfn
+        real(c_double), intent(inout) :: ddfd(nbatch) !! derivative with respect to dfd
+        real(c_double), intent(inout) :: dnc(nbatch) !! derivative of log value with respect to nc
+        real(c_double), intent(inout) :: dx(nbatch) !! derivative of log value with respect to x
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_8( &
             x=x, &
             dfn=dfn, &
             dfd=dfd, &
@@ -67,7 +351,7 @@ contains
         integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
         real(c_double), intent(in) :: count(nbatch) !! unshifted integer-valued observation
         real(c_double), intent(in) :: m(nbatch) !! positive integer-valued population size below INT_MAX
-        real(c_double), intent(in) :: n(nbatch) !! integer-valued Type-I population count in [0,m]
+        real(c_double), intent(in) :: n(nbatch) !! integer-valued sample size or Type-I population count
         real(c_double), intent(in) :: draws(nbatch) !! integer-valued sample size in [0,m]
         real(c_double), intent(in) :: odds(nbatch) !! finite positive Type-I odds ratio
         real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
@@ -84,7 +368,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_1( &
+        call cg_native_9( &
             count=count, &
             m=m, &
             n=n, &
@@ -103,7 +387,7 @@ contains
         integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
         real(c_double), intent(in) :: count(nbatch) !! unshifted integer-valued observation
         real(c_double), intent(in) :: m(nbatch) !! positive integer-valued population size below INT_MAX
-        real(c_double), intent(in) :: n(nbatch) !! integer-valued Type-I population count in [0,m]
+        real(c_double), intent(in) :: n(nbatch) !! integer-valued sample size or Type-I population count
         real(c_double), intent(in) :: draws(nbatch) !! integer-valued sample size in [0,m]
         real(c_double), intent(in) :: odds(nbatch) !! finite positive Type-I odds ratio
         real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
@@ -120,7 +404,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_2( &
+        call cg_native_10( &
             count=count, &
             m=m, &
             n=n, &
@@ -137,13 +421,13 @@ contains
         bind(c, name="scifort_nct_logpdf_derivatives_batch_f64")
         !! SciFort extension: batched nct_logpdf_derivatives.
         integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
-        real(c_double), intent(in) :: z(nbatch) !! standardized observation
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
         real(c_double), intent(in) :: df(nbatch) !! positive degrees of freedom; positive infinity also accepted for t
         real(c_double), intent(in) :: nc(nbatch) !! finite noncentrality; nonnegative for F and chi-square
         real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
         real(c_double), intent(inout) :: ddf(nbatch) !! derivative of log density with respect to df
         real(c_double), intent(inout) :: dnc(nbatch) !! derivative of log value with respect to nc
-        real(c_double), intent(inout) :: dz(nbatch) !! derivative with respect to standardized observation
+        real(c_double), intent(inout) :: dz(nbatch) !! derivative of log density with respect to standardized observation
         integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
         integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
         ! Direct array association requires matching native and C kinds.
@@ -156,7 +440,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_11( &
             z=z, &
             df=df, &
             nc=nc, &
@@ -173,13 +457,13 @@ contains
         bind(c, name="scifort_ncx2_logpdf_derivatives_batch_f64")
         !! SciFort extension: batched ncx2_logpdf_derivatives.
         integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
-        real(c_double), intent(in) :: x(nbatch) !! positive standardized observation
+        real(c_double), intent(in) :: x(nbatch) !! standardized observation; domain depends on distribution
         real(c_double), intent(in) :: df(nbatch) !! positive degrees of freedom; positive infinity also accepted for t
         real(c_double), intent(in) :: nc(nbatch) !! finite noncentrality; nonnegative for F and chi-square
         real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
         real(c_double), intent(inout) :: ddf(nbatch) !! derivative of log density with respect to df
         real(c_double), intent(inout) :: dnc(nbatch) !! derivative of log value with respect to nc
-        real(c_double), intent(inout) :: dx(nbatch) !! derivative of log density with respect to x
+        real(c_double), intent(inout) :: dx(nbatch) !! derivative of log value with respect to x
         integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
         integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
         ! Direct array association requires matching native and C kinds.
@@ -192,7 +476,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_12( &
             x=x, &
             df=df, &
             nc=nc, &
@@ -203,6 +487,42 @@ contains
             point_status=point_status, &
             status=status)
     end subroutine scifort_ncx2_logpdf_derivatives_batch_f64
+
+    subroutine scifort_norminvgauss_logpdf_derivatives_batch_f64( &
+        nbatch, z, a, b, logf, da, db, dz, point_status, status) &
+        bind(c, name="scifort_norminvgauss_logpdf_derivatives_batch_f64")
+        !! SciFort extension: batched norminvgauss_logpdf_derivatives.
+        integer(c_int), value, intent(in) :: nbatch !! number of parameter slices, >= 0
+        real(c_double), intent(in) :: z(nbatch) !! standardized observation, or gausshyper tilt > -1
+        real(c_double), intent(in) :: a(nbatch) !! first or tail shape parameter; see distribution contract
+        real(c_double), intent(in) :: b(nbatch) !! second beta shape, positive scale-shape or skew shape
+        real(c_double), intent(inout) :: logf(nbatch) !! native standardized log density or log probability mass
+        real(c_double), intent(inout) :: da(nbatch) !! derivative of log density with respect to a
+        real(c_double), intent(inout) :: db(nbatch) !! derivative of log density with respect to b
+        real(c_double), intent(inout) :: dz(nbatch) !! derivative of log density with respect to standardized observation
+        integer(c_int), intent(inout) :: point_status(nbatch) !! 0 no NaN outputs; 1 any NaN or numerical guard rejection
+        integer(c_int), intent(out) :: status !! 0 processed; 1 invalid array shape
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (nbatch < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_13( &
+            z=z, &
+            a=a, &
+            b=b, &
+            logf=logf, &
+            da=da, &
+            db=db, &
+            dz=dz, &
+            point_status=point_status, &
+            status=status)
+    end subroutine scifort_norminvgauss_logpdf_derivatives_batch_f64
 
     subroutine scifort_skellam_logpmf_derivatives_batch_f64( &
         nbatch, k, mu1, mu2, logf, dmu1, dmu2, point_status, status) &
@@ -227,7 +547,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_14( &
             k=k, &
             mu1=mu1, &
             mu2=mu2, &

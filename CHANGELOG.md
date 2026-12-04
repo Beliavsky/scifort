@@ -1,3 +1,15 @@
+## 2026-12-04 - Specialized distribution score batches
+
+- Extend native/C/Python score batches from six to fifteen methods, adding
+  Gauss hypergeometric, generalized hyperbolic/inverse Gaussian, normal inverse
+  Gaussian, Landau, three Kolmogorov families and Irwin-Hall derivatives.
+- Pair scalar observation derivatives with native log densities; document
+  standardized coordinates, knot/boundary behavior and capacity guards.
+- Review all assumed-shape arrays and add independent density/derivative
+  references, distribution identities, native/C comparisons and C/C++ clients.
+- Reuse the score-test build across the two focused suites on Windows to avoid
+  rebuilding a loaded DLL. Numerical kernels and generator templates are unchanged.
+
 ## 2026-12-04 - Batched distribution scores
 
 - Add six native/C/Python score interfaces for noncentral F, t and chi-square,

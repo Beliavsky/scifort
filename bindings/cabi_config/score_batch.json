@@ -244,6 +244,324 @@
       "invalid_status": 1,
       "shape_contract": true,
       "description": "SciFort extension: batched nchypergeom_wallenius_logpmf_derivative_odds."
+    },
+    "gausshyper_logpdf_derivatives": {
+      "symbol": "scifort_gausshyper_logpdf_derivatives_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "q": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "c": [
+          "nbatch"
+        ],
+        "z": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "da": [
+          "nbatch"
+        ],
+        "db": [
+          "nbatch"
+        ],
+        "dc": [
+          "nbatch"
+        ],
+        "dz_shape": [
+          "nbatch"
+        ],
+        "dq": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched gausshyper_logpdf_derivatives."
+    },
+    "genhyperbolic_logpdf_derivatives": {
+      "symbol": "scifort_genhyperbolic_logpdf_derivatives_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "nbatch"
+        ],
+        "p": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dp_shape": [
+          "nbatch"
+        ],
+        "da": [
+          "nbatch"
+        ],
+        "db": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched genhyperbolic_logpdf_derivatives."
+    },
+    "geninvgauss_logpdf_derivatives": {
+      "symbol": "scifort_geninvgauss_logpdf_derivatives_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "nbatch"
+        ],
+        "p": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dp_shape": [
+          "nbatch"
+        ],
+        "db_shape": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched geninvgauss_logpdf_derivatives."
+    },
+    "norminvgauss_logpdf_derivatives": {
+      "symbol": "scifort_norminvgauss_logpdf_derivatives_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "nbatch"
+        ],
+        "a": [
+          "nbatch"
+        ],
+        "b": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "da": [
+          "nbatch"
+        ],
+        "db": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched norminvgauss_logpdf_derivatives."
+    },
+    "landau_logpdf_derivatives": {
+      "symbol": "scifort_landau_logpdf_derivatives_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched landau_logpdf_derivatives."
+    },
+    "ksone_logpdf_derivative": {
+      "symbol": "scifort_ksone_logpdf_derivative_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dx": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched ksone_logpdf_derivative."
+    },
+    "kstwo_logpdf_derivative": {
+      "symbol": "scifort_kstwo_logpdf_derivative_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched kstwo_logpdf_derivative."
+    },
+    "kstwobign_logpdf_derivative": {
+      "symbol": "scifort_kstwobign_logpdf_derivative_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dz": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched kstwobign_logpdf_derivative."
+    },
+    "irwinhall_logpdf_derivative": {
+      "symbol": "scifort_irwinhall_logpdf_derivative_batch_f64",
+      "dimensions": [
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "logf": [
+          "nbatch"
+        ],
+        "dx": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched irwinhall_logpdf_derivative."
     }
   },
   "outputs": {
@@ -253,7 +571,7 @@
     "shape_documentation": "docs/score_batch_bridge_shapes.md"
   },
   "argument_docs": {
-    "x": "positive standardized observation",
+    "x": "standardized observation; domain depends on distribution",
     "dfn": "finite positive numerator degrees of freedom",
     "dfd": "finite positive denominator degrees of freedom",
     "nc": "finite noncentrality; nonnegative for F and chi-square",
@@ -261,11 +579,11 @@
     "ddfn": "derivative with respect to dfn",
     "ddfd": "derivative with respect to dfd",
     "dnc": "derivative of log value with respect to nc",
-    "dx": "derivative of log density with respect to x",
-    "z": "standardized observation",
+    "dx": "derivative of log value with respect to x",
+    "z": "standardized observation, or gausshyper tilt > -1",
     "df": "positive degrees of freedom; positive infinity also accepted for t",
     "ddf": "derivative of log density with respect to df",
-    "dz": "derivative with respect to standardized observation",
+    "dz": "derivative of log density with respect to standardized observation",
     "k": "integer-valued unshifted observation",
     "mu1": "positive first Poisson mean",
     "mu2": "positive second Poisson mean",
@@ -273,13 +591,25 @@
     "dmu2": "derivative with respect to mu2",
     "count": "unshifted integer-valued observation",
     "m": "positive integer-valued population size below INT_MAX",
-    "n": "integer-valued Type-I population count in [0,m]",
+    "n": "integer-valued sample size or Type-I population count",
     "draws": "integer-valued sample size in [0,m]",
     "odds": "finite positive Type-I odds ratio",
     "dodds": "derivative of log mass with respect to odds",
     "nbatch": "number of parameter slices, >= 0",
     "point_status": "0 no NaN outputs; 1 any NaN or numerical guard rejection",
-    "status": "0 processed; 1 invalid array shape"
+    "status": "0 processed; 1 invalid array shape",
+    "q": "standardized observation strictly inside (0,1)",
+    "a": "first or tail shape parameter; see distribution contract",
+    "b": "second beta shape, positive scale-shape or skew shape",
+    "c": "finite hypergeometric tilt exponent",
+    "da": "derivative of log density with respect to a",
+    "db": "derivative of log density with respect to b",
+    "dc": "derivative with respect to c",
+    "dz_shape": "derivative with respect to z",
+    "dq": "derivative with respect to standardized observation",
+    "p": "finite real tail-shape parameter",
+    "dp_shape": "derivative with respect to p",
+    "db_shape": "derivative with respect to b"
   },
   "excluded": {}
 }

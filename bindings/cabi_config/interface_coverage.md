@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3304 |
+| exports | 3313 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2054 |
+| array_adapters | 2063 |
 | elementwise | 1172 |
-| python | 3226 |
+| python | 3235 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3073,11 +3073,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_sampling_nd_bridge | sample_yulesimon_nd |  |  | scifort_yulesimon_rvs_nd_f64 |  | sampling_nd.yulesimon_nd |
 | scifort_sampling_nd_bridge | sample_zipf_nd |  |  | scifort_zipf_rvs_nd_f64 |  | sampling_nd.zipf_nd |
 | scifort_sampling_nd_bridge | sample_zipfian_nd |  |  | scifort_zipfian_rvs_nd_f64 |  | sampling_nd.zipfian_nd |
+| scifort_score_batch_bridge | gausshyper_logpdf_derivatives |  |  | scifort_gausshyper_logpdf_derivatives_batch_f64 |  | score_batch.gausshyper_logpdf_derivatives |
+| scifort_score_batch_bridge | genhyperbolic_logpdf_derivatives |  |  | scifort_genhyperbolic_logpdf_derivatives_batch_f64 |  | score_batch.genhyperbolic_logpdf_derivatives |
+| scifort_score_batch_bridge | geninvgauss_logpdf_derivatives |  |  | scifort_geninvgauss_logpdf_derivatives_batch_f64 |  | score_batch.geninvgauss_logpdf_derivatives |
+| scifort_score_batch_bridge | irwinhall_logpdf_derivative |  |  | scifort_irwinhall_logpdf_derivative_batch_f64 |  | score_batch.irwinhall_logpdf_derivative |
+| scifort_score_batch_bridge | ksone_logpdf_derivative |  |  | scifort_ksone_logpdf_derivative_batch_f64 |  | score_batch.ksone_logpdf_derivative |
+| scifort_score_batch_bridge | kstwo_logpdf_derivative |  |  | scifort_kstwo_logpdf_derivative_batch_f64 |  | score_batch.kstwo_logpdf_derivative |
+| scifort_score_batch_bridge | kstwobign_logpdf_derivative |  |  | scifort_kstwobign_logpdf_derivative_batch_f64 |  | score_batch.kstwobign_logpdf_derivative |
+| scifort_score_batch_bridge | landau_logpdf_derivatives |  |  | scifort_landau_logpdf_derivatives_batch_f64 |  | score_batch.landau_logpdf_derivatives |
 | scifort_score_batch_bridge | ncf_logpdf_derivatives |  |  | scifort_ncf_logpdf_derivatives_batch_f64 |  | score_batch.ncf_logpdf_derivatives |
 | scifort_score_batch_bridge | nchypergeom_fisher_logpmf_derivative_odds |  |  | scifort_nchypergeom_fisher_logpmf_derivative_odds_batch_f64 |  | score_batch.nchypergeom_fisher_logpmf_derivative_odds |
 | scifort_score_batch_bridge | nchypergeom_wallenius_logpmf_derivative_odds |  |  | scifort_nchypergeom_wallenius_logpmf_derivative_odds_batch_f64 |  | score_batch.nchypergeom_wallenius_logpmf_derivative_odds |
 | scifort_score_batch_bridge | nct_logpdf_derivatives |  |  | scifort_nct_logpdf_derivatives_batch_f64 |  | score_batch.nct_logpdf_derivatives |
 | scifort_score_batch_bridge | ncx2_logpdf_derivatives |  |  | scifort_ncx2_logpdf_derivatives_batch_f64 |  | score_batch.ncx2_logpdf_derivatives |
+| scifort_score_batch_bridge | norminvgauss_logpdf_derivatives |  |  | scifort_norminvgauss_logpdf_derivatives_batch_f64 |  | score_batch.norminvgauss_logpdf_derivatives |
 | scifort_score_batch_bridge | skellam_logpmf_derivatives |  |  | scifort_skellam_logpmf_derivatives_batch_f64 |  | score_batch.skellam_logpmf_derivatives |
 | scifort_semicircular_probability_bridge | semicircular_cdf | scifort_semicircular_cdf_f64 | scifort_semicircular_cdf_vec_f64 |  | scifort_semicircular_cdf_elementwise_f64 | semicircular.cdf |
 | scifort_semicircular_probability_bridge | semicircular_isf | scifort_semicircular_isf_f64 | scifort_semicircular_isf_vec_f64 |  | scifort_semicircular_isf_elementwise_f64 | semicircular.isf |

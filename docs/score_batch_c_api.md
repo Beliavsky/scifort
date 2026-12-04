@@ -1,6 +1,6 @@
 # Distribution score batch interfaces
 
-These six methods are SciFort extensions exposing existing native log-density
+These fifteen methods are SciFort extensions exposing existing native log-density
 or log-mass derivatives through native array procedures, explicit-shape C
 wrappers and NumPy broadcasting. Numerical algorithms are unchanged.
 
@@ -12,6 +12,15 @@ wrappers and NumPy broadcasting. Numerical algorithms are unchanged.
 | `skellam` | `k, mu1, mu2` | `logf, dmu1, dmu2` |
 | `nchypergeom_fisher` | `count, m, n, draws, odds` | `logf, dodds` |
 | `nchypergeom_wallenius` | `count, m, n, draws, odds` | `logf, dodds` |
+| `gausshyper` | `q, a, b, c, z` | `logf, da, db, dc, dz_shape, dq` |
+| `genhyperbolic` | `z, p, a, b` | `logf, dp_shape, da, db, dz` |
+| `geninvgauss` | `z, p, b` | `logf, dp_shape, db_shape, dz` |
+| `norminvgauss` | `z, a, b` | `logf, da, db, dz` |
+| `landau` | `z` | `logf, dz` |
+| `ksone` | `x, n` | `logf, dx` |
+| `kstwo` | `z, n` | `logf, dz` |
+| `kstwobign` | `z` | `logf, dz` |
+| `irwinhall` | `x, n` | `logf, dx` |
 
 Every result also includes `point_status`. The methods return `ArrayResult`
 with call-level `status=0` and an `outputs` dictionary. All numerical outputs are
@@ -58,6 +67,55 @@ These are integer-safety checks, not memory or execution-time budgets. Large
 valid finite-population problems can still require substantial resources. The
 underlying algorithms and their existing accuracy limits are unchanged.
 
+## Specialized distribution contracts
+
+The nine additional score methods are SciFort extensions. They expose native
+standardized derivatives without differentiating an integer shape or applying a
+location/scale chain rule. `gausshyper` differentiates the observation `q` as
+`dq` and its tilt parameter `z` as `dz_shape`. In the other new families, `dx`
+or `dz` differentiates the observation. The four scalar derivative functions
+(`ksone`, `kstwo`, `kstwobign`, `irwinhall`) are paired with their native log-PDF
+in the batch adapter; all methods consequently return `logf` and named scores.
+
+| Family | Native score domain and conventions |
+| --- | --- |
+| `gausshyper` | `0 < q < 1`, finite `a,b > 0`, finite `c`, finite `z > -1`. |
+| `genhyperbolic` | Finite `p,a,b`, `a > 0`; ordinary density permits `abs(b)=a` when `p < 0`, but derivatives at this boundary are NaN. Interior scores require `abs(b) < a`. |
+| `geninvgauss` | Finite `p`, positive finite `b`, finite `z > 0`. |
+| `norminvgauss` | Finite `a,b`, `a > 0`, `abs(b) < a`, finite observation. |
+| `landau` | Finite observation; native left, central and right representations and their accuracy limits apply. Native nonfinite observations give `logf=-inf` and a NaN derivative. |
+| `ksone` | Finite observation in `(0,1)`, positive integer-valued real `n`. Native interior knots give a NaN derivative (except the `n=1` uniform special case). |
+| `kstwo` | Finite observation in `(0.5/n,1)`, positive integer-valued real `n`. The derivative uses the native finite-difference method, retaining its knot, cancellation and accuracy behavior. |
+| `kstwobign` | Positive finite observation. Nonpositive/nonfinite observations are rejected before native series evaluation. |
+| `irwinhall` | Finite observation in `(0,n)`, positive integer-valued real `n`. Native B-spline knot conventions are retained; for example, `n=2,x=1` returns a zero score even though the mathematical density has a cusp. |
+
+For the three integer-shape families, the adapters require
+`1 <= n <= huge(0)-3` and `n == aint(n)` before calling native validators that
+use integer `floor`/`int` or automatic arrays. Nonfinite observations and invalid
+shapes fill all outputs with NaN. Finite out-of-support observations otherwise
+retain the separate native log-PDF and score results.
+
+Additional quadrature-capacity guards apply before native evaluation. Positive
+Gauss-hypergeometric beta shapes must be at least `64/huge(1.0_dp)`, a
+conservative guard for the native truncation expression `55/(pi*min(a,b,1))`.
+The Bessel score guard reviews both normalizing and observation arguments for
+generalized hyperbolic, the shape argument for generalized inverse Gaussian,
+and the observation argument for normal inverse Gaussian. For a finite positive
+Bessel argument `v` and finite order `nu`, it bounds the native quadrature using:
+
+- `o = abs(nu)+1` to cover neighboring orders;
+- `t = max(100, asinh(o/v)+10, log(2/min(v,1))+10)`;
+- `w = min(0.5, 4/sqrt(max(1,hypot(v,o))))`;
+- `v >= 2/huge(1.0_dp)`, a representable `o/v`, and
+  `t/w < huge(0)-1`.
+
+Calls needing only argument derivatives can use the native asymptotic path
+when `v >= max(12,0.5*o*o+8)` without this quadrature count. These are
+conservative adapter capacity restrictions, not new mathematical support
+boundaries or error estimates. A rejected point receives NaNs and does not
+prevent later points from running. Native finite values retain their existing
+numerical limitations; a zero point flag is not a convergence guarantee.
+
 ## Python interface
 
 Create `api = Scifort(path_to_library)` as described in the
@@ -91,9 +149,21 @@ outputs. Python rejects shape, dtype, rank, capacity and storage errors before
 native evaluation and preserves caller buffers. It raises `ValueError` for
 nonzero call-level status. Raw generated access is `api.score_batch`.
 
+```python
+result = api.score.gausshyper([.2, .4, .7], 2., 3., .7, .5)
+assert result.outputs['dq'].shape == (3,)
+assert result.outputs['dz_shape'].shape == (3,)
+
+result = api.score.genhyperbolic([[.2], [.4]], [-.5, .7], 2.5, .3)
+assert result.outputs['dp_shape'].shape == (2, 2)
+
+result = api.score.irwinhall([.3, 1.7], 2.)
+assert np.all(result.outputs['point_status'] == 0)
+```
+
 ## Native and C interfaces
 
-The [native bridge](../src/c_api/score_batch_bridge.f90) contains six assumed-shape
+The [native bridge](../src/c_api/score_batch_bridge.f90) contains fifteen assumed-shape
 subroutines with full original procedure names and trailing shape comments.
 Every array has shape `(nbatch)`, `nbatch >= 0`, and lengths must fit default
 integer. [Structured shape contracts](score_batch_bridge_shapes.md) are checked
@@ -117,43 +187,59 @@ state or compiler-dependent data cross the ABI.
 
 ```bat
 set PYTHONPATH=bindings\python
-python -m unittest discover -s bindings\python\tests -p test_score_batch.py -v
+python -m unittest discover -s bindings\python\tests -p test*score_batch.py -v
 fpm test --profile debug --target test_score_batch
+fpm test --profile debug --target test_specialized_score_batch
 ```
 
 The Python test module normally builds checked and optimized libraries. On
 Windows, `SCIFORT_SPECIAL_BASELINE` can point to a compatible existing build
 with `build.json`, modules and `scifort.dll`, compiling only the new adapters.
-Tests compare all six native/bridge/C paths exactly, compare log values and
+Tests compare all fifteen native/bridge/C paths exactly, compare log values and
 finite-difference derivatives with independent SciPy references, and enumerate
 finite-population probabilities and scores using rational arithmetic. They
 also cover central/normal-limit identities, invalid and guarded inputs,
 continuation, shapes, output aliases, storage layouts, empties and C11/C++17
 clients.
 
-Validation on 2026-12-04 passed all nine integration test methods in both
-checked and optimized Windows builds, including the Python examples and
-compiled C11/C++17 clients. The compiler was Equation gfortran
-17.0.0 20260510 (experimental). Checked flags were
-`-O0 -g -fcheck=all -fbacktrace`; optimized flags used `-O3`. Both used
-`-std=f2018 -fimplicit-none -Werror=implicit-interface`. These tests compiled
-the new adapters against compatible cached dependencies using
-`SCIFORT_SPECIAL_BASELINE`.
-
-The complete 17-source dependency closure was also compiled afresh with
-Windows WinLibs gfortran 16.2.0 r3 and the same gfortran 17, each with `-O0 -g`
-and `-O3`, plus `-fcheck=all -fbacktrace -std=f2018 -fimplicit-none
--Werror=implicit-interface`. Each executable successfully ran
-`test/test_score_batch.f90`. Linux gfortran 14.2 and 16.2 passed the same test
-through Compiler Explorer using the checked flags. macOS was not tested.
-
-The pipeline generated 980 artifacts. After the final comment/guard review,
-the four score artifacts were regenerated and checked independently; the
-pipeline dependency resolver refreshed the two changed source hashes while
-verifying that source order, module providers and dependency edges were
-unchanged. Final source hashes, existing generated API classes, local links,
-ASCII/line limits, whitespace and unattended-test input checks were reviewed.
-
-This focused scope covers the six new interfaces and their dependencies.
-Numerical kernels, shared Python packer/runtime and generator templates were
+The focused scope includes the original six score methods, the nine specialized
+methods, their dependencies and the shared score-test build fixture. Native
+numerical kernels, shared Python packer/runtime and generator templates are
 unchanged. The full `fpm test` suite remains a pre-merge/CI requirement.
+
+Validation on 2026-12-04 passed all 18 focused Python test methods (the original
+nine and nine specialized tests) in checked and optimized Windows builds.
+Expanded nonfinite-parameter cases and the final extreme-order guard were also
+retested in both profiles after review. Tests used NumPy 2.2.6 and SciPy 1.15.3.
+The shared-library compiler was Equation gfortran 17.0.0 20260510 (experimental),
+with `-O0 -g -fcheck=all -fbacktrace` and `-O3` profiles, both adding
+`-std=f2018 -fimplicit-none -Werror=implicit-interface`. Compatible cached
+numerical dependencies were selected using `SCIFORT_SPECIAL_BASELINE`.
+
+The complete 27-source dependency closure was compiled afresh with Windows
+WinLibs gfortran 16.2.0 r3 and the same gfortran 17, each at `-O0 -g` and `-O3`,
+with `-fcheck=all -fbacktrace -std=f2018 -fimplicit-none
+-Werror=implicit-interface`. Each build successfully executed
+`test/test_specialized_score_batch.f90`. Linux gfortran 14.2 and 16.2 passed
+that test through Compiler Explorer using the checked flags. Actual macOS
+execution and the full FPM suite were not run.
+
+Generation uses the normal pipeline:
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\pipeline.py bindings\cabi_config\pipeline.json
+```
+
+The independent score-manifest check is:
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe tools\cabi_generator\generate.py bindings\cabi_config\score_batch.json --check
+```
+
+The pipeline generated 980 artifacts and all 643 registered source hashes
+matched. The independent four-artifact score check passed. The final generated
+score metadata matched the metadata exercised by the focused tests; the six
+existing score specifications/methods and other generated API classes were
+unchanged. Original bridge bodies, numerical kernels and shared Python packing
+and runtime code were preserved. Local links, ASCII/Fortran line limits,
+whitespace and unattended-test input checks passed.
