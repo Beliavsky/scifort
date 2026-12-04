@@ -235,15 +235,16 @@ def prepare(config, api, identifier, source_lines):
                                                   or any(str(item) != ":" for item in shape.items))):
                 raise ValueError(f"{name}: {arg} must be scalar or assumed-shape with ':' bounds")
             rank = len(shape.items) if shape else 0
-            if rank > 2 and not (rank == 3 and category in ('real', 'integer', 'complex') and intent == 'out'):
-                raise ValueError(f"{name}: rank-three arrays require numeric intent(out); higher ranks are unsupported")
+            if rank > 2 and not (rank == 3 and category in ('real', 'integer', 'complex')
+                                 and intent in ('in', 'out')):
+                raise ValueError(f"{name}: rank-three arrays require numeric intent(in/out); higher ranks are unsupported")
             if category == 'complex' and (not rank or intent == 'inout'):
                 raise ValueError(f'{name}: complex arrays require intent(in/out); scalars are unsupported')
             if category == 'integer' and intent == 'inout':
                 raise ValueError(f'{name}: integer intent(inout) arguments are unsupported')
             if arg in promoted and (rank or intent != 'in' or 'optional' not in attrs):
                 raise ValueError(f'{name}: promoted optional inputs must be real/integer scalars')
-            if arg in optional_arrays and (category != 'real' or not rank or intent != 'in'
+            if arg in optional_arrays and (category != 'real' or not 1 <= rank <= 2 or intent != 'in'
                                           or 'optional' not in attrs):
                 raise ValueError(f'{name}: optional arrays must be real rank-one/two optional intent(in)')
             metadata[arg] = dict(intent=intent, rank=rank, category=category)

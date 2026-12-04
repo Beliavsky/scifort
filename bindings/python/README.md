@@ -2638,7 +2638,7 @@ from the real orthogonal wrappers' partial-output behavior. It prevents reads of
 unspecified native outputs after errors. Always check status before using output.
 
 The same generator transport supports complex rank-one/two inputs and outputs,
-plus rank-three outputs. Complex scalar arguments, complex intent(inout), higher
+plus rank-three inputs/outputs. Complex scalar arguments, complex intent(inout), higher
 ranks and complex function results remain unsupported. Python accepts numeric
 real or complex input arrays, copies them to native-endian complex128 Fortran
 storage, and enforces disjoint input/output buffers. Native complex arrays never
@@ -5031,8 +5031,8 @@ and its API registration were added.
 
 ## Batched distribution summaries
 
-`api.summary` provides 17 named methods for existing means, variances,
-covariances and entropies across seven multivariate families. Leading batch
+`api.summary` provides 28 named methods for existing means, variances,
+covariances and entropies across twelve multivariate families. Leading batch
 axes broadcast; vector and matrix event axes stay last. All methods return
 `ArrayResult` with shaped output arrays, including separate paired outputs for
 normal-inverse-gamma moments. Optional output dictionaries support aligned,
@@ -5045,21 +5045,24 @@ method inventory, domains, shape contracts and C layout.
 python -m unittest discover -s bindings/python/tests -p test_summary_batch.py -v
 ```
 
-The six focused tests passed in both checked (`-O0 -g -fcheck=all -fbacktrace`)
+The eight focused tests passed in both checked (`-O0 -g -fcheck=all -fbacktrace`)
 and optimized (`-O3`) builds with GNU Fortran/GCC/G++ 17.0.0 20260510
 (experimental), using `-std=f2018 -fimplicit-none -Werror=implicit-interface`.
 New adapter modules were linked against unchanged numerical baselines. Python
 3.13.3, NumPy 2.2.6 and SciPy 1.15.3 supplied shape handling and independent
-reference checks. Tests cover all 17 methods, exact existing native/C behavior,
+reference checks. Tests cover all 28 methods, exact existing native/C behavior,
 SciPy summaries, broadcast matrices, mixed valid/invalid slices, empty batches,
 caller outputs, count overflow, alias guards, all C symbols through C11/C++17,
-and a native Fortran client. The full `fpm test` suite was not rerun for these
+and native Fortran clients. Matrix-family coverage includes square-matrix events,
+independent matrix-normal covariance dimensions, broadcasting, singular PSD
+entropy, infinite Student t degrees of freedom and undefined Wishart moments.
+The full `fpm test` suite was not rerun for these
 bounded interface changes; the final pre-merge suite rule still applies.
 
-The documentation example passed against both compiled builds. All 122 generator
-tests passed, and the strengthened independent alias/protocol checks passed in
-a focused rerun. The complete pipeline generated and checked 947 artifacts and
-a 627-source closure, preserving every previous generated raw interface class:
+The documentation example passed against both compiled builds. All 124 generator
+tests passed, including real/integer/complex cube-input clients. Regeneration
+produced and checked 951 artifacts and a 629-source build closure. Run generator regressions
+and regenerate/check the complete artifact set with:
 
 ```text
 build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
@@ -5067,5 +5070,7 @@ build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bi
 build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check
 ```
 
-Existing policy subtrees and shared Python runtimes were unchanged. New Fortran
-ASCII/line lengths, Python whitespace, local links and the diff were checked.
+The `Summary_batch` raw group adds the eleven matrix-family methods. Existing
+method specifications, other raw interface classes and shared Python runtimes
+are unchanged. The summary packing helper now moves both matrix event axes before
+the flattened batch axis; vector packing retains its previous order.

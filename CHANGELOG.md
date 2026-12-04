@@ -1,3 +1,15 @@
+## 2026-12-03 - Matrix-family summary batch interfaces
+
+- Add eleven batched native/C/Python summaries: Wishart and inverse-Wishart
+  mean, mode, entrywise variance and entropy, plus matrix-normal and multivariate
+  normal/Student t entropy. `api.summary` now covers 28 methods in twelve families.
+- Extend reviewed generator inputs to real, integer and complex rank-three arrays;
+  support two event axes in summary parameters and preserve existing interfaces.
+- Document native shapes, matrix layouts, moment thresholds and singular entropy
+  conventions. Validate event/full capacities and retain per-slice native NaNs.
+- Add checked/optimized transport and numerical-agreement tests across native
+  Fortran, C11, C++17 and Python without changing numerical kernels.
+
 ## 2026-12-03 - Batched multivariate distribution summaries
 
 - Add 17 native/C adapters and named Python summary methods across Dirichlet,

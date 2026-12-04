@@ -20,7 +20,8 @@ from scifort.summary import Summaries
 
 ROOT = helpers.ROOT
 FAMILIES = ('dirichlet', 'multinomial', 'dirichlet_multinomial', 'multivariate_hypergeom',
-            'random_table', 'vonmises_fisher', 'normal_inverse_gamma')
+            'random_table', 'vonmises_fisher', 'normal_inverse_gamma', 'wishart', 'invwishart',
+            'matrix_normal', 'multivariate_normal', 'multivariate_t')
 CASES = dict(dirichlet=dict(alpha=np.array([[1., 2., 3.], [3., 2., 4.]])),
     multinomial=dict(n=np.array([5, 8]), p=np.array([[.2, .3, .5], [.1, .6, .3]])),
     dirichlet_multinomial=dict(alpha=np.array([[1., 2., 3.], [3., 2., 4.]]), n=np.array([5, 8])),
@@ -28,7 +29,15 @@ CASES = dict(dirichlet=dict(alpha=np.array([[1., 2., 3.], [3., 2., 4.]])),
     random_table=dict(row=np.array([[3, 4], [5, 6]]), col=np.array([[2, 3, 2], [3, 4, 4]])),
     vonmises_fisher=dict(mu=np.array([[1., 0., 0.], [0., 1., 0.]]), kappa=np.array([1., 3.])),
     normal_inverse_gamma=dict(mu=np.array([0., 2.]), lmbda=np.array([1., 2.]),
-                              a=np.array([3., 4.]), b=np.array([2., 3.])))
+                              a=np.array([3., 4.]), b=np.array([2., 3.])),
+    wishart=dict(scale=np.array([[[2., .3], [.3, 1.]], [[1., -.2], [-.2, 3.]]]), df=np.array([7., 9.])),
+    invwishart=dict(scale=np.array([[[2., .3], [.3, 1.]], [[1., -.2], [-.2, 3.]]]), df=np.array([7., 9.])),
+    matrix_normal=dict(rowcov=np.array([[[2., .3], [.3, 1.]], [[1., -.2], [-.2, 3.]]]),
+        colcov=np.array([[[2., .1, .3], [.1, 1., .2], [.3, .2, 3.]]]*2)),
+    multivariate_normal=dict(mean=np.array([[0., 1.], [2., -1.]]),
+        cov=np.array([[[2., .3], [.3, 1.]], [[1., -.2], [-.2, 3.]]])),
+    multivariate_t=dict(loc=np.array([[0., 1.], [2., -1.]]),
+        shape=np.array([[[2., .3], [.3, 1.]], [[1., -.2], [-.2, 3.]]]), df=np.array([3., 12.])))
 
 
 def interface(path, baseline):
@@ -60,6 +69,8 @@ class SummaryBatchTests(unittest.TestCase):
             flags += ['-std=f2018', '-fimplicit-none', '-Werror=implicit-interface']
             run([meta['compiler_path'], *flags, '-shared', '-fPIC', '-I', baseline, '-J', folder,
                 ROOT/'src/c_api/summary_batch_bridge.f90', ROOT/'src/c_api/generated/summary_batch_generated.f90',
+                ROOT/'src/c_api/matrix_summary_batch_bridge.f90',
+                ROOT/'src/c_api/generated/matrix_summary_batch_generated.f90',
                 baseline/'scifort.dll', '-o', path])
             cls.handles = [os.add_dll_directory(str(baseline))]
             cls.handles += [os.add_dll_directory(d) for d in meta['dll_directories']]
@@ -73,7 +84,7 @@ class SummaryBatchTests(unittest.TestCase):
                     baseline_library=str(path)), Scifort(path, dll_directories=meta['dll_directories'])))
 
     def test_all_methods_native_and_independent_references(self):
-        self.assertEqual(len(Summaries._summary_specs), 17)
+        self.assertEqual(len(Summaries._summary_specs), 28)
         for _, _, api in self.builds:
             for name, rule in api.summary._summary_specs.items():
                 family = next(f for f in sorted(FAMILIES, key=len, reverse=True) if name.startswith(f+'_'))
@@ -100,6 +111,12 @@ class SummaryBatchTests(unittest.TestCase):
                         expected = stats.random_table.mean(point['row'], point['col'])
                     elif family == 'vonmises_fisher':
                         expected = stats.vonmises_fisher(point['mu'], point['kappa']).entropy()
+                    elif family in ('wishart', 'invwishart'):
+                        expected = getattr(getattr(stats, family)(**point), method)()
+                    elif family == 'matrix_normal':
+                        expected = stats.matrix_normal(mean=np.zeros((2, 3)), **point).entropy()
+                    elif family in ('multivariate_normal', 'multivariate_t'):
+                        expected = getattr(stats, family)(**point).entropy()
                     if expected is not None:
                         np.testing.assert_allclose(result.outputs['value'][index], expected,
                             rtol=5e-12, atol=5e-12, err_msg=name)
@@ -183,12 +200,102 @@ class SummaryBatchTests(unittest.TestCase):
         with patch.object(Library, '__init__', lambda self, *a, **kw: setattr(self, '_library', Mock())):
             api = Scifort('not-loaded')
         self.assertIs(api.summary._bridge, api.summary_batch)
-        self.assertEqual(len(api.summary._summary_specs), 17)
+        self.assertEqual(len(api.summary._summary_specs), 28)
+
+    def test_matrix_broadcast_layouts_and_aliases(self):
+        for _, _, api in self.builds:
+            scale = CASES['wishart']['scale'][:, None]
+            for order in ('C', 'F'):
+                value = np.empty((2, 3, 2, 2), order=order)
+                result = api.summary.wishart_mean(scale=np.array(scale, order=order),
+                    df=[4., 7., 11.], out={'value': value})
+                self.assertIs(result.outputs['value'], value)
+                np.testing.assert_equal(value, scale*np.array([4., 7., 11.])[None, :, None, None])
+            for matrix in (scale, np.asfortranarray(scale), scale[..., ::-1, ::-1], scale.astype('>f8')):
+                values = api.summary.wishart_var(scale=matrix, df=[4., 7., 11.]).outputs['value']
+                for i in range(2):
+                    for j, df in enumerate([4., 7., 11.]):
+                        np.testing.assert_equal(values[i,j], api.wishart.var(df, matrix[i,0]))
+            rowcov = CASES['matrix_normal']['rowcov'][:, None]
+            colcov = np.stack([np.eye(3)*s for s in (1., 2., 4.)])
+            values = api.summary.matrix_normal_entropy(rowcov=rowcov, colcov=colcov).outputs['value']
+            self.assertEqual(values.shape, (2,3))
+            for i in range(2):
+                for j in range(3):
+                    self.assertEqual(values[i,j], api.matrix_normal.entropy(rowcov[i,0],colcov[j]))
+            values = api.summary.multivariate_t_entropy(loc=np.zeros((2,1,2)),
+                shape=scale, df=[1., 4., np.inf]).outputs['value']
+            self.assertEqual(values.shape, (2,3))
+            for i in range(2):
+                for j, df in enumerate([1., 4., np.inf]):
+                    self.assertEqual(values[i,j], api.multivariate_t.entropy(np.zeros(2), scale[i,0], df))
+            for bad in (np.ones((2,3)), np.ones((2,0,0)), np.ones((1,)*14+(2,2))):
+                with self.assertRaises(ValueError):
+                    api.summary.wishart_mean(scale=bad,df=4.)
+            with self.assertRaises(ValueError):
+                api.summary.multivariate_normal_entropy(mean=np.zeros(3),cov=np.eye(2))
+            with self.assertRaises(ValueError):
+                api.summary.wishart_mean(scale=scale, df=4., out={'value': scale})
+            aliased = np.zeros((2,2,2))
+            with self.assertRaises(ValueError):
+                api.summary.wishart_mean(scale=aliased, df=4., out={'value': aliased})
+            for rank in range(14):
+                matrix = np.ones((1,)*rank+(1,1))
+                self.assertEqual(api.summary.wishart_mean(scale=matrix, df=3.).outputs['value'].shape,
+                                 matrix.shape)
+
+    def test_matrix_native_domains_and_failed_slice_continuation(self):
+        for _, _, api in self.builds:
+            dfs = np.array([1., 2., 3., 5., 8., np.inf, -np.inf, np.nan])
+            scale = np.array([[2.,.3],[.3,1.]])
+            for family in ('wishart','invwishart'):
+                for method in ('mean','mode','var','entropy'):
+                    values = getattr(api.summary,f'{family}_{method}')(scale=scale,df=dfs).outputs['value']
+                    for i, df in enumerate(dfs):
+                        np.testing.assert_equal(values[i],getattr(getattr(api,family),method)(df,scale))
+                    matrices=np.array([scale,[[1.,0.],[0.,-1.]],scale,
+                                       [[1.,np.nan],[0.,1.]],scale])
+                    result=getattr(api.summary,f'{family}_{method}')(scale=matrices,df=8.)
+                    for i, matrix in enumerate(matrices):
+                        np.testing.assert_equal(result.outputs['value'][i],
+                            getattr(getattr(api,family),method)(8.,matrix))
+                    self.assertTrue(np.isnan(result.outputs['value'][[1,3]]).all())
+            for family, matrix_arg, vector_arg in [('multivariate_normal','cov','mean'),
+                                                  ('multivariate_t','shape','loc')]:
+                matrices = np.array([scale, [[1.,0.],[0.,0.]], [[0.,0.],[0.,0.]],
+                    [[1.,9.],[.3,1.]], [[1.,np.nan],[0.,1.]], [[1.,0.],[0.,-1.]], scale])
+                vectors = np.zeros((len(matrices),2));vectors[-1,0]=np.inf
+                params={matrix_arg:matrices,vector_arg:vectors}
+                values=getattr(api.summary,f'{family}_entropy')(**params).outputs['value']
+                for i in range(len(matrices)):
+                    point={k:v[i] for k,v in params.items()}
+                    np.testing.assert_equal(values[i],getattr(api,family).entropy(**point))
+                self.assertTrue(np.isnan(values[-3:]).all())
+                self.assertTrue(np.isfinite(values[:4]).all())
+            # Native Student t finite-df singular entropy uses ambient dimension,
+            # while the infinity branch delegates to the rank-based normal convention.
+            for df in [1., 2., 100., 10000., np.inf, 0., -1., np.nan, -np.inf]:
+                expected=api.multivariate_t.entropy(np.zeros(2),np.diag([1.,0.]),df)
+                value=api.summary.multivariate_t_entropy(loc=np.zeros(2),shape=np.diag([1.,0.]),df=df)
+                np.testing.assert_equal(value.outputs['value'],expected)
+            self.assertEqual(api.summary.multivariate_t_entropy(loc=np.zeros(2),shape=scale).outputs['value'],
+                             api.multivariate_t.entropy(np.zeros(2),scale,1.))
+            rowcov=np.stack([scale,np.diag([1.,0.]),scale])
+            values=api.summary.matrix_normal_entropy(rowcov=rowcov,colcov=np.eye(3)).outputs['value']
+            self.assertTrue(np.isfinite(values[[0,2]]).all())
+            self.assertTrue(np.isnan(values[1]))
+            # Reject oversized event storage even in a zero-length batch.
+            enormous=np.broadcast_to(np.array(1.),(0,46341,46341))
+            with self.assertRaises(ValueError):
+                api.summary.wishart_entropy(scale=enormous,df=np.empty(0))
 
     def test_c_cpp_and_native_clients(self):
         config = json.loads((ROOT/'bindings/cabi_config/summary_batch.json').read_text())
+        config['subroutines'].update(json.loads((ROOT/'bindings/cabi_config/matrix_summary_batch.json').read_text())['subroutines'])
         source = '''#include "scifort_generated_summary_batch.h"
 #include "scifort_generated_dirichlet.h"
+#include "scifort_generated_matrix_summary_batch.h"
+#include "scifort_generated_wishart.h"
 #include <math.h>
 #include <limits.h>
 int main(void) {
@@ -221,6 +328,20 @@ int main(void) {
     values[0]=77.;
     scifort_multivariate_hypergeom_mean_batch_f64(3, 1, m, n, values, &status);
     if(status!=2 || values[0]!=77.) return 7;
+    double scale[8]={2.,.3,.3,1.,1.,-.2,-.2,3.}, df[2]={7.,9.};
+    scifort_wishart_mean_batch_f64(2,2,df,scale,values,&status);
+    if(status) return 8;
+    for(int j=0;j<2;++j) {
+      double ref[4];
+      scifort_wishart_mean_f64(2,df[j],&scale[4*j],ref,&status);
+      if(status) return 9;
+      for(int i=0;i<4;++i) if(values[4*j+i]!=ref[i]) return 10;
+    }
+    values[0]=77.;
+    scifort_wishart_mean_batch_f64(46341,0,df,scale,values,&status);
+    if(status!=1 || values[0]!=77.) return 11;
+    scifort_matrix_normal_entropy_batch_f64(2,46341,0,scale,scale,values,&status);
+    if(status!=1 || values[0]!=77.) return 12;
   }
   return 0;
 }
@@ -239,11 +360,12 @@ int main(void) {
                 run([compiler, standard, '-Wall', '-Wextra', '-Werror', '-I', ROOT/'include',
                      client, *libraries, '-lm', '-o', executable])
                 run([executable], env=env)
-            executable = folder/'test_summary_batch_native.exe'
-            run([meta['compiler_path'], *meta['flags'], '-I', folder,
-                 '-I', Path(meta['baseline_library']).parent, ROOT/'test/test_summary_batch_c_api.f90',
-                 *libraries, '-o', executable])
-            run([executable], env=env)
+            for name in ('test_summary_batch_c_api','test_matrix_summary_batch_c_api'):
+                executable = folder/(name+'.exe')
+                run([meta['compiler_path'], *meta['flags'], '-I', folder,
+                     '-I', Path(meta['baseline_library']).parent, ROOT/'test'/(name+'.f90'),
+                     *libraries, '-o', executable])
+                run([executable], env=env)
 
 
 if __name__ == '__main__':

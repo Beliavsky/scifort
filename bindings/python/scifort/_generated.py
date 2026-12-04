@@ -123467,6 +123467,93 @@ class Summary_batch(ArrayGroup):
                        'shapes': {'alpha': ['k', 'nbatch'], 'value': ['k', 'nbatch']},
                        'status': 'status',
                        'symbol': 'scifort_dirichlet_var_batch_f64'},
+     'invwishart_entropy': {'arguments': ['df', 'scale', 'value', 'status'],
+                            'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                            'p': {'argument': 'scale', 'axis': 1}},
+                            'dimensions': ['p', 'nbatch'],
+                            'inputs': ['df', 'scale'],
+                            'logical_inputs': {},
+                            'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                         'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                         'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                            'minimums': {'nbatch': 0, 'p': 1},
+                            'outputs': ['value'],
+                            'shapes': {'df': ['nbatch'],
+                                       'scale': ['p', 'p', 'nbatch'],
+                                       'value': ['nbatch']},
+                            'status': 'status',
+                            'symbol': 'scifort_invwishart_entropy_batch_f64'},
+     'invwishart_mean': {'arguments': ['df', 'scale', 'value', 'status'],
+                         'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                         'p': {'argument': 'scale', 'axis': 1}},
+                         'dimensions': ['p', 'nbatch'],
+                         'inputs': ['df', 'scale'],
+                         'logical_inputs': {},
+                         'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                         'minimums': {'nbatch': 0, 'p': 1},
+                         'outputs': ['value'],
+                         'shapes': {'df': ['nbatch'],
+                                    'scale': ['p', 'p', 'nbatch'],
+                                    'value': ['p', 'p', 'nbatch']},
+                         'status': 'status',
+                         'symbol': 'scifort_invwishart_mean_batch_f64'},
+     'invwishart_mode': {'arguments': ['df', 'scale', 'value', 'status'],
+                         'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                         'p': {'argument': 'scale', 'axis': 1}},
+                         'dimensions': ['p', 'nbatch'],
+                         'inputs': ['df', 'scale'],
+                         'logical_inputs': {},
+                         'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                         'minimums': {'nbatch': 0, 'p': 1},
+                         'outputs': ['value'],
+                         'shapes': {'df': ['nbatch'],
+                                    'scale': ['p', 'p', 'nbatch'],
+                                    'value': ['p', 'p', 'nbatch']},
+                         'status': 'status',
+                         'symbol': 'scifort_invwishart_mode_batch_f64'},
+     'invwishart_var': {'arguments': ['df', 'scale', 'value', 'status'],
+                        'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                        'p': {'argument': 'scale', 'axis': 1}},
+                        'dimensions': ['p', 'nbatch'],
+                        'inputs': ['df', 'scale'],
+                        'logical_inputs': {},
+                        'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                        'minimums': {'nbatch': 0, 'p': 1},
+                        'outputs': ['value'],
+                        'shapes': {'df': ['nbatch'],
+                                   'scale': ['p', 'p', 'nbatch'],
+                                   'value': ['p', 'p', 'nbatch']},
+                        'status': 'status',
+                        'symbol': 'scifort_invwishart_var_batch_f64'},
+     'matrix_normal_entropy': {'arguments': ['rowcov', 'colcov', 'value', 'status'],
+                               'definitions': {'m': {'argument': 'rowcov', 'axis': 1},
+                                               'n': {'argument': 'colcov', 'axis': 1},
+                                               'nbatch': {'argument': 'rowcov', 'axis': 3}},
+                               'dimensions': ['m', 'n', 'nbatch'],
+                               'inputs': ['rowcov', 'colcov'],
+                               'logical_inputs': {},
+                               'metadata': {'colcov': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 3},
+                                            'rowcov': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 3},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1}},
+                               'minimums': {'m': 1, 'n': 1, 'nbatch': 0},
+                               'outputs': ['value'],
+                               'shapes': {'colcov': ['n', 'n', 'nbatch'],
+                                          'rowcov': ['m', 'm', 'nbatch'],
+                                          'value': ['nbatch']},
+                               'status': 'status',
+                               'symbol': 'scifort_matrix_normal_entropy_batch_f64'},
      'multinomial_cov': {'arguments': ['n', 'p', 'value', 'status'],
                          'definitions': {'k': {'argument': 'p', 'axis': 1},
                                          'nbatch': {'argument': 'n', 'axis': None}},
@@ -123581,6 +123668,50 @@ class Summary_batch(ArrayGroup):
                                                'value': ['k', 'nbatch']},
                                     'status': 'status',
                                     'symbol': 'scifort_multivariate_hypergeom_var_batch_f64'},
+     'multivariate_normal_entropy': {'arguments': ['mean', 'cov', 'value', 'status'],
+                                     'definitions': {'d': {'argument': 'mean', 'axis': 1},
+                                                     'nbatch': {'argument': 'mean', 'axis': 2}},
+                                     'dimensions': ['d', 'nbatch'],
+                                     'inputs': ['mean', 'cov'],
+                                     'logical_inputs': {},
+                                     'metadata': {'cov': {'category': 'real',
+                                                          'intent': 'in',
+                                                          'rank': 3},
+                                                  'mean': {'category': 'real',
+                                                           'intent': 'in',
+                                                           'rank': 2},
+                                                  'value': {'category': 'real',
+                                                            'intent': 'out',
+                                                            'rank': 1}},
+                                     'minimums': {'d': 1, 'nbatch': 0},
+                                     'outputs': ['value'],
+                                     'shapes': {'cov': ['d', 'd', 'nbatch'],
+                                                'mean': ['d', 'nbatch'],
+                                                'value': ['nbatch']},
+                                     'status': 'status',
+                                     'symbol': 'scifort_multivariate_normal_entropy_batch_f64'},
+     'multivariate_t_entropy': {'arguments': ['loc', 'shape', 'df', 'value', 'status'],
+                                'definitions': {'d': {'argument': 'loc', 'axis': 1},
+                                                'nbatch': {'argument': 'loc', 'axis': 2}},
+                                'dimensions': ['d', 'nbatch'],
+                                'inputs': ['loc', 'shape', 'df'],
+                                'logical_inputs': {},
+                                'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                             'loc': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                             'shape': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 3},
+                                             'value': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1}},
+                                'minimums': {'d': 1, 'nbatch': 0},
+                                'outputs': ['value'],
+                                'shapes': {'df': ['nbatch'],
+                                           'loc': ['d', 'nbatch'],
+                                           'shape': ['d', 'd', 'nbatch'],
+                                           'value': ['nbatch']},
+                                'status': 'status',
+                                'symbol': 'scifort_multivariate_t_entropy_batch_f64'},
      'normal_inverse_gamma_mean': {'arguments': ['mu',
                                                  'lmbda',
                                                  'a',
@@ -123691,7 +123822,71 @@ class Summary_batch(ArrayGroup):
                                             'mu': ['d', 'nbatch'],
                                             'value': ['nbatch']},
                                  'status': 'status',
-                                 'symbol': 'scifort_vonmises_fisher_entropy_batch_f64'}}
+                                 'symbol': 'scifort_vonmises_fisher_entropy_batch_f64'},
+     'wishart_entropy': {'arguments': ['df', 'scale', 'value', 'status'],
+                         'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                         'p': {'argument': 'scale', 'axis': 1}},
+                         'dimensions': ['p', 'nbatch'],
+                         'inputs': ['df', 'scale'],
+                         'logical_inputs': {},
+                         'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'nbatch': 0, 'p': 1},
+                         'outputs': ['value'],
+                         'shapes': {'df': ['nbatch'],
+                                    'scale': ['p', 'p', 'nbatch'],
+                                    'value': ['nbatch']},
+                         'status': 'status',
+                         'symbol': 'scifort_wishart_entropy_batch_f64'},
+     'wishart_mean': {'arguments': ['df', 'scale', 'value', 'status'],
+                      'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                      'p': {'argument': 'scale', 'axis': 1}},
+                      'dimensions': ['p', 'nbatch'],
+                      'inputs': ['df', 'scale'],
+                      'logical_inputs': {},
+                      'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                      'minimums': {'nbatch': 0, 'p': 1},
+                      'outputs': ['value'],
+                      'shapes': {'df': ['nbatch'],
+                                 'scale': ['p', 'p', 'nbatch'],
+                                 'value': ['p', 'p', 'nbatch']},
+                      'status': 'status',
+                      'symbol': 'scifort_wishart_mean_batch_f64'},
+     'wishart_mode': {'arguments': ['df', 'scale', 'value', 'status'],
+                      'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                      'p': {'argument': 'scale', 'axis': 1}},
+                      'dimensions': ['p', 'nbatch'],
+                      'inputs': ['df', 'scale'],
+                      'logical_inputs': {},
+                      'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                      'minimums': {'nbatch': 0, 'p': 1},
+                      'outputs': ['value'],
+                      'shapes': {'df': ['nbatch'],
+                                 'scale': ['p', 'p', 'nbatch'],
+                                 'value': ['p', 'p', 'nbatch']},
+                      'status': 'status',
+                      'symbol': 'scifort_wishart_mode_batch_f64'},
+     'wishart_var': {'arguments': ['df', 'scale', 'value', 'status'],
+                     'definitions': {'nbatch': {'argument': 'df', 'axis': None},
+                                     'p': {'argument': 'scale', 'axis': 1}},
+                     'dimensions': ['p', 'nbatch'],
+                     'inputs': ['df', 'scale'],
+                     'logical_inputs': {},
+                     'metadata': {'df': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                  'scale': {'category': 'real', 'intent': 'in', 'rank': 3},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 3}},
+                     'minimums': {'nbatch': 0, 'p': 1},
+                     'outputs': ['value'],
+                     'shapes': {'df': ['nbatch'],
+                                'scale': ['p', 'p', 'nbatch'],
+                                'value': ['p', 'p', 'nbatch']},
+                     'status': 'status',
+                     'symbol': 'scifort_wishart_var_batch_f64'}}
 
     def dirichlet_cov(self, alpha, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
@@ -123760,6 +123955,50 @@ class Summary_batch(ArrayGroup):
     def vonmises_fisher_entropy(self, mu, kappa, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('vonmises_fisher_entropy', {'mu': mu, 'kappa': kappa}, out)
+
+    def invwishart_entropy(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invwishart_entropy', {'df': df, 'scale': scale}, out)
+
+    def invwishart_mean(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invwishart_mean', {'df': df, 'scale': scale}, out)
+
+    def invwishart_mode(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invwishart_mode', {'df': df, 'scale': scale}, out)
+
+    def invwishart_var(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('invwishart_var', {'df': df, 'scale': scale}, out)
+
+    def matrix_normal_entropy(self, rowcov, colcov, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('matrix_normal_entropy', {'rowcov': rowcov, 'colcov': colcov}, out)
+
+    def multivariate_normal_entropy(self, mean, cov, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('multivariate_normal_entropy', {'mean': mean, 'cov': cov}, out)
+
+    def multivariate_t_entropy(self, loc, shape, df, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('multivariate_t_entropy', {'loc': loc, 'shape': shape, 'df': df}, out)
+
+    def wishart_entropy(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wishart_entropy', {'df': df, 'scale': scale}, out)
+
+    def wishart_mean(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wishart_mean', {'df': df, 'scale': scale}, out)
+
+    def wishart_mode(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wishart_mode', {'df': df, 'scale': scale}, out)
+
+    def wishart_var(self, df, scale, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wishart_var', {'df': df, 'scale': scale}, out)
 
 class Survival(ArrayGroup):
     _specs = {'logrank': {'arguments': ['x',

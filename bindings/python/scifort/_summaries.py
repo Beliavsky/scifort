@@ -64,7 +64,8 @@ class _SummaryFacade:
         for arg, event in rule['parameters'].items():
             event_shape = tuple(dimensions[d] for d in event)
             expanded = np.broadcast_to(originals[arg], batch+event_shape)
-            moved = np.moveaxis(expanded, -1, 0) if event else expanded
+            moved = np.moveaxis(expanded,
+                tuple(range(len(batch), len(batch)+len(event))), tuple(range(len(event)))) if event else expanded
             packed[arg] = np.array(moved.reshape(event_shape+(count,), order='F'),
                 dtype=np.intc if arg in rule['integers'] else np.float64, order='F', copy=True)
         result = getattr(self._bridge, rule['method'])(**packed)
@@ -126,6 +127,36 @@ class SummaryMethods(_SummaryFacade):
                        'minimums': {'k': 1, 'nbatch': 0},
                        'outputs': {'value': ['k']},
                        'parameters': {'alpha': ['k']}},
+     'invwishart_entropy': {'defaults': {},
+                            'integers': [],
+                            'method': 'invwishart_entropy',
+                            'minimums': {'nbatch': 0, 'p': 1},
+                            'outputs': {'value': []},
+                            'parameters': {'df': [], 'scale': ['p', 'p']}},
+     'invwishart_mean': {'defaults': {},
+                         'integers': [],
+                         'method': 'invwishart_mean',
+                         'minimums': {'nbatch': 0, 'p': 1},
+                         'outputs': {'value': ['p', 'p']},
+                         'parameters': {'df': [], 'scale': ['p', 'p']}},
+     'invwishart_mode': {'defaults': {},
+                         'integers': [],
+                         'method': 'invwishart_mode',
+                         'minimums': {'nbatch': 0, 'p': 1},
+                         'outputs': {'value': ['p', 'p']},
+                         'parameters': {'df': [], 'scale': ['p', 'p']}},
+     'invwishart_var': {'defaults': {},
+                        'integers': [],
+                        'method': 'invwishart_var',
+                        'minimums': {'nbatch': 0, 'p': 1},
+                        'outputs': {'value': ['p', 'p']},
+                        'parameters': {'df': [], 'scale': ['p', 'p']}},
+     'matrix_normal_entropy': {'defaults': {},
+                               'integers': [],
+                               'method': 'matrix_normal_entropy',
+                               'minimums': {'m': 1, 'n': 1, 'nbatch': 0},
+                               'outputs': {'value': []},
+                               'parameters': {'colcov': ['n', 'n'], 'rowcov': ['m', 'm']}},
      'multinomial_cov': {'defaults': {},
                          'integers': ['n'],
                          'method': 'multinomial_cov',
@@ -162,6 +193,18 @@ class SummaryMethods(_SummaryFacade):
                                     'minimums': {'k': 1, 'nbatch': 0},
                                     'outputs': {'value': ['k']},
                                     'parameters': {'m': ['k'], 'n': []}},
+     'multivariate_normal_entropy': {'defaults': {},
+                                     'integers': [],
+                                     'method': 'multivariate_normal_entropy',
+                                     'minimums': {'d': 1, 'nbatch': 0},
+                                     'outputs': {'value': []},
+                                     'parameters': {'cov': ['d', 'd'], 'mean': ['d']}},
+     'multivariate_t_entropy': {'defaults': {'df': 1.0},
+                                'integers': [],
+                                'method': 'multivariate_t_entropy',
+                                'minimums': {'d': 1, 'nbatch': 0},
+                                'outputs': {'value': []},
+                                'parameters': {'df': [], 'loc': ['d'], 'shape': ['d', 'd']}},
      'normal_inverse_gamma_mean': {'defaults': {'a': 1.0, 'b': 1.0, 'lmbda': 1.0, 'mu': 0.0},
                                    'integers': [],
                                    'method': 'normal_inverse_gamma_mean',
@@ -185,7 +228,31 @@ class SummaryMethods(_SummaryFacade):
                                  'method': 'vonmises_fisher_entropy',
                                  'minimums': {'d': 2, 'nbatch': 0},
                                  'outputs': {'value': []},
-                                 'parameters': {'kappa': [], 'mu': ['d']}}}
+                                 'parameters': {'kappa': [], 'mu': ['d']}},
+     'wishart_entropy': {'defaults': {},
+                         'integers': [],
+                         'method': 'wishart_entropy',
+                         'minimums': {'nbatch': 0, 'p': 1},
+                         'outputs': {'value': []},
+                         'parameters': {'df': [], 'scale': ['p', 'p']}},
+     'wishart_mean': {'defaults': {},
+                      'integers': [],
+                      'method': 'wishart_mean',
+                      'minimums': {'nbatch': 0, 'p': 1},
+                      'outputs': {'value': ['p', 'p']},
+                      'parameters': {'df': [], 'scale': ['p', 'p']}},
+     'wishart_mode': {'defaults': {},
+                      'integers': [],
+                      'method': 'wishart_mode',
+                      'minimums': {'nbatch': 0, 'p': 1},
+                      'outputs': {'value': ['p', 'p']},
+                      'parameters': {'df': [], 'scale': ['p', 'p']}},
+     'wishart_var': {'defaults': {},
+                     'integers': [],
+                     'method': 'wishart_var',
+                     'minimums': {'nbatch': 0, 'p': 1},
+                     'outputs': {'value': ['p', 'p']},
+                     'parameters': {'df': [], 'scale': ['p', 'p']}}}
 
     def dirichlet_cov(self, *, alpha, out=None):
         """Evaluate independent summaries with batch axes leading and event axes last."""
@@ -222,6 +289,31 @@ class SummaryMethods(_SummaryFacade):
         return self._summary('dirichlet_var',
                              {'alpha': alpha}, out)
 
+    def invwishart_entropy(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('invwishart_entropy',
+                             {'df': df, 'scale': scale}, out)
+
+    def invwishart_mean(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('invwishart_mean',
+                             {'df': df, 'scale': scale}, out)
+
+    def invwishart_mode(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('invwishart_mode',
+                             {'df': df, 'scale': scale}, out)
+
+    def invwishart_var(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('invwishart_var',
+                             {'df': df, 'scale': scale}, out)
+
+    def matrix_normal_entropy(self, *, rowcov, colcov, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('matrix_normal_entropy',
+                             {'rowcov': rowcov, 'colcov': colcov}, out)
+
     def multinomial_cov(self, *, n, p, out=None):
         """Evaluate independent summaries with batch axes leading and event axes last."""
         return self._summary('multinomial_cov',
@@ -252,6 +344,16 @@ class SummaryMethods(_SummaryFacade):
         return self._summary('multivariate_hypergeom_var',
                              {'m': m, 'n': n}, out)
 
+    def multivariate_normal_entropy(self, *, mean, cov, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('multivariate_normal_entropy',
+                             {'mean': mean, 'cov': cov}, out)
+
+    def multivariate_t_entropy(self, *, loc, shape, df=1.0, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('multivariate_t_entropy',
+                             {'loc': loc, 'shape': shape, 'df': df}, out)
+
     def normal_inverse_gamma_mean(self, *, mu=0.0, lmbda=1.0, a=1.0, b=1.0, out=None):
         """Evaluate independent summaries with batch axes leading and event axes last."""
         return self._summary('normal_inverse_gamma_mean',
@@ -271,3 +373,23 @@ class SummaryMethods(_SummaryFacade):
         """Evaluate independent summaries with batch axes leading and event axes last."""
         return self._summary('vonmises_fisher_entropy',
                              {'mu': mu, 'kappa': kappa}, out)
+
+    def wishart_entropy(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('wishart_entropy',
+                             {'df': df, 'scale': scale}, out)
+
+    def wishart_mean(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('wishart_mean',
+                             {'df': df, 'scale': scale}, out)
+
+    def wishart_mode(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('wishart_mode',
+                             {'df': df, 'scale': scale}, out)
+
+    def wishart_var(self, *, df, scale, out=None):
+        """Evaluate independent summaries with batch axes leading and event axes last."""
+        return self._summary('wishart_var',
+                             {'df': df, 'scale': scale}, out)

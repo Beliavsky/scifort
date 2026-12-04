@@ -1,0 +1,389 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/matrix_summary_batch_bridge.f90",
+  "module": "scifort_matrix_summary_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_matrix_summary_batch",
+  "header_guard": "SCIFORT_GENERATED_MATRIX_SUMMARY_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "summary_wishart_mean": {
+      "symbol": "scifort_wishart_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent wishart_mean summaries by slice."
+    },
+    "summary_wishart_mode": {
+      "symbol": "scifort_wishart_mode_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent wishart_mode summaries by slice."
+    },
+    "summary_wishart_var": {
+      "symbol": "scifort_wishart_var_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent wishart_var summaries by slice."
+    },
+    "summary_wishart_entropy": {
+      "symbol": "scifort_wishart_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent wishart_entropy summaries by slice."
+    },
+    "summary_invwishart_mean": {
+      "symbol": "scifort_invwishart_mean_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent invwishart_mean summaries by slice."
+    },
+    "summary_invwishart_mode": {
+      "symbol": "scifort_invwishart_mode_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent invwishart_mode summaries by slice."
+    },
+    "summary_invwishart_var": {
+      "symbol": "scifort_invwishart_var_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent invwishart_var summaries by slice."
+    },
+    "summary_invwishart_entropy": {
+      "symbol": "scifort_invwishart_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent invwishart_entropy summaries by slice."
+    },
+    "summary_matrix_normal_entropy": {
+      "symbol": "scifort_matrix_normal_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "rowcov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "colcov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent matrix_normal_entropy summaries by slice."
+    },
+    "summary_multivariate_normal_entropy": {
+      "symbol": "scifort_multivariate_normal_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mean": [
+          "d",
+          "nbatch"
+        ],
+        "cov": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_normal_entropy summaries by slice."
+    },
+    "summary_multivariate_t_entropy": {
+      "symbol": "scifort_multivariate_t_entropy_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "loc": [
+          "d",
+          "nbatch"
+        ],
+        "shape": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_t_entropy summaries by slice."
+    }
+  },
+  "argument_docs": {
+    "scale": "finite symmetric positive-definite scale matrices",
+    "df": "degrees of freedom; native method-specific domain applies",
+    "rowcov": "finite symmetric positive-definite row covariance matrices",
+    "colcov": "finite symmetric positive-definite column covariance matrices",
+    "mean": "mean vectors used to infer dimension",
+    "loc": "location vectors used to infer dimension",
+    "cov": "positive-semidefinite covariance matrices; lower triangle defines symmetry",
+    "shape": "positive-semidefinite shape matrices; lower triangle defines symmetry",
+    "value": "native summary values; undefined values retain NaNs",
+    "status": "0 processed; 1 invalid shapes or element counts",
+    "p": "matrix dimension, positive",
+    "m": "row dimension, positive",
+    "n": "column dimension, positive",
+    "d": "vector dimension, positive",
+    "nbatch": "number of independent summaries, nonnegative"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/matrix_summary_batch_generated.f90",
+    "header": "include/scifort_generated_matrix_summary_batch.h",
+    "coverage": "bindings/cabi_config/matrix_summary_batch_coverage.json",
+    "shape_documentation": "docs/matrix_summary_batch_bridge_shapes.md"
+  },
+  "excluded": {}
+}

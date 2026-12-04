@@ -32,6 +32,45 @@ class SummaryFacadeTests(unittest.TestCase):
         self.assertIn("'integers': ['n']", source)
         compile(source, 'summary facade', 'exec')
 
+    def test_matrix_inputs_repeated_dimensions_and_packing(self):
+        rule = self.options['methods']['covariance']
+        rule['parameters'] = dict(alpha=['k', 'k'], n=[])
+        self.spec['shapes']['alpha'] = ['k', 'k', 'nbatch']
+        self.spec['metadata']['alpha']['rank'] = 3
+        self.spec['definitions']['nbatch']['axis'] = 3
+        source = self.emit().replace('from ._runtime import ArrayResult',
+            'from collections import namedtuple\nArrayResult = namedtuple("ArrayResult", "status outputs")')
+        script = r'''
+import numpy as np
+from types import SimpleNamespace
+scope = {}
+exec(SOURCE, scope)
+class Bridge:
+    def covariance(self, alpha, n):
+        assert alpha.shape == (2, 2, 6) and alpha.flags.f_contiguous
+        for i in range(2):
+            for j in range(3):
+                np.testing.assert_equal(alpha[:, :, i+2*j], original[i, 0])
+        return SimpleNamespace(status=0, outputs=dict(value=alpha*n))
+api = scope['SummaryMethods']()
+api._bridge = Bridge()
+original = np.arange(8.).reshape(2, 1, 2, 2)
+for value in (original, np.asfortranarray(original), original.astype('>f8')):
+    out = np.empty((2, 3, 2, 2))
+    result = api.covariance(alpha=value, n=[2, 3, 5], out=dict(value=out))
+    assert result.outputs['value'] is out
+    np.testing.assert_equal(out, original*np.array([2, 3, 5])[None, :, None, None])
+try:
+    api.covariance(alpha=np.ones((2, 3)))
+except ValueError:
+    pass
+else:
+    raise AssertionError('repeated event dimension was not enforced')
+'''
+        result = subprocess.run(['python', '-c', 'SOURCE='+repr(source)+'\n'+script],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout+result.stderr)
+
     def test_policy_and_protocol_rejections(self):
         for bad in ({}, [], dict(group='missing', methods={}), dict(self.options, typo=1)):
             with self.assertRaises(ValueError):

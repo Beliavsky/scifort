@@ -63,7 +63,8 @@ class _SummaryFacade:
         for arg, event in rule['parameters'].items():
             event_shape = tuple(dimensions[d] for d in event)
             expanded = np.broadcast_to(originals[arg], batch+event_shape)
-            moved = np.moveaxis(expanded, -1, 0) if event else expanded
+            moved = np.moveaxis(expanded,
+                tuple(range(len(batch), len(batch)+len(event))), tuple(range(len(event)))) if event else expanded
             packed[arg] = np.array(moved.reshape(event_shape+(count,), order='F'),
                 dtype=np.intc if arg in rule['integers'] else np.float64, order='F', copy=True)
         result = getattr(self._bridge, rule['method'])(**packed)

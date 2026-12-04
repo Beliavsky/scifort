@@ -1,0 +1,652 @@
+{
+  "generated_symbol_count": 11,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_invwishart_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invwishart_entropy_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_invwishart_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invwishart_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_invwishart_mode",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invwishart_mode_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_invwishart_var",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_invwishart_var_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "rowcov",
+        "colcov",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "m",
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "m": 1,
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_matrix_normal_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "rowcov",
+            "axis": 1
+          },
+          "n": {
+            "argument": "colcov",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "rowcov",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "m": 1,
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "colcov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "rowcov": [
+          "m",
+          "m",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_matrix_normal_entropy_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "mean",
+        "cov",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "d",
+        "nbatch"
+      ],
+      "dimensions": {
+        "d": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multivariate_normal_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "mean",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "mean",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "mean": [
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_entropy_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "loc",
+        "shape",
+        "df",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "d",
+        "nbatch"
+      ],
+      "dimensions": {
+        "d": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_multivariate_t_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "loc",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "loc",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "loc": [
+          "d",
+          "nbatch"
+        ],
+        "shape": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_t_entropy_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_wishart_entropy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wishart_entropy_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_wishart_mean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wishart_mean_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_wishart_mode",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wishart_mode_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "df",
+        "scale",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "p",
+        "nbatch"
+      ],
+      "dimensions": {
+        "nbatch": 0,
+        "p": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "summary_wishart_var",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nbatch": {
+            "argument": "df",
+            "axis": null
+          },
+          "p": {
+            "argument": "scale",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "nbatch": 0,
+          "p": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "nbatch"
+        ],
+        "scale": [
+          "p",
+          "p",
+          "nbatch"
+        ],
+        "value": [
+          "p",
+          "p",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wishart_var_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 11,
+  "source": "src/c_api/matrix_summary_batch_bridge.f90",
+  "source_sha256": "35b00bd580214da554f0b8b061c3995802ca8861c5cf68e82ae128bd35e90dc5"
+}

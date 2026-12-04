@@ -50,9 +50,7 @@ class RankThreeOutputTests(fixtures.OptionalArrayTests):
         outputs=generate.generate(self.config,self.root)
         self.assertIn('cube(m,n,b)',outputs[self.root/'adapter.f90'])
         self.assertIn('def stack(self, x, *, b=1, out=None):',self.python_outputs()[self.root/'python/example/_generated.py'])
-        for source in (SOURCE.replace('intent(out) :: cube','intent(in) :: cube'),
-                       SOURCE.replace('intent(out) :: cube','intent(inout) :: cube'),
-                       SOURCE.replace('real(c_double),intent(out) :: cube','integer,intent(in) :: cube'),
+        for source in (SOURCE.replace('intent(out) :: cube','intent(inout) :: cube'),
                        SOURCE.replace('cube(:,:,:)', 'cube(:,:,:,:)'),
                        SOURCE.replace('size(cube,3)', 'size(cube,4)')):
             self.source.write_text(source,encoding='ascii')

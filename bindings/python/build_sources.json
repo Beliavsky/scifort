@@ -1149,6 +1149,10 @@
       "src/random.f90",
       "src/stats/matrix_normal.f90"
     ],
+    "src/c_api/generated/matrix_summary_batch_generated.f90": [
+      "src/c_api/matrix_summary_batch_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/matrix_t_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
@@ -1637,6 +1641,14 @@
     "src/c_api/lomax_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/lomax.f90"
+    ],
+    "src/c_api/matrix_summary_batch_bridge.f90": [
+      "src/kinds.f90",
+      "src/stats/invwishart.f90",
+      "src/stats/matrix_normal.f90",
+      "src/stats/multivariate_normal.f90",
+      "src/stats/multivariate_t.f90",
+      "src/stats/wishart.f90"
     ],
     "src/c_api/maxwell_probability_bridge.f90": [
       "src/kinds.f90",
@@ -3548,6 +3560,7 @@
     "scifort_c_api_generated_lomax": "src/c_api/generated/lomax_generated.f90",
     "scifort_c_api_generated_matrix_helpers": "src/c_api/generated/matrix_helpers_generated.f90",
     "scifort_c_api_generated_matrix_normal": "src/c_api/generated/matrix_normal_generated.f90",
+    "scifort_c_api_generated_matrix_summary_batch": "src/c_api/generated/matrix_summary_batch_generated.f90",
     "scifort_c_api_generated_matrix_t": "src/c_api/generated/matrix_t_generated.f90",
     "scifort_c_api_generated_maxwell": "src/c_api/generated/maxwell_generated.f90",
     "scifort_c_api_generated_mielke": "src/c_api/generated/mielke_generated.f90",
@@ -3782,6 +3795,7 @@
     "scifort_math": "src/math.f90",
     "scifort_matrix_distribution_helpers": "src/stats/matrix_distribution_helpers.f90",
     "scifort_matrix_normal": "src/stats/matrix_normal.f90",
+    "scifort_matrix_summary_batch_bridge": "src/c_api/matrix_summary_batch_bridge.f90",
     "scifort_matrix_t": "src/stats/matrix_t.f90",
     "scifort_maxwell": "src/stats/maxwell.f90",
     "scifort_maxwell_probability_bridge": "src/c_api/maxwell_probability_bridge.f90",
@@ -4188,6 +4202,7 @@
     "src/c_api/generated/lomax_generated.f90": "33745217be745e174003d607223e54009e0fe590b8bfda737ceb7843eaebfb31",
     "src/c_api/generated/matrix_helpers_generated.f90": "44692a5f0358ff147b968a8d2b95cbf033d87ba02899c3f670c9ee1df0095eb5",
     "src/c_api/generated/matrix_normal_generated.f90": "c2ce9aee5194ba90ad4f698b538ff0c99847a1f480d34033df7f584d7ba08b28",
+    "src/c_api/generated/matrix_summary_batch_generated.f90": "5248b5fbaf1c6afdfa0e6c9b638333b96dd07b0fcd8f6df2b6ae95f898bbe0a4",
     "src/c_api/generated/matrix_t_generated.f90": "d130808a974b8cc6737c3fa433cff9968c6180b7deeff39169d127c7de36f931",
     "src/c_api/generated/maxwell_generated.f90": "256a8fea7c72d751cbe62c648e28db926d8228782e7bd8495abfdf04ca309440",
     "src/c_api/generated/mielke_generated.f90": "c22c1dcf8c5cb8607ba377accff2c2674d4a1108122c0ff0513fbae776c682b3",
@@ -4302,6 +4317,7 @@
     "src/c_api/logser_probability_bridge.f90": "2c34ca8c9df9c5e5c9fcef176f7d62303b7d4c4c0fa52d99708ae24e312a2b46",
     "src/c_api/loguniform_probability_bridge.f90": "f817de51eccfd742cfbe12a11c09d0391d62a6ebcc656b9bea08a7c16c99a387",
     "src/c_api/lomax_probability_bridge.f90": "b718ec319bb71f280b14308a74f477ced48713ef8d121f0cc862e1b5e12da704",
+    "src/c_api/matrix_summary_batch_bridge.f90": "35b00bd580214da554f0b8b061c3995802ca8861c5cf68e82ae128bd35e90dc5",
     "src/c_api/maxwell_probability_bridge.f90": "1e5c8afb6826c8c160a3f210030b5f0a967c06de52428a91d4c6c56b0d3a7dd3",
     "src/c_api/mielke_probability_bridge.f90": "27980cd4e7a6dc8e272e8122e2d619dbe05be33bed475d6fadb3217e259efbbb",
     "src/c_api/moyal_probability_bridge.f90": "8253d22b0fd69377c65e109da3ef10bdecc8f23daa7a9e723829382a498390b7",
@@ -5079,6 +5095,9 @@
     "src/c_api/generated/matrix_helpers_generated.f90",
     "src/stats/matrix_normal.f90",
     "src/c_api/generated/matrix_normal_generated.f90",
+    "src/stats/multivariate_t.f90",
+    "src/c_api/matrix_summary_batch_bridge.f90",
+    "src/c_api/generated/matrix_summary_batch_generated.f90",
     "src/stats/matrix_t.f90",
     "src/c_api/generated/matrix_t_generated.f90",
     "src/c_api/generated/maxwell_generated.f90",
@@ -5089,7 +5108,6 @@
     "src/stats/multivariate_hypergeom.f90",
     "src/c_api/generated/multivariate_hypergeom_generated.f90",
     "src/c_api/generated/multivariate_normal_generated.f90",
-    "src/stats/multivariate_t.f90",
     "src/c_api/generated/multivariate_t_generated.f90",
     "src/c_api/generated/nakagami_generated.f90",
     "src/c_api/generated/ncf_generated.f90",

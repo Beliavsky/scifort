@@ -1,3 +1,16 @@
+## 2026-12-03 - Matrix-family summary batches and numeric cube inputs
+
+The eleven matrix-family summary bridges, reviewed manifests, generated
+explicit-shape C wrappers, Python event packing and tests are original MIT
+SciFort interface work. They call existing Wishart/inverse-Wishart moments and
+entropies, matrix-normal entropy and multivariate normal/Student t entropy.
+Existing formulas, PSD conventions, parameter domains, approximations and their
+provenance are unchanged. No third-party implementation, coefficient, numerical
+algorithm or dependency was imported. Tests compare exact existing native/C
+calls and installed SciPy public summaries. Independent generator fixtures use
+simple third-axis sums to check real, integer and interleaved-complex storage;
+they are transport tests, not new library numerical implementations.
+
 ## 2026-12-03 - Batched distribution summary interfaces
 
 The 17 column adapters, reviewed policies, summary facade, generator validation,

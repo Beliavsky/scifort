@@ -12,7 +12,7 @@ argument/result declarations, and `intent(in)` inputs. Elemental functions can
 also receive a bulk wrapper with one varying input and uniform scalar parameters.
 The native real kind and its module are configured; conversion to/from
 `c_double` is explicit. SciFort's initial integration uses binary64 throughout.
-Rank-one/rank-two arrays and rank-three real output arrays can receive explicit-shape
+Rank-one/rank-two arrays and rank-three numeric input/output arrays can receive explicit-shape
 `bind(c)` adapters, with a native integer status output or an explicitly
 configured synthetic call status. Their native
 implementations are unchanged; no C implementation or pointer conversion is needed.
@@ -490,7 +490,7 @@ before allocating outputs. Exact array shapes and minimum sizes come from those
 checked contracts. All selected subroutines in the supplied manifests are exposed;
 names/defaults and group collisions are validated. Native scalar real inputs,
 scalar logical inputs with explicit C mappings, and real/integer scalar and
-rank-one/two array outputs are supported, plus rank-three real subroutine outputs. Native `intent(inout)` arguments need
+rank-one/two array outputs are supported, plus rank-three numeric subroutine arrays. Native `intent(inout)` arguments need
 a reviewed state codec; optional real input arrays need a presence policy.
 Methods return `ArrayResult(status, outputs)`;
 numerical statuses and partial outputs are retained.
@@ -845,20 +845,25 @@ outputs, other intents and function policies are rejected. Existing scalar
 function promotion and other interfaces retain their behavior. See the
 [multivariate sampler contract](../../bindings/python/README.md#multivariate-vector-batch-sampling).
 
-## Rank-three real outputs
+## Rank-three numeric inputs and outputs
 
-Reviewed subroutines may expose `real(kind), intent(out) :: array(:,:,:)` using
-three declared extent names and caller-owned C double storage. Native structured
-annotations accept `size(array,3)` for an output-defined batch extent. Python
+Reviewed subroutines may expose required real, default-integer and complex
+`intent(in)` or `intent(out)` arrays with three declared extent names.
+Real arrays use caller-owned C double storage, integers use C int storage,
+and complex arrays use the interleaved transport described below. Native structured
+annotations accept `size(array,3)` for an input- or output-defined batch extent. Python
 allocates native-endian float64 Fortran-contiguous tensors, or accepts exact
 shape/dtype/alignment/writeability through the existing out mapping. The first
 axis varies fastest in C storage; a matrix batch `(p,p,n_samples)` stores each
 matrix contiguously. Empty extents use valid nonnull scratch buffers.
 
-Rank-three inputs, integer tensors, real intent(inout) tensors, higher ranks and
+Rank-three intent(inout) tensors, higher ranks and
 rank-three function results remain unsupported. Optional real inputs remain
 rank one/two. Shape annotations still validate the referenced axis against the
-actual rank and configured extent. See the independent rank-three fixture and
+actual rank and configured extent. The independent cube-input fixture runs C11,
+C++17 and Python clients for all three numeric categories in checked and optimized
+builds, including all axis orders, strided/endian conversions and empty extents.
+See the independent rank-three output fixture and
 [Wishart sampling contract](../../bindings/python/README.md#wishart-and-inverse-wishart-batch-sampling).
 
 ## Stateful functions and optional arrays
@@ -920,14 +925,14 @@ component count.
 Explicit-array adapters now accept default-integer `intent(out)` arrays with
 rank three, alongside real rank-three outputs. C uses `int *`; Python allocates
 or validates Fortran-contiguous `np.intc` output cubes. Dimension and state
-policies are unchanged. Rank-three input/inout arrays and higher ranks remain
+policies are unchanged. Rank-three intent(inout) arrays and higher ranks remain
 unsupported. The independent rank-three fixture compiles real and integer C and
 Python clients; the random_table manifest exercises this pattern in SciFort.
 
 ## Complex explicit-array transport
 
-Complex arguments of the configured native kind are supported for rank-one/two
-intent(in/out) arrays and rank-three intent(out) arrays. Native complex scalars,
+Complex arguments of the configured native kind are supported for rank-one/two/three
+intent(in/out) arrays. Native complex scalars,
 intent(inout), higher ranks and complex function results are rejected. Existing
 real/integer interfaces keep their transport and error behavior.
 
@@ -1488,7 +1493,10 @@ parameter arrays and caller-owned state. See the
 The opt-in `summary_facades` policy generates `_summaries.py`. Each named
 method identifies a raw adapter, `parameters` and `outputs` maps of event
 shape symbols, and explicit facade `defaults`. Scalar event parameters use an
-empty list; event vectors use one dimension; outputs may have two event axes.
+empty list; event vectors use one dimension; inputs and outputs may have two event axes.
+Repeated event symbols enforce square matrices. Independent symbols allow separate
+row and column covariance dimensions. `nbatch` is inferred from the first parameter
+after its event axes, or from its vector length for a scalar event parameter.
 The raw layout appends `nbatch` after those event dimensions. The generator
 checks exact dimensions/sources, ranks, categories, intents, zero batch minimum,
 output roles and defaults; state, optional, index and other conversion policies
@@ -1498,7 +1506,8 @@ The generated facade broadcasts leading batch axes, packs event axes first for
 C, then restores event axes last. It validates original input/output overlap
 before copying and preserves caller outputs on call-level errors. A consumer
 inherits `SummaryMethods` and supplies `_bridge`; SciFort exposes this as
-`api.summary`, backed by `api.summary_batch`. This batch wraps 17 existing
-methods across seven multivariate families. See the
+`api.summary`, backed by `api.summary_batch`. The reviewed manifests wrap 28 existing
+methods across twelve multivariate families. See the
 [complete contract](../../docs/summary_batch_c_api.md) and
-[generated native shapes](../../docs/summary_batch_bridge_shapes.md).
+[generated native shapes](../../docs/summary_batch_bridge_shapes.md) and
+[matrix-family shapes](../../docs/matrix_summary_batch_bridge_shapes.md).

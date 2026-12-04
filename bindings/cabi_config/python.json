@@ -261,6 +261,188 @@
           "a": 1.0,
           "b": 1.0
         }
+      },
+      "wishart_mean": {
+        "method": "wishart_mean",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "p",
+            "p"
+          ]
+        },
+        "defaults": {}
+      },
+      "wishart_mode": {
+        "method": "wishart_mode",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "p",
+            "p"
+          ]
+        },
+        "defaults": {}
+      },
+      "wishart_var": {
+        "method": "wishart_var",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "p",
+            "p"
+          ]
+        },
+        "defaults": {}
+      },
+      "wishart_entropy": {
+        "method": "wishart_entropy",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {}
+      },
+      "invwishart_mean": {
+        "method": "invwishart_mean",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "p",
+            "p"
+          ]
+        },
+        "defaults": {}
+      },
+      "invwishart_mode": {
+        "method": "invwishart_mode",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "p",
+            "p"
+          ]
+        },
+        "defaults": {}
+      },
+      "invwishart_var": {
+        "method": "invwishart_var",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": [
+            "p",
+            "p"
+          ]
+        },
+        "defaults": {}
+      },
+      "invwishart_entropy": {
+        "method": "invwishart_entropy",
+        "parameters": {
+          "df": [],
+          "scale": [
+            "p",
+            "p"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {}
+      },
+      "matrix_normal_entropy": {
+        "method": "matrix_normal_entropy",
+        "parameters": {
+          "rowcov": [
+            "m",
+            "m"
+          ],
+          "colcov": [
+            "n",
+            "n"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {}
+      },
+      "multivariate_normal_entropy": {
+        "method": "multivariate_normal_entropy",
+        "parameters": {
+          "mean": [
+            "d"
+          ],
+          "cov": [
+            "d",
+            "d"
+          ]
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {}
+      },
+      "multivariate_t_entropy": {
+        "method": "multivariate_t_entropy",
+        "parameters": {
+          "loc": [
+            "d"
+          ],
+          "shape": [
+            "d",
+            "d"
+          ],
+          "df": []
+        },
+        "outputs": {
+          "value": []
+        },
+        "defaults": {
+          "df": 1.0
+        }
       }
     }
   },
@@ -6143,7 +6325,8 @@
   "array_groups": {
     "summary_batch": {
       "manifests": [
-        "bindings/cabi_config/summary_batch.json"
+        "bindings/cabi_config/summary_batch.json",
+        "bindings/cabi_config/matrix_summary_batch.json"
       ],
       "prefix": "summary_",
       "defaults": {}

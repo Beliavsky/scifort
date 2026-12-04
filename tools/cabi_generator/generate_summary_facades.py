@@ -31,8 +31,8 @@ def prepare(options, metadata, py_name):
             py_name(arg)
             if arg in ('self', 'out') or arg.startswith('_') or not isinstance(event, list):
                 raise ValueError('invalid summary argument or event shape')
-            if len(event) > (1 if arg in params else 2):
-                raise ValueError('summary inputs support event vectors and outputs event matrices')
+            if len(event) > 2:
+                raise ValueError('summary inputs and outputs support up to two event axes')
             for dim in event:
                 py_name(dim)
                 if dim == 'nbatch':
@@ -44,7 +44,7 @@ def prepare(options, metadata, py_name):
             for axis, dim in enumerate(event, 1):
                 definitions.setdefault(dim, dict(argument=arg, axis=axis))
         first = next(iter(params))
-        definitions['nbatch'] = dict(argument=first, axis=2 if params[first] else None)
+        definitions['nbatch'] = dict(argument=first, axis=len(params[first])+1 if params[first] else None)
         if any(dim not in definitions for event in outputs.values() for dim in event):
             raise ValueError('output event dimensions must come from inputs')
         if (spec['shapes'] != shapes or spec['dimensions'] != list(definitions)

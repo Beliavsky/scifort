@@ -167,5 +167,6 @@
   "censored_nd.json",
   "fit_batch.json",
   "sampling_nd.json",
-  "summary_batch.json"
+  "summary_batch.json",
+  "matrix_summary_batch.json"
 ]

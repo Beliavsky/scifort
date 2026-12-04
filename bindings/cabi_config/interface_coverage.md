@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3232 |
+| exports | 3243 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 1982 |
+| array_adapters | 1993 |
 | elementwise | 1172 |
-| python | 3154 |
+| python | 3165 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2435,6 +2435,17 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_matrix_normal | matrix_normal_status_invalid_shape |  |  |  |  |  |
 | scifort_matrix_normal | matrix_normal_status_linalg_failure |  |  |  |  |  |
 | scifort_matrix_normal | matrix_normal_status_success |  |  |  |  |  |
+| scifort_matrix_summary_batch_bridge | summary_invwishart_entropy |  |  | scifort_invwishart_entropy_batch_f64 |  | summary_batch.invwishart_entropy |
+| scifort_matrix_summary_batch_bridge | summary_invwishart_mean |  |  | scifort_invwishart_mean_batch_f64 |  | summary_batch.invwishart_mean |
+| scifort_matrix_summary_batch_bridge | summary_invwishart_mode |  |  | scifort_invwishart_mode_batch_f64 |  | summary_batch.invwishart_mode |
+| scifort_matrix_summary_batch_bridge | summary_invwishart_var |  |  | scifort_invwishart_var_batch_f64 |  | summary_batch.invwishart_var |
+| scifort_matrix_summary_batch_bridge | summary_matrix_normal_entropy |  |  | scifort_matrix_normal_entropy_batch_f64 |  | summary_batch.matrix_normal_entropy |
+| scifort_matrix_summary_batch_bridge | summary_multivariate_normal_entropy |  |  | scifort_multivariate_normal_entropy_batch_f64 |  | summary_batch.multivariate_normal_entropy |
+| scifort_matrix_summary_batch_bridge | summary_multivariate_t_entropy |  |  | scifort_multivariate_t_entropy_batch_f64 |  | summary_batch.multivariate_t_entropy |
+| scifort_matrix_summary_batch_bridge | summary_wishart_entropy |  |  | scifort_wishart_entropy_batch_f64 |  | summary_batch.wishart_entropy |
+| scifort_matrix_summary_batch_bridge | summary_wishart_mean |  |  | scifort_wishart_mean_batch_f64 |  | summary_batch.wishart_mean |
+| scifort_matrix_summary_batch_bridge | summary_wishart_mode |  |  | scifort_wishart_mode_batch_f64 |  | summary_batch.wishart_mode |
+| scifort_matrix_summary_batch_bridge | summary_wishart_var |  |  | scifort_wishart_var_batch_f64 |  | summary_batch.wishart_var |
 | scifort_matrix_t | matrix_t_logpdf |  |  | scifort_matrix_t_logpdf_f64 |  | matrix_t.logpdf |
 | scifort_matrix_t | matrix_t_pdf |  |  | scifort_matrix_t_pdf_f64 |  | matrix_t.pdf |
 | scifort_matrix_t | matrix_t_rvs |  |  |  |  |  |

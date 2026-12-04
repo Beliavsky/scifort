@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 1982,
+    "array_adapters": 1993,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3232,
-    "python": 3154,
+    "exports": 3243,
+    "python": 3165,
     "scalar": 1172
   },
   "procedures": [
@@ -17685,6 +17685,72 @@
       "module": "scifort_matrix_normal",
       "procedure": "matrix_normal_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_invwishart_entropy_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_invwishart_entropy",
+      "python": "summary_batch.invwishart_entropy"
+    },
+    {
+      "array_adapter": "scifort_invwishart_mean_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_invwishart_mean",
+      "python": "summary_batch.invwishart_mean"
+    },
+    {
+      "array_adapter": "scifort_invwishart_mode_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_invwishart_mode",
+      "python": "summary_batch.invwishart_mode"
+    },
+    {
+      "array_adapter": "scifort_invwishart_var_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_invwishart_var",
+      "python": "summary_batch.invwishart_var"
+    },
+    {
+      "array_adapter": "scifort_matrix_normal_entropy_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_matrix_normal_entropy",
+      "python": "summary_batch.matrix_normal_entropy"
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_entropy_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_multivariate_normal_entropy",
+      "python": "summary_batch.multivariate_normal_entropy"
+    },
+    {
+      "array_adapter": "scifort_multivariate_t_entropy_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_multivariate_t_entropy",
+      "python": "summary_batch.multivariate_t_entropy"
+    },
+    {
+      "array_adapter": "scifort_wishart_entropy_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_wishart_entropy",
+      "python": "summary_batch.wishart_entropy"
+    },
+    {
+      "array_adapter": "scifort_wishart_mean_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_wishart_mean",
+      "python": "summary_batch.wishart_mean"
+    },
+    {
+      "array_adapter": "scifort_wishart_mode_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_wishart_mode",
+      "python": "summary_batch.wishart_mode"
+    },
+    {
+      "array_adapter": "scifort_wishart_var_batch_f64",
+      "module": "scifort_matrix_summary_batch_bridge",
+      "procedure": "summary_wishart_var",
+      "python": "summary_batch.wishart_var"
     },
     {
       "array_adapter": "scifort_matrix_t_logpdf_f64",

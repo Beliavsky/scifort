@@ -101,6 +101,7 @@
 #include "scifort_generated_lomax.h"
 #include "scifort_generated_matrix_helpers.h"
 #include "scifort_generated_matrix_normal.h"
+#include "scifort_generated_matrix_summary_batch.h"
 #include "scifort_generated_matrix_t.h"
 #include "scifort_generated_maxwell.h"
 #include "scifort_generated_mielke.h"
