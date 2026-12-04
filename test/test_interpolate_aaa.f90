@@ -160,13 +160,27 @@ program test_interpolate_aaa
     points=r%support_points()
     call check(size(points)>39,'large retained support set')
     poles=r%poles(info)
-    call check(info==0 .and. size(poles)==40,'spectrum beyond former size limit')
+    ! Exact interpolation can use 40 or 41 supports after floating-point rounding.
+    ! This fixture's denominator has one fewer finite pole than retained supports.
+    if (info/=0 .or. size(poles)/=size(points)-1) then
+        print '(a,3(i0,1x))','AAA large spectrum: supports, status, poles = ', &
+            size(points),info,size(poles)
+    end if
+    call check(info==0 .and. size(poles)==size(points)-1,'spectrum beyond former size limit')
     removed=r%clean_up(status=info)
     call check(info==0 .and. r%valid(),'large cleanup succeeds and preserves fit')
     call check(r%cleanup_status()==0,'stored successful cleanup diagnostic')
     other=aaa(x(:41),f(:41),rtol=0.0_dp,max_terms=41,status=info)
     call check(info==0 .and. other%valid() .and. other%converged(), &
         'automatic cleanup supports larger converged fits')
+
+    ! Exercise the smaller representation even on platforms needing all 41 samples.
+    other=aaa(x(:41),f(:41),rtol=0.0_dp,max_terms=40,clean_up=.false.,status=info)
+    call check(other%valid(),'40-support budget retains a usable fit')
+    points=other%support_points()
+    call check(size(points)==40,'40-support spectrum regression')
+    poles=other%poles(info)
+    call check(info==0 .and. size(poles)==size(points)-1,'39 finite poles from 40 supports')
 
     f=1.0_dp/(x+3.0_dp)+1e-10_dp/(x-0.3_dp)
     other=aaa(x,f,status=info,rtol=1e-14_dp,clean_up_tol=1e-6_dp)

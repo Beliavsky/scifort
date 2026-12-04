@@ -1,3 +1,11 @@
+## 2026-12-04 - Make the large AAA spectrum test portable
+
+- Derive the expected pole count from retained support points rather than
+  assuming the zero-tolerance fit always uses all 41 samples. Linux gfortran
+  16.2 can converge with 40 supports and correctly return 39 finite poles.
+- Add a 40-support regression and diagnostics for an unexpected spectrum.
+  Keep the existing numerical implementation, success checks and tolerances.
+
 ## 2026-12-04 - Try GNU Fortran 16 in Ubuntu CI
 
 - Request GNU Fortran 16 for Ubuntu while retaining version 14 for macOS and

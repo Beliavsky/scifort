@@ -21,6 +21,9 @@ interface is provided.
 `max_terms` is a positive integer, default 100; the effective budget is capped
 at the number of distinct retained samples. Zero tolerance is allowed, but
 floating-point data may require many terms to attain exact interpolation.
+The retained support count can differ across platforms when rounding makes
+the remaining sample error exactly zero. Pole counts describe the retained
+rational representation, rather than the number of supplied samples.
 `clean_up` defaults to true, and `clean_up_tol` is finite and nonnegative,
 default `1e-13`. Invalid controls return an invalid object and status
 `aaa_invalid_input`.
