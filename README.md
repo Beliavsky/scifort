@@ -35,10 +35,12 @@ The full native test suite passed locally on Windows on 2026-11-22 with
 GNU Fortran 17.0.0 (experimental, build 20260510) and fpm reporting
 `Version: 0.12.0, alpha`.
 
-The [CI workflow](.github/workflows/ci.yml) requests GNU Fortran 14 on Linux,
-macOS, and Windows. Linux and Windows use `setup-fpm@v11`, which defaults to
-fpm 0.13.0; macOS uses the Homebrew version of fpm. This may account for
-continous integration failures.
+The [CI workflow](.github/workflows/ci.yml) requests GNU Fortran 16 on Ubuntu
+and GNU Fortran 14 on macOS and Windows. The Ubuntu change tests whether a newer
+compiler resolves the failing Linux run; it is not yet a confirmed passing
+configuration. Each job logs the selected Fortran, C and C++ compiler versions.
+Linux and Windows use `setup-fpm@v11`, which defaults to fpm 0.13.0;
+macOS uses the Homebrew version of fpm.
 
 From the repository directory, run these commands in CMD or a Unix shell:
 
