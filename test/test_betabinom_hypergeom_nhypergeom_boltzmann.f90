@@ -260,6 +260,9 @@ contains
             hypergeom_cdf(4.0_dp,40.0_dp,15.0_dp,12.0_dp),0.0_dp,0.0_dp,failures)
         call check_close('C ABI hypergeom ppf',scifort_hypergeom_ppf_f64(0.4_dp,40.0_dp,15.0_dp,12.0_dp,0.0_dp), &
             hypergeom_ppf(0.4_dp,40.0_dp,15.0_dp,12.0_dp),0.0_dp,0.0_dp,failures)
+        call check_close('C ABI hypergeom upper-tail ppf', &
+            scifort_hypergeom_ppf_f64(1.0_dp-1.0e-10_dp,10000.0_dp,2500.0_dp,400.0_dp,0.0_dp), &
+            157.0_dp,0.0_dp,0.0_dp,failures)
         call check_close('C ABI nhypergeom pmf',scifort_nhypergeom_pmf_f64(4.0_dp,40.0_dp,15.0_dp,8.0_dp,0.0_dp), &
             nhypergeom_pmf(4.0_dp,40.0_dp,15.0_dp,8.0_dp),0.0_dp,0.0_dp,failures)
         call check_close('C ABI nhypergeom cdf',scifort_nhypergeom_cdf_f64(4.0_dp,40.0_dp,15.0_dp,8.0_dp,0.0_dp), &

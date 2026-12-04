@@ -1,3 +1,20 @@
+## 2026-12-04 - Hypergeometric quantile tail selection and gamma-test portability
+
+The hypergeometric PPF/ISF change is original MIT SciFort work based on the
+identity `CDF(k) + SF(k) = 1` and the discrete inverse definitions. Existing
+finite-tail sums and numerical coefficients are unchanged. The independent
+checker uses Python integer binomial coefficients and rational arithmetic
+with the exact binary64 probability inputs, following the defining mass formula
+in the [SciPy hypergeometric documentation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.hypergeom.html).
+No SciPy implementation was copied or adapted. The retained native and C
+quantile interfaces and their existing provenance remain applicable.
+
+The Pochhammer change affects one test tolerance only. The unchanged native
+implementation evaluates gamma-ratio identities from
+[NIST DLMF 5.2.5](https://dlmf.nist.gov/5.2.E5), through logarithms and `exp`,
+so it does not promise an exactly rounded binary representation of one half.
+No external code, coefficients, dependency or license change was introduced.
+
 ## 2026-12-03 - Parameter-batched multivariate sampling interfaces
 
 The eleven batch bridges, reviewed manifest, generated explicit-shape C adapters,

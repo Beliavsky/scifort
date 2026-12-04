@@ -1,3 +1,14 @@
+## 2026-12-04 - Stabilize hypergeometric quantiles and a gamma test
+
+- Search the smaller hypergeometric tail in PPF and ISF so log-gamma rounding
+  in a CDF or survival probability near one cannot select the wrong integer.
+  Retain exact quantile tests, including the macOS stress result of 157.
+- Add extreme-tail bracketing, endpoint, shifted, elemental and C ABI checks,
+  plus independent exact-combinatorial reference validation.
+- Give the log-gamma-based Pochhammer negative-shift check a small relative
+  tolerance instead of demanding bit-for-bit equality. Its implementation and
+  the remaining gamma tests are unchanged.
+
 ## 2026-12-04 - Make the large AAA spectrum test portable
 
 - Derive the expected pole count from retained support points rather than

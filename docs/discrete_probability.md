@@ -76,6 +76,20 @@ NaNs, infinities and support/probability endpoints retain native results.
 Direct native survival/log-tail routines are called without subtraction from
 CDFs. Existing support, search, count-range and tail-accuracy limitations apply;
 adding a wrapper does not enlarge a native numerical domain.
+
+Hypergeometric PPF and ISF searches compare the smaller computed tail at each
+candidate count. The tail choice depends on the candidate, rather than on
+whether the input probability exceeds one half. This keeps the comparison
+consistent for nearby probabilities and away from computed values near one,
+where rounding of a
+finite log-gamma sum can change the selected integer. Quantiles remain exact
+integer-valued binary64 results; there is no tolerance allowing an off-by-one
+answer. Scalar, bulk and elementwise interfaces share this behavior. See the
+[portability validation](../validation/macos_probability_2026-12-04.md) for
+extreme-tail bracketing and exact-combinatorial references.
+The underlying finite-tail sums retain their existing accuracy limits;
+probabilities within numerical error of a CDF jump remain sensitive to rounding.
+
 Binary64 argument storage does not guarantee arbitrary-size count support.
 Unless a family documents a broader domain, finite count thresholds are reviewed
 only within the native default-integer range; large-count evaluation remains

@@ -179,14 +179,16 @@ contains
     end function hypergeom_logsf_int
 
     pure elemental function hypergeom_ppf(probability, m, n, draws, loc) result(y)
+        !! Select the smaller computed tail at each candidate count.
         real(dp), intent(in) :: probability !! lower-tail probability in [0,1]
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y
-        real(dp) :: shift, lower, upper
+        real(dp) :: shift, lower, upper, cdf, sf, logcdf, logsf
         integer :: lo, hi, mid
+        logical :: reached
 
         shift = optional_loc(loc)
         if (.not. valid_parameters(m, n, draws) .or. .not. ieee_is_finite(shift) .or. &
@@ -204,7 +206,15 @@ contains
             lo = int(lower); hi = int(upper)
             do while (lo < hi)
                 mid = lo + (hi - lo) / 2
-                if (hypergeom_cdf_real(shift + real(mid, dp), m, n, draws, shift) >= probability) then
+                call tails(floor_count(shift + real(mid, dp),shift),m,n,draws,cdf,sf,logcdf,logsf)
+                ! Select by the candidate, not the input probability: nearby
+                ! probabilities must use the same comparison at a given count.
+                if (cdf <= sf) then
+                    reached = cdf >= probability
+                else
+                    reached = sf <= 1.0_dp - probability
+                end if
+                if (reached) then
                     hi = mid
                 else
                     lo = mid + 1
@@ -215,14 +225,16 @@ contains
     end function hypergeom_ppf
 
     pure elemental function hypergeom_isf(probability, m, n, draws, loc) result(y)
+        !! Select the smaller candidate tail; retain inverse-survival endpoint conventions.
         real(dp), intent(in) :: probability !! upper-tail probability in [0,1]
         real(dp), intent(in) :: m !! positive integer population size
         real(dp), intent(in) :: n !! integer number of Type-I objects
         real(dp), intent(in) :: draws !! integer sample size
         real(dp), intent(in), optional :: loc !! support shift (default 0)
         real(dp) :: y
-        real(dp) :: shift, lower, upper
+        real(dp) :: shift, lower, upper, cdf, sf, logcdf, logsf
         integer :: lo, hi, mid
+        logical :: reached
 
         shift = optional_loc(loc)
         if (.not. valid_parameters(m, n, draws) .or. .not. ieee_is_finite(shift) .or. &
@@ -240,7 +252,13 @@ contains
             lo = int(lower); hi = int(upper)
             do while (lo < hi)
                 mid = lo + (hi - lo) / 2
-                if (hypergeom_sf_real(shift + real(mid, dp), m, n, draws, shift) <= probability) then
+                call tails(floor_count(shift + real(mid, dp),shift),m,n,draws,cdf,sf,logcdf,logsf)
+                if (cdf <= sf) then
+                    reached = cdf >= 1.0_dp - probability
+                else
+                    reached = sf <= probability
+                end if
+                if (reached) then
                     hi = mid
                 else
                     lo = mid + 1

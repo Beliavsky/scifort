@@ -49,7 +49,8 @@ program test_special_gamma_combinatorics
     call check_close('poch negative integer two', poch(-2.5_dp, 2.0_dp), 3.75_dp, 0.0_dp)
     call check_close('poch integer cancellation', poch(-2.0_dp, 3.0_dp), 0.0_dp, 0.0_dp)
     call check_close('poch negative shift', poch(-3.0_dp, -2.0_dp), 0.05_dp, 2.0e-16_dp)
-    call check_close('poch positive negative shift', poch(3.0_dp, -2.0_dp), 0.5_dp, 0.0_dp)
+    ! The log-gamma ratio followed by exp need not recover a binary-exact half.
+    call check_rel('poch positive negative shift', poch(3.0_dp, -2.0_dp), 0.5_dp, 4.0e-15_dp)
     call check_close('poch pole denominator', poch(-3.0_dp, 0.5_dp), 0.0_dp, 0.0_dp)
     call check_rel('poch general negative order', poch(10.25_dp, -3.5_dp), &
         7.086790738887486e-4_dp, 2.0e-14_dp)
