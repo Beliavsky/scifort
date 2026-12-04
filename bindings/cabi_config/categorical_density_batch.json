@@ -1,0 +1,447 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/categorical_density_batch_bridge.f90",
+  "module": "scifort_categorical_density_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_categorical_density_batch",
+  "header_guard": "SCIFORT_GENERATED_CATEGORICAL_DENSITY_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "density_dirichlet_pdf": {
+      "symbol": "scifort_dirichlet_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "nbatch"
+        ],
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet pdf evaluations by slice."
+    },
+    "density_dirichlet_logpdf": {
+      "symbol": "scifort_dirichlet_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 1
+        },
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "m",
+          "nbatch"
+        ],
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet logpdf evaluations by slice."
+    },
+    "density_multinomial_pmf": {
+      "symbol": "scifort_multinomial_pmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multinomial pmf evaluations by slice."
+    },
+    "density_multinomial_logpmf": {
+      "symbol": "scifort_multinomial_logpmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multinomial logpmf evaluations by slice."
+    },
+    "density_dirichlet_multinomial_pmf": {
+      "symbol": "scifort_dirichlet_multinomial_pmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "k",
+          "nbatch"
+        ],
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_multinomial pmf evaluations by slice."
+    },
+    "density_dirichlet_multinomial_logpmf": {
+      "symbol": "scifort_dirichlet_multinomial_logpmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "k",
+          "nbatch"
+        ],
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent dirichlet_multinomial logpmf evaluations by slice."
+    },
+    "density_multivariate_hypergeom_pmf": {
+      "symbol": "scifort_multivariate_hypergeom_pmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "k",
+          "nbatch"
+        ],
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_hypergeom pmf evaluations by slice."
+    },
+    "density_multivariate_hypergeom_logpmf": {
+      "symbol": "scifort_multivariate_hypergeom_logpmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "k",
+          "nbatch"
+        ],
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent multivariate_hypergeom logpmf evaluations by slice."
+    },
+    "density_random_table_pmf": {
+      "symbol": "scifort_random_table_pmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ],
+        "row": [
+          "n_rows",
+          "nbatch"
+        ],
+        "col": [
+          "n_cols",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent random_table pmf evaluations by slice."
+    },
+    "density_random_table_logpmf": {
+      "symbol": "scifort_random_table_logpmf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ],
+        "row": [
+          "n_rows",
+          "nbatch"
+        ],
+        "col": [
+          "n_cols",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent random_table logpmf evaluations by slice."
+    },
+    "density_vonmises_fisher_pdf": {
+      "symbol": "scifort_vonmises_fisher_pdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 2
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "d",
+          "nbatch"
+        ],
+        "mu": [
+          "d",
+          "nbatch"
+        ],
+        "kappa": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent vonmises_fisher pdf evaluations by slice."
+    },
+    "density_vonmises_fisher_logpdf": {
+      "symbol": "scifort_vonmises_fisher_logpdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 2
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "d",
+          "nbatch"
+        ],
+        "mu": [
+          "d",
+          "nbatch"
+        ],
+        "kappa": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: independent vonmises_fisher logpdf evaluations by slice."
+    }
+  },
+  "argument_docs": {
+    "m": "point length or population counts, as declared",
+    "k": "category count, positive",
+    "d": "direction dimension, >= 2",
+    "n_rows": "row count, positive",
+    "n_cols": "column count, positive",
+    "nbatch": "number of independent evaluations, nonnegative",
+    "x": "evaluation points, counts or tables; native support rules apply",
+    "alpha": "finite positive concentration parameters",
+    "n": "trial or draw counts; ABI maximum INT_MAX-1",
+    "p": "category probabilities; native final-entry adjustment applies",
+    "row": "nonnegative prescribed row totals",
+    "col": "nonnegative prescribed column totals",
+    "mu": "finite unit mean directions",
+    "kappa": "finite strictly positive concentrations",
+    "value": "native density or mass values; logarithmic methods use natural logs",
+    "status": "0 processed; 1 invalid shapes/products; 2 unsafe integer arithmetic"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/categorical_density_batch_generated.f90",
+    "header": "include/scifort_generated_categorical_density_batch.h",
+    "coverage": "bindings/cabi_config/categorical_density_batch_coverage.json",
+    "shape_documentation": "docs/categorical_density_batch_bridge_shapes.md"
+  },
+  "excluded": {}
+}

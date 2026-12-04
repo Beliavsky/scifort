@@ -1,9 +1,14 @@
 # Batched vector and matrix densities
 
-`api.density` supplies twelve named PDF/log-PDF methods across six existing
+`api.density` includes twelve matrix/vector PDF/log-PDF methods across six existing
 families. Independent parameter broadcasting is a **SciFort extension**. Each
 slice calls an existing native procedure; numerical formulas, original APIs and
 existing C symbols are unchanged.
+
+Twelve additional [simplex, count, table and directional methods](categorical_density_batch_c_api.md)
+bring `api.density` to 24 methods across twelve families. This page describes
+the original six matrix/vector families; the linked page documents the new
+methods' distinct count semantics, Dirichlet point lengths and integer guards.
 
 ```python
 import numpy as np

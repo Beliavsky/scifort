@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2005,
+    "array_adapters": 2017,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3255,
-    "python": 3177,
+    "exports": 3267,
+    "python": 3189,
     "scalar": 1172
   },
   "procedures": [
@@ -1127,6 +1127,78 @@
       "python": "burr.sf",
       "scalar": "scifort_burr_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_dirichlet_logpdf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_dirichlet_logpdf",
+      "python": "density_batch.dirichlet_logpdf"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_multinomial_logpmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_dirichlet_multinomial_logpmf",
+      "python": "density_batch.dirichlet_multinomial_logpmf"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_multinomial_pmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_dirichlet_multinomial_pmf",
+      "python": "density_batch.dirichlet_multinomial_pmf"
+    },
+    {
+      "array_adapter": "scifort_dirichlet_pdf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_dirichlet_pdf",
+      "python": "density_batch.dirichlet_pdf"
+    },
+    {
+      "array_adapter": "scifort_multinomial_logpmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_multinomial_logpmf",
+      "python": "density_batch.multinomial_logpmf"
+    },
+    {
+      "array_adapter": "scifort_multinomial_pmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_multinomial_pmf",
+      "python": "density_batch.multinomial_pmf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_hypergeom_logpmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_multivariate_hypergeom_logpmf",
+      "python": "density_batch.multivariate_hypergeom_logpmf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_hypergeom_pmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_multivariate_hypergeom_pmf",
+      "python": "density_batch.multivariate_hypergeom_pmf"
+    },
+    {
+      "array_adapter": "scifort_random_table_logpmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_random_table_logpmf",
+      "python": "density_batch.random_table_logpmf"
+    },
+    {
+      "array_adapter": "scifort_random_table_pmf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_random_table_pmf",
+      "python": "density_batch.random_table_pmf"
+    },
+    {
+      "array_adapter": "scifort_vonmises_fisher_logpdf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_vonmises_fisher_logpdf",
+      "python": "density_batch.vonmises_fisher_logpdf"
+    },
+    {
+      "array_adapter": "scifort_vonmises_fisher_pdf_batch_f64",
+      "module": "scifort_categorical_density_batch_bridge",
+      "procedure": "density_vonmises_fisher_pdf",
+      "python": "density_batch.vonmises_fisher_pdf"
     },
     {
       "bulk": "scifort_cauchy_cdf_vec_f64",

@@ -5126,3 +5126,61 @@ build profiles; the aggregate public header passed C11/C++17 syntax checks.
 The compatibility audit preserved existing raw classes, summary specifications,
 summary signatures and numerical sources. New Fortran ASCII/line limits,
 reviewed shapes, local links and diff whitespace were checked.
+
+## Batched simplex, count, table and directional densities
+
+The twelve additional `api.density` methods cover Dirichlet, multinomial,
+Dirichlet-multinomial, multivariate hypergeometric, random-table and von
+Mises-Fisher PDF/PMF and logarithmic evaluation. Together with the matrix/vector
+methods this gives 24 methods across twelve families. They use the same
+unmodified event/batch generator protocol and packing runtime.
+
+```python
+# Full or shortened simplex points broadcast against concentration vectors.
+values = api.density.dirichlet_logpdf(
+    x=[[[.2, .3]], [[.3, .4]]], alpha=[[1., 2., 3.], [2., 3., 4.]])
+assert values.outputs['value'].shape == (2, 2)
+
+# A rectangular integer table remains one event.
+values = api.density.random_table_pmf(
+    x=[[[1, 1, 0], [0, 1, 2]], [[0, 1, 1], [1, 1, 1]]],
+    row=[2, 3], col=[1, 2, 2])
+assert values.outputs['value'].shape == (2,)
+```
+
+Inputs preserve native real versus integer types. Whole-batch count guards
+protect the existing C trial/draw bounds and hypergeometric native integer sums;
+overflow rejection leaves caller outputs unchanged. The table kernel's own
+bounded sums retain numerical NaN/zero-mass behavior. See the
+[complete contract](../../docs/categorical_density_batch_c_api.md) for point
+lengths, shapes, invalid counts, zero totals, direction norms, tails and C layout.
+
+Seven focused integration tests passed in checked and optimized GNU Fortran/GCC/
+G++ 17.0.0 20260510 (experimental) builds on Windows, with Python 3.13.3,
+NumPy 2.2.6 and SciPy 1.15.3. Tests cover all 24 methods, exact native/C agreement,
+SciPy values, broadcast layouts, shortened simplex points, distinct invalid-count
+semantics, zero totals, log-mass underflow, accepted `INT_MAX-1` counts, rejected
+excessive sums and `INT_MIN`, output aliases and C11/C++17/native clients.
+The flags and integration command are those listed in the preceding section.
+The five focused event-protocol tests and the new manifest's independent
+`--check` also passed:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_summary_facades.py -v
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/generate.py bindings/cabi_config/categorical_density_batch.json --check
+```
+
+The generator/runtime implementations and numerical kernels were unchanged, so
+the unchanged generator-wide and numerical test suites were not repeated. The
+full pre-merge test requirement still applies. Catalog validation computed one
+complete pipeline artifact plan, generated changed files, then read back every
+output and compared it with that plan; source hashes were also compared with
+the generated build closure. It did not perform a second full `pipeline --check`
+computation. The standard pipeline commands above remain available for an
+independent full regeneration/check.
+
+This validation read back all 960 pipeline artifacts and verified all 633 source
+hashes. The documentation examples passed in both build profiles, and the
+aggregate public header compiled as C11 and C++17 with warnings treated as errors.
+The compatibility audit, source ASCII/line checks, local links and diff
+whitespace checks also passed.

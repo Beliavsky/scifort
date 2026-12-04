@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3255 |
+| exports | 3267 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2005 |
+| array_adapters | 2017 |
 | elementwise | 1172 |
-| python | 3177 |
+| python | 3189 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -125,6 +125,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_burr_probability_bridge | burr_pdf | scifort_burr_pdf_f64 | scifort_burr_pdf_vec_f64 |  | scifort_burr_pdf_elementwise_f64 | burr.pdf |
 | scifort_burr_probability_bridge | burr_ppf | scifort_burr_ppf_f64 | scifort_burr_ppf_vec_f64 |  | scifort_burr_ppf_elementwise_f64 | burr.ppf |
 | scifort_burr_probability_bridge | burr_sf | scifort_burr_sf_f64 | scifort_burr_sf_vec_f64 |  | scifort_burr_sf_elementwise_f64 | burr.sf |
+| scifort_categorical_density_batch_bridge | density_dirichlet_logpdf |  |  | scifort_dirichlet_logpdf_batch_f64 |  | density_batch.dirichlet_logpdf |
+| scifort_categorical_density_batch_bridge | density_dirichlet_multinomial_logpmf |  |  | scifort_dirichlet_multinomial_logpmf_batch_f64 |  | density_batch.dirichlet_multinomial_logpmf |
+| scifort_categorical_density_batch_bridge | density_dirichlet_multinomial_pmf |  |  | scifort_dirichlet_multinomial_pmf_batch_f64 |  | density_batch.dirichlet_multinomial_pmf |
+| scifort_categorical_density_batch_bridge | density_dirichlet_pdf |  |  | scifort_dirichlet_pdf_batch_f64 |  | density_batch.dirichlet_pdf |
+| scifort_categorical_density_batch_bridge | density_multinomial_logpmf |  |  | scifort_multinomial_logpmf_batch_f64 |  | density_batch.multinomial_logpmf |
+| scifort_categorical_density_batch_bridge | density_multinomial_pmf |  |  | scifort_multinomial_pmf_batch_f64 |  | density_batch.multinomial_pmf |
+| scifort_categorical_density_batch_bridge | density_multivariate_hypergeom_logpmf |  |  | scifort_multivariate_hypergeom_logpmf_batch_f64 |  | density_batch.multivariate_hypergeom_logpmf |
+| scifort_categorical_density_batch_bridge | density_multivariate_hypergeom_pmf |  |  | scifort_multivariate_hypergeom_pmf_batch_f64 |  | density_batch.multivariate_hypergeom_pmf |
+| scifort_categorical_density_batch_bridge | density_random_table_logpmf |  |  | scifort_random_table_logpmf_batch_f64 |  | density_batch.random_table_logpmf |
+| scifort_categorical_density_batch_bridge | density_random_table_pmf |  |  | scifort_random_table_pmf_batch_f64 |  | density_batch.random_table_pmf |
+| scifort_categorical_density_batch_bridge | density_vonmises_fisher_logpdf |  |  | scifort_vonmises_fisher_logpdf_batch_f64 |  | density_batch.vonmises_fisher_logpdf |
+| scifort_categorical_density_batch_bridge | density_vonmises_fisher_pdf |  |  | scifort_vonmises_fisher_pdf_batch_f64 |  | density_batch.vonmises_fisher_pdf |
 | scifort_cauchy | cauchy_cdf | scifort_cauchy_cdf_f64 | scifort_cauchy_cdf_vec_f64 |  | scifort_cauchy_cdf_elementwise_f64 | cauchy.cdf |
 | scifort_cauchy | cauchy_isf | scifort_cauchy_isf_f64 | scifort_cauchy_isf_vec_f64 |  | scifort_cauchy_isf_elementwise_f64 | cauchy.isf |
 | scifort_cauchy | cauchy_logcdf | scifort_cauchy_logcdf_f64 | scifort_cauchy_logcdf_vec_f64 |  | scifort_cauchy_logcdf_elementwise_f64 | cauchy.logcdf |

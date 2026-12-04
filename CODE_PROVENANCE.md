@@ -1,3 +1,17 @@
+## 2026-12-03 - Simplex, count, table and directional density batches
+
+The twelve adapters, reviewed policies, generated explicit-shape wrappers,
+documentation and tests are original MIT SciFort interface work. They invoke
+existing native Dirichlet, multinomial, Dirichlet-multinomial, multivariate
+hypergeometric, random-table and von Mises-Fisher procedures. No numerical
+algorithm, coefficient, third-party implementation or dependency was imported.
+Existing numerical provenance and notices remain applicable. Integer guards
+retain the existing single-point C adapter bounds, using promoted absolute
+counts and remaining capacity before unchecked native sums/increments. Tests
+compare exact native/C calls, installed SciPy public functions, simplex point
+forms, zero-count/table identities and each native family's documented invalid
+values. Generator and packing runtime implementations are unchanged.
+
 ## 2026-12-03 - Broadcast vector/matrix density interfaces
 
 The twelve density bridges, reviewed policies, generated explicit-shape adapters,

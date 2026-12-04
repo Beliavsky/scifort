@@ -16,6 +16,7 @@
 #include "scifort_generated_bradford.h"
 #include "scifort_generated_burr.h"
 #include "scifort_generated_burr12.h"
+#include "scifort_generated_categorical_density_batch.h"
 #include "scifort_generated_cauchy.h"
 #include "scifort_generated_censored.h"
 #include "scifort_generated_censored_nd.h"

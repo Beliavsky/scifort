@@ -1535,3 +1535,16 @@ explicit; only native scalar defaults are promoted at the high-level facade.
 No state, optional-array, logical-conversion or index policies are mixed into
 this event protocol. See the [complete contract](../../docs/density_batch_c_api.md)
 and [reviewed shapes](../../docs/density_batch_bridge_shapes.md).
+
+The same unmodified protocol also covers twelve simplex/count/table/directional
+PDF/PMF and logarithmic methods, for 24 total `api.density` methods. Integer
+metadata preserves strict C-int inputs for hypergeometric counts and contingency
+tables, including rank-three table batches. Multinomial and Dirichlet-multinomial
+evaluation counts remain native real arrays. Their trial/draw upper bounds and
+hypergeometric absolute-sum checks reside in the native bridge, before every
+output write; the event protocol does not mix in integer conversion policies.
+Dirichlet point and concentration vectors use independent positive event
+dimensions; the native bridge checks the documented full/shortened relationship.
+These numerical and relational guards are not inferred from executable code.
+See the [additional contract](../../docs/categorical_density_batch_c_api.md)
+and [reviewed shapes](../../docs/categorical_density_batch_bridge_shapes.md).

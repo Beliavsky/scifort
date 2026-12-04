@@ -88,7 +88,35 @@ class _EventFacade:
         return ArrayResult(result.status, outputs)
 
 class DensityMethods(_EventFacade):
-    _density_specs = {'invwishart_logpdf': {'booleans': [],
+    _density_specs = {'dirichlet_logpdf': {'booleans': [],
+                          'defaults': {},
+                          'integers': [],
+                          'method': 'dirichlet_logpdf',
+                          'minimums': {'k': 1, 'm': 1, 'nbatch': 0},
+                          'outputs': {'value': []},
+                          'parameters': {'alpha': ['k'], 'x': ['m']}},
+     'dirichlet_multinomial_logpmf': {'booleans': [],
+                                      'defaults': {},
+                                      'integers': ['n'],
+                                      'method': 'dirichlet_multinomial_logpmf',
+                                      'minimums': {'k': 1, 'nbatch': 0},
+                                      'outputs': {'value': []},
+                                      'parameters': {'alpha': ['k'], 'n': [], 'x': ['k']}},
+     'dirichlet_multinomial_pmf': {'booleans': [],
+                                   'defaults': {},
+                                   'integers': ['n'],
+                                   'method': 'dirichlet_multinomial_pmf',
+                                   'minimums': {'k': 1, 'nbatch': 0},
+                                   'outputs': {'value': []},
+                                   'parameters': {'alpha': ['k'], 'n': [], 'x': ['k']}},
+     'dirichlet_pdf': {'booleans': [],
+                       'defaults': {},
+                       'integers': [],
+                       'method': 'dirichlet_pdf',
+                       'minimums': {'k': 1, 'm': 1, 'nbatch': 0},
+                       'outputs': {'value': []},
+                       'parameters': {'alpha': ['k'], 'x': ['m']}},
+     'invwishart_logpdf': {'booleans': [],
                            'defaults': {},
                            'integers': [],
                            'method': 'invwishart_logpdf',
@@ -144,6 +172,34 @@ class DensityMethods(_EventFacade):
                                      'mean': ['m', 'n'],
                                      'row_spread': ['m', 'm'],
                                      'x': ['m', 'n']}},
+     'multinomial_logpmf': {'booleans': [],
+                            'defaults': {},
+                            'integers': ['n'],
+                            'method': 'multinomial_logpmf',
+                            'minimums': {'k': 1, 'nbatch': 0},
+                            'outputs': {'value': []},
+                            'parameters': {'n': [], 'p': ['k'], 'x': ['k']}},
+     'multinomial_pmf': {'booleans': [],
+                         'defaults': {},
+                         'integers': ['n'],
+                         'method': 'multinomial_pmf',
+                         'minimums': {'k': 1, 'nbatch': 0},
+                         'outputs': {'value': []},
+                         'parameters': {'n': [], 'p': ['k'], 'x': ['k']}},
+     'multivariate_hypergeom_logpmf': {'booleans': [],
+                                       'defaults': {},
+                                       'integers': ['x', 'm', 'n'],
+                                       'method': 'multivariate_hypergeom_logpmf',
+                                       'minimums': {'k': 1, 'nbatch': 0},
+                                       'outputs': {'value': []},
+                                       'parameters': {'m': ['k'], 'n': [], 'x': ['k']}},
+     'multivariate_hypergeom_pmf': {'booleans': [],
+                                    'defaults': {},
+                                    'integers': ['x', 'm', 'n'],
+                                    'method': 'multivariate_hypergeom_pmf',
+                                    'minimums': {'k': 1, 'nbatch': 0},
+                                    'outputs': {'value': []},
+                                    'parameters': {'m': ['k'], 'n': [], 'x': ['k']}},
      'multivariate_normal_logpdf': {'booleans': ['allow_singular'],
                                     'defaults': {'allow_singular': False},
                                     'integers': ['allow_singular'],
@@ -185,6 +241,38 @@ class DensityMethods(_EventFacade):
                                            'loc': ['d'],
                                            'shape': ['d', 'd'],
                                            'x': ['d']}},
+     'random_table_logpmf': {'booleans': [],
+                             'defaults': {},
+                             'integers': ['x', 'row', 'col'],
+                             'method': 'random_table_logpmf',
+                             'minimums': {'n_cols': 1, 'n_rows': 1, 'nbatch': 0},
+                             'outputs': {'value': []},
+                             'parameters': {'col': ['n_cols'],
+                                            'row': ['n_rows'],
+                                            'x': ['n_rows', 'n_cols']}},
+     'random_table_pmf': {'booleans': [],
+                          'defaults': {},
+                          'integers': ['x', 'row', 'col'],
+                          'method': 'random_table_pmf',
+                          'minimums': {'n_cols': 1, 'n_rows': 1, 'nbatch': 0},
+                          'outputs': {'value': []},
+                          'parameters': {'col': ['n_cols'],
+                                         'row': ['n_rows'],
+                                         'x': ['n_rows', 'n_cols']}},
+     'vonmises_fisher_logpdf': {'booleans': [],
+                                'defaults': {},
+                                'integers': [],
+                                'method': 'vonmises_fisher_logpdf',
+                                'minimums': {'d': 2, 'nbatch': 0},
+                                'outputs': {'value': []},
+                                'parameters': {'kappa': [], 'mu': ['d'], 'x': ['d']}},
+     'vonmises_fisher_pdf': {'booleans': [],
+                             'defaults': {},
+                             'integers': [],
+                             'method': 'vonmises_fisher_pdf',
+                             'minimums': {'d': 2, 'nbatch': 0},
+                             'outputs': {'value': []},
+                             'parameters': {'kappa': [], 'mu': ['d'], 'x': ['d']}},
      'wishart_logpdf': {'booleans': [],
                         'defaults': {},
                         'integers': [],
@@ -200,6 +288,26 @@ class DensityMethods(_EventFacade):
                      'outputs': {'value': []},
                      'parameters': {'df': [], 'scale': ['p', 'p'], 'x': ['p', 'p']}}}
     _event_specs = _density_specs
+
+    def dirichlet_logpdf(self, *, x, alpha, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('dirichlet_logpdf',
+                             {'x': x, 'alpha': alpha}, out)
+
+    def dirichlet_multinomial_logpmf(self, *, x, alpha, n, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('dirichlet_multinomial_logpmf',
+                             {'x': x, 'alpha': alpha, 'n': n}, out)
+
+    def dirichlet_multinomial_pmf(self, *, x, alpha, n, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('dirichlet_multinomial_pmf',
+                             {'x': x, 'alpha': alpha, 'n': n}, out)
+
+    def dirichlet_pdf(self, *, x, alpha, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('dirichlet_pdf',
+                             {'x': x, 'alpha': alpha}, out)
 
     def invwishart_logpdf(self, *, x, df, scale, out=None):
         """Evaluate independent density values with batch axes leading and event axes last."""
@@ -231,6 +339,26 @@ class DensityMethods(_EventFacade):
         return self._event('matrix_t_pdf',
                              {'x': x, 'mean': mean, 'row_spread': row_spread, 'col_spread': col_spread, 'df': df}, out)
 
+    def multinomial_logpmf(self, *, x, n, p, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('multinomial_logpmf',
+                             {'x': x, 'n': n, 'p': p}, out)
+
+    def multinomial_pmf(self, *, x, n, p, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('multinomial_pmf',
+                             {'x': x, 'n': n, 'p': p}, out)
+
+    def multivariate_hypergeom_logpmf(self, *, x, m, n, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('multivariate_hypergeom_logpmf',
+                             {'x': x, 'm': m, 'n': n}, out)
+
+    def multivariate_hypergeom_pmf(self, *, x, m, n, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('multivariate_hypergeom_pmf',
+                             {'x': x, 'm': m, 'n': n}, out)
+
     def multivariate_normal_logpdf(self, *, x, mean, cov, allow_singular=False, out=None):
         """Evaluate independent density values with batch axes leading and event axes last."""
         return self._event('multivariate_normal_logpdf',
@@ -250,6 +378,26 @@ class DensityMethods(_EventFacade):
         """Evaluate independent density values with batch axes leading and event axes last."""
         return self._event('multivariate_t_pdf',
                              {'x': x, 'loc': loc, 'shape': shape, 'df': df, 'allow_singular': allow_singular}, out)
+
+    def random_table_logpmf(self, *, x, row, col, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('random_table_logpmf',
+                             {'x': x, 'row': row, 'col': col}, out)
+
+    def random_table_pmf(self, *, x, row, col, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('random_table_pmf',
+                             {'x': x, 'row': row, 'col': col}, out)
+
+    def vonmises_fisher_logpdf(self, *, x, mu, kappa, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('vonmises_fisher_logpdf',
+                             {'x': x, 'mu': mu, 'kappa': kappa}, out)
+
+    def vonmises_fisher_pdf(self, *, x, mu, kappa, out=None):
+        """Evaluate independent density values with batch axes leading and event axes last."""
+        return self._event('vonmises_fisher_pdf',
+                             {'x': x, 'mu': mu, 'kappa': kappa}, out)
 
     def wishart_logpdf(self, *, x, df, scale, out=None):
         """Evaluate independent density values with batch axes leading and event axes last."""

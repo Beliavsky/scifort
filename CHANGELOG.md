@@ -1,3 +1,16 @@
+## 2026-12-03 - Batched simplex, count, table and directional densities
+
+- Add twelve batched native/C/Python PDF/PMF and logarithmic interfaces across
+  Dirichlet, multinomial, Dirichlet-multinomial, multivariate hypergeometric,
+  random-table and von Mises-Fisher families. `api.density` now has 24 methods.
+- Preserve full/shortened Dirichlet points and each family's native invalid-count,
+  zero-total and directional behavior. Keep integer input types explicit.
+- Guard all trial/draw bounds and hypergeometric absolute sums before evaluating
+  any column; retain the random-table kernel's existing bounded-sum behavior.
+- Document every constrained bridge array and generate reviewed shape tables.
+  Add native/C11/C++17/Python comparisons and error/storage tests in both profiles.
+  Existing numerical kernels, generator logic and packing runtime are unchanged.
+
 ## 2026-12-03 - Broadcast matrix and multivariate densities
 
 - Add twelve native/C/Python batch interfaces for PDF/log-PDF evaluation across
