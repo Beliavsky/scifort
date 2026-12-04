@@ -1,3 +1,12 @@
+## 2026-12-04 - Try GNU Fortran 16 in Ubuntu CI
+
+- Request GNU Fortran 16 for Ubuntu while retaining version 14 for macOS and
+  Windows, to check whether the compiler upgrade resolves the Linux test failure.
+- Show the requested version in job names and log the actual Fortran, C and C++
+  compiler versions. Keep the existing build, test and example commands.
+- Update the README to distinguish the requested toolchain from confirmed
+  passing results; the Ubuntu result remains to be checked in GitHub Actions.
+
 ## 2026-12-03 - Parameter-batched multivariate sampling
 
 Added eleven explicit-state batch sampler interfaces for Dirichlet, multinomial,
