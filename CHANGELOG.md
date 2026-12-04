@@ -1,3 +1,16 @@
+## 2026-12-03 - Parameter-batched multivariate sampling
+
+Added eleven explicit-state batch sampler interfaces for Dirichlet, multinomial,
+multivariate hypergeometric, random tables, von Mises-Fisher, multivariate normal
+and t, Wishart, inverse-Wishart, matrix normal and matrix t. The new
+`api.multivariate_sampling` facade broadcasts parameter batches, retains integer
+count outputs, and returns a native status for each draw. Reviewed assumed-shape
+bridges and generated explicit-shape C wrappers preserve native single-draw RNG
+order and numerical behavior. Whole-call shape/count guards precede all draws.
+Tests compare samples and final RNG states exactly, including invalid middle
+slices, empties, singular matrices, extreme integer guards and native/C/C++
+clients. Existing numerical algorithms and interfaces are unchanged.
+
 ## 2026-12-03 - Batched simplex, count, table and directional densities
 
 - Add twelve batched native/C/Python PDF/PMF and logarithmic interfaces across

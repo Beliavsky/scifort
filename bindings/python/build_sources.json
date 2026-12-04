@@ -19,6 +19,7 @@
     "multinomial",
     "multivariate_hypergeom",
     "multivariate_normal",
+    "multivariate_sampling_batch",
     "multivariate_t",
     "normal_inverse_gamma",
     "ortho_group",
@@ -1216,6 +1217,12 @@
       "src/random.f90",
       "src/stats/multivariate_normal.f90"
     ],
+    "src/c_api/generated/multivariate_sampling_batch_generated.f90": [
+      "src/c_api/multivariate_sampling_batch_bridge.f90",
+      "src/c_api/rng_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
     "src/c_api/generated/multivariate_t_generated.f90": [
       "src/c_api/rng_bridge.f90",
       "src/kinds.f90",
@@ -1688,6 +1695,21 @@
     "src/c_api/moyal_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/moyal.f90"
+    ],
+    "src/c_api/multivariate_sampling_batch_bridge.f90": [
+      "src/kinds.f90",
+      "src/random.f90",
+      "src/stats/dirichlet.f90",
+      "src/stats/invwishart.f90",
+      "src/stats/matrix_normal.f90",
+      "src/stats/matrix_t.f90",
+      "src/stats/multinomial.f90",
+      "src/stats/multivariate_hypergeom.f90",
+      "src/stats/multivariate_normal.f90",
+      "src/stats/multivariate_t.f90",
+      "src/stats/random_table.f90",
+      "src/stats/vonmises_fisher.f90",
+      "src/stats/wishart.f90"
     ],
     "src/c_api/nakagami_probability_bridge.f90": [
       "src/kinds.f90",
@@ -3597,6 +3619,7 @@
     "scifort_c_api_generated_multinomial": "src/c_api/generated/multinomial_generated.f90",
     "scifort_c_api_generated_multivariate_hypergeom": "src/c_api/generated/multivariate_hypergeom_generated.f90",
     "scifort_c_api_generated_multivariate_normal": "src/c_api/generated/multivariate_normal_generated.f90",
+    "scifort_c_api_generated_multivariate_sampling_batch": "src/c_api/generated/multivariate_sampling_batch_generated.f90",
     "scifort_c_api_generated_multivariate_t": "src/c_api/generated/multivariate_t_generated.f90",
     "scifort_c_api_generated_nakagami": "src/c_api/generated/nakagami_generated.f90",
     "scifort_c_api_generated_ncf": "src/c_api/generated/ncf_generated.f90",
@@ -3838,6 +3861,7 @@
     "scifort_multivariate_hypergeom": "src/stats/multivariate_hypergeom.f90",
     "scifort_multivariate_integration": "src/stats/multivariate_integration.f90",
     "scifort_multivariate_normal": "src/stats/multivariate_normal.f90",
+    "scifort_multivariate_sampling_batch_bridge": "src/c_api/multivariate_sampling_batch_bridge.f90",
     "scifort_multivariate_t": "src/stats/multivariate_t.f90",
     "scifort_nakagami": "src/stats/nakagami.f90",
     "scifort_nakagami_probability_bridge": "src/c_api/nakagami_probability_bridge.f90",
@@ -4245,6 +4269,7 @@
     "src/c_api/generated/multinomial_generated.f90": "2eed5dd3ecc0f0d36f8c5829f8b73340c8159a66a5c9c84e1bcc40b6f0556ee3",
     "src/c_api/generated/multivariate_hypergeom_generated.f90": "9cf0a93a336e28e9be94e809f24b0ac3c3d5c070c4a005170359e084066b5719",
     "src/c_api/generated/multivariate_normal_generated.f90": "0a668dfd93c96caa172da481a88575a3b12b73bd4289439ff9cd03600d38c715",
+    "src/c_api/generated/multivariate_sampling_batch_generated.f90": "14da68fcaa0ee0c4b54e113971aebe9ed2fbbd5411bb2c7135d2a04fa05973b1",
     "src/c_api/generated/multivariate_t_generated.f90": "c681f6e12de329a2a3328ed66dd438ce35ee10b9b47736b2f9fd1ac0f92ffb77",
     "src/c_api/generated/nakagami_generated.f90": "ed029037fe640e13eb8f02f0aff66a8cc2a2bde9741681bbd073b4dd045dff79",
     "src/c_api/generated/ncf_generated.f90": "87971392c787175096276a92e3c416ca5345813918f23bac844063f047fcf7b8",
@@ -4356,6 +4381,7 @@
     "src/c_api/maxwell_probability_bridge.f90": "1e5c8afb6826c8c160a3f210030b5f0a967c06de52428a91d4c6c56b0d3a7dd3",
     "src/c_api/mielke_probability_bridge.f90": "27980cd4e7a6dc8e272e8122e2d619dbe05be33bed475d6fadb3217e259efbbb",
     "src/c_api/moyal_probability_bridge.f90": "8253d22b0fd69377c65e109da3ef10bdecc8f23daa7a9e723829382a498390b7",
+    "src/c_api/multivariate_sampling_batch_bridge.f90": "b2e7c2aa8811aba21ec4426ecc3614acc46167d6f1aa186bc644231acee5f88e",
     "src/c_api/nakagami_probability_bridge.f90": "fde32c6169c8fc9ee51046025e4fb7a8728364caac2458148df967912654badb",
     "src/c_api/ncf_probability_bridge.f90": "7d001c563cebab67c6489f34c8e9f5c2ce11110dcc923d3b5eb0164c37949353",
     "src/c_api/nchypergeom_fisher_probability_bridge.f90": "6629c129a60d9267f069580faaba160056623d05275460ac2dc0ca019ef97b0b",
@@ -5150,6 +5176,8 @@
     "src/c_api/generated/multinomial_generated.f90",
     "src/c_api/generated/multivariate_hypergeom_generated.f90",
     "src/c_api/generated/multivariate_normal_generated.f90",
+    "src/c_api/multivariate_sampling_batch_bridge.f90",
+    "src/c_api/generated/multivariate_sampling_batch_generated.f90",
     "src/c_api/generated/multivariate_t_generated.f90",
     "src/c_api/generated/nakagami_generated.f90",
     "src/c_api/generated/ncf_generated.f90",

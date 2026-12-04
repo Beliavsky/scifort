@@ -1,0 +1,575 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/multivariate_sampling_batch_bridge.f90",
+  "module": "scifort_multivariate_sampling_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_multivariate_sampling_batch",
+  "header_guard": "SCIFORT_GENERATED_MULTIVARIATE_SAMPLING_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "sample_dirichlet": {
+      "symbol": "scifort_dirichlet_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "alpha": [
+          "k",
+          "nbatch"
+        ],
+        "samples": [
+          "k",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one dirichlet draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_multinomial": {
+      "symbol": "scifort_multinomial_rvs_batch_i32",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "p": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "samples": [
+          "k",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one multinomial draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_multivariate_hypergeom": {
+      "symbol": "scifort_multivariate_hypergeom_rvs_batch_i32",
+      "dimensions": [
+        {
+          "name": "k",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "k",
+          "nbatch"
+        ],
+        "n": [
+          "nbatch"
+        ],
+        "samples": [
+          "k",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one multivariate_hypergeom draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_random_table": {
+      "symbol": "scifort_random_table_rvs_batch_i32",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "row": [
+          "n_rows",
+          "nbatch"
+        ],
+        "col": [
+          "n_cols",
+          "nbatch"
+        ],
+        "samples": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one random_table draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_vonmises_fisher": {
+      "symbol": "scifort_vonmises_fisher_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 2
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mu": [
+          "d",
+          "nbatch"
+        ],
+        "kappa": [
+          "nbatch"
+        ],
+        "samples": [
+          "d",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one vonmises_fisher draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_multivariate_normal": {
+      "symbol": "scifort_multivariate_normal_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mean": [
+          "d",
+          "nbatch"
+        ],
+        "cov": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "samples": [
+          "d",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one multivariate_normal draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_multivariate_t": {
+      "symbol": "scifort_multivariate_t_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "loc": [
+          "d",
+          "nbatch"
+        ],
+        "shape": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "samples": [
+          "d",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one multivariate_t draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_wishart": {
+      "symbol": "scifort_wishart_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "scale": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "samples": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one wishart draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_invwishart": {
+      "symbol": "scifort_invwishart_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "scale": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "samples": [
+          "d",
+          "d",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one invwishart draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_matrix_normal": {
+      "symbol": "scifort_matrix_normal_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mean": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ],
+        "rowcov": [
+          "n_rows",
+          "n_rows",
+          "nbatch"
+        ],
+        "colcov": [
+          "n_cols",
+          "n_cols",
+          "nbatch"
+        ],
+        "samples": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one matrix_normal draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    },
+    "sample_matrix_t": {
+      "symbol": "scifort_matrix_t_rvs_batch_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "mean": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ],
+        "row_spread": [
+          "n_rows",
+          "n_rows",
+          "nbatch"
+        ],
+        "col_spread": [
+          "n_cols",
+          "n_cols",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "samples": [
+          "n_rows",
+          "n_cols",
+          "nbatch"
+        ],
+        "draw_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: one matrix_t draw per parameter slice.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 3
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/multivariate_sampling_batch_generated.f90",
+    "header": "include/scifort_generated_multivariate_sampling_batch.h",
+    "coverage": "bindings/cabi_config/multivariate_sampling_batch_coverage.json",
+    "shape_documentation": "docs/multivariate_sampling_batch_bridge_shapes.md"
+  },
+  "excluded": {},
+  "argument_docs": {
+    "alpha": "finite positive concentration parameters",
+    "p": "category probabilities; native final-entry adjustment applies",
+    "n": "integer trial/draw counts; call-level maximum INT_MAX-1",
+    "m": "nonnegative category populations",
+    "row": "nonnegative prescribed row sums",
+    "col": "nonnegative prescribed column sums",
+    "mu": "finite unit mean directions",
+    "kappa": "finite strictly positive concentrations",
+    "mean": "finite mean vectors or matrices",
+    "cov": "positive-semidefinite covariance matrices",
+    "loc": "finite location vectors",
+    "shape": "positive-semidefinite shape matrices",
+    "df": "native degrees of freedom; see the family contract",
+    "scale": "finite positive-definite scale matrices",
+    "rowcov": "finite positive-definite row covariance matrices",
+    "colcov": "finite positive-definite column covariance matrices",
+    "row_spread": "finite positive-definite row spread matrices",
+    "col_spread": "finite positive-definite column spread matrices",
+    "k": "category count, >= 1",
+    "d": "event dimension; >= 2 for directions, >= 1 otherwise",
+    "n_rows": "row count, >= 1",
+    "n_cols": "column count, >= 1",
+    "nbatch": "number of parameter slices, >= 0",
+    "state": "caller-owned int64 recurrence components, updated in slice order",
+    "samples": "one native draw per parameter slice",
+    "draw_status": "native single-draw status for each parameter slice",
+    "status": "0 processed; 1 shape/product; 2 unsafe counts; 3 invalid serialized state"
+  }
+}

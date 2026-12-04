@@ -1,3 +1,17 @@
+## 2026-12-03 - Parameter-batched multivariate sampling interfaces
+
+The eleven batch bridges, reviewed manifest, generated explicit-shape C adapters,
+Python facade, documentation and tests are original MIT SciFort interface work.
+They call the existing native single-draw samplers and retain their numerical
+algorithms, statuses and RNG state consumption. No numerical implementation,
+coefficient, external code or dependency was imported. Existing numerical
+provenance and notices remain applicable. Whole-batch integer guards use
+promoted absolute counts and remaining capacity before unsafe native sums;
+existing single-parameter C interfaces supply the count ceilings. Tests compare
+exact native/C samples and serialized final RNG states, rather than assuming
+SciPy and SciFort use the same random generator. Generator/runtime implementations
+are unchanged.
+
 ## 2026-12-03 - Simplex, count, table and directional density batches
 
 The twelve adapters, reviewed policies, generated explicit-shape wrappers,

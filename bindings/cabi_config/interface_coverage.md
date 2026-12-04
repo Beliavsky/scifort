@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3267 |
+| exports | 3278 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2017 |
+| array_adapters | 2028 |
 | elementwise | 1172 |
-| python | 3189 |
+| python | 3200 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2535,6 +2535,17 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_multivariate_normal | multivariate_status_invalid_shape |  |  |  |  |  |
 | scifort_multivariate_normal | multivariate_status_linalg_failure |  |  |  |  |  |
 | scifort_multivariate_normal | multivariate_status_success |  |  |  |  |  |
+| scifort_multivariate_sampling_batch_bridge | sample_dirichlet |  |  | scifort_dirichlet_rvs_batch_f64 |  | multivariate_sampling_batch.dirichlet |
+| scifort_multivariate_sampling_batch_bridge | sample_invwishart |  |  | scifort_invwishart_rvs_batch_f64 |  | multivariate_sampling_batch.invwishart |
+| scifort_multivariate_sampling_batch_bridge | sample_matrix_normal |  |  | scifort_matrix_normal_rvs_batch_f64 |  | multivariate_sampling_batch.matrix_normal |
+| scifort_multivariate_sampling_batch_bridge | sample_matrix_t |  |  | scifort_matrix_t_rvs_batch_f64 |  | multivariate_sampling_batch.matrix_t |
+| scifort_multivariate_sampling_batch_bridge | sample_multinomial |  |  | scifort_multinomial_rvs_batch_i32 |  | multivariate_sampling_batch.multinomial |
+| scifort_multivariate_sampling_batch_bridge | sample_multivariate_hypergeom |  |  | scifort_multivariate_hypergeom_rvs_batch_i32 |  | multivariate_sampling_batch.multivariate_hypergeom |
+| scifort_multivariate_sampling_batch_bridge | sample_multivariate_normal |  |  | scifort_multivariate_normal_rvs_batch_f64 |  | multivariate_sampling_batch.multivariate_normal |
+| scifort_multivariate_sampling_batch_bridge | sample_multivariate_t |  |  | scifort_multivariate_t_rvs_batch_f64 |  | multivariate_sampling_batch.multivariate_t |
+| scifort_multivariate_sampling_batch_bridge | sample_random_table |  |  | scifort_random_table_rvs_batch_i32 |  | multivariate_sampling_batch.random_table |
+| scifort_multivariate_sampling_batch_bridge | sample_vonmises_fisher |  |  | scifort_vonmises_fisher_rvs_batch_f64 |  | multivariate_sampling_batch.vonmises_fisher |
+| scifort_multivariate_sampling_batch_bridge | sample_wishart |  |  | scifort_wishart_rvs_batch_f64 |  | multivariate_sampling_batch.wishart |
 | scifort_multivariate_t | multivariate_t_cdf |  |  | scifort_multivariate_t_cdf_f64 |  | multivariate_t.cdf |
 | scifort_multivariate_t | multivariate_t_entropy |  |  | scifort_multivariate_t_entropy_f64 |  | multivariate_t.entropy |
 | scifort_multivariate_t | multivariate_t_logpdf |  |  | scifort_multivariate_t_logpdf_f64 |  | multivariate_t.logpdf |

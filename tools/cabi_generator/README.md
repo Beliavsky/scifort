@@ -1548,3 +1548,13 @@ dimensions; the native bridge checks the documented full/shortened relationship.
 These numerical and relational guards are not inferred from executable code.
 See the [additional contract](../../docs/categorical_density_batch_c_api.md)
 and [reviewed shapes](../../docs/categorical_density_batch_bridge_shapes.md).
+
+The reviewed [multivariate sampling batch manifest](../../bindings/cabi_config/multivariate_sampling_batch.json)
+adds eleven explicit-state array-group methods without changing generator logic.
+Each native bridge calls one existing single-draw sampler per parameter slice,
+returning native per-draw statuses separately from call-level shape/count/state
+errors. The Python `MultivariateSampling` facade uses generated raw shape/type
+metadata for event-axis packing; it supplies broadcasting and caller-buffer
+validation without adding descriptors to C. See the
+[contract](../../docs/multivariate_sampling_batch_c_api.md) and
+[shape documentation](../../docs/multivariate_sampling_batch_bridge_shapes.md).

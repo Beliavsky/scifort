@@ -5184,3 +5184,78 @@ hashes. The documentation examples passed in both build profiles, and the
 aggregate public header compiled as C11 and C++17 with warnings treated as errors.
 The compatibility audit, source ASCII/line checks, local links and diff
 whitespace checks also passed.
+
+## Parameter-batched multivariate sampling
+
+`api.multivariate_sampling` draws once per broadcast parameter set across eleven
+families: Dirichlet, multinomial, multivariate hypergeometric, random table,
+von Mises-Fisher, multivariate normal/t, Wishart, inverse-Wishart and matrix
+normal/t. This is a SciFort extension. Event axes are trailing in Python;
+extra batch axes can request repeated draws for each model. All parameters are
+explicit. Existing single-parameter `api.FAMILY.rvs_array` calls remain available.
+
+```python
+import numpy as np
+
+state = api.rng(12345)
+result = api.multivariate_sampling.multinomial(
+    state, n=[[5], [7]], p=[[.2, .3, .5], [.5, .3, .2], [.3, .4, .3]])
+assert result.outputs['samples'].shape == (2, 3, 3)
+assert np.all(result.outputs['draw_status'] == 0)
+np.testing.assert_array_equal(result.outputs['samples'].sum(axis=-1), [[5, 5, 5], [7, 7, 7]])
+```
+
+Each result contains `samples` and `draw_status`. Check every draw status;
+the batch's call status can be zero while individual draws fail. Later slices
+still run, and state consumption matches sequential native calls in Fortran
+batch order. Integer sample families return native `intc`, without conversion
+to floating counts. Shape/count/state rejection precedes drawing; the native
+numerical kernels and RNG algorithms are unchanged.
+
+See the [complete contract](../../docs/multivariate_sampling_batch_c_api.md)
+for method signatures, broadcasting, state ownership, per-draw failures,
+integer bounds, caller buffers and descriptor-free C layout.
+
+Focused validation uses GNU Fortran/GCC/G++ 17.0.0 20260510 (experimental),
+Python 3.13.3 and NumPy 2.2.6 on Windows. Checked compilation uses
+`-O0 -g -fcheck=all -fbacktrace`; optimized compilation uses `-O3`.
+Both use `-std=f2018 -fimplicit-none -Werror=implicit-interface`.
+The native/C/C++ integration checks cover all eleven interfaces; C11/C++17
+clients also use `-Wall -Wextra -Werror`.
+
+CMD commands for the focused integration tests against the two existing local
+numerical baseline builds are:
+
+```bat
+set PYTHONPATH=bindings/python
+set SCIFORT_SPECIAL_BASELINE=build/python-bindings/8560a7a140252687
+python -m unittest discover -s bindings/python/tests -p test_multivariate_sampling_batch.py -v
+set SCIFORT_SPECIAL_BASELINE=build/python-bindings/a29a106d8c8cf97e
+python -m unittest discover -s bindings/python/tests -p test_multivariate_sampling_batch.py -v
+set SCIFORT_SPECIAL_BASELINE=
+```
+
+The baseline paths are local build-cache identifiers, not portable requirements.
+Without that variable the test builds the complete current library in both
+profiles. The new manifest can be independently checked with:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/generate.py bindings/cabi_config/multivariate_sampling_batch.json --check
+```
+
+Numerical kernels, existing interfaces and generator/runtime implementations
+are unchanged. The focused checks cover the affected paths; unchanged numerical
+modules and generator-wide tests do not need repeating for this batch. The
+full-suite requirement before a release or merge still applies.
+
+All eight focused integration tests passed in both profiles, including the
+documentation examples, all eleven native/C comparisons and final RNG snapshots.
+The compiler was `C:\equation\bin\gfortran.EXE` with the version above. The new
+manifest's independent `--check` passed, and the aggregate header compiled as
+C11 and C++17 with warnings treated as errors. Complete catalog validation
+computed one artifact plan, generated changed files and read back all 964
+artifacts against that plan; all 635 source hashes matched the build closure.
+This was not a second independent full `pipeline --check` computation. The
+compatibility audit preserved existing raw classes and generated facades;
+source ASCII/line limits, reviewed shapes, local links and diff whitespace
+were checked.

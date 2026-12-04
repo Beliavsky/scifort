@@ -20795,6 +20795,13 @@
       ],
       "prefix": "density_",
       "defaults": {}
+    },
+    "multivariate_sampling_batch": {
+      "manifests": [
+        "bindings/cabi_config/multivariate_sampling_batch.json"
+      ],
+      "prefix": "sample_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

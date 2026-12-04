@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2017,
+    "array_adapters": 2028,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3267,
-    "python": 3189,
+    "exports": 3278,
+    "python": 3200,
     "scalar": 1172
   },
   "procedures": [
@@ -18399,6 +18399,72 @@
       "module": "scifort_multivariate_normal",
       "procedure": "multivariate_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_dirichlet_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_dirichlet",
+      "python": "multivariate_sampling_batch.dirichlet"
+    },
+    {
+      "array_adapter": "scifort_invwishart_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_invwishart",
+      "python": "multivariate_sampling_batch.invwishart"
+    },
+    {
+      "array_adapter": "scifort_matrix_normal_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_matrix_normal",
+      "python": "multivariate_sampling_batch.matrix_normal"
+    },
+    {
+      "array_adapter": "scifort_matrix_t_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_matrix_t",
+      "python": "multivariate_sampling_batch.matrix_t"
+    },
+    {
+      "array_adapter": "scifort_multinomial_rvs_batch_i32",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_multinomial",
+      "python": "multivariate_sampling_batch.multinomial"
+    },
+    {
+      "array_adapter": "scifort_multivariate_hypergeom_rvs_batch_i32",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_multivariate_hypergeom",
+      "python": "multivariate_sampling_batch.multivariate_hypergeom"
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_multivariate_normal",
+      "python": "multivariate_sampling_batch.multivariate_normal"
+    },
+    {
+      "array_adapter": "scifort_multivariate_t_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_multivariate_t",
+      "python": "multivariate_sampling_batch.multivariate_t"
+    },
+    {
+      "array_adapter": "scifort_random_table_rvs_batch_i32",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_random_table",
+      "python": "multivariate_sampling_batch.random_table"
+    },
+    {
+      "array_adapter": "scifort_vonmises_fisher_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_vonmises_fisher",
+      "python": "multivariate_sampling_batch.vonmises_fisher"
+    },
+    {
+      "array_adapter": "scifort_wishart_rvs_batch_f64",
+      "module": "scifort_multivariate_sampling_batch_bridge",
+      "procedure": "sample_wishart",
+      "python": "multivariate_sampling_batch.wishart"
     },
     {
       "array_adapter": "scifort_multivariate_t_cdf_f64",
