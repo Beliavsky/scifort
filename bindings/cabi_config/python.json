@@ -20802,6 +20802,13 @@
       ],
       "prefix": "sample_",
       "defaults": {}
+    },
+    "multivariate_probability_batch": {
+      "manifests": [
+        "bindings/cabi_config/multivariate_probability_batch.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

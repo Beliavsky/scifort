@@ -44,6 +44,9 @@ contains
         !! n=size(low), n>=1; size(high)=n and covar has shape (n,n).
         !! Invalid candidate shapes return status without evaluating the integral.
         !! A supplied state is mutated; absent state selects a fixed local seed.
+        !! Status zero reports completed evaluation, not guaranteed convergence to abseps.
+        !! Check estimated_error against the requested target; n_samples may be zero
+        !! for the analytic univariate path. The error estimate is not a rigorous bound.
         implicit none
         real(dp), intent(in) :: covar(:, :) !! shape (n,n); positive-semidefinite covariance matrix
         real(dp), intent(in) :: low(:) !! shape (n); lower integration limits
@@ -95,6 +98,9 @@ contains
         !! n=size(low), n>=1; size(high)=n and covar has shape (n,n).
         !! Invalid candidate shapes return status without evaluating the integral.
         !! A supplied state is mutated; absent state selects a fixed local seed.
+        !! Status zero reports completed evaluation, not guaranteed convergence to abseps.
+        !! Check estimated_error against the requested target; n_samples may be zero
+        !! for the analytic univariate path. The error estimate is not a rigorous bound.
         implicit none
         real(dp), intent(in) :: covar(:, :) !! shape (n,n); positive-semidefinite shape matrix
         real(dp), intent(in) :: low(:) !! shape (n); lower integration limits

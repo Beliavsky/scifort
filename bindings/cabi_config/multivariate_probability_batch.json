@@ -1,0 +1,332 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/multivariate_probability_batch_bridge.f90",
+  "module": "scifort_multivariate_probability_batch_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_multivariate_probability_batch",
+  "header_guard": "SCIFORT_GENERATED_MULTIVARIATE_PROBABILITY_BATCH_H",
+  "functions": {},
+  "subroutines": {
+    "normal_cdf": {
+      "symbol": "scifort_multivariate_normal_cdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "x": [
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched multivariate_normal_cdf with explicit RNG state.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "logical_inputs": {
+        "allow_singular": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "normal_logcdf": {
+      "symbol": "scifort_multivariate_normal_logcdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "x": [
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched multivariate_normal_logcdf with explicit RNG state.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "logical_inputs": {
+        "allow_singular": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "t_cdf": {
+      "symbol": "scifort_multivariate_t_cdf_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "x": [
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched multivariate_t_cdf with explicit RNG state.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "logical_inputs": {
+        "allow_singular": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "normal_box": {
+      "symbol": "scifort_multivariate_normal_box_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "high": [
+          "n",
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "estimated_error": [
+          "nbatch"
+        ],
+        "n_samples": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched qmvn_box with explicit RNG state.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "t_box": {
+      "symbol": "scifort_multivariate_t_box_batch_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "nbatch",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "high": [
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "estimated_error": [
+          "nbatch"
+        ],
+        "n_samples": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "SciFort extension: batched qmvt_box with explicit RNG state.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/multivariate_probability_batch_generated.f90",
+    "header": "include/scifort_generated_multivariate_probability_batch.h",
+    "coverage": "bindings/cabi_config/multivariate_probability_batch_coverage.json",
+    "shape_documentation": "docs/multivariate_probability_batch_bridge_shapes.md"
+  },
+  "excluded": {},
+  "argument_docs": {
+    "state": "caller-owned RNG state, advanced in slice order",
+    "n": "event dimension, >= 1",
+    "nbatch": "number of evaluations, >= 0",
+    "status": "0 processed; 1 shape/capacity; 4 RNG state",
+    "maxpts": "approximate point limit; <=0 selects native default",
+    "abseps": "requested absolute integration error, finite and positive",
+    "releps": "native relative tolerance option; currently informational, > 0",
+    "allow_singular": "permit singular positive-semidefinite covariance or shape",
+    "x": "upper integration limits; infinities allowed, NaNs invalid",
+    "mean": "finite mean or location vectors",
+    "cov": "covariance/shape; lower triangle authoritative",
+    "low": "lower integration limits",
+    "high": "upper integration limits for centered boxes",
+    "df": "degrees of freedom, > 0; positive infinity selects normal",
+    "value": "native probability or log probability per slice",
+    "estimated_error": "native three-standard-error estimate per slice",
+    "n_samples": "native number of integration points evaluated per slice",
+    "point_status": "CDF: 0 defined, 1 NaN; box: native status"
+  }
+}

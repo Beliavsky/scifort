@@ -1,3 +1,16 @@
+## 2026-12-04 - Multivariate probability batch interfaces
+
+The five assumed-shape adapters, reviewed manifest, generated explicit-shape
+C wrappers and Python facade are original MIT SciFort interface work. They
+delegate to existing normal/Student t CDF and `qmvn_box`/`qmvt_box` routines;
+no numerical implementation, coefficient, third-party code or dependency was
+imported. Existing numerical provenance, MIT/BSD notices and integration
+limitations remain applicable. Native-call comparisons verify values,
+diagnostics and RNG advancement; independent tests use existing SciPy public
+functions and the elementary bivariate normal orthant identity. SciPy and
+SciFort randomized multivariate integrations are not expected to share streams
+or bitwise results. Public symbols and existing wrapper contracts are retained.
+
 ## 2026-12-04 - Hypergeometric quantile tail selection and gamma-test portability
 
 The hypergeometric PPF/ISF change is original MIT SciFort work based on the

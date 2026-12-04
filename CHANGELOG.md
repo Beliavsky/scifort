@@ -1,3 +1,14 @@
+## 2026-12-04 - Batched multivariate probabilities and box diagnostics
+
+- Add five explicit-state native/C/Python batch interfaces for normal CDF,
+  normal log-CDF, Student t CDF and centered normal/t box probabilities.
+- Broadcast Python batch axes, accept caller-owned output buffers and retain
+  exact sequential native results and stream advancement. Box calls expose
+  native error estimates, sample counts and per-point statuses.
+- Document constrained assumed-shape arrays and diagnostic interpretation;
+  add native, C11, C++17 and Python agreement, reference and storage tests.
+  Existing numerical kernels and public interfaces are unchanged.
+
 ## 2026-12-04 - Make remaining gamma-ratio assertions portable
 
 - Replace four remaining zero-tolerance beta/Pochhammer gamma-ratio checks

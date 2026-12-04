@@ -111,6 +111,7 @@
 #include "scifort_generated_multinomial.h"
 #include "scifort_generated_multivariate_hypergeom.h"
 #include "scifort_generated_multivariate_normal.h"
+#include "scifort_generated_multivariate_probability_batch.h"
 #include "scifort_generated_multivariate_sampling_batch.h"
 #include "scifort_generated_multivariate_t.h"
 #include "scifort_generated_nakagami.h"

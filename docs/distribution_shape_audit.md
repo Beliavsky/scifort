@@ -91,3 +91,10 @@ The counts above retain the original screening baseline.
 The deferred probability-plot module has since received a
 [complete procedure/array-contract review](probability_plot_shapes.md).
 The original counts above remain the initial screening baseline.
+
+The normal/Student t probability batch now adds five reviewed assumed-shape
+adapters, with constrained arrays documented in declarations and
+[generated shape tables](multivariate_probability_batch_bridge_shapes.md).
+The existing integration helper contracts were inspected; the public box
+procedures now clarify error-estimate and convergence semantics. See the
+[batch probability contract](multivariate_probability_batch_c_api.md).

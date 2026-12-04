@@ -1,0 +1,470 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "state",
+        "cov",
+        "low",
+        "high",
+        "maxpts",
+        "abseps",
+        "value",
+        "estimated_error",
+        "n_samples",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normal_box",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "cov",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "cov",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "estimated_error": [
+          "nbatch"
+        ],
+        "high": [
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "n_samples": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_box_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "cov",
+        "x",
+        "mean",
+        "low",
+        "maxpts",
+        "abseps",
+        "allow_singular",
+        "releps",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "allow_singular": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normal_cdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "cov",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "cov",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_cdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "cov",
+        "x",
+        "mean",
+        "low",
+        "maxpts",
+        "abseps",
+        "allow_singular",
+        "releps",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "allow_singular": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "normal_logcdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "cov",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "cov",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_normal_logcdf_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "cov",
+        "low",
+        "high",
+        "df",
+        "maxpts",
+        "abseps",
+        "value",
+        "estimated_error",
+        "n_samples",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "t_box",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "cov",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "cov",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "estimated_error": [
+          "nbatch"
+        ],
+        "high": [
+          "n",
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "n_samples": [
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_t_box_batch_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "state",
+        "cov",
+        "x",
+        "mean",
+        "low",
+        "df",
+        "maxpts",
+        "allow_singular",
+        "value",
+        "point_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "nbatch"
+      ],
+      "dimensions": {
+        "n": 1,
+        "nbatch": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "allow_singular": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "t_cdf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "cov",
+            "axis": 1
+          },
+          "nbatch": {
+            "argument": "cov",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n": 1,
+          "nbatch": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cov": [
+          "n",
+          "n",
+          "nbatch"
+        ],
+        "df": [
+          "nbatch"
+        ],
+        "low": [
+          "n",
+          "nbatch"
+        ],
+        "mean": [
+          "n",
+          "nbatch"
+        ],
+        "point_status": [
+          "nbatch"
+        ],
+        "value": [
+          "nbatch"
+        ],
+        "x": [
+          "n",
+          "nbatch"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_multivariate_t_cdf_batch_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/multivariate_probability_batch_bridge.f90",
+  "source_sha256": "7297e23090c11026609c5ceeb18fb005d91f1c02e83a5a2d92daeced0cda3e18"
+}

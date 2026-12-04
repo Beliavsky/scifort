@@ -1558,3 +1558,13 @@ metadata for event-axis packing; it supplies broadcasting and caller-buffer
 validation without adding descriptors to C. See the
 [contract](../../docs/multivariate_sampling_batch_c_api.md) and
 [shape documentation](../../docs/multivariate_sampling_batch_bridge_shapes.md).
+
+The reviewed [multivariate probability batch manifest](../../bindings/cabi_config/multivariate_probability_batch.json)
+adds five explicit-state array-group methods for normal CDF/log-CDF, Student t
+CDF and centered normal/t boxes. It reuses the existing shape-contract, logical
+option and state-codec machinery. The handwritten Python `Probabilities` facade
+packs broadcast event axes using generated raw metadata and preserves integer
+diagnostic outputs. Numerical errors are per-point; call-level guards precede
+evaluation. Box status zero does not imply convergence to the requested target.
+See the [contract](../../docs/multivariate_probability_batch_c_api.md) and
+[reviewed native shapes](../../docs/multivariate_probability_batch_bridge_shapes.md).

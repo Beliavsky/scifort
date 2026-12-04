@@ -5259,3 +5259,25 @@ This was not a second independent full `pipeline --check` computation. The
 compatibility audit preserved existing raw classes and generated facades;
 source ASCII/line limits, reviewed shapes, local links and diff whitespace
 were checked.
+
+## Batched multivariate probabilities and box diagnostics
+
+`api.probability` adds five explicit-state operations: `normal_cdf`,
+`normal_logcdf`, `t_cdf`, `normal_box` and `t_box`. Vector/matrix event axes
+are last; leading parameter and point axes broadcast. Results contain per-point
+values and statuses, with native error estimates and sample counts for box
+calls. Caller-owned outputs and empty batches are supported. One stream advances
+in Fortran batch order, matching sequential native calls exactly.
+
+These methods are SciFort extensions around existing numerical kernels. A
+successful call status means all slices were processed; inspect each point's
+status. A successful box status does not guarantee the requested error target
+was reached. CDF/log-CDF methods retain their existing native limitations.
+See the [complete contract and examples](../../docs/multivariate_probability_batch_c_api.md)
+and [reviewed native array shapes](../../docs/multivariate_probability_batch_bridge_shapes.md).
+
+```bat
+set PYTHONPATH=bindings\python
+python -m unittest discover -s bindings\python\tests -p test_probability_batch.py -v
+fpm test --profile debug --target test_multivariate_probability_batch
+```

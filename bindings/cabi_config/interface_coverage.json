@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2028,
+    "array_adapters": 2033,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3278,
-    "python": 3200,
+    "exports": 3283,
+    "python": 3205,
     "scalar": 1172
   },
   "procedures": [
@@ -18399,6 +18399,36 @@
       "module": "scifort_multivariate_normal",
       "procedure": "multivariate_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_box_batch_f64",
+      "module": "scifort_multivariate_probability_batch_bridge",
+      "procedure": "normal_box",
+      "python": "multivariate_probability_batch.normal_box"
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_cdf_batch_f64",
+      "module": "scifort_multivariate_probability_batch_bridge",
+      "procedure": "normal_cdf",
+      "python": "multivariate_probability_batch.normal_cdf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_normal_logcdf_batch_f64",
+      "module": "scifort_multivariate_probability_batch_bridge",
+      "procedure": "normal_logcdf",
+      "python": "multivariate_probability_batch.normal_logcdf"
+    },
+    {
+      "array_adapter": "scifort_multivariate_t_box_batch_f64",
+      "module": "scifort_multivariate_probability_batch_bridge",
+      "procedure": "t_box",
+      "python": "multivariate_probability_batch.t_box"
+    },
+    {
+      "array_adapter": "scifort_multivariate_t_cdf_batch_f64",
+      "module": "scifort_multivariate_probability_batch_bridge",
+      "procedure": "t_cdf",
+      "python": "multivariate_probability_batch.t_cdf"
     },
     {
       "array_adapter": "scifort_dirichlet_rvs_batch_f64",
