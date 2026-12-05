@@ -2,16 +2,16 @@
 
 Explicit module-level public exports in the requested native sources only.
 
-Incomplete: true
+Incomplete: false
 
 | Classification | Count |
 | --- | ---: |
 | configured | 186 |
-| reachable_from_c | 1118 |
-| candidate | 290 |
-| unresolved_export | 139 |
-| source_errors | 11 |
-| public_exports | 1733 |
+| reachable_from_c | 1155 |
+| candidate | 317 |
+| unresolved_export | 147 |
+| source_errors | 0 |
+| public_exports | 1805 |
 
 ## Interpretation
 
@@ -20,6 +20,9 @@ Incomplete: true
 - Wildcard imports, external procedures, procedure pointers and type-bound calls are not resolved.
 - Unresolved exports (including public types/constants/reexports) and unparsed files are not declared missing APIs.
 - Array declarations are reported; mathematical shape constraints require a separate manual review.
+- Audit-only projections may omit long literal integer table values; declarations and original source hashes are retained.
+- Audit-only syntax projections preserve assumed-rank metadata and visit all SELECT RANK branches; they never feed wrapper generation.
+- Default-public modules expose known local/ONLY declarations; wildcard reexports remain unresolved.
 
 ## Candidates without configured or observed C reachability
 
@@ -117,6 +120,12 @@ Incomplete: true
 | [src/special/fresnel_zeros.f90](../src/special/fresnel_zeros.f90) | scifort_fresnel_zeros | fresnelc_zeros | subroutine | zeros: : |
 | [src/special/fresnel_zeros.f90](../src/special/fresnel_zeros.f90) | scifort_fresnel_zeros | fresnels_zeros | subroutine | zeros: : |
 | [src/stats/gausshyper.f90](../src/stats/gausshyper.f90) | scifort_gausshyper | gausshyper_logkernel_integral | function |  |
+| [src/special/hankel.f90](../src/special/hankel.f90) | scifort_hankel | h1vp | generic |  |
+| [src/special/hankel.f90](../src/special/hankel.f90) | scifort_hankel | h2vp | generic |  |
+| [src/special/hankel.f90](../src/special/hankel.f90) | scifort_hankel | hankel1 | generic |  |
+| [src/special/hankel.f90](../src/special/hankel.f90) | scifort_hankel | hankel1e | generic |  |
+| [src/special/hankel.f90](../src/special/hankel.f90) | scifort_hankel | hankel2 | generic |  |
+| [src/special/hankel.f90](../src/special/hankel.f90) | scifort_hankel | hankel2e | generic |  |
 | [src/special/integer_sequences.f90](../src/special/integer_sequences.f90) | scifort_integer_sequences | bernoulli | subroutine | values: : |
 | [src/special/integer_sequences.f90](../src/special/integer_sequences.f90) | scifort_integer_sequences | euler | subroutine | values: : |
 | [src/special/integer_sequences.f90](../src/special/integer_sequences.f90) | scifort_integer_sequences | stirling2 | function |  |
@@ -235,23 +244,23 @@ Incomplete: true
 | [src/stats/power_transform_9_15.f90](../src/stats/power_transform_9_15.f90) | scifort_power_transform_9_15 | yeojohnson_llf | generic |  |
 | [src/stats/power_transform_9_15.f90](../src/stats/power_transform_9_15.f90) | scifort_power_transform_9_15 | yeojohnson_llf_all | generic |  |
 | [src/stats/power_transform_9_15.f90](../src/stats/power_transform_9_15.f90) | scifort_power_transform_9_15 | yeojohnson_llf_keepdims | generic |  |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_discrepancy | function | sample: :, : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_geometric_discrepancy | function | sample: :, : |
+| [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | boxcox_llf_all_assumed_rank | function | data: .. |
+| [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | boxcox_llf_reduce_assumed_rank | subroutine | data: .., reduced: :, out_shape: : |
+| [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | yeojohnson_llf_all_assumed_rank | function | data: .. |
+| [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | yeojohnson_llf_reduce_assumed_rank | subroutine | data: .., reduced: :, out_shape: : |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_halton_init | subroutine |  |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_latin_hypercube_init | subroutine |  |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_multinomial_init | subroutine | pvals: : |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_multivariate_normal_init | subroutine | mean: :, cov: :, :, cov_root: :, : |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_poisson_disk_init | subroutine | lower: :, upper: : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_random_cd | subroutine | sample: :, : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_scale | subroutine | sample: :, :, lower: :, upper: :, scaled: :, : |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_sobol_init | subroutine |  |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_to_integers | subroutine | sample: :, :, lower: :, upper: :, values: :, : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_update_discrepancy | function | x_new: :, sample: :, : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_van_der_corput | subroutine | sequence: : |
-| [src/stats/qmc_lloyd.f90](../src/stats/qmc_lloyd.f90) | scifort_qmc_lloyd | qmc_lloyd | subroutine | sample: :, : |
 | [src/stats/qmc_sobol_data.f90](../src/stats/qmc_sobol_data.f90) | scifort_qmc_sobol_data | sobol_poly_value | function |  |
 | [src/stats/qmc_sobol_data.f90](../src/stats/qmc_sobol_data.f90) | scifort_qmc_sobol_data | sobol_vinit_value | function |  |
 | [src/stats/rice.f90](../src/stats/rice.f90) | scifort_rice | rice_i1_i0_ratio | function |  |
+| [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | energy_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |
+| [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | wasserstein_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |
+| [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | wasserstein_distance_nd | generic |  |
 | [src/stats/sensitivity_analysis.f90](../src/stats/sensitivity_analysis.f90) | scifort_sensitivity_analysis | sobol_indices | generic |  |
 | [src/stats/sensitivity_analysis.f90](../src/stats/sensitivity_analysis.f90) | scifort_sensitivity_analysis | sobol_uniform_distribution | function |  |
 | [src/special/elementary.f90](../src/special/elementary.f90) | scifort_special_elementary | agm | function |  |
@@ -275,6 +284,27 @@ Incomplete: true
 | [src/special/reductions_high_rank.f90](../src/special/reductions_high_rank.f90) | scifort_special_reductions_high_rank | logsumexp_signed | generic |  |
 | [src/special/reductions_high_rank.f90](../src/special/reductions_high_rank.f90) | scifort_special_reductions_high_rank | logsumexp_signed_keepdims | generic |  |
 | [src/special/reductions_high_rank.f90](../src/special/reductions_high_rank.f90) | scifort_special_reductions_high_rank | softmax | generic |  |
+| [src/special/reductions_high_rank_weighted_11_15.f90](../src/special/reductions_high_rank_weighted_11_15.f90) | scifort_special_reductions_high_rank_weighted_11_15 | logsumexp | generic |  |
+| [src/special/reductions_high_rank_weighted_11_15.f90](../src/special/reductions_high_rank_weighted_11_15.f90) | scifort_special_reductions_high_rank_weighted_11_15 | logsumexp_keepdims | generic |  |
+| [src/special/reductions_high_rank_weighted_11_15.f90](../src/special/reductions_high_rank_weighted_11_15.f90) | scifort_special_reductions_high_rank_weighted_11_15 | logsumexp_signed | generic |  |
+| [src/special/reductions_high_rank_weighted_11_15.f90](../src/special/reductions_high_rank_weighted_11_15.f90) | scifort_special_reductions_high_rank_weighted_11_15 | logsumexp_signed_keepdims | generic |  |
+| [src/special/reductions_high_rank_weighted_6_10.f90](../src/special/reductions_high_rank_weighted_6_10.f90) | scifort_special_reductions_high_rank_weighted_6_10 | logsumexp | generic |  |
+| [src/special/reductions_high_rank_weighted_6_10.f90](../src/special/reductions_high_rank_weighted_6_10.f90) | scifort_special_reductions_high_rank_weighted_6_10 | logsumexp_keepdims | generic |  |
+| [src/special/reductions_high_rank_weighted_6_10.f90](../src/special/reductions_high_rank_weighted_6_10.f90) | scifort_special_reductions_high_rank_weighted_6_10 | logsumexp_signed | generic |  |
+| [src/special/reductions_high_rank_weighted_6_10.f90](../src/special/reductions_high_rank_weighted_6_10.f90) | scifort_special_reductions_high_rank_weighted_6_10 | logsumexp_signed_keepdims | generic |  |
+| [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | complex_log_from_phase | function |  |
+| [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | complex_nan | function |  |
+| [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | drop_dimension_shape | subroutine | xshape: :, outshape: size(xshape) - 1 |
+| [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | flatten_complex_weights | subroutine | b: .., flat: :, bshape: : |
+| [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | flatten_real_weights | subroutine | b: .., flat: :, bshape: : |
+| [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | weighted_complex_prepared | subroutine | x: :, xshape: :, dims: :, b: :, bshape: :, logabs: :, phase: :, outshape: size(xshape) |
+| [src/special/reductions_high_rank_weighted_support.f90](../src/special/reductions_high_rank_weighted_support.f90) | scifort_special_reductions_high_rank_weighted_support | weighted_real_prepared | subroutine | x: :, xshape: :, dims: :, b: :, bshape: :, logabs: :, sign_value: :, outshape: size(xshape) |
+| [src/special/reductions_low.f90](../src/special/reductions_low.f90) | scifort_special_reductions_low | log_softmax | generic |  |
+| [src/special/reductions_low.f90](../src/special/reductions_low.f90) | scifort_special_reductions_low | logsumexp | generic |  |
+| [src/special/reductions_low.f90](../src/special/reductions_low.f90) | scifort_special_reductions_low | logsumexp_keepdims | generic |  |
+| [src/special/reductions_low.f90](../src/special/reductions_low.f90) | scifort_special_reductions_low | logsumexp_signed | generic |  |
+| [src/special/reductions_low.f90](../src/special/reductions_low.f90) | scifort_special_reductions_low | logsumexp_signed_keepdims | generic |  |
+| [src/special/reductions_low.f90](../src/special/reductions_low.f90) | scifort_special_reductions_low | softmax | generic |  |
 | [src/special/statistical_legacy.f90](../src/special/statistical_legacy.f90) | scifort_special_statistical_legacy | kolmogi | function |  |
 | [src/special/statistical_legacy.f90](../src/special/statistical_legacy.f90) | scifort_special_statistical_legacy | kolmogorov | function |  |
 | [src/special/statistical_legacy.f90](../src/special/statistical_legacy.f90) | scifort_special_statistical_legacy | smirnov | function |  |
@@ -316,18 +346,22 @@ Incomplete: true
 | [src/special/wright_bessel.f90](../src/special/wright_bessel.f90) | scifort_wright_bessel | log_wright_bessel | function |  |
 | [src/special/wright_bessel.f90](../src/special/wright_bessel.f90) | scifort_wright_bessel | wright_bessel | function |  |
 
+## Audit-only syntax projections
+
+- `src/special/hankel.f90`: two_argument_atan
+- `src/special/reductions_high_rank_weighted_11_15.f90`: assumed_rank
+- `src/special/reductions_high_rank_weighted_6_10.f90`: assumed_rank
+- `src/special/reductions_high_rank_weighted_support.f90`: assumed_rank, select_rank_all_branches
+- `src/special/reductions_low.f90`: assumed_rank, select_rank_all_branches
+- `src/stats/foldcauchy.f90`: two_argument_atan
+- `src/stats/power_transform_engine.f90`: assumed_rank, quiet_error_stop, select_rank_all_branches
+- `src/stats/probability_plot.f90`: quiet_error_stop
+- `src/stats/qmc_sobol_data.f90`: integer_literal_values_omitted
+- `src/stats/sample_distance.f90`: quiet_error_stop
+- `src/stats/skewcauchy.f90`: two_argument_atan
+
 ## Inspection errors
 
-- `src/special/hankel.f90`: at line 415 >>>        theta = atan(aimag(z), real(z, dp)) Intrinsic 'ATAN' expects 1 arg(s) but found 2.
-- `src/special/reductions_high_rank_weighted_11_15.f90`: at line 169 >>>        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x 
-- `src/special/reductions_high_rank_weighted_6_10.f90`: at line 168 >>>        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x 
-- `src/special/reductions_high_rank_weighted_support.f90`: at line 376 >>>        real(dp), intent(in) :: b(..) !! scalar or array weights to flatten 
-- `src/special/reductions_low.f90`: at line 224 >>>        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x) 
-- `src/stats/foldcauchy.f90`: at line 97 >>>            y = (atan(1.0_dp, z - c) + atan(1.0_dp, z + c)) / scifort_pi Intrinsic 'ATAN' expects 1 arg(s) but found 2.
-- `src/stats/power_transform.f90`: first release requires a private-by-default module with explicit public exports
-- `src/stats/power_transform_engine.f90`: at line 218 >>>            error stop 'scifort: boxcox_fit data must be positive and finite', quiet=.true. 
-- `src/stats/probability_plot.f90`: at line 119 >>>            error stop 'scifort: ppcc_max requires a nonempty sample', quiet=.true. 
-- `src/stats/sample_distance.f90`: at line 59 >>>            error stop 'scifort: sample distance distributions must be nonempty', quiet=.true. 
-- `src/stats/skewcauchy.f90`: at line 88 >>>                y = h * atan(h, -z) / scifort_pi Intrinsic 'ATAN' expects 1 arg(s) but found 2.
+None.
 
 The JSON companion contains every inspected export, observed symbols and source hashes.

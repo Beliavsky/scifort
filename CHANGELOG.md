@@ -1,3 +1,21 @@
+## 2026-12-04 - QMC interfaces and audit syntax inspection
+
+- Add seven generated C/Python QMC utilities: scaling, discrepancy, discrepancy
+  updates, geometric discrepancy, van der Corput, random-CD and Lloyd.
+- Keep explicit caller-owned RNG state, return optimizer output copies, guard
+  sequence-index arithmetic and document reviewed assumed-shape arguments.
+- Resolve eleven audit source-inspection failures with audit-only syntax
+  projections and public-default inventory; retain unknown syntax as errors.
+- Preserve assumed-rank metadata and call expressions, label projections and
+  add progress/timing. Release audit ASTs and omit long literal integer table
+  values while preserving declarations and original source hashes.
+- Guard native van der Corput index ranges and group index arithmetic to avoid
+  intermediate integer overflow; test maximum valid indices with trapping.
+  Replace signed power-of-two multiplication in 64-bit Sobol directions with
+  defined bit shifts preserving the same bit patterns. Verify existing QMC
+  reference cases with integer trapping; mathematical algorithms and wrapper
+  generation grammar are unchanged.
+
 ## 2026-12-04 - Incremental C ABI generation and API inventory
 
 - Add content-addressed JSON caching for C/Python artifacts and dependency

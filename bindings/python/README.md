@@ -5345,3 +5345,13 @@ The raw generated group is `api.score_batch`.
 set PYTHONPATH=bindings\python
 python -m unittest discover -s bindings\python\tests -p test*score_batch.py -v
 ```
+
+
+## QMC array utilities
+
+`api.qmc` exposes scaling, four discrepancies, iterative centered-discrepancy
+updates, geometric discrepancies, van der Corput sampling, random-CD and Lloyd
+optimization. Points use mathematical shape `(n,d)`; optimizers return a
+separate `optimized` array and leave inputs unchanged. Random routines use
+`api.rng(...)` explicitly. See the [QMC contract](../../docs/qmc_c_api.md) for
+method IDs, shapes, state replay, empty requests, status codes and examples.

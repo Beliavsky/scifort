@@ -15,6 +15,42 @@ from fparser.two.utils import walk
 import discover
 import generate
 import generation_cache
+import audit_parser
+import time
+
+
+def public_exports(module):
+    """Inventory AST declarations without imposing the generator's private-default policy."""
+    spec = next((n for n in module.content if isinstance(n, F.Specification_Part)), None)
+    body = next((n for n in module.content if isinstance(n, F.Module_Subprogram_Part)), None)
+    procs = {str(n.content[0].items[1]).lower(): n for n in (body.content if body else ())
+             if isinstance(n, (F.Function_Subprogram, F.Subroutine_Subprogram))}
+    declared = set(procs) | set(discover.declarations(module)) | set(discover.imports(module))
+    default, access = 'public', {}
+    for node in (spec.content if spec else ()):
+        if isinstance(node, F.Access_Stmt):
+            mode, names = node.items
+            if names is None:
+                default = str(mode).lower()
+            else:
+                access.update((str(n).lower(), str(mode).lower()) for n in names.items)
+        elif isinstance(node, F.Type_Declaration_Stmt) and node.items[1]:
+            attrs = {str(a).lower() for a in node.items[1].items}
+            for mode in ('private', 'public'):
+                if mode in attrs:
+                    access.update((str(e.items[0]).lower(), mode) for e in node.items[2].items)
+        elif isinstance(node, F.Derived_Type_Def):
+            attrs, name, _ = node.content[0].items
+            name = str(name).lower()
+            declared.add(name)
+            for mode in ('private', 'public'):
+                if attrs and mode in {str(a).lower() for a in attrs.items}:
+                    access[name] = mode
+        elif isinstance(node, F.Interface_Block) and isinstance(node.content[0].items[0], F.Name):
+            declared.add(str(node.content[0].items[0]).lower())
+    names = {n for n in declared if access.get(n, default) == 'public'}
+    names.update(n for n, mode in access.items() if mode == 'public')
+    return {n: procs.get(n) for n in sorted(names)}
 
 
 def source_summary(path, root):
@@ -24,15 +60,24 @@ def source_summary(path, root):
     def inspect():
         if not generation_cache.cacheable_source(text):
             return dict(modules=[], error='INCLUDE/preprocessing inputs need explicit audit tracking')
+        scan_text, omitted = audit_parser.literal_tables(text)
+        projections = ['integer_literal_values_omitted'] if omitted else []
         try:
-            tree = generation_cache.parse_source(path)
-        except (generate.FortranSyntaxError, OSError) as error:
+            tree = (audit_parser.parse_standard(scan_text) if omitted else
+                    generation_cache.parse_source(path, retain=False))
+        except generate.FortranSyntaxError:
+            try:
+                tree, compatibility = audit_parser.parse(scan_text)
+                projections += compatibility
+            except (generate.FortranSyntaxError, ValueError) as error:
+                return dict(modules=[], error=str(error).replace(str(root), '.'))
+        except OSError as error:
             return dict(modules=[], error=str(error).replace(str(root), '.'))
         modules = []
         for module in walk(tree, F.Module):
             name = str(module.content[0].items[1]).lower()
             try:
-                api = generate.public_api(path, name, tree=tree)
+                api = public_exports(module)
             except ValueError as error:
                 modules.append(dict(module=name, error=str(error)))
                 continue
@@ -57,6 +102,8 @@ def source_summary(path, root):
                 for cls in (F.Part_Ref, F.Function_Reference, F.Structure_Constructor, F.Call_Stmt):
                     for call in walk(node, cls):
                         local = str(call.items[0]).lower()
+                        if local == audit_parser.ATAN_MARKER:
+                            local = 'atan'
                         if local in declared:
                             continue
                         if local in imported:
@@ -72,22 +119,27 @@ def source_summary(path, root):
             for proc, node in api.items():
                 if isinstance(node, (F.Function_Subprogram, F.Subroutine_Subprogram)):
                     public.append(dict(procedure=proc, kind='function' if isinstance(node, F.Function_Subprogram)
-                                       else 'subroutine', arguments=discover.arguments(node)))
+                                       else 'subroutine', arguments=audit_parser.arguments(node, discover.arguments)))
                 elif proc in generics:
                     public.append(dict(procedure=proc, kind='generic', arguments=[], members=generics[proc]))
                 else:
                     public.append(dict(procedure=proc, kind='unresolved_export', arguments=[]))
             modules.append(dict(module=name, procedures=public, calls=graph, bindings=bindings))
-        return dict(modules=modules)
+        return dict(modules=modules, syntax_projections=projections)
     eligible = generation_cache.cacheable_source(text)
     result = generation_cache.memo('audit-source', dict(path=str(path), root=str(root), text=text), inspect) if eligible else inspect()
     return dict(source=discover.relative(path, root), sha256=hashlib.sha256(text.encode()).hexdigest(), **result)
 
 
-def report(sources, abi_sources, root, policies=None):
+def report(sources, abi_sources, root, policies=None, *, progress=False):
     root = root.resolve()
     native = set(discover.files(sources))
-    summaries = [source_summary(path, root) for path in sorted(native | set(discover.files(abi_sources)))]
+    paths = sorted(native | set(discover.files(abi_sources)))
+    summaries = []
+    for index, path in enumerate(paths, 1):
+        if progress:
+            print(f'Inspecting {index}/{len(paths)}: {discover.relative(path, root)}', file=sys.stderr, flush=True)
+        summaries.append(source_summary(path, root))
     graph, seeds, records, errors, providers = {}, [], [], [], {}
     for summary in summaries:
         if 'error' in summary:
@@ -131,12 +183,17 @@ def report(sources, abi_sources, root, policies=None):
     counts.update(source_errors=len(errors), public_exports=len(records))
     return dict(schema_version=1, scope='Explicit module-level public exports in the requested native sources only.',
                 incomplete=bool(errors), counts=counts, procedures=records, errors=errors,
-                source_sha256={s['source']: s['sha256'] for s in summaries}, limitations=[
+                source_sha256={s['source']: s['sha256'] for s in summaries},
+                syntax_projections={s['source']: s['syntax_projections'] for s in summaries
+                                    if s.get('syntax_projections')}, limitations=[
                     'C reachability is an observed call path, not a reviewed native-to-C argument contract.',
                     'Same-module calls and explicit ONLY imports/renames are followed conservatively; generic overloads are not selected.',
                     'Wildcard imports, external procedures, procedure pointers and type-bound calls are not resolved.',
                     'Unresolved exports (including public types/constants/reexports) and unparsed files are not declared missing APIs.',
-                    'Array declarations are reported; mathematical shape constraints require a separate manual review.'])
+                    'Array declarations are reported; mathematical shape constraints require a separate manual review.',
+                    'Audit-only projections may omit long literal integer table values; declarations and original source hashes are retained.',
+                    'Audit-only syntax projections preserve assumed-rank metadata and visit all SELECT RANK branches; they never feed wrapper generation.',
+                    'Default-public modules expose known local/ONLY declarations; wildcard reexports remain unresolved.'])
 
 
 def markdown(value, root, directory):
@@ -152,9 +209,11 @@ def markdown(value, root, directory):
         if row['classification'] != 'candidate':
             continue
         target = Path(os.path.relpath(root/row['source'], directory)).as_posix()
-        arrays = ', '.join(a['name']+': '+str(a['shape']) for a in row['arguments'] if a['rank'])
+        arrays = ', '.join(a['name']+': '+str(a['shape']) for a in row['arguments'] if a['rank'] or a.get('assumed_rank'))
         lines.append('| ['+cell(row['source'])+']('+target+') | '+ ' | '.join(cell(v) for v in
             (row['module'], row['procedure'], row['kind'], arrays))+' |')
+    lines += ['', '## Audit-only syntax projections', '']
+    lines += ['- `'+path+'`: '+', '.join(features) for path, features in value.get('syntax_projections', {}).items()] or ['None.']
     lines += ['', '## Inspection errors', '']
     lines += ['- `'+e['source']+'`: '+cell(e['reason']) for e in value['errors']] or ['None.']
     lines += ['', 'The JSON companion contains every inspected export, observed symbols and source hashes.', '']
@@ -172,12 +231,15 @@ def main():
     parser.add_argument('--cache-dir', type=Path)
     parser.add_argument('--no-cache', action='store_true')
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--progress', action='store_true', help='print each inspected source')
+    parser.add_argument('--timing', action='store_true', help='print elapsed seconds and cache statistics')
     args = parser.parse_args()
     try:
         root = args.root.resolve()
-        with generation_cache.GenerationCache(None if args.no_cache else args.cache_dir or root/'build/cabi-generator-cache', readonly=args.check):
+        started = time.perf_counter()
+        with generation_cache.GenerationCache(None if args.no_cache else args.cache_dir or root/'build/cabi-generator-cache', readonly=args.check) as cache:
             policies = discover.configured(root, args.manifest_batch, args.python_policy)
-            value = report(args.sources, args.abi_source, root, policies)
+            value = report(args.sources, args.abi_source, root, policies, progress=args.progress)
             outputs = {args.output.resolve(): json.dumps(value, indent=2, sort_keys=True)+'\n',
                        args.output.with_suffix('.md').resolve(): markdown(value, root, args.output.resolve().parent)}
             if args.output.suffix.lower() != '.json' or len(outputs) != 2:
@@ -201,6 +263,9 @@ def main():
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_text(text, encoding='utf-8', newline='\n')
         print(json.dumps(value['counts'], sort_keys=True))
+        if args.timing:
+            print(f'Elapsed: {time.perf_counter()-started:.3f}s; cache: '+
+                  ', '.join(f'{k}={v}' for k, v in cache.stats.items()))
         return 1 if value['incomplete'] else 0
     except (ValueError, OSError, generate.FortranSyntaxError) as error:
         print(f'cabi_generator audit: {error}', file=sys.stderr)

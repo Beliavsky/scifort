@@ -1624,3 +1624,31 @@ are not treated as evidence of a missing API. The
 [current SciFort report](../../docs/cabi_uncovered_apis.md) scopes native
 inspection to probability/statistics and special-function sources. It does not
 claim numerical parity or require every public helper to become a stable C ABI.
+
+
+## Audit compatibility and progress
+
+The audit accepts private- and public-default modules without weakening the
+wrapper generator's explicit-public/private-default requirement. Known local
+and ONLY-import declarations can be inventoried; wildcard reexports remain
+unresolved. Add `--progress --timing` to the audit command for per-source progress,
+elapsed seconds and cache statistics.
+
+An audit-only parser projection handles two-argument ATAN, QUIET on ERROR STOP,
+assumed-rank declarations and SELECT RANK with a simple named selector. The
+report lists every projected source and feature. Assumed rank is recorded as
+`rank: null`, `shape: ".."`, `assumed_rank: true`; all rank branches are visited
+conservatively. Argument expressions and imported call names are preserved.
+Unsupported aliases/syntax remain explicit inspection errors. These ASTs never
+feed wrapper generation or numerical execution.
+
+Long literal integer PARAMETER table values can be omitted from audit ASTs;
+the declarations, original source hashes and a visible projection label remain.
+Nonliteral expressions and calls are retained. Audit-only parses are released
+after each source summary instead of accumulating the entire repository's ASTs.
+
+[QMC utilities](../../docs/qmc_c_api.md) add seven reviewed array adapters using
+existing explicit-shape, logical-flag and RNG-codec capabilities. Native
+optimizers keep their in-place API; C/Python adapters return a separate optimized
+copy. [The bridge shape review](../../docs/qmc_bridge_shapes.md) records the
+assumed-shape contracts.

@@ -1,8 +1,8 @@
 # Incremental C ABI generation
 
 The unified pipeline reuses unchanged C artifacts, the combined Python bundle
-and dependency summaries. Numerical source and generated interface contracts
-are unchanged. The cache is local build data under the ignored `build/` tree.
+and dependency summaries. Caching preserves the artifact contents defined
+by the reviewed inputs. The cache is local build data under the ignored `build/` tree.
 
 ## Commands in CMD
 
@@ -85,47 +85,23 @@ non-writing checks and conservative audit classifications.
 python -m unittest discover -s tools/cabi_generator/tests -v
 ```
 
-The repository comparison computes all 980 expected artifacts in cold, warm and
-cache-disabled modes, compares their content, and verifies the checked-in
-artifacts. This bounds the change to generator execution and diagnostics.
+The pipeline compares expected artifact contents with the checked-in files.
+Cold/warm/cache-disabled reproducibility tests also exercise the cache. This bounds the change to generator execution and diagnostics.
 Ordinary FPM builds use the checked-in Fortran and do not invoke the generator;
-the unchanged numerical suite was not rerun for this tooling-only batch.
+the [QMC contract](qmc_c_api.md) records the focused native/C/Python checks
+for the new interfaces and integer-arithmetic fixes.
 
-### Recorded checks (Windows, 2026-12-04)
+### Current follow-up
 
-Python 3.13.3 with fparser 0.2.5 ran the complete generator suite: 149 tests
-passed. Its compiled fixtures used Equation GNU Fortran 17.0.0 20260510
-(experimental), including runtime-checked and optimized clients. After the
-INCLUDE-reader and identifier fixes, the affected cache, pipeline and audit suites
-passed another 29 focused tests (14 + 8 + 7). The exact focused commands were:
+[QMC utility interfaces](qmc_c_api.md) extend the reviewed pipeline to 984
+artifacts. The audit now handles the eleven earlier inspection failures with
+visible, audit-only syntax projections, and inventories known declarations in
+public-default modules. Unsupported syntax still produces an incomplete report.
+See the [generator guide](../tools/cabi_generator/README.md#audit-compatibility-and-progress)
+for the projection limits, progress/timing flags and assumed-rank metadata.
 
-```bat
-python -m unittest discover -s tools/cabi_generator/tests -p test_generation_cache.py -v
-python -m unittest discover -s tools/cabi_generator/tests -p test_pipeline.py -v
-python -m unittest discover -s tools/cabi_generator/tests -p test_api_audit.py -v
-```
-
-The saved audit contains 1,733 inspected public exports: 186 configured,
-1,118 with observed C reachability, 290 candidates and 139 unresolved exports.
-Eleven source inspections are incomplete, chiefly because the pinned parser
-cannot handle their syntax. See the report's explicit error list. These counts
-are an inventory for review, not a measure of interface completeness.
-
-The repository cold and warm comparisons both matched all 980 checked-in artifacts.
-The warm run had 2,502 disk hits, zero misses and zero parses. Illustrative
-elapsed times were 484.8 s cold and 91.2 s warm (about 5.3 times faster); the
-independent audit was running concurrently, so these are not controlled speed
-benchmarks. Timings include artifact computation/cache commit and exclude the
-subsequent checked-in-file comparison. An earlier cold/warm/cache-disabled
-comparison also matched all 980 artifacts; the final INCLUDE-reader change was
-then covered by the 29 focused tests and the cold/warm comparison.
-
-A subsequent full audit comparison exposed a false INCLUDE classification of
-QMC's `include_upper` assignment. The final fix parses `INCLUDE` statements
-rather than matching an identifier prefix. The 29 focused tests passed again;
-the affected QMC declarations were reparsed and matched the saved report, and
-all 547 audited sources were checked for false INCLUDE exclusions. Their source
-hashes are unchanged. The full cold audit comparison was not repeated after
-this isolated correction; the saved report retains its 11 documented parser
-inspection errors. No C manifest targets `src/stats/qmc.f90`, so this eligibility
-correction does not change any reviewed generated artifact.
+Long literal integer table values may be omitted from audit ASTs, while their
+declarations and original source hashes remain. Audit parses are released after
+each source summary. These optimizations never feed wrapper generation.
+The report remains a conservative declaration/call-path inventory, not a count
+of proven missing interfaces or mathematical shape contracts.

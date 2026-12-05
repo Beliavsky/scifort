@@ -83,7 +83,7 @@ contains''', 1)
         self.assertEqual(rows['marker']['classification'], 'unresolved_export')
 
     def test_unparsed_file_marks_report_incomplete_and_has_no_guessed_exports(self):
-        self.source.write_text('module unsupported\nimplicit none\ncontains\nsubroutine f(x)\nreal :: x(..)\nend subroutine\nend module\n')
+        self.source.write_text('module unsupported\nimplicit none\ncontains\nsubroutine f(x)\nreal :: x(,,)\nend subroutine\nend module\n')
         report = self.collect()
         self.assertTrue(report['incomplete'])
         self.assertEqual(len(report['errors']), 1)
@@ -104,8 +104,9 @@ contains''', 1)
 
     def test_persistent_summary_is_identical_and_source_changes_invalidate(self):
         directory = self.root/'cache'
-        with generation_cache.GenerationCache(directory):
+        with generation_cache.GenerationCache(directory) as cache:
             first = self.collect()
+            self.assertEqual(cache.trees, {})
         with generation_cache.GenerationCache(directory), patch.object(generation_cache, 'parse_source', side_effect=AssertionError('reparsed')):
             self.assertEqual(first,self.collect())
         self.source.write_text(self.source.read_text().replace('total','summation'))
@@ -118,9 +119,11 @@ contains''', 1)
         out = self.root/'docs/report.json'
         cache = self.root/'cache'
         command=[sys.executable,str(Path(audit.__file__)),str(self.source),'--abi-source',str(self.bridge),
-                 '--root',str(self.root),'--output',str(out),'--cache-dir',str(cache)]
+                 '--root',str(self.root),'--output',str(out),'--cache-dir',str(cache),'--progress','--timing']
         result=subprocess.run(command,capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn('Inspecting 1/',result.stderr)
+        self.assertIn('Elapsed:',result.stdout)
         snapshot=lambda:{str(p.relative_to(self.root)):(p.read_bytes(),p.stat().st_mtime_ns)
                          for p in self.root.rglob('*') if p.is_file()}
         before=snapshot()

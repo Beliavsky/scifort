@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2063,
+    "array_adapters": 2070,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3313,
-    "python": 3235,
+    "exports": 3320,
+    "python": 3242,
     "scalar": 1172
   },
   "procedures": [
@@ -20247,6 +20247,48 @@
       "module": "scifort_probability_plot_bridge",
       "procedure": "plot_yeojohnson_normplot",
       "python": "plots.yeojohnson_normplot"
+    },
+    {
+      "array_adapter": "scifort_qmc_discrepancy_f64",
+      "module": "scifort_qmc_bridge",
+      "procedure": "qmc_discrepancy",
+      "python": "qmc.discrepancy"
+    },
+    {
+      "array_adapter": "scifort_qmc_geometric_discrepancy_f64",
+      "module": "scifort_qmc_bridge",
+      "procedure": "qmc_geometric_discrepancy",
+      "python": "qmc.geometric_discrepancy"
+    },
+    {
+      "array_adapter": "scifort_qmc_lloyd_f64",
+      "module": "scifort_qmc_bridge",
+      "procedure": "qmc_lloyd",
+      "python": "qmc.lloyd"
+    },
+    {
+      "array_adapter": "scifort_qmc_random_cd_f64",
+      "module": "scifort_qmc_bridge",
+      "procedure": "qmc_random_cd",
+      "python": "qmc.random_cd"
+    },
+    {
+      "array_adapter": "scifort_qmc_scale_f64",
+      "module": "scifort_qmc_bridge",
+      "procedure": "qmc_scale",
+      "python": "qmc.scale"
+    },
+    {
+      "array_adapter": "scifort_qmc_update_discrepancy_f64",
+      "module": "scifort_qmc_bridge",
+      "procedure": "qmc_update_discrepancy",
+      "python": "qmc.update_discrepancy"
+    },
+    {
+      "array_adapter": "scifort_qmc_van_der_corput_f64",
+      "module": "scifort_qmc_bridge",
+      "procedure": "qmc_van_der_corput",
+      "python": "qmc.van_der_corput"
     },
     {
       "bulk": "scifort_randint_cdf_vec_f64",

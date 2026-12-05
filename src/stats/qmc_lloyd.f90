@@ -23,7 +23,8 @@ module scifort_qmc_lloyd
 contains
 
     subroutine qmc_lloyd(sample, status, tol, maxiter, n_iterations)
-        real(dp), intent(inout) :: sample(:, :) !! unit-cube sample optimized in place, d >= 2
+        !! n = size(sample,1), d = size(sample,2) >= 2; n >= d+1.
+        real(dp), intent(inout) :: sample(:, :) !! shape (n,d); unit-cube sample optimized in place
         integer, intent(out) :: status !! QMC-compatible status code
         real(dp), intent(in), optional :: tol !! L1-spacing change tolerance, default 1e-5
         integer, intent(in), optional :: maxiter !! maximum Lloyd iterations, default 10

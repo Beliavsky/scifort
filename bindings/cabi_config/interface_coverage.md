@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3313 |
+| exports | 3320 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2063 |
+| array_adapters | 2070 |
 | elementwise | 1172 |
-| python | 3235 |
+| python | 3242 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2751,6 +2751,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_probability_plot_bridge | plot_ppcc_plot |  |  | scifort_ppcc_plot_f64 |  | plots.ppcc_plot |
 | scifort_probability_plot_bridge | plot_probplot |  |  | scifort_probplot_f64 |  | plots.probplot |
 | scifort_probability_plot_bridge | plot_yeojohnson_normplot |  |  | scifort_yeojohnson_normplot_f64 |  | plots.yeojohnson_normplot |
+| scifort_qmc_bridge | qmc_discrepancy |  |  | scifort_qmc_discrepancy_f64 |  | qmc.discrepancy |
+| scifort_qmc_bridge | qmc_geometric_discrepancy |  |  | scifort_qmc_geometric_discrepancy_f64 |  | qmc.geometric_discrepancy |
+| scifort_qmc_bridge | qmc_lloyd |  |  | scifort_qmc_lloyd_f64 |  | qmc.lloyd |
+| scifort_qmc_bridge | qmc_random_cd |  |  | scifort_qmc_random_cd_f64 |  | qmc.random_cd |
+| scifort_qmc_bridge | qmc_scale |  |  | scifort_qmc_scale_f64 |  | qmc.scale |
+| scifort_qmc_bridge | qmc_update_discrepancy |  |  | scifort_qmc_update_discrepancy_f64 |  | qmc.update_discrepancy |
+| scifort_qmc_bridge | qmc_van_der_corput |  |  | scifort_qmc_van_der_corput_f64 |  | qmc.van_der_corput |
 | scifort_randint_probability_bridge | randint_cdf | scifort_randint_cdf_f64 | scifort_randint_cdf_vec_f64 |  | scifort_randint_cdf_elementwise_f64 | randint.cdf |
 | scifort_randint_probability_bridge | randint_isf | scifort_randint_isf_f64 | scifort_randint_isf_vec_f64 |  | scifort_randint_isf_elementwise_f64 | randint.isf |
 | scifort_randint_probability_bridge | randint_logcdf | scifort_randint_logcdf_f64 | scifort_randint_logcdf_vec_f64 |  | scifort_randint_logcdf_elementwise_f64 | randint.logcdf |

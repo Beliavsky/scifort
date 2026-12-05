@@ -117431,6 +117431,197 @@ class Power_transform(ReductionGroup):
         """Reduce one NumPy axis or all elements; return shaped ArrayResult outputs."""
         return self._invoke_reduction('yeojohnson_llf_nd', data, {'lmbda': lmbda, 'nan_policy': nan_policy}, axis, keepdims, out)
 
+class Qmc(ArrayGroup):
+    _specs = {'discrepancy': {'arguments': ['sample', 'method', 'iterative', 'value', 'status'],
+                     'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                                     'n': {'argument': 'sample', 'axis': 1}},
+                     'dimensions': ['n', 'd'],
+                     'inputs': ['sample', 'method', 'iterative'],
+                     'logical_inputs': {'iterative': {'false': 0, 'true': 1}},
+                     'metadata': {'iterative': {'category': 'logical',
+                                                'intent': 'in',
+                                                'optional': False,
+                                                'rank': 0},
+                                  'method': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'sample': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                     'minimums': {'d': 0, 'n': 0},
+                     'outputs': ['value'],
+                     'shapes': {'sample': ['n', 'd']},
+                     'status': 'status',
+                     'symbol': 'scifort_qmc_discrepancy_f64'},
+     'geometric_discrepancy': {'arguments': ['sample', 'method', 'metric', 'value', 'status'],
+                               'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                                               'n': {'argument': 'sample', 'axis': 1}},
+                               'dimensions': ['n', 'd'],
+                               'inputs': ['sample', 'method', 'metric'],
+                               'logical_inputs': {},
+                               'metadata': {'method': {'category': 'integer',
+                                                       'intent': 'in',
+                                                       'rank': 0},
+                                            'metric': {'category': 'integer',
+                                                       'intent': 'in',
+                                                       'rank': 0},
+                                            'sample': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 2},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 0}},
+                               'minimums': {'d': 0, 'n': 0},
+                               'outputs': ['value'],
+                               'shapes': {'sample': ['n', 'd']},
+                               'status': 'status',
+                               'symbol': 'scifort_qmc_geometric_discrepancy_f64'},
+     'lloyd': {'arguments': ['sample', 'optimized', 'tol', 'maxiter', 'n_iterations', 'status'],
+               'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                               'n': {'argument': 'sample', 'axis': 1}},
+               'dimensions': ['n', 'd'],
+               'inputs': ['sample', 'tol', 'maxiter'],
+               'logical_inputs': {},
+               'metadata': {'maxiter': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'n_iterations': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                            'optimized': {'category': 'real', 'intent': 'out', 'rank': 2},
+                            'sample': {'category': 'real', 'intent': 'in', 'rank': 2},
+                            'tol': {'category': 'real', 'intent': 'in', 'rank': 0}},
+               'minimums': {'d': 0, 'n': 0},
+               'outputs': ['optimized', 'n_iterations'],
+               'shapes': {'optimized': ['n', 'd'], 'sample': ['n', 'd']},
+               'status': 'status',
+               'symbol': 'scifort_qmc_lloyd_f64'},
+     'random_cd': {'arguments': ['sample',
+                                 'optimized',
+                                 'state',
+                                 'n_iters',
+                                 'n_nochange',
+                                 'n_accepted',
+                                 'n_performed',
+                                 'status'],
+                   'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                                   'n': {'argument': 'sample', 'axis': 1}},
+                   'dimensions': ['n', 'd'],
+                   'inputs': ['state', 'sample', 'n_iters', 'n_nochange'],
+                   'logical_inputs': {},
+                   'metadata': {'n_accepted': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                'n_iters': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'n_nochange': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'n_performed': {'category': 'integer', 'intent': 'out', 'rank': 0},
+                                'optimized': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                'sample': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                'state': {'category': 'state', 'intent': 'inout', 'rank': 0}},
+                   'minimums': {'d': 0, 'n': 0},
+                   'outputs': ['optimized', 'n_accepted', 'n_performed'],
+                   'shapes': {'optimized': ['n', 'd'], 'sample': ['n', 'd']},
+                   'state_codecs': {'state': {'invalid_status': 4,
+                                              'length': 6,
+                                              'load': 'rng_load_c_state',
+                                              'module': 'scifort_rng_c_bridge',
+                                              'store': 'rng_store_c_state',
+                                              'type': 'rng_state',
+                                              'type_module': 'scifort_random'}},
+                   'status': 'status',
+                   'symbol': 'scifort_qmc_random_cd_f64'},
+     'scale': {'arguments': ['sample', 'lower', 'upper', 'reverse', 'scaled', 'status'],
+               'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                               'n': {'argument': 'sample', 'axis': 1}},
+               'dimensions': ['n', 'd'],
+               'inputs': ['sample', 'lower', 'upper', 'reverse'],
+               'logical_inputs': {'reverse': {'false': 0, 'true': 1}},
+               'metadata': {'lower': {'category': 'real', 'intent': 'in', 'rank': 1},
+                            'reverse': {'category': 'logical',
+                                        'intent': 'in',
+                                        'optional': False,
+                                        'rank': 0},
+                            'sample': {'category': 'real', 'intent': 'in', 'rank': 2},
+                            'scaled': {'category': 'real', 'intent': 'out', 'rank': 2},
+                            'upper': {'category': 'real', 'intent': 'in', 'rank': 1}},
+               'minimums': {'d': 0, 'n': 0},
+               'outputs': ['scaled'],
+               'shapes': {'lower': ['d'],
+                          'sample': ['n', 'd'],
+                          'scaled': ['n', 'd'],
+                          'upper': ['d']},
+               'status': 'status',
+               'symbol': 'scifort_qmc_scale_f64'},
+     'update_discrepancy': {'arguments': ['x_new', 'sample', 'initial_disc', 'value', 'status'],
+                            'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                                            'n': {'argument': 'sample', 'axis': 1}},
+                            'dimensions': ['n', 'd'],
+                            'inputs': ['x_new', 'sample', 'initial_disc'],
+                            'logical_inputs': {},
+                            'metadata': {'initial_disc': {'category': 'real',
+                                                          'intent': 'in',
+                                                          'rank': 0},
+                                         'sample': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                         'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                         'x_new': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'d': 0, 'n': 0},
+                            'outputs': ['value'],
+                            'shapes': {'sample': ['n', 'd'], 'x_new': ['d']},
+                            'status': 'status',
+                            'symbol': 'scifort_qmc_update_discrepancy_f64'},
+     'van_der_corput': {'arguments': ['base',
+                                      'start_index',
+                                      'scramble',
+                                      'state',
+                                      'sequence',
+                                      'status'],
+                        'definitions': {'n': {'argument': 'sequence', 'axis': None}},
+                        'dimensions': ['n'],
+                        'inputs': ['state', 'base', 'start_index', 'scramble'],
+                        'logical_inputs': {'scramble': {'false': 0, 'true': 1}},
+                        'metadata': {'base': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'scramble': {'category': 'logical',
+                                                  'intent': 'in',
+                                                  'optional': False,
+                                                  'rank': 0},
+                                     'sequence': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                     'start_index': {'category': 'integer',
+                                                     'intent': 'in',
+                                                     'rank': 0},
+                                     'state': {'category': 'state', 'intent': 'inout', 'rank': 0}},
+                        'minimums': {'n': 0},
+                        'output_dimensions': {'n': 1},
+                        'outputs': ['sequence'],
+                        'shapes': {'sequence': ['n']},
+                        'state_codecs': {'state': {'invalid_status': 4,
+                                                   'length': 6,
+                                                   'load': 'rng_load_c_state',
+                                                   'module': 'scifort_rng_c_bridge',
+                                                   'store': 'rng_store_c_state',
+                                                   'type': 'rng_state',
+                                                   'type_module': 'scifort_random'}},
+                        'status': 'status',
+                        'symbol': 'scifort_qmc_van_der_corput_f64'}}
+
+    def discrepancy(self, sample, method=1, iterative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('discrepancy', {'sample': sample, 'method': method, 'iterative': iterative}, out)
+
+    def geometric_discrepancy(self, sample, method=1, metric=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('geometric_discrepancy', {'sample': sample, 'method': method, 'metric': metric}, out)
+
+    def lloyd(self, sample, tol=1e-05, maxiter=10, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lloyd', {'sample': sample, 'tol': tol, 'maxiter': maxiter}, out)
+
+    def random_cd(self, state, sample, n_iters=10000, n_nochange=100, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('random_cd', {'state': state, 'sample': sample, 'n_iters': n_iters, 'n_nochange': n_nochange}, out)
+
+    def scale(self, sample, lower, upper, reverse=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('scale', {'sample': sample, 'lower': lower, 'upper': upper, 'reverse': reverse}, out)
+
+    def update_discrepancy(self, x_new, sample, initial_disc, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('update_discrepancy', {'x_new': x_new, 'sample': sample, 'initial_disc': initial_disc}, out)
+
+    def van_der_corput(self, state, base=2, start_index=0, scramble=False, *, n=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('van_der_corput', {'state': state, 'base': base, 'start_index': start_index, 'scramble': scramble, 'n': n}, out)
+
 class Random_correlation(ArrayGroup):
     _specs = {'rvs': {'arguments': ['state', 'eigs', 'sample', 'status', 'tol', 'diag_tol'],
              'definitions': {'n': {'argument': 'eigs', 'axis': None}},
@@ -127167,6 +127358,7 @@ class API(Library):
         self.plots = Plots(self._library)
         self.poisson_binom = Poisson_binom(self._library)
         self.power_transform = Power_transform(self._library)
+        self.qmc = Qmc(self._library)
         self.random_correlation = Random_correlation(self._library)
         self.random_table = Random_table(self._library)
         self.sampling_bridge = Sampling_bridge(self._library)

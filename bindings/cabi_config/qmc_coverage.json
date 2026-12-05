@@ -1,0 +1,418 @@
+{
+  "generated_symbol_count": 7,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "sample",
+        "method",
+        "iterative",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "iterative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "qmc_discrepancy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_discrepancy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "sample",
+        "method",
+        "metric",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "qmc_geometric_discrepancy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_geometric_discrepancy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "sample",
+        "optimized",
+        "tol",
+        "maxiter",
+        "n_iterations",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "qmc_lloyd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "optimized": [
+          "n",
+          "d"
+        ],
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_lloyd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "sample",
+        "optimized",
+        "state",
+        "n_iters",
+        "n_nochange",
+        "n_accepted",
+        "n_performed",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "qmc_random_cd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "optimized": [
+          "n",
+          "d"
+        ],
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_random_cd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "sample",
+        "lower",
+        "upper",
+        "reverse",
+        "scaled",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "reverse": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "qmc_scale",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lower": [
+          "d"
+        ],
+        "sample": [
+          "n",
+          "d"
+        ],
+        "scaled": [
+          "n",
+          "d"
+        ],
+        "upper": [
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_scale_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x_new",
+        "sample",
+        "initial_disc",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 0,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "qmc_update_discrepancy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ],
+        "x_new": [
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_update_discrepancy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "base",
+        "start_index",
+        "scramble",
+        "state",
+        "sequence",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "qmc_van_der_corput",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "sequence",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sequence": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_van_der_corput_f64"
+      ]
+    }
+  ],
+  "public_api_count": 7,
+  "source": "src/c_api/qmc_bridge.f90",
+  "source_sha256": "f00774c57e77ea09a70683651982b792b4bb6641806fda29abb6ef7a8d9d84a4"
+}

@@ -20838,6 +20838,43 @@
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "qmc": {
+      "manifests": [
+        "bindings/cabi_config/qmc.json"
+      ],
+      "prefix": "qmc_",
+      "defaults": {
+        "qmc_scale": {
+          "reverse": false
+        },
+        "qmc_discrepancy": {
+          "method": 1,
+          "iterative": false
+        },
+        "qmc_geometric_discrepancy": {
+          "method": 1,
+          "metric": 1
+        },
+        "qmc_van_der_corput": {
+          "base": 2,
+          "start_index": 0,
+          "scramble": false
+        },
+        "qmc_random_cd": {
+          "n_iters": 10000,
+          "n_nochange": 100
+        },
+        "qmc_lloyd": {
+          "tol": 1e-05,
+          "maxiter": 10
+        }
+      },
+      "output_dimensions": {
+        "qmc_van_der_corput": {
+          "n": 1
+        }
+      }
     }
   },
   "reduction_facades": {

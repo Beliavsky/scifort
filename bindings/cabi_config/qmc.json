@@ -1,0 +1,265 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/qmc_bridge.f90",
+  "module": "scifort_qmc_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qmc",
+  "header_guard": "SCIFORT_GENERATED_QMC_H",
+  "functions": {},
+  "subroutines": {
+    "qmc_scale": {
+      "symbol": "scifort_qmc_scale_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ],
+        "lower": [
+          "d"
+        ],
+        "upper": [
+          "d"
+        ],
+        "scaled": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "QMC scale using native algorithms; see QMC contract.",
+      "logical_inputs": {
+        "reverse": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "qmc_discrepancy": {
+      "symbol": "scifort_qmc_discrepancy_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "QMC discrepancy using native algorithms; see QMC contract.",
+      "logical_inputs": {
+        "iterative": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "qmc_update_discrepancy": {
+      "symbol": "scifort_qmc_update_discrepancy_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x_new": [
+          "d"
+        ],
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "QMC update discrepancy using native algorithms; see QMC contract."
+    },
+    "qmc_geometric_discrepancy": {
+      "symbol": "scifort_qmc_geometric_discrepancy_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "QMC geometric discrepancy using native algorithms; see QMC contract."
+    },
+    "qmc_van_der_corput": {
+      "symbol": "scifort_qmc_van_der_corput_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sequence": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "QMC van der corput using native algorithms; see QMC contract.",
+      "logical_inputs": {
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "qmc_random_cd": {
+      "symbol": "scifort_qmc_random_cd_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ],
+        "optimized": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "QMC random cd using native algorithms; see QMC contract.",
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "qmc_lloyd": {
+      "symbol": "scifort_qmc_lloyd_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ],
+        "optimized": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "QMC lloyd using native algorithms; see QMC contract."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "n": "number of points, >= 0",
+    "d": "number of coordinates, >= 0",
+    "sample": "points in row/coordinate order; see method contract",
+    "lower": "finite lower coordinate bounds",
+    "upper": "finite upper bounds greater than lower",
+    "reverse": "0 unit cube to bounds; 1 bounds to unit cube",
+    "scaled": "transformed points",
+    "method": "stable method ID; see QMC contract",
+    "iterative": "0 ordinary; 1 n+1 denominators",
+    "value": "native discrepancy; NaN on bridge error",
+    "status": "0 success; 1 extent/flag; 2 parameters; 3 bounds; 4 state",
+    "x_new": "candidate unit-cube point",
+    "initial_disc": "centered discrepancy computed with iterative=true",
+    "metric": "1 euclidean; 2 cityblock",
+    "base": "integer radix, >= 2",
+    "start_index": "zero-based first sequence index, >= 0",
+    "scramble": "0 plain radical inverse; 1 native digit scrambling",
+    "state": "caller-owned int64 RNG recurrence components",
+    "sequence": "radical-inverse values in [0,1)",
+    "n_iters": "maximum random-CD proposals, >= 0",
+    "n_nochange": "maximum consecutive rejected proposals, >= 0",
+    "n_accepted": "accepted swap count",
+    "n_performed": "proposal count",
+    "tol": "finite nonnegative Lloyd spacing tolerance",
+    "maxiter": "maximum Lloyd iterations, >= 0",
+    "n_iterations": "performed Lloyd iterations",
+    "optimized": "optimized copy of the input points"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qmc_generated.f90",
+    "header": "include/scifort_generated_qmc.h",
+    "coverage": "bindings/cabi_config/qmc_coverage.json",
+    "shape_documentation": "docs/qmc_bridge_shapes.md"
+  }
+}

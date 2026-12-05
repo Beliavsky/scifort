@@ -136,10 +136,11 @@ module scifort_qmc
 contains
 
     subroutine qmc_scale(sample, lower, upper, scaled, status, reverse)
-        real(dp), intent(in) :: sample(:, :) !! input sample with shape (n,d)
-        real(dp), intent(in) :: lower(:) !! lower bound for each coordinate
-        real(dp), intent(in) :: upper(:) !! upper bound for each coordinate
-        real(dp), intent(out) :: scaled(:, :) !! transformed sample with shape (n,d)
+        !! n = size(sample,1), d = size(sample,2); empty extents are permitted.
+        real(dp), intent(in) :: sample(:, :) !! shape (n,d); input sample
+        real(dp), intent(in) :: lower(:) !! shape (d); lower bound for each coordinate
+        real(dp), intent(in) :: upper(:) !! shape (d); upper bound for each coordinate
+        real(dp), intent(out) :: scaled(:, :) !! shape (n,d); transformed sample
         integer, intent(out) :: status !! qmc_status_* result
         logical, intent(in), optional :: reverse !! map bounds to unit cube when true
 
@@ -180,7 +181,8 @@ contains
     end subroutine qmc_scale
 
     function qmc_discrepancy(sample, method, iterative, status) result(value)
-        real(dp), intent(in) :: sample(:, :) !! unit-hypercube sample with shape (n,d)
+        !! n = size(sample,1) >= 1, d = size(sample,2) >= 1.
+        real(dp), intent(in) :: sample(:, :) !! shape (n,d); unit-hypercube sample
         character(len=*), intent(in), optional :: method !! 'CD', 'WD', 'MD', or 'L2-star'
         logical, intent(in), optional :: iterative !! use n+1 denominators for update workflow
         integer, intent(out), optional :: status !! qmc_status_* result
@@ -307,8 +309,9 @@ contains
     end function qmc_discrepancy
 
     function qmc_update_discrepancy(x_new, sample, initial_disc, status) result(value)
-        real(dp), intent(in) :: x_new(:) !! candidate point with d coordinates
-        real(dp), intent(in) :: sample(:, :) !! existing unit-hypercube sample with shape (n,d)
+        !! n = size(sample,1) >= 0, d = size(sample,2); x_new has d entries.
+        real(dp), intent(in) :: x_new(:) !! shape (d); candidate point
+        real(dp), intent(in) :: sample(:, :) !! shape (n,d); existing unit-hypercube sample
         real(dp), intent(in) :: initial_disc !! centered discrepancy computed with iterative=true
         integer, intent(out), optional :: status !! qmc_status_* result
         real(dp) :: value
@@ -362,7 +365,8 @@ contains
     end function qmc_update_discrepancy
 
     subroutine qmc_random_cd(sample, state, status, n_iters, n_nochange, n_accepted, n_performed)
-        real(dp), intent(inout) :: sample(:, :) !! unit-hypercube sample optimized in place
+        !! n = size(sample,1), d = size(sample,2); empty extents are permitted.
+        real(dp), intent(inout) :: sample(:, :) !! shape (n,d); unit-hypercube sample optimized in place
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by swap proposals
         integer, intent(out) :: status !! qmc_status_* result
         integer, intent(in), optional :: n_iters !! maximum swap proposals, default 10000
@@ -525,7 +529,8 @@ contains
     end function random_cd_perturbed_discrepancy
 
     function qmc_geometric_discrepancy(sample, method, metric, status) result(value)
-        real(dp), intent(in) :: sample(:, :) !! unit-hypercube sample with shape (n,d)
+        !! n = size(sample,1) >= 2, d = size(sample,2) >= 1.
+        real(dp), intent(in) :: sample(:, :) !! shape (n,d); unit-hypercube sample
         character(len=*), intent(in), optional :: method !! 'mindist' or 'mst'
         character(len=*), intent(in), optional :: metric !! 'euclidean' or 'cityblock'
         integer, intent(out), optional :: status !! qmc_status_* result
@@ -618,9 +623,10 @@ contains
     end function qmc_geometric_discrepancy
 
     subroutine qmc_van_der_corput(n, base, sequence, status, start_index, scramble, state)
+        !! 0 <= n < huge(0); size(sequence) = n; start_index+n-1 must fit default integer.
         integer, intent(in) :: n !! number of sequence values to generate
         integer, intent(in) :: base !! integer radix, at least two
-        real(dp), intent(out) :: sequence(:) !! generated values in [0,1)
+        real(dp), intent(out) :: sequence(:) !! shape (n); generated values in [0,1)
         integer, intent(out) :: status !! qmc_status_* result
         integer, intent(in), optional :: start_index !! zero-based initial sequence index
         logical, intent(in), optional :: scramble !! apply independent digit permutations when true
@@ -644,9 +650,15 @@ contains
         if (present(start_index)) start = start_index
         do_scramble = .false.
         if (present(scramble)) do_scramble = scramble
-        if (n < 0 .or. base < 2 .or. start < 0 .or. size(sequence) /= n) then
+        if (n < 0 .or. n == huge(0) .or. base < 2 .or. start < 0 .or. size(sequence) /= n) then
             status = qmc_status_invalid_parameter
             return
+        end if
+        if (n > 0) then
+            if (start > huge(0)-(n-1)) then
+                status = qmc_status_invalid_parameter
+                return
+            end if
         end if
         if (do_scramble .and. .not. present(state)) then
             status = qmc_status_invalid_parameter
@@ -665,7 +677,7 @@ contains
         end if
 
         do i = 1, n
-            index0 = start + i - 1
+            index0 = start + (i - 1)
             q = index0
             place = 1.0_dp / real(base,dp)
             if (do_scramble) then
@@ -1011,7 +1023,6 @@ contains
         integer :: m
         integer(int64) :: newv
         integer(int64) :: p
-        integer(int64) :: pow2
 
         sv = 0_int64
         sv(1,:) = 1_int64
@@ -1023,11 +1034,11 @@ contains
             end do
             do j = m + 1, bits
                 newv = sv(d,j-m)
-                pow2 = 1_int64
                 do k = 1, m
-                    pow2 = ishft(pow2,1)
                     if (btest(p,m-k)) then
-                        newv = ieor(newv, pow2 * sv(d,j-k))
+                        ! Binary-polynomial arithmetic needs a defined bit shift,
+                        ! including patterns whose sign bit is set at bits=64.
+                        newv = ieor(newv, ishft(sv(d,j-k),k))
                     end if
                 end do
                 sv(d,j) = newv

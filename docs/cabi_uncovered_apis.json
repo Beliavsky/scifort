@@ -1,66 +1,23 @@
 {
   "counts": {
-    "candidate": 290,
+    "candidate": 317,
     "configured": 186,
-    "public_exports": 1733,
-    "reachable_from_c": 1118,
-    "source_errors": 11,
-    "unresolved_export": 139
+    "public_exports": 1805,
+    "reachable_from_c": 1155,
+    "source_errors": 0,
+    "unresolved_export": 147
   },
-  "errors": [
-    {
-      "reason": "at line 415\n>>>        theta = atan(aimag(z), real(z, dp))\nIntrinsic 'ATAN' expects 1 arg(s) but found 2.",
-      "source": "src/special/hankel.f90"
-    },
-    {
-      "reason": "at line 169\n>>>        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x\n",
-      "source": "src/special/reductions_high_rank_weighted_11_15.f90"
-    },
-    {
-      "reason": "at line 168\n>>>        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x\n",
-      "source": "src/special/reductions_high_rank_weighted_6_10.f90"
-    },
-    {
-      "reason": "at line 376\n>>>        real(dp), intent(in) :: b(..) !! scalar or array weights to flatten\n",
-      "source": "src/special/reductions_high_rank_weighted_support.f90"
-    },
-    {
-      "reason": "at line 224\n>>>        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)\n",
-      "source": "src/special/reductions_low.f90"
-    },
-    {
-      "reason": "at line 97\n>>>            y = (atan(1.0_dp, z - c) + atan(1.0_dp, z + c)) / scifort_pi\nIntrinsic 'ATAN' expects 1 arg(s) but found 2.",
-      "source": "src/stats/foldcauchy.f90"
-    },
-    {
-      "module": "scifort_power_transform",
-      "reason": "first release requires a private-by-default module with explicit public exports",
-      "source": "src/stats/power_transform.f90"
-    },
-    {
-      "reason": "at line 218\n>>>            error stop 'scifort: boxcox_fit data must be positive and finite', quiet=.true.\n",
-      "source": "src/stats/power_transform_engine.f90"
-    },
-    {
-      "reason": "at line 119\n>>>            error stop 'scifort: ppcc_max requires a nonempty sample', quiet=.true.\n",
-      "source": "src/stats/probability_plot.f90"
-    },
-    {
-      "reason": "at line 59\n>>>            error stop 'scifort: sample distance distributions must be nonempty', quiet=.true.\n",
-      "source": "src/stats/sample_distance.f90"
-    },
-    {
-      "reason": "at line 88\n>>>                y = h * atan(h, -z) / scifort_pi\nIntrinsic 'ATAN' expects 1 arg(s) but found 2.",
-      "source": "src/stats/skewcauchy.f90"
-    }
-  ],
-  "incomplete": true,
+  "errors": [],
+  "incomplete": false,
   "limitations": [
     "C reachability is an observed call path, not a reviewed native-to-C argument contract.",
     "Same-module calls and explicit ONLY imports/renames are followed conservatively; generic overloads are not selected.",
     "Wildcard imports, external procedures, procedure pointers and type-bound calls are not resolved.",
     "Unresolved exports (including public types/constants/reexports) and unparsed files are not declared missing APIs.",
-    "Array declarations are reported; mathematical shape constraints require a separate manual review."
+    "Array declarations are reported; mathematical shape constraints require a separate manual review.",
+    "Audit-only projections may omit long literal integer table values; declarations and original source hashes are retained.",
+    "Audit-only syntax projections preserve assumed-rank metadata and visit all SELECT RANK branches; they never feed wrapper generation.",
+    "Default-public modules expose known local/ONLY declarations; wildcard reexports remain unresolved."
   ],
   "procedures": [
     {
@@ -9379,7 +9336,10 @@
       "observed_c_symbols": [
         "scifort_cauchy_ppf_elementwise_f64",
         "scifort_cauchy_ppf_f64",
-        "scifort_cauchy_ppf_vec_f64"
+        "scifort_cauchy_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64"
       ],
       "procedure": "cauchy_ppf",
       "source": "src/stats/cauchy.f90"
@@ -15358,7 +15318,10 @@
       "observed_c_symbols": [
         "scifort_exponential_ppf_elementwise_f64",
         "scifort_exponential_ppf_f64",
-        "scifort_exponential_ppf_vec_f64"
+        "scifort_exponential_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64"
       ],
       "procedure": "exponential_ppf",
       "source": "src/stats/exponential.f90"
@@ -18996,6 +18959,477 @@
       "classification": "reachable_from_c",
       "configured": {},
       "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_cdf_elementwise_f64",
+        "scifort_foldcauchy_cdf_f64",
+        "scifort_foldcauchy_cdf_vec_f64",
+        "scifort_foldcauchy_logcdf_elementwise_f64",
+        "scifort_foldcauchy_logcdf_f64",
+        "scifort_foldcauchy_logcdf_vec_f64",
+        "scifort_foldcauchy_logsf_elementwise_f64",
+        "scifort_foldcauchy_logsf_f64",
+        "scifort_foldcauchy_logsf_vec_f64"
+      ],
+      "procedure": "foldcauchy_cdf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "p",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_isf_elementwise_f64",
+        "scifort_foldcauchy_isf_f64",
+        "scifort_foldcauchy_isf_vec_f64"
+      ],
+      "procedure": "foldcauchy_isf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_logcdf_elementwise_f64",
+        "scifort_foldcauchy_logcdf_f64",
+        "scifort_foldcauchy_logcdf_vec_f64"
+      ],
+      "procedure": "foldcauchy_logcdf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_logpdf_elementwise_f64",
+        "scifort_foldcauchy_logpdf_f64",
+        "scifort_foldcauchy_logpdf_vec_f64",
+        "scifort_foldcauchy_pdf_elementwise_f64",
+        "scifort_foldcauchy_pdf_f64",
+        "scifort_foldcauchy_pdf_vec_f64"
+      ],
+      "procedure": "foldcauchy_logpdf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_logsf_elementwise_f64",
+        "scifort_foldcauchy_logsf_f64",
+        "scifort_foldcauchy_logsf_vec_f64"
+      ],
+      "procedure": "foldcauchy_logsf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_pdf_elementwise_f64",
+        "scifort_foldcauchy_pdf_f64",
+        "scifort_foldcauchy_pdf_vec_f64"
+      ],
+      "procedure": "foldcauchy_pdf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "p",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_ppf_elementwise_f64",
+        "scifort_foldcauchy_ppf_f64",
+        "scifort_foldcauchy_ppf_vec_f64"
+      ],
+      "procedure": "foldcauchy_ppf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_foldcauchy",
+      "observed_c_symbols": [
+        "scifort_foldcauchy_logcdf_elementwise_f64",
+        "scifort_foldcauchy_logcdf_f64",
+        "scifort_foldcauchy_logcdf_vec_f64",
+        "scifort_foldcauchy_logsf_elementwise_f64",
+        "scifort_foldcauchy_logsf_f64",
+        "scifort_foldcauchy_logsf_vec_f64",
+        "scifort_foldcauchy_sf_elementwise_f64",
+        "scifort_foldcauchy_sf_f64",
+        "scifort_foldcauchy_sf_vec_f64"
+      ],
+      "procedure": "foldcauchy_sf",
+      "source": "src/stats/foldcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "c",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
       "module": "scifort_foldnorm",
       "observed_c_symbols": [
         "scifort_foldnorm_cdf_elementwise_f64",
@@ -20117,6 +20551,9 @@
         "scifort_pearson3_ppf_elementwise_f64",
         "scifort_pearson3_ppf_f64",
         "scifort_pearson3_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_wishart_rvs_array_f64",
         "scifort_wishart_rvs_batch_f64"
       ],
@@ -29729,6 +30166,90 @@
     },
     {
       "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "h1vp_real",
+        "h1vp_complex"
+      ],
+      "module": "scifort_hankel",
+      "observed_c_symbols": [],
+      "procedure": "h1vp",
+      "source": "src/special/hankel.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "h2vp_real",
+        "h2vp_complex"
+      ],
+      "module": "scifort_hankel",
+      "observed_c_symbols": [],
+      "procedure": "h2vp",
+      "source": "src/special/hankel.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "hankel1_real",
+        "hankel1_complex"
+      ],
+      "module": "scifort_hankel",
+      "observed_c_symbols": [],
+      "procedure": "hankel1",
+      "source": "src/special/hankel.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "hankel1e_real",
+        "hankel1e_complex"
+      ],
+      "module": "scifort_hankel",
+      "observed_c_symbols": [],
+      "procedure": "hankel1e",
+      "source": "src/special/hankel.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "hankel2_real",
+        "hankel2_complex"
+      ],
+      "module": "scifort_hankel",
+      "observed_c_symbols": [],
+      "procedure": "hankel2",
+      "source": "src/special/hankel.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "hankel2e_real",
+        "hankel2e_complex"
+      ],
+      "module": "scifort_hankel",
+      "observed_c_symbols": [],
+      "procedure": "hankel2e",
+      "source": "src/special/hankel.f90"
+    },
+    {
+      "arguments": [],
       "classification": "reachable_from_c",
       "configured": {},
       "kind": "generic",
@@ -30554,6 +31075,9 @@
         "scifort_nbdtri_elementwise_f64",
         "scifort_nbdtri_f64",
         "scifort_nbdtri_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_isf_elementwise_f64",
         "scifort_rdist_isf_f64",
         "scifort_rdist_isf_vec_f64",
@@ -31230,6 +31754,9 @@
         "scifort_pdtrik_elementwise_f64",
         "scifort_pdtrik_f64",
         "scifort_pdtrik_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -31604,6 +32131,9 @@
         "scifort_pdtrik_elementwise_f64",
         "scifort_pdtrik_f64",
         "scifort_pdtrik_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -32091,6 +32621,9 @@
         "scifort_poisson_sf_elementwise_f64",
         "scifort_poisson_sf_f64",
         "scifort_poisson_sf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -32602,6 +33135,9 @@
         "scifort_poisson_ppf_elementwise_f64",
         "scifort_poisson_ppf_f64",
         "scifort_poisson_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -32982,6 +33518,9 @@
         "scifort_pearson3_ppf_elementwise_f64",
         "scifort_pearson3_ppf_f64",
         "scifort_pearson3_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_wishart_rvs_array_f64",
         "scifort_wishart_rvs_batch_f64"
       ],
@@ -33693,6 +34232,9 @@
         "scifort_poisson_sf_elementwise_f64",
         "scifort_poisson_sf_f64",
         "scifort_poisson_sf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -34128,6 +34670,9 @@
         "scifort_poisson_logsf_elementwise_f64",
         "scifort_poisson_logsf_f64",
         "scifort_poisson_logsf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -34519,6 +35064,9 @@
         "scifort_poisson_logcdf_elementwise_f64",
         "scifort_poisson_logcdf_f64",
         "scifort_poisson_logcdf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -42875,7 +43423,10 @@
       "observed_c_symbols": [
         "scifort_laplace_ppf_elementwise_f64",
         "scifort_laplace_ppf_f64",
-        "scifort_laplace_ppf_vec_f64"
+        "scifort_laplace_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64"
       ],
       "procedure": "laplace_ppf",
       "source": "src/stats/laplace.f90"
@@ -45588,6 +46139,9 @@
         "scifort_poisson_sf_elementwise_f64",
         "scifort_poisson_sf_f64",
         "scifort_poisson_sf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -46059,6 +46613,9 @@
         "scifort_pdtrik_elementwise_f64",
         "scifort_pdtrik_f64",
         "scifort_pdtrik_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -46417,6 +46974,9 @@
         "scifort_pdtrik_elementwise_f64",
         "scifort_pdtrik_f64",
         "scifort_pdtrik_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -47276,6 +47836,9 @@
         "scifort_poisson_sf_elementwise_f64",
         "scifort_poisson_sf_f64",
         "scifort_poisson_sf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -47672,6 +48235,9 @@
         "scifort_pdtrik_elementwise_f64",
         "scifort_pdtrik_f64",
         "scifort_pdtrik_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -48524,6 +49090,9 @@
         "scifort_poisson_sf_elementwise_f64",
         "scifort_poisson_sf_f64",
         "scifort_poisson_sf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_rdist_cdf_elementwise_f64",
         "scifort_rdist_cdf_f64",
         "scifort_rdist_cdf_vec_f64",
@@ -49063,7 +49632,10 @@
       "observed_c_symbols": [
         "scifort_loggamma_ppf_elementwise_f64",
         "scifort_loggamma_ppf_f64",
-        "scifort_loggamma_ppf_vec_f64"
+        "scifort_loggamma_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64"
       ],
       "procedure": "loggamma_ppf",
       "source": "src/stats/loggamma.f90"
@@ -49487,7 +50059,10 @@
       "observed_c_symbols": [
         "scifort_logistic_ppf_elementwise_f64",
         "scifort_logistic_ppf_f64",
-        "scifort_logistic_ppf_vec_f64"
+        "scifort_logistic_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64"
       ],
       "procedure": "logistic_ppf",
       "source": "src/stats/logistic.f90"
@@ -61353,6 +61928,9 @@
         "scifort_poisson_ppf_elementwise_f64",
         "scifort_poisson_ppf_f64",
         "scifort_poisson_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_t_isf_elementwise_f64",
         "scifort_t_isf_f64",
         "scifort_t_isf_vec_f64",
@@ -62196,6 +62774,10 @@
         "scifort_binomial_ppf_elementwise_f64",
         "scifort_binomial_ppf_f64",
         "scifort_binomial_ppf_vec_f64",
+        "scifort_boxcox_fit_f64",
+        "scifort_boxcox_normmax_all_f64",
+        "scifort_boxcox_normmax_f64",
+        "scifort_boxcox_normplot_f64",
         "scifort_chdtri_elementwise_f64",
         "scifort_chdtri_f64",
         "scifort_chdtri_vec_f64",
@@ -62449,6 +63031,9 @@
         "scifort_powernorm_ppf_elementwise_f64",
         "scifort_powernorm_ppf_f64",
         "scifort_powernorm_ppf_vec_f64",
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_random_correlation_rvs_f64",
         "scifort_special_ortho_group_rvs_array_f64",
         "scifort_special_ortho_group_rvs_f64",
@@ -62466,7 +63051,10 @@
         "scifort_vonmises_fisher_rvs_batch_f64",
         "scifort_vonmises_fisher_rvs_f64",
         "scifort_wishart_rvs_array_f64",
-        "scifort_wishart_rvs_batch_f64"
+        "scifort_wishart_rvs_batch_f64",
+        "scifort_yeojohnson_fit_f64",
+        "scifort_yeojohnson_normmax_f64",
+        "scifort_yeojohnson_normplot_f64"
       ],
       "procedure": "normal_ppf",
       "source": "src/stats/normal.f90"
@@ -67913,6 +68501,82 @@
     },
     {
       "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_power_transform",
+      "observed_c_symbols": [
+        "scifort_boxcox_normplot_f64",
+        "scifort_yeojohnson_normplot_f64"
+      ],
+      "procedure": "boxcox",
+      "source": "src/stats/power_transform.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_power_transform",
+      "observed_c_symbols": [],
+      "procedure": "boxcox_fit",
+      "source": "src/stats/power_transform.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_power_transform",
+      "observed_c_symbols": [],
+      "procedure": "boxcox_normmax",
+      "source": "src/stats/power_transform.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_power_transform",
+      "observed_c_symbols": [],
+      "procedure": "boxcox_normmax_all",
+      "source": "src/stats/power_transform.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_power_transform",
+      "observed_c_symbols": [
+        "scifort_boxcox_normplot_f64",
+        "scifort_yeojohnson_normplot_f64"
+      ],
+      "procedure": "yeojohnson",
+      "source": "src/stats/power_transform.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_power_transform",
+      "observed_c_symbols": [],
+      "procedure": "yeojohnson_fit",
+      "source": "src/stats/power_transform.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_power_transform",
+      "observed_c_symbols": [],
+      "procedure": "yeojohnson_normmax",
+      "source": "src/stats/power_transform.f90"
+    },
+    {
+      "arguments": [],
       "classification": "candidate",
       "configured": {},
       "kind": "generic",
@@ -68144,6 +68808,654 @@
       "observed_c_symbols": [],
       "procedure": "yeojohnson_llf_keepdims",
       "source": "src/stats/power_transform_9_15.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_boxcox_fit_f64",
+        "scifort_boxcox_llf_columns_f64",
+        "scifort_boxcox_llf_f64",
+        "scifort_boxcox_llf_grid_f64",
+        "scifort_boxcox_llf_reduce_f64",
+        "scifort_boxcox_normmax_all_f64",
+        "scifort_boxcox_normmax_f64",
+        "scifort_yeojohnson_fit_f64",
+        "scifort_yeojohnson_llf_reduce_f64",
+        "scifort_yeojohnson_normmax_f64"
+      ],
+      "procedure": "boxcox",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "y",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_boxcox_fit_f64"
+      ],
+      "procedure": "boxcox_fit",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "assumed_rank": true,
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "data",
+          "optional": false,
+          "rank": null,
+          "shape": "..",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "nan_policy",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [],
+      "procedure": "boxcox_llf_all_assumed_rank",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "assumed_rank": true,
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "data",
+          "optional": false,
+          "rank": null,
+          "shape": "..",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "axis",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "nan_policy",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "reduced",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "out_shape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "ok",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "logical"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [],
+      "procedure": "boxcox_llf_reduce_assumed_rank",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "data",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "nan_policy",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_boxcox_fit_f64",
+        "scifort_boxcox_llf_columns_f64",
+        "scifort_boxcox_llf_f64",
+        "scifort_boxcox_llf_grid_f64",
+        "scifort_boxcox_llf_reduce_f64",
+        "scifort_boxcox_normmax_all_f64",
+        "scifort_boxcox_normmax_f64",
+        "scifort_yeojohnson_fit_f64",
+        "scifort_yeojohnson_llf_reduce_f64",
+        "scifort_yeojohnson_normmax_f64"
+      ],
+      "procedure": "boxcox_llf_vector",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "method",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "brack",
+          "optional": true,
+          "rank": 1,
+          "shape": "2",
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_boxcox_fit_f64",
+        "scifort_boxcox_normmax_all_f64",
+        "scifort_boxcox_normmax_f64"
+      ],
+      "procedure": "boxcox_normmax",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "brack",
+          "optional": true,
+          "rank": 1,
+          "shape": "2",
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_boxcox_normmax_all_f64"
+      ],
+      "procedure": "boxcox_normmax_all",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_boxcox_fit_f64",
+        "scifort_boxcox_llf_reduce_f64",
+        "scifort_boxcox_normmax_all_f64",
+        "scifort_boxcox_normmax_f64",
+        "scifort_yeojohnson_fit_f64",
+        "scifort_yeojohnson_llf_columns_f64",
+        "scifort_yeojohnson_llf_f64",
+        "scifort_yeojohnson_llf_grid_f64",
+        "scifort_yeojohnson_llf_reduce_f64",
+        "scifort_yeojohnson_normmax_f64"
+      ],
+      "procedure": "yeojohnson",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "y",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_yeojohnson_fit_f64"
+      ],
+      "procedure": "yeojohnson_fit",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "assumed_rank": true,
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "data",
+          "optional": false,
+          "rank": null,
+          "shape": "..",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "nan_policy",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [],
+      "procedure": "yeojohnson_llf_all_assumed_rank",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "assumed_rank": true,
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "data",
+          "optional": false,
+          "rank": null,
+          "shape": "..",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "axis",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "nan_policy",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "reduced",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "out_shape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "ok",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "logical"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [],
+      "procedure": "yeojohnson_llf_reduce_assumed_rank",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lmbda",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "data",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "nan_policy",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_boxcox_fit_f64",
+        "scifort_boxcox_llf_reduce_f64",
+        "scifort_boxcox_normmax_all_f64",
+        "scifort_boxcox_normmax_f64",
+        "scifort_yeojohnson_fit_f64",
+        "scifort_yeojohnson_llf_columns_f64",
+        "scifort_yeojohnson_llf_f64",
+        "scifort_yeojohnson_llf_grid_f64",
+        "scifort_yeojohnson_llf_reduce_f64",
+        "scifort_yeojohnson_normmax_f64"
+      ],
+      "procedure": "yeojohnson_llf_vector",
+      "source": "src/stats/power_transform_engine.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "brack",
+          "optional": true,
+          "rank": 1,
+          "shape": "2",
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_power_transform_engine",
+      "observed_c_symbols": [
+        "scifort_yeojohnson_fit_f64",
+        "scifort_yeojohnson_normmax_f64"
+      ],
+      "procedure": "yeojohnson_normmax",
+      "source": "src/stats/power_transform_engine.f90"
     },
     {
       "arguments": [
@@ -69623,6 +70935,437 @@
           "attributes": [
             "intent(in)"
           ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "la",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lb",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "lmbdas",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "ppcc",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "n",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "integer"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_probability_plot",
+      "observed_c_symbols": [
+        "scifort_boxcox_normplot_f64",
+        "scifort_yeojohnson_normplot_f64"
+      ],
+      "procedure": "boxcox_normplot",
+      "source": "src/stats/probability_plot.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "brack",
+          "optional": true,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "dist",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        },
+        {
+          "attributes": [],
+          "name": "ppf",
+          "optional": null,
+          "rank": null,
+          "shape": null,
+          "type": null
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_probability_plot",
+      "observed_c_symbols": [
+        "scifort_ppcc_max_f64"
+      ],
+      "procedure": "ppcc_max",
+      "source": "src/stats/probability_plot.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "b",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "svals",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "ppcc",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "dist",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "n",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "integer"
+        },
+        {
+          "attributes": [],
+          "name": "ppf",
+          "optional": null,
+          "rank": null,
+          "shape": null,
+          "type": null
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_probability_plot",
+      "observed_c_symbols": [
+        "scifort_ppcc_plot_f64"
+      ],
+      "procedure": "ppcc_plot",
+      "source": "src/stats/probability_plot.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "unresolved_export",
+      "configured": {},
+      "kind": "unresolved_export",
+      "module": "scifort_probability_plot",
+      "observed_c_symbols": [],
+      "procedure": "probability_plot_ppf",
+      "source": "src/stats/probability_plot.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "osm",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "osr",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)",
+            "optional"
+          ],
+          "name": "slope",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)",
+            "optional"
+          ],
+          "name": "intercept",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)",
+            "optional"
+          ],
+          "name": "r",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "dist",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "character(len = *)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "sparams",
+          "optional": true,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "fit",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "logical"
+        },
+        {
+          "attributes": [],
+          "name": "ppf",
+          "optional": null,
+          "rank": null,
+          "shape": null,
+          "type": null
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_probability_plot",
+      "observed_c_symbols": [
+        "scifort_probplot_f64"
+      ],
+      "procedure": "probplot",
+      "source": "src/stats/probability_plot.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "la",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "lb",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "lmbdas",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "ppcc",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "n",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "integer"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_probability_plot",
+      "observed_c_symbols": [
+        "scifort_boxcox_normplot_f64",
+        "scifort_yeojohnson_normplot_f64"
+      ],
+      "procedure": "yeojohnson_normplot",
+      "source": "src/stats/probability_plot.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
           "name": "sample",
           "optional": false,
           "rank": 2,
@@ -69663,11 +71406,14 @@
           "type": "integer"
         }
       ],
-      "classification": "candidate",
+      "classification": "reachable_from_c",
       "configured": {},
       "kind": "function",
       "module": "scifort_qmc",
-      "observed_c_symbols": [],
+      "observed_c_symbols": [
+        "scifort_qmc_discrepancy_f64",
+        "scifort_qmc_random_cd_f64"
+      ],
       "procedure": "qmc_discrepancy",
       "source": "src/stats/qmc.f90"
     },
@@ -69717,11 +71463,13 @@
           "type": "integer"
         }
       ],
-      "classification": "candidate",
+      "classification": "reachable_from_c",
       "configured": {},
       "kind": "function",
       "module": "scifort_qmc",
-      "observed_c_symbols": [],
+      "observed_c_symbols": [
+        "scifort_qmc_geometric_discrepancy_f64"
+      ],
       "procedure": "qmc_geometric_discrepancy",
       "source": "src/stats/qmc.f90"
     },
@@ -70308,11 +72056,13 @@
           "type": "integer"
         }
       ],
-      "classification": "candidate",
+      "classification": "reachable_from_c",
       "configured": {},
       "kind": "subroutine",
       "module": "scifort_qmc",
-      "observed_c_symbols": [],
+      "observed_c_symbols": [
+        "scifort_qmc_random_cd_f64"
+      ],
       "procedure": "qmc_random_cd",
       "source": "src/stats/qmc.f90"
     },
@@ -70380,11 +72130,13 @@
           "type": "logical"
         }
       ],
-      "classification": "candidate",
+      "classification": "reachable_from_c",
       "configured": {},
       "kind": "subroutine",
       "module": "scifort_qmc",
-      "observed_c_symbols": [],
+      "observed_c_symbols": [
+        "scifort_qmc_scale_f64"
+      ],
       "procedure": "qmc_scale",
       "source": "src/stats/qmc.f90"
     },
@@ -70639,11 +72391,13 @@
           "type": "integer"
         }
       ],
-      "classification": "candidate",
+      "classification": "reachable_from_c",
       "configured": {},
       "kind": "function",
       "module": "scifort_qmc",
-      "observed_c_symbols": [],
+      "observed_c_symbols": [
+        "scifort_qmc_update_discrepancy_f64"
+      ],
       "procedure": "qmc_update_discrepancy",
       "source": "src/stats/qmc.f90"
     },
@@ -70723,11 +72477,13 @@
           "type": "type(rng_state)"
         }
       ],
-      "classification": "candidate",
+      "classification": "reachable_from_c",
       "configured": {},
       "kind": "subroutine",
       "module": "scifort_qmc",
-      "observed_c_symbols": [],
+      "observed_c_symbols": [
+        "scifort_qmc_van_der_corput_f64"
+      ],
       "procedure": "qmc_van_der_corput",
       "source": "src/stats/qmc.f90"
     },
@@ -70787,11 +72543,13 @@
           "type": "integer"
         }
       ],
-      "classification": "candidate",
+      "classification": "reachable_from_c",
       "configured": {},
       "kind": "subroutine",
       "module": "scifort_qmc_lloyd",
-      "observed_c_symbols": [],
+      "observed_c_symbols": [
+        "scifort_qmc_lloyd_f64"
+      ],
       "procedure": "qmc_lloyd",
       "source": "src/stats/qmc_lloyd.f90"
     },
@@ -73925,6 +75683,126 @@
           "attributes": [
             "intent(in)"
           ],
+          "name": "u_values",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "v_values",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "u_weights",
+          "optional": true,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "v_weights",
+          "optional": true,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_sample_distance",
+      "observed_c_symbols": [],
+      "procedure": "energy_distance",
+      "source": "src/stats/sample_distance.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "u_values",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "v_values",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "u_weights",
+          "optional": true,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "v_weights",
+          "optional": true,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_sample_distance",
+      "observed_c_symbols": [],
+      "procedure": "wasserstein_distance",
+      "source": "src/stats/sample_distance.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "wasserstein_distance_nd_vector",
+        "wasserstein_distance_nd_matrix"
+      ],
+      "module": "scifort_sample_distance",
+      "observed_c_symbols": [],
+      "procedure": "wasserstein_distance_nd",
+      "source": "src/stats/sample_distance.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
           "name": "x",
           "optional": false,
           "rank": 0,
@@ -74708,6 +76586,480 @@
       ],
       "procedure": "skellam_sf",
       "source": "src/stats/skellam.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_cdf_elementwise_f64",
+        "scifort_skewcauchy_cdf_f64",
+        "scifort_skewcauchy_cdf_vec_f64",
+        "scifort_skewcauchy_logcdf_elementwise_f64",
+        "scifort_skewcauchy_logcdf_f64",
+        "scifort_skewcauchy_logcdf_vec_f64",
+        "scifort_skewcauchy_logsf_elementwise_f64",
+        "scifort_skewcauchy_logsf_f64",
+        "scifort_skewcauchy_logsf_vec_f64"
+      ],
+      "procedure": "skewcauchy_cdf",
+      "source": "src/stats/skewcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "p",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_isf_elementwise_f64",
+        "scifort_skewcauchy_isf_f64",
+        "scifort_skewcauchy_isf_vec_f64"
+      ],
+      "procedure": "skewcauchy_isf",
+      "source": "src/stats/skewcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_logcdf_elementwise_f64",
+        "scifort_skewcauchy_logcdf_f64",
+        "scifort_skewcauchy_logcdf_vec_f64"
+      ],
+      "procedure": "skewcauchy_logcdf",
+      "source": "src/stats/skewcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_logpdf_elementwise_f64",
+        "scifort_skewcauchy_logpdf_f64",
+        "scifort_skewcauchy_logpdf_vec_f64",
+        "scifort_skewcauchy_pdf_elementwise_f64",
+        "scifort_skewcauchy_pdf_f64",
+        "scifort_skewcauchy_pdf_vec_f64"
+      ],
+      "procedure": "skewcauchy_logpdf",
+      "source": "src/stats/skewcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_logsf_elementwise_f64",
+        "scifort_skewcauchy_logsf_f64",
+        "scifort_skewcauchy_logsf_vec_f64"
+      ],
+      "procedure": "skewcauchy_logsf",
+      "source": "src/stats/skewcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_pdf_elementwise_f64",
+        "scifort_skewcauchy_pdf_f64",
+        "scifort_skewcauchy_pdf_vec_f64"
+      ],
+      "procedure": "skewcauchy_pdf",
+      "source": "src/stats/skewcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "p",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_isf_elementwise_f64",
+        "scifort_skewcauchy_isf_f64",
+        "scifort_skewcauchy_isf_vec_f64",
+        "scifort_skewcauchy_ppf_elementwise_f64",
+        "scifort_skewcauchy_ppf_f64",
+        "scifort_skewcauchy_ppf_vec_f64"
+      ],
+      "procedure": "skewcauchy_ppf",
+      "source": "src/stats/skewcauchy.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "a",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "loc",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)",
+            "optional"
+          ],
+          "name": "scale",
+          "optional": true,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        }
+      ],
+      "classification": "reachable_from_c",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_skewcauchy",
+      "observed_c_symbols": [
+        "scifort_skewcauchy_logcdf_elementwise_f64",
+        "scifort_skewcauchy_logcdf_f64",
+        "scifort_skewcauchy_logcdf_vec_f64",
+        "scifort_skewcauchy_logsf_elementwise_f64",
+        "scifort_skewcauchy_logsf_f64",
+        "scifort_skewcauchy_logsf_vec_f64",
+        "scifort_skewcauchy_sf_elementwise_f64",
+        "scifort_skewcauchy_sf_f64",
+        "scifort_skewcauchy_sf_vec_f64"
+      ],
+      "procedure": "skewcauchy_sf",
+      "source": "src/stats/skewcauchy.f90"
     },
     {
       "arguments": [
@@ -79236,6 +81588,974 @@
       "source": "src/special/reductions_high_rank.f90"
     },
     {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_11d_all_weighted",
+        "logsumexp_11d_dim_weighted",
+        "logsumexp_real_11d_all_complex_b",
+        "logsumexp_real_11d_dim_complex_b",
+        "logsumexp_complex_11d_all_weighted",
+        "logsumexp_complex_11d_dim_weighted",
+        "logsumexp_complex_11d_all_real_b",
+        "logsumexp_complex_11d_dim_real_b",
+        "logsumexp_12d_all_weighted",
+        "logsumexp_12d_dim_weighted",
+        "logsumexp_real_12d_all_complex_b",
+        "logsumexp_real_12d_dim_complex_b",
+        "logsumexp_complex_12d_all_weighted",
+        "logsumexp_complex_12d_dim_weighted",
+        "logsumexp_complex_12d_all_real_b",
+        "logsumexp_complex_12d_dim_real_b",
+        "logsumexp_13d_all_weighted",
+        "logsumexp_13d_dim_weighted",
+        "logsumexp_real_13d_all_complex_b",
+        "logsumexp_real_13d_dim_complex_b",
+        "logsumexp_complex_13d_all_weighted",
+        "logsumexp_complex_13d_dim_weighted",
+        "logsumexp_complex_13d_all_real_b",
+        "logsumexp_complex_13d_dim_real_b",
+        "logsumexp_14d_all_weighted",
+        "logsumexp_14d_dim_weighted",
+        "logsumexp_real_14d_all_complex_b",
+        "logsumexp_real_14d_dim_complex_b",
+        "logsumexp_complex_14d_all_weighted",
+        "logsumexp_complex_14d_dim_weighted",
+        "logsumexp_complex_14d_all_real_b",
+        "logsumexp_complex_14d_dim_real_b",
+        "logsumexp_15d_all_weighted",
+        "logsumexp_15d_dim_weighted",
+        "logsumexp_real_15d_all_complex_b",
+        "logsumexp_real_15d_dim_complex_b",
+        "logsumexp_complex_15d_all_weighted",
+        "logsumexp_complex_15d_dim_weighted",
+        "logsumexp_complex_15d_all_real_b",
+        "logsumexp_complex_15d_dim_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_11_15",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp",
+      "source": "src/special/reductions_high_rank_weighted_11_15.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_keepdims_11d_weighted",
+        "logsumexp_keepdims_real_11d_complex_b",
+        "logsumexp_keepdims_complex_11d_weighted",
+        "logsumexp_keepdims_complex_11d_real_b",
+        "logsumexp_keepdims_12d_weighted",
+        "logsumexp_keepdims_real_12d_complex_b",
+        "logsumexp_keepdims_complex_12d_weighted",
+        "logsumexp_keepdims_complex_12d_real_b",
+        "logsumexp_keepdims_13d_weighted",
+        "logsumexp_keepdims_real_13d_complex_b",
+        "logsumexp_keepdims_complex_13d_weighted",
+        "logsumexp_keepdims_complex_13d_real_b",
+        "logsumexp_keepdims_14d_weighted",
+        "logsumexp_keepdims_real_14d_complex_b",
+        "logsumexp_keepdims_complex_14d_weighted",
+        "logsumexp_keepdims_complex_14d_real_b",
+        "logsumexp_keepdims_15d_weighted",
+        "logsumexp_keepdims_real_15d_complex_b",
+        "logsumexp_keepdims_complex_15d_weighted",
+        "logsumexp_keepdims_complex_15d_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_11_15",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_keepdims",
+      "source": "src/special/reductions_high_rank_weighted_11_15.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_signed_11d_all_weighted",
+        "logsumexp_signed_11d_dim_weighted",
+        "logsumexp_signed_real_11d_all_complex_b",
+        "logsumexp_signed_real_11d_dim_complex_b",
+        "logsumexp_signed_complex_11d_all_weighted",
+        "logsumexp_signed_complex_11d_dim_weighted",
+        "logsumexp_signed_complex_11d_all_real_b",
+        "logsumexp_signed_complex_11d_dim_real_b",
+        "logsumexp_signed_12d_all_weighted",
+        "logsumexp_signed_12d_dim_weighted",
+        "logsumexp_signed_real_12d_all_complex_b",
+        "logsumexp_signed_real_12d_dim_complex_b",
+        "logsumexp_signed_complex_12d_all_weighted",
+        "logsumexp_signed_complex_12d_dim_weighted",
+        "logsumexp_signed_complex_12d_all_real_b",
+        "logsumexp_signed_complex_12d_dim_real_b",
+        "logsumexp_signed_13d_all_weighted",
+        "logsumexp_signed_13d_dim_weighted",
+        "logsumexp_signed_real_13d_all_complex_b",
+        "logsumexp_signed_real_13d_dim_complex_b",
+        "logsumexp_signed_complex_13d_all_weighted",
+        "logsumexp_signed_complex_13d_dim_weighted",
+        "logsumexp_signed_complex_13d_all_real_b",
+        "logsumexp_signed_complex_13d_dim_real_b",
+        "logsumexp_signed_14d_all_weighted",
+        "logsumexp_signed_14d_dim_weighted",
+        "logsumexp_signed_real_14d_all_complex_b",
+        "logsumexp_signed_real_14d_dim_complex_b",
+        "logsumexp_signed_complex_14d_all_weighted",
+        "logsumexp_signed_complex_14d_dim_weighted",
+        "logsumexp_signed_complex_14d_all_real_b",
+        "logsumexp_signed_complex_14d_dim_real_b",
+        "logsumexp_signed_15d_all_weighted",
+        "logsumexp_signed_15d_dim_weighted",
+        "logsumexp_signed_real_15d_all_complex_b",
+        "logsumexp_signed_real_15d_dim_complex_b",
+        "logsumexp_signed_complex_15d_all_weighted",
+        "logsumexp_signed_complex_15d_dim_weighted",
+        "logsumexp_signed_complex_15d_all_real_b",
+        "logsumexp_signed_complex_15d_dim_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_11_15",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_signed",
+      "source": "src/special/reductions_high_rank_weighted_11_15.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_signed_keepdims_11d_weighted",
+        "logsumexp_signed_keepdims_real_11d_complex_b",
+        "logsumexp_signed_keepdims_complex_11d_weighted",
+        "logsumexp_signed_keepdims_complex_11d_real_b",
+        "logsumexp_signed_keepdims_12d_weighted",
+        "logsumexp_signed_keepdims_real_12d_complex_b",
+        "logsumexp_signed_keepdims_complex_12d_weighted",
+        "logsumexp_signed_keepdims_complex_12d_real_b",
+        "logsumexp_signed_keepdims_13d_weighted",
+        "logsumexp_signed_keepdims_real_13d_complex_b",
+        "logsumexp_signed_keepdims_complex_13d_weighted",
+        "logsumexp_signed_keepdims_complex_13d_real_b",
+        "logsumexp_signed_keepdims_14d_weighted",
+        "logsumexp_signed_keepdims_real_14d_complex_b",
+        "logsumexp_signed_keepdims_complex_14d_weighted",
+        "logsumexp_signed_keepdims_complex_14d_real_b",
+        "logsumexp_signed_keepdims_15d_weighted",
+        "logsumexp_signed_keepdims_real_15d_complex_b",
+        "logsumexp_signed_keepdims_complex_15d_weighted",
+        "logsumexp_signed_keepdims_complex_15d_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_11_15",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_signed_keepdims",
+      "source": "src/special/reductions_high_rank_weighted_11_15.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_6d_all_weighted",
+        "logsumexp_6d_dim_weighted",
+        "logsumexp_real_6d_all_complex_b",
+        "logsumexp_real_6d_dim_complex_b",
+        "logsumexp_complex_6d_all_weighted",
+        "logsumexp_complex_6d_dim_weighted",
+        "logsumexp_complex_6d_all_real_b",
+        "logsumexp_complex_6d_dim_real_b",
+        "logsumexp_7d_all_weighted",
+        "logsumexp_7d_dim_weighted",
+        "logsumexp_real_7d_all_complex_b",
+        "logsumexp_real_7d_dim_complex_b",
+        "logsumexp_complex_7d_all_weighted",
+        "logsumexp_complex_7d_dim_weighted",
+        "logsumexp_complex_7d_all_real_b",
+        "logsumexp_complex_7d_dim_real_b",
+        "logsumexp_8d_all_weighted",
+        "logsumexp_8d_dim_weighted",
+        "logsumexp_real_8d_all_complex_b",
+        "logsumexp_real_8d_dim_complex_b",
+        "logsumexp_complex_8d_all_weighted",
+        "logsumexp_complex_8d_dim_weighted",
+        "logsumexp_complex_8d_all_real_b",
+        "logsumexp_complex_8d_dim_real_b",
+        "logsumexp_9d_all_weighted",
+        "logsumexp_9d_dim_weighted",
+        "logsumexp_real_9d_all_complex_b",
+        "logsumexp_real_9d_dim_complex_b",
+        "logsumexp_complex_9d_all_weighted",
+        "logsumexp_complex_9d_dim_weighted",
+        "logsumexp_complex_9d_all_real_b",
+        "logsumexp_complex_9d_dim_real_b",
+        "logsumexp_10d_all_weighted",
+        "logsumexp_10d_dim_weighted",
+        "logsumexp_real_10d_all_complex_b",
+        "logsumexp_real_10d_dim_complex_b",
+        "logsumexp_complex_10d_all_weighted",
+        "logsumexp_complex_10d_dim_weighted",
+        "logsumexp_complex_10d_all_real_b",
+        "logsumexp_complex_10d_dim_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_6_10",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp",
+      "source": "src/special/reductions_high_rank_weighted_6_10.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_keepdims_6d_weighted",
+        "logsumexp_keepdims_real_6d_complex_b",
+        "logsumexp_keepdims_complex_6d_weighted",
+        "logsumexp_keepdims_complex_6d_real_b",
+        "logsumexp_keepdims_7d_weighted",
+        "logsumexp_keepdims_real_7d_complex_b",
+        "logsumexp_keepdims_complex_7d_weighted",
+        "logsumexp_keepdims_complex_7d_real_b",
+        "logsumexp_keepdims_8d_weighted",
+        "logsumexp_keepdims_real_8d_complex_b",
+        "logsumexp_keepdims_complex_8d_weighted",
+        "logsumexp_keepdims_complex_8d_real_b",
+        "logsumexp_keepdims_9d_weighted",
+        "logsumexp_keepdims_real_9d_complex_b",
+        "logsumexp_keepdims_complex_9d_weighted",
+        "logsumexp_keepdims_complex_9d_real_b",
+        "logsumexp_keepdims_10d_weighted",
+        "logsumexp_keepdims_real_10d_complex_b",
+        "logsumexp_keepdims_complex_10d_weighted",
+        "logsumexp_keepdims_complex_10d_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_6_10",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_keepdims",
+      "source": "src/special/reductions_high_rank_weighted_6_10.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_signed_6d_all_weighted",
+        "logsumexp_signed_6d_dim_weighted",
+        "logsumexp_signed_real_6d_all_complex_b",
+        "logsumexp_signed_real_6d_dim_complex_b",
+        "logsumexp_signed_complex_6d_all_weighted",
+        "logsumexp_signed_complex_6d_dim_weighted",
+        "logsumexp_signed_complex_6d_all_real_b",
+        "logsumexp_signed_complex_6d_dim_real_b",
+        "logsumexp_signed_7d_all_weighted",
+        "logsumexp_signed_7d_dim_weighted",
+        "logsumexp_signed_real_7d_all_complex_b",
+        "logsumexp_signed_real_7d_dim_complex_b",
+        "logsumexp_signed_complex_7d_all_weighted",
+        "logsumexp_signed_complex_7d_dim_weighted",
+        "logsumexp_signed_complex_7d_all_real_b",
+        "logsumexp_signed_complex_7d_dim_real_b",
+        "logsumexp_signed_8d_all_weighted",
+        "logsumexp_signed_8d_dim_weighted",
+        "logsumexp_signed_real_8d_all_complex_b",
+        "logsumexp_signed_real_8d_dim_complex_b",
+        "logsumexp_signed_complex_8d_all_weighted",
+        "logsumexp_signed_complex_8d_dim_weighted",
+        "logsumexp_signed_complex_8d_all_real_b",
+        "logsumexp_signed_complex_8d_dim_real_b",
+        "logsumexp_signed_9d_all_weighted",
+        "logsumexp_signed_9d_dim_weighted",
+        "logsumexp_signed_real_9d_all_complex_b",
+        "logsumexp_signed_real_9d_dim_complex_b",
+        "logsumexp_signed_complex_9d_all_weighted",
+        "logsumexp_signed_complex_9d_dim_weighted",
+        "logsumexp_signed_complex_9d_all_real_b",
+        "logsumexp_signed_complex_9d_dim_real_b",
+        "logsumexp_signed_10d_all_weighted",
+        "logsumexp_signed_10d_dim_weighted",
+        "logsumexp_signed_real_10d_all_complex_b",
+        "logsumexp_signed_real_10d_dim_complex_b",
+        "logsumexp_signed_complex_10d_all_weighted",
+        "logsumexp_signed_complex_10d_dim_weighted",
+        "logsumexp_signed_complex_10d_all_real_b",
+        "logsumexp_signed_complex_10d_dim_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_6_10",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_signed",
+      "source": "src/special/reductions_high_rank_weighted_6_10.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_signed_keepdims_6d_weighted",
+        "logsumexp_signed_keepdims_real_6d_complex_b",
+        "logsumexp_signed_keepdims_complex_6d_weighted",
+        "logsumexp_signed_keepdims_complex_6d_real_b",
+        "logsumexp_signed_keepdims_7d_weighted",
+        "logsumexp_signed_keepdims_real_7d_complex_b",
+        "logsumexp_signed_keepdims_complex_7d_weighted",
+        "logsumexp_signed_keepdims_complex_7d_real_b",
+        "logsumexp_signed_keepdims_8d_weighted",
+        "logsumexp_signed_keepdims_real_8d_complex_b",
+        "logsumexp_signed_keepdims_complex_8d_weighted",
+        "logsumexp_signed_keepdims_complex_8d_real_b",
+        "logsumexp_signed_keepdims_9d_weighted",
+        "logsumexp_signed_keepdims_real_9d_complex_b",
+        "logsumexp_signed_keepdims_complex_9d_weighted",
+        "logsumexp_signed_keepdims_complex_9d_real_b",
+        "logsumexp_signed_keepdims_10d_weighted",
+        "logsumexp_signed_keepdims_real_10d_complex_b",
+        "logsumexp_signed_keepdims_complex_10d_weighted",
+        "logsumexp_signed_keepdims_complex_10d_real_b"
+      ],
+      "module": "scifort_special_reductions_high_rank_weighted_6_10",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_signed_keepdims",
+      "source": "src/special/reductions_high_rank_weighted_6_10.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "logabs",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "phase",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "complex(kind = dp)"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_special_reductions_high_rank_weighted_support",
+      "observed_c_symbols": [],
+      "procedure": "complex_log_from_phase",
+      "source": "src/special/reductions_high_rank_weighted_support.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "function",
+      "module": "scifort_special_reductions_high_rank_weighted_support",
+      "observed_c_symbols": [],
+      "procedure": "complex_nan",
+      "source": "src/special/reductions_high_rank_weighted_support.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "xshape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "dim",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "outshape",
+          "optional": false,
+          "rank": 1,
+          "shape": "size(xshape) - 1",
+          "type": "integer"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_special_reductions_high_rank_weighted_support",
+      "observed_c_symbols": [],
+      "procedure": "drop_dimension_shape",
+      "source": "src/special/reductions_high_rank_weighted_support.f90"
+    },
+    {
+      "arguments": [
+        {
+          "assumed_rank": true,
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "b",
+          "optional": false,
+          "rank": null,
+          "shape": "..",
+          "type": "complex(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "flat",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "complex(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "bshape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_special_reductions_high_rank_weighted_support",
+      "observed_c_symbols": [],
+      "procedure": "flatten_complex_weights",
+      "source": "src/special/reductions_high_rank_weighted_support.f90"
+    },
+    {
+      "arguments": [
+        {
+          "assumed_rank": true,
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "b",
+          "optional": false,
+          "rank": null,
+          "shape": "..",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "flat",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "bshape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_special_reductions_high_rank_weighted_support",
+      "observed_c_symbols": [],
+      "procedure": "flatten_real_weights",
+      "source": "src/special/reductions_high_rank_weighted_support.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "complex(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "xshape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "dims",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "b",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "complex(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "bshape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "logabs",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "phase",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "complex(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "outshape",
+          "optional": false,
+          "rank": 1,
+          "shape": "size(xshape)",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "valid_dims",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "logical"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_special_reductions_high_rank_weighted_support",
+      "observed_c_symbols": [],
+      "procedure": "weighted_complex_prepared",
+      "source": "src/special/reductions_high_rank_weighted_support.f90"
+    },
+    {
+      "arguments": [
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "x",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "xshape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "dims",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "b",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(in)"
+          ],
+          "name": "bshape",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "logabs",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "allocatable",
+            "intent(out)"
+          ],
+          "name": "sign_value",
+          "optional": false,
+          "rank": 1,
+          "shape": ":",
+          "type": "real(kind = dp)"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "outshape",
+          "optional": false,
+          "rank": 1,
+          "shape": "size(xshape)",
+          "type": "integer"
+        },
+        {
+          "attributes": [
+            "intent(out)"
+          ],
+          "name": "valid_dims",
+          "optional": false,
+          "rank": 0,
+          "shape": null,
+          "type": "logical"
+        }
+      ],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "subroutine",
+      "module": "scifort_special_reductions_high_rank_weighted_support",
+      "observed_c_symbols": [],
+      "procedure": "weighted_real_prepared",
+      "source": "src/special/reductions_high_rank_weighted_support.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "log_softmax_1d",
+        "log_softmax_2d",
+        "log_softmax_2d_dims",
+        "log_softmax_3d",
+        "log_softmax_3d_dims",
+        "log_softmax_4d",
+        "log_softmax_4d_dims",
+        "log_softmax_5d",
+        "log_softmax_5d_dims",
+        "log_softmax_6d",
+        "log_softmax_6d_dims",
+        "log_softmax_complex_1d",
+        "log_softmax_complex_2d",
+        "log_softmax_complex_2d_dims",
+        "log_softmax_complex_3d",
+        "log_softmax_complex_3d_dims",
+        "log_softmax_complex_4d",
+        "log_softmax_complex_4d_dims",
+        "log_softmax_complex_5d",
+        "log_softmax_complex_5d_dims",
+        "log_softmax_complex_6d",
+        "log_softmax_complex_6d_dims"
+      ],
+      "module": "scifort_special_reductions_low",
+      "observed_c_symbols": [],
+      "procedure": "log_softmax",
+      "source": "src/special/reductions_low.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_1d",
+        "logsumexp_2d_all",
+        "logsumexp_2d_dim",
+        "logsumexp_3d_all",
+        "logsumexp_3d_dim",
+        "logsumexp_4d_all",
+        "logsumexp_4d_dim",
+        "logsumexp_5d_all",
+        "logsumexp_5d_dim",
+        "logsumexp_6d_all",
+        "logsumexp_6d_dim",
+        "logsumexp_5d_all_weighted",
+        "logsumexp_5d_dim_weighted",
+        "logsumexp_real_5d_all_complex_b",
+        "logsumexp_real_5d_dim_complex_b",
+        "logsumexp_4d_all_weighted",
+        "logsumexp_4d_dim_weighted",
+        "logsumexp_real_4d_all_complex_b",
+        "logsumexp_real_4d_dim_complex_b",
+        "logsumexp_real_1d_complex_b",
+        "logsumexp_real_2d_all_complex_b",
+        "logsumexp_real_2d_dim_complex_b",
+        "logsumexp_real_3d_all_complex_b",
+        "logsumexp_real_3d_dim_complex_b",
+        "logsumexp_complex_1d",
+        "logsumexp_complex_1d_real_b",
+        "logsumexp_complex_2d_all",
+        "logsumexp_complex_2d_all_real_b",
+        "logsumexp_complex_2d_dim",
+        "logsumexp_complex_2d_dim_real_b",
+        "logsumexp_complex_3d_all",
+        "logsumexp_complex_3d_all_real_b",
+        "logsumexp_complex_3d_dim",
+        "logsumexp_complex_3d_dim_real_b",
+        "logsumexp_complex_4d_all",
+        "logsumexp_complex_4d_dim",
+        "logsumexp_complex_5d_all",
+        "logsumexp_complex_5d_dim",
+        "logsumexp_complex_6d_all",
+        "logsumexp_complex_6d_dim",
+        "logsumexp_complex_5d_all_weighted",
+        "logsumexp_complex_5d_dim_weighted",
+        "logsumexp_complex_5d_all_real_b",
+        "logsumexp_complex_5d_dim_real_b",
+        "logsumexp_complex_4d_all_weighted",
+        "logsumexp_complex_4d_dim_weighted",
+        "logsumexp_complex_4d_all_real_b",
+        "logsumexp_complex_4d_dim_real_b"
+      ],
+      "module": "scifort_special_reductions_low",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp",
+      "source": "src/special/reductions_low.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_keepdims_2d",
+        "logsumexp_keepdims_3d",
+        "logsumexp_keepdims_4d",
+        "logsumexp_keepdims_5d",
+        "logsumexp_keepdims_6d",
+        "logsumexp_keepdims_5d_weighted",
+        "logsumexp_keepdims_real_5d_complex_b",
+        "logsumexp_keepdims_4d_weighted",
+        "logsumexp_keepdims_real_4d_complex_b",
+        "logsumexp_keepdims_real_2d_complex_b",
+        "logsumexp_keepdims_real_3d_complex_b",
+        "logsumexp_keepdims_complex_2d",
+        "logsumexp_keepdims_complex_2d_real_b",
+        "logsumexp_keepdims_complex_3d",
+        "logsumexp_keepdims_complex_3d_real_b",
+        "logsumexp_keepdims_complex_4d",
+        "logsumexp_keepdims_complex_5d",
+        "logsumexp_keepdims_complex_6d",
+        "logsumexp_keepdims_complex_5d_weighted",
+        "logsumexp_keepdims_complex_5d_real_b",
+        "logsumexp_keepdims_complex_4d_weighted",
+        "logsumexp_keepdims_complex_4d_real_b"
+      ],
+      "module": "scifort_special_reductions_low",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_keepdims",
+      "source": "src/special/reductions_low.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_signed_1d",
+        "logsumexp_signed_2d_all",
+        "logsumexp_signed_2d_dim",
+        "logsumexp_signed_3d_all",
+        "logsumexp_signed_3d_dim",
+        "logsumexp_signed_4d_all",
+        "logsumexp_signed_4d_dim",
+        "logsumexp_signed_5d_all",
+        "logsumexp_signed_5d_dim",
+        "logsumexp_signed_6d_all",
+        "logsumexp_signed_6d_dim",
+        "logsumexp_signed_5d_all_weighted",
+        "logsumexp_signed_5d_dim_weighted",
+        "logsumexp_signed_real_5d_all_complex_b",
+        "logsumexp_signed_real_5d_dim_complex_b",
+        "logsumexp_signed_4d_all_weighted",
+        "logsumexp_signed_4d_dim_weighted",
+        "logsumexp_signed_real_4d_all_complex_b",
+        "logsumexp_signed_real_4d_dim_complex_b",
+        "logsumexp_signed_real_1d_complex_b",
+        "logsumexp_signed_real_2d_all_complex_b",
+        "logsumexp_signed_real_2d_dim_complex_b",
+        "logsumexp_signed_real_3d_all_complex_b",
+        "logsumexp_signed_real_3d_dim_complex_b",
+        "logsumexp_signed_complex_1d",
+        "logsumexp_signed_complex_1d_real_b",
+        "logsumexp_signed_complex_2d_all",
+        "logsumexp_signed_complex_2d_all_real_b",
+        "logsumexp_signed_complex_2d_dim",
+        "logsumexp_signed_complex_2d_dim_real_b",
+        "logsumexp_signed_complex_3d_all",
+        "logsumexp_signed_complex_3d_all_real_b",
+        "logsumexp_signed_complex_3d_dim",
+        "logsumexp_signed_complex_3d_dim_real_b",
+        "logsumexp_signed_complex_4d_all",
+        "logsumexp_signed_complex_4d_dim",
+        "logsumexp_signed_complex_5d_all",
+        "logsumexp_signed_complex_5d_dim",
+        "logsumexp_signed_complex_6d_all",
+        "logsumexp_signed_complex_6d_dim",
+        "logsumexp_signed_complex_5d_all_weighted",
+        "logsumexp_signed_complex_5d_dim_weighted",
+        "logsumexp_signed_complex_5d_all_real_b",
+        "logsumexp_signed_complex_5d_dim_real_b",
+        "logsumexp_signed_complex_4d_all_weighted",
+        "logsumexp_signed_complex_4d_dim_weighted",
+        "logsumexp_signed_complex_4d_all_real_b",
+        "logsumexp_signed_complex_4d_dim_real_b"
+      ],
+      "module": "scifort_special_reductions_low",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_signed",
+      "source": "src/special/reductions_low.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "logsumexp_signed_keepdims_2d",
+        "logsumexp_signed_keepdims_3d",
+        "logsumexp_signed_keepdims_4d",
+        "logsumexp_signed_keepdims_5d",
+        "logsumexp_signed_keepdims_6d",
+        "logsumexp_signed_keepdims_5d_weighted",
+        "logsumexp_signed_keepdims_real_5d_complex_b",
+        "logsumexp_signed_keepdims_4d_weighted",
+        "logsumexp_signed_keepdims_real_4d_complex_b",
+        "logsumexp_signed_keepdims_real_2d_complex_b",
+        "logsumexp_signed_keepdims_real_3d_complex_b",
+        "logsumexp_signed_keepdims_complex_2d",
+        "logsumexp_signed_keepdims_complex_2d_real_b",
+        "logsumexp_signed_keepdims_complex_3d",
+        "logsumexp_signed_keepdims_complex_3d_real_b",
+        "logsumexp_signed_keepdims_complex_4d",
+        "logsumexp_signed_keepdims_complex_5d",
+        "logsumexp_signed_keepdims_complex_6d",
+        "logsumexp_signed_keepdims_complex_5d_weighted",
+        "logsumexp_signed_keepdims_complex_5d_real_b",
+        "logsumexp_signed_keepdims_complex_4d_weighted",
+        "logsumexp_signed_keepdims_complex_4d_real_b"
+      ],
+      "module": "scifort_special_reductions_low",
+      "observed_c_symbols": [],
+      "procedure": "logsumexp_signed_keepdims",
+      "source": "src/special/reductions_low.f90"
+    },
+    {
+      "arguments": [],
+      "classification": "candidate",
+      "configured": {},
+      "kind": "generic",
+      "members": [
+        "softmax_1d",
+        "softmax_2d",
+        "softmax_2d_dims",
+        "softmax_3d",
+        "softmax_3d_dims",
+        "softmax_4d",
+        "softmax_4d_dims",
+        "softmax_5d",
+        "softmax_5d_dims",
+        "softmax_6d",
+        "softmax_6d_dims",
+        "softmax_complex_1d",
+        "softmax_complex_2d",
+        "softmax_complex_2d_dims",
+        "softmax_complex_3d",
+        "softmax_complex_3d_dims",
+        "softmax_complex_4d",
+        "softmax_complex_4d_dims",
+        "softmax_complex_5d",
+        "softmax_complex_5d_dims",
+        "softmax_complex_6d",
+        "softmax_complex_6d_dims"
+      ],
+      "module": "scifort_special_reductions_low",
+      "observed_c_symbols": [],
+      "procedure": "softmax",
+      "source": "src/special/reductions_low.f90"
+    },
+    {
       "arguments": [
         {
           "attributes": [
@@ -81573,6 +84893,9 @@
       "kind": "function",
       "module": "scifort_student_t",
       "observed_c_symbols": [
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_t_ppf_elementwise_f64",
         "scifort_t_ppf_f64",
         "scifort_t_ppf_vec_f64"
@@ -85784,6 +89107,9 @@
       "kind": "function",
       "module": "scifort_tukeylambda",
       "observed_c_symbols": [
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_tukeylambda_ppf_elementwise_f64",
         "scifort_tukeylambda_ppf_f64",
         "scifort_tukeylambda_ppf_vec_f64"
@@ -88886,6 +92212,9 @@
       "kind": "function",
       "module": "scifort_weibull",
       "observed_c_symbols": [
+        "scifort_ppcc_max_f64",
+        "scifort_ppcc_plot_f64",
+        "scifort_probplot_f64",
         "scifort_weibull_max_isf_elementwise_f64",
         "scifort_weibull_max_isf_f64",
         "scifort_weibull_max_isf_vec_f64",
@@ -91363,6 +94692,7 @@
     "src/c_api/generated/powerlognorm_generated.f90": "5d9b4c34eaaed9f42b312b2dfe8a4febd7c8a031225caca6b0dc8fbd46ea6a53",
     "src/c_api/generated/powernorm_generated.f90": "96de04167e35693d6febb7ff7c878a9cd4b4dfa83471869593a86bcbcba1218b",
     "src/c_api/generated/probability_plot_generated.f90": "dba184d866466c23382049426b499c66547bdd2ed6c42beaab7d5d038135f255",
+    "src/c_api/generated/qmc_generated.f90": "46370f75a6035a964bfbfc1ebd8db8cc29cd8d824afa997aaea8df09458a1b68",
     "src/c_api/generated/randint_generated.f90": "8f6898dcabd883bfd1531e6b5c1961c7735997265d3af35059c3e405c8d2ae71",
     "src/c_api/generated/random_correlation_generated.f90": "3d10bd133c36b38889e12d86a043425b93b2afc36a2968ffe9e968ca67333cc0",
     "src/c_api/generated/random_table_generated.f90": "3ab77e13925e16ac12a9893e6859112e6945b404c34ce7ebe3c2fcfdfd0851cf",
@@ -91473,6 +94803,7 @@
     "src/c_api/powerlognorm_probability_bridge.f90": "77832c89f5f0d9a5b773795fc509eb478c17f96213e0c842f6bd4e4953f60829",
     "src/c_api/powernorm_probability_bridge.f90": "052975ecb1834c413a1b857599b1870091684bc18c77bd9ba1838f9d137eb15f",
     "src/c_api/probability_plot_bridge.f90": "422f1c915aa3243af5e4061dbc5d91b9ec2e2ce5915dbe9ebed6ef301423c2c2",
+    "src/c_api/qmc_bridge.f90": "f00774c57e77ea09a70683651982b792b4bb6641806fda29abb6ef7a8d9d84a4",
     "src/c_api/randint_probability_bridge.f90": "23ad0ee4128851ab5b99ed6982df55c21845934c69f54f4b9719637845880b39",
     "src/c_api/rayleigh_probability_bridge.f90": "c6edd121402a367e6a0173a944f2094d33cb0fc7ca76890042910998bbe29972",
     "src/c_api/rdist_probability_bridge.f90": "155d8327a5c69bc76133f9d3cb158fa8c2f4e48d140f24174316fcbf678b8c0a",
@@ -91686,8 +95017,8 @@
     "src/stats/powerlognorm.f90": "b10c078562bcaa4cee0d4f5054a092fd34cf1f696fb6ba32e694dfb0294dd333",
     "src/stats/powernorm.f90": "8b050f81cafaa40a0046335a34fa35abe57e5221d6f2cac618c82c810c84118c",
     "src/stats/probability_plot.f90": "585c1f2827850420f88add032f9ecd4c62cb12b14cbab9afa4c2f85f818e7ee4",
-    "src/stats/qmc.f90": "925e4ff68ff4778929e33b8e7de91a6b6d062fafcee5ff4c1cf3753b9faebb3b",
-    "src/stats/qmc_lloyd.f90": "a969a03e70118a75dcb70fe499facd8ce1635fa0cfd70c13acdc86a2ccc521e5",
+    "src/stats/qmc.f90": "b341cf951f78525fe9a3e19807e431a8792b87217f26773cc25cd7e036572416",
+    "src/stats/qmc_lloyd.f90": "6ac4e884686c271dcf638a74f7d5ff731727906831b1dc99a135404e013dd8f4",
     "src/stats/qmc_sobol_data.f90": "6109dadf992bab9623fed689cc24f1845f03a23ff55ff453b4739c48fee4d97f",
     "src/stats/randint.f90": "dd19b8eb3c22b74e024c73ffac5ce09064b05ea98d5493ad2ba13088f009ce42",
     "src/stats/random_correlation.f90": "8dc57eaaa5584c90b30dbf40f27fa3ae6c3dd6af393c80e11b730497820e59cd",
@@ -91728,5 +95059,44 @@
     "src/stats/yulesimon.f90": "4312231a8a7d512e17fe5d933feb51ab5414cfbaa5e8444238693e3b7e5c2e21",
     "src/stats/zipf.f90": "d181d9e885997ef7add97151c63d6845301d0325deca2e71ce920de00e755a10",
     "src/stats/zipfian.f90": "1496baa21fa07399d063ba8158e9d2fcc3b46c0c56001c412b5b0ea0c45f9729"
+  },
+  "syntax_projections": {
+    "src/special/hankel.f90": [
+      "two_argument_atan"
+    ],
+    "src/special/reductions_high_rank_weighted_11_15.f90": [
+      "assumed_rank"
+    ],
+    "src/special/reductions_high_rank_weighted_6_10.f90": [
+      "assumed_rank"
+    ],
+    "src/special/reductions_high_rank_weighted_support.f90": [
+      "assumed_rank",
+      "select_rank_all_branches"
+    ],
+    "src/special/reductions_low.f90": [
+      "assumed_rank",
+      "select_rank_all_branches"
+    ],
+    "src/stats/foldcauchy.f90": [
+      "two_argument_atan"
+    ],
+    "src/stats/power_transform_engine.f90": [
+      "assumed_rank",
+      "quiet_error_stop",
+      "select_rank_all_branches"
+    ],
+    "src/stats/probability_plot.f90": [
+      "quiet_error_stop"
+    ],
+    "src/stats/qmc_sobol_data.f90": [
+      "integer_literal_values_omitted"
+    ],
+    "src/stats/sample_distance.f90": [
+      "quiet_error_stop"
+    ],
+    "src/stats/skewcauchy.f90": [
+      "two_argument_atan"
+    ]
   }
 }

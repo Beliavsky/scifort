@@ -650,3 +650,10 @@ transport, complex128 Python buffers and success-only complex output publication
 The generated shape table records both logical native shapes and the physical
 leading real/imaginary component axis. See the
 [complex representation and error contract](../python/README.md#unitary-group-sampling-and-complex-arrays).
+
+
+The reviewed `qmc.json` manifest covers seven array utilities with `(n,d)`
+row/coordinate shapes, explicit logical flags and caller-owned RNG codecs.
+Optimizer adapters expose a distinct output copy. See the
+[QMC contract](../../docs/qmc_c_api.md) and
+[shape review](../../docs/qmc_bridge_shapes.md).

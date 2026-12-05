@@ -1,0 +1,253 @@
+# SPDX-License-Identifier: MIT
+"""QMC native/C/Python agreement, independent references and explicit-state safety."""
+import ctypes as C
+from fractions import Fraction
+import importlib.util
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import types
+import unittest
+
+import numpy as np
+from scipy.stats import qmc
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from build_library import build
+from scifort import _generated
+from scifort.random import RandomState
+from scifort._runtime import StateBuffer
+
+ROOT = Path(__file__).resolve().parents[3]
+SAMPLE = np.array([[.1,.2],[.4,.8],[.7,.3],[.9,.6]])
+
+
+def run(command, **kwargs):
+    result = subprocess.run([str(x) for x in command],capture_output=True,text=True,**kwargs)
+    if result.returncode:
+        raise AssertionError(f'{command}\n{result.stdout}\n{result.stderr}')
+    return result.stdout
+
+
+def radical_inverse(index, base):
+    value, place = Fraction(0), Fraction(1,base)
+    while index:
+        index, digit = divmod(index,base)
+        value += digit*place
+        place /= base
+    return float(value)
+
+
+class QMCTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        checked = os.environ.get('SCIFORT_QMC_CHECKED','1') != '0'
+        baseline = os.environ.get('SCIFORT_QMC_BASELINE')
+        if not shutil.which(os.environ.get('FC','gfortran')):
+            raise unittest.SkipTest('Fortran compiler required')
+        cls.handles = []
+        if baseline:
+            if os.name != 'nt':
+                raise unittest.SkipTest('focused DLL baseline mode requires Windows')
+            base = Path(baseline).resolve()
+            meta = json.loads((base/'build.json').read_text())
+            checked = '-fcheck=all' in meta['flags']
+            cls.compiler = meta['compiler_path']
+            cls.folder = ROOT/'build'/('qmc-checked' if checked else 'qmc-optimized')
+            cls.folder.mkdir(exist_ok=True)
+            cls.flags = ['-O0','-g','-fcheck=all','-fbacktrace','-ftrapv'] if checked else ['-O3']
+            cls.flags += ['-std=f2018','-fimplicit-none','-Werror=implicit-interface']
+            cls.path = cls.folder/'qmc.dll'
+            sources = ['src/stats/qmc_sobol_data.f90','src/stats/qmc_lloyd.f90',
+                       'src/stats/qmc.f90','src/c_api/rng_bridge.f90',
+                       'src/c_api/qmc_bridge.f90','src/c_api/generated/qmc_generated.f90']
+            run([cls.compiler,*cls.flags,'-shared','-fPIC','-I',base,'-J',cls.folder,
+                 *[ROOT/s for s in sources],base/'scifort.dll','-o',cls.path],cwd=cls.folder)
+            cls.links = [cls.path,base/'scifort.dll']
+            cls.includes = [cls.folder,base]
+            cls.directories = [cls.folder,base,*map(Path,meta['dll_directories'])]
+        else:
+            cls.path,meta = build(os.environ.get('FC','gfortran'),checked=checked)
+            cls.compiler = meta['compiler_path']
+            cls.flags = [f for f in meta['flags'] if f not in ('-shared','-fPIC')]
+            cls.folder = cls.path.parent/'qmc-test-clients'
+            cls.folder.mkdir(exist_ok=True)
+            cls.links,cls.includes = [cls.path],[cls.path.parent,cls.folder]
+            cls.directories = [cls.path.parent,*map(Path,meta['dll_directories'])]
+        if os.name == 'nt':
+            cls.handles = [os.add_dll_directory(str(p)) for p in cls.directories]
+        cls.addClassCleanup(lambda: [h.close() for h in cls.handles])
+        cls.library = C.CDLL(str(cls.path))
+        group = _generated.Qmc if hasattr(_generated,'Qmc') else None
+        focused = os.environ.get('SCIFORT_QMC_PYTHON')
+        if focused:
+            spec = importlib.util.spec_from_file_location('scifort._focused_qmc',focused)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            group = module.Qmc
+            if hasattr(_generated,'Qmc'):
+                assert _generated.Qmc._specs == group._specs
+        if group is None:
+            raise RuntimeError('regenerate the reviewed Python QMC interface')
+        cls.api = group(cls.library)
+        cls.owner = types.SimpleNamespace(_library=cls.library)
+        cls.environment = dict(os.environ,PATH=os.pathsep.join(map(str,cls.directories))+
+                               os.pathsep+os.environ.get('PATH',''))
+
+    def stream(self, seed=12345):
+        return RandomState(self.owner,seed)
+
+    def test_discrepancies_and_update_independent_scipy_values(self):
+        for index,method in enumerate(['CD','WD','MD','L2-star'],1):
+            result = self.api.discrepancy(SAMPLE,method=index)
+            self.assertEqual(result.status,0)
+            self.assertAlmostEqual(result.outputs['value'],qmc.discrepancy(SAMPLE,method=method),places=13)
+        point = np.array([.23,.67])
+        initial = self.api.discrepancy(SAMPLE,iterative=True).outputs['value']
+        result = self.api.update_discrepancy(point,SAMPLE,initial)
+        self.assertEqual(result.status,0)
+        expected = qmc.discrepancy(np.vstack([SAMPLE,point]))
+        self.assertAlmostEqual(result.outputs['value'],expected,places=13)
+
+    def test_scale_layout_strides_and_reverse(self):
+        lower,upper = np.array([-2.,1.]),np.array([3.,5.])
+        for sample in [SAMPLE,np.asfortranarray(SAMPLE),np.tile(SAMPLE,(2,1))[::2]]:
+            original = sample.copy()
+            result = self.api.scale(sample,lower,upper)
+            self.assertEqual(result.status,0)
+            np.testing.assert_allclose(result.outputs['scaled'],qmc.scale(sample,lower,upper),rtol=1e-15)
+            reverse = self.api.scale(result.outputs['scaled'],lower,upper,reverse=True)
+            np.testing.assert_allclose(reverse.outputs['scaled'],sample,atol=1e-15)
+            np.testing.assert_array_equal(sample,original)
+        self.assertEqual(self.api.scale(np.empty((0,2)),lower,upper).status,0)
+        self.assertEqual(self.api.scale(np.empty((3,0)),np.empty(0),np.empty(0)).status,0)
+
+    def test_geometric_discrepancy_independent_scipy_values(self):
+        for method_id,method in enumerate(['mindist','mst'],1):
+            for metric_id,metric in enumerate(['euclidean','cityblock'],1):
+                result = self.api.geometric_discrepancy(SAMPLE,method_id,metric_id)
+                self.assertEqual(result.status,0)
+                expected = qmc.geometric_discrepancy(SAMPLE,method=method,metric=metric)
+                self.assertAlmostEqual(result.outputs['value'],expected,places=13)
+
+    def test_radical_inverse_exact_values_scramble_replay_and_empty_state(self):
+        state = self.stream()
+        before = state.state
+        for base in [2,3,7]:
+            result = self.api.van_der_corput(state,base=base,start_index=5,n=13)
+            self.assertEqual(result.status,0)
+            expected = [radical_inverse(k,base) for k in range(5,18)]
+            np.testing.assert_allclose(result.outputs['sequence'],expected,atol=2e-16,rtol=0)
+            np.testing.assert_array_equal(state.state,before)
+        snapshot = state.state
+        one = self.api.van_der_corput(state,base=3,n=11,scramble=True)
+        consumed = state.state
+        state.set_state(snapshot)
+        two = self.api.van_der_corput(state,base=3,n=11,scramble=True)
+        np.testing.assert_array_equal(one.outputs['sequence'],two.outputs['sequence'])
+        np.testing.assert_array_equal(state.state,consumed)
+        self.assertFalse(np.array_equal(consumed,snapshot))
+        self.assertTrue(np.all((one.outputs['sequence'] >= 0)&(one.outputs['sequence'] < 1)))
+        before = state.state
+        self.assertEqual(self.api.van_der_corput(state,n=0,scramble=True).status,0)
+        np.testing.assert_array_equal(state.state,before)
+        boundary = self.api.van_der_corput(state,start_index=np.iinfo(np.intc).max,n=1)
+        self.assertEqual(boundary.status,0)
+        self.assertEqual(boundary.outputs['sequence'][0],radical_inverse(np.iinfo(np.intc).max,2))
+        output = np.full(2,42.)
+        result = self.api.van_der_corput(state,start_index=np.iinfo(np.intc).max,n=2,
+                                       scramble=True,out={'sequence':output})
+        self.assertEqual(result.status,2)
+        np.testing.assert_array_equal(output,[42.,42.])
+        np.testing.assert_array_equal(state.state,before)
+
+    def test_optimizers_copy_inputs_replay_and_preserve_column_strata(self):
+        sample = np.random.default_rng(123).random((10,2))
+        original = sample.copy()
+        state = self.stream()
+        before = state.state
+        result = self.api.random_cd(state,sample,n_iters=40,n_nochange=15)
+        self.assertEqual(result.status,0)
+        optimized = result.outputs['optimized']
+        for j in range(2):
+            np.testing.assert_array_equal(np.sort(optimized[:,j]),np.sort(sample[:,j]))
+        self.assertLessEqual(qmc.discrepancy(optimized),qmc.discrepancy(sample)+1e-14)
+        self.assertLessEqual(result.outputs['n_accepted'],result.outputs['n_performed'])
+        self.assertLessEqual(result.outputs['n_performed'],40)
+        state.set_state(before)
+        replay = self.api.random_cd(state,sample,n_iters=40,n_nochange=15)
+        np.testing.assert_array_equal(replay.outputs['optimized'],optimized)
+        lloyd = self.api.lloyd(sample,maxiter=1)
+        self.assertEqual(lloyd.status,0)
+        self.assertTrue(np.all((lloyd.outputs['optimized'] >= 0)&(lloyd.outputs['optimized'] <= 1)))
+        self.assertEqual(lloyd.outputs['n_iterations'],1)
+        np.testing.assert_array_equal(sample,original)
+        skipped = self.api.lloyd(sample,maxiter=0)
+        np.testing.assert_array_equal(skipped.outputs['optimized'],sample)
+        self.assertEqual(skipped.outputs['n_iterations'],0)
+        before = state.state
+        self.assertEqual(self.api.random_cd(state,np.empty((0,2))).status,0)
+        np.testing.assert_array_equal(state.state,before)
+
+    def test_invalid_data_options_shapes_aliases_and_state_ownership(self):
+        for sample in [np.empty((0,2)),np.array([[np.nan,.3]]),np.array([[np.inf,.3]]),
+                       np.array([[-.1,.3]]),np.array([[1.1,.3]])]:
+            result = self.api.discrepancy(sample)
+            self.assertEqual(result.status,2)
+            self.assertTrue(np.isnan(result.outputs['value']))
+        for method in [0,5]:
+            self.assertEqual(self.api.discrepancy(SAMPLE,method=method).status,2)
+        self.assertEqual(self.api.geometric_discrepancy(SAMPLE,metric=3).status,2)
+        with self.assertRaises(ValueError):
+            self.api.scale(SAMPLE,np.zeros(3),np.ones(2))
+        with self.assertRaises(ValueError):
+            self.api.scale(SAMPLE,np.zeros(2),np.ones(2),out={'scaled':SAMPLE})
+        with self.assertRaises(TypeError):
+            self.api.discrepancy(SAMPLE,iterative=1)
+        foreign = StateBuffer(C.CDLL(str(self.path)),self.stream().state)
+        with self.assertRaises(TypeError):
+            self.api.van_der_corput(foreign,n=3)
+        bad = StateBuffer(self.library,np.zeros(6,dtype=np.int64))
+        result = self.api.van_der_corput(bad,n=0)
+        self.assertEqual(result.status,4)
+        state = self.stream()
+        before = state.state
+        self.assertEqual(self.api.random_cd(state,SAMPLE,n_iters=-1).status,2)
+        np.testing.assert_array_equal(state.state,before)
+        self.assertEqual(self.api.lloyd(SAMPLE,tol=-1).status,2)
+
+    def test_full_api_owner_construction(self):
+        if os.environ.get('SCIFORT_QMC_BASELINE'):
+            self.skipTest('full owner construction requires the complete library')
+        from scifort import Scifort
+        owner = Scifort(self.path,dll_directories=self.directories)
+        self.assertEqual(owner.qmc.discrepancy(SAMPLE).status,0)
+        state = owner.rng(12345)
+        result = owner.qmc.van_der_corput(state,n=8)
+        self.assertEqual(result.status,0)
+        np.testing.assert_array_equal(result.outputs['sequence'],[0.,.5,.25,.75,.125,.625,.375,.875])
+
+    def test_native_fortran_and_c_cpp_clients(self):
+        include_flags = [x for folder in self.includes for x in ('-I',str(folder))]
+        suffix = '.exe' if os.name == 'nt' else ''
+        native = self.folder/('native-client'+suffix)
+        run([self.compiler,*self.flags,*include_flags,'-J',self.folder,
+             ROOT/'test/qmc_reference.f90',ROOT/'test/test_qmc_c_api.f90',
+             *self.links,'-o',native],cwd=self.folder)
+        self.assertIn('PASS',run([native],env=self.environment))
+        for compiler,standard in [('gcc','c11'),('g++','c++11')]:
+            driver = Path(self.compiler).with_name(compiler+('.exe' if os.name=='nt' else ''))
+            if not driver.exists():
+                driver = shutil.which(compiler)
+            if not driver:
+                self.fail(f'{compiler} required for header/client checks')
+            client = self.folder/(compiler.replace('+','p')+'-client'+suffix)
+            run([driver,'-std='+standard,'-Wall','-Wextra','-Werror','-I',ROOT/'include',
+                 ROOT/'bindings/python/tests/fixtures/qmc_c_client.c',self.path,'-lm','-o',client],cwd=self.folder)
+            self.assertIn('PASS',run([client],env=self.environment))
+
+
+if __name__ == '__main__':
+    unittest.main()

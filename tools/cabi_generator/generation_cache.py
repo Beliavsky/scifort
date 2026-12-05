@@ -127,7 +127,13 @@ def cacheable_source(text):
     return True
 
 
-def parse_source(path):
+def note_parse():
+    cache = _ACTIVE.get()
+    if cache is not None:
+        cache.stats['parses'] += 1
+
+
+def parse_source(path, *, retain=True):
     """Keep fparser objects in memory only; preserve file-reader INCLUDE behavior."""
     path = Path(path).resolve()
     cache = _ACTIVE.get()
@@ -139,13 +145,12 @@ def parse_source(path):
         cache.stats['memory_hits'] += 1
         return cache.trees[key]
     reader = FortranFileReader(str(path))
+    note_parse()
     try:
         tree = ParserFactory().create(std='f2008')(reader)
     finally:
         reader.close_source()
-    if cache is not None:
-        cache.stats['parses'] += 1
-    if key is not None:
+    if key is not None and retain:
         cache.trees[key] = tree
     return tree
 

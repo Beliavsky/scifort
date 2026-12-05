@@ -1,3 +1,21 @@
+## 2026-12-04 - QMC adapters and audit syntax projections
+
+The seven QMC bridge adapters, generator policies, interface tests and audit
+compatibility tooling are original MIT SciFort code. They call existing native
+QMC routines; no numerical implementation, constants, dependency or external
+source was imported. Existing QMC/Sobol/Lloyd SciPy, BSD and direction-number
+provenance and source notices are unchanged. Tests compare installed SciPy,
+rational radical inverses and the existing native QMC reference fixture; they
+do not import implementation code. Audit-only projections preserve source
+hashes and declarations, label transformed syntax and never feed wrapper
+generation or numerical execution. Omitted literal values remain untouched
+in source and compiled artifacts. Native van der Corput adds an original
+index-range guard and safe integer-expression grouping; its algorithm, data
+and third-party source notices are preserved. The Sobol direction recurrence
+uses ISHFT in place of signed multiplication by a power of two, preserving
+low-word bit patterns without signed overflow. This is a local arithmetic
+refactoring of the existing attributed implementation, not a new import.
+
 ## 2026-12-04 - Incremental generator and public API audit
 
 The scoped cache, dependency-summary reuse, API audit, documentation and tests
