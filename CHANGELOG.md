@@ -1,3 +1,12 @@
+## 2026-12-05 - Cross-project interface generator targets
+
+- Keep current ABI implementation focused on SciFort; defer other integrations
+  while preserving a reusable boundary for a future standalone generator.
+- Record fstatsmodels and fscikit-learn as generator compatibility targets,
+  with shared int64, object ownership, output sizing and dependency requirements.
+- Separate reusable tooling from project policies/facades and require compiled
+  native/C/Python integration evidence before claiming cross-project support.
+
 ## 2026-12-05 - QMC distribution and Poisson-disk interfaces
 
 - Add generated C/Python QMC multinomial and multivariate-normal owners,

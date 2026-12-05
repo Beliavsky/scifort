@@ -146,6 +146,15 @@ Never trade away correctness or provenance merely to add more functions.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.
+- Keep C ABI generator implementation project-independent. SciFort,
+  fstatsmodels and fscikit-learn are compatibility targets; project-specific
+  names, numerical policies, bridge procedures and Python facades belong in
+  each consuming project's configuration/integration layer. Follow the
+  cross-project requirements in `tools/cabi_generator/README.md`; do not claim
+  support for another project without a representative compiled integration.
+  Current ABI work is limited to SciFort; defer the other projects' integrations
+  until explicitly requested. Preserve the tool directory as the boundary for
+  eventual extraction into a separately versioned standalone generator.
 - Use `newunit=` for file I/O and `i0` for unrestricted integer output.
 - Put one statement on each line.
 - Keep lines at or below 100 columns when practical and never exceed the

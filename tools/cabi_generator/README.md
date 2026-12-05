@@ -6,6 +6,81 @@ argument policies come from a JSON manifest. Its independent arithmetic fixture
 does not depend on SciFort. The intended extraction boundary is this directory;
 SciFort configuration and integration artifacts remain in the parent project.
 
+## Cross-project compatibility targets
+
+The generator is intended to serve SciFort,
+[fstatsmodels](https://github.com/Beliavsky/fstatsmodels) and
+[fscikit-learn](https://github.com/Beliavsky/fscikit-learn). This is a development
+requirement, not a claim that the latter two projects have working generated
+bindings today. The independent arithmetic fixture establishes basic
+project independence; it does not validate those projects' numerical APIs,
+build dependencies or object lifetimes.
+
+Current implementation and ABI work is focused on SciFort. Defer integration
+with fstatsmodels and fscikit-learn until explicitly requested; their needs
+guide reusable design, not the current implementation scope. In particular,
+the next int64 work should first serve SciFort interfaces and independent
+generator fixtures. Cross-project integration is not a prerequisite for
+improving SciFort's ABI.
+
+Keep three layers separate:
+
+1. The reusable parser, contract validation, C/Fortran generation, Python
+   runtime, dependency planning and tests belong in this tool directory.
+2. Each consuming project owns its manifests, symbol prefix, kind mapping,
+   status/option/RNG policies, shape contracts, dependency configuration and
+   thin native bridge procedures. Do not embed a project's names, layouts or
+   numerical conventions in reusable generation logic.
+3. Each project owns its Python package and ergonomic model/result interfaces.
+   Generate transport and ownership plumbing where supported; preserve
+   project-specific fit, predict, inference and missing-value semantics in
+   that project's bridge/facade layer.
+
+Representative integration targets are:
+
+| Project | First compiled integration | Requirements to exercise |
+| --- | --- | --- |
+| SciFort | Existing array utilities and persistent samplers | Shapes, flags, explicit RNG, buffers and handle lifetime |
+| fstatsmodels | OLS with coefficient and covariance retrieval | A returned derived-type result, optional fitting options, array results and diagnostics |
+| fscikit-learn | A fitted scaler or linear regressor with transform/predict | Type-bound methods behind owning handles, feature dimensions and repeated calls |
+
+The latter two rows are proposed validation cases, not implemented interfaces.
+Inspect each exact native interface before designing its manifest. In
+particular, fstatsmodels' public OLS example returns a `regression_results`
+object; the inspected fscikit-learn sources use estimator types, sparse
+matrices and allocatable results, and its FPM configuration includes vendored
+dependencies. Do not assume the existing scalar/array subset wraps these
+directly or that the present build planner covers their complete dependency
+graphs.
+
+Prioritize shared capabilities with concrete uses across these projects:
+
+- Explicit int32/int64 scalar and array contracts, checked conversions and
+  Python dtypes. Sparse indices and large dimensions need an explicit width
+  and index-base policy; do not silently narrow them.
+- Stateful fit/predict/result objects using reviewed native bridges and opaque
+  owning handles, with dimension queries and caller-owned output buffers.
+  Allocatable arrays and derived-type layouts must remain inside Fortran.
+- Explicit variable-output capacity/query protocols, optional arguments,
+  enum/string options and status/diagnostic policies. Do not guess these from
+  procedure names or expose compiler-dependent character descriptors.
+- Project-selectable source roots and dependency/link inputs, plus isolated
+  builds that account for vendored numerical code and module-name collisions.
+
+Require a small native/C/Python agreement test from each target project before
+claiming cross-project support. Include invalid shapes/options, output sizing,
+close/use-after-close behavior and build reproducibility where relevant.
+Keep generator regression fixtures small and independent of the consuming
+repositories; put full numerical comparisons in each project. Do not copy
+numerical implementations into the generator to make integration tests pass.
+
+There should be one maintained generator implementation, eventually published
+as a separately versioned tool. Consumers should pin that version and own
+their configuration and checked-in artifacts. While development remains in
+SciFort, preserve this directory as the extraction boundary rather than
+creating diverging copies in the other projects. Python facades can use the
+generated C ABI; future R, MATLAB and Octave interfaces should reuse it.
+
 Version 0.3 supports private-by-default modules with explicit public exports,
 directly defined functions with `result(...)`, explicit scalar `real(kind)`
 argument/result declarations, and `intent(in)` inputs. Elemental functions can
