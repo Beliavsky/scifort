@@ -5386,3 +5386,12 @@ requested count `nt`; Python infers exact output lengths. Optional `out=`
 supplies typed caller-owned buffers. See [zero interfaces](../../docs/special_zeros_c_api.md)
 for root/companion names, the Y0 derivative-sign convention, complex layout,
 count limits and failure-preserving copies.
+
+## Airy values and Bessel derivatives
+
+`api.airy_values` adds real scalar/bulk scaled Airy values and Airy integrals,
+plus complex scaled Airy arrays. `api.bessel_derivatives` and
+`api.complex_bessel_derivatives` provide paired real/complex derivative arrays;
+real scalar calls are also available. Derivative order `n` defaults to 1 and
+`out=` accepts caller-owned buffers. See [value/derivative contracts](../../docs/special_values_c_api.md)
+for shapes, scaling, signed integral limits, branch conventions and status codes.

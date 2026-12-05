@@ -179,6 +179,9 @@ contains
     end subroutine airy_complex
 
     pure elemental subroutine airye_real(x, eai, eaip, ebi, ebip)
+        !! Evaluate real scaled Airy values and first derivatives.
+        !! For x >= 0, scale Ai/Ai' by exp(zeta), Bi/Bi' by exp(-zeta),
+        !! where zeta = 2*x**(3/2)/3. For x < 0, Ai/Ai' are NaN and Bi/Bi' unscaled.
         real(dp), intent(in) :: x !! real Airy argument
         real(dp), intent(out) :: eai !! exponentially scaled Ai(x)
         real(dp), intent(out) :: eaip !! exponentially scaled Ai'(x)
@@ -226,6 +229,9 @@ contains
     end subroutine airye_real
 
     pure elemental subroutine airye_complex(z, eai, eaip, ebi, ebip)
+        !! Evaluate principal-branch complex scaled Airy values and derivatives.
+        !! Scale Ai/Ai' by exp(zeta), Bi/Bi' by exp(-abs(real(zeta))),
+        !! with zeta = 2*z*sqrt(z)/3. Nonfinite arguments produce complex NaNs.
         complex(dp), intent(in) :: z !! complex Airy argument
         complex(dp), intent(out) :: eai !! exponentially scaled Ai(z)
         complex(dp), intent(out) :: eaip !! exponentially scaled Ai'(z)
@@ -802,6 +808,8 @@ contains
     end function positive_scaled_exp
 
     pure elemental subroutine itairy(x, apt, bpt, ant, bnt)
+        !! Integrate Ai(t), Bi(t), Ai(-t) and Bi(-t) from zero to signed limit x.
+        !! Negative limits reverse orientation; infinite limits use analytic limits.
         real(dp), intent(in) :: x !! real upper integration limit
         real(dp), intent(out) :: apt !! integral of Ai(t) from 0 to x
         real(dp), intent(out) :: bpt !! integral of Bi(t) from 0 to x

@@ -20926,6 +20926,65 @@
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "airy_values": {
+      "manifests": [
+        "bindings/cabi_config/airy_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "bessel_derivatives": {
+      "manifests": [
+        "bindings/cabi_config/bessel_derivatives.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_jvp": {
+          "n": 1
+        },
+        "values_jvp_array": {
+          "n": 1
+        },
+        "values_yvp": {
+          "n": 1
+        },
+        "values_yvp_array": {
+          "n": 1
+        },
+        "values_ivp": {
+          "n": 1
+        },
+        "values_ivp_array": {
+          "n": 1
+        },
+        "values_kvp": {
+          "n": 1
+        },
+        "values_kvp_array": {
+          "n": 1
+        }
+      }
+    },
+    "complex_bessel_derivatives": {
+      "manifests": [
+        "bindings/cabi_config/complex_bessel_derivatives.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_jvp_array": {
+          "n": 1
+        },
+        "values_yvp_array": {
+          "n": 1
+        },
+        "values_ivp_array": {
+          "n": 1
+        },
+        "values_kvp_array": {
+          "n": 1
+        }
+      }
     }
   },
   "reduction_facades": {

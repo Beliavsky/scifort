@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2090,
+    "array_adapters": 2107,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3355,
-    "python": 3268,
+    "exports": 3372,
+    "python": 3285,
     "scalar": 1172
   },
   "procedures": [
@@ -61,6 +61,36 @@
       "module": "scifort_airy",
       "procedure": "itairy",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_airye_f64",
+      "module": "scifort_airy_values_bridge",
+      "procedure": "values_airye",
+      "python": "airy_values.airye"
+    },
+    {
+      "array_adapter": "scifort_airye_array_f64",
+      "module": "scifort_airy_values_bridge",
+      "procedure": "values_airye_array",
+      "python": "airy_values.airye_array"
+    },
+    {
+      "array_adapter": "scifort_complex_airye_array_f64",
+      "module": "scifort_airy_values_bridge",
+      "procedure": "values_complex_airye_array",
+      "python": "airy_values.complex_airye_array"
+    },
+    {
+      "array_adapter": "scifort_itairy_f64",
+      "module": "scifort_airy_values_bridge",
+      "procedure": "values_itairy",
+      "python": "airy_values.itairy"
+    },
+    {
+      "array_adapter": "scifort_itairy_array_f64",
+      "module": "scifort_airy_values_bridge",
+      "procedure": "values_itairy_array",
+      "python": "airy_values.itairy_array"
     },
     {
       "bulk": "scifort_alpha_cdf_vec_f64",
@@ -461,6 +491,54 @@
       "python": "bernoulli.sf",
       "scalar": "scifort_bernoulli_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_ivp_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_ivp",
+      "python": "bessel_derivatives.ivp"
+    },
+    {
+      "array_adapter": "scifort_ivp_array_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_ivp_array",
+      "python": "bessel_derivatives.ivp_array"
+    },
+    {
+      "array_adapter": "scifort_jvp_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_jvp",
+      "python": "bessel_derivatives.jvp"
+    },
+    {
+      "array_adapter": "scifort_jvp_array_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_jvp_array",
+      "python": "bessel_derivatives.jvp_array"
+    },
+    {
+      "array_adapter": "scifort_kvp_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_kvp",
+      "python": "bessel_derivatives.kvp"
+    },
+    {
+      "array_adapter": "scifort_kvp_array_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_kvp_array",
+      "python": "bessel_derivatives.kvp_array"
+    },
+    {
+      "array_adapter": "scifort_yvp_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_yvp",
+      "python": "bessel_derivatives.yvp"
+    },
+    {
+      "array_adapter": "scifort_yvp_array_f64",
+      "module": "scifort_bessel_derivatives_bridge",
+      "procedure": "values_yvp_array",
+      "python": "bessel_derivatives.yvp_array"
     },
     {
       "bulk_generated": false,
@@ -4196,6 +4274,30 @@
       "python": "chi.sf",
       "scalar": "scifort_chi_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_complex_ivp_array_f64",
+      "module": "scifort_complex_bessel_derivatives_bridge",
+      "procedure": "values_ivp_array",
+      "python": "complex_bessel_derivatives.ivp_array"
+    },
+    {
+      "array_adapter": "scifort_complex_jvp_array_f64",
+      "module": "scifort_complex_bessel_derivatives_bridge",
+      "procedure": "values_jvp_array",
+      "python": "complex_bessel_derivatives.jvp_array"
+    },
+    {
+      "array_adapter": "scifort_complex_kvp_array_f64",
+      "module": "scifort_complex_bessel_derivatives_bridge",
+      "procedure": "values_kvp_array",
+      "python": "complex_bessel_derivatives.kvp_array"
+    },
+    {
+      "array_adapter": "scifort_complex_yvp_array_f64",
+      "module": "scifort_complex_bessel_derivatives_bridge",
+      "procedure": "values_yvp_array",
+      "python": "complex_bessel_derivatives.yvp_array"
     },
     {
       "array_adapter": "scifort_alpha_loglikelihood_f64",

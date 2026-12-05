@@ -1,3 +1,12 @@
+## 2026-12-05 - Scaled Airy, Airy integral and Bessel derivative interfaces
+
+- Add 17 generated scalar/bulk C and Python interfaces using existing generator
+  policies, paired arrays, explicit complex packing and caller-owned outputs.
+- Document bridge shapes, Airy scaling and integration conventions, derivative
+  defaults, numerical NaN behavior and counter-overflow guards.
+- Preserve numerical algorithms; validate native/C agreement, C/C++ clients,
+  SciPy values, independent integral quadrature and existing native regressions.
+
 ## 2026-12-05 - Allocatable-result ABI contracts and special-function zeros
 
 - Add opt-in allocated-output staging and scalar-derived exact output extents

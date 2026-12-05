@@ -1,3 +1,15 @@
+## 2026-12-05 - Airy values and Bessel derivative transport
+
+The scalar/paired-array bridges, generator configuration and ABI integration tests
+are original MIT SciFort code. They call existing Airy and real/complex Bessel
+routines without changing numerical algorithms or coefficients. Native source
+edits add procedure summaries only. Existing Airy DLMF and Bessel provenance,
+including applicable BSD MATH77 notices, remains unchanged. No implementation,
+constants, dependency or license was imported. Reference tests use installed
+SciPy special functions, SciPy adaptive quadrature of Airy functions and existing
+native regression assertions. Direct quadrature avoids the observed loss of
+accuracy in SciPy 1.15.3 itairy at x=5; it does not replace any implementation.
+
 ## 2026-12-05 - Allocatable-result interfaces and zero routines
 
 The allocated-output generator policies, staging/validation logic, scalar-derived

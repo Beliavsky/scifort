@@ -27,6 +27,8 @@ module scifort_bessel_derivatives
 contains
 
     pure elemental function jvp(v, x, n) result(y)
+        !! Evaluate the nth argument derivative of Bessel J using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real cylindrical-Bessel order
         real(dp), intent(in) :: x !! real argument accepted by jv for this order
         integer, intent(in), optional :: n !! derivative order with respect to x, >= 0 (default 1)
@@ -45,6 +47,8 @@ contains
     end function jvp
 
     pure elemental function yvp(v, x, n) result(y)
+        !! Evaluate the nth argument derivative of Bessel Y using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real cylindrical-Bessel order
         real(dp), intent(in) :: x !! nonnegative real argument accepted by yv
         integer, intent(in), optional :: n !! derivative order with respect to x, >= 0 (default 1)
@@ -63,6 +67,8 @@ contains
     end function yvp
 
     pure elemental function ivp(v, x, n) result(y)
+        !! Evaluate the nth argument derivative of Bessel I using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real modified-Bessel-I order
         real(dp), intent(in) :: x !! real argument accepted by iv for this order
         integer, intent(in), optional :: n !! derivative order with respect to x, >= 0 (default 1)
@@ -81,6 +87,8 @@ contains
     end function ivp
 
     pure elemental function kvp(v, x, n) result(y)
+        !! Evaluate the nth argument derivative of Bessel K using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real modified-Bessel-K order
         real(dp), intent(in) :: x !! nonnegative real argument accepted by kv
         integer, intent(in), optional :: n !! derivative order with respect to x, >= 0 (default 1)

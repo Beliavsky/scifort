@@ -143,7 +143,7 @@ Never trade away correctness or provenance merely to add more functions.
   bridge procedures, reviewed probability-plot bridge procedures, and reviewed
   power-transform bridge procedures and reviewed distribution-summary, density and
   multivariate-sampling batch bridges, reviewed QMC array utility, engine and sampler bridges,
-  and reviewed Airy/Bessel zero result procedures.
+  and reviewed Airy/Bessel zero result procedures and Airy-value/Bessel-derivative bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

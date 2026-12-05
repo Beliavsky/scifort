@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3355 |
+| exports | 3372 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2090 |
+| array_adapters | 2107 |
 | elementwise | 1172 |
-| python | 3268 |
+| python | 3285 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -21,6 +21,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_airy | airye |  |  |  |  |  |
 | scifort_airy | bi_zeros |  |  | scifort_bi_zeros_f64 |  | airy_zeros.bi_zeros |
 | scifort_airy | itairy |  |  |  |  |  |
+| scifort_airy_values_bridge | values_airye |  |  | scifort_airye_f64 |  | airy_values.airye |
+| scifort_airy_values_bridge | values_airye_array |  |  | scifort_airye_array_f64 |  | airy_values.airye_array |
+| scifort_airy_values_bridge | values_complex_airye_array |  |  | scifort_complex_airye_array_f64 |  | airy_values.complex_airye_array |
+| scifort_airy_values_bridge | values_itairy |  |  | scifort_itairy_f64 |  | airy_values.itairy |
+| scifort_airy_values_bridge | values_itairy_array |  |  | scifort_itairy_array_f64 |  | airy_values.itairy_array |
 | scifort_alpha_probability_bridge | alpha_cdf | scifort_alpha_cdf_f64 | scifort_alpha_cdf_vec_f64 |  | scifort_alpha_cdf_elementwise_f64 | alpha.cdf |
 | scifort_alpha_probability_bridge | alpha_isf | scifort_alpha_isf_f64 | scifort_alpha_isf_vec_f64 |  | scifort_alpha_isf_elementwise_f64 | alpha.isf |
 | scifort_alpha_probability_bridge | alpha_logcdf | scifort_alpha_logcdf_f64 | scifort_alpha_logcdf_vec_f64 |  | scifort_alpha_logcdf_elementwise_f64 | alpha.logcdf |
@@ -61,6 +66,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_bernoulli_probability_bridge | bernoulli_pmf | scifort_bernoulli_pmf_f64 | scifort_bernoulli_pmf_vec_f64 |  | scifort_bernoulli_pmf_elementwise_f64 | bernoulli.pmf |
 | scifort_bernoulli_probability_bridge | bernoulli_ppf | scifort_bernoulli_ppf_f64 | scifort_bernoulli_ppf_vec_f64 |  | scifort_bernoulli_ppf_elementwise_f64 | bernoulli.ppf |
 | scifort_bernoulli_probability_bridge | bernoulli_sf | scifort_bernoulli_sf_f64 | scifort_bernoulli_sf_vec_f64 |  | scifort_bernoulli_sf_elementwise_f64 | bernoulli.sf |
+| scifort_bessel_derivatives_bridge | values_ivp |  |  | scifort_ivp_f64 |  | bessel_derivatives.ivp |
+| scifort_bessel_derivatives_bridge | values_ivp_array |  |  | scifort_ivp_array_f64 |  | bessel_derivatives.ivp_array |
+| scifort_bessel_derivatives_bridge | values_jvp |  |  | scifort_jvp_f64 |  | bessel_derivatives.jvp |
+| scifort_bessel_derivatives_bridge | values_jvp_array |  |  | scifort_jvp_array_f64 |  | bessel_derivatives.jvp_array |
+| scifort_bessel_derivatives_bridge | values_kvp |  |  | scifort_kvp_f64 |  | bessel_derivatives.kvp |
+| scifort_bessel_derivatives_bridge | values_kvp_array |  |  | scifort_kvp_array_f64 |  | bessel_derivatives.kvp_array |
+| scifort_bessel_derivatives_bridge | values_yvp |  |  | scifort_yvp_f64 |  | bessel_derivatives.yvp |
+| scifort_bessel_derivatives_bridge | values_yvp_array |  |  | scifort_yvp_array_f64 |  | bessel_derivatives.yvp_array |
 | scifort_bessel_zeros | bessel_zeros_status_invalid_argument |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_numerical_failure |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_success |  |  |  |  |  |
@@ -617,6 +630,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_chi_probability_bridge | chi_pdf | scifort_chi_pdf_f64 | scifort_chi_pdf_vec_f64 |  | scifort_chi_pdf_elementwise_f64 | chi.pdf |
 | scifort_chi_probability_bridge | chi_ppf | scifort_chi_ppf_f64 | scifort_chi_ppf_vec_f64 |  | scifort_chi_ppf_elementwise_f64 | chi.ppf |
 | scifort_chi_probability_bridge | chi_sf | scifort_chi_sf_f64 | scifort_chi_sf_vec_f64 |  | scifort_chi_sf_elementwise_f64 | chi.sf |
+| scifort_complex_bessel_derivatives_bridge | values_ivp_array |  |  | scifort_complex_ivp_array_f64 |  | complex_bessel_derivatives.ivp_array |
+| scifort_complex_bessel_derivatives_bridge | values_jvp_array |  |  | scifort_complex_jvp_array_f64 |  | complex_bessel_derivatives.jvp_array |
+| scifort_complex_bessel_derivatives_bridge | values_kvp_array |  |  | scifort_complex_kvp_array_f64 |  | complex_bessel_derivatives.kvp_array |
+| scifort_complex_bessel_derivatives_bridge | values_yvp_array |  |  | scifort_complex_yvp_array_f64 |  | complex_bessel_derivatives.yvp_array |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_loglikelihood |  |  | scifort_alpha_loglikelihood_f64 |  | likelihood_bridge.alpha_loglikelihood |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_nnlf |  |  | scifort_alpha_nnlf_f64 |  | likelihood_bridge.alpha_nnlf |
 | scifort_continuous_likelihood_bridge | likelihood_anglit_loglikelihood |  |  | scifort_anglit_loglikelihood_f64 |  | likelihood_bridge.anglit_loglikelihood |

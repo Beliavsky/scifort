@@ -1,0 +1,255 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "eai",
+        "eaip",
+        "ebi",
+        "ebip",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_airye",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_airye_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "eai",
+        "eaip",
+        "ebi",
+        "ebip",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_airye_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eai": [
+          "count"
+        ],
+        "eaip": [
+          "count"
+        ],
+        "ebi": [
+          "count"
+        ],
+        "ebip": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_airye_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "eai",
+        "eaip",
+        "ebi",
+        "ebip",
+        "status"
+      ],
+      "complex_arrays": {
+        "eai": "interleaved_f64",
+        "eaip": "interleaved_f64",
+        "ebi": "interleaved_f64",
+        "ebip": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_complex_airye_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "eai": [
+          "count"
+        ],
+        "eaip": [
+          "count"
+        ],
+        "ebi": [
+          "count"
+        ],
+        "ebip": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_airye_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "apt",
+        "bpt",
+        "ant",
+        "bnt",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_itairy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_itairy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "apt",
+        "bpt",
+        "ant",
+        "bnt",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_itairy_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ant": [
+          "count"
+        ],
+        "apt": [
+          "count"
+        ],
+        "bnt": [
+          "count"
+        ],
+        "bpt": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_itairy_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/airy_values_bridge.f90",
+  "source_sha256": "8ebeb28173a4a8bad85ace333e2d8e2aa491471b66d211322f1a1a8cbfe3e396"
+}

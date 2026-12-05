@@ -214,6 +214,8 @@ contains
     end function kve_complex
 
     pure elemental function jvp_complex(v, z, n) result(value)
+        !! Evaluate the nth argument derivative of Bessel J using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real cylindrical-Bessel order before differentiation
         complex(dp), intent(in) :: z !! finite complex argument
         integer, intent(in), optional :: n !! derivative order with respect to z, >= 0 (default 1)
@@ -232,6 +234,8 @@ contains
     end function jvp_complex
 
     pure elemental function yvp_complex(v, z, n) result(value)
+        !! Evaluate the nth argument derivative of Bessel Y using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real cylindrical-Bessel order before differentiation
         complex(dp), intent(in) :: z !! finite complex argument on the principal branch
         integer, intent(in), optional :: n !! derivative order with respect to z, >= 0 (default 1)
@@ -250,6 +254,8 @@ contains
     end function yvp_complex
 
     pure elemental function ivp_complex(v, z, n) result(value)
+        !! Evaluate the nth argument derivative of Bessel I using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real modified-Bessel-I order before differentiation
         complex(dp), intent(in) :: z !! finite complex argument
         integer, intent(in), optional :: n !! derivative order with respect to z, >= 0 (default 1)
@@ -268,6 +274,8 @@ contains
     end function ivp_complex
 
     pure elemental function kvp_complex(v, z, n) result(value)
+        !! Evaluate the nth argument derivative of Bessel K using shifted orders.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns NaN.
         real(dp), intent(in) :: v !! real modified-Bessel-K order before differentiation
         complex(dp), intent(in) :: z !! finite nonzero complex argument on the principal branch
         integer, intent(in), optional :: n !! derivative order with respect to z, >= 0 (default 1)

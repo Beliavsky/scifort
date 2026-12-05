@@ -181,5 +181,8 @@
   "qmc_sampler.json",
   "airy_zeros.json",
   "bessel_zeros.json",
-  "complex_bessel_zeros.json"
+  "complex_bessel_zeros.json",
+  "airy_values.json",
+  "bessel_derivatives.json",
+  "complex_bessel_derivatives.json"
 ]

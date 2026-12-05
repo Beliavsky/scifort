@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/airy_values_bridge.f90",
+  "module": "scifort_airy_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_airy_values",
+  "header_guard": "SCIFORT_GENERATED_AIRY_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_airye": {
+      "symbol": "scifort_airye_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate airye real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_airye_array": {
+      "symbol": "scifort_airye_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "eai": [
+          "count"
+        ],
+        "eaip": [
+          "count"
+        ],
+        "ebi": [
+          "count"
+        ],
+        "ebip": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate airye real values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_itairy": {
+      "symbol": "scifort_itairy_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate itairy real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_itairy_array": {
+      "symbol": "scifort_itairy_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "apt": [
+          "count"
+        ],
+        "bpt": [
+          "count"
+        ],
+        "ant": [
+          "count"
+        ],
+        "bnt": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate itairy real values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_complex_airye_array": {
+      "symbol": "scifort_complex_airye_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "eai": [
+          "count"
+        ],
+        "eaip": [
+          "count"
+        ],
+        "ebi": [
+          "count"
+        ],
+        "ebip": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate airye complex values in paired arrays.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "number of paired evaluation points, nonnegative",
+    "v": "real Bessel orders",
+    "x": "real evaluation arguments",
+    "z": "complex principal-branch arguments",
+    "n": "derivative order; negative gives NaN; huge(C int) rejected",
+    "value": "derivative values; native NaNs and infinities retained",
+    "status": "0 valid call; 1 shape/counter error; numerical NaNs retained",
+    "eai": "scaled Ai",
+    "eaip": "scaled Ai derivative",
+    "ebi": "scaled Bi",
+    "ebip": "scaled Bi derivative",
+    "apt": "integral of Ai(t) from 0 to x",
+    "bpt": "integral of Bi(t) from 0 to x",
+    "ant": "integral of Ai(-t) from 0 to x",
+    "bnt": "integral of Bi(-t) from 0 to x"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/airy_values_generated.f90",
+    "header": "include/scifort_generated_airy_values.h",
+    "coverage": "bindings/cabi_config/airy_values_coverage.json",
+    "shape_documentation": "docs/airy_values_shapes.md"
+  }
+}

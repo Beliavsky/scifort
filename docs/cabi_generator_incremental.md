@@ -131,3 +131,11 @@ staging and scalar-derived exact output dimensions. Three manifests expose
 14 interfaces and extend the reviewed pipeline to 1004 artifacts. A focused
 source audit covers the two native modules and three new adapters; the
 historical whole-project export inventory is not refreshed by this batch.
+
+
+The [Airy-value and Bessel-derivative batch](special_values_c_api.md) adds
+17 scalar/bulk interfaces through three project-owned bridges, using existing
+policies without changing the generator implementation. The reviewed pipeline
+now contains 1016 artifacts. Paired arrays, empty inputs, derivative defaults,
+complex packing and caller buffers are documented and checked in focused debug
+and optimized integration runs. Native algorithm bodies remain unchanged.

@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/bessel_derivatives_bridge.f90",
+  "module": "scifort_bessel_derivatives_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_bessel_derivatives",
+  "header_guard": "SCIFORT_GENERATED_BESSEL_DERIVATIVES_H",
+  "functions": {},
+  "subroutines": {
+    "values_jvp": {
+      "symbol": "scifort_jvp_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jvp real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_jvp_array": {
+      "symbol": "scifort_jvp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jvp real values in paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_yvp": {
+      "symbol": "scifort_yvp_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate yvp real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_yvp_array": {
+      "symbol": "scifort_yvp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate yvp real values in paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_ivp": {
+      "symbol": "scifort_ivp_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ivp real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_ivp_array": {
+      "symbol": "scifort_ivp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ivp real values in paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_kvp": {
+      "symbol": "scifort_kvp_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kvp real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_kvp_array": {
+      "symbol": "scifort_kvp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kvp real values in paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "number of paired evaluation points, nonnegative",
+    "v": "real Bessel orders",
+    "x": "real evaluation arguments",
+    "z": "complex principal-branch arguments",
+    "n": "derivative order; negative gives NaN; huge(C int) rejected",
+    "value": "derivative values; native NaNs and infinities retained",
+    "status": "0 valid call; 1 shape/counter error; numerical NaNs retained",
+    "eai": "scaled Ai",
+    "eaip": "scaled Ai derivative",
+    "ebi": "scaled Bi",
+    "ebip": "scaled Bi derivative",
+    "apt": "integral of Ai(t) from 0 to x",
+    "bpt": "integral of Bi(t) from 0 to x",
+    "ant": "integral of Ai(-t) from 0 to x",
+    "bnt": "integral of Bi(-t) from 0 to x"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/bessel_derivatives_generated.f90",
+    "header": "include/scifort_generated_bessel_derivatives.h",
+    "coverage": "bindings/cabi_config/bessel_derivatives_coverage.json",
+    "shape_documentation": "docs/bessel_derivatives_shapes.md"
+  }
+}

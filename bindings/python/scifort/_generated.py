@@ -11983,6 +11983,123 @@ class Zipfian(Distribution):
         """Evaluate zipfian_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', k, (a, n, loc), out)
 
+class Airy_values(ArrayGroup):
+    _specs = {'airye': {'arguments': ['x', 'eai', 'eaip', 'ebi', 'ebip', 'status'],
+               'definitions': {},
+               'dimensions': [],
+               'inputs': ['x'],
+               'logical_inputs': {},
+               'metadata': {'eai': {'category': 'real', 'intent': 'out', 'rank': 0},
+                            'eaip': {'category': 'real', 'intent': 'out', 'rank': 0},
+                            'ebi': {'category': 'real', 'intent': 'out', 'rank': 0},
+                            'ebip': {'category': 'real', 'intent': 'out', 'rank': 0},
+                            'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+               'minimums': {},
+               'outputs': ['eai', 'eaip', 'ebi', 'ebip'],
+               'shapes': {},
+               'status': 'status',
+               'symbol': 'scifort_airye_f64'},
+     'airye_array': {'arguments': ['x', 'eai', 'eaip', 'ebi', 'ebip', 'status'],
+                     'definitions': {'count': {'argument': 'x', 'axis': None}},
+                     'dimensions': ['count'],
+                     'inputs': ['x'],
+                     'logical_inputs': {},
+                     'metadata': {'eai': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'eaip': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'ebi': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'ebip': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'count': 0},
+                     'outputs': ['eai', 'eaip', 'ebi', 'ebip'],
+                     'shapes': {'eai': ['count'],
+                                'eaip': ['count'],
+                                'ebi': ['count'],
+                                'ebip': ['count'],
+                                'x': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_airye_array_f64'},
+     'complex_airye_array': {'arguments': ['z', 'eai', 'eaip', 'ebi', 'ebip', 'status'],
+                             'definitions': {'count': {'argument': 'z', 'axis': None}},
+                             'dimensions': ['count'],
+                             'inputs': ['z'],
+                             'logical_inputs': {},
+                             'metadata': {'eai': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                          'eaip': {'category': 'complex',
+                                                   'intent': 'out',
+                                                   'rank': 1},
+                                          'ebi': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                          'ebip': {'category': 'complex',
+                                                   'intent': 'out',
+                                                   'rank': 1},
+                                          'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'count': 0},
+                             'outputs': ['eai', 'eaip', 'ebi', 'ebip'],
+                             'shapes': {'eai': ['count'],
+                                        'eaip': ['count'],
+                                        'ebi': ['count'],
+                                        'ebip': ['count'],
+                                        'z': ['count']},
+                             'status': 'status',
+                             'symbol': 'scifort_complex_airye_array_f64'},
+     'itairy': {'arguments': ['x', 'apt', 'bpt', 'ant', 'bnt', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['x'],
+                'logical_inputs': {},
+                'metadata': {'ant': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'apt': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'bnt': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'bpt': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['apt', 'bpt', 'ant', 'bnt'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_itairy_f64'},
+     'itairy_array': {'arguments': ['x', 'apt', 'bpt', 'ant', 'bnt', 'status'],
+                      'definitions': {'count': {'argument': 'x', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['x'],
+                      'logical_inputs': {},
+                      'metadata': {'ant': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'apt': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'bnt': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'bpt': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['apt', 'bpt', 'ant', 'bnt'],
+                      'shapes': {'ant': ['count'],
+                                 'apt': ['count'],
+                                 'bnt': ['count'],
+                                 'bpt': ['count'],
+                                 'x': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_itairy_array_f64'}}
+
+    def airye(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('airye', {'x': x}, out)
+
+    def airye_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('airye_array', {'x': x}, out)
+
+    def complex_airye_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('complex_airye_array', {'z': z}, out)
+
+    def itairy(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itairy', {'x': x}, out)
+
+    def itairy_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itairy_array', {'x': x}, out)
+
 class Airy_zeros(ArrayGroup):
     _specs = {'ai_zeros': {'allocatable_outputs': ['a', 'ap', 'ai', 'aip'],
                   'arguments': ['nt', 'a', 'ap', 'ai', 'aip', 'status'],
@@ -12030,6 +12147,160 @@ class Airy_zeros(ArrayGroup):
     def bi_zeros(self, nt, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('bi_zeros', {'nt': nt}, out)
+
+class Bessel_derivatives(ArrayGroup):
+    _specs = {'ivp': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['v', 'x', 'n'],
+             'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+             'logical_inputs': {},
+             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                          'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_ivp_f64'},
+     'ivp_array': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'x', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_ivp_array_f64'},
+     'jvp': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['v', 'x', 'n'],
+             'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+             'logical_inputs': {},
+             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                          'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_jvp_f64'},
+     'jvp_array': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'x', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_jvp_array_f64'},
+     'kvp': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['v', 'x', 'n'],
+             'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+             'logical_inputs': {},
+             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                          'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_kvp_f64'},
+     'kvp_array': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'x', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_kvp_array_f64'},
+     'yvp': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['v', 'x', 'n'],
+             'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+             'logical_inputs': {},
+             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                          'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_yvp_f64'},
+     'yvp_array': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'x', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_yvp_array_f64'}}
+
+    def ivp(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ivp', {'v': v, 'x': x, 'n': n}, out)
+
+    def ivp_array(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ivp_array', {'v': v, 'x': x, 'n': n}, out)
+
+    def jvp(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('jvp', {'v': v, 'x': x, 'n': n}, out)
+
+    def jvp_array(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('jvp_array', {'v': v, 'x': x, 'n': n}, out)
+
+    def kvp(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kvp', {'v': v, 'x': x, 'n': n}, out)
+
+    def kvp_array(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kvp_array', {'v': v, 'x': x, 'n': n}, out)
+
+    def yvp(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yvp', {'v': v, 'x': x, 'n': n}, out)
+
+    def yvp_array(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yvp_array', {'v': v, 'x': x, 'n': n}, out)
 
 class Bessel_zeros(ArrayGroup):
     _specs = {'jn_zeros': {'allocatable_outputs': ['zeros'],
@@ -44456,6 +44727,84 @@ class Censored_nd(ArrayGroup):
     def wrapcauchy_nnlf(self, uncensored, left, right, lower, upper, dims_u, dims_l, dims_r, dims_i, c, loc=0.0, scale=1.0, axis=0, keepdims=0, *, nout=1, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('wrapcauchy_nnlf', {'uncensored': uncensored, 'left': left, 'right': right, 'lower': lower, 'upper': upper, 'dims_u': dims_u, 'dims_l': dims_l, 'dims_r': dims_r, 'dims_i': dims_i, 'c': c, 'loc': loc, 'scale': scale, 'axis': axis, 'keepdims': keepdims, 'nout': nout}, out)
+
+class Complex_bessel_derivatives(ArrayGroup):
+    _specs = {'ivp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_ivp_array_f64'},
+     'jvp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_jvp_array_f64'},
+     'kvp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_kvp_array_f64'},
+     'yvp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z', 'n'],
+                   'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_yvp_array_f64'}}
+
+    def ivp_array(self, v, z, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ivp_array', {'v': v, 'z': z, 'n': n}, out)
+
+    def jvp_array(self, v, z, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('jvp_array', {'v': v, 'z': z, 'n': n}, out)
+
+    def kvp_array(self, v, z, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kvp_array', {'v': v, 'z': z, 'n': n}, out)
+
+    def yvp_array(self, v, z, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yvp_array', {'v': v, 'z': z, 'n': n}, out)
 
 class Complex_bessel_zeros(ArrayGroup):
     _specs = {'y0_zeros': {'allocatable_outputs': ['zeros', 'derivatives'],
@@ -128061,10 +128410,13 @@ class API(Library):
         self.yulesimon = Yulesimon(self._library)
         self.zipf = Zipf(self._library)
         self.zipfian = Zipfian(self._library)
+        self.airy_values = Airy_values(self._library)
         self.airy_zeros = Airy_zeros(self._library)
+        self.bessel_derivatives = Bessel_derivatives(self._library)
         self.bessel_zeros = Bessel_zeros(self._library)
         self.censored_bridge = Censored_bridge(self._library)
         self.censored_nd = Censored_nd(self._library)
+        self.complex_bessel_derivatives = Complex_bessel_derivatives(self._library)
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
         self.density_batch = Density_batch(self._library)
         self.dirichlet = Dirichlet(self._library)
