@@ -84,6 +84,8 @@ def prepare(policy, root, py_name):
                     used_output_dimensions.add(native_name)
                 if not isinstance(output_sizes, dict) or (native_name in output_dimensions and not output_sizes):
                     raise ValueError('output dimensions need a nonempty dimension/default object')
+                if set(output_sizes) & set(entry.get('dimension_inputs', {})):
+                    raise ValueError('derived dimensions cannot also have explicit dimension defaults')
                 for dim, value in output_sizes.items():
                     py_name(dim)
                     if dim in {'self', 'out'}:
@@ -94,6 +96,8 @@ def prepare(policy, root, py_name):
                         raise ValueError('output dimension must be defined by an output array and have a valid default')
                 for dim, definition in contract['definitions'].items():
                     if dim in output_sizes:
+                        continue
+                    if dim in entry.get('dimension_inputs', {}):
                         continue
                     if definition['argument'] not in inputs or definition['argument'] in optional_arrays:
                         raise ValueError(f'{name}: dimension {dim} must be determined by an input array')
@@ -146,6 +150,11 @@ def prepare(policy, root, py_name):
                     spec['state_codecs'] = entry['state_codecs']
                 if entry.get('opaque_handles'):
                     spec['opaque_handles'] = entry['opaque_handles']
+                if entry.get('dimension_inputs'):
+                    spec['dimension_inputs'] = entry['dimension_inputs']
+                if entry.get('allocatable_outputs'):
+                    spec['allocatable_outputs'] = entry['allocatable_outputs']
+                    spec['output_error_status'] = entry['policy']['output_error_status']
                 if output_sizes:
                     spec['output_dimensions'] = output_sizes
                 array_defaults = {a: v['fill'] for a, v in values.items() if metadata[a]['rank']}
@@ -221,6 +230,7 @@ def prepare(policy, root, py_name):
                 signature = ', '.join(['self', *parameters] + (['*', *keywords] if keywords else []))
                 doc = ('Return the native scalar value.' if scalar_result else
                        'Return the native array result; optionally use caller-owned out.' if function_result else
+                       'Return ArrayResult; allocated-result buffers are preserved on failure.' if entry.get('allocatable_outputs') else
                        'Return ArrayResult(call status, outputs); native NaN/infinity is retained.' if entry.get('synthetic_status') else
                        'Return ArrayResult(status, outputs); retain native failure outputs.')
                 output = 'None' if scalar_result else 'out'

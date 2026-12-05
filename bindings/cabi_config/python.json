@@ -20905,6 +20905,27 @@
           "d": 1
         }
       }
+    },
+    "airy_zeros": {
+      "manifests": [
+        "bindings/cabi_config/airy_zeros.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "bessel_zeros": {
+      "manifests": [
+        "bindings/cabi_config/bessel_zeros.json"
+      ],
+      "prefix": "",
+      "defaults": {}
+    },
+    "complex_bessel_zeros": {
+      "manifests": [
+        "bindings/cabi_config/complex_bessel_zeros.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

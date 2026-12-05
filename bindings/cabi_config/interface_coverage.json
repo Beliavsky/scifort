@@ -1,13 +1,67 @@
 {
   "counts": {
-    "array_adapters": 2085,
+    "array_adapters": 2090,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3335,
-    "python": 3257,
+    "exports": 3355,
+    "python": 3268,
     "scalar": 1172
   },
   "procedures": [
+    {
+      "array_adapter": "scifort_ai_zeros_f64",
+      "module": "scifort_airy",
+      "procedure": "ai_zeros",
+      "python": "airy_zeros.ai_zeros"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_airy",
+      "procedure": "airy",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_airy",
+      "procedure": "airy_status_invalid_argument",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_airy",
+      "procedure": "airy_status_numerical_failure",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_airy",
+      "procedure": "airy_status_success",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_airy",
+      "procedure": "airye",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_bi_zeros_f64",
+      "module": "scifort_airy",
+      "procedure": "bi_zeros",
+      "python": "airy_zeros.bi_zeros"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_airy",
+      "procedure": "itairy",
+      "scalar_generated": false
+    },
     {
       "bulk": "scifort_alpha_cdf_vec_f64",
       "bulk_generated": true,
@@ -407,6 +461,93 @@
       "python": "bernoulli.sf",
       "scalar": "scifort_bernoulli_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "bessel_zeros_status_invalid_argument",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "bessel_zeros_status_numerical_failure",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "bessel_zeros_status_success",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "jn_zeros",
+      "python": "bessel_zeros.jn_zeros",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "jnjnp_zeros",
+      "python": "bessel_zeros.jnjnp_zeros",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "jnp_zeros",
+      "python": "bessel_zeros.jnp_zeros",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "jnyn_zeros",
+      "python": "bessel_zeros.jnyn_zeros",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_complex_y0_zeros_f64",
+      "module": "scifort_bessel_zeros",
+      "procedure": "y0_zeros",
+      "python": "complex_bessel_zeros.y0_zeros"
+    },
+    {
+      "array_adapter": "scifort_complex_y1_zeros_f64",
+      "module": "scifort_bessel_zeros",
+      "procedure": "y1_zeros",
+      "python": "complex_bessel_zeros.y1_zeros"
+    },
+    {
+      "array_adapter": "scifort_complex_y1p_zeros_f64",
+      "module": "scifort_bessel_zeros",
+      "procedure": "y1p_zeros",
+      "python": "complex_bessel_zeros.y1p_zeros"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "yn_zeros",
+      "python": "bessel_zeros.yn_zeros",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by this zeros manifest.",
+      "module": "scifort_bessel_zeros",
+      "procedure": "ynp_zeros",
+      "python": "bessel_zeros.ynp_zeros",
+      "scalar_generated": false
     },
     {
       "bulk": "scifort_beta_cdf_vec_f64",

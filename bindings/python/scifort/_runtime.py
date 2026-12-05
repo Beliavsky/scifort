@@ -294,6 +294,12 @@ class ArrayGroup:
                 values[arg] = int(array) if info['category'] == 'integer' else float(array)
         dimensions = {}
         for dim in spec['dimensions']:
+            if dim in spec.get('dimension_inputs', {}):
+                length = int(originals[spec['dimension_inputs'][dim]])
+                if not spec['minimums'][dim] <= length <= np.iinfo(np.intc).max:
+                    raise ValueError(f'{dim} is outside the supported C integer extent range')
+                dimensions[dim] = length
+                continue
             if dim in spec.get('output_dimensions', {}):
                 length = inputs[dim]
                 if isinstance(length, (bool, np.bool_)) or not isinstance(length, (int, np.integer)):

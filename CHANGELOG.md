@@ -1,3 +1,12 @@
+## 2026-12-05 - Allocatable-result ABI contracts and special-function zeros
+
+- Add opt-in allocated-output staging and scalar-derived exact output extents
+  to the reusable generator; validate every native allocation before publishing.
+- Generate 14 Airy and real/complex Bessel zero interfaces with caller-owned
+  buffers, typed metadata, range guards and Python count-derived allocation.
+- Document native shapes, companion conventions and failure behavior; retain
+  all numerical implementations and existing third-party source notices.
+
 ## 2026-12-05 - Fixed-width integer ABI generation
 
 - Add opt-in int32/int64 native kind policies for scalar and rank-one through

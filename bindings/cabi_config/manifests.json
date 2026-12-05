@@ -178,5 +178,8 @@
   "score_batch.json",
   "qmc.json",
   "qmc_engine.json",
-  "qmc_sampler.json"
+  "qmc_sampler.json",
+  "airy_zeros.json",
+  "bessel_zeros.json",
+  "complex_bessel_zeros.json"
 ]

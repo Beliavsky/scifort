@@ -11983,6 +11983,256 @@ class Zipfian(Distribution):
         """Evaluate zipfian_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', k, (a, n, loc), out)
 
+class Airy_zeros(ArrayGroup):
+    _specs = {'ai_zeros': {'allocatable_outputs': ['a', 'ap', 'ai', 'aip'],
+                  'arguments': ['nt', 'a', 'ap', 'ai', 'aip', 'status'],
+                  'definitions': {'nz': {'argument': 'a', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['nt'],
+                  'integer_limits': {'nt': {'maximum': 2147483646, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'a': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'ai': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'aip': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'ap': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['a', 'ap', 'ai', 'aip'],
+                  'shapes': {'a': ['nz'], 'ai': ['nz'], 'aip': ['nz'], 'ap': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_ai_zeros_f64'},
+     'bi_zeros': {'allocatable_outputs': ['b', 'bp', 'bi', 'bip'],
+                  'arguments': ['nt', 'b', 'bp', 'bi', 'bip', 'status'],
+                  'definitions': {'nz': {'argument': 'b', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['nt'],
+                  'integer_limits': {'nt': {'maximum': 2147483646, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'b': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'bi': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'bip': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'bp': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['b', 'bp', 'bi', 'bip'],
+                  'shapes': {'b': ['nz'], 'bi': ['nz'], 'bip': ['nz'], 'bp': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_bi_zeros_f64'}}
+
+    def ai_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('ai_zeros', {'nt': nt}, out)
+
+    def bi_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('bi_zeros', {'nt': nt}, out)
+
+class Bessel_zeros(ArrayGroup):
+    _specs = {'jn_zeros': {'allocatable_outputs': ['zeros'],
+                  'arguments': ['n', 'nt', 'zeros', 'status'],
+                  'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['n', 'nt'],
+                  'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['zeros'],
+                  'shapes': {'zeros': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_jn_zeros_f64'},
+     'jnjnp_zeros': {'allocatable_outputs': ['zeros', 'orders', 'serials', 'kinds'],
+                     'arguments': ['nt', 'zeros', 'orders', 'serials', 'kinds', 'status'],
+                     'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                     'dimension_inputs': {'nz': 'nt'},
+                     'dimensions': ['nz'],
+                     'inputs': ['nt'],
+                     'integer_limits': {'nt': {'maximum': 1200, 'minimum': 1}},
+                     'logical_inputs': {},
+                     'metadata': {'kinds': {'category': 'integer', 'intent': 'out', 'rank': 1},
+                                  'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'orders': {'category': 'integer', 'intent': 'out', 'rank': 1},
+                                  'serials': {'category': 'integer', 'intent': 'out', 'rank': 1},
+                                  'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                     'minimums': {'nz': 1},
+                     'output_error_status': 3,
+                     'outputs': ['zeros', 'orders', 'serials', 'kinds'],
+                     'shapes': {'kinds': ['nz'],
+                                'orders': ['nz'],
+                                'serials': ['nz'],
+                                'zeros': ['nz']},
+                     'status': 'status',
+                     'symbol': 'scifort_jnjnp_zeros_f64'},
+     'jnp_zeros': {'allocatable_outputs': ['zeros'],
+                   'arguments': ['n', 'nt', 'zeros', 'status'],
+                   'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'nz': 'nt'},
+                   'dimensions': ['nz'],
+                   'inputs': ['n', 'nt'],
+                   'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'nz': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros'],
+                   'shapes': {'zeros': ['nz']},
+                   'status': 'status',
+                   'symbol': 'scifort_jnp_zeros_f64'},
+     'jnyn_zeros': {'allocatable_outputs': ['jzeros', 'jpzeros', 'yzeros', 'ypzeros'],
+                    'arguments': ['n', 'nt', 'jzeros', 'jpzeros', 'yzeros', 'ypzeros', 'status'],
+                    'definitions': {'nz': {'argument': 'jzeros', 'axis': None}},
+                    'dimension_inputs': {'nz': 'nt'},
+                    'dimensions': ['nz'],
+                    'inputs': ['n', 'nt'],
+                    'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                    'logical_inputs': {},
+                    'metadata': {'jpzeros': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'jzeros': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'ypzeros': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'yzeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                    'minimums': {'nz': 1},
+                    'output_error_status': 3,
+                    'outputs': ['jzeros', 'jpzeros', 'yzeros', 'ypzeros'],
+                    'shapes': {'jpzeros': ['nz'],
+                               'jzeros': ['nz'],
+                               'ypzeros': ['nz'],
+                               'yzeros': ['nz']},
+                    'status': 'status',
+                    'symbol': 'scifort_jnyn_zeros_f64'},
+     'y0_zeros': {'allocatable_outputs': ['zeros', 'derivatives'],
+                  'arguments': ['nt', 'zeros', 'derivatives', 'status'],
+                  'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['nt'],
+                  'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'derivatives': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['zeros', 'derivatives'],
+                  'shapes': {'derivatives': ['nz'], 'zeros': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_y0_zeros_f64'},
+     'y1_zeros': {'allocatable_outputs': ['zeros', 'derivatives'],
+                  'arguments': ['nt', 'zeros', 'derivatives', 'status'],
+                  'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['nt'],
+                  'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'derivatives': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['zeros', 'derivatives'],
+                  'shapes': {'derivatives': ['nz'], 'zeros': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_y1_zeros_f64'},
+     'y1p_zeros': {'allocatable_outputs': ['zeros', 'values'],
+                   'arguments': ['nt', 'zeros', 'values', 'status'],
+                   'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'nz': 'nt'},
+                   'dimensions': ['nz'],
+                   'inputs': ['nt'],
+                   'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'values': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'nz': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros', 'values'],
+                   'shapes': {'values': ['nz'], 'zeros': ['nz']},
+                   'status': 'status',
+                   'symbol': 'scifort_y1p_zeros_f64'},
+     'yn_zeros': {'allocatable_outputs': ['zeros'],
+                  'arguments': ['n', 'nt', 'zeros', 'status'],
+                  'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['n', 'nt'],
+                  'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['zeros'],
+                  'shapes': {'zeros': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_yn_zeros_f64'},
+     'ynp_zeros': {'allocatable_outputs': ['zeros'],
+                   'arguments': ['n', 'nt', 'zeros', 'status'],
+                   'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'nz': 'nt'},
+                   'dimensions': ['nz'],
+                   'inputs': ['n', 'nt'],
+                   'integer_limits': {'nt': {'maximum': 268433000, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'nz': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros'],
+                   'shapes': {'zeros': ['nz']},
+                   'status': 'status',
+                   'symbol': 'scifort_ynp_zeros_f64'}}
+
+    def jn_zeros(self, n, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('jn_zeros', {'n': n, 'nt': nt}, out)
+
+    def jnjnp_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('jnjnp_zeros', {'nt': nt}, out)
+
+    def jnp_zeros(self, n, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('jnp_zeros', {'n': n, 'nt': nt}, out)
+
+    def jnyn_zeros(self, n, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('jnyn_zeros', {'n': n, 'nt': nt}, out)
+
+    def y0_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('y0_zeros', {'nt': nt}, out)
+
+    def y1_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('y1_zeros', {'nt': nt}, out)
+
+    def y1p_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('y1p_zeros', {'nt': nt}, out)
+
+    def yn_zeros(self, n, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('yn_zeros', {'n': n, 'nt': nt}, out)
+
+    def ynp_zeros(self, n, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('ynp_zeros', {'n': n, 'nt': nt}, out)
+
 class Censored_bridge(ArrayGroup):
     _specs = {'alpha_loglikelihood': {'arguments': ['uncensored',
                                            'left',
@@ -44206,6 +44456,71 @@ class Censored_nd(ArrayGroup):
     def wrapcauchy_nnlf(self, uncensored, left, right, lower, upper, dims_u, dims_l, dims_r, dims_i, c, loc=0.0, scale=1.0, axis=0, keepdims=0, *, nout=1, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('wrapcauchy_nnlf', {'uncensored': uncensored, 'left': left, 'right': right, 'lower': lower, 'upper': upper, 'dims_u': dims_u, 'dims_l': dims_l, 'dims_r': dims_r, 'dims_i': dims_i, 'c': c, 'loc': loc, 'scale': scale, 'axis': axis, 'keepdims': keepdims, 'nout': nout}, out)
+
+class Complex_bessel_zeros(ArrayGroup):
+    _specs = {'y0_zeros': {'allocatable_outputs': ['zeros', 'derivatives'],
+                  'arguments': ['nt', 'zeros', 'derivatives', 'status'],
+                  'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['nt'],
+                  'integer_limits': {'nt': {'maximum': 1000, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'derivatives': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'zeros': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['zeros', 'derivatives'],
+                  'shapes': {'derivatives': ['nz'], 'zeros': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_y0_zeros_f64'},
+     'y1_zeros': {'allocatable_outputs': ['zeros', 'derivatives'],
+                  'arguments': ['nt', 'zeros', 'derivatives', 'status'],
+                  'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                  'dimension_inputs': {'nz': 'nt'},
+                  'dimensions': ['nz'],
+                  'inputs': ['nt'],
+                  'integer_limits': {'nt': {'maximum': 1000, 'minimum': 1}},
+                  'logical_inputs': {},
+                  'metadata': {'derivatives': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'zeros': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                  'minimums': {'nz': 1},
+                  'output_error_status': 3,
+                  'outputs': ['zeros', 'derivatives'],
+                  'shapes': {'derivatives': ['nz'], 'zeros': ['nz']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_y1_zeros_f64'},
+     'y1p_zeros': {'allocatable_outputs': ['zeros', 'values'],
+                   'arguments': ['nt', 'zeros', 'values', 'status'],
+                   'definitions': {'nz': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'nz': 'nt'},
+                   'dimensions': ['nz'],
+                   'inputs': ['nt'],
+                   'integer_limits': {'nt': {'maximum': 1000, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'values': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'zeros': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'nz': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros', 'values'],
+                   'shapes': {'values': ['nz'], 'zeros': ['nz']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_y1p_zeros_f64'}}
+
+    def y0_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('y0_zeros', {'nt': nt}, out)
+
+    def y1_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('y1_zeros', {'nt': nt}, out)
+
+    def y1p_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('y1p_zeros', {'nt': nt}, out)
 
 class Density_batch(ArrayGroup):
     _specs = {'dirichlet_logpdf': {'arguments': ['x', 'alpha', 'value', 'status'],
@@ -127746,8 +128061,11 @@ class API(Library):
         self.yulesimon = Yulesimon(self._library)
         self.zipf = Zipf(self._library)
         self.zipfian = Zipfian(self._library)
+        self.airy_zeros = Airy_zeros(self._library)
+        self.bessel_zeros = Bessel_zeros(self._library)
         self.censored_bridge = Censored_bridge(self._library)
         self.censored_nd = Censored_nd(self._library)
+        self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
         self.density_batch = Density_batch(self._library)
         self.dirichlet = Dirichlet(self._library)
         self.dirichlet_multinomial = Dirichlet_multinomial(self._library)

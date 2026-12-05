@@ -1,0 +1,368 @@
+{
+  "schema_version": 2,
+  "source": "src/special/bessel_zeros.f90",
+  "module": "scifort_bessel_zeros",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_bessel_zeros",
+  "header_guard": "SCIFORT_GENERATED_BESSEL_ZEROS_H",
+  "functions": {},
+  "subroutines": {
+    "jn_zeros": {
+      "symbol": "scifort_jn_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jn zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    },
+    "jnp_zeros": {
+      "symbol": "scifort_jnp_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jnp zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    },
+    "yn_zeros": {
+      "symbol": "scifort_yn_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate yn zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    },
+    "ynp_zeros": {
+      "symbol": "scifort_ynp_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ynp zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    },
+    "jnyn_zeros": {
+      "symbol": "scifort_jnyn_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "jzeros": [
+          "nz"
+        ],
+        "jpzeros": [
+          "nz"
+        ],
+        "yzeros": [
+          "nz"
+        ],
+        "ypzeros": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jnyn zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "jzeros",
+        "jpzeros",
+        "yzeros",
+        "ypzeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    },
+    "jnjnp_zeros": {
+      "symbol": "scifort_jnjnp_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ],
+        "orders": [
+          "nz"
+        ],
+        "serials": [
+          "nz"
+        ],
+        "kinds": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jnjnp zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros",
+        "orders",
+        "serials",
+        "kinds"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 1200
+        }
+      }
+    },
+    "y0_zeros": {
+      "symbol": "scifort_y0_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ],
+        "derivatives": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate y0 zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros",
+        "derivatives"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    },
+    "y1_zeros": {
+      "symbol": "scifort_y1_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ],
+        "derivatives": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate y1 zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros",
+        "derivatives"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    },
+    "y1p_zeros": {
+      "symbol": "scifort_y1p_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ],
+        "values": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate y1p zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros",
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 268433000
+        }
+      }
+    }
+  },
+  "excluded": {
+    "bessel_zeros_status_invalid_argument": "Not selected by this zeros manifest.",
+    "bessel_zeros_status_numerical_failure": "Not selected by this zeros manifest.",
+    "bessel_zeros_status_success": "Not selected by this zeros manifest."
+  },
+  "argument_docs": {
+    "nz": "exact result length, equal to nt",
+    "nt": "number of roots requested, >= 1",
+    "n": "integer order; negative orders use absolute value",
+    "status": "0 success; 1 invalid request; 2 numerical failure; 3 result shape",
+    "zeros": "root locations in native order; see selected family",
+    "jzeros": "first nt positive zeros of J_n",
+    "jpzeros": "first nt positive zeros of J_n'",
+    "yzeros": "first nt positive zeros of Y_n",
+    "ypzeros": "first nt positive zeros of Y_n'",
+    "orders": "Bessel order associated with each zero",
+    "serials": "one-based root index; J_0'(0) uses zero",
+    "kinds": "zero for J_n roots; one for J_n-prime roots",
+    "derivatives": "derivatives evaluated at corresponding roots",
+    "values": "Y_1 evaluated at each derivative zero"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/bessel_zeros_generated.f90",
+    "header": "include/scifort_generated_bessel_zeros.h",
+    "coverage": "bindings/cabi_config/bessel_zeros_coverage.json",
+    "shape_documentation": "docs/bessel_zeros_shapes.md"
+  },
+  "generic_specifics": {
+    "y0_zeros": "y0_zeros",
+    "y1_zeros": "y1_zeros",
+    "y1p_zeros": "y1p_zeros"
+  }
+}

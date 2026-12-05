@@ -19,9 +19,21 @@ def prepare(config, api, identifier, source_lines):
         optional_fields = {'logical_inputs', 'shape_contract', 'length_choices',
                            'integer_limits', 'integer_sums', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
-                           'opaque_handles', 'integer_kinds'}
+                           'opaque_handles', 'integer_kinds', 'allocatable_outputs',
+                           'output_error_status', 'dimension_inputs'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
+        allocated_outputs = policy.get('allocatable_outputs', [])
+        if (not isinstance(allocated_outputs, list) or any(not isinstance(a, str) for a in allocated_outputs)
+                or len(set(allocated_outputs)) != len(allocated_outputs)
+                or ('allocatable_outputs' in policy and not allocated_outputs)):
+            raise ValueError(f'{name}: allocatable_outputs needs distinct argument names')
+        if allocated_outputs:
+            if is_function or type(policy.get('output_error_status')) is not int or not (
+                    1 <= policy['output_error_status'] <= 2147483647):
+                raise ValueError(f'{name}: allocatable outputs need a positive output_error_status')
+        elif 'output_error_status' in policy:
+            raise ValueError(f'{name}: output_error_status requires allocatable_outputs')
         integer_kinds = policy.get('integer_kinds', {})
         if not isinstance(integer_kinds, dict):
             raise ValueError(f'{name}: integer_kinds must be an object')
@@ -222,7 +234,10 @@ def prepare(config, api, identifier, source_lines):
             optional_policy = (arg in logical_inputs or is_function or arg in optional_arrays
                                or arg in promoted)
             base_attrs = attrs - {"optional"} if optional_policy else attrs
-            if intent is None or base_attrs != {f"intent({intent})"}:
+            expected_attrs = {f"intent({intent})"}
+            if arg in allocated_outputs:
+                expected_attrs.add('allocatable')
+            if intent is None or base_attrs != expected_attrs:
                 raise ValueError(f"{name}: {arg} requires intent and no unconfigured optional attributes")
             if is_function and intent != 'in':
                 raise ValueError(f'{name}: array functions require intent(in) inputs')
@@ -248,7 +263,7 @@ def prepare(config, api, identifier, source_lines):
             elif category == 'integer' and str(dtype).lower() != 'integer':
                 raise ValueError(f'{name}: explicit integer kinds require integer_kinds policy')
             shape = entity.items[1]
-            if any(entity.items[2:]) or (shape and (not isinstance(shape, F.Assumed_Shape_Spec_List)
+            if any(entity.items[2:]) or (shape and (not isinstance(shape, (F.Assumed_Shape_Spec_List, F.Deferred_Shape_Spec_List))
                                                   or any(str(item) != ":" for item in shape.items))):
                 raise ValueError(f"{name}: {arg} must be scalar or assumed-shape with ':' bounds")
             rank = len(shape.items) if shape else 0
@@ -257,6 +272,9 @@ def prepare(config, api, identifier, source_lines):
                 raise ValueError(f"{name}: rank-three arrays require numeric intent(in/out); higher ranks are unsupported")
             if category == 'complex' and (not rank or intent == 'inout'):
                 raise ValueError(f'{name}: complex arrays require intent(in/out); scalars are unsupported')
+            if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 3
+                                             or 'optional' in attrs):
+                raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one/two/three intent(out)')
             if category == 'integer' and intent == 'inout':
                 raise ValueError(f'{name}: integer intent(inout) arguments are unsupported')
             if arg in promoted and (rank or intent != 'in' or 'optional' not in attrs):
@@ -269,6 +287,18 @@ def prepare(config, api, identifier, source_lines):
                 metadata[arg]['integer_bits'] = integer_kinds[arg]['bits']
             if (is_function or arg in optional_arrays or arg in promoted) and 'optional' in attrs:
                 metadata[arg]['optional'] = True
+        if set(allocated_outputs) - {a for a, info in metadata.items()
+                                     if info.get('intent') == 'out' and info.get('rank')}:
+            raise ValueError(f'{name}: allocatable_outputs must name numeric array outputs')
+        dimension_inputs = policy.get('dimension_inputs', {})
+        if not isinstance(dimension_inputs, dict) or ('dimension_inputs' in policy and not dimension_inputs):
+            raise ValueError(f'{name}: dimension_inputs must be a nonempty object')
+        for dim, arg in dimension_inputs.items():
+            info = metadata.get(arg, {}) if isinstance(arg, str) else {}
+            if (dim not in dimensions or arg not in native_args or arg == status
+                    or info.get('category') != 'integer' or info.get('rank') != 0
+                    or info.get('intent') != 'in' or info.get('optional')):
+                raise ValueError(f'{name}: dimension_inputs must map dimensions to required integer scalar inputs')
         if set(integer_kinds) - {a for a, info in metadata.items()
                                  if info.get('integer_bits')}:
             raise ValueError(f'{name}: integer_kinds must name configured numeric integer arguments')
@@ -350,6 +380,10 @@ def prepare(config, api, identifier, source_lines):
                                    else 'documented shape differs from wrapper policy'))
         entry = dict(name=name, policy=policy, args=args, metadata=metadata,
                      dimensions=dimensions, documentation_review=review)
+        if allocated_outputs:
+            entry['allocatable_outputs'] = allocated_outputs
+        if dimension_inputs:
+            entry['dimension_inputs'] = dimension_inputs
         if codecs:
             entry['state_codecs'] = codecs
         if handles:
@@ -497,8 +531,20 @@ def emit(entry, index, config):
         if match and re.sub(r"\s+", "", match[1]).lower() == shape.lower():
             doc = match[2]
         lines.append(f"        {declaration} :: {arg}{shape} !! {doc}")
+    allocated_outputs = entry.get('allocatable_outputs', [])
+    for arg in allocated_outputs:
+        info = metadata[arg]
+        if info['category'] == 'integer':
+            bits = info.get('integer_bits')
+            declaration = f'integer(c_int{bits}_t)' if bits else 'integer'
+        else:
+            declaration = f"{info['category']}(cg_kind)"
+        shape = ','.join([':']*info['rank'])
+        lines.append(f'        {declaration}, allocatable :: cg_allocated_{arg}({shape})')
     complex_args = [a for a in args if metadata.get(a, {}).get('category') == 'complex']
     for arg in complex_args:
+        if arg in allocated_outputs:
+            continue
         rank = ','.join([':']*metadata[arg]['rank'])
         lines.append(f'        complex(cg_kind), allocatable :: cg_complex_{arg}({rank})')
     for arg in policy.get('logical_inputs', {}):
@@ -523,6 +569,9 @@ def emit(entry, index, config):
     for dim, minimum in dimensions.items():
         lines += [f"        if ({dim} < {minimum}_c_int) then",
                   f"            {status}={policy['invalid_status']}_c_int", "            return", "        end if"]
+    for dim, arg in entry.get('dimension_inputs', {}).items():
+        lines += [f'        if ({dim} /= {arg}) then',
+                  f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
     for dim, rule in entry.get('length_choices', {}).items():
         terms = [f"{dim} /= {rule['dimension']}" + (f" - {-offset}_c_int" if offset else '')
                  for offset in rule['offsets']]
@@ -554,6 +603,8 @@ def emit(entry, index, config):
                   '        if (cg_state_status /= 0) then',
                   f"            {status}={codec['invalid_status']}_c_int", '            return', '        end if']
     for arg in complex_args:
+        if arg in allocated_outputs:
+            continue
         extents = ','.join(shapes[arg])
         section = ','.join([':']*metadata[arg]['rank'])
         lines.append(f'        allocate(cg_complex_{arg}({extents}))')
@@ -579,12 +630,31 @@ def emit(entry, index, config):
             actual = f'cg_state_{arg}'
         if arg in complex_args:
             actual = f'cg_complex_{arg}'
+        if arg in allocated_outputs:
+            actual = f'cg_allocated_{arg}'
         lines.append(f"            {arg}={actual}" + (", &" if i < len(native_args)-1 else ")"))
     for arg in entry.get('state_codecs', {}):
         lines.append(f"        call {state_aliases[arg]['store']}(cg_state_{arg},{arg})")
     if 'result_argument' in entry or entry.get('synthetic_status'):
         lines.append(f'        {status}=0_c_int')
-    complex_outputs = [a for a in complex_args if metadata[a]['intent'] == 'out']
+    if allocated_outputs:
+        lines += [f'        if ({status} /= 0_c_int) return',
+                  '        ! Validate every allocated result before publishing any result buffer.']
+        for arg in allocated_outputs:
+            lines += [f'        if (.not. allocated(cg_allocated_{arg})) then',
+                      f"            {status}={policy['output_error_status']}_c_int", '            return', '        end if']
+            sizes = ','.join(shapes[arg])
+            lines += [f'        if (any(shape(cg_allocated_{arg}) /= [{sizes}])) then',
+                      f"            {status}={policy['output_error_status']}_c_int", '            return', '        end if']
+        for arg in allocated_outputs:
+            if metadata[arg]['category'] == 'complex':
+                section = ','.join([':']*metadata[arg]['rank'])
+                lines += [f'        {arg}(1,{section})=real(cg_allocated_{arg},c_double)',
+                          f'        {arg}(2,{section})=aimag(cg_allocated_{arg})']
+            else:
+                lines.append(f'        {arg}=cg_allocated_{arg}')
+    complex_outputs = [a for a in complex_args if metadata[a]['intent'] == 'out'
+                       and a not in allocated_outputs]
     if complex_outputs:
         # Native intent(out) buffers can be undefined/partial on failure: publish only success.
         lines.append(f'        if ({status} == 0_c_int) then')
@@ -601,6 +671,11 @@ def emit(entry, index, config):
               f" * Invalid extents return status {policy['invalid_status']} without changing output.",
               " * Other status/output behavior is inherited from the native procedure. */",
               f"void {symbol}(" + ", ".join(cargs) + ");", ""]
+    if allocated_outputs:
+        header[-3:-3] = [' * Native allocations remain inside Fortran; caller buffers are copied only after success.',
+                        f" * Missing/wrong-size native results return status {policy['output_error_status']} and preserve allocated-result buffers."]
+    for dim, arg in entry.get('dimension_inputs', {}).items():
+        header[-3:-3] = [f' * Required exact output/input extent: {dim} == {arg}; mismatch preserves outputs.']
     if complex_args:
         record_complex = {a: 'interleaved_f64' for a in complex_args}
         header[-3:-3] = [' * Complex arrays use pairs of doubles: real first, imaginary second.',
@@ -641,7 +716,8 @@ def emit(entry, index, config):
         record['length_choices'] = entry['length_choices']
         header[-3:-3] = [f" * Required: {dim} in ({shape_contracts.choice_text(rule)}); invalid status preserves output."
                          for dim, rule in entry['length_choices'].items()]
-    for key in ('integer_limits', 'integer_sums', 'integer_kinds'):
+    for key in ('integer_limits', 'integer_sums', 'integer_kinds', 'allocatable_outputs',
+                'output_error_status', 'dimension_inputs'):
         if policy.get(key):
             record[key] = policy[key]
     if policy.get('integer_limits') or policy.get('integer_sums'):

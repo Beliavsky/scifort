@@ -124,3 +124,10 @@ a QMC int64 mapping symbol and an int64 engine-count symbol. Existing C
 prototypes are preserved. Regeneration still covers 992 artifacts; changing
 shared generator/runtime code correctly invalidates the current tool-wide
 cache fingerprint, so this update required a cold rebuild of cached summaries.
+
+
+The [Airy/Bessel zero batch](special_zeros_c_api.md) adds allocatable-result
+staging and scalar-derived exact output dimensions. Three manifests expose
+14 interfaces and extend the reviewed pipeline to 1004 artifacts. A focused
+source audit covers the two native modules and three new adapters; the
+historical whole-project export inventory is not refreshed by this batch.

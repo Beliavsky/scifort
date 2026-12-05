@@ -849,11 +849,15 @@ contains
     end subroutine itairy
 
     pure subroutine ai_zeros(nt, a, ap, ai, aip, status)
+        !! Return ai zeros results allocated by the native routine.
+        !! @dimension nz = size(a)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: nt !! number of zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: a(:) !! first nt zeros of Ai(x)
-        real(dp), allocatable, intent(out) :: ap(:) !! first nt zeros of Ai'(x)
-        real(dp), allocatable, intent(out) :: ai(:) !! Ai evaluated at the Ai' zeros
-        real(dp), allocatable, intent(out) :: aip(:) !! Ai' evaluated at the Ai zeros
+        real(dp), allocatable, intent(out) :: a(:) !! shape (nz); first nt zeros of Ai(x)
+        real(dp), allocatable, intent(out) :: ap(:) !! shape (nz); first nt zeros of Ai'(x)
+        real(dp), allocatable, intent(out) :: ai(:) !! shape (nz); Ai evaluated at the Ai' zeros
+        real(dp), allocatable, intent(out) :: aip(:) !! shape (nz); Ai' evaluated at the Ai zeros
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
                                            !! or numerical failure
 
@@ -891,11 +895,15 @@ contains
     end subroutine ai_zeros
 
     pure subroutine bi_zeros(nt, b, bp, bi, bip, status)
+        !! Return bi zeros results allocated by the native routine.
+        !! @dimension nz = size(b)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: nt !! number of zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: b(:) !! first nt zeros of Bi(x)
-        real(dp), allocatable, intent(out) :: bp(:) !! first nt zeros of Bi'(x)
-        real(dp), allocatable, intent(out) :: bi(:) !! Bi evaluated at the Bi' zeros
-        real(dp), allocatable, intent(out) :: bip(:) !! Bi' evaluated at the Bi zeros
+        real(dp), allocatable, intent(out) :: b(:) !! shape (nz); first nt zeros of Bi(x)
+        real(dp), allocatable, intent(out) :: bp(:) !! shape (nz); first nt zeros of Bi'(x)
+        real(dp), allocatable, intent(out) :: bi(:) !! shape (nz); Bi evaluated at the Bi' zeros
+        real(dp), allocatable, intent(out) :: bip(:) !! shape (nz); Bi' evaluated at the Bi zeros
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
                                            !! or numerical failure
 
@@ -1232,10 +1240,12 @@ contains
     end subroutine refine_airy_zero
 
     pure subroutine set_zero_failure(a, ap, value, deriv, status)
-        real(dp), intent(inout) :: a(:) !! primary zero array to invalidate
-        real(dp), intent(inout) :: ap(:) !! derivative-zero array to invalidate
-        real(dp), intent(inout) :: value(:) !! function-value array to invalidate
-        real(dp), intent(inout) :: deriv(:) !! derivative-value array to invalidate
+        !! Set all same-length root/companion arrays to NaN after refinement failure.
+        !! nz = size(a); ap, value and deriv also have shape (nz), nz >= 1.
+        real(dp), intent(inout) :: a(:) !! shape (nz); primary zero array to invalidate
+        real(dp), intent(inout) :: ap(:) !! shape (nz); derivative-zero array to invalidate
+        real(dp), intent(inout) :: value(:) !! shape (nz); function-value array to invalidate
+        real(dp), intent(inout) :: deriv(:) !! shape (nz); derivative-value array to invalidate
         integer, intent(out), optional :: status !! receives numerical-failure status when present
 
         a = quiet_nan(0.0_dp)

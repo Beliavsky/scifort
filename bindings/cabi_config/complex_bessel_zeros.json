@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "source": "src/special/bessel_zeros.f90",
+  "module": "scifort_bessel_zeros",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_bessel_zeros",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_BESSEL_ZEROS_H",
+  "functions": {},
+  "subroutines": {
+    "y0_zeros": {
+      "symbol": "scifort_complex_y0_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ],
+        "derivatives": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex y0 zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros",
+        "derivatives"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
+    },
+    "y1_zeros": {
+      "symbol": "scifort_complex_y1_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ],
+        "derivatives": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex y1 zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros",
+        "derivatives"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
+    },
+    "y1p_zeros": {
+      "symbol": "scifort_complex_y1p_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "nz"
+        ],
+        "values": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex y1p zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "zeros",
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 1000
+        }
+      }
+    }
+  },
+  "excluded": {
+    "bessel_zeros_status_invalid_argument": "Not selected by this zeros manifest.",
+    "bessel_zeros_status_numerical_failure": "Not selected by this zeros manifest.",
+    "bessel_zeros_status_success": "Not selected by this zeros manifest.",
+    "jn_zeros": "Not selected by this zeros manifest.",
+    "jnjnp_zeros": "Not selected by this zeros manifest.",
+    "jnp_zeros": "Not selected by this zeros manifest.",
+    "jnyn_zeros": "Not selected by this zeros manifest.",
+    "yn_zeros": "Not selected by this zeros manifest.",
+    "ynp_zeros": "Not selected by this zeros manifest."
+  },
+  "argument_docs": {
+    "nz": "exact result length, equal to nt",
+    "nt": "number of roots requested, >= 1",
+    "n": "integer order; negative orders use absolute value",
+    "status": "0 success; 1 invalid request; 2 numerical failure; 3 result shape",
+    "zeros": "root locations in native order; see selected family",
+    "derivatives": "derivatives evaluated at corresponding roots",
+    "values": "Y_1 at the derivative roots"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_bessel_zeros_generated.f90",
+    "header": "include/scifort_generated_complex_bessel_zeros.h",
+    "coverage": "bindings/cabi_config/complex_bessel_zeros_coverage.json",
+    "shape_documentation": "docs/complex_bessel_zeros_shapes.md"
+  },
+  "generic_specifics": {
+    "y0_zeros": "y0_zeros_complex",
+    "y1_zeros": "y1_zeros_complex",
+    "y1p_zeros": "y1p_zeros_complex"
+  }
+}

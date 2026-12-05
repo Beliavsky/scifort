@@ -148,6 +148,58 @@ during writing are not transactional; correct the failure and regenerate.
 
 ## Configuration and contract
 
+### Known-size allocatable outputs
+
+An opt-in subroutine policy can stage native allocatable results inside Fortran
+and copy them to explicit-shape caller buffers after successful validation:
+
+```json
+"allocatable_outputs": ["roots", "values"],
+"output_error_status": 3,
+"dimension_inputs": {"nz": "nt"}
+```
+
+The ordinary `shapes` policy still declares the C buffer shapes, for example
+`roots: ["nz"]` and `values: ["nz"]`. The native declarations must be
+nonoptional `allocatable, intent(out)` numeric arrays of rank one through three.
+Real, default/fixed-width integer and complex arrays use their existing type
+policies. Allocatable inputs, inout arrays and allocatable function results are
+not supported by this policy. Every selected native allocation must be listed;
+unconfigured allocatable arguments remain rejected.
+
+The adapter passes local allocatables to the native procedure. If native status
+is nonzero, it returns without publishing these result buffers. On success it
+checks that every selected result is allocated and has the exact configured
+shape before copying any selected result. Missing or wrong-sized allocations
+return the configured positive `output_error_status`; the caller's selected
+buffers remain unchanged. Other native outputs retain their existing semantics.
+Complex arrays retain the existing interleaved-double C layout. No allocator,
+descriptor, ownership transfer or compiler-specific object layout crosses C.
+Local native allocations are released when the adapter returns. This adds a
+copy; it does not promise direct computation into the caller's memory.
+
+`dimension_inputs` maps dimensions to required native integer scalar inputs.
+The adapter checks equality before any native call. Python infers these extents
+from the scalars, allocates exactly sized results, and validates supplied `out`
+buffers against those shapes. A dimension cannot simultaneously use a Python
+output-dimension default. Counts, dimensions, status policies and native result
+semantics remain explicit project configuration, rather than inferred from
+procedure names or executable allocation statements.
+
+This first contract covers results whose sizes are known before computation.
+It intentionally requires exact buffer sizes; spare-capacity buffers, ragged
+results and sizes discovered only during computation need separate reviewed
+capacity/query protocols. Airy and Bessel zeros use the caller's requested
+root count, so a separate size-query call would add no information. Native
+allocation failures without a returned status are not intercepted; the output
+error status handles a violated result contract, not general out-of-memory
+recovery.
+
+Independent compiled fixtures exercise real, int64 and complex results, empty
+arrays, native errors, missing allocations, wrong sizes and group publication
+only after all selected results pass validation. Shape documentation and Python
+metadata record both the staging policy and scalar-derived dimensions.
+
 ### Explicit fixed-width integer arguments
 
 Subroutine policies can opt individual scalar or assumed-shape integer

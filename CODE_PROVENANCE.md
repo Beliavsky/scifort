@@ -1,3 +1,15 @@
+## 2026-12-05 - Allocatable-result interfaces and zero routines
+
+The allocated-output generator policies, staging/validation logic, scalar-derived
+extent transport and integration tests are original MIT SciFort code. The new
+adapters call existing Airy/Bessel numerical procedures without translating,
+copying or changing their algorithms. Native edits document allocation/shape
+contracts only. Existing DLMF-based Airy/Bessel and BSD MATH77 J/Y provenance
+and full source notices remain applicable and unchanged; no new external source,
+constants, license or dependency was imported. Tests compare native calls,
+installed SciPy ordinary references and existing native regression assertions.
+The existing Y0 derivative companion convention is preserved and documented.
+
 ## 2026-12-05 - Fixed-width integer transport
 
 The integer-kind generator policies, typed runtime transport, literal formatting,

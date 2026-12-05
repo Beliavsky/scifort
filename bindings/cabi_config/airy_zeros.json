@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "source": "src/special/airy.f90",
+  "module": "scifort_airy",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_airy_zeros",
+  "header_guard": "SCIFORT_GENERATED_AIRY_ZEROS_H",
+  "functions": {},
+  "subroutines": {
+    "ai_zeros": {
+      "symbol": "scifort_ai_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "a": [
+          "nz"
+        ],
+        "ap": [
+          "nz"
+        ],
+        "ai": [
+          "nz"
+        ],
+        "aip": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ai zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "a",
+        "ap",
+        "ai",
+        "aip"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "bi_zeros": {
+      "symbol": "scifort_bi_zeros_f64",
+      "dimensions": [
+        {
+          "name": "nz",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "b": [
+          "nz"
+        ],
+        "bp": [
+          "nz"
+        ],
+        "bi": [
+          "nz"
+        ],
+        "bip": [
+          "nz"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate bi zeros.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "b",
+        "bp",
+        "bi",
+        "bip"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 2147483646
+        }
+      }
+    }
+  },
+  "excluded": {
+    "airy": "Not selected by this zeros manifest.",
+    "airy_status_invalid_argument": "Not selected by this zeros manifest.",
+    "airy_status_numerical_failure": "Not selected by this zeros manifest.",
+    "airy_status_success": "Not selected by this zeros manifest.",
+    "airye": "Not selected by this zeros manifest.",
+    "itairy": "Not selected by this zeros manifest."
+  },
+  "argument_docs": {
+    "nz": "exact result length, equal to nt",
+    "nt": "number of roots requested, >= 1",
+    "n": "integer order; negative orders use absolute value",
+    "status": "0 success; 1 invalid request; 2 numerical failure; 3 result shape",
+    "a": "first nt zeros of Ai(x)",
+    "ap": "first nt zeros of Ai'(x)",
+    "ai": "Ai evaluated at the Ai' zeros",
+    "aip": "Ai' evaluated at the Ai zeros",
+    "b": "first nt zeros of Bi(x)",
+    "bp": "first nt zeros of Bi'(x)",
+    "bi": "Bi evaluated at the Bi' zeros",
+    "bip": "Bi' evaluated at the Bi zeros"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/airy_zeros_generated.f90",
+    "header": "include/scifort_generated_airy_zeros.h",
+    "coverage": "bindings/cabi_config/airy_zeros_coverage.json",
+    "shape_documentation": "docs/airy_zeros_shapes.md"
+  }
+}

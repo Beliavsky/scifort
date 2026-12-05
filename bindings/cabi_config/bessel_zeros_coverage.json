@@ -1,0 +1,563 @@
+{
+  "generated_symbol_count": 9,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "bessel_zeros_status_invalid_argument",
+      "reason": "Not selected by this zeros manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bessel_zeros_status_numerical_failure",
+      "reason": "Not selected by this zeros manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "bessel_zeros_status_success",
+      "reason": "Not selected by this zeros manifest.",
+      "state": "excluded"
+    },
+    {
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "arguments": [
+        "n",
+        "nt",
+        "zeros",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "jn_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_jn_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zeros",
+        "orders",
+        "serials",
+        "kinds"
+      ],
+      "arguments": [
+        "nt",
+        "zeros",
+        "orders",
+        "serials",
+        "kinds",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 1200,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "jnjnp_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "kinds": [
+          "nz"
+        ],
+        "orders": [
+          "nz"
+        ],
+        "serials": [
+          "nz"
+        ],
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_jnjnp_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "arguments": [
+        "n",
+        "nt",
+        "zeros",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "jnp_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_jnp_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "jzeros",
+        "jpzeros",
+        "yzeros",
+        "ypzeros"
+      ],
+      "arguments": [
+        "n",
+        "nt",
+        "jzeros",
+        "jpzeros",
+        "yzeros",
+        "ypzeros",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "jnyn_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "jzeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "jpzeros": [
+          "nz"
+        ],
+        "jzeros": [
+          "nz"
+        ],
+        "ypzeros": [
+          "nz"
+        ],
+        "yzeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_jnyn_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zeros",
+        "derivatives"
+      ],
+      "arguments": [
+        "nt",
+        "zeros",
+        "derivatives",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "y0_zeros",
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "y0_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivatives": [
+          "nz"
+        ],
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_y0_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zeros",
+        "derivatives"
+      ],
+      "arguments": [
+        "nt",
+        "zeros",
+        "derivatives",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "y1_zeros",
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "y1_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivatives": [
+          "nz"
+        ],
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_y1_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zeros",
+        "values"
+      ],
+      "arguments": [
+        "nt",
+        "zeros",
+        "values",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "native_specific": "y1p_zeros",
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "y1p_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "nz"
+        ],
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_y1p_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "arguments": [
+        "n",
+        "nt",
+        "zeros",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "yn_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_yn_zeros_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "arguments": [
+        "n",
+        "nt",
+        "zeros",
+        "status"
+      ],
+      "dimension_inputs": {
+        "nz": "nt"
+      },
+      "dimension_order": [
+        "nz"
+      ],
+      "dimensions": {
+        "nz": 1
+      },
+      "integer_limits": {
+        "nt": {
+          "maximum": 268433000,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "ynp_zeros",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "nz": {
+            "argument": "zeros",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "nz": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "zeros": [
+          "nz"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ynp_zeros_f64"
+      ]
+    }
+  ],
+  "public_api_count": 12,
+  "source": "src/special/bessel_zeros.f90",
+  "source_sha256": "63b2c13ea594f29192dfdaf091357d0d04a3b122590e0b9776a1900b2bce17d0"
+}

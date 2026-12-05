@@ -5376,3 +5376,13 @@ samplers. All support `random(n)`, reset and close. Disk draws may be short;
 `api.qmc_sampler` also provides C-int interval mapping. See
 [QMC sampler contracts](../../docs/qmc_samplers_c_api.md) for covariance roots,
 shapes, explicit RNG replay, numerical limits and boundary compatibility.
+
+
+## Airy and Bessel zero results
+
+`api.airy_zeros`, `api.bessel_zeros` and `api.complex_bessel_zeros` provide
+14 generated interfaces for known-size allocated native results. Pass the
+requested count `nt`; Python infers exact output lengths. Optional `out=`
+supplies typed caller-owned buffers. See [zero interfaces](../../docs/special_zeros_c_api.md)
+for root/companion names, the Y0 derivative-sign convention, complex layout,
+count limits and failure-preserving copies.

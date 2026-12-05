@@ -4,15 +4,23 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3335 |
+| exports | 3355 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2085 |
+| array_adapters | 2090 |
 | elementwise | 1172 |
-| python | 3257 |
+| python | 3268 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
+| scifort_airy | ai_zeros |  |  | scifort_ai_zeros_f64 |  | airy_zeros.ai_zeros |
+| scifort_airy | airy |  |  |  |  |  |
+| scifort_airy | airy_status_invalid_argument |  |  |  |  |  |
+| scifort_airy | airy_status_numerical_failure |  |  |  |  |  |
+| scifort_airy | airy_status_success |  |  |  |  |  |
+| scifort_airy | airye |  |  |  |  |  |
+| scifort_airy | bi_zeros |  |  | scifort_bi_zeros_f64 |  | airy_zeros.bi_zeros |
+| scifort_airy | itairy |  |  |  |  |  |
 | scifort_alpha_probability_bridge | alpha_cdf | scifort_alpha_cdf_f64 | scifort_alpha_cdf_vec_f64 |  | scifort_alpha_cdf_elementwise_f64 | alpha.cdf |
 | scifort_alpha_probability_bridge | alpha_isf | scifort_alpha_isf_f64 | scifort_alpha_isf_vec_f64 |  | scifort_alpha_isf_elementwise_f64 | alpha.isf |
 | scifort_alpha_probability_bridge | alpha_logcdf | scifort_alpha_logcdf_f64 | scifort_alpha_logcdf_vec_f64 |  | scifort_alpha_logcdf_elementwise_f64 | alpha.logcdf |
@@ -53,6 +61,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_bernoulli_probability_bridge | bernoulli_pmf | scifort_bernoulli_pmf_f64 | scifort_bernoulli_pmf_vec_f64 |  | scifort_bernoulli_pmf_elementwise_f64 | bernoulli.pmf |
 | scifort_bernoulli_probability_bridge | bernoulli_ppf | scifort_bernoulli_ppf_f64 | scifort_bernoulli_ppf_vec_f64 |  | scifort_bernoulli_ppf_elementwise_f64 | bernoulli.ppf |
 | scifort_bernoulli_probability_bridge | bernoulli_sf | scifort_bernoulli_sf_f64 | scifort_bernoulli_sf_vec_f64 |  | scifort_bernoulli_sf_elementwise_f64 | bernoulli.sf |
+| scifort_bessel_zeros | bessel_zeros_status_invalid_argument |  |  |  |  |  |
+| scifort_bessel_zeros | bessel_zeros_status_numerical_failure |  |  |  |  |  |
+| scifort_bessel_zeros | bessel_zeros_status_success |  |  |  |  |  |
+| scifort_bessel_zeros | jn_zeros |  |  |  |  | bessel_zeros.jn_zeros |
+| scifort_bessel_zeros | jnjnp_zeros |  |  |  |  | bessel_zeros.jnjnp_zeros |
+| scifort_bessel_zeros | jnp_zeros |  |  |  |  | bessel_zeros.jnp_zeros |
+| scifort_bessel_zeros | jnyn_zeros |  |  |  |  | bessel_zeros.jnyn_zeros |
+| scifort_bessel_zeros | y0_zeros |  |  | scifort_complex_y0_zeros_f64 |  | complex_bessel_zeros.y0_zeros |
+| scifort_bessel_zeros | y1_zeros |  |  | scifort_complex_y1_zeros_f64 |  | complex_bessel_zeros.y1_zeros |
+| scifort_bessel_zeros | y1p_zeros |  |  | scifort_complex_y1p_zeros_f64 |  | complex_bessel_zeros.y1p_zeros |
+| scifort_bessel_zeros | yn_zeros |  |  |  |  | bessel_zeros.yn_zeros |
+| scifort_bessel_zeros | ynp_zeros |  |  |  |  | bessel_zeros.ynp_zeros |
 | scifort_beta | beta_cdf | scifort_beta_cdf_f64 | scifort_beta_cdf_vec_f64 |  | scifort_beta_cdf_elementwise_f64 | beta.cdf |
 | scifort_beta | beta_isf | scifort_beta_isf_f64 | scifort_beta_isf_vec_f64 |  | scifort_beta_isf_elementwise_f64 | beta.isf |
 | scifort_beta | beta_logcdf | scifort_beta_logcdf_f64 | scifort_beta_logcdf_vec_f64 |  | scifort_beta_logcdf_elementwise_f64 | beta.logcdf |

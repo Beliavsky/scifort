@@ -50,10 +50,14 @@ module scifort_bessel_zeros
 contains
 
     pure subroutine y0_zeros_complex(nt, zeros, derivatives, status)
+        !! Return y0 zeros complex results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         implicit none
         integer, intent(in) :: nt !! Number of upper-half-plane complex roots, 1..1000.
-        complex(dp), allocatable, intent(out) :: zeros(:) !! Y_0 roots, ordered toward negative Re.
-        complex(dp), allocatable, intent(out) :: derivatives(:) !! Actual Y_0'=-Y_1 at the roots.
+        complex(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); Y_0 roots, ordered toward negative Re.
+        complex(dp), allocatable, intent(out) :: derivatives(:) !! shape (nz); Actual Y_0'=-Y_1 at the roots.
         integer, intent(out), optional :: status !! 0 success, 1 invalid count, 2 numerical failure.
         integer :: info
         call complex_y_zero_pair(0,nt,zeros,derivatives,info)
@@ -61,10 +65,14 @@ contains
     end subroutine y0_zeros_complex
 
     pure subroutine y1_zeros_complex(nt, zeros, derivatives, status)
+        !! Return y1 zeros complex results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         implicit none
         integer, intent(in) :: nt !! Number of upper-half-plane complex roots, 1..1000.
-        complex(dp), allocatable, intent(out) :: zeros(:) !! Y_1 roots, ordered toward negative Re.
-        complex(dp), allocatable, intent(out) :: derivatives(:) !! Y_1' at the roots.
+        complex(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); Y_1 roots, ordered toward negative Re.
+        complex(dp), allocatable, intent(out) :: derivatives(:) !! shape (nz); Y_1' at the roots.
         integer, intent(out), optional :: status !! 0 success, 1 invalid count, 2 numerical failure.
         integer :: info
         call complex_y_zero_pair(1,nt,zeros,derivatives,info)
@@ -72,10 +80,14 @@ contains
     end subroutine y1_zeros_complex
 
     pure subroutine y1p_zeros_complex(nt, zeros, values, status)
+        !! Return y1p zeros complex results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         implicit none
         integer, intent(in) :: nt !! Number of upper-half-plane complex roots, 1..1000.
-        complex(dp), allocatable, intent(out) :: zeros(:) !! Y_1' roots; first has positive Re.
-        complex(dp), allocatable, intent(out) :: values(:) !! Y_1 at the derivative roots.
+        complex(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); Y_1' roots; first has positive Re.
+        complex(dp), allocatable, intent(out) :: values(:) !! shape (nz); Y_1 at the derivative roots.
         integer, intent(out), optional :: status !! 0 success, 1 invalid count, 2 numerical failure.
         integer :: info
         call complex_y_zero_pair(2,nt,zeros,values,info)
@@ -211,20 +223,28 @@ contains
     end function finite_complex
 
     pure subroutine jn_zeros(n, nt, zeros, status)
+        !! Return jn zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: n !! integer Bessel order; negative orders use abs(n)
         integer, intent(in) :: nt !! number of positive zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of J_n
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); first nt positive zeros of J_n
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_zeros(n, nt, root_j, zeros, status)
     end subroutine jn_zeros
 
     pure subroutine jnjnp_zeros(nt, zeros, orders, serials, kinds, status)
+        !! Return jnjnp zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: nt !! number of merged J/J-prime zeros requested, 1..1200
-        real(dp), allocatable, intent(out) :: zeros(:) !! zeros ordered by increasing magnitude
-        integer, allocatable, intent(out) :: orders(:) !! Bessel order associated with each zero
-        integer, allocatable, intent(out) :: serials(:) !! one-based root index; J_0'(0) uses zero
-        integer, allocatable, intent(out) :: kinds(:) !! zero for J_n roots; one for J_n-prime roots
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); zeros ordered by increasing magnitude
+        integer, allocatable, intent(out) :: orders(:) !! shape (nz); Bessel order associated with each zero
+        integer, allocatable, intent(out) :: serials(:) !! shape (nz); one-based root index; J_0'(0) uses zero
+        integer, allocatable, intent(out) :: kinds(:) !! shape (nz); zero for J_n roots; one for J_n-prime roots
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         integer :: capacity
@@ -358,66 +378,94 @@ contains
     end subroutine coalesce_j0p_j1
 
     pure subroutine jnp_zeros(n, nt, zeros, status)
+        !! Return jnp zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: n !! integer Bessel order; negative orders use abs(n)
         integer, intent(in) :: nt !! number of positive zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of J_n'
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); first nt positive zeros of J_n'
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_zeros(n, nt, root_jp, zeros, status)
     end subroutine jnp_zeros
 
     pure subroutine y0_zeros(nt, zeros, derivatives, status)
+        !! Return y0 zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: nt !! number of positive real zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of Y_0
-        real(dp), allocatable, intent(out) :: derivatives(:) !! Y_0' evaluated at each zero
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); first nt positive zeros of Y_0
+        real(dp), allocatable, intent(out) :: derivatives(:) !! shape (nz); Y_0' evaluated at each zero
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_y_zero_pair(0, nt, root_y, .true., zeros, derivatives, status)
     end subroutine y0_zeros
 
     pure subroutine y1_zeros(nt, zeros, derivatives, status)
+        !! Return y1 zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: nt !! number of positive real zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of Y_1
-        real(dp), allocatable, intent(out) :: derivatives(:) !! Y_1' evaluated at each zero
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); first nt positive zeros of Y_1
+        real(dp), allocatable, intent(out) :: derivatives(:) !! shape (nz); Y_1' evaluated at each zero
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_y_zero_pair(1, nt, root_y, .true., zeros, derivatives, status)
     end subroutine y1_zeros
 
     pure subroutine y1p_zeros(nt, zeros, values, status)
+        !! Return y1p zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: nt !! number of positive real zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of Y_1'
-        real(dp), allocatable, intent(out) :: values(:) !! Y_1 evaluated at each derivative zero
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); first nt positive zeros of Y_1'
+        real(dp), allocatable, intent(out) :: values(:) !! shape (nz); Y_1 evaluated at each derivative zero
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_y_zero_pair(1, nt, root_yp, .false., zeros, values, status)
     end subroutine y1p_zeros
 
     pure subroutine yn_zeros(n, nt, zeros, status)
+        !! Return yn zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: n !! integer Bessel order; negative orders use abs(n)
         integer, intent(in) :: nt !! number of positive zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of Y_n
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); first nt positive zeros of Y_n
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_zeros(n, nt, root_y, zeros, status)
     end subroutine yn_zeros
 
     pure subroutine ynp_zeros(n, nt, zeros, status)
+        !! Return ynp zeros results allocated by the native routine.
+        !! @dimension nz = size(zeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: n !! integer Bessel order; negative orders use abs(n)
         integer, intent(in) :: nt !! number of positive zeros requested, >= 1
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of Y_n'
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nz); first nt positive zeros of Y_n'
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_zeros(n, nt, root_yp, zeros, status)
     end subroutine ynp_zeros
 
     pure subroutine jnyn_zeros(n, nt, jzeros, jpzeros, yzeros, ypzeros, status)
+        !! Return jnyn zeros results allocated by the native routine.
+        !! @dimension nz = size(jzeros)
+        !! @require nz >= 1
+        !! On success nz = nt; on failure outputs may be empty or partially computed.
         integer, intent(in) :: n !! integer Bessel order; negative orders use abs(n)
         integer, intent(in) :: nt !! number of positive zeros requested for each family, >= 1
-        real(dp), allocatable, intent(out) :: jzeros(:) !! first nt positive zeros of J_n
-        real(dp), allocatable, intent(out) :: jpzeros(:) !! first nt positive zeros of J_n'
-        real(dp), allocatable, intent(out) :: yzeros(:) !! first nt positive zeros of Y_n
-        real(dp), allocatable, intent(out) :: ypzeros(:) !! first nt positive zeros of Y_n'
+        real(dp), allocatable, intent(out) :: jzeros(:) !! shape (nz); first nt positive zeros of J_n
+        real(dp), allocatable, intent(out) :: jpzeros(:) !! shape (nz); first nt positive zeros of J_n'
+        real(dp), allocatable, intent(out) :: yzeros(:) !! shape (nz); first nt positive zeros of Y_n
+        real(dp), allocatable, intent(out) :: ypzeros(:) !! shape (nz); first nt positive zeros of Y_n'
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         integer :: info
