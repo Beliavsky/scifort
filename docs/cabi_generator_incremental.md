@@ -117,3 +117,10 @@ using existing opaque-handle and RNG codecs. The reviewed pipeline now contains
 entry points using the existing handle, RNG and default-integer policies.
 The reviewed pipeline now contains 992 artifacts; native int64 interval
 mapping remains separate from the bounded C-int mapping interface.
+
+
+The fixed-width integer follow-up adds opt-in int32/int64 argument policies,
+a QMC int64 mapping symbol and an int64 engine-count symbol. Existing C
+prototypes are preserved. Regeneration still covers 992 artifacts; changing
+shared generator/runtime code correctly invalidates the current tool-wide
+cache fingerprint, so this update required a cold rebuild of cached summaries.

@@ -19,9 +19,19 @@ def prepare(config, api, identifier, source_lines):
         optional_fields = {'logical_inputs', 'shape_contract', 'length_choices',
                            'integer_limits', 'integer_sums', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
-                           'opaque_handles'}
+                           'opaque_handles', 'integer_kinds'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
+        integer_kinds = policy.get('integer_kinds', {})
+        if not isinstance(integer_kinds, dict):
+            raise ValueError(f'{name}: integer_kinds must be an object')
+        for arg, rule in integer_kinds.items():
+            identifier(arg)
+            if (not isinstance(rule, dict) or set(rule) != {'module', 'kind', 'bits'}
+                    or type(rule['bits']) is not int or rule['bits'] not in (32, 64)):
+                raise ValueError(f'{name}: integer_kinds needs module, kind and bits=32 or 64')
+            identifier(rule['module'])
+            identifier(rule['kind'])
         scalar_only = policy.get('scalar_only', False)
         if 'scalar_only' in policy and scalar_only is not True:
             raise ValueError(f'{name}: scalar_only must be true when specified')
@@ -224,12 +234,19 @@ def prepare(config, api, identifier, source_lines):
                 continue
             if arg in logical_inputs:
                 raise ValueError(f"{name}: logical_inputs must map logical arguments")
-            category = ('integer' if str(dtype).lower() == 'integer' else
+            category = ('integer' if str(dtype).lower().startswith('integer') else
                         'complex' if str(dtype).lower().startswith('complex') else 'real')
             kind = config["kind_name"]
             if category != 'integer' and str(dtype).lower().replace(" ", "") not in (
                     f"{category}({kind})", f"{category}(kind={kind})"):
                 raise ValueError(f"{name}: {arg} must be real/complex({kind}) or default integer")
+            if arg in integer_kinds:
+                rule = integer_kinds[arg]
+                expected = (f"integer({rule['kind']})", f"integer(kind={rule['kind']})")
+                if category != 'integer' or str(dtype).lower().replace(' ', '') not in expected:
+                    raise ValueError(f'{name}: {arg} does not match its configured integer kind')
+            elif category == 'integer' and str(dtype).lower() != 'integer':
+                raise ValueError(f'{name}: explicit integer kinds require integer_kinds policy')
             shape = entity.items[1]
             if any(entity.items[2:]) or (shape and (not isinstance(shape, F.Assumed_Shape_Spec_List)
                                                   or any(str(item) != ":" for item in shape.items))):
@@ -248,8 +265,13 @@ def prepare(config, api, identifier, source_lines):
                                           or 'optional' not in attrs):
                 raise ValueError(f'{name}: optional arrays must be real rank-one/two/three optional intent(in)')
             metadata[arg] = dict(intent=intent, rank=rank, category=category)
+            if arg in integer_kinds:
+                metadata[arg]['integer_bits'] = integer_kinds[arg]['bits']
             if (is_function or arg in optional_arrays or arg in promoted) and 'optional' in attrs:
                 metadata[arg]['optional'] = True
+        if set(integer_kinds) - {a for a, info in metadata.items()
+                                 if info.get('integer_bits')}:
+            raise ValueError(f'{name}: integer_kinds must name configured numeric integer arguments')
         for arg in promoted:
             info = metadata.get(arg, {})
             if (info.get('category') not in ('real', 'integer') or info.get('rank') != 0
@@ -286,10 +308,12 @@ def prepare(config, api, identifier, source_lines):
                     raise ValueError(f'{name}: {key} must name integer inputs')
                 if key == 'integer_limits':
                     if (not isinstance(rule, dict) or set(rule) != {'minimum','maximum'}
-                            or any(type(v) is not int or not -2147483648 <= v <= 2147483647 for v in rule.values())
+                            or any(type(v) is not int or not -(2**(info.get('integer_bits',32)-1)) <= v
+                                   <= 2**(info.get('integer_bits',32)-1)-1 for v in rule.values())
                             or rule['minimum'] > rule['maximum']):
-                        raise ValueError(f'{name}: integer limits need ordered C int minimum/maximum')
-                elif (info['rank'] != 1 or type(rule) is not int or not 0 <= rule <= 2147483647):
+                        raise ValueError(f'{name}: integer limits need ordered bounds fitting the declared C integer')
+                elif (info.get('integer_bits',32) != 32 or info['rank'] != 1
+                      or type(rule) is not int or not 0 <= rule <= 2147483647):
                     raise ValueError(f'{name}: integer sums need rank-one inputs and nonnegative C int absolute-sum limits')
         result_extents = []
         if is_function and metadata[result]['rank']:
@@ -364,7 +388,21 @@ def prepare(config, api, identifier, source_lines):
 def module_imports(entries, reserved=()):
     """Share codec imports through host association, separating distinct bindings."""
     bindings, aliases, modules = {}, set(reserved), {}
+    aliases.update(arg for entry in entries for arg in entry['args'])
     for entry in entries:
+        entry['integer_import_aliases'] = {}
+        for arg, rule in entry['policy'].get('integer_kinds', {}).items():
+            key = ('integer_kind', rule['module'], rule['kind'])
+            if key not in bindings:
+                base = 'cg_integer_kind'
+                alias, number = base, 1
+                while alias in aliases:
+                    number += 1
+                    alias = f'{base}_{number}'
+                aliases.add(alias)
+                bindings[key] = alias
+                modules.setdefault(rule['module'], []).append(f"{alias} => {rule['kind']}")
+            entry['integer_import_aliases'][arg] = bindings[key]
         entry['state_import_aliases'] = {}
         for arg, codec in entry.get('state_codecs', {}).items():
             names = {}
@@ -439,8 +477,11 @@ def emit(entry, index, config):
                 declaration = "integer(c_int), value, intent(in)"
                 ctype = "int"
             elif info['category'] == 'integer':
-                declaration = f"integer(c_int){value}, intent({intent})"
-                ctype = 'int' if value else ('const int *' if intent == 'in' else 'int *')
+                bits = info.get('integer_bits')
+                ckind = f'c_int{bits}_t' if bits else 'c_int'
+                cname = f'int{bits}_t' if bits else 'int'
+                declaration = f"integer({ckind}){value}, intent({intent})"
+                ctype = cname if value else (f'const {cname} *' if intent == 'in' else f'{cname} *')
             else:
                 declaration = f"real(c_double){value}, intent({intent})"
                 ctype = "double" if value else ("const double *" if intent == "in" else "double *")
@@ -473,6 +514,12 @@ def emit(entry, index, config):
               "        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)",
               "        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)", "",
               "        ! Reject invalid extents before calling the native procedure."]
+    for number, (arg, alias) in enumerate(entry.get('integer_import_aliases', {}).items()):
+        bits = metadata[arg]['integer_bits']
+        # Insert declarations before executable validation code.
+        marker = lines.index('        ! Reject invalid extents before calling the native procedure.')
+        lines[marker:marker] = [f'        integer, parameter :: cg_fixed_kind_{number}= &',
+                               f'            1/merge(1,0,{alias} == c_int{bits}_t)']
     for dim, minimum in dimensions.items():
         lines += [f"        if ({dim} < {minimum}_c_int) then",
                   f"            {status}={policy['invalid_status']}_c_int", "            return", "        end if"]
@@ -490,7 +537,8 @@ def emit(entry, index, config):
                   f"        cg_logical_{arg}=({arg} == {mapping['true']}_c_int)"]
     for arg, rule in policy.get('integer_limits', {}).items():
         array = metadata[arg]['rank'] > 0
-        checks = [f"{arg} < {rule['minimum']}_c_int64_t", f"{arg} > {rule['maximum']}_c_int64_t"]
+        checks = [f"{arg} < {integer_literal(rule['minimum'])}",
+                  f"{arg} > {integer_literal(rule['maximum'])}"]
         if array:
             checks = [f'any({check})' for check in checks]
         lines += [f'        if ({checks[0]} .or. &', f'                {checks[1]}) then',
@@ -593,7 +641,7 @@ def emit(entry, index, config):
         record['length_choices'] = entry['length_choices']
         header[-3:-3] = [f" * Required: {dim} in ({shape_contracts.choice_text(rule)}); invalid status preserves output."
                          for dim, rule in entry['length_choices'].items()]
-    for key in ('integer_limits', 'integer_sums'):
+    for key in ('integer_limits', 'integer_sums', 'integer_kinds'):
         if policy.get(key):
             record[key] = policy[key]
     if policy.get('integer_limits') or policy.get('integer_sums'):
@@ -618,3 +666,10 @@ def emit(entry, index, config):
                                ' * Numerical parameter errors use native values, not call-level statuses. */')
                   for line in header]
     return lines, header, record
+
+
+def integer_literal(value):
+    """Spell the signed minimum without an out-of-range positive literal."""
+    if value == -(2**63):
+        return '(-9223372036854775807_c_int64_t-1_c_int64_t)'
+    return f'{value}_c_int64_t'

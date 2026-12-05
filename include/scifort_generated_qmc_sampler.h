@@ -59,6 +59,16 @@ void scifort_qmc_sampler_disk_create_f64(int arg_d, const double * arg_lower, co
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_qmc_sampler_integers_i32(int arg_n, int arg_d, const double * arg_sample, const int * arg_lower, const int * arg_upper, int arg_endpoint, int * arg_values, int *arg_status);
 
+/* Map unit points to signed int64 intervals.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * endpoint: false=0, true=1; required, no default.
+ * Other flag values return invalid status with all outputs unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_qmc_sampler_integers_i64(int arg_n, int arg_d, const double * arg_sample, const int64_t * arg_lower, const int64_t * arg_upper, int arg_endpoint, int64_t * arg_values, int *arg_status);
+
 /* QMC sampler multinomial create.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.

@@ -29,6 +29,14 @@ class QMCEngine:
     def closed(self):
         return self._handle.closed
 
+    @property
+    def num_generated(self):
+        """Return the exact consumed sequence count, including skipped positions."""
+        result = self._group.count(self._handle)
+        if result.status:
+            raise ValueError(f'QMC count query failed: status {result.status}')
+        return result.outputs['count']
+
     def close(self):
         self._handle.close()
 

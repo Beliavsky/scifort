@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 8,
+  "generated_symbol_count": 9,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -210,6 +210,90 @@
       "status_argument": "status",
       "symbols": [
         "scifort_qmc_sampler_integers_i32"
+      ]
+    },
+    {
+      "arguments": [
+        "sample",
+        "lower",
+        "upper",
+        "endpoint",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 1,
+        "n": 1
+      },
+      "integer_kinds": {
+        "lower": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        },
+        "upper": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        },
+        "values": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_integers64",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "n": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lower": [
+          "d"
+        ],
+        "sample": [
+          "n",
+          "d"
+        ],
+        "upper": [
+          "d"
+        ],
+        "values": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_integers_i64"
       ]
     },
     {
@@ -454,7 +538,7 @@
       ]
     }
   ],
-  "public_api_count": 8,
+  "public_api_count": 9,
   "source": "src/c_api/qmc_sampler_bridge.f90",
-  "source_sha256": "47b0cfdd9a174eeecb4d628d7f64e53d17f4e8273a9d2ec7ae1dea11655dd96e"
+  "source_sha256": "36575b06c63289e96688e67bb4b7031f7fcd7651aeaac00c5455ea978b442140"
 }

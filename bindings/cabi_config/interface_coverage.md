@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3333 |
+| exports | 3335 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2083 |
+| array_adapters | 2085 |
 | elementwise | 1172 |
-| python | 3255 |
+| python | 3257 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2758,6 +2758,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_qmc_bridge | qmc_scale |  |  | scifort_qmc_scale_f64 |  | qmc.scale |
 | scifort_qmc_bridge | qmc_update_discrepancy |  |  | scifort_qmc_update_discrepancy_f64 |  | qmc.update_discrepancy |
 | scifort_qmc_bridge | qmc_van_der_corput |  |  | scifort_qmc_van_der_corput_f64 |  | qmc.van_der_corput |
+| scifort_qmc_engine_bridge | engine_count |  |  | scifort_qmc_engine_count_i64 |  | qmc_engine.count |
 | scifort_qmc_engine_bridge | engine_create |  |  | scifort_qmc_engine_create_f64 |  | qmc_engine.create |
 | scifort_qmc_engine_bridge | engine_destroy |  |  | scifort_qmc_engine_destroy_f64 |  | qmc_engine.destroy |
 | scifort_qmc_engine_bridge | engine_fast_forward |  |  | scifort_qmc_engine_fast_forward_f64 |  | qmc_engine.fast_forward |
@@ -2767,6 +2768,7 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_qmc_sampler_bridge | sampler_destroy |  |  | scifort_qmc_sampler_destroy_f64 |  | qmc_sampler.destroy |
 | scifort_qmc_sampler_bridge | sampler_disk_create |  |  | scifort_qmc_sampler_disk_create_f64 |  | qmc_sampler.disk_create |
 | scifort_qmc_sampler_bridge | sampler_integers |  |  | scifort_qmc_sampler_integers_i32 |  | qmc_sampler.integers |
+| scifort_qmc_sampler_bridge | sampler_integers64 |  |  | scifort_qmc_sampler_integers_i64 |  | qmc_sampler.integers64 |
 | scifort_qmc_sampler_bridge | sampler_multinomial_create |  |  | scifort_qmc_sampler_multinomial_create_f64 |  | qmc_sampler.multinomial_create |
 | scifort_qmc_sampler_bridge | sampler_normal_create |  |  | scifort_qmc_sampler_normal_create_f64 |  | qmc_sampler.normal_create |
 | scifort_qmc_sampler_bridge | sampler_points |  |  | scifort_qmc_sampler_points_f64 |  | qmc_sampler.points |

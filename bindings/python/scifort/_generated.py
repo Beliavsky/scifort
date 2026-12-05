@@ -117623,7 +117623,24 @@ class Qmc(ArrayGroup):
         return self._invoke('van_der_corput', {'state': state, 'base': base, 'start_index': start_index, 'scramble': scramble, 'n': n}, out)
 
 class Qmc_engine(ArrayGroup):
-    _specs = {'create': {'arguments': ['method',
+    _specs = {'count': {'arguments': ['handle', 'count', 'status'],
+               'definitions': {},
+               'dimensions': [],
+               'inputs': ['handle'],
+               'logical_inputs': {},
+               'metadata': {'count': {'category': 'integer',
+                                      'integer_bits': 64,
+                                      'intent': 'out',
+                                      'rank': 0},
+                            'handle': {'category': 'handle', 'intent': 'in', 'rank': 0}},
+               'minimums': {},
+               'opaque_handles': {'handle': {'release_symbol': 'scifort_qmc_engine_destroy_f64',
+                                             'type': 'qmc_engine'}},
+               'outputs': ['count'],
+               'shapes': {},
+               'status': 'status',
+               'symbol': 'scifort_qmc_engine_count_i64'},
+     'create': {'arguments': ['method',
                               'd',
                               'scramble',
                               'bits',
@@ -117725,6 +117742,10 @@ class Qmc_engine(ArrayGroup):
                'status': 'status',
                'symbol': 'scifort_qmc_engine_reset_f64'}}
 
+    def count(self, handle, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('count', {'handle': handle}, out)
+
     def create(self, state, method, d, scramble, bits, strength, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('create', {'state': state, 'method': method, 'd': d, 'scramble': scramble, 'bits': bits, 'strength': strength}, out)
@@ -117824,6 +117845,37 @@ class Qmc_sampler(ArrayGroup):
                              'values': ['n', 'd']},
                   'status': 'status',
                   'symbol': 'scifort_qmc_sampler_integers_i32'},
+     'integers64': {'arguments': ['sample', 'lower', 'upper', 'endpoint', 'values', 'status'],
+                    'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                                    'n': {'argument': 'sample', 'axis': 1}},
+                    'dimensions': ['n', 'd'],
+                    'inputs': ['sample', 'lower', 'upper', 'endpoint'],
+                    'logical_inputs': {'endpoint': {'false': 0, 'true': 1}},
+                    'metadata': {'endpoint': {'category': 'logical',
+                                              'intent': 'in',
+                                              'optional': False,
+                                              'rank': 0},
+                                 'lower': {'category': 'integer',
+                                           'integer_bits': 64,
+                                           'intent': 'in',
+                                           'rank': 1},
+                                 'sample': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                 'upper': {'category': 'integer',
+                                           'integer_bits': 64,
+                                           'intent': 'in',
+                                           'rank': 1},
+                                 'values': {'category': 'integer',
+                                            'integer_bits': 64,
+                                            'intent': 'out',
+                                            'rank': 2}},
+                    'minimums': {'d': 1, 'n': 1},
+                    'outputs': ['values'],
+                    'shapes': {'lower': ['d'],
+                               'sample': ['n', 'd'],
+                               'upper': ['d'],
+                               'values': ['n', 'd']},
+                    'status': 'status',
+                    'symbol': 'scifort_qmc_sampler_integers_i64'},
      'multinomial_create': {'arguments': ['pvals',
                                           'n_trials',
                                           'scramble',
@@ -117966,6 +118018,10 @@ class Qmc_sampler(ArrayGroup):
     def integers(self, sample, lower, upper, endpoint, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('integers', {'sample': sample, 'lower': lower, 'upper': upper, 'endpoint': endpoint}, out)
+
+    def integers64(self, sample, lower, upper, endpoint, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('integers64', {'sample': sample, 'lower': lower, 'upper': upper, 'endpoint': endpoint}, out)
 
     def multinomial_create(self, state, pvals, n_trials, scramble, bits, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""

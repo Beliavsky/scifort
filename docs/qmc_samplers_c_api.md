@@ -1,10 +1,16 @@
 # QMC distribution and Poisson-disk interfaces
 
-[The generated header](../include/scifort_generated_qmc_sampler.h) exposes eight
+[The generated header](../include/scifort_generated_qmc_sampler.h) exposes nine
 entry points for persistent QMC multinomial and multivariate-normal samplers,
 Poisson-disk history, and integer mapping. [Generated shape contracts](qmc_sampler_bridge_shapes.md)
 describe the bridge declarations. Existing [sequence engines](qmc_engines_c_api.md)
 and [array utilities](qmc_c_api.md) remain separate interfaces.
+
+`scifort_qmc_sampler_integers_i64` and
+`api.qmc_sampler.integers64(sample, lower, upper, endpoint)` transport native
+signed int64 bounds and results directly. Python output buffers must be native
+int64 arrays. The original C-int mapping entry point and its Python method
+retain their types and behavior.
 
 ## Python examples
 
@@ -107,8 +113,11 @@ wider than a default integer, and clamping preserves the declared support.
 Binary64 point resolution limits distinct mapped integers for widths above
 2**53. The C entry point intentionally accepts C-int bounds and outputs,
 including intervals whose width exceeds the positive C-int maximum; it does
-not expose the full native int64 range. No generator integer-kind policy was
-expanded in this batch.
+not expose the full native int64 range. Use the separate `integers64` entry
+point for full signed bounds; its positive interval width must still fit
+int64, and the same binary64 resolution limit applies. An inclusive singleton
+at either signed extreme is supported. Intervals whose widths overflow are
+rejected with status 2 and zero outputs.
 
 ## C ownership, layout and errors
 
@@ -180,3 +189,32 @@ were unchanged. This covers the bounded native changes and their dependency
 path. The full numerical suite and FPM driver were not rerun. Linux/macOS
 were unavailable locally. Generator/audit reproducibility, changed source
 ASCII, line lengths and documentation links were checked separately.
+
+
+### Fixed-width integer follow-up (2026-12-05)
+
+The independent generator suite passed all 163 tests. The focused QMC command
+above passed 15 tests in each checked and optimized profile; its one complete
+library-constructor test remains skipped in addon mode. These include exact
+int64 endpoints, large signed bounds, overflow rejection, typed output buffers
+and engine count queries. Native/C agreement and C11/C++11 callers passed in
+both profiles with the compiler and flags recorded above. No native numerical
+implementation changed in this follow-up, so the full numerical suite was not
+rerun. Existing QMC C declarations were compared with the previous commit and
+are unchanged; two new symbols extend the interface. The pipeline still
+contains 992 reproducible artifacts.
+
+The generator test command was:
+
+```bat
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+```
+
+
+A focused audit of `src/stats/qmc.f90`, the engine/sampler bridges and their
+adapters completed with zero inspection errors. The optional whole-project
+inventory refresh was stopped after it began reparsing unchanged sources from
+a cold cache. The historical `docs/cabi_uncovered_apis` inventory was not
+rewritten or claimed current; its complete source-hash check was not run to
+completion for this batch. Pipeline/interface coverage and focused validation
+cover the changed ABI without treating the scoped audit as full coverage.

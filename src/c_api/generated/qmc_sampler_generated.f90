@@ -8,10 +8,12 @@ module scifort_c_api_generated_qmc_sampler
     use scifort_qmc_sampler_bridge, only : cg_native_1 => sampler_destroy
     use scifort_qmc_sampler_bridge, only : cg_native_2 => sampler_disk_create
     use scifort_qmc_sampler_bridge, only : cg_native_3 => sampler_integers
-    use scifort_qmc_sampler_bridge, only : cg_native_4 => sampler_multinomial_create
-    use scifort_qmc_sampler_bridge, only : cg_native_5 => sampler_normal_create
-    use scifort_qmc_sampler_bridge, only : cg_native_6 => sampler_points
-    use scifort_qmc_sampler_bridge, only : cg_native_7 => sampler_reset
+    use scifort_qmc_sampler_bridge, only : cg_native_4 => sampler_integers64
+    use scifort_qmc_sampler_bridge, only : cg_native_5 => sampler_multinomial_create
+    use scifort_qmc_sampler_bridge, only : cg_native_6 => sampler_normal_create
+    use scifort_qmc_sampler_bridge, only : cg_native_7 => sampler_points
+    use scifort_qmc_sampler_bridge, only : cg_native_8 => sampler_reset
+    use iso_fortran_env, only : cg_integer_kind => int64
     use scifort_random, only : cg_type_state => rng_state
     use scifort_rng_c_bridge, only : cg_load_state => rng_load_c_state, &
         cg_store_state => rng_store_c_state
@@ -21,6 +23,7 @@ module scifort_c_api_generated_qmc_sampler
     public :: scifort_qmc_sampler_destroy_f64
     public :: scifort_qmc_sampler_disk_create_f64
     public :: scifort_qmc_sampler_integers_i32
+    public :: scifort_qmc_sampler_integers_i64
     public :: scifort_qmc_sampler_multinomial_create_f64
     public :: scifort_qmc_sampler_normal_create_f64
     public :: scifort_qmc_sampler_points_f64
@@ -154,6 +157,54 @@ contains
             status=status)
     end subroutine scifort_qmc_sampler_integers_i32
 
+    subroutine scifort_qmc_sampler_integers_i64( &
+        n, d, sample, lower, upper, endpoint, values, status) &
+        bind(c, name="scifort_qmc_sampler_integers_i64")
+        !! Map unit points to signed int64 intervals.
+        integer(c_int), value, intent(in) :: n !! requested row count, >= 0
+        integer(c_int), value, intent(in) :: d !! coordinate or category count; see contract
+        real(c_double), intent(in) :: sample(n,d) !! point rows and coordinate columns; see native contract
+        integer(c_int64_t), intent(in) :: lower(d) !! lower bounds; inclusive for integer mapping
+        integer(c_int64_t), intent(in) :: upper(d) !! upper bounds; exclusive for integer mapping unless endpoint=1
+        integer(c_int), value, intent(in) :: endpoint !! 0 exclusive upper bound; 1 inclusive upper bound
+        integer(c_int64_t), intent(inout) :: values(n,d) !! mapped C integers; zero on native failure
+        integer(c_int), intent(out) :: status !! 0 success; 1-6 errors; see sampler contract
+        logical :: cg_logical_endpoint
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        integer, parameter :: cg_fixed_kind_0= &
+            1/merge(1,0,cg_integer_kind == c_int64_t)
+        integer, parameter :: cg_fixed_kind_1= &
+            1/merge(1,0,cg_integer_kind == c_int64_t)
+        integer, parameter :: cg_fixed_kind_2= &
+            1/merge(1,0,cg_integer_kind == c_int64_t)
+        ! Reject invalid extents before calling the native procedure.
+        if (n < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (d < 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (endpoint /= 0_c_int .and. &
+                endpoint /= 1_c_int) then
+            status=1_c_int
+            return
+        end if
+        cg_logical_endpoint=(endpoint == 1_c_int)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_4( &
+            sample=sample, &
+            lower=lower, &
+            upper=upper, &
+            endpoint=cg_logical_endpoint, &
+            values=values, &
+            status=status)
+    end subroutine scifort_qmc_sampler_integers_i64
+
     subroutine scifort_qmc_sampler_multinomial_create_f64( &
         d, pvals, n_trials, scramble, bits, state, handle, status) &
         bind(c, name="scifort_qmc_sampler_multinomial_create_f64")
@@ -190,7 +241,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_5( &
             pvals=pvals, &
             n_trials=n_trials, &
             scramble=cg_logical_scramble, &
@@ -246,7 +297,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_6( &
             mean=mean, &
             matrix=matrix, &
             mode=mode, &
@@ -291,7 +342,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_7( &
             handle=handle, &
             state=cg_state_state, &
             sample=sample, &
@@ -312,7 +363,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_7( &
+        call cg_native_8( &
             handle=handle, &
             status=status)
     end subroutine scifort_qmc_sampler_reset_f64

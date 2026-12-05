@@ -259,8 +259,10 @@ def _generate(config, root):
     for index, entry in enumerate(array_entries, start=len(entries)):
         lines.append(f"    use {config['module']}, only : cg_native_{index} => {entry['name']}")
     if any(entry['policy'].get('integer_limits') or entry['policy'].get('integer_sums')
-           or entry.get('state_codecs') for entry in array_entries):
+           or entry.get('state_codecs') or entry['policy'].get('integer_kinds') for entry in array_entries):
         lines[3] = lines[3].replace('c_double,', 'c_double, c_int64_t,', 1)
+    if any(r['bits'] == 32 for e in array_entries for r in e['policy'].get('integer_kinds', {}).values()):
+        lines[3] = lines[3].replace('c_double,', 'c_double, c_int32_t,', 1)
     lines += explicit_arrays.module_imports(array_entries, symbols | {module})
     lines += ["    implicit none", "    private"]
     for symbol in sorted(symbols):
@@ -277,7 +279,7 @@ def _generate(config, root):
               " * Buffer rules are stated per entry point. Nonempty buffers must not overlap.",
               " * Invalid individual values follow the native function's behavior.",
               " * The status pointer must always be valid. */", ""]
-    if any(entry.get('state_codecs') for entry in array_entries):
+    if any(entry.get('state_codecs') or entry['policy'].get('integer_kinds') for entry in array_entries):
         header.insert(5, '#include <stdint.h>')
     coverage = []
     for index, (name, args, optional, policy) in enumerate(entries):

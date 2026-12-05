@@ -224,15 +224,19 @@ class QMCTests(unittest.TestCase):
     def test_persistent_sequences_reset_skip_and_scipy(self):
         for name in ['sobol', 'halton']:
             with self.engine(name, scramble=False) as engine:
+                self.assertEqual(engine.num_generated,0)
                 expected = getattr(qmc, name.capitalize())(2, scramble=False).random(8)
                 actual = np.vstack([engine.random(3), engine.random(5)])
+                self.assertEqual(engine.num_generated,8)
                 np.testing.assert_array_equal(actual, expected)
                 np.testing.assert_array_equal(engine.reset().random(8), expected)
                 np.testing.assert_array_equal(engine.reset().fast_forward(4).random(4), expected[4:])
+                self.assertEqual(engine.num_generated,8)
                 self.assertEqual(engine.random(0).shape, (0,2))
             engine.close()
             self.assertTrue(engine.closed)
             with self.assertRaises(ValueError): engine.random(1)
+            with self.assertRaises(ValueError): _ = engine.num_generated
         with self.engine('sobol', scramble=False) as engine:
             output = np.empty((4,2), order='F')
             self.assertIs(engine.random(4,out=output),output)
@@ -257,6 +261,8 @@ class QMCTests(unittest.TestCase):
                     with self.assertRaises(TypeError): action(first)
         with self.engine('latin_hypercube') as engine:
             sample = engine.random(11)
+            self.assertEqual(engine.num_generated,11)
+            self.assertEqual(engine.reset().num_generated,0)
             for column in sample.T:
                 np.testing.assert_array_equal(np.sort((11*column).astype(int)), np.arange(11))
             with self.assertRaises(ValueError): engine.random(0)
@@ -280,6 +286,7 @@ class QMCTests(unittest.TestCase):
             foreign = StateBuffer(C.CDLL(str(self.path)),self.stream().state)
             with self.assertRaises(TypeError): self.engines.random(foreign,owner,-1,n=1,d=2)
             self.assertEqual(self.engines.fast_forward(owner,2**31-1).status,0)
+            self.assertEqual(self.engines.count(owner).outputs['count'],2**31-1)
             self.assertEqual(self.engines.fast_forward(owner,1).status,2)
             failed = self.engines.random(self.stream(),owner,-1,n=1,d=2)
             self.assertEqual(failed.status,2)
@@ -292,6 +299,31 @@ class QMCTests(unittest.TestCase):
             self.assertFalse(owner.closed)
         finally:
             owner.close()
+
+    def test_full_width_integer_mapping_and_exact_buffers(self):
+        lower=np.array([-(2**63),2**40],dtype=np.int64)
+        upper=np.array([-(2**63)+8,2**40+8],dtype=np.int64)
+        sample=np.array([[0.,0.],[.5,.5],[1.,1.]])
+        for endpoint in [False,True]:
+            out=np.empty((3,2),dtype=np.int64,order='F')
+            result=self.samplers.integers64(sample,lower,upper,endpoint,out={'values':out})
+            self.assertEqual(result.status,0)
+            self.assertIs(result.outputs['values'],out)
+            expected=lower+np.array([[0,0],[4,4],[8 if endpoint else 7]*2],dtype=np.int64)
+            np.testing.assert_array_equal(out,expected)
+        singleton=self.samplers.integers64([[1.]],[2**63-1],[2**63-1],True)
+        self.assertEqual(singleton.status,0)
+        self.assertEqual(singleton.outputs['values'][0,0],2**63-1)
+        for low,high,endpoint in [([-1],[2**63-1],False),([0],[2**63-1],True),([4],[3],False)]:
+            result=self.samplers.integers64([[.5]],low,high,endpoint)
+            self.assertEqual(result.status,2)
+            np.testing.assert_array_equal(result.outputs['values'],[[0]])
+        for value in [np.nan,np.inf,-np.inf,-.1,1.1]:
+            self.assertEqual(self.samplers.integers64([[value]],[0],[8],False).status,3)
+        with self.assertRaises((ValueError,TypeError)):
+            self.samplers.integers64([[.5]],[0],np.array([2**63],dtype=np.uint64),False)
+        with self.assertRaises(TypeError):
+            self.samplers.integers64([[.5]],[0],[8],False,out={'values':np.empty((1,1),dtype=np.int32)})
 
     def test_discrepancies_and_update_independent_scipy_values(self):
         for index,method in enumerate(['CD','WD','MD','L2-star'],1):

@@ -1,3 +1,13 @@
+## 2026-12-05 - Fixed-width integer transport
+
+The integer-kind generator policies, typed runtime transport, literal formatting,
+QMC bridge additions and tests are original MIT SciFort code. No numerical
+algorithm, external source, coefficients, dependency or license was imported.
+The new QMC int64 entry point calls the existing attributed native interval
+mapping implementation unchanged; engine queries read existing native counters.
+Independent arithmetic fixtures test ABI transport and generated guards rather
+than copying a third-party numerical implementation.
+
 ## 2026-12-05 - QMC sampler adapters and boundary checks
 
 The sampler bridge, policies, Python owners and integration tests are original

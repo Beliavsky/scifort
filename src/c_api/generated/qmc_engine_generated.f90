@@ -4,22 +4,46 @@ module scifort_c_api_generated_qmc_engine
     use, intrinsic :: iso_c_binding, only : c_double, c_int64_t, c_int, c_size_t, c_ptr
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
     use scifort_kinds, only : cg_kind => dp
-    use scifort_qmc_engine_bridge, only : cg_native_0 => engine_create
-    use scifort_qmc_engine_bridge, only : cg_native_1 => engine_destroy
-    use scifort_qmc_engine_bridge, only : cg_native_2 => engine_fast_forward
-    use scifort_qmc_engine_bridge, only : cg_native_3 => engine_random
-    use scifort_qmc_engine_bridge, only : cg_native_4 => engine_reset
+    use scifort_qmc_engine_bridge, only : cg_native_0 => engine_count
+    use scifort_qmc_engine_bridge, only : cg_native_1 => engine_create
+    use scifort_qmc_engine_bridge, only : cg_native_2 => engine_destroy
+    use scifort_qmc_engine_bridge, only : cg_native_3 => engine_fast_forward
+    use scifort_qmc_engine_bridge, only : cg_native_4 => engine_random
+    use scifort_qmc_engine_bridge, only : cg_native_5 => engine_reset
+    use iso_fortran_env, only : cg_integer_kind => int64
     use scifort_random, only : cg_type_state => rng_state
     use scifort_rng_c_bridge, only : cg_load_state => rng_load_c_state, &
         cg_store_state => rng_store_c_state
     implicit none
     private
+    public :: scifort_qmc_engine_count_i64
     public :: scifort_qmc_engine_create_f64
     public :: scifort_qmc_engine_destroy_f64
     public :: scifort_qmc_engine_fast_forward_f64
     public :: scifort_qmc_engine_random_f64
     public :: scifort_qmc_engine_reset_f64
 contains
+
+    subroutine scifort_qmc_engine_count_i64( &
+        handle, count, status) &
+        bind(c, name="scifort_qmc_engine_count_i64")
+        !! Query exact consumed sequence or LHS point count.
+        type(c_ptr), value, intent(in) :: handle !! owning engine; borrowed for calls; nulled on destruction
+        integer(c_int64_t), intent(inout) :: count !! generated/skipped count; zero on native error
+        integer(c_int), intent(out) :: status !! 0 success; 1 shape/flag; 2 options/range; 4 RNG; 5 null; 6 owner allocation
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        integer, parameter :: cg_fixed_kind_0= &
+            1/merge(1,0,cg_integer_kind == c_int64_t)
+        ! Reject invalid extents before calling the native procedure.
+        ! Call the native procedure through its module interface.
+        call cg_native_0( &
+            handle=handle, &
+            count=count, &
+            status=status)
+    end subroutine scifort_qmc_engine_count_i64
 
     subroutine scifort_qmc_engine_create_f64( &
         method, d, scramble, bits, strength, state, handle, status) &
@@ -53,7 +77,7 @@ contains
             return
         end if
         ! Call the native procedure through its module interface.
-        call cg_native_0( &
+        call cg_native_1( &
             method=method, &
             d=d, &
             scramble=cg_logical_scramble, &
@@ -77,7 +101,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_1( &
+        call cg_native_2( &
             handle=handle, &
             status=status)
     end subroutine scifort_qmc_engine_destroy_f64
@@ -95,7 +119,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_2( &
+        call cg_native_3( &
             handle=handle, &
             n=n, &
             status=status)
@@ -133,7 +157,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_4( &
             handle=handle, &
             state=cg_state_state, &
             m=m, &
@@ -154,7 +178,7 @@ contains
 
         ! Reject invalid extents before calling the native procedure.
         ! Call the native procedure through its module interface.
-        call cg_native_4( &
+        call cg_native_5( &
             handle=handle, &
             status=status)
     end subroutine scifort_qmc_engine_reset_f64

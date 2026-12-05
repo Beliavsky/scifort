@@ -1,7 +1,45 @@
 {
-  "generated_symbol_count": 5,
+  "generated_symbol_count": 6,
   "generator_version": "0.3.0",
   "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "count",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_kinds": {
+        "count": {
+          "bits": 64,
+          "kind": "int64",
+          "module": "iso_fortran_env"
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_engine_destroy_f64",
+          "type": "qmc_engine"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "engine_count",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_engine_count_i64"
+      ]
+    },
     {
       "arguments": [
         "method",
@@ -214,7 +252,7 @@
       ]
     }
   ],
-  "public_api_count": 5,
+  "public_api_count": 6,
   "source": "src/c_api/qmc_engine_bridge.f90",
-  "source_sha256": "2580c07d090f9aa4fefacda030cfb8608c35ff68c33e2fbb2367b366864923b1"
+  "source_sha256": "5f4d47d5274b64cc10b2d4f39034c18d5fc2f402b385e6251471700c374cbc17"
 }

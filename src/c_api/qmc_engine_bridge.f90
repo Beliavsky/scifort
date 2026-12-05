@@ -11,6 +11,7 @@ module scifort_qmc_engine_bridge
     implicit none
     private
     public :: engine_create, engine_destroy, engine_random, engine_reset, engine_fast_forward
+    public :: engine_count
     type :: engine_owner
         integer :: method = 0
         integer :: d = 0
@@ -19,6 +20,27 @@ module scifort_qmc_engine_bridge
         type(qmc_latin_hypercube) :: lhs
     end type
 contains
+    subroutine engine_count(handle, count, status)
+        !! Query consumed sequence positions or returned LHS points without advancing state.
+        type(c_ptr), intent(in) :: handle !! live engine; null returns status 5
+        integer(int64), intent(out) :: count !! nonnegative generated/skipped count; zero on failure
+        integer, intent(out) :: status !! 0 success; 5 null
+        type(engine_owner), pointer :: object
+        count = 0_int64
+        status = 5
+        if (.not. c_associated(handle)) return
+        call c_f_pointer(handle,object)
+        select case (object%method)
+        case (1)
+            count = object%sobol%num_generated
+        case (2)
+            count = int(object%halton%num_generated,int64)
+        case (3)
+            count = int(object%lhs%num_generated,int64)
+        end select
+        status = 0
+    end subroutine engine_count
+
     subroutine engine_create(method, d, scramble, bits, strength, state, handle, status)
         !! Allocate an independent engine; RNG storage remains caller-owned.
         integer, intent(in) :: method !! 1 Sobol; 2 Halton; 3 Latin hypercube

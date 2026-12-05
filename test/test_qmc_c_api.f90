@@ -17,6 +17,7 @@ program test_qmc_c_api
     real(dp) :: boundary(2), sequence(8), seq_ref(8), lloyd(10,2), lloyd_ref(10,2)
     integer :: status, info, method, metric, accepted, performed, a_ref, p_ref, iterations
     integer(int64) :: serial(6), serial_ref(6)
+    integer(int64) :: generated_count
     type(rng_state) :: state
     type(qmc_sobol) :: sobol
     type(qmc_halton) :: halton
@@ -92,6 +93,8 @@ program test_qmc_c_api
         call rng_get_state(state,serial)
         call scifort_qmc_engine_create_f64(method,2,1,30,1,serial,handle,status)
         call check(status == 0 .and. c_associated(handle),'engine create')
+        call scifort_qmc_engine_count_i64(handle,generated_count,status)
+        call check(status == 0 .and. generated_count == 0_int64,'initial exact count')
         select case (method)
         case (1)
             call qmc_sobol_init(sobol,2,info,.true.,30,state)
@@ -105,6 +108,8 @@ program test_qmc_c_api
         end select
         call scifort_qmc_engine_random_f64(4,2,handle,serial,-1,engine_points,status)
         call check(status == info .and. all(engine_points == native_points),'engine native agreement')
+        call scifort_qmc_engine_count_i64(handle,generated_count,status)
+        call check(status == 0 .and. generated_count == 4_int64,'generated count')
         call rng_get_state(state,serial_ref)
         call check(all(serial == serial_ref),'engine stream agreement')
         call scifort_qmc_engine_destroy_f64(handle,status)
@@ -113,6 +118,9 @@ program test_qmc_c_api
         call check(status == 0,'engine double null release')
         call scifort_qmc_engine_reset_f64(handle,status)
         call check(status == 5,'null engine rejected')
+        generated_count = -1_int64
+        call scifort_qmc_engine_count_i64(handle,generated_count,status)
+        call check(status == 5 .and. generated_count == 0_int64,'null count query')
     end do
     ! Public native counters can be placed at boundaries without billion-point loops.
     call qmc_sobol_init(sobol,2,info,scramble=.false.,bits=64)

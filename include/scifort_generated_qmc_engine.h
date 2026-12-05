@@ -17,6 +17,14 @@ extern "C" {
  * Invalid individual values follow the native function's behavior.
  * The status pointer must always be valid. */
 
+/* Query exact consumed sequence or LHS point count.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Opaque inputs must be live handles of the reviewed type, or NULL where documented.
+ * Do not dereference/copy ownership; destruction invalidates all aliases.
+ * Handle outputs are owning; release exactly once with the configured destructor.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_qmc_engine_count_i64(void * arg_handle, int64_t * arg_count, int *arg_status);
+
 /* Owned QMC engine create.
  * All scalar output pointers must also be valid and non-NULL.
  * scramble: false=0, true=1; required, no default.

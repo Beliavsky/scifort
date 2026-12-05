@@ -13,6 +13,7 @@ module scifort_qmc_sampler_bridge
     private
     public :: sampler_multinomial_create, sampler_normal_create, sampler_disk_create
     public :: sampler_destroy, sampler_reset, sampler_counts, sampler_points, sampler_integers
+    public :: sampler_integers64
     type :: sampler_owner
         integer :: method = 0
         integer :: d = 0
@@ -21,6 +22,28 @@ module scifort_qmc_sampler_bridge
         type(qmc_poisson_disk) :: disk
     end type
 contains
+    subroutine sampler_integers64(sample, lower, upper, endpoint, values, status)
+        !! Map unit points to signed int64 intervals without narrowing bounds or outputs.
+        !! @dimension n = size(sample,1)
+        !! @dimension d = size(sample,2)
+        !! @require n >= 1
+        !! @require d >= 1
+        !! n*d must fit the native default integer; positive interval widths must fit int64.
+        real(dp), intent(in) :: sample(:,:) !! shape (n,d); finite points in [0,1]
+        integer(int64), intent(in) :: lower(:) !! shape (d); inclusive signed bounds
+        integer(int64), intent(in) :: upper(:) !! shape (d); exclusive bounds, or inclusive with endpoint
+        logical, intent(in) :: endpoint !! include upper bound when true
+        integer(int64), intent(out) :: values(:,:) !! shape (n,d); mapped integers; zero on failure
+        integer, intent(out) :: status !! 0 success; 1 shape; 2 interval range; 3 invalid unit points
+        values = 0_int64
+        status = 1
+        if (size(lower) /= size(sample,2) .or. size(upper) /= size(lower)) return
+        if (any(shape(values) /= shape(sample))) return
+        if (size(sample,kind=int64) > int(huge(0),int64)) return
+        call qmc_to_integers(sample,lower,upper,values,status,endpoint)
+        if (status /= 0) values = 0_int64
+    end subroutine sampler_integers64
+
     subroutine sampler_multinomial_create(pvals, n_trials, scramble, bits, state, handle, status)
         !! Create a Sobol multinomial sampler, copying category probabilities.
         !! @dimension d = size(pvals)

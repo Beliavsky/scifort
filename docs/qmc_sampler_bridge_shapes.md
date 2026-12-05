@@ -68,6 +68,22 @@ QMC sampler integers.
 | `upper` | `(:)` | `(d)` | upper bounds; exclusive for integer mapping unless endpoint=1 |
 | `values` | `(:,:)` | `(n,d)` | mapped C integers; zero on native failure |
 
+## sampler_integers64
+
+Map unit points to signed int64 intervals.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n` | `size(sample,1)` | 1 |
+| `d` | `size(sample,2)` | 1 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `sample` | `(:,:)` | `(n,d)` | point rows and coordinate columns; see native contract |
+| `lower` | `(:)` | `(d)` | lower bounds; inclusive for integer mapping |
+| `upper` | `(:)` | `(d)` | upper bounds; exclusive for integer mapping unless endpoint=1 |
+| `values` | `(:,:)` | `(n,d)` | mapped C integers; zero on native failure |
+
 ## sampler_multinomial_create
 
 QMC sampler multinomial create.

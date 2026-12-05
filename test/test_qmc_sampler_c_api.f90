@@ -18,6 +18,7 @@ program test_qmc_sampler_c_api
     integer :: status, info, got, native_got, i
     integer :: counts(4,3), expected_counts(4,3), mapped(3,2)
     integer(int64) :: serial(6), expected_serial(6), wide(3,2)
+    integer(int64) :: native_wide(3,2), wide_lower(2), wide_upper(2)
     real(dp) :: points(12,2), expected(12,2), mean(2), root(2,2), unit(3,2)
     real(dp) :: lower(2), upper(2)
 
@@ -98,6 +99,16 @@ program test_qmc_sampler_c_api
     call check(info == 2,'overflowing interval rejected')
     call qmc_to_integers(unit,[0_int64,0_int64],[huge(0_int64),1_int64],wide,info,.true.)
     call check(info == 2,'inclusive interval overflow rejected')
+    wide_lower = [-huge(0_int64)-1_int64,ishft(1_int64,40)]
+    wide_upper = wide_lower + 8_int64
+    call qmc_to_integers(unit,wide_lower,wide_upper,native_wide,info,.true.)
+    call scifort_qmc_sampler_integers_i64(3,2,unit,wide_lower,wide_upper,1,wide,status)
+    call check(status == info .and. all(wide == native_wide),'int64 mapping native agreement')
+    call check(all(wide(1,:) == wide_lower) .and. all(wide(3,:) == wide_upper),'int64 exact endpoints')
+    wide_lower = [-1_int64,0_int64]
+    wide_upper = [huge(0_int64),1_int64]
+    call scifort_qmc_sampler_integers_i64(3,2,unit,wide_lower,wide_upper,0,wide,status)
+    call check(status == 2 .and. all(wide == 0_int64),'int64 interval overflow rejection')
     call scifort_qmc_sampler_destroy_f64(handle,status)
     call check(status == 0 .and. .not. c_associated(handle),'null destroy')
     call scifort_qmc_sampler_reset_f64(handle,status)

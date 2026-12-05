@@ -201,7 +201,15 @@ class ArrayGroup:
 
     @staticmethod
     def _array_dtype(info):
+        if info.get('integer_bits'):
+            return np.dtype('int'+str(info['integer_bits']))
         return np.dtype({'integer': np.intc, 'complex': np.complex128}.get(info['category'], np.float64))
+
+    @staticmethod
+    def _scalar_type(info):
+        if info['category'] == 'integer':
+            return {32: C.c_int32, 64: C.c_int64}.get(info.get('integer_bits'), C.c_int)
+        return C.c_double
 
     def __init__(self, library):
         self._library = library
@@ -223,7 +231,7 @@ class ArrayGroup:
                 elif info['category'] == 'logical':
                     types.append(C.c_int)
                 else:
-                    scalar = C.c_int if info['category'] == 'integer' else C.c_double
+                    scalar = self._scalar_type(info)
                     types.append(scalar if info['intent'] == 'in' else C.POINTER(scalar))
             function.argtypes, function.restype = types, None
             self._functions[name] = function
@@ -320,7 +328,9 @@ class ArrayGroup:
             if spec['metadata'][arg]['category'] != 'integer' or not array.size:
                 continue
             minimum, maximum = int(np.min(array)), int(np.max(array))
-            limits = spec.get('integer_limits', {}).get(arg, dict(minimum=-2147483648, maximum=2147483647))
+            bits = spec['metadata'][arg].get('integer_bits',32)
+            limits = spec.get('integer_limits', {}).get(arg,
+                dict(minimum=-(2**(bits-1)), maximum=2**(bits-1)-1))
             if minimum < limits['minimum'] or maximum > limits['maximum']:
                 raise ValueError(f'{arg} is outside the supported C integer range or configured limits')
         for arg, ceiling in spec.get('integer_sums', {}).items():
@@ -358,8 +368,8 @@ class ArrayGroup:
             info = spec['metadata'][arg]
             if not info['rank']:
                 cls = (C.c_void_p if info['category'] == 'handle' else
-                       C.c_int if info['category'] == 'integer' else C.c_double)
-                scalars[arg] = cls() if cls is C.c_void_p else cls(0 if cls is C.c_int else float('nan'))
+                       self._scalar_type(info))
+                scalars[arg] = cls() if cls is C.c_void_p else cls(0 if info['category'] == 'integer' else float('nan'))
                 values[arg] = C.byref(scalars[arg])
                 continue
             dtype = self._array_dtype(info)

@@ -148,6 +148,51 @@ during writing are not transactional; correct the failure and regenerate.
 
 ## Configuration and contract
 
+### Explicit fixed-width integer arguments
+
+Subroutine policies can opt individual scalar or assumed-shape integer
+arguments into a fixed-width ABI. For a native `integer(int64)` declaration:
+
+```json
+"integer_kinds": {
+  "lower": {"module": "iso_fortran_env", "kind": "int64", "bits": 64},
+  "values": {"module": "iso_fortran_env", "kind": "int64", "bits": 64}
+}
+```
+
+The configured kind name must match the native declaration. Module and kind
+names are project configuration; a project can instead export its own named
+kind. Bits must be 32 or 64. The generated adapter imports that kind and checks
+its equality with `c_int32_t` or `c_int64_t` at compile time. A wrong native kind
+is a build error, rather than an implicit conversion. C headers include
+`stdint.h` and use `int32_t`/`int64_t` with the appropriate value or pointer
+passing. Shared kind imports are placed at module scope.
+
+Scalar and rank-one, rank-two or rank-three array `intent(in)`/`intent(out)`
+arguments are supported. Integer `intent(inout)`, optional integer arrays and
+integer-valued function results remain unsupported. An optional integer scalar
+still needs the existing explicit promotion policy. This facility does not
+change default-integer arguments, existing C symbols, status codes or extent
+types: dimensions and status remain C `int` with their existing limits.
+
+Python accepts exact integer inputs and checks their signed range before
+conversion. Arrays use native-endian NumPy int32/int64, including supplied
+`out` buffers. Scalars use the corresponding ctypes value or pointer and
+return Python integers. Out-of-range unsigned inputs, floats, booleans and
+wrong output dtypes are rejected. A same-width byte-swapped or strided input
+can be copied after validation; no float intermediate is used for integers.
+
+`integer_limits` may further restrict a fixed-width input within that signed
+range. The signed int64 minimum is emitted as a subtraction expression to avoid
+an out-of-range positive Fortran literal. `integer_sums` remains limited to
+32-bit input arrays: its widened-sum proof does not apply to int64 elements,
+so combining it with an int64 argument is rejected.
+
+Independent fixtures exercise signed extrema, C11/C++ declarations, scalar
+outputs, 2D buffers, rank-three compilation, endian/stride conversion, empty
+arrays, unsigned rejection and mismatched native kinds. SciFort integration
+uses the same mechanism for QMC integer bounds/results and engine counts.
+
 See the [normal manifest](../../bindings/cabi_config/normal.json) for a complete
 schema-version-1 example, and the [linear-algebra manifest](../../bindings/cabi_config/linalg.json)
 for schema version 2 with explicit-shape adapters. The top-level fields are:

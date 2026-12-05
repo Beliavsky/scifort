@@ -270,6 +270,62 @@
           "release_symbol": "scifort_qmc_sampler_destroy_f64"
         }
       }
+    },
+    "sampler_integers64": {
+      "symbol": "scifort_qmc_sampler_integers_i64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ],
+        "lower": [
+          "d"
+        ],
+        "upper": [
+          "d"
+        ],
+        "values": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Map unit points to signed int64 intervals.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_kinds": {
+        "lower": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        },
+        "upper": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        },
+        "values": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
     }
   },
   "excluded": {},

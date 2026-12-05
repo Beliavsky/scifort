@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2083,
+    "array_adapters": 2085,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3333,
-    "python": 3255,
+    "exports": 3335,
+    "python": 3257,
     "scalar": 1172
   },
   "procedures": [
@@ -20291,6 +20291,12 @@
       "python": "qmc.van_der_corput"
     },
     {
+      "array_adapter": "scifort_qmc_engine_count_i64",
+      "module": "scifort_qmc_engine_bridge",
+      "procedure": "engine_count",
+      "python": "qmc_engine.count"
+    },
+    {
       "array_adapter": "scifort_qmc_engine_create_f64",
       "module": "scifort_qmc_engine_bridge",
       "procedure": "engine_create",
@@ -20343,6 +20349,12 @@
       "module": "scifort_qmc_sampler_bridge",
       "procedure": "sampler_integers",
       "python": "qmc_sampler.integers"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_integers_i64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_integers64",
+      "python": "qmc_sampler.integers64"
     },
     {
       "array_adapter": "scifort_qmc_sampler_multinomial_create_f64",

@@ -1,3 +1,12 @@
+## 2026-12-05 - Fixed-width integer ABI generation
+
+- Add opt-in int32/int64 native kind policies for scalar and rank-one through
+  rank-three array inputs/outputs, matching C/NumPy types and compile-time checks.
+- Validate signed ranges before Python conversion and emit safe signed-minimum
+  guard literals. Keep dimensions/status as C int and preserve existing symbols.
+- Add full-width QMC integer mapping and exact engine-count queries without
+  narrowing native values; add independent and native/C/Python tests.
+
 ## 2026-12-05 - Cross-project interface generator targets
 
 - Keep current ABI implementation focused on SciFort; defer other integrations

@@ -7,6 +7,17 @@ Source: `src/c_api/qmc_engine_bridge.f90`; module: `scifort_qmc_engine_bridge`.
 These declared contracts are checked against reviewed C adapter policies.
 They do not prove that the numerical implementation obeys the contract.
 
+## engine_count
+
+Query exact consumed sequence or LHS point count.
+
+Scalar native arguments; no array shape constraints.
+
+
+`handle` is an opaque `qmc_engine` handle, transported as `void *` input
+or a `void **` output/inout slot. No descriptor or object layout crosses the ABI.
+Release ownership using `scifort_qmc_engine_destroy_f64`; copied aliases become invalid.
+
 ## engine_create
 
 Owned QMC engine create.

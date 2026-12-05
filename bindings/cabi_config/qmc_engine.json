@@ -128,6 +128,29 @@
         }
       },
       "scalar_only": true
+    },
+    "engine_count": {
+      "symbol": "scifort_qmc_engine_count_i64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Query exact consumed sequence or LHS point count.",
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_engine",
+          "release_symbol": "scifort_qmc_engine_destroy_f64"
+        }
+      },
+      "scalar_only": true,
+      "integer_kinds": {
+        "count": {
+          "module": "iso_fortran_env",
+          "kind": "int64",
+          "bits": 64
+        }
+      }
     }
   },
   "excluded": {},
@@ -142,7 +165,8 @@
     "strength": "LHS strength 1 or 2; ignored otherwise",
     "scramble": "0 plain; 1 randomized engine",
     "state": "caller-owned int64 RNG recurrence components",
-    "sample": "generated points in row/coordinate order; NaNs on bridge failure"
+    "sample": "generated points in row/coordinate order; NaNs on bridge failure",
+    "count": "generated/skipped count; zero on native error"
   },
   "outputs": {
     "fortran": "src/c_api/generated/qmc_engine_generated.f90",

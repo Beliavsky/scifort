@@ -15,6 +15,14 @@ caller-owned RNG state. No process-wide registry or hidden RNG is introduced.
 engine interface does not expose native post-sampling optimization options;
 the separate [QMC utilities](qmc_c_api.md) provide random-CD and Lloyd.
 
+`scifort_qmc_engine_count_i64(handle, count, status)` queries the exact consumed
+count through an `int64_t *` output. It does not sample, consume RNG or change
+the engine. Sobol/Halton counts include skipped positions; LHS counts returned
+points. Reset returns the count to zero. A null handle returns status 5 and
+count zero. Python exposes this as the read-only `engine.num_generated`
+property, returning a Python integer. The underlying native counter limits
+remain unchanged; a 64-bit transport does not increase Halton/LHS capacity.
+
 ## Python ownership and sampling
 
 ```python

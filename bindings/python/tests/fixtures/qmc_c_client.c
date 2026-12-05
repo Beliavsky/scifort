@@ -46,6 +46,15 @@ int main(void) {
     REQUIRE(status==0 && engine!=NULL);
     scifort_qmc_engine_random_f64(4,2,engine,state,2,sequence,&status);
     REQUIRE(status==0 && sequence[0]==0. && sequence[1]==.5 && sequence[6]==.25);
+    {
+        int64_t count=-1, values[3];
+        const int64_t lo[1]={INT64_MIN}, hi[1]={INT64_MIN+INT64_C(8)};
+        const double unit[3]={0.,.5,1.};
+        scifort_qmc_engine_count_i64(engine,&count,&status);
+        REQUIRE(status==0 && count==4);
+        scifort_qmc_sampler_integers_i64(3,1,unit,lo,hi,0,values,&status);
+        REQUIRE(status==0 && values[0]==INT64_MIN && values[1]==INT64_MIN+4 && values[2]==INT64_MIN+7);
+    }
     scifort_qmc_engine_reset_f64(engine,&status);
     REQUIRE(status==0);
     scifort_qmc_engine_fast_forward_f64(engine,8,&status);
