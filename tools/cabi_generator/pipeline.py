@@ -9,6 +9,7 @@ import os
 import re
 from pathlib import Path
 import sys
+import time
 
 from fparser.common.readfortran import FortranStringReader
 from fparser.two import Fortran2003 as F
@@ -17,6 +18,7 @@ from fparser.two.parser import ParserFactory
 from fparser.two.utils import NoMatchError
 import generate
 import generate_python
+import generation_cache
 
 INTRINSIC_MODULES = {'iso_c_binding', 'iso_fortran_env', 'ieee_arithmetic',
                      'ieee_exceptions', 'ieee_features'}
@@ -41,21 +43,36 @@ def providers(source_directories, root, overlay):
     paths.update(p for p in overlay if p.suffix.lower()=='.f90')
     index = {}
     for path in sorted(paths):
-        reader = FortranStringReader(read(path, overlay))
-        for item in reader:
-            line = getattr(item, 'line', '').strip()
-            if not line.lower().startswith('module'):
-                continue
-            try:
-                statement = F.Module_Stmt(line)
-            except NoMatchError:
-                continue  # MODULE PROCEDURE/FUNCTION is not a module definition.
-            name = str(statement.items[1]).lower()
+        text = read(path, overlay)
+        names = generation_cache.memo('module-providers', text, lambda: module_names(text))
+        for name in names:
             index.setdefault(name, []).append(path)
     return index, paths
 
 
+def module_names(text):
+    """Extract provider names without rejecting unsupported, unused numerical bodies."""
+    names = []
+    for item in generation_cache.logical_lines(text):
+        line = getattr(item, 'line', '').strip()
+        if not line.lower().startswith('module'):
+            continue
+        try:
+            statement = F.Module_Stmt(line)
+        except NoMatchError:
+            continue
+        names.append(str(statement.items[1]).lower())
+    return names
+
+
 def dependency_modules(text):
+    """Cache JSON summaries; recreate statement nodes instead of persisting parser objects."""
+    rows = generation_cache.memo('dependency-modules', text,
+        lambda: [[name, [str(use) for use in uses]] for name, uses in _dependency_modules(text)])
+    return [(name, [F.Use_Stmt(use) for use in uses]) for name, uses in rows]
+
+
+def _dependency_modules(text):
     """Read only module boundaries and USE statements, including procedure-local USE.
 
     Numerical bodies may use Fortran 2018 syntax outside fparser's F2008
@@ -65,7 +82,7 @@ def dependency_modules(text):
     """
     modules = []
     current = None
-    for item in FortranStringReader(text):
+    for item in generation_cache.logical_lines(text):
         line = getattr(item, 'line', '').strip()
         if not line:
             continue
@@ -108,6 +125,18 @@ def dependency_modules(text):
     return modules
 
 
+def contains_include(text):
+    for item in generation_cache.logical_lines(text):
+        line = getattr(item, 'line', '').strip()
+        if line.lower().startswith('include'):
+            try:
+                F.Include_Stmt(line)
+            except NoMatchError:
+                continue
+            return True
+    return False
+
+
 def build_plan(roots, source_directories, root, overlay):
     """Resolve a deterministic file-level module closure; never guess a provider from its filename."""
     # The fparser statement classes must be initialized before indexing statements.
@@ -127,15 +156,8 @@ def build_plan(roots, source_directories, root, overlay):
         # INCLUDE and preprocessing need separately tracked inputs; do not silently omit them.
         if any(line.lstrip().startswith('#') for line in text.splitlines()):
             raise ValueError(f'{relative(path, root)}: preprocessing is not supported by this build planner')
-        reader = FortranStringReader(text)
-        for item in reader:
-            line = getattr(item, 'line', '').strip()
-            if line.lower().startswith('include'):
-                try:
-                    F.Include_Stmt(line)
-                except NoMatchError:
-                    continue
-                raise ValueError(f'{relative(path, root)}: INCLUDE inputs need explicit build-planner support')
+        if generation_cache.memo('contains-include', text, lambda: contains_include(text)):
+            raise ValueError(f'{relative(path, root)}: INCLUDE inputs need explicit build-planner support')
         try:
             modules = dependency_modules(text)
         except (NoMatchError, ValueError) as error:
@@ -304,6 +326,8 @@ def artifacts(config_path, root, *, check=False):
                       'generate_fit_batches.py', 'python_fit_batches.py',
                       'generate_sampling_facades.py', 'python_sampling_facades.py',
                       'generate_summary_facades.py', 'python_summary_facades.py'))
+    protected.update(p.resolve() for p in Path(__file__).parent.glob('*.py'))
+    protected.add(Path(__file__).with_name('requirements.txt').resolve())
     # Original Fortran files discovered in the source roots must never become outputs.
     protected.update(path for path in indexed if path not in results)
     for path in indexed:
@@ -326,9 +350,16 @@ def main():
     parser.add_argument('config', type=Path)
     parser.add_argument('--root', type=Path, default=Path.cwd())
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--cache-dir', type=Path, help='local cache (default ROOT/build/cabi-generator-cache)')
+    parser.add_argument('--no-cache', action='store_true', help='ignore disk cache; reuse only current-run parses/results')
+    parser.add_argument('--timing', action='store_true', help='print elapsed seconds and cache statistics')
     args = parser.parse_args()
+    started = time.perf_counter()
     try:
-        outputs = artifacts(args.config, args.root.resolve(), check=args.check)
+        root = args.root.resolve()
+        directory = None if args.no_cache else (args.cache_dir or root/'build/cabi-generator-cache')
+        with generation_cache.GenerationCache(directory, readonly=args.check) as cache:
+            outputs = artifacts(args.config, root, check=args.check)
         generate.print_documentation_reviews(outputs)
         if args.check:
             stale = [str(p) for p, text in outputs.items() if not p.exists() or p.read_text(encoding='utf-8') != text]
@@ -341,6 +372,9 @@ def main():
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(text, encoding='utf-8', newline='\n')
         print(f'{"Checked" if args.check else "Generated"} {len(outputs)} pipeline artifacts')
+        if args.timing:
+            print(f'Elapsed: {time.perf_counter()-started:.3f}s; cache: ' +
+                  ', '.join(f'{key}={value}' for key, value in cache.stats.items()))
         return 0
     except (ValueError,OSError,generate.FortranSyntaxError) as error:
         print(f'cabi_generator pipeline: {error}', file=sys.stderr)

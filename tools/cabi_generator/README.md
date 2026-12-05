@@ -34,6 +34,15 @@ python tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json
 python tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check
 ```
 
+The pipeline now uses a local content-addressed cache by default at
+`build/cabi-generator-cache`. Add `--timing` to print elapsed seconds and cache
+statistics. `--check` can read this cache but never creates or updates it.
+`--no-cache` ignores disk entries while retaining current-run parse/result reuse;
+`--cache-dir PATH` selects a different local cache. Individual generator commands
+retain their existing uncached behavior. See the
+[incremental-generation guide](../../docs/cabi_generator_incremental.md) for
+invalidation rules, reproducibility checks and measured local results.
+
 This refreshes/checks C wrappers, Python artifacts, dependency build inputs,
 aggregate header and combined coverage together. The individual commands below
 remain useful for debugging but do not update the complete build plan.
@@ -1595,3 +1604,23 @@ explicit-shape rank-one inputs and multiple real/integer outputs; generator
 templates are unchanged. See the
 [score batch contract](../../docs/score_batch_c_api.md) for numerical guards and
 [shape annotations](../../docs/score_batch_bridge_shapes.md).
+
+## Public API coverage candidates
+
+The project-independent `audit.py` reports public module procedures without a
+configured interface or an observed C call path. It follows explicit import
+renames and same-module calls across native and bridge files; indirect
+reachability is recorded separately from a reviewed interface contract. Generic
+overloads, unresolved exports and unsupported source syntax remain visible.
+The report lists declared arrays for subsequent manual shape review.
+
+```bat
+python tools/cabi_generator/audit.py src/stats src/special --abi-source src/c_api --manifest-batch bindings/cabi_config/manifests.json --python-policy bindings/cabi_config/python.json --output docs/cabi_uncovered_apis.json
+```
+
+Add `--check` to check the saved JSON/Markdown without writes. Inspection errors
+produce a saved, explicitly incomplete report and a nonzero exit code; they
+are not treated as evidence of a missing API. The
+[current SciFort report](../../docs/cabi_uncovered_apis.md) scopes native
+inspection to probability/statistics and special-function sources. It does not
+claim numerical parity or require every public helper to become a stable C ABI.

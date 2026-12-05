@@ -12,6 +12,7 @@ from pprint import pformat
 import sys
 
 import generate
+import generation_cache
 import generate_arrays
 import generate_facades
 import generate_censored_reductions
@@ -28,6 +29,10 @@ def py_name(value):
 
 
 def artifacts(config_path, root):
+    return generation_cache.generated_python(config_path, root, lambda: _artifacts(config_path, root))
+
+
+def _artifacts(config_path, root):
     policy = json.loads(config_path.read_text(encoding='utf-8'))
     if (not isinstance(policy, dict) or set(policy) - {'array_groups', 'reduction_facades', 'censored_reductions', 'fit_batches', 'sampling_facades', 'summary_facades', 'density_facades'} != {'schema_version', 'output_directory', 'groups'}
             or type(policy['schema_version']) is not int or policy['schema_version'] != 1):

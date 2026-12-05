@@ -1,3 +1,17 @@
+## 2026-12-04 - Incremental generator and public API audit
+
+The scoped cache, dependency-summary reuse, API audit, documentation and tests
+are original MIT SciFort tooling. They use the existing pinned fparser 0.2.5
+parser and Python standard library; no new numerical implementation, external
+code, dependency or license was imported. Disk entries contain checksummed JSON
+results/summaries, never executable serialized parser objects. The raw logical
+line reader uses the inspected pinned fparser `_next` API to detect INCLUDE
+before automatic expansion; parser objects stay in memory and file readers are
+closed explicitly. Existing fparser dependency provenance remains applicable.
+Public API declarations and call relationships are observed rather than
+mathematical constraints inferred. Existing generated interface contents and
+numerical source notices are preserved.
+
 ## 2026-12-04 - Specialized distribution score batch interfaces
 
 The nine added array adapters and Python methods are original MIT SciFort

@@ -16,6 +16,7 @@ from fparser.two.parser import ParserFactory
 from fparser.two.utils import FortranSyntaxError, walk
 
 import explicit_arrays
+import generation_cache
 
 VERSION = "0.3.0"
 
@@ -29,7 +30,7 @@ def identifier(value):
 def public_api(path, module_name, *, tree=None, specifics=None):
     """Read an AST; never infer a procedure signature from its implementation."""
     if tree is None:
-        tree = ParserFactory().create(std="f2008")(FortranFileReader(str(path)))
+        tree = generation_cache.parse_source(path)
     modules = [m for m in walk(tree, F.Module)
                if str(m.content[0].items[1]).lower() == module_name]
     if len(modules) != 1:
@@ -132,6 +133,11 @@ def signature(node, kind):
 
 
 def generate(config, root):
+    """Generate deterministically, reusing validated results inside a scoped cache."""
+    return generation_cache.generated(config, root, lambda: _generate(config, root))
+
+
+def _generate(config, root):
     """Return deterministic artifacts; validation completes before any files are written."""
     required = {"schema_version", "source", "module", "kind_module", "kind_name",
                 "wrapper_module", "header_guard", "functions", "excluded", "outputs",

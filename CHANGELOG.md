@@ -1,3 +1,18 @@
+## 2026-12-04 - Incremental C ABI generation and API inventory
+
+- Add content-addressed JSON caching for C/Python artifacts and dependency
+  summaries, plus in-memory parser reuse; retain current global collision,
+  provider, dependency and protected-output checks.
+- Add cache-directory, cache-bypass and elapsed-time options. Check mode reads
+  cached results without creating or updating cache files.
+- Track generator/template code, parser/Python versions, manifest/policy data
+  and normalized source content; invalidate changed inputs and rebuild corrupt
+  entries. Reject untracked INCLUDE inputs before dependency expansion.
+- Add a public API candidate report with explicit C-call reachability,
+  unresolved-export and incomplete-inspection classifications.
+- Add reproducibility, invalidation and portability regression tests. Numerical
+  algorithms and existing generated ABI artifacts are unchanged.
+
 ## 2026-12-04 - Specialized distribution score batches
 
 - Extend native/C/Python score batches from six to fifteen methods, adding
