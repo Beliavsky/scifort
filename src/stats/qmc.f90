@@ -88,7 +88,7 @@ module scifort_qmc
         integer :: engine_d = 0 !! dimension consumed from the QMC engine
         logical :: inv_transform = .true. !! use inverse-normal transform instead of Box-Muller
         logical :: has_root = .false. !! whether a non-identity covariance root is stored
-        real(dp), allocatable :: mean(:) !! mean vector
+        real(dp), allocatable :: mean(:) !! shape (d); mean vector
         real(dp), allocatable, private :: covariance_root(:, :) !! right-multiplication root of covariance
         type(qmc_sobol), private :: engine !! default Sobol engine
     contains
@@ -1144,8 +1144,9 @@ contains
     end function uint64_to_unit
 
     subroutine qmc_multinomial_init(dist, pvals, n_trials, state, status, scramble, bits)
+        !! k = size(pvals) >= 1; pvals shape (k); n_trials >= 0.
         type(qmc_multinomial), intent(out) :: dist !! initialized multinomial QMC sampler
-        real(dp), intent(in) :: pvals(:) !! nonnegative category probabilities summing to one
+        real(dp), intent(in) :: pvals(:) !! shape (k); nonnegative category probabilities summing to one
         integer, intent(in) :: n_trials !! categorical trials per returned sample
         type(rng_state), intent(inout), optional :: state !! explicit state used for Sobol scrambling
         integer, intent(out) :: status !! qmc_status_* result
@@ -1195,11 +1196,14 @@ contains
     end subroutine qmc_multinomial_init
 
     subroutine qmc_multinomial_random(self, n, sample, status)
+        !! k = self%n_categories >= 1; n >= 0; sample shape (n,k).
+        !! The whole request must fit the remaining Sobol sequence before any draws occur.
         class(qmc_multinomial), intent(inout) :: self !! sampler advanced by n multinomial draws
         integer, intent(in) :: n !! number of QMC multinomial samples
         integer, intent(out) :: sample(:, :) !! category counts with shape (n,k)
         integer, intent(out) :: status !! qmc_status_* result
 
+        integer(int64) :: required
         integer :: category
         integer :: i
         integer :: j
@@ -1212,13 +1216,25 @@ contains
             status = qmc_status_invalid_shape
             return
         end if
+        required = int(n,int64) * int(self%n_trials,int64)
+        if (required > huge(0_int64) - self%engine%num_generated) then
+            status = qmc_status_invalid_parameter
+            return
+        end if
+        if (self%engine%bits < 63) then
+            if (required > ishft(1_int64,self%engine%bits) - self%engine%num_generated) then
+                status = qmc_status_invalid_parameter
+                return
+            end if
+        end if
+        if (n == 0 .or. self%n_trials == 0) return
         allocate(draws(self%n_trials,1))
         do i = 1, n
             call self%engine%random(self%n_trials, draws, status)
             if (status /= qmc_status_success) return
             do j = 1, self%n_trials
                 category = 1
-                do while (category < self%n_categories .and. draws(j,1) > self%cumulative(category))
+                do while (category < self%n_categories .and. draws(j,1) >= self%cumulative(category))
                     category = category + 1
                 end do
                 sample(i,category) = sample(i,category) + 1
@@ -1234,12 +1250,14 @@ contains
 
     subroutine qmc_multivariate_normal_init(dist, mean, status, state, cov, cov_root, &
             inv_transform, scramble, bits)
+        !! d = size(mean) >= 1; mean shape (d); cov and cov_root shape (d,d).
+        !! cov and cov_root are mutually exclusive; a right root R satisfies transpose(R)*R = cov.
         type(qmc_multivariate_normal), intent(out) :: dist !! initialized multivariate-normal QMC sampler
-        real(dp), intent(in) :: mean(:) !! mean vector
+        real(dp), intent(in) :: mean(:) !! shape (d); mean vector
         integer, intent(out) :: status !! qmc_status_* result
         type(rng_state), intent(inout), optional :: state !! explicit state used for Sobol scrambling
-        real(dp), intent(in), optional :: cov(:, :) !! symmetric positive-semidefinite covariance matrix
-        real(dp), intent(in), optional :: cov_root(:, :) !! right-multiplication covariance root
+        real(dp), intent(in), optional :: cov(:, :) !! shape (d,d); symmetric positive-semidefinite covariance matrix
+        real(dp), intent(in), optional :: cov_root(:, :) !! shape (d,d); right-multiplication covariance root
         logical, intent(in), optional :: inv_transform !! inverse-normal transform when true
         logical, intent(in), optional :: scramble !! whether to scramble the default Sobol engine
         integer, intent(in), optional :: bits !! Sobol direction-number bits
@@ -1327,6 +1345,7 @@ contains
     end subroutine qmc_multivariate_normal_init
 
     subroutine qmc_multivariate_normal_random(self, n, sample, status)
+        !! d = self%d >= 1; n >= 0; sample shape (n,d).
         class(qmc_multivariate_normal), intent(inout) :: self !! sampler advanced by n QMC points
         integer, intent(in) :: n !! number of multivariate-normal samples
         real(dp), intent(out) :: sample(:, :) !! generated values with shape (n,d)
@@ -1395,14 +1414,15 @@ contains
 
     subroutine qmc_poisson_disk_init(engine, d, status, radius, hypersphere, ncandidates, lower, upper, &
             optimization)
+        !! d >= 1; optional lower and upper have shape (d).
         type(qmc_poisson_disk), intent(out) :: engine !! initialized Poisson-disk engine
         integer, intent(in) :: d !! sampling dimension
         integer, intent(out) :: status !! qmc_status_* result
         real(dp), intent(in), optional :: radius !! minimum point separation, default 0.05
         character(len=*), intent(in), optional :: hypersphere !! 'volume' or 'surface'
         integer, intent(in), optional :: ncandidates !! candidates generated per active center
-        real(dp), intent(in), optional :: lower(:) !! lower bounds, default zero
-        real(dp), intent(in), optional :: upper(:) !! upper bounds, default one
+        real(dp), intent(in), optional :: lower(:) !! shape (d); lower bounds, default zero
+        real(dp), intent(in), optional :: upper(:) !! shape (d); upper bounds, default one
         character(len=*), intent(in), optional :: optimization !! 'random-cd', 'lloyd', or 'none'
 
         character(len=:), allocatable :: method
@@ -1482,6 +1502,8 @@ contains
     end subroutine qmc_poisson_disk_init
 
     subroutine qmc_poisson_disk_random(self, state, n, sample, status, n_drawn)
+        !! d = self%d >= 1; n >= 0; sample shape (n,d).
+        !! Only rows 1:n_drawn are accepted points; remaining rows are NaN.
         class(qmc_poisson_disk), intent(inout) :: self !! Poisson-disk engine advanced by accepted points
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by proposals
         integer, intent(in) :: n !! maximum number of points requested
@@ -1501,6 +1523,10 @@ contains
         if (present(n_drawn)) n_drawn = 0
         if (n < 0 .or. self%d < 1 .or. size(sample,1) /= n .or. size(sample,2) /= self%d) then
             status = qmc_status_invalid_shape
+            return
+        end if
+        if (n > huge(0) - self%num_generated) then
+            status = qmc_status_invalid_parameter
             return
         end if
         if (n == 0) return
@@ -1545,6 +1571,7 @@ contains
     end subroutine qmc_poisson_disk_random
 
     subroutine qmc_poisson_disk_fill_space(self, state, sample, status)
+        !! d = self%d >= 1; sample is allocated on return with shape (n,d), n >= 0.
         class(qmc_poisson_disk), intent(inout) :: self !! engine exhausted until no active centers remain
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by proposals
         real(dp), allocatable, intent(out) :: sample(:, :) !! all newly returned points with shape (n,d)
@@ -1601,10 +1628,11 @@ contains
     end subroutine qmc_poisson_disk_reset
 
     subroutine poisson_candidate(self, state, center, candidate)
+        !! d = self%d >= 1; center and candidate shape (d).
         class(qmc_poisson_disk), intent(in) :: self !! Poisson-disk geometry and proposal settings
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by proposal generation
-        real(dp), intent(in) :: center(:) !! active center point
-        real(dp), intent(out) :: candidate(:) !! proposed point
+        real(dp), intent(in) :: center(:) !! shape (d); active center point
+        real(dp), intent(out) :: candidate(:) !! shape (d); proposed point
 
         integer :: i
         real(dp) :: norm
@@ -1630,7 +1658,7 @@ contains
 
     pure function poisson_in_bounds(self, point) result(valid)
         class(qmc_poisson_disk), intent(in) :: self !! Poisson-disk bounds
-        real(dp), intent(in) :: point(:) !! candidate point
+        real(dp), intent(in) :: point(:) !! shape (d); candidate point
         logical :: valid
 
         valid = all(point >= self%lower) .and. all(point <= self%upper)
@@ -1638,7 +1666,7 @@ contains
 
     function poisson_has_neighbor(self, point) result(found)
         class(qmc_poisson_disk), intent(in) :: self !! accepted-point collection
-        real(dp), intent(in) :: point(:) !! candidate point
+        real(dp), intent(in) :: point(:) !! shape (d); candidate point
         logical :: found
 
         integer :: i
@@ -1654,7 +1682,7 @@ contains
 
     subroutine poisson_append_pool(self, point)
         class(qmc_poisson_disk), intent(inout) :: self !! active-point collection grown as needed
-        real(dp), intent(in) :: point(:) !! point appended to active pool
+        real(dp), intent(in) :: point(:) !! shape (d); point appended to active pool
 
         real(dp), allocatable :: work(:, :)
         integer :: capacity
@@ -1671,8 +1699,9 @@ contains
     end subroutine poisson_append_pool
 
     subroutine poisson_append_accepted(self, point)
+        !! d = self%d >= 1; point shape (d).
         class(qmc_poisson_disk), intent(inout) :: self !! accepted-point collection grown as needed
-        real(dp), intent(in) :: point(:) !! point appended to accepted set
+        real(dp), intent(in) :: point(:) !! shape (d); point appended to accepted set
 
         real(dp), allocatable :: work(:, :)
         integer :: capacity
@@ -1767,10 +1796,13 @@ contains
     end subroutine qmc_latin_hypercube_reset
 
     subroutine qmc_to_integers(sample, lower, upper, values, status, endpoint)
+        !! n = size(sample,1) >= 1; d = size(sample,2) >= 1.
+        !! sample and values shape (n,d); lower and upper shape (d).
+        !! The positive interval width must fit int64; binary64 limits resolution for widths > 2**53.
         real(dp), intent(in) :: sample(:, :) !! unit-hypercube sample with shape (n,d)
-        integer(int64), intent(in) :: lower(:) !! inclusive lower integer bound per coordinate
-        integer(int64), intent(in) :: upper(:) !! exclusive upper bound, or inclusive when endpoint=true
-        integer(int64), intent(out) :: values(:, :) !! integer-valued mapped sample
+        integer(int64), intent(in) :: lower(:) !! shape (d); inclusive lower integer bound per coordinate
+        integer(int64), intent(in) :: upper(:) !! shape (d); exclusive upper bound, or inclusive when endpoint=true
+        integer(int64), intent(out) :: values(:, :) !! shape (n,d); integer-valued mapped sample
         integer, intent(out) :: status !! qmc_status_* result
         logical, intent(in), optional :: endpoint !! include the upper bound when true
 
@@ -1793,14 +1825,32 @@ contains
             return
         end if
         do j = 1, size(lower)
+            if (upper(j) < lower(j)) then
+                status = qmc_status_invalid_parameter
+                return
+            end if
+            if (lower(j) < 0_int64) then
+                if (upper(j) > huge(0_int64) + lower(j)) then
+                    status = qmc_status_invalid_parameter
+                    return
+                end if
+            end if
             width = upper(j) - lower(j)
+            if (include_upper .and. width == huge(0_int64)) then
+                status = qmc_status_invalid_parameter
+                return
+            end if
             if (include_upper) width = width + 1_int64
             if (width <= 0_int64) then
                 status = qmc_status_invalid_parameter
                 return
             end if
             do i = 1, size(sample,1)
-                values(i,j) = lower(j) + int(floor(real(width,dp) * sample(i,j)), int64)
+                if (sample(i,j) == 1.0_dp) then
+                    values(i,j) = lower(j) + (width - 1_int64)
+                else
+                    values(i,j) = lower(j) + min(floor(real(width,dp) * sample(i,j),kind=int64),width-1_int64)
+                end if
                 if (include_upper) values(i,j) = min(values(i,j), upper(j))
             end do
         end do
@@ -2028,7 +2078,8 @@ contains
     end function point_distance
 
     pure function valid_unit_sample(sample) result(valid)
-        real(dp), intent(in) :: sample(:, :) !! candidate unit-hypercube points
+        !! n = size(sample,1); d = size(sample,2). True requires n >= 1 and d >= 1.
+        real(dp), intent(in) :: sample(:, :) !! shape (n,d); candidate points in the closed unit cube
         logical :: valid
 
         valid = size(sample,1) >= 1 .and. size(sample,2) >= 1 .and. &

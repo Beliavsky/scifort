@@ -5365,3 +5365,14 @@ Halton or Latin-hypercube engine. Pass an explicit `api.rng(...)` stream and use
 See [persistent QMC contracts](../../docs/qmc_engines_c_api.md) for supported
 options, memory layout, counter limits and reset/RNG semantics. The separate
 `api.qmc` group provides stateless QMC array utilities.
+
+
+## QMC distribution and Poisson-disk owners
+
+`api.qmc_multinomial(pvals, n_trials, state)`, `api.qmc_normal(mean, state,
+...)` and `api.poisson_disk(d, state, ...)` create context-managed persistent
+samplers. All support `random(n)`, reset and close. Disk draws may be short;
+`fill_space()` returns remaining newly accepted points. The low-level
+`api.qmc_sampler` also provides C-int interval mapping. See
+[QMC sampler contracts](../../docs/qmc_samplers_c_api.md) for covariance roots,
+shapes, explicit RNG replay, numerical limits and boundary compatibility.

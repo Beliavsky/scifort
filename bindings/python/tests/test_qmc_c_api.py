@@ -63,7 +63,8 @@ class QMCTests(unittest.TestCase):
             sources = ['src/stats/qmc_sobol_data.f90','src/stats/qmc_lloyd.f90',
                        'src/stats/qmc.f90','src/c_api/rng_bridge.f90',
                        'src/c_api/qmc_bridge.f90','src/c_api/generated/qmc_generated.f90',
-                       'src/c_api/qmc_engine_bridge.f90','src/c_api/generated/qmc_engine_generated.f90']
+                       'src/c_api/qmc_engine_bridge.f90','src/c_api/generated/qmc_engine_generated.f90',
+                       'src/c_api/qmc_sampler_bridge.f90','src/c_api/generated/qmc_sampler_generated.f90']
             run([cls.compiler,*cls.flags,'-shared','-fPIC','-I',base,'-J',cls.folder,
                  *[ROOT/s for s in sources],base/'scifort.dll','-o',cls.path],cwd=cls.folder)
             cls.links = [cls.path,base/'scifort.dll']
@@ -94,12 +95,126 @@ class QMCTests(unittest.TestCase):
             raise RuntimeError('regenerate the reviewed Python QMC interface')
         cls.api = group(cls.library)
         cls.engines = (module if focused else _generated).Qmc_engine(cls.library)
+        cls.samplers = (module if focused else _generated).Qmc_sampler(cls.library)
         cls.owner = types.SimpleNamespace(_library=cls.library)
         cls.environment = dict(os.environ,PATH=os.pathsep.join(map(str,cls.directories))+
                                os.pathsep+os.environ.get('PATH',''))
 
     def stream(self, seed=12345):
         return RandomState(self.owner,seed)
+
+    def sampler_owner(self):
+        return types.SimpleNamespace(qmc_sampler=self.samplers)
+
+    def test_multinomial_reference_replay_and_exhaustion(self):
+        from scifort import Scifort
+        api = self.sampler_owner()
+        with Scifort.qmc_multinomial(api,[0.,.5,.5],4,self.stream(),scramble=False,bits=5) as sampler:
+            points = sampler.random(4)
+            # Four-point Sobol blocks place two points in each nonempty half.
+            # SciPy 1.15.3 assigns the initial zero to the zero-probability category.
+            np.testing.assert_array_equal(points,[[0,2,2]]*4)
+            self.assertEqual(points.dtype,np.dtype('int32'))
+            np.testing.assert_array_equal(points[:,0],0)
+            np.testing.assert_array_equal(points.sum(axis=1),4)
+            np.testing.assert_array_equal(sampler.reset().random(4),points)
+            output = np.empty((4,3),dtype=np.int32,order='F')
+            self.assertIs(sampler.reset().random(4,out=output),output)
+            self.assertEqual(sampler.random(0).shape,(0,3))
+        with Scifort.qmc_multinomial(api,[.2,.4,.4],8,self.stream(),scramble=False) as sampler:
+            expected = qmc.MultinomialQMC([.2,.4,.4],8,
+                engine=qmc.Sobol(1,scramble=False)).random(4)
+            np.testing.assert_array_equal(sampler.random(4),expected)
+        with Scifort.qmc_multinomial(api,[.25,.75],3,self.stream(),scramble=False,bits=3) as sampler:
+            with self.assertRaises(ValueError): sampler.random(3)
+            first = sampler.random(1)
+            np.testing.assert_array_equal(first,[[1,2]])
+        with Scifort.qmc_multinomial(api,[.25,.75],0,self.stream(),bits=1) as sampler:
+            np.testing.assert_array_equal(sampler.random(10),np.zeros((10,2),dtype=np.int32))
+        with self.assertRaises(ValueError):
+            Scifort.qmc_multinomial(api,[.2,.2],1,self.stream())
+
+    def test_normal_covariance_root_singular_and_reference(self):
+        from scifort import Scifort
+        api = self.sampler_owner()
+        mean,root = np.array([1.,-2.]),np.array([[2.,.5],[0.,1.]])
+        for options in [dict(cov=root.T@root),dict(cov_root=root),{}]:
+            with Scifort.qmc_normal(api,mean,self.stream(),scramble=False,**options) as sampler:
+                actual = sampler.random(8)
+                expected = qmc.MultivariateNormalQMC(mean,engine=qmc.Sobol(2,scramble=False),
+                                                     **options).random(8)
+                np.testing.assert_allclose(actual,expected,atol=2e-14,rtol=2e-14)
+                np.testing.assert_array_equal(sampler.reset().random(8),actual)
+                self.assertEqual(sampler.random(0).shape,(0,2))
+        with Scifort.qmc_normal(api,[1.,2.],self.stream(),cov=np.zeros((2,2))) as sampler:
+            np.testing.assert_array_equal(sampler.random(4),[[1.,2.]]*4)
+        with Scifort.qmc_normal(api,[0.,0.,0.],self.stream(),inv_transform=False) as sampler:
+            self.assertTrue(np.isfinite(sampler.random(16)).all())
+        with self.assertRaises(ValueError): Scifort.qmc_normal(api,[0.,0.],self.stream(),cov=-np.eye(2))
+        with self.assertRaises(ValueError):
+            Scifort.qmc_normal(api,[0.,0.],self.stream(),cov=np.eye(2),cov_root=np.eye(2))
+
+    def test_disk_geometry_short_count_reset_and_fill(self):
+        from scifort import Scifort
+        api = self.sampler_owner()
+        for mode in ['volume','surface']:
+            state = self.stream()
+            snapshot = state.state
+            with Scifort.poisson_disk(api,2,state,radius=.25,hypersphere=mode,
+                                      lower=[-2.,1.],upper=[-1.,2.]) as sampler:
+                first = sampler.random(8)
+                self.assertTrue(np.all(first >= [-2.,1.]) and np.all(first <= [-1.,2.]))
+                rest = sampler.fill_space(batch_size=7)
+                all_points = np.vstack([first,rest])
+                distances = np.sqrt(((all_points[:,None]-all_points[None,:])**2).sum(axis=2))
+                np.fill_diagonal(distances,np.inf)
+                self.assertGreaterEqual(distances.min(),.25-1e-14)
+                self.assertEqual(sampler.random(5).shape,(0,2))
+                sampler.reset()
+                state.set_state(snapshot)
+                np.testing.assert_array_equal(sampler.random(8),first)
+                with self.assertRaises(ValueError): sampler.fill_space(batch_size=0)
+        with Scifort.poisson_disk(api,2,self.stream(),radius=2.) as sampler:
+            output = np.empty((4,2),order='F')
+            points = sampler.random(4,out=output)
+            self.assertEqual(points.shape,(1,2))
+            self.assertTrue(np.shares_memory(points,output))
+            self.assertTrue(np.isnan(output[1:]).all())
+
+    def test_sampler_type_lifetime_state_and_integer_mapping(self):
+        from scifort import Scifort
+        import copy
+        import pickle
+        api = self.sampler_owner()
+        sampler = Scifort.qmc_normal(api,[0.,0.],self.stream())
+        try:
+            self.assertEqual(self.samplers.counts(sampler._handle,n=1,d=2).status,2)
+            failed = self.samplers.points(self.stream(),sampler._handle,n=1,d=3)
+            self.assertEqual(failed.status,1)
+            self.assertTrue(np.isnan(failed.outputs['sample']).all())
+            for action in [copy.copy,copy.deepcopy,pickle.dumps]:
+                with self.assertRaises(TypeError): action(sampler)
+            foreign = StateBuffer(C.CDLL(str(self.path)),self.stream().state)
+            with self.assertRaises(TypeError): self.samplers.points(foreign,sampler._handle,n=0,d=2)
+            invalid = StateBuffer(self.library,np.zeros(6,dtype=np.int64))
+            self.assertEqual(self.samplers.points(invalid,sampler._handle,n=0,d=2).status,4)
+        finally:
+            sampler.close()
+        sampler.close()
+        with self.assertRaises(ValueError): sampler.random(1)
+        sample = np.array([[0.,0.],[.5,.5],[1.,1.]])
+        for endpoint in [False,True]:
+            result = self.samplers.integers(sample,[-2147483648,-3],[2147483647,5],endpoint)
+            self.assertEqual(result.status,0)
+            width = np.array([4294967295,8],dtype=np.int64)+endpoint
+            expected = np.array([-2147483648,-3])+np.minimum(np.floor(sample*width),width-1).astype(np.int64)
+            np.testing.assert_array_equal(result.outputs['values'],expected)
+        self.assertEqual(self.samplers.integers(sample,[2,0],[1,1],False).status,2)
+        self.assertEqual(self.samplers.integers([[np.nan,0.]],[0,0],[1,1],False).status,3)
+        self.assertEqual(self.samplers.integers([[1.1,0.]],[0,0],[1,1],False).status,3)
+        self.assertEqual(self.samplers.integers([[.5]],[2],[2],True).outputs['values'][0,0],2)
+        with self.assertRaises((ValueError,OverflowError)):
+            self.samplers.integers([[.5]],[0],[2**31],False)
 
     def engine(self, method, **kwargs):
         from scifort import Scifort
@@ -316,6 +431,10 @@ class QMCTests(unittest.TestCase):
              ROOT/'test/qmc_reference.f90',ROOT/'test/test_qmc_c_api.f90',
              *self.links,'-o',native],cwd=self.folder)
         self.assertIn('PASS',run([native],env=self.environment))
+        sampler = self.folder/('sampler-native-client'+suffix)
+        run([self.compiler,*self.flags,*include_flags,'-J',self.folder,
+             ROOT/'test/test_qmc_sampler_c_api.f90',*self.links,'-o',sampler],cwd=self.folder)
+        self.assertIn('PASS',run([sampler],env=self.environment))
         for compiler,standard in [('gcc','c11'),('g++','c++11')]:
             driver = Path(self.compiler).with_name(compiler+('.exe' if os.name=='nt' else ''))
             if not driver.exists():

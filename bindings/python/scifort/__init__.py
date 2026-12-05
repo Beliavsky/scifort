@@ -16,7 +16,7 @@ from .distribution_batch import PoissonBinomialBatch, NormalInverseGammaBatch
 from .score import Scores
 from .power_transform import PowerTransforms
 from .random import RandomState
-from .qmc import QMCEngine
+from .qmc import QMCEngine, QMCMultinomial, QMCNormal, PoissonDisk
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
 from .ecdf import ecdf, EmpiricalDistributionFunction, ECDFResult, ECDFConfidenceInterval
@@ -51,6 +51,18 @@ class Scifort(API):
         """Create a persistent QMC engine using an explicit caller-owned stream."""
         return QMCEngine(self, method, d, state, **options)
 
+    def qmc_multinomial(self, pvals, n_trials, state, **options):
+        """Create a persistent Sobol multinomial sampler with explicit RNG state."""
+        return QMCMultinomial(self, pvals, n_trials, state, **options)
+
+    def qmc_normal(self, mean, state, **options):
+        """Create a persistent Sobol multivariate-normal sampler."""
+        return QMCNormal(self, mean, state, **options)
+
+    def poisson_disk(self, d, state, **options):
+        """Create a persistent Poisson-disk sampler using caller-owned RNG state."""
+        return PoissonDisk(self, d, state, **options)
+
     def logrank(self, x, y, *, x_right=None, y_right=None, alternative='two-sided'):
         """Compare ordinary/right-censored survival samples with explicit alternatives."""
         return logrank(self, x, y, x_right=x_right, y_right=y_right, alternative=alternative)
@@ -68,4 +80,5 @@ __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchF
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
            'Scores', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE', 'QMCEngine',
+           'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

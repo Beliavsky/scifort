@@ -177,5 +177,6 @@
   "distribution_batch.json",
   "score_batch.json",
   "qmc.json",
-  "qmc_engine.json"
+  "qmc_engine.json",
+  "qmc_sampler.json"
 ]

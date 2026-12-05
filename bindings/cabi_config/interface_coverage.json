@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2075,
+    "array_adapters": 2083,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3325,
-    "python": 3247,
+    "exports": 3333,
+    "python": 3255,
     "scalar": 1172
   },
   "procedures": [
@@ -20319,6 +20319,54 @@
       "module": "scifort_qmc_engine_bridge",
       "procedure": "engine_reset",
       "python": "qmc_engine.reset"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_counts_f64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_counts",
+      "python": "qmc_sampler.counts"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_destroy_f64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_destroy",
+      "python": "qmc_sampler.destroy"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_disk_create_f64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_disk_create",
+      "python": "qmc_sampler.disk_create"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_integers_i32",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_integers",
+      "python": "qmc_sampler.integers"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_multinomial_create_f64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_multinomial_create",
+      "python": "qmc_sampler.multinomial_create"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_normal_create_f64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_normal_create",
+      "python": "qmc_sampler.normal_create"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_points_f64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_points",
+      "python": "qmc_sampler.points"
+    },
+    {
+      "array_adapter": "scifort_qmc_sampler_reset_f64",
+      "module": "scifort_qmc_sampler_bridge",
+      "procedure": "sampler_reset",
+      "python": "qmc_sampler.reset"
     },
     {
       "bulk": "scifort_randint_cdf_vec_f64",

@@ -1,0 +1,307 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/qmc_sampler_bridge.f90",
+  "module": "scifort_qmc_sampler_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qmc_sampler",
+  "header_guard": "SCIFORT_GENERATED_QMC_SAMPLER_H",
+  "functions": {},
+  "subroutines": {
+    "sampler_multinomial_create": {
+      "symbol": "scifort_qmc_sampler_multinomial_create_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "pvals": [
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler multinomial create.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_sampler",
+          "release_symbol": "scifort_qmc_sampler_destroy_f64"
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "logical_inputs": {
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "sampler_normal_create": {
+      "symbol": "scifort_qmc_sampler_normal_create_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "mean": [
+          "d"
+        ],
+        "matrix": [
+          "d",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler normal create.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_sampler",
+          "release_symbol": "scifort_qmc_sampler_destroy_f64"
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "logical_inputs": {
+        "inv_transform": {
+          "false": 0,
+          "true": 1
+        },
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "sampler_disk_create": {
+      "symbol": "scifort_qmc_sampler_disk_create_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "lower": [
+          "d"
+        ],
+        "upper": [
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler disk create.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_sampler",
+          "release_symbol": "scifort_qmc_sampler_destroy_f64"
+        }
+      },
+      "logical_inputs": {
+        "surface": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "sampler_counts": {
+      "symbol": "scifort_qmc_sampler_counts_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "counts": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler counts.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_sampler",
+          "release_symbol": "scifort_qmc_sampler_destroy_f64"
+        }
+      }
+    },
+    "sampler_points": {
+      "symbol": "scifort_qmc_sampler_points_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler points.",
+      "shape_contract": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_sampler",
+          "release_symbol": "scifort_qmc_sampler_destroy_f64"
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "sampler_integers": {
+      "symbol": "scifort_qmc_sampler_integers_i32",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 1
+        },
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ],
+        "lower": [
+          "d"
+        ],
+        "upper": [
+          "d"
+        ],
+        "values": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler integers.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "sampler_destroy": {
+      "symbol": "scifort_qmc_sampler_destroy_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler destroy.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_sampler",
+          "release_symbol": "scifort_qmc_sampler_destroy_f64"
+        }
+      }
+    },
+    "sampler_reset": {
+      "symbol": "scifort_qmc_sampler_reset_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "QMC sampler reset.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_sampler",
+          "release_symbol": "scifort_qmc_sampler_destroy_f64"
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "handle": "owning sampler; borrowed for calls; nulled by destruction",
+    "status": "0 success; 1-6 errors; see sampler contract",
+    "d": "coordinate or category count; see contract",
+    "n": "requested row count, >= 0",
+    "pvals": "nonnegative finite category probabilities summing to one",
+    "n_trials": "categorical trials per multinomial draw, >= 0",
+    "scramble": "0 plain Sobol; 1 scrambled",
+    "bits": "Sobol bit depth, 1..64",
+    "state": "caller-owned int64 RNG recurrence components",
+    "mean": "finite location vector",
+    "matrix": "covariance or right root; ignored for identity mode",
+    "mode": "0 identity; 1 covariance; 2 right root",
+    "inv_transform": "1 inverse normal; 0 Box-Muller",
+    "lower": "lower bounds; inclusive for integer mapping",
+    "upper": "upper bounds; exclusive for integer mapping unless endpoint=1",
+    "radius": "finite positive minimum point separation",
+    "surface": "0 ball proposals; 1 shell proposals",
+    "ncandidates": "proposals per active center, >= 1",
+    "counts": "multinomial C-int counts; zeros on native failure",
+    "sample": "point rows and coordinate columns; see native contract",
+    "n_drawn": "accepted leading row count, 0..n",
+    "endpoint": "0 exclusive upper bound; 1 inclusive upper bound",
+    "values": "mapped C integers; zero on native failure"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qmc_sampler_generated.f90",
+    "header": "include/scifort_generated_qmc_sampler.h",
+    "coverage": "bindings/cabi_config/qmc_sampler_coverage.json",
+    "shape_documentation": "docs/qmc_sampler_bridge_shapes.md"
+  }
+}

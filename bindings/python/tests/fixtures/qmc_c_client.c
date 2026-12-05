@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "scifort_generated_qmc.h"
 #include "scifort_generated_qmc_engine.h"
+#include "scifort_generated_qmc_sampler.h"
 #include <math.h>
 #include <limits.h>
 #include <stdio.h>
@@ -13,6 +14,34 @@ int main(void) {
     int64_t state[6]={123,456,789,111,222,333}, bad_state[6]={0,0,0,0,0,0};
     int status=-1, accepted=-1, performed=-1;
     void *engine=NULL;
+    {
+        void *sampler=NULL;
+        const double pvals[3]={0.,.5,.5}, mean[2]={1.,2.}, matrix[4]={1.,0.,0.,1.};
+        const int ilower[2]={-2,3}, iupper[2]={2,6};
+        int counts[6], mapped[6], drawn=-1;
+        scifort_qmc_sampler_multinomial_create_f64(3,pvals,4,0,4,state,&sampler,&status);
+        REQUIRE(status==0 && sampler!=NULL);
+        scifort_qmc_sampler_counts_f64(2,3,sampler,counts,&status);
+        REQUIRE(status==0 && counts[0]==0 && counts[1]==0 && counts[2]+counts[4]==4);
+        scifort_qmc_sampler_reset_f64(sampler,&status);
+        REQUIRE(status==0);
+        scifort_qmc_sampler_destroy_f64(&sampler,&status);
+        REQUIRE(status==0 && sampler==NULL);
+        scifort_qmc_sampler_normal_create_f64(2,mean,matrix,1,1,1,4,state,&sampler,&status);
+        REQUIRE(status==0);
+        scifort_qmc_sampler_points_f64(2,2,sampler,state,output,&drawn,&status);
+        REQUIRE(status==0 && drawn==2 && isfinite(output[0]));
+        scifort_qmc_sampler_destroy_f64(&sampler,&status);
+        REQUIRE(status==0);
+        scifort_qmc_sampler_disk_create_f64(2,lower,upper,20.,0,10,&sampler,&status);
+        REQUIRE(status==0);
+        scifort_qmc_sampler_points_f64(2,2,sampler,state,output,&drawn,&status);
+        REQUIRE(status==0 && drawn==1 && isnan(output[1]));
+        scifort_qmc_sampler_destroy_f64(&sampler,&status);
+        REQUIRE(status==0);
+        scifort_qmc_sampler_integers_i32(3,2,sample,ilower,iupper,0,mapped,&status);
+        REQUIRE(status==0 && mapped[0]==-2 && mapped[5]==5);
+    }
     scifort_qmc_engine_create_f64(1,2,0,3,1,state,&engine,&status);
     REQUIRE(status==0 && engine!=NULL);
     scifort_qmc_engine_random_f64(4,2,engine,state,2,sequence,&status);

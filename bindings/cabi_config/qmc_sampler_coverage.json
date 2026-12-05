@@ -1,0 +1,460 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "handle",
+        "counts",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 1,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_sampler_destroy_f64",
+          "type": "qmc_sampler"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_counts",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "counts",
+            "axis": 2
+          },
+          "n": {
+            "argument": "counts",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "counts": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_counts_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_sampler_destroy_f64",
+          "type": "qmc_sampler"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_destroy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "lower",
+        "upper",
+        "radius",
+        "surface",
+        "ncandidates",
+        "handle",
+        "status"
+      ],
+      "dimension_order": [
+        "d"
+      ],
+      "dimensions": {
+        "d": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "surface": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_sampler_destroy_f64",
+          "type": "qmc_sampler"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_disk_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "lower",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "d": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lower": [
+          "d"
+        ],
+        "upper": [
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_disk_create_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "sample",
+        "lower",
+        "upper",
+        "endpoint",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 1,
+        "n": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "endpoint": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_integers",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "n": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lower": [
+          "d"
+        ],
+        "sample": [
+          "n",
+          "d"
+        ],
+        "upper": [
+          "d"
+        ],
+        "values": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_integers_i32"
+      ]
+    },
+    {
+      "arguments": [
+        "pvals",
+        "n_trials",
+        "scramble",
+        "bits",
+        "state",
+        "handle",
+        "status"
+      ],
+      "dimension_order": [
+        "d"
+      ],
+      "dimensions": {
+        "d": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_sampler_destroy_f64",
+          "type": "qmc_sampler"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_multinomial_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "pvals",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "d": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvals": [
+          "d"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_multinomial_create_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "mean",
+        "matrix",
+        "mode",
+        "inv_transform",
+        "scramble",
+        "bits",
+        "state",
+        "handle",
+        "status"
+      ],
+      "dimension_order": [
+        "d"
+      ],
+      "dimensions": {
+        "d": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "inv_transform": {
+          "false": 0,
+          "true": 1
+        },
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_sampler_destroy_f64",
+          "type": "qmc_sampler"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_normal_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "mean",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "d": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "matrix": [
+          "d",
+          "d"
+        ],
+        "mean": [
+          "d"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_normal_create_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "state",
+        "sample",
+        "n_drawn",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 1,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_sampler_destroy_f64",
+          "type": "qmc_sampler"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_points",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_points_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_sampler_destroy_f64",
+          "type": "qmc_sampler"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "sampler_reset",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_sampler_reset_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/qmc_sampler_bridge.f90",
+  "source_sha256": "47b0cfdd9a174eeecb4d628d7f64e53d17f4e8273a9d2ec7ae1dea11655dd96e"
+}

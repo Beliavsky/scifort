@@ -111,3 +111,9 @@ The [persistent QMC engine batch](qmc_engines_c_api.md) adds five entry points
 using existing opaque-handle and RNG codecs. The reviewed pipeline now contains
 988 artifacts; no generator implementation change is required. The audit reports
 1,160 exports reachable from C and zero source-inspection errors.
+
+
+[QMC distribution and Poisson-disk adapters](qmc_samplers_c_api.md) add eight
+entry points using the existing handle, RNG and default-integer policies.
+The reviewed pipeline now contains 992 artifacts; native int64 interval
+mapping remains separate from the bounded C-int mapping interface.

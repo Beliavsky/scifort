@@ -1,3 +1,17 @@
+## 2026-12-05 - QMC sampler adapters and boundary checks
+
+The sampler bridge, policies, Python owners and integration tests are original
+MIT SciFort code calling existing attributed QMC algorithms. No upstream
+implementation, numerical constants, external dependency or license was added.
+Existing SciPy/Sobol/Joe-Kuo/Poisson-disk provenance and source notices remain.
+Local fixes preflight sequence capacities, check integer arithmetic and use
+half-open categorical intervals [previous cumulative, cumulative), skipping
+zero-width categories. These are local correctness changes to the existing
+implementation. Tests compare native calls, installed SciPy ordinary cases,
+explicit boundary partitions, interval formulas and geometric invariants.
+The known SciPy 1.15.3 zero-category boundary difference is documented rather
+than adopted as a numerical contract.
+
 ## 2026-12-05 - Persistent QMC adapters
 
 The owning engine bridge, generator policies, Python facade and integration

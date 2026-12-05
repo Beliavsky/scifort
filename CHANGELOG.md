@@ -1,3 +1,15 @@
+## 2026-12-05 - QMC distribution and Poisson-disk interfaces
+
+- Add generated C/Python QMC multinomial and multivariate-normal owners,
+  Poisson-disk history, count/point draws, reset and C-int interval mapping.
+- Document native and bridge shapes, covariance-root orientation, partial disk
+  returns, explicit-state replay, integer range and numerical compatibility.
+- Preflight whole multinomial draws before Sobol exhaustion; skip zero-width
+  probability categories at exact cumulative boundaries. This intentionally
+  differs from SciPy 1.15.3 where zero can enter a zero-probability category.
+- Guard Poisson-disk counters and signed integer interval widths; evaluate
+  mapping floors in int64 and keep sample=1 inside exclusive integer bounds.
+
 ## 2026-12-05 - Persistent QMC C/Python engines
 
 - Add generated owning Sobol, Halton and Latin-hypercube handles with sampling,

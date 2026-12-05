@@ -7,8 +7,8 @@ Incomplete: false
 | Classification | Count |
 | --- | ---: |
 | configured | 186 |
-| reachable_from_c | 1160 |
-| candidate | 312 |
+| reachable_from_c | 1164 |
+| candidate | 308 |
 | unresolved_export | 147 |
 | source_errors | 0 |
 | public_exports | 1805 |
@@ -248,10 +248,6 @@ Incomplete: false
 | [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | boxcox_llf_reduce_assumed_rank | subroutine | data: .., reduced: :, out_shape: : |
 | [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | yeojohnson_llf_all_assumed_rank | function | data: .. |
 | [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | yeojohnson_llf_reduce_assumed_rank | subroutine | data: .., reduced: :, out_shape: : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_multinomial_init | subroutine | pvals: : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_multivariate_normal_init | subroutine | mean: :, cov: :, :, cov_root: :, : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_poisson_disk_init | subroutine | lower: :, upper: : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_to_integers | subroutine | sample: :, :, lower: :, upper: :, values: :, : |
 | [src/stats/rice.f90](../src/stats/rice.f90) | scifort_rice | rice_i1_i0_ratio | function |  |
 | [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | energy_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |
 | [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | wasserstein_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |

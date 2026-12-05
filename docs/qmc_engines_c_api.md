@@ -124,3 +124,7 @@ As in the prior utility batch, an ignored copy replaced only the umbrella
 and reference data were unchanged. The full numerical suite and the FPM driver
 were not rerun for this bounded QMC change. Linux/macOS were unavailable.
 The unified generator and audit reports were regenerated and checked.
+
+
+Distribution samplers, Poisson-disk owners and integer mapping are described
+in [QMC sampler interfaces](qmc_samplers_c_api.md).

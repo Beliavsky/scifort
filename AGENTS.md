@@ -142,7 +142,7 @@ Never trade away correctness or provenance merely to add more functions.
   and bounded-fitting bridge procedures, plus reviewed paired real-integral
   bridge procedures, reviewed probability-plot bridge procedures, and reviewed
   power-transform bridge procedures and reviewed distribution-summary, density and
-  multivariate-sampling batch bridges and reviewed QMC array utility and engine bridges.
+  multivariate-sampling batch bridges and reviewed QMC array utility, engine and sampler bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

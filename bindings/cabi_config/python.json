@@ -20888,6 +20888,23 @@
           "d": 1
         }
       }
+    },
+    "qmc_sampler": {
+      "manifests": [
+        "bindings/cabi_config/qmc_sampler.json"
+      ],
+      "prefix": "sampler_",
+      "defaults": {},
+      "output_dimensions": {
+        "sampler_counts": {
+          "n": 1,
+          "d": 1
+        },
+        "sampler_points": {
+          "n": 1,
+          "d": 1
+        }
+      }
     }
   },
   "reduction_facades": {

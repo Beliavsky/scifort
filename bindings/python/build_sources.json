@@ -31,6 +31,7 @@
     "power_transform",
     "qmc",
     "qmc_engine",
+    "qmc_sampler",
     "random_correlation",
     "random_table",
     "sampling_bridge",
@@ -1365,6 +1366,12 @@
       "src/kinds.f90",
       "src/random.f90"
     ],
+    "src/c_api/generated/qmc_sampler_generated.f90": [
+      "src/c_api/qmc_sampler_bridge.f90",
+      "src/c_api/rng_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
     "src/c_api/generated/randint_generated.f90": [
       "src/c_api/randint_probability_bridge.f90",
       "src/kinds.f90"
@@ -1853,6 +1860,12 @@
       "src/stats/qmc_lloyd.f90"
     ],
     "src/c_api/qmc_engine_bridge.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/random.f90",
+      "src/stats/qmc.f90"
+    ],
+    "src/c_api/qmc_sampler_bridge.f90": [
       "src/kinds.f90",
       "src/math.f90",
       "src/random.f90",
@@ -3751,6 +3764,7 @@
     "scifort_c_api_generated_probability_plot": "src/c_api/generated/probability_plot_generated.f90",
     "scifort_c_api_generated_qmc": "src/c_api/generated/qmc_generated.f90",
     "scifort_c_api_generated_qmc_engine": "src/c_api/generated/qmc_engine_generated.f90",
+    "scifort_c_api_generated_qmc_sampler": "src/c_api/generated/qmc_sampler_generated.f90",
     "scifort_c_api_generated_randint": "src/c_api/generated/randint_generated.f90",
     "scifort_c_api_generated_random_correlation": "src/c_api/generated/random_correlation_generated.f90",
     "scifort_c_api_generated_random_table": "src/c_api/generated/random_table_generated.f90",
@@ -4024,6 +4038,7 @@
     "scifort_qmc_bridge": "src/c_api/qmc_bridge.f90",
     "scifort_qmc_engine_bridge": "src/c_api/qmc_engine_bridge.f90",
     "scifort_qmc_lloyd": "src/stats/qmc_lloyd.f90",
+    "scifort_qmc_sampler_bridge": "src/c_api/qmc_sampler_bridge.f90",
     "scifort_qmc_sobol_data": "src/stats/qmc_sobol_data.f90",
     "scifort_randint": "src/stats/randint.f90",
     "scifort_randint_probability_bridge": "src/c_api/randint_probability_bridge.f90",
@@ -4417,6 +4432,7 @@
     "src/c_api/generated/probability_plot_generated.f90": "dba184d866466c23382049426b499c66547bdd2ed6c42beaab7d5d038135f255",
     "src/c_api/generated/qmc_engine_generated.f90": "9b578c965dcbb0e5c0a8b5b79735244e3aed77b5958d4c2066f4312327aff38b",
     "src/c_api/generated/qmc_generated.f90": "46370f75a6035a964bfbfc1ebd8db8cc29cd8d824afa997aaea8df09458a1b68",
+    "src/c_api/generated/qmc_sampler_generated.f90": "2924d571a46de2b1d8f6b5930daa77cb5651677e216c2652ceaf6a0a38408bbe",
     "src/c_api/generated/randint_generated.f90": "8f6898dcabd883bfd1531e6b5c1961c7735997265d3af35059c3e405c8d2ae71",
     "src/c_api/generated/random_correlation_generated.f90": "3d10bd133c36b38889e12d86a043425b93b2afc36a2968ffe9e968ca67333cc0",
     "src/c_api/generated/random_table_generated.f90": "3ab77e13925e16ac12a9893e6859112e6945b404c34ce7ebe3c2fcfdfd0851cf",
@@ -4529,6 +4545,7 @@
     "src/c_api/probability_plot_bridge.f90": "422f1c915aa3243af5e4061dbc5d91b9ec2e2ce5915dbe9ebed6ef301423c2c2",
     "src/c_api/qmc_bridge.f90": "f00774c57e77ea09a70683651982b792b4bb6641806fda29abb6ef7a8d9d84a4",
     "src/c_api/qmc_engine_bridge.f90": "2580c07d090f9aa4fefacda030cfb8608c35ff68c33e2fbb2367b366864923b1",
+    "src/c_api/qmc_sampler_bridge.f90": "47b0cfdd9a174eeecb4d628d7f64e53d17f4e8273a9d2ec7ae1dea11655dd96e",
     "src/c_api/randint_probability_bridge.f90": "23ad0ee4128851ab5b99ed6982df55c21845934c69f54f4b9719637845880b39",
     "src/c_api/rayleigh_probability_bridge.f90": "c6edd121402a367e6a0173a944f2094d33cb0fc7ca76890042910998bbe29972",
     "src/c_api/rdist_probability_bridge.f90": "155d8327a5c69bc76133f9d3cb158fa8c2f4e48d140f24174316fcbf678b8c0a",
@@ -4714,7 +4731,7 @@
     "src/stats/powerlognorm.f90": "b10c078562bcaa4cee0d4f5054a092fd34cf1f696fb6ba32e694dfb0294dd333",
     "src/stats/powernorm.f90": "8b050f81cafaa40a0046335a34fa35abe57e5221d6f2cac618c82c810c84118c",
     "src/stats/probability_plot.f90": "585c1f2827850420f88add032f9ecd4c62cb12b14cbab9afa4c2f85f818e7ee4",
-    "src/stats/qmc.f90": "a38f5dcdf4c0dd10f7463f1299e1acbc593e6fc70ced55edc44bb104ad4686c7",
+    "src/stats/qmc.f90": "668085d352b306fb1f38459367d4d740b92743f2068f93842c9c8a5fae04ed58",
     "src/stats/qmc_lloyd.f90": "6ac4e884686c271dcf638a74f7d5ff731727906831b1dc99a135404e013dd8f4",
     "src/stats/qmc_sobol_data.f90": "6109dadf992bab9623fed689cc24f1845f03a23ff55ff453b4739c48fee4d97f",
     "src/stats/randint.f90": "dd19b8eb3c22b74e024c73ffac5ce09064b05ea98d5493ad2ba13088f009ce42",
@@ -5359,6 +5376,8 @@
     "src/c_api/generated/qmc_engine_generated.f90",
     "src/c_api/qmc_bridge.f90",
     "src/c_api/generated/qmc_generated.f90",
+    "src/c_api/qmc_sampler_bridge.f90",
+    "src/c_api/generated/qmc_sampler_generated.f90",
     "src/c_api/generated/randint_generated.f90",
     "src/stats/random_correlation.f90",
     "src/c_api/generated/random_correlation_generated.f90",
