@@ -105,3 +105,9 @@ declarations and original source hashes remain. Audit parses are released after
 each source summary. These optimizations never feed wrapper generation.
 The report remains a conservative declaration/call-path inventory, not a count
 of proven missing interfaces or mathematical shape contracts.
+
+
+The [persistent QMC engine batch](qmc_engines_c_api.md) adds five entry points
+using existing opaque-handle and RNG codecs. The reviewed pipeline now contains
+988 artifacts; no generator implementation change is required. The audit reports
+1,160 exports reachable from C and zero source-inspection errors.

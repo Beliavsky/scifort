@@ -16,6 +16,7 @@ from .distribution_batch import PoissonBinomialBatch, NormalInverseGammaBatch
 from .score import Scores
 from .power_transform import PowerTransforms
 from .random import RandomState
+from .qmc import QMCEngine
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
 from .ecdf import ecdf, EmpiricalDistributionFunction, ECDFResult, ECDFConfidenceInterval
@@ -46,6 +47,10 @@ class Scifort(API):
         """Create a caller-owned native stream bound to this library instance."""
         return RandomState(self, seed)
 
+    def qmc_engine_owner(self, method, d, state, **options):
+        """Create a persistent QMC engine using an explicit caller-owned stream."""
+        return QMCEngine(self, method, d, state, **options)
+
     def logrank(self, x, y, *, x_right=None, y_right=None, alternative='two-sided'):
         """Compare ordinary/right-censored survival samples with explicit alternatives."""
         return logrank(self, x, y, x_right=x_right, y_right=y_right, alternative=alternative)
@@ -62,5 +67,5 @@ class Scifort(API):
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
-           'Scores', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE',
+           'Scores', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE', 'QMCEngine',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

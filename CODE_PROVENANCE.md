@@ -1,3 +1,14 @@
+## 2026-12-05 - Persistent QMC adapters
+
+The owning engine bridge, generator policies, Python facade and integration
+checks are original MIT SciFort code calling existing native QMC engines. No
+external numerical source, constants, algorithms or dependencies were imported.
+Existing QMC, SciPy, Joe-Kuo and BSD notices and provenance remain applicable.
+Counter guards and integer-expression grouping are local safety changes to
+the existing attributed implementation, without changing its numerical method.
+Tests use installed SciPy for unscrambled references and existing native calls
+for exact output and RNG agreement; no upstream implementation was copied.
+
 ## 2026-12-04 - QMC adapters and audit syntax projections
 
 The seven QMC bridge adapters, generator policies, interface tests and audit

@@ -1,3 +1,12 @@
+## 2026-12-05 - Persistent QMC C/Python engines
+
+- Add generated owning Sobol, Halton and Latin-hypercube handles with sampling,
+  Sobol base-two draws, reset, sequence skipping and explicit external RNG state.
+- Add Python context-managed owners and document lifetime, layout, reset and
+  counter limits. Keep native post-sampling optimization in the utility API.
+- Reject Halton/LHS counter overflow and Sobol base-two addition overflow before
+  work or RNG consumption; add native/C agreement and cross-language tests.
+
 ## 2026-12-04 - QMC interfaces and audit syntax inspection
 
 - Add seven generated C/Python QMC utilities: scaling, discrepancy, discrepancy

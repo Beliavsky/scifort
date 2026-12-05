@@ -1,0 +1,153 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/qmc_engine_bridge.f90",
+  "module": "scifort_qmc_engine_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_qmc_engine",
+  "header_guard": "SCIFORT_GENERATED_QMC_ENGINE_H",
+  "functions": {},
+  "subroutines": {
+    "engine_create": {
+      "symbol": "scifort_qmc_engine_create_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Owned QMC engine create.",
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_engine",
+          "release_symbol": "scifort_qmc_engine_destroy_f64"
+        }
+      },
+      "scalar_only": true,
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "logical_inputs": {
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "engine_destroy": {
+      "symbol": "scifort_qmc_engine_destroy_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Owned QMC engine destroy.",
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_engine",
+          "release_symbol": "scifort_qmc_engine_destroy_f64"
+        }
+      },
+      "scalar_only": true
+    },
+    "engine_random": {
+      "symbol": "scifort_qmc_engine_random_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "d",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Owned QMC engine random.",
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_engine",
+          "release_symbol": "scifort_qmc_engine_destroy_f64"
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    },
+    "engine_reset": {
+      "symbol": "scifort_qmc_engine_reset_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Owned QMC engine reset.",
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_engine",
+          "release_symbol": "scifort_qmc_engine_destroy_f64"
+        }
+      },
+      "scalar_only": true
+    },
+    "engine_fast_forward": {
+      "symbol": "scifort_qmc_engine_fast_forward_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Owned QMC engine fast_forward.",
+      "opaque_handles": {
+        "handle": {
+          "type": "qmc_engine",
+          "release_symbol": "scifort_qmc_engine_destroy_f64"
+        }
+      },
+      "scalar_only": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "handle": "owning engine; borrowed for calls; nulled on destruction",
+    "status": "0 success; 1 shape/flag; 2 options/range; 4 RNG; 5 null; 6 owner allocation",
+    "method": "1 Sobol; 2 Halton; 3 Latin hypercube",
+    "d": "engine dimension, >= 1",
+    "n": "point count or skip count, >= 0",
+    "m": "-1 ordinary sampling; 0..30 Sobol base-two exponent",
+    "bits": "Sobol bit depth 1..64; ignored otherwise",
+    "strength": "LHS strength 1 or 2; ignored otherwise",
+    "scramble": "0 plain; 1 randomized engine",
+    "state": "caller-owned int64 RNG recurrence components",
+    "sample": "generated points in row/coordinate order; NaNs on bridge failure"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/qmc_engine_generated.f90",
+    "header": "include/scifort_generated_qmc_engine.h",
+    "coverage": "bindings/cabi_config/qmc_engine_coverage.json",
+    "shape_documentation": "docs/qmc_engine_bridge_shapes.md"
+  }
+}

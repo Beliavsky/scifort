@@ -754,6 +754,8 @@ contains
     end subroutine qmc_halton_init
 
     subroutine qmc_halton_random(self, n, sample, status, state)
+        !! Generate Halton points; d = self%d >= 1; sample shape (n,d).
+        !! n >= 0; cumulative count must fit the default integer.
         class(qmc_halton), intent(inout) :: self !! Halton engine advanced by n points
         integer, intent(in) :: n !! number of points to generate
         real(dp), intent(out) :: sample(:, :) !! generated sample with shape (n,d)
@@ -777,9 +779,13 @@ contains
             status = qmc_status_invalid_parameter
             return
         end if
+        if (n > huge(0) - self%num_generated) then
+            status = qmc_status_invalid_parameter
+            return
+        end if
         do i = 1, n
             do j = 1, self%d
-                q = self%num_generated + i - 1
+                q = self%num_generated + (i - 1)
                 place = 1.0_dp / real(self%base(j),dp)
                 if (self%scramble) then
                     do k = 1, self%permutation_count(j)
@@ -814,6 +820,10 @@ contains
 
         if (present(status)) status = qmc_status_success
         if (n < 0 .or. self%d < 1) then
+            if (present(status)) status = qmc_status_invalid_parameter
+            return
+        end if
+        if (n > huge(0) - self%num_generated) then
             if (present(status)) status = qmc_status_invalid_parameter
             return
         end if
@@ -867,6 +877,8 @@ contains
     end subroutine qmc_sobol_init
 
     subroutine qmc_sobol_random(self, n, sample, status, state)
+        !! Generate Sobol points; d = self%d >= 1; sample shape (n,d).
+        !! n >= 0; cumulative count must fit signed int64 and the configured bit depth.
         class(qmc_sobol), intent(inout) :: self !! Sobol engine advanced by n points
         integer, intent(in) :: n !! number of points to generate
         real(dp), intent(out) :: sample(:, :) !! generated sample with shape (n,d)
@@ -927,6 +939,8 @@ contains
     end subroutine qmc_sobol_random
 
     subroutine qmc_sobol_random_base2(self, m, sample, status, state)
+        !! Generate Sobol base-two points; d = self%d >= 1; sample shape (2**m,d).
+        !! 0 <= m <= 30; cumulative count after the draw must be a power of two.
         class(qmc_sobol), intent(inout) :: self !! Sobol engine advanced by 2**m points
         integer, intent(in) :: m !! base-two logarithm of number of requested points
         real(dp), intent(out) :: sample(:, :) !! generated sample with shape (2**m,d)
@@ -945,6 +959,11 @@ contains
         n = ishft(1,m)
         if (size(sample,1) /= n .or. size(sample,2) /= self%d) then
             status = qmc_status_invalid_shape
+            sample = 0.0_dp
+            return
+        end if
+        if (int(n,int64) > huge(0_int64) - self%num_generated) then
+            status = qmc_status_invalid_parameter
             sample = 0.0_dp
             return
         end if
@@ -1705,6 +1724,9 @@ contains
     end subroutine qmc_latin_hypercube_init
 
     subroutine qmc_latin_hypercube_random(self, state, n, sample, status)
+        !! Generate Latin-hypercube points; d = self%d >= 1; sample shape (n,d).
+        !! n >= 1; cumulative count must fit the default integer.
+        !! Strength two requires n = p**2 for prime p and d <= p+1.
         class(qmc_latin_hypercube), intent(inout) :: self !! design engine whose count is advanced
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by randomization
         integer, intent(in) :: n !! number of points, p**2 for strength two
@@ -1714,6 +1736,11 @@ contains
         if (n < 1 .or. self%d < 1 .or. size(sample,1) /= n .or. size(sample,2) /= self%d) then
             sample = 0.0_dp
             status = qmc_status_invalid_shape
+            return
+        end if
+        if (n > huge(0) - self%num_generated) then
+            sample = 0.0_dp
+            status = qmc_status_invalid_parameter
             return
         end if
         if (self%strength == 1) then

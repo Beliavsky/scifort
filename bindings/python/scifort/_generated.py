@@ -117622,6 +117622,129 @@ class Qmc(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('van_der_corput', {'state': state, 'base': base, 'start_index': start_index, 'scramble': scramble, 'n': n}, out)
 
+class Qmc_engine(ArrayGroup):
+    _specs = {'create': {'arguments': ['method',
+                              'd',
+                              'scramble',
+                              'bits',
+                              'strength',
+                              'state',
+                              'handle',
+                              'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['state', 'method', 'd', 'scramble', 'bits', 'strength'],
+                'logical_inputs': {'scramble': {'false': 0, 'true': 1}},
+                'metadata': {'bits': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'd': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'handle': {'category': 'handle', 'intent': 'out', 'rank': 0},
+                             'method': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'scramble': {'category': 'logical',
+                                          'intent': 'in',
+                                          'optional': False,
+                                          'rank': 0},
+                             'state': {'category': 'state', 'intent': 'inout', 'rank': 0},
+                             'strength': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'opaque_handles': {'handle': {'release_symbol': 'scifort_qmc_engine_destroy_f64',
+                                              'type': 'qmc_engine'}},
+                'outputs': ['handle'],
+                'shapes': {},
+                'state_codecs': {'state': {'invalid_status': 4,
+                                           'length': 6,
+                                           'load': 'rng_load_c_state',
+                                           'module': 'scifort_rng_c_bridge',
+                                           'store': 'rng_store_c_state',
+                                           'type': 'rng_state',
+                                           'type_module': 'scifort_random'}},
+                'status': 'status',
+                'symbol': 'scifort_qmc_engine_create_f64'},
+     'destroy': {'arguments': ['handle', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['handle'],
+                 'logical_inputs': {},
+                 'metadata': {'handle': {'category': 'handle', 'intent': 'inout', 'rank': 0}},
+                 'minimums': {},
+                 'opaque_handles': {'handle': {'release_symbol': 'scifort_qmc_engine_destroy_f64',
+                                               'type': 'qmc_engine'}},
+                 'outputs': [],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_qmc_engine_destroy_f64'},
+     'fast_forward': {'arguments': ['handle', 'n', 'status'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['handle', 'n'],
+                      'logical_inputs': {},
+                      'metadata': {'handle': {'category': 'handle', 'intent': 'in', 'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'opaque_handles': {'handle': {'release_symbol': 'scifort_qmc_engine_destroy_f64',
+                                                    'type': 'qmc_engine'}},
+                      'outputs': [],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_qmc_engine_fast_forward_f64'},
+     'random': {'arguments': ['handle', 'state', 'm', 'sample', 'status'],
+                'definitions': {'d': {'argument': 'sample', 'axis': 2},
+                                'n': {'argument': 'sample', 'axis': 1}},
+                'dimensions': ['n', 'd'],
+                'inputs': ['state', 'handle', 'm'],
+                'logical_inputs': {},
+                'metadata': {'handle': {'category': 'handle', 'intent': 'in', 'rank': 0},
+                             'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'sample': {'category': 'real', 'intent': 'out', 'rank': 2},
+                             'state': {'category': 'state', 'intent': 'inout', 'rank': 0}},
+                'minimums': {'d': 1, 'n': 0},
+                'opaque_handles': {'handle': {'release_symbol': 'scifort_qmc_engine_destroy_f64',
+                                              'type': 'qmc_engine'}},
+                'output_dimensions': {'d': 1, 'n': 1},
+                'outputs': ['sample'],
+                'shapes': {'sample': ['n', 'd']},
+                'state_codecs': {'state': {'invalid_status': 4,
+                                           'length': 6,
+                                           'load': 'rng_load_c_state',
+                                           'module': 'scifort_rng_c_bridge',
+                                           'store': 'rng_store_c_state',
+                                           'type': 'rng_state',
+                                           'type_module': 'scifort_random'}},
+                'status': 'status',
+                'symbol': 'scifort_qmc_engine_random_f64'},
+     'reset': {'arguments': ['handle', 'status'],
+               'definitions': {},
+               'dimensions': [],
+               'inputs': ['handle'],
+               'logical_inputs': {},
+               'metadata': {'handle': {'category': 'handle', 'intent': 'in', 'rank': 0}},
+               'minimums': {},
+               'opaque_handles': {'handle': {'release_symbol': 'scifort_qmc_engine_destroy_f64',
+                                             'type': 'qmc_engine'}},
+               'outputs': [],
+               'shapes': {},
+               'status': 'status',
+               'symbol': 'scifort_qmc_engine_reset_f64'}}
+
+    def create(self, state, method, d, scramble, bits, strength, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('create', {'state': state, 'method': method, 'd': d, 'scramble': scramble, 'bits': bits, 'strength': strength}, out)
+
+    def destroy(self, handle, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('destroy', {'handle': handle}, out)
+
+    def fast_forward(self, handle, n, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fast_forward', {'handle': handle, 'n': n}, out)
+
+    def random(self, state, handle, m, *, n=1, d=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('random', {'state': state, 'handle': handle, 'm': m, 'n': n, 'd': d}, out)
+
+    def reset(self, handle, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('reset', {'handle': handle}, out)
+
 class Random_correlation(ArrayGroup):
     _specs = {'rvs': {'arguments': ['state', 'eigs', 'sample', 'status', 'tol', 'diag_tol'],
              'definitions': {'n': {'argument': 'eigs', 'axis': None}},
@@ -127359,6 +127482,7 @@ class API(Library):
         self.poisson_binom = Poisson_binom(self._library)
         self.power_transform = Power_transform(self._library)
         self.qmc = Qmc(self._library)
+        self.qmc_engine = Qmc_engine(self._library)
         self.random_correlation = Random_correlation(self._library)
         self.random_table = Random_table(self._library)
         self.sampling_bridge = Sampling_bridge(self._library)

@@ -140,6 +140,7 @@
 #include "scifort_generated_powernorm.h"
 #include "scifort_generated_probability_plot.h"
 #include "scifort_generated_qmc.h"
+#include "scifort_generated_qmc_engine.h"
 #include "scifort_generated_randint.h"
 #include "scifort_generated_random_correlation.h"
 #include "scifort_generated_random_table.h"

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2070,
+    "array_adapters": 2075,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3320,
-    "python": 3242,
+    "exports": 3325,
+    "python": 3247,
     "scalar": 1172
   },
   "procedures": [
@@ -20289,6 +20289,36 @@
       "module": "scifort_qmc_bridge",
       "procedure": "qmc_van_der_corput",
       "python": "qmc.van_der_corput"
+    },
+    {
+      "array_adapter": "scifort_qmc_engine_create_f64",
+      "module": "scifort_qmc_engine_bridge",
+      "procedure": "engine_create",
+      "python": "qmc_engine.create"
+    },
+    {
+      "array_adapter": "scifort_qmc_engine_destroy_f64",
+      "module": "scifort_qmc_engine_bridge",
+      "procedure": "engine_destroy",
+      "python": "qmc_engine.destroy"
+    },
+    {
+      "array_adapter": "scifort_qmc_engine_fast_forward_f64",
+      "module": "scifort_qmc_engine_bridge",
+      "procedure": "engine_fast_forward",
+      "python": "qmc_engine.fast_forward"
+    },
+    {
+      "array_adapter": "scifort_qmc_engine_random_f64",
+      "module": "scifort_qmc_engine_bridge",
+      "procedure": "engine_random",
+      "python": "qmc_engine.random"
+    },
+    {
+      "array_adapter": "scifort_qmc_engine_reset_f64",
+      "module": "scifort_qmc_engine_bridge",
+      "procedure": "engine_reset",
+      "python": "qmc_engine.reset"
     },
     {
       "bulk": "scifort_randint_cdf_vec_f64",

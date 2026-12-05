@@ -5355,3 +5355,13 @@ optimization. Points use mathematical shape `(n,d)`; optimizers return a
 separate `optimized` array and leave inputs unchanged. Random routines use
 `api.rng(...)` explicitly. See the [QMC contract](../../docs/qmc_c_api.md) for
 method IDs, shapes, state replay, empty requests, status codes and examples.
+
+## Persistent QMC engines
+
+`api.qmc_engine_owner(method, d, state, **options)` creates an owning Sobol,
+Halton or Latin-hypercube engine. Pass an explicit `api.rng(...)` stream and use
+`close()` or a context manager. Methods include `random(n)`, Sobol
+`random_base2(m)`, `reset()` and Sobol/Halton `fast_forward(n)`.
+See [persistent QMC contracts](../../docs/qmc_engines_c_api.md) for supported
+options, memory layout, counter limits and reset/RNG semantics. The separate
+`api.qmc` group provides stateless QMC array utilities.

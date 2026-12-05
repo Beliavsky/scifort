@@ -62,7 +62,8 @@ class QMCTests(unittest.TestCase):
             cls.path = cls.folder/'qmc.dll'
             sources = ['src/stats/qmc_sobol_data.f90','src/stats/qmc_lloyd.f90',
                        'src/stats/qmc.f90','src/c_api/rng_bridge.f90',
-                       'src/c_api/qmc_bridge.f90','src/c_api/generated/qmc_generated.f90']
+                       'src/c_api/qmc_bridge.f90','src/c_api/generated/qmc_generated.f90',
+                       'src/c_api/qmc_engine_bridge.f90','src/c_api/generated/qmc_engine_generated.f90']
             run([cls.compiler,*cls.flags,'-shared','-fPIC','-I',base,'-J',cls.folder,
                  *[ROOT/s for s in sources],base/'scifort.dll','-o',cls.path],cwd=cls.folder)
             cls.links = [cls.path,base/'scifort.dll']
@@ -92,12 +93,90 @@ class QMCTests(unittest.TestCase):
         if group is None:
             raise RuntimeError('regenerate the reviewed Python QMC interface')
         cls.api = group(cls.library)
+        cls.engines = (module if focused else _generated).Qmc_engine(cls.library)
         cls.owner = types.SimpleNamespace(_library=cls.library)
         cls.environment = dict(os.environ,PATH=os.pathsep.join(map(str,cls.directories))+
                                os.pathsep+os.environ.get('PATH',''))
 
     def stream(self, seed=12345):
         return RandomState(self.owner,seed)
+
+    def engine(self, method, **kwargs):
+        from scifort import Scifort
+        owner = types.SimpleNamespace(qmc_engine=self.engines)
+        return Scifort.qmc_engine_owner(owner, method, 2, self.stream(), **kwargs)
+
+    def test_persistent_sequences_reset_skip_and_scipy(self):
+        for name in ['sobol', 'halton']:
+            with self.engine(name, scramble=False) as engine:
+                expected = getattr(qmc, name.capitalize())(2, scramble=False).random(8)
+                actual = np.vstack([engine.random(3), engine.random(5)])
+                np.testing.assert_array_equal(actual, expected)
+                np.testing.assert_array_equal(engine.reset().random(8), expected)
+                np.testing.assert_array_equal(engine.reset().fast_forward(4).random(4), expected[4:])
+                self.assertEqual(engine.random(0).shape, (0,2))
+            engine.close()
+            self.assertTrue(engine.closed)
+            with self.assertRaises(ValueError): engine.random(1)
+        with self.engine('sobol', scramble=False) as engine:
+            output = np.empty((4,2), order='F')
+            self.assertIs(engine.random(4,out=output),output)
+            with self.assertRaises(ValueError): engine.random(4,out=np.empty((4,2)))
+            with self.assertRaises(ValueError): engine.random(-1)
+        with self.engine('sobol', scramble=False, bits=3) as engine:
+            first = engine.random_base2(2)
+            self.assertEqual(first.shape, (4,2))
+            engine.random_base2(2)
+            with self.assertRaises(ValueError): engine.random(1)
+            np.testing.assert_array_equal(engine.reset().random_base2(2), first)
+
+    def test_scrambled_replay_lhs_strata_and_ownership(self):
+        import copy
+        import pickle
+        for name in ['sobol', 'halton']:
+            with self.engine(name) as first, self.engine(name) as second:
+                points = first.random(8)
+                np.testing.assert_array_equal(points, second.random(8))
+                np.testing.assert_array_equal(points, first.reset().random(8))
+                for action in [copy.copy, copy.deepcopy, pickle.dumps]:
+                    with self.assertRaises(TypeError): action(first)
+        with self.engine('latin_hypercube') as engine:
+            sample = engine.random(11)
+            for column in sample.T:
+                np.testing.assert_array_equal(np.sort((11*column).astype(int)), np.arange(11))
+            with self.assertRaises(ValueError): engine.random(0)
+            with self.assertRaises(ValueError): engine.fast_forward(1)
+            with self.assertRaises(ValueError): engine.random_base2(2)
+        with self.engine('latin_hypercube', strength=2) as engine:
+            sample = engine.random(9)
+            cells = np.floor(3*sample).astype(int)
+            self.assertEqual(len(set(map(tuple,cells))),9)
+            with self.assertRaises(ValueError): engine.random(8)
+
+    def test_engine_raw_errors_and_counter_boundaries(self):
+        bad = self.engines.create(self.stream(),0,2,False,30,1)
+        self.assertEqual(bad.status,2)
+        self.assertIsNone(bad.outputs['handle'])
+        owner = self.engines.create(self.stream(),2,2,False,30,1).outputs['handle']
+        try:
+            bad_state = StateBuffer(self.library,np.zeros(6,dtype=np.int64))
+            invalid = self.engines.random(bad_state,owner,-1,n=0,d=2)
+            self.assertEqual(invalid.status,4)
+            foreign = StateBuffer(C.CDLL(str(self.path)),self.stream().state)
+            with self.assertRaises(TypeError): self.engines.random(foreign,owner,-1,n=1,d=2)
+            self.assertEqual(self.engines.fast_forward(owner,2**31-1).status,0)
+            self.assertEqual(self.engines.fast_forward(owner,1).status,2)
+            failed = self.engines.random(self.stream(),owner,-1,n=1,d=2)
+            self.assertEqual(failed.status,2)
+            self.assertTrue(np.isnan(failed.outputs['sample']).all())
+            self.assertEqual(self.engines.random(self.stream(),owner,-1,n=0,d=3).status,1)
+            self.engines.reset(owner)
+            self.assertEqual(self.engines.random(self.stream(),owner,-1,n=1,d=2).status,0)
+            other = self.engines.create(self.stream(),2,2,False,30,1).outputs['handle']
+            other.close()
+            self.assertFalse(owner.closed)
+        finally:
+            owner.close()
 
     def test_discrepancies_and_update_independent_scipy_values(self):
         for index,method in enumerate(['CD','WD','MD','L2-star'],1):

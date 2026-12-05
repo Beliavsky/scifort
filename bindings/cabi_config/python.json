@@ -20875,6 +20875,19 @@
           "n": 1
         }
       }
+    },
+    "qmc_engine": {
+      "manifests": [
+        "bindings/cabi_config/qmc_engine.json"
+      ],
+      "prefix": "engine_",
+      "defaults": {},
+      "output_dimensions": {
+        "engine_random": {
+          "n": 1,
+          "d": 1
+        }
+      }
     }
   },
   "reduction_facades": {

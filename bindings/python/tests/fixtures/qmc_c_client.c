@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "scifort_generated_qmc.h"
+#include "scifort_generated_qmc_engine.h"
 #include <math.h>
 #include <limits.h>
 #include <stdio.h>
@@ -11,6 +12,21 @@ int main(void) {
     double output[6], sequence[8], value=0., initial=0.;
     int64_t state[6]={123,456,789,111,222,333}, bad_state[6]={0,0,0,0,0,0};
     int status=-1, accepted=-1, performed=-1;
+    void *engine=NULL;
+    scifort_qmc_engine_create_f64(1,2,0,3,1,state,&engine,&status);
+    REQUIRE(status==0 && engine!=NULL);
+    scifort_qmc_engine_random_f64(4,2,engine,state,2,sequence,&status);
+    REQUIRE(status==0 && sequence[0]==0. && sequence[1]==.5 && sequence[6]==.25);
+    scifort_qmc_engine_reset_f64(engine,&status);
+    REQUIRE(status==0);
+    scifort_qmc_engine_fast_forward_f64(engine,8,&status);
+    REQUIRE(status==0);
+    scifort_qmc_engine_random_f64(1,2,engine,state,-1,sequence,&status);
+    REQUIRE(status==2 && isnan(sequence[0]));
+    scifort_qmc_engine_destroy_f64(&engine,&status);
+    REQUIRE(status==0 && engine==NULL);
+    scifort_qmc_engine_destroy_f64(&engine,&status);
+    REQUIRE(status==0);
     scifort_qmc_scale_f64(3,2,sample,lower,upper,0,output,&status);
     REQUIRE(status==0 && fabs(output[0]+1.5)<1e-14 && fabs(output[3]-1.8)<1e-14);
     scifort_qmc_discrepancy_f64(3,2,sample,1,1,&initial,&status);

@@ -189,3 +189,7 @@ the equivalent native/C program passed the direct checked and optimized builds.
 The full numerical suite was not rerun: changes are limited to the QMC module,
 new interface adapters and isolated generator/audit tooling. Linux and macOS
 were not available for local validation.
+## Persistent engines
+
+Sobol, Halton and Latin-hypercube owners are documented separately in
+[Persistent QMC engines](qmc_engines_c_api.md).

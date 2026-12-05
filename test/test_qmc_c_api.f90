@@ -1,12 +1,15 @@
 ! SPDX-License-Identifier: MIT
 program test_qmc_c_api
     use, intrinsic :: iso_fortran_env, only : int64
+    use, intrinsic :: iso_c_binding, only: c_ptr, c_null_ptr, c_associated
     use scifort_kinds, only : dp
     use scifort_random, only : rng_state, rng_seed, rng_get_state
     use scifort_qmc, only : qmc_scale, qmc_discrepancy, qmc_update_discrepancy, &
-        qmc_geometric_discrepancy, qmc_van_der_corput, qmc_random_cd, qmc_sobol, qmc_sobol_init
+        qmc_geometric_discrepancy, qmc_van_der_corput, qmc_random_cd, qmc_sobol, qmc_sobol_init, &
+        qmc_halton, qmc_halton_init, qmc_latin_hypercube, qmc_latin_hypercube_init
     use scifort_qmc_lloyd, only : qmc_lloyd
     use scifort_c_api_generated_qmc
+    use scifort_c_api_generated_qmc_engine
     use qmc_reference, only : qmc_ref_space, qmc_ref_lloyd_input
     implicit none
     real(dp) :: scaled(6,2), expected(6,2), optimized(6,2)
@@ -16,6 +19,10 @@ program test_qmc_c_api
     integer(int64) :: serial(6), serial_ref(6)
     type(rng_state) :: state
     type(qmc_sobol) :: sobol
+    type(qmc_halton) :: halton
+    type(qmc_latin_hypercube) :: lhs
+    type(c_ptr) :: handle
+    real(dp) :: engine_points(4,2), native_points(4,2)
     real(dp) :: sobol_points(4,2)
     character(len=7), parameter :: methods(4) = [character(len=7) :: 'CD','WD','MD','L2-star']
     character(len=7), parameter :: geo(2) = [character(len=7) :: 'mindist','mst']
@@ -79,6 +86,54 @@ program test_qmc_c_api
     call check(info == 0 .and. all(sobol_points == reshape([ &
         0.0_dp,0.5_dp,0.75_dp,0.25_dp,0.0_dp,0.5_dp,0.25_dp,0.75_dp],[4,2])), &
         '64-bit Sobol leading points')
+    ! Compare engine initialization, draws and serialized state with native calls.
+    do method=1,3
+        call rng_seed(state,4321_int64)
+        call rng_get_state(state,serial)
+        call scifort_qmc_engine_create_f64(method,2,1,30,1,serial,handle,status)
+        call check(status == 0 .and. c_associated(handle),'engine create')
+        select case (method)
+        case (1)
+            call qmc_sobol_init(sobol,2,info,.true.,30,state)
+            call sobol%random(4,native_points,info,state)
+        case (2)
+            call qmc_halton_init(halton,2,info,.true.,state)
+            call halton%random(4,native_points,info,state)
+        case (3)
+            call qmc_latin_hypercube_init(lhs,2,info,.true.,1)
+            call lhs%random(state,4,native_points,info)
+        end select
+        call scifort_qmc_engine_random_f64(4,2,handle,serial,-1,engine_points,status)
+        call check(status == info .and. all(engine_points == native_points),'engine native agreement')
+        call rng_get_state(state,serial_ref)
+        call check(all(serial == serial_ref),'engine stream agreement')
+        call scifort_qmc_engine_destroy_f64(handle,status)
+        call check(status == 0 .and. .not. c_associated(handle),'engine release nulls slot')
+        call scifort_qmc_engine_destroy_f64(handle,status)
+        call check(status == 0,'engine double null release')
+        call scifort_qmc_engine_reset_f64(handle,status)
+        call check(status == 5,'null engine rejected')
+    end do
+    ! Public native counters can be placed at boundaries without billion-point loops.
+    call qmc_sobol_init(sobol,2,info,scramble=.false.,bits=64)
+    sobol%num_generated = huge(0_int64)
+    call sobol%random_base2(0,native_points(:1,:),info)
+    call check(info == 2 .and. sobol%num_generated == huge(0_int64),'Sobol base2 counter overflow')
+    call qmc_halton_init(halton,2,info,scramble=.false.)
+    halton%num_generated = huge(0)-1
+    call halton%random(1,native_points(:1,:),info)
+    call check(info == 0 .and. halton%num_generated == huge(0),'Halton last valid count')
+    call halton%random(1,native_points(:1,:),info)
+    call check(info == 2 .and. halton%num_generated == huge(0),'Halton draw overflow')
+    call halton%fast_forward(1,info)
+    call check(info == 2 .and. halton%num_generated == huge(0),'Halton skip overflow')
+    call qmc_latin_hypercube_init(lhs,2,info)
+    lhs%num_generated = huge(0)
+    call rng_get_state(state,serial_ref)
+    call lhs%random(state,1,native_points(:1,:),info)
+    call check(info == 2 .and. lhs%num_generated == huge(0),'LHS counter overflow')
+    call rng_get_state(state,serial)
+    call check(all(serial == serial_ref),'LHS overflow preserves RNG')
     print '(a)', 'qmc native/C agreement: PASS'
 contains
     subroutine check(ok,label)

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3320 |
+| exports | 3325 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2070 |
+| array_adapters | 2075 |
 | elementwise | 1172 |
-| python | 3242 |
+| python | 3247 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2758,6 +2758,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_qmc_bridge | qmc_scale |  |  | scifort_qmc_scale_f64 |  | qmc.scale |
 | scifort_qmc_bridge | qmc_update_discrepancy |  |  | scifort_qmc_update_discrepancy_f64 |  | qmc.update_discrepancy |
 | scifort_qmc_bridge | qmc_van_der_corput |  |  | scifort_qmc_van_der_corput_f64 |  | qmc.van_der_corput |
+| scifort_qmc_engine_bridge | engine_create |  |  | scifort_qmc_engine_create_f64 |  | qmc_engine.create |
+| scifort_qmc_engine_bridge | engine_destroy |  |  | scifort_qmc_engine_destroy_f64 |  | qmc_engine.destroy |
+| scifort_qmc_engine_bridge | engine_fast_forward |  |  | scifort_qmc_engine_fast_forward_f64 |  | qmc_engine.fast_forward |
+| scifort_qmc_engine_bridge | engine_random |  |  | scifort_qmc_engine_random_f64 |  | qmc_engine.random |
+| scifort_qmc_engine_bridge | engine_reset |  |  | scifort_qmc_engine_reset_f64 |  | qmc_engine.reset |
 | scifort_randint_probability_bridge | randint_cdf | scifort_randint_cdf_f64 | scifort_randint_cdf_vec_f64 |  | scifort_randint_cdf_elementwise_f64 | randint.cdf |
 | scifort_randint_probability_bridge | randint_isf | scifort_randint_isf_f64 | scifort_randint_isf_vec_f64 |  | scifort_randint_isf_elementwise_f64 | randint.isf |
 | scifort_randint_probability_bridge | randint_logcdf | scifort_randint_logcdf_f64 | scifort_randint_logcdf_vec_f64 |  | scifort_randint_logcdf_elementwise_f64 | randint.logcdf |

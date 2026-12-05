@@ -7,8 +7,8 @@ Incomplete: false
 | Classification | Count |
 | --- | ---: |
 | configured | 186 |
-| reachable_from_c | 1155 |
-| candidate | 317 |
+| reachable_from_c | 1160 |
+| candidate | 312 |
 | unresolved_export | 147 |
 | source_errors | 0 |
 | public_exports | 1805 |
@@ -248,15 +248,10 @@ Incomplete: false
 | [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | boxcox_llf_reduce_assumed_rank | subroutine | data: .., reduced: :, out_shape: : |
 | [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | yeojohnson_llf_all_assumed_rank | function | data: .. |
 | [src/stats/power_transform_engine.f90](../src/stats/power_transform_engine.f90) | scifort_power_transform_engine | yeojohnson_llf_reduce_assumed_rank | subroutine | data: .., reduced: :, out_shape: : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_halton_init | subroutine |  |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_latin_hypercube_init | subroutine |  |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_multinomial_init | subroutine | pvals: : |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_multivariate_normal_init | subroutine | mean: :, cov: :, :, cov_root: :, : |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_poisson_disk_init | subroutine | lower: :, upper: : |
-| [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_sobol_init | subroutine |  |
 | [src/stats/qmc.f90](../src/stats/qmc.f90) | scifort_qmc | qmc_to_integers | subroutine | sample: :, :, lower: :, upper: :, values: :, : |
-| [src/stats/qmc_sobol_data.f90](../src/stats/qmc_sobol_data.f90) | scifort_qmc_sobol_data | sobol_poly_value | function |  |
-| [src/stats/qmc_sobol_data.f90](../src/stats/qmc_sobol_data.f90) | scifort_qmc_sobol_data | sobol_vinit_value | function |  |
 | [src/stats/rice.f90](../src/stats/rice.f90) | scifort_rice | rice_i1_i0_ratio | function |  |
 | [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | energy_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |
 | [src/stats/sample_distance.f90](../src/stats/sample_distance.f90) | scifort_sample_distance | wasserstein_distance | function | u_values: :, v_values: :, u_weights: :, v_weights: : |

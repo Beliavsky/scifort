@@ -176,5 +176,6 @@
   "multivariate_parameters_batch.json",
   "distribution_batch.json",
   "score_batch.json",
-  "qmc.json"
+  "qmc.json",
+  "qmc_engine.json"
 ]

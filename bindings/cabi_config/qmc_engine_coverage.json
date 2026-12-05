@@ -1,0 +1,220 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "method",
+        "d",
+        "scramble",
+        "bits",
+        "strength",
+        "state",
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "logical_inputs": {
+        "scramble": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_engine_destroy_f64",
+          "type": "qmc_engine"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "engine_create",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_engine_create_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_engine_destroy_f64",
+          "type": "qmc_engine"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "engine_destroy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_engine_destroy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "n",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_engine_destroy_f64",
+          "type": "qmc_engine"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "engine_fast_forward",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_engine_fast_forward_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "state",
+        "m",
+        "sample",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "d"
+      ],
+      "dimensions": {
+        "d": 1,
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_engine_destroy_f64",
+          "type": "qmc_engine"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "engine_random",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "sample",
+            "axis": 2
+          },
+          "n": {
+            "argument": "sample",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "d": 1,
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "sample": [
+          "n",
+          "d"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_engine_random_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "handle",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "opaque_handles": {
+        "handle": {
+          "release_symbol": "scifort_qmc_engine_destroy_f64",
+          "type": "qmc_engine"
+        }
+      },
+      "optional_promoted_to_required": [],
+      "procedure": "engine_reset",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_engine_reset_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/qmc_engine_bridge.f90",
+  "source_sha256": "2580c07d090f9aa4fefacda030cfb8608c35ff68c33e2fbb2367b366864923b1"
+}
