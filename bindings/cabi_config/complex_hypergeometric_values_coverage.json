@@ -1,0 +1,321 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "v",
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_hyp0f1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_hyp0f1_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_hyp0f1_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "v",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_hyp0f1_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_hyp1f1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_hyp1f1_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_hyp1f1_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_hyp1f1_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_hyp2f1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_hyp2f1_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "c",
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_hyp2f1_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_hyp2f1_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/complex_hypergeometric_values_bridge.f90",
+  "source_sha256": "5fb1e31b9d81215a33da5214d47e177a36d1e87140edbe9dab22972fa2a93355"
+}

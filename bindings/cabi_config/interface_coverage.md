@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3509 |
+| exports | 3524 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2238 |
+| array_adapters | 2253 |
 | elementwise | 1172 |
-| python | 3416 |
+| python | 3431 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -687,6 +687,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_hankel_values_bridge | values_hankel1e_array |  |  | scifort_complex_hankel1e_array_f64 |  | complex_hankel_values.hankel1e_array |
 | scifort_complex_hankel_values_bridge | values_hankel2_array |  |  | scifort_complex_hankel2_array_f64 |  | complex_hankel_values.hankel2_array |
 | scifort_complex_hankel_values_bridge | values_hankel2e_array |  |  | scifort_complex_hankel2e_array_f64 |  | complex_hankel_values.hankel2e_array |
+| scifort_complex_hypergeometric_values_bridge | values_hyp0f1 |  |  | scifort_complex_hyp0f1_f64 |  | complex_hypergeometric_values.hyp0f1 |
+| scifort_complex_hypergeometric_values_bridge | values_hyp0f1_array |  |  | scifort_complex_hyp0f1_array_f64 |  | complex_hypergeometric_values.hyp0f1_array |
+| scifort_complex_hypergeometric_values_bridge | values_hyp1f1 |  |  | scifort_complex_hyp1f1_f64 |  | complex_hypergeometric_values.hyp1f1 |
+| scifort_complex_hypergeometric_values_bridge | values_hyp1f1_array |  |  | scifort_complex_hyp1f1_array_f64 |  | complex_hypergeometric_values.hyp1f1_array |
+| scifort_complex_hypergeometric_values_bridge | values_hyp2f1 |  |  | scifort_complex_hyp2f1_f64 |  | complex_hypergeometric_values.hyp2f1 |
+| scifort_complex_hypergeometric_values_bridge | values_hyp2f1_array |  |  | scifort_complex_hyp2f1_array_f64 |  | complex_hypergeometric_values.hyp2f1_array |
 | scifort_complex_polynomial_values_bridge | values_assoc_laguerre_array |  |  | scifort_complex_assoc_laguerre_array_f64 |  | complex_polynomial_values.assoc_laguerre_array |
 | scifort_complex_polynomial_values_bridge | values_eval_chebyc_array |  |  | scifort_complex_eval_chebyc_array_f64 |  | complex_polynomial_values.eval_chebyc_array |
 | scifort_complex_polynomial_values_bridge | values_eval_chebys_array |  |  | scifort_complex_eval_chebys_array_f64 |  | complex_polynomial_values.eval_chebys_array |
@@ -2794,6 +2800,15 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ortho_group | ortho_group_status_invalid_shape |  |  |  |  |  |
 | scifort_ortho_group | ortho_group_status_numerical_failure |  |  |  |  |  |
 | scifort_ortho_group | ortho_group_status_success |  |  |  |  |  |
+| scifort_parabolic_cylinder_values_bridge | values_pbdn_seq |  |  | scifort_pbdn_seq_f64 |  | parabolic_cylinder_values.pbdn_seq |
+| scifort_parabolic_cylinder_values_bridge | values_pbdv |  |  | scifort_pbdv_f64 |  | parabolic_cylinder_values.pbdv |
+| scifort_parabolic_cylinder_values_bridge | values_pbdv_array |  |  | scifort_pbdv_array_f64 |  | parabolic_cylinder_values.pbdv_array |
+| scifort_parabolic_cylinder_values_bridge | values_pbdv_seq |  |  | scifort_pbdv_seq_f64 |  | parabolic_cylinder_values.pbdv_seq |
+| scifort_parabolic_cylinder_values_bridge | values_pbvv |  |  | scifort_pbvv_f64 |  | parabolic_cylinder_values.pbvv |
+| scifort_parabolic_cylinder_values_bridge | values_pbvv_array |  |  | scifort_pbvv_array_f64 |  | parabolic_cylinder_values.pbvv_array |
+| scifort_parabolic_cylinder_values_bridge | values_pbvv_seq |  |  | scifort_pbvv_seq_f64 |  | parabolic_cylinder_values.pbvv_seq |
+| scifort_parabolic_cylinder_values_bridge | values_pbwa |  |  | scifort_pbwa_f64 |  | parabolic_cylinder_values.pbwa |
+| scifort_parabolic_cylinder_values_bridge | values_pbwa_array |  |  | scifort_pbwa_array_f64 |  | parabolic_cylinder_values.pbwa_array |
 | scifort_pareto_probability_bridge | pareto_cdf | scifort_pareto_cdf_f64 | scifort_pareto_cdf_vec_f64 |  | scifort_pareto_cdf_elementwise_f64 | pareto.cdf |
 | scifort_pareto_probability_bridge | pareto_isf | scifort_pareto_isf_f64 | scifort_pareto_isf_vec_f64 |  | scifort_pareto_isf_elementwise_f64 | pareto.isf |
 | scifort_pareto_probability_bridge | pareto_logcdf | scifort_pareto_logcdf_f64 | scifort_pareto_logcdf_vec_f64 |  | scifort_pareto_logcdf_elementwise_f64 | pareto.logcdf |

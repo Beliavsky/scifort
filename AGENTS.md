@@ -146,7 +146,8 @@ Never trade away correctness or provenance merely to add more functions.
   and reviewed Airy/Bessel zero result procedures, Airy-value/Bessel-derivative bridges,
   complex-Bessel/Hankel value bridges, spherical-Bessel bridges, Riccati-Bessel results,
   reviewed Legendre/Carlson/Jacobi elliptic bridges, orthogonal-polynomial evaluator
-  bridges, and associated-Legendre/spherical-harmonic bridges.
+  bridges, associated-Legendre/spherical-harmonic bridges, and parabolic-cylinder/complex
+  hypergeometric bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

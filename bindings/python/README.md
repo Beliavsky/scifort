@@ -5443,3 +5443,15 @@ a complex evaluation point is passed as a length-one array.
 See [Legendre and harmonic contracts](../../docs/associated_legendre_c_api.md)
 for derivative axes, signed-order indexing, branch conventions, normalization,
 integer safety limits and caller-owned buffers.
+
+## Parabolic-cylinder and complex hypergeometric functions
+
+`api.parabolic_cylinder_values` provides scalar and paired-array D/V/W values
+and first derivatives, plus raw checked sequence methods.
+`api.parabolic_cylinder_sequences` computes sequence buffer lengths for
+`pbdv_seq`, `pbvv_seq` and complex `pbdn_seq`, including caller-owned outputs.
+`api.complex_hypergeometric_values` adds scalar-point and paired-array
+`hyp0f1`, `hyp1f1` and `hyp2f1` with real parameters and complex arguments.
+Existing real hypergeometric interfaces remain available through `api.special`.
+See [the contracts and examples](../../docs/cylinder_hypergeometric_c_api.md)
+for sequence ordering, length rules, domains, layout and status behavior.

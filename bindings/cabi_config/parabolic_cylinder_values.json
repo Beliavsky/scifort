@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/parabolic_cylinder_values_bridge.f90",
+  "module": "scifort_parabolic_cylinder_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_parabolic_cylinder_values",
+  "header_guard": "SCIFORT_GENERATED_PARABOLIC_CYLINDER_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_pbdv": {
+      "symbol": "scifort_pbdv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbdv with native value/derivative conventions.",
+      "scalar_only": true,
+      "shape_contract": true
+    },
+    "values_pbdv_array": {
+      "symbol": "scifort_pbdv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "d": [
+          "count"
+        ],
+        "dprime": [
+          "count"
+        ],
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbdv on paired arrays.",
+      "shape_contract": true
+    },
+    "values_pbvv": {
+      "symbol": "scifort_pbvv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbvv with native value/derivative conventions.",
+      "scalar_only": true,
+      "shape_contract": true
+    },
+    "values_pbvv_array": {
+      "symbol": "scifort_pbvv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "vv": [
+          "count"
+        ],
+        "vprime": [
+          "count"
+        ],
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbvv on paired arrays.",
+      "shape_contract": true
+    },
+    "values_pbwa": {
+      "symbol": "scifort_pbwa_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbwa with native value/derivative conventions.",
+      "scalar_only": true,
+      "shape_contract": true
+    },
+    "values_pbwa_array": {
+      "symbol": "scifort_pbwa_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "w": [
+          "count"
+        ],
+        "wprime": [
+          "count"
+        ],
+        "a": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbwa on paired arrays.",
+      "shape_contract": true
+    },
+    "values_pbdv_seq": {
+      "symbol": "scifort_pbdv_seq_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "dv": [
+          "count"
+        ],
+        "dpdx": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbdv_seq with native value/derivative conventions.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "dv",
+        "dpdx"
+      ],
+      "output_error_status": 3
+    },
+    "values_pbvv_seq": {
+      "symbol": "scifort_pbvv_seq_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 2
+        }
+      ],
+      "shapes": {
+        "vv": [
+          "count"
+        ],
+        "vp": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbvv_seq with native value/derivative conventions.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "vv",
+        "vp"
+      ],
+      "output_error_status": 3
+    },
+    "values_pbdn_seq": {
+      "symbol": "scifort_pbdn_seq_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 2
+        },
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "dn": [
+          "count"
+        ],
+        "dpdz": [
+          "count"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pbdn_seq with native value/derivative conventions.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "dn",
+        "dpdz"
+      ],
+      "output_error_status": 3,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 100000
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired array length, or exact native sequence length",
+    "one": "scalar complex container length, must equal 1",
+    "v": "real order",
+    "x": "real evaluation argument",
+    "d": "D_v(x)",
+    "dprime": "derivative of D_v(x) with respect to x",
+    "status": "0 valid call; 1 invalid shape/order; native NaNs retained",
+    "vv": "V_v(x)",
+    "vprime": "derivative of V_v(x) with respect to x",
+    "a": "real W parameter; native compatibility domain abs(a) <= 5",
+    "w": "W(a,x)",
+    "wprime": "derivative of W(a,x) with respect to x",
+    "dv": "D values in increasing sequence order",
+    "dpdx": "D derivatives with respect to x",
+    "vp": "V derivatives with respect to x",
+    "n": "highest integer order, 0..100000; zero also returns order one",
+    "z": "complex evaluation argument; one = 1",
+    "dn": "D_k(z), starting at k=0",
+    "dpdz": "D derivatives with respect to z"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/parabolic_cylinder_values_generated.f90",
+    "header": "include/scifort_generated_parabolic_cylinder_values.h",
+    "coverage": "bindings/cabi_config/parabolic_cylinder_values_coverage.json",
+    "shape_documentation": "docs/parabolic_cylinder_values_shapes.md"
+  }
+}

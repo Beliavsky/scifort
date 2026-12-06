@@ -20,6 +20,7 @@ from .qmc import QMCEngine, QMCMultinomial, QMCNormal, PoissonDisk
 from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
 from .ecdf import ecdf, EmpiricalDistributionFunction, ECDFResult, ECDFConfidenceInterval
+from .parabolic_sequences import ParabolicCylinderSequences
 
 from ._runtime import ArrayResult
 
@@ -42,6 +43,7 @@ class Scifort(API):
         self.normal_inverse_gamma_batch = NormalInverseGammaBatch(self)
         self.score = Scores(self)
         self.power_transform = PowerTransforms(self._library)
+        self.parabolic_cylinder_sequences = ParabolicCylinderSequences(self.parabolic_cylinder_values)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

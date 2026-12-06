@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2238,
+    "array_adapters": 2253,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3509,
-    "python": 3416,
+    "exports": 3524,
+    "python": 3431,
     "scalar": 1172
   },
   "procedures": [
@@ -4616,6 +4616,42 @@
       "module": "scifort_complex_hankel_values_bridge",
       "procedure": "values_hankel2e_array",
       "python": "complex_hankel_values.hankel2e_array"
+    },
+    {
+      "array_adapter": "scifort_complex_hyp0f1_f64",
+      "module": "scifort_complex_hypergeometric_values_bridge",
+      "procedure": "values_hyp0f1",
+      "python": "complex_hypergeometric_values.hyp0f1"
+    },
+    {
+      "array_adapter": "scifort_complex_hyp0f1_array_f64",
+      "module": "scifort_complex_hypergeometric_values_bridge",
+      "procedure": "values_hyp0f1_array",
+      "python": "complex_hypergeometric_values.hyp0f1_array"
+    },
+    {
+      "array_adapter": "scifort_complex_hyp1f1_f64",
+      "module": "scifort_complex_hypergeometric_values_bridge",
+      "procedure": "values_hyp1f1",
+      "python": "complex_hypergeometric_values.hyp1f1"
+    },
+    {
+      "array_adapter": "scifort_complex_hyp1f1_array_f64",
+      "module": "scifort_complex_hypergeometric_values_bridge",
+      "procedure": "values_hyp1f1_array",
+      "python": "complex_hypergeometric_values.hyp1f1_array"
+    },
+    {
+      "array_adapter": "scifort_complex_hyp2f1_f64",
+      "module": "scifort_complex_hypergeometric_values_bridge",
+      "procedure": "values_hyp2f1",
+      "python": "complex_hypergeometric_values.hyp2f1"
+    },
+    {
+      "array_adapter": "scifort_complex_hyp2f1_array_f64",
+      "module": "scifort_complex_hypergeometric_values_bridge",
+      "procedure": "values_hyp2f1_array",
+      "python": "complex_hypergeometric_values.hyp2f1_array"
     },
     {
       "array_adapter": "scifort_complex_assoc_laguerre_array_f64",
@@ -20302,6 +20338,60 @@
       "module": "scifort_ortho_group",
       "procedure": "ortho_group_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_pbdn_seq_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbdn_seq",
+      "python": "parabolic_cylinder_values.pbdn_seq"
+    },
+    {
+      "array_adapter": "scifort_pbdv_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbdv",
+      "python": "parabolic_cylinder_values.pbdv"
+    },
+    {
+      "array_adapter": "scifort_pbdv_array_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbdv_array",
+      "python": "parabolic_cylinder_values.pbdv_array"
+    },
+    {
+      "array_adapter": "scifort_pbdv_seq_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbdv_seq",
+      "python": "parabolic_cylinder_values.pbdv_seq"
+    },
+    {
+      "array_adapter": "scifort_pbvv_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbvv",
+      "python": "parabolic_cylinder_values.pbvv"
+    },
+    {
+      "array_adapter": "scifort_pbvv_array_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbvv_array",
+      "python": "parabolic_cylinder_values.pbvv_array"
+    },
+    {
+      "array_adapter": "scifort_pbvv_seq_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbvv_seq",
+      "python": "parabolic_cylinder_values.pbvv_seq"
+    },
+    {
+      "array_adapter": "scifort_pbwa_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbwa",
+      "python": "parabolic_cylinder_values.pbwa"
+    },
+    {
+      "array_adapter": "scifort_pbwa_array_f64",
+      "module": "scifort_parabolic_cylinder_values_bridge",
+      "procedure": "values_pbwa_array",
+      "python": "parabolic_cylinder_values.pbwa_array"
     },
     {
       "bulk": "scifort_pareto_cdf_vec_f64",

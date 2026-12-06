@@ -270,10 +270,12 @@ contains
     end subroutine pbvv
 
     pure subroutine pbdv_seq(v, x, dv, dpdx, status)
-        real(dp), intent(in) :: v !! highest requested order following SciPy sequence semantics
+        !! On success count = max(int(v),1)+1; invalid orders return empty arrays.
+        !! Sequence order k = 0:count-1 is modulo(max(int(v),1)+v-int(v),1)+k.
+        real(dp), intent(in) :: v !! finite highest order with abs(v) <= 100000; SciPy sequence semantics
         real(dp), intent(in) :: x !! real evaluation argument
-        real(dp), allocatable, intent(out) :: dv(:) !! D values in increasing sequence order
-        real(dp), allocatable, intent(out) :: dpdx(:) !! corresponding derivatives with respect to x
+        real(dp), allocatable, intent(out) :: dv(:) !! shape (count); D values in increasing sequence order
+        real(dp), allocatable, intent(out) :: dpdx(:) !! shape (count); corresponding derivatives with respect to x
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
 
         real(dp) :: start_order
@@ -307,10 +309,12 @@ contains
     end subroutine pbdv_seq
 
     pure subroutine pbvv_seq(v, x, vv, vp, status)
-        real(dp), intent(in) :: v !! highest requested order following SciPy sequence semantics
+        !! On success count = max(int(v),1)+1; invalid orders return empty arrays.
+        !! Sequence order k = 0:count-1 is modulo(max(int(v),1)+v-int(v),1)+k.
+        real(dp), intent(in) :: v !! finite highest order with abs(v) <= 100000; SciPy sequence semantics
         real(dp), intent(in) :: x !! real evaluation argument
-        real(dp), allocatable, intent(out) :: vv(:) !! V values in increasing sequence order
-        real(dp), allocatable, intent(out) :: vp(:) !! corresponding derivatives with respect to x
+        real(dp), allocatable, intent(out) :: vv(:) !! shape (count); V values in increasing sequence order
+        real(dp), allocatable, intent(out) :: vp(:) !! shape (count); corresponding derivatives with respect to x
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
 
         real(dp) :: start_order
@@ -344,10 +348,11 @@ contains
     end subroutine pbvv_seq
 
     pure subroutine pbdn_seq(n, z, dn, dpdz, status)
-        integer, intent(in) :: n !! highest nonnegative integer order; zero still returns D_0 and D_1
+        !! On success count = max(n,1)+1; invalid n returns empty arrays.
+        integer, intent(in) :: n !! highest integer order, 0..100000; zero still returns D_0 and D_1
         complex(dp), intent(in) :: z !! complex evaluation argument
-        complex(dp), allocatable, intent(out) :: dn(:) !! D_k(z), starting at k=0
-        complex(dp), allocatable, intent(out) :: dpdz(:) !! corresponding derivatives with respect to z
+        complex(dp), allocatable, intent(out) :: dn(:) !! shape (count); D_k(z), starting at k=0
+        complex(dp), allocatable, intent(out) :: dpdz(:) !! shape (count); corresponding derivatives with respect to z
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
 
         complex(dp), allocatable :: values(:)

@@ -46202,6 +46202,123 @@ class Complex_hankel_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('hankel2e_array', {'v': v, 'z': z}, out)
 
+class Complex_hypergeometric_values(ArrayGroup):
+    _specs = {'hyp0f1': {'arguments': ['v', 'z', 'value', 'status'],
+                'definitions': {'one': {'argument': 'z', 'axis': None}},
+                'dimensions': ['one'],
+                'inputs': ['v', 'z'],
+                'logical_inputs': {},
+                'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'one': 1},
+                'outputs': ['value'],
+                'shapes': {'value': ['one'], 'z': ['one']},
+                'status': 'status',
+                'symbol': 'scifort_complex_hyp0f1_f64'},
+     'hyp0f1_array': {'arguments': ['v', 'z', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'v', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['v', 'z'],
+                      'logical_inputs': {},
+                      'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_hyp0f1_array_f64'},
+     'hyp1f1': {'arguments': ['a', 'b', 'z', 'value', 'status'],
+                'definitions': {'one': {'argument': 'z', 'axis': None}},
+                'dimensions': ['one'],
+                'inputs': ['a', 'b', 'z'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'b': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'one': 1},
+                'outputs': ['value'],
+                'shapes': {'value': ['one'], 'z': ['one']},
+                'status': 'status',
+                'symbol': 'scifort_complex_hyp1f1_f64'},
+     'hyp1f1_array': {'arguments': ['a', 'b', 'z', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'a', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['a', 'b', 'z'],
+                      'logical_inputs': {},
+                      'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'a': ['count'],
+                                 'b': ['count'],
+                                 'value': ['count'],
+                                 'z': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_hyp1f1_array_f64'},
+     'hyp2f1': {'arguments': ['a', 'b', 'c', 'z', 'value', 'status'],
+                'definitions': {'one': {'argument': 'z', 'axis': None}},
+                'dimensions': ['one'],
+                'inputs': ['a', 'b', 'c', 'z'],
+                'logical_inputs': {},
+                'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'b': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'c': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'one': 1},
+                'outputs': ['value'],
+                'shapes': {'value': ['one'], 'z': ['one']},
+                'status': 'status',
+                'symbol': 'scifort_complex_hyp2f1_f64'},
+     'hyp2f1_array': {'arguments': ['a', 'b', 'c', 'z', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'a', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['a', 'b', 'c', 'z'],
+                      'logical_inputs': {},
+                      'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'c': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'a': ['count'],
+                                 'b': ['count'],
+                                 'c': ['count'],
+                                 'value': ['count'],
+                                 'z': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_hyp2f1_array_f64'}}
+
+    def hyp0f1(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hyp0f1', {'v': v, 'z': z}, out)
+
+    def hyp0f1_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hyp0f1_array', {'v': v, 'z': z}, out)
+
+    def hyp1f1(self, a, b, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hyp1f1', {'a': a, 'b': b, 'z': z}, out)
+
+    def hyp1f1_array(self, a, b, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hyp1f1_array', {'a': a, 'b': b, 'z': z}, out)
+
+    def hyp2f1(self, a, b, c, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hyp2f1', {'a': a, 'b': b, 'c': c, 'z': z}, out)
+
+    def hyp2f1_array(self, a, b, c, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hyp2f1_array', {'a': a, 'b': b, 'c': c, 'z': z}, out)
+
 class Complex_polynomial_values(ArrayGroup):
     _specs = {'assoc_laguerre_array': {'arguments': ['x', 'n', 'k', 'value', 'status'],
                               'definitions': {'count': {'argument': 'x', 'axis': None}},
@@ -119485,6 +119602,184 @@ class Ortho_group(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rvs_array', {'state': state, 'n': n, 'n_samples': n_samples}, out)
 
+class Parabolic_cylinder_values(ArrayGroup):
+    _specs = {'pbdn_seq': {'allocatable_outputs': ['dn', 'dpdz'],
+                  'arguments': ['n', 'z', 'dn', 'dpdz', 'status'],
+                  'definitions': {'count': {'argument': 'dn', 'axis': None},
+                                  'one': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['count', 'one'],
+                  'inputs': ['n', 'z'],
+                  'integer_limits': {'n': {'maximum': 100000, 'minimum': 0}},
+                  'logical_inputs': {},
+                  'metadata': {'dn': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'dpdz': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'count': 2, 'one': 1},
+                  'output_dimensions': {'count': 2},
+                  'output_error_status': 3,
+                  'outputs': ['dn', 'dpdz'],
+                  'shapes': {'dn': ['count'], 'dpdz': ['count'], 'z': ['one']},
+                  'status': 'status',
+                  'symbol': 'scifort_pbdn_seq_f64'},
+     'pbdv': {'arguments': ['v', 'x', 'd', 'dprime', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['v', 'x'],
+              'logical_inputs': {},
+              'metadata': {'d': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'dprime': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['d', 'dprime'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_pbdv_f64'},
+     'pbdv_array': {'arguments': ['v', 'x', 'd', 'dprime', 'status'],
+                    'definitions': {'count': {'argument': 'v', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['v', 'x'],
+                    'logical_inputs': {},
+                    'metadata': {'d': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'dprime': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['d', 'dprime'],
+                    'shapes': {'d': ['count'], 'dprime': ['count'], 'v': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_pbdv_array_f64'},
+     'pbdv_seq': {'allocatable_outputs': ['dv', 'dpdx'],
+                  'arguments': ['v', 'x', 'dv', 'dpdx', 'status'],
+                  'definitions': {'count': {'argument': 'dv', 'axis': None}},
+                  'dimensions': ['count'],
+                  'inputs': ['v', 'x'],
+                  'logical_inputs': {},
+                  'metadata': {'dpdx': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'dv': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'count': 2},
+                  'output_dimensions': {'count': 2},
+                  'output_error_status': 3,
+                  'outputs': ['dv', 'dpdx'],
+                  'shapes': {'dpdx': ['count'], 'dv': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_pbdv_seq_f64'},
+     'pbvv': {'arguments': ['v', 'x', 'vv', 'vprime', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['v', 'x'],
+              'logical_inputs': {},
+              'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                           'vprime': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'vv': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['vv', 'vprime'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_pbvv_f64'},
+     'pbvv_array': {'arguments': ['v', 'x', 'vv', 'vprime', 'status'],
+                    'definitions': {'count': {'argument': 'v', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['v', 'x'],
+                    'logical_inputs': {},
+                    'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'vprime': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'vv': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['vv', 'vprime'],
+                    'shapes': {'v': ['count'],
+                               'vprime': ['count'],
+                               'vv': ['count'],
+                               'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_pbvv_array_f64'},
+     'pbvv_seq': {'allocatable_outputs': ['vv', 'vp'],
+                  'arguments': ['v', 'x', 'vv', 'vp', 'status'],
+                  'definitions': {'count': {'argument': 'vv', 'axis': None}},
+                  'dimensions': ['count'],
+                  'inputs': ['v', 'x'],
+                  'logical_inputs': {},
+                  'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'vp': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'vv': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'count': 2},
+                  'output_dimensions': {'count': 2},
+                  'output_error_status': 3,
+                  'outputs': ['vv', 'vp'],
+                  'shapes': {'vp': ['count'], 'vv': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_pbvv_seq_f64'},
+     'pbwa': {'arguments': ['a', 'x', 'w', 'wprime', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['a', 'x'],
+              'logical_inputs': {},
+              'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                           'w': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'wprime': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['w', 'wprime'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_pbwa_f64'},
+     'pbwa_array': {'arguments': ['a', 'x', 'w', 'wprime', 'status'],
+                    'definitions': {'count': {'argument': 'a', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['a', 'x'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'w': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'wprime': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['w', 'wprime'],
+                    'shapes': {'a': ['count'], 'w': ['count'], 'wprime': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_pbwa_array_f64'}}
+
+    def pbdn_seq(self, n, z, *, count=2, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('pbdn_seq', {'n': n, 'z': z, 'count': count}, out)
+
+    def pbdv(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pbdv', {'v': v, 'x': x}, out)
+
+    def pbdv_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pbdv_array', {'v': v, 'x': x}, out)
+
+    def pbdv_seq(self, v, x, *, count=2, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('pbdv_seq', {'v': v, 'x': x, 'count': count}, out)
+
+    def pbvv(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pbvv', {'v': v, 'x': x}, out)
+
+    def pbvv_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pbvv_array', {'v': v, 'x': x}, out)
+
+    def pbvv_seq(self, v, x, *, count=2, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('pbvv_seq', {'v': v, 'x': x, 'count': count}, out)
+
+    def pbwa(self, a, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pbwa', {'a': a, 'x': x}, out)
+
+    def pbwa_array(self, a, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('pbwa_array', {'a': a, 'x': x}, out)
+
 class Plots(ArrayGroup):
     _specs = {'boxcox_normplot': {'arguments': ['x',
                                        'lower',
@@ -131375,6 +131670,7 @@ class API(Library):
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
         self.complex_carlson_values = Complex_carlson_values(self._library)
         self.complex_hankel_values = Complex_hankel_values(self._library)
+        self.complex_hypergeometric_values = Complex_hypergeometric_values(self._library)
         self.complex_polynomial_values = Complex_polynomial_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
         self.density_batch = Density_batch(self._library)
@@ -131404,6 +131700,7 @@ class API(Library):
         self.multivariate_t = Multivariate_t(self._library)
         self.normal_inverse_gamma = Normal_inverse_gamma(self._library)
         self.ortho_group = Ortho_group(self._library)
+        self.parabolic_cylinder_values = Parabolic_cylinder_values(self._library)
         self.plots = Plots(self._library)
         self.poisson_binom = Poisson_binom(self._library)
         self.polynomial_values = Polynomial_values(self._library)

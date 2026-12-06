@@ -21217,6 +21217,31 @@
           "norm": false
         }
       }
+    },
+    "parabolic_cylinder_values": {
+      "manifests": [
+        "bindings/cabi_config/parabolic_cylinder_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {},
+      "output_dimensions": {
+        "values_pbdv_seq": {
+          "count": 2
+        },
+        "values_pbvv_seq": {
+          "count": 2
+        },
+        "values_pbdn_seq": {
+          "count": 2
+        }
+      }
+    },
+    "complex_hypergeometric_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_hypergeometric_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

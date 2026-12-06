@@ -198,5 +198,7 @@
   "polynomial_values.json",
   "complex_polynomial_values.json",
   "associated_legendre_values.json",
-  "complex_associated_legendre_values.json"
+  "complex_associated_legendre_values.json",
+  "parabolic_cylinder_values.json",
+  "complex_hypergeometric_values.json"
 ]

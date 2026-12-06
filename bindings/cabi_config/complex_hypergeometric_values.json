@@ -1,0 +1,174 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_hypergeometric_values_bridge.f90",
+  "module": "scifort_complex_hypergeometric_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_hypergeometric_values",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_HYPERGEOMETRIC_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_hyp0f1": {
+      "symbol": "scifort_complex_hyp0f1_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hyp0f1 with native value/derivative conventions.",
+      "shape_contract": true
+    },
+    "values_hyp0f1_array": {
+      "symbol": "scifort_complex_hyp0f1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hyp0f1 on paired arrays.",
+      "shape_contract": true
+    },
+    "values_hyp1f1": {
+      "symbol": "scifort_complex_hyp1f1_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hyp1f1 with native value/derivative conventions.",
+      "shape_contract": true
+    },
+    "values_hyp1f1_array": {
+      "symbol": "scifort_complex_hyp1f1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hyp1f1 on paired arrays.",
+      "shape_contract": true
+    },
+    "values_hyp2f1": {
+      "symbol": "scifort_complex_hyp2f1_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hyp2f1 with native value/derivative conventions.",
+      "shape_contract": true
+    },
+    "values_hyp2f1_array": {
+      "symbol": "scifort_complex_hyp2f1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hyp2f1 on paired arrays.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired array length, or exact native sequence length",
+    "one": "scalar complex container length, must equal 1",
+    "v": "real denominator parameter",
+    "z": "complex evaluation argument; one = 1",
+    "value": "complex hypergeometric value",
+    "status": "0 valid call; 1 invalid shape/order; native NaNs retained",
+    "a": "real numerator parameter",
+    "b": "real denominator parameter",
+    "c": "real denominator parameter"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_hypergeometric_values_generated.f90",
+    "header": "include/scifort_generated_complex_hypergeometric_values.h",
+    "coverage": "bindings/cabi_config/complex_hypergeometric_values_coverage.json",
+    "shape_documentation": "docs/complex_hypergeometric_values_shapes.md"
+  }
+}

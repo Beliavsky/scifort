@@ -13797,3 +13797,21 @@ independent synthetic module. No implementation was imported from another
 project. Integration tests use the installed SciPy 1.15.3 public APIs as a
 numerical cross-check without copying SciPy implementation code. Existing
 Bessel dependencies retain their notices and provenance unchanged.
+
+
+## Parabolic-cylinder and complex hypergeometric ABI transport (2026-12-06)
+
+The original MIT bridges `src/c_api/parabolic_cylinder_values_bridge.f90` and
+`src/c_api/complex_hypergeometric_values_bridge.f90` call existing native
+`scifort_parabolic_cylinder` and `scifort_hypergeometric` procedures. They add
+scalar/paired-array transport, sequence shape checks and generated explicit-
+shape C adapters. `bindings/python/scifort/parabolic_sequences.py` implements
+only the existing native sequence-length convention in SciFort's Python layer.
+No recurrence, asymptotic coefficient, stopping rule or numerical algorithm is
+added or changed. The native parabolic-cylinder edits only document shapes.
+Existing DLMF-based numerical provenance and all dependency notices remain
+applicable; no new third-party implementation or dependency is imported.
+
+Integration references use installed SciPy 1.15.3 public APIs and polynomial
+identities evaluated with NumPy 2.2.6. Neither implementation source is copied.
+The reusable generator implementation remains unchanged and project-independent.

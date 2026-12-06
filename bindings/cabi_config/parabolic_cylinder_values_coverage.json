@@ -1,0 +1,414 @@
+{
+  "generated_symbol_count": 9,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "dn",
+        "dpdz"
+      ],
+      "arguments": [
+        "n",
+        "z",
+        "dn",
+        "dpdz",
+        "status"
+      ],
+      "complex_arrays": {
+        "dn": "interleaved_f64",
+        "dpdz": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count",
+        "one"
+      ],
+      "dimensions": {
+        "count": 2,
+        "one": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 100000,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_pbdn_seq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "dn",
+            "axis": null
+          },
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 2,
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dn": [
+          "count"
+        ],
+        "dpdz": [
+          "count"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbdn_seq_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "x",
+        "d",
+        "dprime",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_pbdv",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbdv_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "x",
+        "d",
+        "dprime",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_pbdv_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "v",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "d": [
+          "count"
+        ],
+        "dprime": [
+          "count"
+        ],
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbdv_array_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "dv",
+        "dpdx"
+      ],
+      "arguments": [
+        "v",
+        "x",
+        "dv",
+        "dpdx",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 2
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_pbdv_seq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "dv",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 2
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dpdx": [
+          "count"
+        ],
+        "dv": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbdv_seq_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "x",
+        "vv",
+        "vprime",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_pbvv",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbvv_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "v",
+        "x",
+        "vv",
+        "vprime",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_pbvv_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "v",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "vprime": [
+          "count"
+        ],
+        "vv": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbvv_array_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "vv",
+        "vp"
+      ],
+      "arguments": [
+        "v",
+        "x",
+        "vv",
+        "vp",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 2
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_pbvv_seq",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "vv",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 2
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "vp": [
+          "count"
+        ],
+        "vv": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbvv_seq_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "x",
+        "w",
+        "wprime",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_pbwa",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbwa_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "x",
+        "w",
+        "wprime",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_pbwa_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "w": [
+          "count"
+        ],
+        "wprime": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_pbwa_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 9,
+  "source": "src/c_api/parabolic_cylinder_values_bridge.f90",
+  "source_sha256": "6846f4be1dabcf93d28b853c95357398ac3043d4e4ddf20ad728b300d120c464"
+}

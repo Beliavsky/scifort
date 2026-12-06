@@ -1,3 +1,14 @@
+## 2026-12-06 - Parabolic-cylinder and complex hypergeometric interfaces
+
+- Add 15 C/Python interfaces for D/V/W values and derivatives, three native
+  sequence routines, and complex hyp0f1/hyp1f1/hyp2f1 scalar and paired arrays.
+- Add a SciFort Python sequence helper that computes native output lengths;
+  keep real-order truncation and minimum-length rules outside the generator.
+- Document sequence allocation shapes, fractional starting orders, limits,
+  caller buffers and error behavior without changing numerical bodies.
+- Check all native/C paths, C/C++ clients, SciPy values and derivatives, sequence
+  identities, invalid and empty calls, and five existing native regressions.
+
 ## 2026-12-06 - Legendre and spherical-harmonic C and Python interfaces
 
 - Add 23 real/complex value, derivative and table interfaces, including P/Q
