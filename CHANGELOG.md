@@ -1,3 +1,21 @@
+## 2026-12-05 - Spherical and Riccati-Bessel interfaces
+
+- Add safe opt-in constant offsets for scalar-derived output dimensions in the
+  reusable generator, including n+1 results and zero-based native allocations.
+- Generate 14 real scalar/bulk, complex bulk and Riccati-Bessel interfaces with
+  derivative flags, integer arrays, order guards and caller-owned result buffers.
+- Document shapes, lower bounds, endpoints, native real/complex differences and
+  failure contracts; preserve numerical algorithm bodies and existing provenance.
+
+## 2026-12-05 - Complex Bessel and Hankel value interfaces
+
+- Add 21 generated paired-array C/Python interfaces for complex J/Y/I/K values,
+  scaled values and the J alias, plus real/complex Hankel values and derivatives.
+- Document shape, scaling, branch, endpoint and caller-buffer contracts without
+  changing numerical algorithms or the reusable generator implementation.
+- Check all new native/C paths, C/C++ clients, SciPy values, scaling identities,
+  large scaled arguments and existing native regressions in debug and optimized builds.
+
 ## 2026-12-05 - Scaled Airy, Airy integral and Bessel derivative interfaces
 
 - Add 17 generated scalar/bulk C and Python interfaces using existing generator

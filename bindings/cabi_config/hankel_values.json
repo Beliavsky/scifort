@@ -1,0 +1,184 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/hankel_values_bridge.f90",
+  "module": "scifort_hankel_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_hankel_values",
+  "header_guard": "SCIFORT_GENERATED_HANKEL_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_hankel1_array": {
+      "symbol": "scifort_hankel1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hankel1 real-argument values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_hankel1e_array": {
+      "symbol": "scifort_hankel1e_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hankel1e real-argument values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_hankel2_array": {
+      "symbol": "scifort_hankel2_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hankel2 real-argument values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_hankel2e_array": {
+      "symbol": "scifort_hankel2e_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate hankel2e real-argument values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_h1vp_array": {
+      "symbol": "scifort_h1vp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate h1vp real-argument values in paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    },
+    "values_h2vp_array": {
+      "symbol": "scifort_h2vp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate h2vp real-argument values in paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 2147483646
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "number of paired evaluation points, nonnegative",
+    "v": "real cylindrical-function orders",
+    "x": "real evaluation arguments",
+    "z": "complex evaluation arguments; native branch conventions apply",
+    "n": "derivative order; negative gives NaN; huge(C int) rejected",
+    "value": "complex function or derivative values; native special values retained",
+    "status": "0 valid call; 1 shape/counter error; numerical NaNs retained"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/hankel_values_generated.f90",
+    "header": "include/scifort_generated_hankel_values.h",
+    "coverage": "bindings/cabi_config/hankel_values_coverage.json",
+    "shape_documentation": "docs/hankel_values_shapes.md"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/spherical_bessel_values_bridge.f90",
+  "module": "scifort_spherical_bessel_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spherical_bessel_values",
+  "header_guard": "SCIFORT_GENERATED_SPHERICAL_BESSEL_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_spherical_jn": {
+      "symbol": "scifort_spherical_jn_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_jn real scalar value.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_spherical_jn_array": {
+      "symbol": "scifort_spherical_jn_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_jn real paired arrays.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_spherical_yn": {
+      "symbol": "scifort_spherical_yn_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_yn real scalar value.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_spherical_yn_array": {
+      "symbol": "scifort_spherical_yn_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_yn real paired arrays.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_spherical_in": {
+      "symbol": "scifort_spherical_in_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_in real scalar value.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_spherical_in_array": {
+      "symbol": "scifort_spherical_in_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_in real paired arrays.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_spherical_kn": {
+      "symbol": "scifort_spherical_kn_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_kn real scalar value.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_spherical_kn_array": {
+      "symbol": "scifort_spherical_kn_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate spherical_kn real paired arrays.",
+      "shape_contract": true,
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "number of paired evaluation points, nonnegative",
+    "n": "spherical orders; negative gives NaN; upper bound 1073741823",
+    "x": "real evaluation arguments",
+    "z": "complex evaluation arguments; native branches apply",
+    "derivative": "0 function value; 1 first argument derivative",
+    "value": "function or first derivative; native special values retained",
+    "status": "0 valid call; 1 shape, flag or order range error"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spherical_bessel_values_generated.f90",
+    "header": "include/scifort_generated_spherical_bessel_values.h",
+    "coverage": "bindings/cabi_config/spherical_bessel_values_coverage.json",
+    "shape_documentation": "docs/spherical_bessel_values_shapes.md"
+  }
+}

@@ -295,7 +295,10 @@ class ArrayGroup:
         dimensions = {}
         for dim in spec['dimensions']:
             if dim in spec.get('dimension_inputs', {}):
-                length = int(originals[spec['dimension_inputs'][dim]])
+                rule = spec['dimension_inputs'][dim]
+                arg = rule if isinstance(rule, str) else rule['argument']
+                offset = 0 if isinstance(rule, str) else rule['offset']
+                length = int(originals[arg]) + offset
                 if not spec['minimums'][dim] <= length <= np.iinfo(np.intc).max:
                     raise ValueError(f'{dim} is outside the supported C integer extent range')
                 dimensions[dim] = length

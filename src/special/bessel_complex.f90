@@ -42,6 +42,7 @@ module scifort_bessel_complex
 contains
 
     pure elemental function jn_complex(v, z) result(value)
+        !! Evaluate J_v(z); this native real-order alias is identical to jv_complex.
         real(dp), intent(in) :: v !! real cylindrical-Bessel order
         complex(dp), intent(in) :: z !! finite complex argument
         complex(dp) :: value
@@ -50,6 +51,7 @@ contains
     end function jn_complex
 
     pure elemental function jv_complex(v, z) result(value)
+        !! Evaluate cylindrical Bessel J_v(z) for real order and complex argument.
         real(dp), intent(in) :: v !! real cylindrical-Bessel order
         complex(dp), intent(in) :: z !! finite complex argument
         complex(dp) :: value
@@ -66,6 +68,7 @@ contains
     end function jv_complex
 
     pure elemental function yv_complex(v, z) result(value)
+        !! Evaluate principal-branch cylindrical Bessel Y_v(z) for real order.
         real(dp), intent(in) :: v !! real cylindrical-Bessel order
         complex(dp), intent(in) :: z !! finite complex argument on the principal branch
         complex(dp) :: value
@@ -80,6 +83,7 @@ contains
     end function yv_complex
 
     pure elemental function jve_complex(v, z) result(value)
+        !! Evaluate exp(-abs(aimag(z)))*J_v(z) without unscaling the result.
         real(dp), intent(in) :: v !! real order of exp(-abs(aimag(z)))*J_v(z)
         complex(dp), intent(in) :: z !! finite complex argument
         complex(dp) :: value
@@ -120,6 +124,7 @@ contains
     end function jve_complex
 
     pure elemental function yve_complex(v, z) result(value)
+        !! Evaluate exp(-abs(aimag(z)))*Y_v(z) on the native principal branch.
         real(dp), intent(in) :: v !! real order of exp(-abs(aimag(z)))*Y_v(z)
         complex(dp), intent(in) :: z !! finite nonzero complex argument
         complex(dp) :: value
@@ -152,6 +157,7 @@ contains
     end function yve_complex
 
     pure elemental function iv_complex(v, z) result(value)
+        !! Evaluate modified Bessel I_v(z) for real order and complex argument.
         real(dp), intent(in) :: v !! real modified-Bessel-I order
         complex(dp), intent(in) :: z !! finite complex argument
         complex(dp) :: value
@@ -168,6 +174,7 @@ contains
     end function iv_complex
 
     pure elemental function ive_complex(v, z) result(value)
+        !! Evaluate exp(-abs(real(z)))*I_v(z) without unscaling the result.
         real(dp), intent(in) :: v !! real order of exp(-abs(real(z)))*I_v(z)
         complex(dp), intent(in) :: z !! finite complex argument
         complex(dp) :: value
@@ -186,6 +193,7 @@ contains
     end function ive_complex
 
     pure elemental function kv_complex(v, z) result(value)
+        !! Evaluate principal-branch modified Bessel K_v(z) for real order.
         real(dp), intent(in) :: v !! real modified-Bessel-K order
         complex(dp), intent(in) :: z !! finite nonzero complex argument on the principal branch
         complex(dp) :: value
@@ -198,6 +206,7 @@ contains
     end function kv_complex
 
     pure elemental function kve_complex(v, z) result(value)
+        !! Evaluate exp(z)*K_v(z) on the native principal branch.
         real(dp), intent(in) :: v !! real order of exp(z)*K_v(z)
         complex(dp), intent(in) :: z !! finite nonzero complex argument on the principal branch
         complex(dp) :: value

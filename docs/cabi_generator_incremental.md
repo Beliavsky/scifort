@@ -139,3 +139,19 @@ policies without changing the generator implementation. The reviewed pipeline
 now contains 1016 artifacts. Paired arrays, empty inputs, derivative defaults,
 complex packing and caller buffers are documented and checked in focused debug
 and optimized integration runs. Native algorithm bodies remain unchanged.
+
+
+The [complex-Bessel and Hankel value batch](cylindrical_values_c_api.md) adds
+21 bulk interfaces through three project-owned bridges, without generator
+implementation changes. The reviewed pipeline now contains 1028 artifacts.
+Reviewed shape contracts cover paired real-order/argument arrays and complex
+results; tests cover both sides of the branch cut, native endpoint conventions,
+scaled large arguments, integer guards and caller-owned outputs.
+
+
+The [spherical/Riccati-Bessel batch](spherical_values_c_api.md) adds 14 interfaces
+and extends scalar-derived dimensions with opt-in nonnegative constant offsets.
+C validates dimensions by subtraction after minimum checks; Python validates
+computed lengths before allocation. The reviewed pipeline contains 1040 artifacts.
+Native zero-based Riccati allocations remain inside Fortran and are copied in
+order to caller buffers. Original exact-size string policies remain supported.

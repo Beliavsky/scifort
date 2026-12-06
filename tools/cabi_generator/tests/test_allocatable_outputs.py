@@ -141,3 +141,67 @@ else:raise AssertionError('wrong output size')
             run(['python',script,self.root/'python',library],folder)
         if shutil.which('g++'):
             run(['g++','-std=c++11','-Wall','-Wextra','-Werror','-I',self.root,'-fsyntax-only',client],self.root)
+
+    @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc'),'compilers required')
+    def test_offset_extent_guards_and_zero_based_allocations(self):
+        policy=self.config['subroutines']['make']
+        policy['dimensions'][0]['minimum']=1
+        policy['dimension_inputs']={'count':{'argument':'nt','offset':1}}
+        source=SOURCE.replace('@require count >= 0','@require count >= 1')
+        source=source.replace('allocate(a(nt))','allocate(a(0:nt))')
+        source=source.replace('allocate(ids(nt+1))','allocate(ids(0:nt+1))')
+        source=source.replace('allocate(ids(nt))','allocate(ids(0:nt))')
+        source=source.replace('allocate(z(nt))','allocate(z(0:nt))').replace('do i=1,nt','do i=0,nt')
+        self.source.write_text(source,encoding='ascii')
+        baseline=copy.deepcopy(policy)
+        for rule in [None,[],{'argument':[],'offset':1},{'argument':'nt','offset':True},
+                     {'argument':'nt','offset':-1},{'argument':'nt','offset':2**31},
+                     {'argument':'nt','offset':2},{'argument':'nt','offset':1,'extra':0}]:
+            policy['dimension_inputs']={'count':rule}
+            with self.assertRaises(ValueError):generate.generate(self.config,self.root)
+        policy.update(baseline)
+        outputs=self.python_outputs();outputs.update(generate.generate(self.config,self.root))
+        self.assertIn('count - 1_c_int /= nt',outputs[self.root/'adapter.f90'])
+        for path,text in outputs.items():
+            path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8')
+        client=self.root/'offset.c'
+        client.write_text('''#include "adapter.h"
+#include <limits.h>
+int main(void) {
+ double a[3]={99,99,99},z[6]={99,99,99,99,99,99}; int64_t ids[3]={99,99,99}; int status;
+ example_make(0,-1,0,a,ids,z,&status);
+ if(status!=1 || a[0]!=99) return 1;
+ example_make(1,INT_MIN,0,a,ids,z,&status);
+ if(status!=1 || a[0]!=99) return 2;
+ example_make(INT_MAX,INT_MAX,0,a,ids,z,&status);
+ if(status!=1 || a[0]!=99) return 3;
+ example_make(3,2,3,a,ids,z,&status);
+ if(status!=3 || a[0]!=99 || ids[0]!=99 || z[0]!=99) return 4;
+ example_make(3,2,0,a,ids,z,&status);
+ return status || a[2]!=2 || ids[2]!=INT64_C(1099511627778) || z[4]!=2 || z[5]!=-2;
+}
+''',encoding='ascii')
+        script=self.root/'offset.py'
+        script.write_text('''import ctypes as C
+import sys
+import numpy as np
+sys.path.insert(0,sys.argv[1])
+from example._generated import Optional
+api=Optional(C.CDLL(sys.argv[2]))
+assert api.make(0,0).outputs['a'].shape==(1,)
+r=api.make(2,0)
+assert r.status==0
+np.testing.assert_array_equal(r.outputs['a'],[0,1,2])
+for n in (-1,2**31-1):
+ try:api.make(n,0)
+ except ValueError:pass
+ else:raise AssertionError(n)
+''',encoding='ascii')
+        for number,flags in enumerate([['-O0','-g','-fcheck=all','-ftrapv'],['-O3']]):
+            folder=self.root/('offset'+str(number));folder.mkdir()
+            library=folder/('example.dll' if __import__('os').name=='nt' else 'example.so')
+            run(['gfortran',*flags,'-std=f2018','-shared','-fPIC',self.source,self.root/'adapter.f90','-o',library],folder)
+            exe=folder/'client.exe'
+            run(['gcc','-std=c11','-Wall','-Wextra','-Werror','-I',self.root,client,library,'-o',exe],folder)
+            run([exe],folder)
+            run(['python',script,self.root/'python',library],folder)

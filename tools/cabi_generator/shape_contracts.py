@@ -143,8 +143,11 @@ def markdown(config, entries):
             lines += ['Native allocatable results remain inside Fortran. Caller buffers are published',
                       'only after native success and validation of every allocated result shape.',
                       f"Missing/wrong-sized results return status {entry['policy']['output_error_status']}.", '']
-        for dim, arg in entry.get('dimension_inputs', {}).items():
-            lines += [f'Required exact extent: `{dim} == {arg}`; checked before native execution.', '']
+        for dim, rule in entry.get('dimension_inputs', {}).items():
+            arg = rule if isinstance(rule, str) else rule['argument']
+            offset = 0 if isinstance(rule, str) else rule['offset']
+            expression = f'{arg}+{offset}' if offset else arg
+            lines += [f'Required exact extent: `{dim} == {expression}`; checked before native execution.', '']
         for arg, codec in entry.get('state_codecs', {}).items():
             lines += [f"`{arg}` is native `type({codec['type']})`; C uses caller-owned `int64_t[{codec['length']}]`.",
                       f"Invalid serialized state returns status {codec['invalid_status']} without native execution.", '']

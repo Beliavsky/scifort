@@ -184,5 +184,11 @@
   "complex_bessel_zeros.json",
   "airy_values.json",
   "bessel_derivatives.json",
-  "complex_bessel_derivatives.json"
+  "complex_bessel_derivatives.json",
+  "complex_bessel_values.json",
+  "hankel_values.json",
+  "complex_hankel_values.json",
+  "spherical_bessel_values.json",
+  "complex_spherical_bessel_values.json",
+  "riccati_bessel.json"
 ]

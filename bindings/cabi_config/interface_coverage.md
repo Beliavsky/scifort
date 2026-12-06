@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3372 |
+| exports | 3413 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2107 |
+| array_adapters | 2142 |
 | elementwise | 1172 |
-| python | 3285 |
+| python | 3320 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -634,6 +634,25 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_bessel_derivatives_bridge | values_jvp_array |  |  | scifort_complex_jvp_array_f64 |  | complex_bessel_derivatives.jvp_array |
 | scifort_complex_bessel_derivatives_bridge | values_kvp_array |  |  | scifort_complex_kvp_array_f64 |  | complex_bessel_derivatives.kvp_array |
 | scifort_complex_bessel_derivatives_bridge | values_yvp_array |  |  | scifort_complex_yvp_array_f64 |  | complex_bessel_derivatives.yvp_array |
+| scifort_complex_bessel_values_bridge | values_iv_array |  |  | scifort_complex_iv_array_f64 |  | complex_bessel_values.iv_array |
+| scifort_complex_bessel_values_bridge | values_ive_array |  |  | scifort_complex_ive_array_f64 |  | complex_bessel_values.ive_array |
+| scifort_complex_bessel_values_bridge | values_jn_array |  |  | scifort_complex_jn_array_f64 |  | complex_bessel_values.jn_array |
+| scifort_complex_bessel_values_bridge | values_jv_array |  |  | scifort_complex_jv_array_f64 |  | complex_bessel_values.jv_array |
+| scifort_complex_bessel_values_bridge | values_jve_array |  |  | scifort_complex_jve_array_f64 |  | complex_bessel_values.jve_array |
+| scifort_complex_bessel_values_bridge | values_kv_array |  |  | scifort_complex_kv_array_f64 |  | complex_bessel_values.kv_array |
+| scifort_complex_bessel_values_bridge | values_kve_array |  |  | scifort_complex_kve_array_f64 |  | complex_bessel_values.kve_array |
+| scifort_complex_bessel_values_bridge | values_yv_array |  |  | scifort_complex_yv_array_f64 |  | complex_bessel_values.yv_array |
+| scifort_complex_bessel_values_bridge | values_yve_array |  |  | scifort_complex_yve_array_f64 |  | complex_bessel_values.yve_array |
+| scifort_complex_hankel_values_bridge | values_h1vp_array |  |  | scifort_complex_h1vp_array_f64 |  | complex_hankel_values.h1vp_array |
+| scifort_complex_hankel_values_bridge | values_h2vp_array |  |  | scifort_complex_h2vp_array_f64 |  | complex_hankel_values.h2vp_array |
+| scifort_complex_hankel_values_bridge | values_hankel1_array |  |  | scifort_complex_hankel1_array_f64 |  | complex_hankel_values.hankel1_array |
+| scifort_complex_hankel_values_bridge | values_hankel1e_array |  |  | scifort_complex_hankel1e_array_f64 |  | complex_hankel_values.hankel1e_array |
+| scifort_complex_hankel_values_bridge | values_hankel2_array |  |  | scifort_complex_hankel2_array_f64 |  | complex_hankel_values.hankel2_array |
+| scifort_complex_hankel_values_bridge | values_hankel2e_array |  |  | scifort_complex_hankel2e_array_f64 |  | complex_hankel_values.hankel2e_array |
+| scifort_complex_spherical_bessel_values_bridge | values_spherical_in_array |  |  | scifort_complex_spherical_in_array_f64 |  | complex_spherical_bessel_values.spherical_in_array |
+| scifort_complex_spherical_bessel_values_bridge | values_spherical_jn_array |  |  | scifort_complex_spherical_jn_array_f64 |  | complex_spherical_bessel_values.spherical_jn_array |
+| scifort_complex_spherical_bessel_values_bridge | values_spherical_kn_array |  |  | scifort_complex_spherical_kn_array_f64 |  | complex_spherical_bessel_values.spherical_kn_array |
+| scifort_complex_spherical_bessel_values_bridge | values_spherical_yn_array |  |  | scifort_complex_spherical_yn_array_f64 |  | complex_spherical_bessel_values.spherical_yn_array |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_loglikelihood |  |  | scifort_alpha_loglikelihood_f64 |  | likelihood_bridge.alpha_loglikelihood |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_nnlf |  |  | scifort_alpha_nnlf_f64 |  | likelihood_bridge.alpha_nnlf |
 | scifort_continuous_likelihood_bridge | likelihood_anglit_loglikelihood |  |  | scifort_anglit_loglikelihood_f64 |  | likelihood_bridge.anglit_loglikelihood |
@@ -2246,6 +2265,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_halfnorm_probability_bridge | halfnorm_pdf | scifort_halfnorm_pdf_f64 | scifort_halfnorm_pdf_vec_f64 |  | scifort_halfnorm_pdf_elementwise_f64 | halfnorm.pdf |
 | scifort_halfnorm_probability_bridge | halfnorm_ppf | scifort_halfnorm_ppf_f64 | scifort_halfnorm_ppf_vec_f64 |  | scifort_halfnorm_ppf_elementwise_f64 | halfnorm.ppf |
 | scifort_halfnorm_probability_bridge | halfnorm_sf | scifort_halfnorm_sf_f64 | scifort_halfnorm_sf_vec_f64 |  | scifort_halfnorm_sf_elementwise_f64 | halfnorm.sf |
+| scifort_hankel_values_bridge | values_h1vp_array |  |  | scifort_h1vp_array_f64 |  | hankel_values.h1vp_array |
+| scifort_hankel_values_bridge | values_h2vp_array |  |  | scifort_h2vp_array_f64 |  | hankel_values.h2vp_array |
+| scifort_hankel_values_bridge | values_hankel1_array |  |  | scifort_hankel1_array_f64 |  | hankel_values.hankel1_array |
+| scifort_hankel_values_bridge | values_hankel1e_array |  |  | scifort_hankel1e_array_f64 |  | hankel_values.hankel1e_array |
+| scifort_hankel_values_bridge | values_hankel2_array |  |  | scifort_hankel2_array_f64 |  | hankel_values.hankel2_array |
+| scifort_hankel_values_bridge | values_hankel2e_array |  |  | scifort_hankel2e_array_f64 |  | hankel_values.hankel2e_array |
 | scifort_hypergeom_probability_bridge | hypergeom_cdf | scifort_hypergeom_cdf_f64 | scifort_hypergeom_cdf_vec_f64 |  | scifort_hypergeom_cdf_elementwise_f64 | hypergeom.cdf |
 | scifort_hypergeom_probability_bridge | hypergeom_isf | scifort_hypergeom_isf_f64 | scifort_hypergeom_isf_vec_f64 |  | scifort_hypergeom_isf_elementwise_f64 | hypergeom.isf |
 | scifort_hypergeom_probability_bridge | hypergeom_logcdf | scifort_hypergeom_logcdf_f64 | scifort_hypergeom_logcdf_vec_f64 |  | scifort_hypergeom_logcdf_elementwise_f64 | hypergeom.logcdf |
@@ -3184,6 +3209,22 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_special_ortho_group | special_ortho_group_status_invalid_shape |  |  |  |  |  |
 | scifort_special_ortho_group | special_ortho_group_status_numerical_failure |  |  |  |  |  |
 | scifort_special_ortho_group | special_ortho_group_status_success |  |  |  |  |  |
+| scifort_spherical_bessel | riccati_jn |  |  | scifort_riccati_jn_f64 |  | riccati_bessel.riccati_jn |
+| scifort_spherical_bessel | riccati_yn |  |  | scifort_riccati_yn_f64 |  | riccati_bessel.riccati_yn |
+| scifort_spherical_bessel | spherical_bessel_status_invalid_argument |  |  |  |  |  |
+| scifort_spherical_bessel | spherical_bessel_status_success |  |  |  |  |  |
+| scifort_spherical_bessel | spherical_in |  |  |  |  |  |
+| scifort_spherical_bessel | spherical_jn |  |  |  |  |  |
+| scifort_spherical_bessel | spherical_kn |  |  |  |  |  |
+| scifort_spherical_bessel | spherical_yn |  |  |  |  |  |
+| scifort_spherical_bessel_values_bridge | values_spherical_in |  |  | scifort_spherical_in_f64 |  | spherical_bessel_values.spherical_in |
+| scifort_spherical_bessel_values_bridge | values_spherical_in_array |  |  | scifort_spherical_in_array_f64 |  | spherical_bessel_values.spherical_in_array |
+| scifort_spherical_bessel_values_bridge | values_spherical_jn |  |  | scifort_spherical_jn_f64 |  | spherical_bessel_values.spherical_jn |
+| scifort_spherical_bessel_values_bridge | values_spherical_jn_array |  |  | scifort_spherical_jn_array_f64 |  | spherical_bessel_values.spherical_jn_array |
+| scifort_spherical_bessel_values_bridge | values_spherical_kn |  |  | scifort_spherical_kn_f64 |  | spherical_bessel_values.spherical_kn |
+| scifort_spherical_bessel_values_bridge | values_spherical_kn_array |  |  | scifort_spherical_kn_array_f64 |  | spherical_bessel_values.spherical_kn_array |
+| scifort_spherical_bessel_values_bridge | values_spherical_yn |  |  | scifort_spherical_yn_f64 |  | spherical_bessel_values.spherical_yn |
+| scifort_spherical_bessel_values_bridge | values_spherical_yn_array |  |  | scifort_spherical_yn_array_f64 |  | spherical_bessel_values.spherical_yn_array |
 | scifort_student_t | t_cdf | scifort_t_cdf_f64 | scifort_t_cdf_vec_f64 |  | scifort_t_cdf_elementwise_f64 | t.cdf |
 | scifort_student_t | t_isf | scifort_t_isf_f64 | scifort_t_isf_vec_f64 |  | scifort_t_isf_elementwise_f64 | t.isf |
 | scifort_student_t | t_logcdf | scifort_t_logcdf_f64 | scifort_t_logcdf_vec_f64 |  | scifort_t_logcdf_elementwise_f64 | t.logcdf |

@@ -293,12 +293,23 @@ def prepare(config, api, identifier, source_lines):
         dimension_inputs = policy.get('dimension_inputs', {})
         if not isinstance(dimension_inputs, dict) or ('dimension_inputs' in policy and not dimension_inputs):
             raise ValueError(f'{name}: dimension_inputs must be a nonempty object')
-        for dim, arg in dimension_inputs.items():
-            info = metadata.get(arg, {}) if isinstance(arg, str) else {}
+        for dim, rule in dimension_inputs.items():
+            if isinstance(rule, str):
+                arg, offset = rule, 0
+            elif isinstance(rule, dict) and set(rule) == {'argument', 'offset'}:
+                arg, offset = rule['argument'], rule['offset']
+                if (not isinstance(arg, str) or type(offset) is not int
+                        or not 0 <= offset <= 2147483647):
+                    raise ValueError(f'{name}: dimension input offsets require an argument and nonnegative C int')
+            else:
+                raise ValueError(f'{name}: dimension inputs require an argument or argument/offset object')
+            info = metadata.get(arg, {})
             if (dim not in dimensions or arg not in native_args or arg == status
                     or info.get('category') != 'integer' or info.get('rank') != 0
                     or info.get('intent') != 'in' or info.get('optional')):
                 raise ValueError(f'{name}: dimension_inputs must map dimensions to required integer scalar inputs')
+            if dimensions[dim] < offset:
+                raise ValueError(f'{name}: dimension minimum must be at least its nonnegative input offset')
         if set(integer_kinds) - {a for a, info in metadata.items()
                                  if info.get('integer_bits')}:
             raise ValueError(f'{name}: integer_kinds must name configured numeric integer arguments')
@@ -569,8 +580,11 @@ def emit(entry, index, config):
     for dim, minimum in dimensions.items():
         lines += [f"        if ({dim} < {minimum}_c_int) then",
                   f"            {status}={policy['invalid_status']}_c_int", "            return", "        end if"]
-    for dim, arg in entry.get('dimension_inputs', {}).items():
-        lines += [f'        if ({dim} /= {arg}) then',
+    for dim, rule in entry.get('dimension_inputs', {}).items():
+        arg = rule if isinstance(rule, str) else rule['argument']
+        offset = 0 if isinstance(rule, str) else rule['offset']
+        extent = f'{dim} - {offset}_c_int' if offset else dim
+        lines += [f'        if ({extent} /= {arg}) then',
                   f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
     for dim, rule in entry.get('length_choices', {}).items():
         terms = [f"{dim} /= {rule['dimension']}" + (f" - {-offset}_c_int" if offset else '')
@@ -674,8 +688,11 @@ def emit(entry, index, config):
     if allocated_outputs:
         header[-3:-3] = [' * Native allocations remain inside Fortran; caller buffers are copied only after success.',
                         f" * Missing/wrong-size native results return status {policy['output_error_status']} and preserve allocated-result buffers."]
-    for dim, arg in entry.get('dimension_inputs', {}).items():
-        header[-3:-3] = [f' * Required exact output/input extent: {dim} == {arg}; mismatch preserves outputs.']
+    for dim, rule in entry.get('dimension_inputs', {}).items():
+        arg = rule if isinstance(rule, str) else rule['argument']
+        offset = 0 if isinstance(rule, str) else rule['offset']
+        expression = f'{arg}+{offset}' if offset else arg
+        header[-3:-3] = [f' * Required exact output/input extent: {dim} == {expression}; mismatch preserves outputs.']
     if complex_args:
         record_complex = {a: 'interleaved_f64' for a in complex_args}
         header[-3:-3] = [' * Complex arrays use pairs of doubles: real first, imaginary second.',

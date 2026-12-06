@@ -5395,3 +5395,21 @@ plus complex scaled Airy arrays. `api.bessel_derivatives` and
 real scalar calls are also available. Derivative order `n` defaults to 1 and
 `out=` accepts caller-owned buffers. See [value/derivative contracts](../../docs/special_values_c_api.md)
 for shapes, scaling, signed integral limits, branch conventions and status codes.
+
+## Complex Bessel and Hankel values
+
+`api.complex_bessel_values` provides paired arrays for complex J/Y/I/K and
+scaled variants, including the native `jn` alias. `api.hankel_values` and
+`api.complex_hankel_values` add Hankel values, scaled values and derivatives
+for real and complex arguments. All return complex128 results, support empty
+inputs and accept `out=` buffers. See [cylindrical value contracts](../../docs/cylindrical_values_c_api.md)
+for paired shapes, derivative defaults, scaling, branch and endpoint conventions.
+
+## Spherical and Riccati-Bessel results
+
+`api.spherical_bessel_values` provides real scalar and paired-array j/y/i/k
+functions; `api.complex_spherical_bessel_values` provides complex paired arrays.
+The Boolean `derivative` option defaults to false. `api.riccati_bessel` returns
+values and derivatives for orders zero through highest order `n`, deriving exact
+n+1 buffer lengths. See [spherical contracts](../../docs/spherical_values_c_api.md)
+for integer input arrays, native endpoints, output order and buffer/error behavior.

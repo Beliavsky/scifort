@@ -64,6 +64,7 @@ module scifort_hankel
 contains
 
     pure elemental function hankel1_real(v, x) result(value)
+        !! Evaluate H1_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of the Hankel function
         real(dp), intent(in) :: x !! finite real argument; zero is singular
         complex(dp) :: value
@@ -83,6 +84,7 @@ contains
     end function hankel1_real
 
     pure elemental function hankel2_real(v, x) result(value)
+        !! Evaluate H2_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of the Hankel function
         real(dp), intent(in) :: x !! finite real argument; zero is singular
         complex(dp) :: value
@@ -112,6 +114,7 @@ contains
     end function hankel2_real
 
     pure elemental function hankel1e_real(v, x) result(value)
+        !! Evaluate exp(-i*x)*H1_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(-i*x)*H1_v(x)
         real(dp), intent(in) :: x !! finite nonzero real argument
         complex(dp) :: value
@@ -124,6 +127,7 @@ contains
     end function hankel1e_real
 
     pure elemental function hankel2e_real(v, x) result(value)
+        !! Evaluate exp(+i*x)*H2_v(x) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(+i*x)*H2_v(x)
         real(dp), intent(in) :: x !! finite nonzero real argument
         complex(dp) :: value
@@ -136,6 +140,8 @@ contains
     end function hankel2e_real
 
     pure elemental function h1vp_real(v, x, n) result(value)
+        !! Evaluate the nth argument derivative of Hankel H1 for real order.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns complex NaN.
         real(dp), intent(in) :: v !! real Hankel-function order before differentiation
         real(dp), intent(in) :: x !! finite real argument; zero is singular
         integer, intent(in), optional :: n !! derivative order with respect to x, >= 0 (default 1)
@@ -167,6 +173,8 @@ contains
     end function h1vp_real
 
     pure elemental function h2vp_real(v, x, n) result(value)
+        !! Evaluate the nth argument derivative of Hankel H2 for real order.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns complex NaN.
         real(dp), intent(in) :: v !! real Hankel-function order before differentiation
         real(dp), intent(in) :: x !! finite real argument; zero is singular
         integer, intent(in), optional :: n !! derivative order with respect to x, >= 0 (default 1)
@@ -203,6 +211,7 @@ contains
     end function h2vp_real
 
     pure elemental function hankel1_complex(v, z) result(value)
+        !! Evaluate H1_v(z) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of the Hankel function
         complex(dp), intent(in) :: z !! finite complex argument; zero is singular
         complex(dp) :: value
@@ -219,6 +228,7 @@ contains
     end function hankel1_complex
 
     pure elemental function hankel2_complex(v, z) result(value)
+        !! Evaluate H2_v(z) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of the Hankel function
         complex(dp), intent(in) :: z !! finite complex argument; zero is singular
         complex(dp) :: value
@@ -239,6 +249,7 @@ contains
     end function hankel2_complex
 
     pure elemental function hankel1e_complex(v, z) result(value)
+        !! Evaluate exp(-i*z)*H1_v(z) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(-i*z)*H1_v(z)
         complex(dp), intent(in) :: z !! finite nonzero complex argument
         complex(dp) :: value
@@ -253,6 +264,7 @@ contains
     end function hankel1e_complex
 
     pure elemental function hankel2e_complex(v, z) result(value)
+        !! Evaluate exp(+i*z)*H2_v(z) for real order on the native branch.
         real(dp), intent(in) :: v !! real order of exp(+i*z)*H2_v(z)
         complex(dp), intent(in) :: z !! finite nonzero complex argument
         complex(dp) :: value
@@ -267,6 +279,8 @@ contains
     end function hankel2e_complex
 
     pure elemental function h1vp_complex(v, z, n) result(value)
+        !! Evaluate the nth argument derivative of Hankel H1 for real order.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns complex NaN.
         real(dp), intent(in) :: v !! real Hankel-function order before differentiation
         complex(dp), intent(in) :: z !! finite complex argument; zero is singular
         integer, intent(in), optional :: n !! derivative order with respect to z, >= 0 (default 1)
@@ -291,6 +305,8 @@ contains
     end function h1vp_complex
 
     pure elemental function h2vp_complex(v, z, n) result(value)
+        !! Evaluate the nth argument derivative of Hankel H2 for real order.
+        !! Order n defaults to 1; n=0 returns the function and n<0 returns complex NaN.
         real(dp), intent(in) :: v !! real Hankel-function order before differentiation
         complex(dp), intent(in) :: z !! finite complex argument; zero is singular
         integer, intent(in), optional :: n !! derivative order with respect to z, >= 0 (default 1)

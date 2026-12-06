@@ -186,6 +186,23 @@ output-dimension default. Counts, dimensions, status policies and native result
 semantics remain explicit project configuration, rather than inferred from
 procedure names or executable allocation statements.
 
+A scalar-derived dimension may also use a reviewed nonnegative constant offset:
+
+```json
+"dimension_inputs": {"count": {"argument": "n", "offset": 1}}
+```
+
+This requires `count == n+1`, as for results containing orders zero through n.
+The offset must be a nonnegative C int, and the declared dimension minimum must
+be at least the offset. C checks `count - offset == n` after the dimension
+minimum guard, avoiding addition overflow in the native integer kind. Python
+adds using its integer arithmetic, then validates the C extent range before
+allocating. Negative offsets, arbitrary expressions, optional/noninteger inputs
+and malformed rule objects are rejected. The existing string form remains
+unchanged and means offset zero. Both policy forms are recorded in generated
+metadata, headers and shape reports. Independent compiled tests include zero-based
+native allocations and rejected INT_MIN/INT_MAX inputs.
+
 This first contract covers results whose sizes are known before computation.
 It intentionally requires exact buffer sizes; spare-capacity buffers, ragged
 results and sizes discovered only during computation need separate reviewed

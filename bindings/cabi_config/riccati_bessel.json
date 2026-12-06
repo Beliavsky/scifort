@@ -1,0 +1,112 @@
+{
+  "schema_version": 2,
+  "source": "src/special/spherical_bessel.f90",
+  "module": "scifort_spherical_bessel",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_riccati_bessel",
+  "header_guard": "SCIFORT_GENERATED_RICCATI_BESSEL_H",
+  "functions": {},
+  "subroutines": {
+    "riccati_jn": {
+      "symbol": "scifort_riccati_jn_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ],
+        "derivatives": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return riccati_jn and first derivatives for orders 0 through n.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "values",
+        "derivatives"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "riccati_yn": {
+      "symbol": "scifort_riccati_yn_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ],
+        "derivatives": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return riccati_yn and first derivatives for orders 0 through n.",
+      "shape_contract": true,
+      "optional_status": true,
+      "allocatable_outputs": [
+        "values",
+        "derivatives"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 1073741823
+        }
+      }
+    }
+  },
+  "excluded": {
+    "spherical_jn": "Not selected by the Riccati result manifest.",
+    "spherical_yn": "Not selected by the Riccati result manifest.",
+    "spherical_in": "Not selected by the Riccati result manifest.",
+    "spherical_kn": "Not selected by the Riccati result manifest.",
+    "spherical_bessel_status_success": "Not selected by the Riccati result manifest.",
+    "spherical_bessel_status_invalid_argument": "Not selected by the Riccati result manifest."
+  },
+  "argument_docs": {
+    "count": "exact result length n+1, including order zero",
+    "n": "highest requested order, 0..1073741823",
+    "x": "finite real evaluation argument",
+    "values": "Riccati-Bessel values in order 0 through n",
+    "derivatives": "first derivatives in order 0 through n",
+    "status": "0 success; 1 invalid request; 3 result allocation or shape error"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/riccati_bessel_generated.f90",
+    "header": "include/scifort_generated_riccati_bessel.h",
+    "coverage": "bindings/cabi_config/riccati_bessel_coverage.json",
+    "shape_documentation": "docs/riccati_bessel_shapes.md"
+  }
+}

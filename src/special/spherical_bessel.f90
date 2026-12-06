@@ -27,10 +27,14 @@ module scifort_spherical_bessel
 contains
 
     pure subroutine riccati_jn(n, x, values, derivatives, status)
+        !! Return Riccati-Bessel values and first derivatives for orders 0 through n.
+        !! @dimension count = size(values)
+        !! @require count >= 1
+        !! On success count=n+1; both arrays have lower bound 0. Invalid input gives empty arrays.
         integer, intent(in) :: n !! highest nonnegative Riccati-Bessel order
         real(dp), intent(in) :: x !! finite real evaluation argument
-        real(dp), allocatable, intent(out) :: values(:) !! x*j_k(x), indexed from 0 through n
-        real(dp), allocatable, intent(out) :: derivatives(:) !! d[x*j_k(x)]/dx, indexed 0 through n
+        real(dp), allocatable, intent(out) :: values(:) !! shape (count); x*j_k(x), indexed from 0 through n
+        real(dp), allocatable, intent(out) :: derivatives(:) !! shape (count); d[x*j_k(x)]/dx, indexed 0 through n
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
 
         integer :: k
@@ -56,10 +60,14 @@ contains
     end subroutine riccati_jn
 
     pure subroutine riccati_yn(n, x, values, derivatives, status)
+        !! Return Riccati-Bessel values and first derivatives for orders 0 through n.
+        !! @dimension count = size(values)
+        !! @require count >= 1
+        !! On success count=n+1; both arrays have lower bound 0. Invalid input gives empty arrays.
         integer, intent(in) :: n !! highest nonnegative Riccati-Bessel order
         real(dp), intent(in) :: x !! finite real evaluation argument
-        real(dp), allocatable, intent(out) :: values(:) !! x*y_k(x), indexed from 0 through n
-        real(dp), allocatable, intent(out) :: derivatives(:) !! d[x*y_k(x)]/dx, indexed 0 through n
+        real(dp), allocatable, intent(out) :: values(:) !! shape (count); x*y_k(x), indexed from 0 through n
+        real(dp), allocatable, intent(out) :: derivatives(:) !! shape (count); d[x*y_k(x)]/dx, indexed 0 through n
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
 
         integer :: k
@@ -88,6 +96,7 @@ contains
     end subroutine riccati_yn
 
     pure elemental function spherical_jn(n, x, derivative) result(y)
+        !! Evaluate the spherical Bessel function, or its first argument derivative.
         integer, intent(in) :: n !! nonnegative spherical-Bessel order
         real(dp), intent(in) :: x !! real argument
         logical, intent(in), optional :: derivative !! return d/dx when true; default false
@@ -145,6 +154,7 @@ contains
     end function spherical_jn
 
     pure elemental function spherical_yn(n, x, derivative) result(y)
+        !! Evaluate the spherical Bessel function, or its first argument derivative.
         integer, intent(in) :: n !! nonnegative spherical-Bessel order
         real(dp), intent(in) :: x !! real argument
         logical, intent(in), optional :: derivative !! return d/dx when true; default false
@@ -184,6 +194,7 @@ contains
     end function spherical_yn
 
     pure elemental function spherical_in(n, x, derivative) result(y)
+        !! Evaluate the spherical Bessel function, or its first argument derivative.
         integer, intent(in) :: n !! nonnegative modified spherical-Bessel order
         real(dp), intent(in) :: x !! real argument
         logical, intent(in), optional :: derivative !! return d/dx when true; default false
@@ -237,6 +248,7 @@ contains
     end function spherical_in
 
     pure elemental function spherical_kn(n, x, derivative) result(y)
+        !! Evaluate the spherical Bessel function, or its first argument derivative.
         integer, intent(in) :: n !! nonnegative modified spherical-Bessel order
         real(dp), intent(in) :: x !! real argument; zero is singular
         logical, intent(in), optional :: derivative !! return d/dx when true; default false

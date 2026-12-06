@@ -26,6 +26,7 @@ module scifort_spherical_bessel_complex
 contains
 
     pure elemental function spherical_jn_complex(n, z, derivative) result(value)
+        !! Evaluate the complex spherical Bessel function or first argument derivative.
         integer, intent(in) :: n !! nonnegative spherical-Bessel order
         complex(dp), intent(in) :: z !! finite complex argument
         logical, intent(in), optional :: derivative !! return d/dz when true; default false
@@ -53,6 +54,7 @@ contains
     end function spherical_jn_complex
 
     pure elemental function spherical_yn_complex(n, z, derivative) result(value)
+        !! Evaluate the complex spherical Bessel function or first argument derivative.
         integer, intent(in) :: n !! nonnegative spherical-Bessel order
         complex(dp), intent(in) :: z !! finite nonzero complex argument
         logical, intent(in), optional :: derivative !! return d/dz when true; default false
@@ -78,6 +80,7 @@ contains
     end function spherical_yn_complex
 
     pure elemental function spherical_in_complex(n, z, derivative) result(value)
+        !! Evaluate the complex spherical Bessel function or first argument derivative.
         integer, intent(in) :: n !! nonnegative modified spherical-Bessel order
         complex(dp), intent(in) :: z !! finite complex argument
         logical, intent(in), optional :: derivative !! return d/dz when true; default false
@@ -105,6 +108,7 @@ contains
     end function spherical_in_complex
 
     pure elemental function spherical_kn_complex(n, z, derivative) result(value)
+        !! Evaluate the complex spherical Bessel function or first argument derivative.
         integer, intent(in) :: n !! nonnegative modified spherical-Bessel order
         complex(dp), intent(in) :: z !! finite nonzero complex argument on the principal branch
         logical, intent(in), optional :: derivative !! return d/dz when true; default false

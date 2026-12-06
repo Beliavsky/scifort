@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2107,
+    "array_adapters": 2142,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3372,
-    "python": 3285,
+    "exports": 3413,
+    "python": 3320,
     "scalar": 1172
   },
   "procedures": [
@@ -4298,6 +4298,120 @@
       "module": "scifort_complex_bessel_derivatives_bridge",
       "procedure": "values_yvp_array",
       "python": "complex_bessel_derivatives.yvp_array"
+    },
+    {
+      "array_adapter": "scifort_complex_iv_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_iv_array",
+      "python": "complex_bessel_values.iv_array"
+    },
+    {
+      "array_adapter": "scifort_complex_ive_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_ive_array",
+      "python": "complex_bessel_values.ive_array"
+    },
+    {
+      "array_adapter": "scifort_complex_jn_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_jn_array",
+      "python": "complex_bessel_values.jn_array"
+    },
+    {
+      "array_adapter": "scifort_complex_jv_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_jv_array",
+      "python": "complex_bessel_values.jv_array"
+    },
+    {
+      "array_adapter": "scifort_complex_jve_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_jve_array",
+      "python": "complex_bessel_values.jve_array"
+    },
+    {
+      "array_adapter": "scifort_complex_kv_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_kv_array",
+      "python": "complex_bessel_values.kv_array"
+    },
+    {
+      "array_adapter": "scifort_complex_kve_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_kve_array",
+      "python": "complex_bessel_values.kve_array"
+    },
+    {
+      "array_adapter": "scifort_complex_yv_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_yv_array",
+      "python": "complex_bessel_values.yv_array"
+    },
+    {
+      "array_adapter": "scifort_complex_yve_array_f64",
+      "module": "scifort_complex_bessel_values_bridge",
+      "procedure": "values_yve_array",
+      "python": "complex_bessel_values.yve_array"
+    },
+    {
+      "array_adapter": "scifort_complex_h1vp_array_f64",
+      "module": "scifort_complex_hankel_values_bridge",
+      "procedure": "values_h1vp_array",
+      "python": "complex_hankel_values.h1vp_array"
+    },
+    {
+      "array_adapter": "scifort_complex_h2vp_array_f64",
+      "module": "scifort_complex_hankel_values_bridge",
+      "procedure": "values_h2vp_array",
+      "python": "complex_hankel_values.h2vp_array"
+    },
+    {
+      "array_adapter": "scifort_complex_hankel1_array_f64",
+      "module": "scifort_complex_hankel_values_bridge",
+      "procedure": "values_hankel1_array",
+      "python": "complex_hankel_values.hankel1_array"
+    },
+    {
+      "array_adapter": "scifort_complex_hankel1e_array_f64",
+      "module": "scifort_complex_hankel_values_bridge",
+      "procedure": "values_hankel1e_array",
+      "python": "complex_hankel_values.hankel1e_array"
+    },
+    {
+      "array_adapter": "scifort_complex_hankel2_array_f64",
+      "module": "scifort_complex_hankel_values_bridge",
+      "procedure": "values_hankel2_array",
+      "python": "complex_hankel_values.hankel2_array"
+    },
+    {
+      "array_adapter": "scifort_complex_hankel2e_array_f64",
+      "module": "scifort_complex_hankel_values_bridge",
+      "procedure": "values_hankel2e_array",
+      "python": "complex_hankel_values.hankel2e_array"
+    },
+    {
+      "array_adapter": "scifort_complex_spherical_in_array_f64",
+      "module": "scifort_complex_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_in_array",
+      "python": "complex_spherical_bessel_values.spherical_in_array"
+    },
+    {
+      "array_adapter": "scifort_complex_spherical_jn_array_f64",
+      "module": "scifort_complex_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_jn_array",
+      "python": "complex_spherical_bessel_values.spherical_jn_array"
+    },
+    {
+      "array_adapter": "scifort_complex_spherical_kn_array_f64",
+      "module": "scifort_complex_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_kn_array",
+      "python": "complex_spherical_bessel_values.spherical_kn_array"
+    },
+    {
+      "array_adapter": "scifort_complex_spherical_yn_array_f64",
+      "module": "scifort_complex_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_yn_array",
+      "python": "complex_spherical_bessel_values.spherical_yn_array"
     },
     {
       "array_adapter": "scifort_alpha_loglikelihood_f64",
@@ -15688,6 +15802,42 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_h1vp_array_f64",
+      "module": "scifort_hankel_values_bridge",
+      "procedure": "values_h1vp_array",
+      "python": "hankel_values.h1vp_array"
+    },
+    {
+      "array_adapter": "scifort_h2vp_array_f64",
+      "module": "scifort_hankel_values_bridge",
+      "procedure": "values_h2vp_array",
+      "python": "hankel_values.h2vp_array"
+    },
+    {
+      "array_adapter": "scifort_hankel1_array_f64",
+      "module": "scifort_hankel_values_bridge",
+      "procedure": "values_hankel1_array",
+      "python": "hankel_values.hankel1_array"
+    },
+    {
+      "array_adapter": "scifort_hankel1e_array_f64",
+      "module": "scifort_hankel_values_bridge",
+      "procedure": "values_hankel1e_array",
+      "python": "hankel_values.hankel1e_array"
+    },
+    {
+      "array_adapter": "scifort_hankel2_array_f64",
+      "module": "scifort_hankel_values_bridge",
+      "procedure": "values_hankel2_array",
+      "python": "hankel_values.hankel2_array"
+    },
+    {
+      "array_adapter": "scifort_hankel2e_array_f64",
+      "module": "scifort_hankel_values_bridge",
+      "procedure": "values_hankel2e_array",
+      "python": "hankel_values.hankel2e_array"
+    },
+    {
       "bulk": "scifort_hypergeom_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_hypergeom_cdf_elementwise_f64",
@@ -23197,6 +23347,108 @@
       "module": "scifort_special_ortho_group",
       "procedure": "special_ortho_group_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_riccati_jn_f64",
+      "module": "scifort_spherical_bessel",
+      "procedure": "riccati_jn",
+      "python": "riccati_bessel.riccati_jn"
+    },
+    {
+      "array_adapter": "scifort_riccati_yn_f64",
+      "module": "scifort_spherical_bessel",
+      "procedure": "riccati_yn",
+      "python": "riccati_bessel.riccati_yn"
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by the Riccati result manifest.",
+      "module": "scifort_spherical_bessel",
+      "procedure": "spherical_bessel_status_invalid_argument",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by the Riccati result manifest.",
+      "module": "scifort_spherical_bessel",
+      "procedure": "spherical_bessel_status_success",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by the Riccati result manifest.",
+      "module": "scifort_spherical_bessel",
+      "procedure": "spherical_in",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by the Riccati result manifest.",
+      "module": "scifort_spherical_bessel",
+      "procedure": "spherical_jn",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by the Riccati result manifest.",
+      "module": "scifort_spherical_bessel",
+      "procedure": "spherical_kn",
+      "scalar_generated": false
+    },
+    {
+      "bulk_generated": false,
+      "c_manifest_exclusion": "Not selected by the Riccati result manifest.",
+      "module": "scifort_spherical_bessel",
+      "procedure": "spherical_yn",
+      "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_spherical_in_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_in",
+      "python": "spherical_bessel_values.spherical_in"
+    },
+    {
+      "array_adapter": "scifort_spherical_in_array_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_in_array",
+      "python": "spherical_bessel_values.spherical_in_array"
+    },
+    {
+      "array_adapter": "scifort_spherical_jn_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_jn",
+      "python": "spherical_bessel_values.spherical_jn"
+    },
+    {
+      "array_adapter": "scifort_spherical_jn_array_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_jn_array",
+      "python": "spherical_bessel_values.spherical_jn_array"
+    },
+    {
+      "array_adapter": "scifort_spherical_kn_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_kn",
+      "python": "spherical_bessel_values.spherical_kn"
+    },
+    {
+      "array_adapter": "scifort_spherical_kn_array_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_kn_array",
+      "python": "spherical_bessel_values.spherical_kn_array"
+    },
+    {
+      "array_adapter": "scifort_spherical_yn_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_yn",
+      "python": "spherical_bessel_values.spherical_yn"
+    },
+    {
+      "array_adapter": "scifort_spherical_yn_array_f64",
+      "module": "scifort_spherical_bessel_values_bridge",
+      "procedure": "values_spherical_yn_array",
+      "python": "spherical_bessel_values.spherical_yn_array"
     },
     {
       "bulk": "scifort_t_cdf_vec_f64",

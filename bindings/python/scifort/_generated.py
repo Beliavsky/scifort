@@ -44806,6 +44806,161 @@ class Complex_bessel_derivatives(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('yvp_array', {'v': v, 'z': z, 'n': n}, out)
 
+class Complex_bessel_values(ArrayGroup):
+    _specs = {'iv_array': {'arguments': ['v', 'z', 'value', 'status'],
+                  'definitions': {'count': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['count'],
+                  'inputs': ['v', 'z'],
+                  'logical_inputs': {},
+                  'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'count': 0},
+                  'outputs': ['value'],
+                  'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_iv_array_f64'},
+     'ive_array': {'arguments': ['v', 'z', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z'],
+                   'logical_inputs': {},
+                   'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_ive_array_f64'},
+     'jn_array': {'arguments': ['v', 'z', 'value', 'status'],
+                  'definitions': {'count': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['count'],
+                  'inputs': ['v', 'z'],
+                  'logical_inputs': {},
+                  'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'count': 0},
+                  'outputs': ['value'],
+                  'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_jn_array_f64'},
+     'jv_array': {'arguments': ['v', 'z', 'value', 'status'],
+                  'definitions': {'count': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['count'],
+                  'inputs': ['v', 'z'],
+                  'logical_inputs': {},
+                  'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'count': 0},
+                  'outputs': ['value'],
+                  'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_jv_array_f64'},
+     'jve_array': {'arguments': ['v', 'z', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z'],
+                   'logical_inputs': {},
+                   'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_jve_array_f64'},
+     'kv_array': {'arguments': ['v', 'z', 'value', 'status'],
+                  'definitions': {'count': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['count'],
+                  'inputs': ['v', 'z'],
+                  'logical_inputs': {},
+                  'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'count': 0},
+                  'outputs': ['value'],
+                  'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_kv_array_f64'},
+     'kve_array': {'arguments': ['v', 'z', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z'],
+                   'logical_inputs': {},
+                   'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_kve_array_f64'},
+     'yv_array': {'arguments': ['v', 'z', 'value', 'status'],
+                  'definitions': {'count': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['count'],
+                  'inputs': ['v', 'z'],
+                  'logical_inputs': {},
+                  'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                               'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'count': 0},
+                  'outputs': ['value'],
+                  'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_yv_array_f64'},
+     'yve_array': {'arguments': ['v', 'z', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['v', 'z'],
+                   'logical_inputs': {},
+                   'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_yve_array_f64'}}
+
+    def iv_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('iv_array', {'v': v, 'z': z}, out)
+
+    def ive_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ive_array', {'v': v, 'z': z}, out)
+
+    def jn_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('jn_array', {'v': v, 'z': z}, out)
+
+    def jv_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('jv_array', {'v': v, 'z': z}, out)
+
+    def jve_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('jve_array', {'v': v, 'z': z}, out)
+
+    def kv_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kv_array', {'v': v, 'z': z}, out)
+
+    def kve_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kve_array', {'v': v, 'z': z}, out)
+
+    def yv_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yv_array', {'v': v, 'z': z}, out)
+
+    def yve_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('yve_array', {'v': v, 'z': z}, out)
+
 class Complex_bessel_zeros(ArrayGroup):
     _specs = {'y0_zeros': {'allocatable_outputs': ['zeros', 'derivatives'],
                   'arguments': ['nt', 'zeros', 'derivatives', 'status'],
@@ -44870,6 +45025,216 @@ class Complex_bessel_zeros(ArrayGroup):
     def y1p_zeros(self, nt, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('y1p_zeros', {'nt': nt}, out)
+
+class Complex_hankel_values(ArrayGroup):
+    _specs = {'h1vp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['v', 'z', 'n'],
+                    'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                    'logical_inputs': {},
+                    'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_h1vp_array_f64'},
+     'h2vp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['v', 'z', 'n'],
+                    'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                    'logical_inputs': {},
+                    'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_h2vp_array_f64'},
+     'hankel1_array': {'arguments': ['v', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'z', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['v', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_hankel1_array_f64'},
+     'hankel1e_array': {'arguments': ['v', 'z', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'z', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['v', 'z'],
+                        'logical_inputs': {},
+                        'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_complex_hankel1e_array_f64'},
+     'hankel2_array': {'arguments': ['v', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'z', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['v', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_hankel2_array_f64'},
+     'hankel2e_array': {'arguments': ['v', 'z', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'z', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['v', 'z'],
+                        'logical_inputs': {},
+                        'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'v': ['count'], 'value': ['count'], 'z': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_complex_hankel2e_array_f64'}}
+
+    def h1vp_array(self, v, z, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('h1vp_array', {'v': v, 'z': z, 'n': n}, out)
+
+    def h2vp_array(self, v, z, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('h2vp_array', {'v': v, 'z': z, 'n': n}, out)
+
+    def hankel1_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel1_array', {'v': v, 'z': z}, out)
+
+    def hankel1e_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel1e_array', {'v': v, 'z': z}, out)
+
+    def hankel2_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel2_array', {'v': v, 'z': z}, out)
+
+    def hankel2e_array(self, v, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel2e_array', {'v': v, 'z': z}, out)
+
+class Complex_spherical_bessel_values(ArrayGroup):
+    _specs = {'spherical_in_array': {'arguments': ['n', 'z', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'z', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'z', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'complex',
+                                                   'intent': 'out',
+                                                   'rank': 1},
+                                         'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'z': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_complex_spherical_in_array_f64'},
+     'spherical_jn_array': {'arguments': ['n', 'z', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'z', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'z', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'complex',
+                                                   'intent': 'out',
+                                                   'rank': 1},
+                                         'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'z': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_complex_spherical_jn_array_f64'},
+     'spherical_kn_array': {'arguments': ['n', 'z', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'z', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'z', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'complex',
+                                                   'intent': 'out',
+                                                   'rank': 1},
+                                         'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'z': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_complex_spherical_kn_array_f64'},
+     'spherical_yn_array': {'arguments': ['n', 'z', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'z', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'z', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'complex',
+                                                   'intent': 'out',
+                                                   'rank': 1},
+                                         'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'z': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_complex_spherical_yn_array_f64'}}
+
+    def spherical_in_array(self, n, z, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_in_array', {'n': n, 'z': z, 'derivative': derivative}, out)
+
+    def spherical_jn_array(self, n, z, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_jn_array', {'n': n, 'z': z, 'derivative': derivative}, out)
+
+    def spherical_kn_array(self, n, z, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_kn_array', {'n': n, 'z': z, 'derivative': derivative}, out)
+
+    def spherical_yn_array(self, n, z, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_yn_array', {'n': n, 'z': z, 'derivative': derivative}, out)
 
 class Density_batch(ArrayGroup):
     _specs = {'dirichlet_logpdf': {'arguments': ['x', 'alpha', 'value', 'status'],
@@ -87033,6 +87398,114 @@ class Fit_bridge(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('zipfian_int', {'data': data, 'lower': lower, 'upper': upper, 'guess': guess, 'has_guess': has_guess, 'max_iter': max_iter, 'tolerance': tolerance}, out)
 
+class Hankel_values(ArrayGroup):
+    _specs = {'h1vp_array': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['v', 'x', 'n'],
+                    'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                    'logical_inputs': {},
+                    'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_h1vp_array_f64'},
+     'h2vp_array': {'arguments': ['v', 'x', 'n', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['v', 'x', 'n'],
+                    'integer_limits': {'n': {'maximum': 2147483646, 'minimum': -2147483648}},
+                    'logical_inputs': {},
+                    'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                 'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_h2vp_array_f64'},
+     'hankel1_array': {'arguments': ['v', 'x', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['v', 'x'],
+                       'logical_inputs': {},
+                       'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_hankel1_array_f64'},
+     'hankel1e_array': {'arguments': ['v', 'x', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'x', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['v', 'x'],
+                        'logical_inputs': {},
+                        'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_hankel1e_array_f64'},
+     'hankel2_array': {'arguments': ['v', 'x', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['v', 'x'],
+                       'logical_inputs': {},
+                       'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_hankel2_array_f64'},
+     'hankel2e_array': {'arguments': ['v', 'x', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'x', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['v', 'x'],
+                        'logical_inputs': {},
+                        'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_hankel2e_array_f64'}}
+
+    def h1vp_array(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('h1vp_array', {'v': v, 'x': x, 'n': n}, out)
+
+    def h2vp_array(self, v, x, n=1, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('h2vp_array', {'v': v, 'x': x, 'n': n}, out)
+
+    def hankel1_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel1_array', {'v': v, 'x': x}, out)
+
+    def hankel1e_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel1e_array', {'v': v, 'x': x}, out)
+
+    def hankel2_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel2_array', {'v': v, 'x': x}, out)
+
+    def hankel2e_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('hankel2e_array', {'v': v, 'x': x}, out)
+
 class Integrals(ArrayGroup):
     _specs = {'shichi': {'arguments': ['x', 'shi', 'chi', 'status'],
                 'definitions': {},
@@ -118851,6 +119324,52 @@ class Random_table(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rvs_array', {'state': state, 'row': row, 'col': col, 'n_samples': n_samples}, out)
 
+class Riccati_bessel(ArrayGroup):
+    _specs = {'riccati_jn': {'allocatable_outputs': ['values', 'derivatives'],
+                    'arguments': ['n', 'x', 'values', 'derivatives', 'status'],
+                    'definitions': {'count': {'argument': 'values', 'axis': None}},
+                    'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                    'dimensions': ['count'],
+                    'inputs': ['n', 'x'],
+                    'integer_limits': {'n': {'maximum': 1073741823, 'minimum': 0}},
+                    'logical_inputs': {},
+                    'metadata': {'derivatives': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'values': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                    'minimums': {'count': 1},
+                    'output_error_status': 3,
+                    'outputs': ['values', 'derivatives'],
+                    'shapes': {'derivatives': ['count'], 'values': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_riccati_jn_f64'},
+     'riccati_yn': {'allocatable_outputs': ['values', 'derivatives'],
+                    'arguments': ['n', 'x', 'values', 'derivatives', 'status'],
+                    'definitions': {'count': {'argument': 'values', 'axis': None}},
+                    'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                    'dimensions': ['count'],
+                    'inputs': ['n', 'x'],
+                    'integer_limits': {'n': {'maximum': 1073741823, 'minimum': 0}},
+                    'logical_inputs': {},
+                    'metadata': {'derivatives': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'values': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                    'minimums': {'count': 1},
+                    'output_error_status': 3,
+                    'outputs': ['values', 'derivatives'],
+                    'shapes': {'derivatives': ['count'], 'values': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_riccati_yn_f64'}}
+
+    def riccati_jn(self, n, x, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('riccati_jn', {'n': n, 'x': x}, out)
+
+    def riccati_yn(self, n, x, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('riccati_yn', {'n': n, 'x': x}, out)
+
 class Sampling_bridge(ArrayGroup):
     _specs = {'alpha': {'arguments': ['state', 'samples', 'a', 'loc', 'scale', 'status'],
                'definitions': {'n_samples': {'argument': 'samples', 'axis': None}},
@@ -127222,6 +127741,188 @@ class Special_ortho_group(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rvs_array', {'state': state, 'n': n, 'n_samples': n_samples}, out)
 
+class Spherical_bessel_values(ArrayGroup):
+    _specs = {'spherical_in': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['n', 'x', 'derivative'],
+                      'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                      'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                      'metadata': {'derivative': {'category': 'logical',
+                                                  'intent': 'in',
+                                                  'optional': False,
+                                                  'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'outputs': ['value'],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_spherical_in_f64'},
+     'spherical_in_array': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'x', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_spherical_in_array_f64'},
+     'spherical_jn': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['n', 'x', 'derivative'],
+                      'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                      'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                      'metadata': {'derivative': {'category': 'logical',
+                                                  'intent': 'in',
+                                                  'optional': False,
+                                                  'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'outputs': ['value'],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_spherical_jn_f64'},
+     'spherical_jn_array': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'x', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_spherical_jn_array_f64'},
+     'spherical_kn': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['n', 'x', 'derivative'],
+                      'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                      'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                      'metadata': {'derivative': {'category': 'logical',
+                                                  'intent': 'in',
+                                                  'optional': False,
+                                                  'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'outputs': ['value'],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_spherical_kn_f64'},
+     'spherical_kn_array': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'x', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_spherical_kn_array_f64'},
+     'spherical_yn': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['n', 'x', 'derivative'],
+                      'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                      'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                      'metadata': {'derivative': {'category': 'logical',
+                                                  'intent': 'in',
+                                                  'optional': False,
+                                                  'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'outputs': ['value'],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_spherical_yn_f64'},
+     'spherical_yn_array': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'x', 'derivative'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {'derivative': {'false': 0, 'true': 1}},
+                            'metadata': {'derivative': {'category': 'logical',
+                                                        'intent': 'in',
+                                                        'optional': False,
+                                                        'rank': 0},
+                                         'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_spherical_yn_array_f64'}}
+
+    def spherical_in(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_in', {'n': n, 'x': x, 'derivative': derivative}, out)
+
+    def spherical_in_array(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_in_array', {'n': n, 'x': x, 'derivative': derivative}, out)
+
+    def spherical_jn(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_jn', {'n': n, 'x': x, 'derivative': derivative}, out)
+
+    def spherical_jn_array(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_jn_array', {'n': n, 'x': x, 'derivative': derivative}, out)
+
+    def spherical_kn(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_kn', {'n': n, 'x': x, 'derivative': derivative}, out)
+
+    def spherical_kn_array(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_kn_array', {'n': n, 'x': x, 'derivative': derivative}, out)
+
+    def spherical_yn(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_yn', {'n': n, 'x': x, 'derivative': derivative}, out)
+
+    def spherical_yn_array(self, n, x, derivative=False, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spherical_yn_array', {'n': n, 'x': x, 'derivative': derivative}, out)
+
 class Summary_batch(ArrayGroup):
     _specs = {'dirichlet_cov': {'arguments': ['alpha', 'value', 'status'],
                        'definitions': {'k': {'argument': 'alpha', 'axis': 1},
@@ -128417,7 +129118,10 @@ class API(Library):
         self.censored_bridge = Censored_bridge(self._library)
         self.censored_nd = Censored_nd(self._library)
         self.complex_bessel_derivatives = Complex_bessel_derivatives(self._library)
+        self.complex_bessel_values = Complex_bessel_values(self._library)
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
+        self.complex_hankel_values = Complex_hankel_values(self._library)
+        self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
         self.density_batch = Density_batch(self._library)
         self.dirichlet = Dirichlet(self._library)
         self.dirichlet_multinomial = Dirichlet_multinomial(self._library)
@@ -128425,6 +129129,7 @@ class API(Library):
         self.ecdf_bridge = Ecdf_bridge(self._library)
         self.fit_batch = Fit_batch(self._library)
         self.fit_bridge = Fit_bridge(self._library)
+        self.hankel_values = Hankel_values(self._library)
         self.integrals = Integrals(self._library)
         self.invwishart = Invwishart(self._library)
         self.kde_bridge = Kde_bridge(self._library)
@@ -128450,10 +129155,12 @@ class API(Library):
         self.qmc_sampler = Qmc_sampler(self._library)
         self.random_correlation = Random_correlation(self._library)
         self.random_table = Random_table(self._library)
+        self.riccati_bessel = Riccati_bessel(self._library)
         self.sampling_bridge = Sampling_bridge(self._library)
         self.sampling_nd = Sampling_nd(self._library)
         self.score_batch = Score_batch(self._library)
         self.special_ortho_group = Special_ortho_group(self._library)
+        self.spherical_bessel_values = Spherical_bessel_values(self._library)
         self.summary_batch = Summary_batch(self._library)
         self.survival = Survival(self._library)
         self.uniform_direction = Uniform_direction(self._library)

@@ -20985,6 +20985,100 @@
           "n": 1
         }
       }
+    },
+    "complex_bessel_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_bessel_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "hankel_values": {
+      "manifests": [
+        "bindings/cabi_config/hankel_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_h1vp_array": {
+          "n": 1
+        },
+        "values_h2vp_array": {
+          "n": 1
+        }
+      }
+    },
+    "complex_hankel_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_hankel_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_h1vp_array": {
+          "n": 1
+        },
+        "values_h2vp_array": {
+          "n": 1
+        }
+      }
+    },
+    "spherical_bessel_values": {
+      "manifests": [
+        "bindings/cabi_config/spherical_bessel_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_spherical_jn": {
+          "derivative": false
+        },
+        "values_spherical_jn_array": {
+          "derivative": false
+        },
+        "values_spherical_yn": {
+          "derivative": false
+        },
+        "values_spherical_yn_array": {
+          "derivative": false
+        },
+        "values_spherical_in": {
+          "derivative": false
+        },
+        "values_spherical_in_array": {
+          "derivative": false
+        },
+        "values_spherical_kn": {
+          "derivative": false
+        },
+        "values_spherical_kn_array": {
+          "derivative": false
+        }
+      }
+    },
+    "complex_spherical_bessel_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_spherical_bessel_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_spherical_jn_array": {
+          "derivative": false
+        },
+        "values_spherical_yn_array": {
+          "derivative": false
+        },
+        "values_spherical_in_array": {
+          "derivative": false
+        },
+        "values_spherical_kn_array": {
+          "derivative": false
+        }
+      }
+    },
+    "riccati_bessel": {
+      "manifests": [
+        "bindings/cabi_config/riccati_bessel.json"
+      ],
+      "prefix": "",
+      "defaults": {}
     }
   },
   "reduction_facades": {

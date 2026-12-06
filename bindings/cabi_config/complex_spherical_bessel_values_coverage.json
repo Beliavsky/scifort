@@ -1,0 +1,289 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "n",
+        "z",
+        "derivative",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 1073741823,
+          "minimum": -2147483648
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_spherical_in_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_spherical_in_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "z",
+        "derivative",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 1073741823,
+          "minimum": -2147483648
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_spherical_jn_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_spherical_jn_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "z",
+        "derivative",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 1073741823,
+          "minimum": -2147483648
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_spherical_kn_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_spherical_kn_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "z",
+        "derivative",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 1073741823,
+          "minimum": -2147483648
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "derivative": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_spherical_yn_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_spherical_yn_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/complex_spherical_bessel_values_bridge.f90",
+  "source_sha256": "d17e54702e5a313310fae2395227dc465dd96b4be75b399a61c5f0e5dca89ad4"
+}

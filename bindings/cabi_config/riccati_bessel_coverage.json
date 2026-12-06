@@ -1,0 +1,165 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "values",
+        "derivatives"
+      ],
+      "arguments": [
+        "n",
+        "x",
+        "values",
+        "derivatives",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 1073741823,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "riccati_jn",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "values",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivatives": [
+          "count"
+        ],
+        "values": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_riccati_jn_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values",
+        "derivatives"
+      ],
+      "arguments": [
+        "n",
+        "x",
+        "values",
+        "derivatives",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 1073741823,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "optional_status_promoted_to_required": true,
+      "output_error_status": 3,
+      "procedure": "riccati_yn",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "values",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivatives": [
+          "count"
+        ],
+        "values": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_riccati_yn_f64"
+      ]
+    },
+    {
+      "procedure": "spherical_bessel_status_invalid_argument",
+      "reason": "Not selected by the Riccati result manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spherical_bessel_status_success",
+      "reason": "Not selected by the Riccati result manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spherical_in",
+      "reason": "Not selected by the Riccati result manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spherical_jn",
+      "reason": "Not selected by the Riccati result manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spherical_kn",
+      "reason": "Not selected by the Riccati result manifest.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "spherical_yn",
+      "reason": "Not selected by the Riccati result manifest.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/special/spherical_bessel.f90",
+  "source_sha256": "25da5288cc528f58e0bbb4038b66e8282744115a52f78a4fa7329e9343ae43e3"
+}

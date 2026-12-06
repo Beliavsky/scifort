@@ -1,3 +1,27 @@
+## 2026-12-05 - Spherical and Riccati-Bessel transport
+
+The constant-offset dimension policy, validation/emission/runtime changes,
+independent fixtures, SciFort bridges and ABI tests are original MIT SciFort
+code. The adapters call existing spherical and Riccati-Bessel numerical routines
+without changing algorithms or coefficients. Native edits document procedure
+purpose, allocation shapes and lower bounds only. Existing DLMF spherical-Bessel
+and underlying Bessel/Hankel provenance, licenses and notices remain unchanged.
+No upstream implementation, constants, license or dependency was imported.
+References use installed SciPy, native/C agreement, elementary Riccati order-zero
+identities, real-axis parity identities and existing native regression assertions.
+
+## 2026-12-05 - Complex Bessel and Hankel transport
+
+The three paired-array bridges, generation manifests and ABI integration tests
+are original MIT SciFort code. They call existing complex Bessel and real/complex
+Hankel APIs without changing numerical algorithms or coefficients. Native edits
+add procedure summaries only. Existing DLMF-based Bessel/Hankel provenance and
+applicable BSD MATH77 J/Y notices remain unchanged. No upstream implementation,
+constants, license or dependency was imported. References use installed SciPy
+special functions, mathematical scaling identities, native/C agreement and the
+existing native regression assertions. Branch and zero-point differences are
+preserved and explicitly documented rather than changed during ABI work.
+
 ## 2026-12-05 - Airy values and Bessel derivative transport
 
 The scalar/paired-array bridges, generator configuration and ABI integration tests

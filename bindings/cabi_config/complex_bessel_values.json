@@ -1,0 +1,244 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_bessel_values_bridge.f90",
+  "module": "scifort_complex_bessel_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_bessel_values",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_BESSEL_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_jn_array": {
+      "symbol": "scifort_complex_jn_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jn complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_jv_array": {
+      "symbol": "scifort_complex_jv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jv complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_jve_array": {
+      "symbol": "scifort_complex_jve_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate jve complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_yv_array": {
+      "symbol": "scifort_complex_yv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate yv complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_yve_array": {
+      "symbol": "scifort_complex_yve_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate yve complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_iv_array": {
+      "symbol": "scifort_complex_iv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate iv complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_ive_array": {
+      "symbol": "scifort_complex_ive_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ive complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_kv_array": {
+      "symbol": "scifort_complex_kv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kv complex values in paired arrays.",
+      "shape_contract": true
+    },
+    "values_kve_array": {
+      "symbol": "scifort_complex_kve_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kve complex values in paired arrays.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "number of paired evaluation points, nonnegative",
+    "v": "real cylindrical-function orders",
+    "x": "real evaluation arguments",
+    "z": "complex evaluation arguments; native branch conventions apply",
+    "n": "derivative order; negative gives NaN; huge(C int) rejected",
+    "value": "complex function or derivative values; native special values retained",
+    "status": "0 valid call; 1 shape/counter error; numerical NaNs retained"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_bessel_values_generated.f90",
+    "header": "include/scifort_generated_complex_bessel_values.h",
+    "coverage": "bindings/cabi_config/complex_bessel_values_coverage.json",
+    "shape_documentation": "docs/complex_bessel_values_shapes.md"
+  }
+}
