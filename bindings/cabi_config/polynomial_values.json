@@ -1,0 +1,785 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/polynomial_values_bridge.f90",
+  "module": "scifort_polynomial_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_polynomial_values",
+  "header_guard": "SCIFORT_GENERATED_POLYNOMIAL_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_assoc_laguerre": {
+      "symbol": "scifort_assoc_laguerre_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate assoc_laguerre real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_assoc_laguerre_array": {
+      "symbol": "scifort_assoc_laguerre_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate assoc_laguerre real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_chebyc": {
+      "symbol": "scifort_eval_chebyc_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebyc real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_chebyc_array": {
+      "symbol": "scifort_eval_chebyc_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebyc real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_chebys": {
+      "symbol": "scifort_eval_chebys_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebys real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_chebys_array": {
+      "symbol": "scifort_eval_chebys_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebys real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_chebyt": {
+      "symbol": "scifort_eval_chebyt_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebyt real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_chebyt_array": {
+      "symbol": "scifort_eval_chebyt_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebyt real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_chebyu": {
+      "symbol": "scifort_eval_chebyu_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebyu real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_chebyu_array": {
+      "symbol": "scifort_eval_chebyu_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_chebyu real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_genlaguerre": {
+      "symbol": "scifort_eval_genlaguerre_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_genlaguerre real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_genlaguerre_array": {
+      "symbol": "scifort_eval_genlaguerre_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "alpha": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_genlaguerre real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_gegenbauer": {
+      "symbol": "scifort_eval_gegenbauer_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_gegenbauer real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_gegenbauer_array": {
+      "symbol": "scifort_eval_gegenbauer_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "alpha": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_gegenbauer real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_hermite": {
+      "symbol": "scifort_eval_hermite_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_hermite real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_hermite_array": {
+      "symbol": "scifort_eval_hermite_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_hermite real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_hermitenorm": {
+      "symbol": "scifort_eval_hermitenorm_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_hermitenorm real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_hermitenorm_array": {
+      "symbol": "scifort_eval_hermitenorm_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_hermitenorm real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_jacobi": {
+      "symbol": "scifort_eval_jacobi_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_jacobi real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_jacobi_array": {
+      "symbol": "scifort_eval_jacobi_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "alpha": [
+          "count"
+        ],
+        "beta": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_jacobi real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_laguerre": {
+      "symbol": "scifort_eval_laguerre_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_laguerre real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_laguerre_array": {
+      "symbol": "scifort_eval_laguerre_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_laguerre real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_legendre": {
+      "symbol": "scifort_eval_legendre_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_legendre real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_legendre_array": {
+      "symbol": "scifort_eval_legendre_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_legendre real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_sh_chebyt": {
+      "symbol": "scifort_eval_sh_chebyt_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_chebyt real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_sh_chebyt_array": {
+      "symbol": "scifort_eval_sh_chebyt_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_chebyt real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_sh_chebyu": {
+      "symbol": "scifort_eval_sh_chebyu_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_chebyu real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_sh_chebyu_array": {
+      "symbol": "scifort_eval_sh_chebyu_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_chebyu real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_sh_jacobi": {
+      "symbol": "scifort_eval_sh_jacobi_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_jacobi real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_sh_jacobi_array": {
+      "symbol": "scifort_eval_sh_jacobi_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_jacobi real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_eval_sh_legendre": {
+      "symbol": "scifort_eval_sh_legendre_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_legendre real scalar value.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      },
+      "scalar_only": true
+    },
+    "values_eval_sh_legendre_array": {
+      "symbol": "scifort_eval_sh_legendre_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate eval_sh_legendre real paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -2147483648,
+          "maximum": 1073741823
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "number of paired evaluation points, nonnegative",
+    "n": "integer degrees; negative gives NaN; upper bound 1073741823",
+    "x": "finite evaluation arguments",
+    "alpha": "Jacobi/Laguerre alpha > -1; Gegenbauer alpha > -1/2",
+    "beta": "Jacobi beta parameter, > -1",
+    "p": "shifted-Jacobi parameter with p-q > -1",
+    "q": "shifted-Jacobi parameter, > 0",
+    "k": "uniform associated-Laguerre parameter, > -1; Python default 0",
+    "value": "polynomial values; native NaNs and infinities retained",
+    "status": "0 valid call; 1 shape or degree range error"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/polynomial_values_generated.f90",
+    "header": "include/scifort_generated_polynomial_values.h",
+    "coverage": "bindings/cabi_config/polynomial_values_coverage.json",
+    "shape_documentation": "docs/polynomial_values_shapes.md"
+  }
+}

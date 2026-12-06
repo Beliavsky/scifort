@@ -45434,6 +45434,332 @@ class Complex_hankel_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('hankel2e_array', {'v': v, 'z': z}, out)
 
+class Complex_polynomial_values(ArrayGroup):
+    _specs = {'assoc_laguerre_array': {'arguments': ['x', 'n', 'k', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['x', 'n', 'k'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'k': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                           'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'complex',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_complex_assoc_laguerre_array_f64'},
+     'eval_chebyc_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                        'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_eval_chebyc_array_f64'},
+     'eval_chebys_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                        'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_eval_chebys_array_f64'},
+     'eval_chebyt_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                        'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_eval_chebyt_array_f64'},
+     'eval_chebyu_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                        'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_eval_chebyu_array_f64'},
+     'eval_gegenbauer_array': {'arguments': ['n', 'alpha', 'x', 'value', 'status'],
+                               'definitions': {'count': {'argument': 'x', 'axis': None}},
+                               'dimensions': ['count'],
+                               'inputs': ['n', 'alpha', 'x'],
+                               'integer_limits': {'n': {'maximum': 1073741823,
+                                                        'minimum': -2147483648}},
+                               'logical_inputs': {},
+                               'metadata': {'alpha': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                            'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                            'value': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 1},
+                                            'x': {'category': 'complex',
+                                                  'intent': 'in',
+                                                  'rank': 1}},
+                               'minimums': {'count': 0},
+                               'outputs': ['value'],
+                               'shapes': {'alpha': ['count'],
+                                          'n': ['count'],
+                                          'value': ['count'],
+                                          'x': ['count']},
+                               'status': 'status',
+                               'symbol': 'scifort_complex_eval_gegenbauer_array_f64'},
+     'eval_genlaguerre_array': {'arguments': ['n', 'alpha', 'x', 'value', 'status'],
+                                'definitions': {'count': {'argument': 'x', 'axis': None}},
+                                'dimensions': ['count'],
+                                'inputs': ['n', 'alpha', 'x'],
+                                'integer_limits': {'n': {'maximum': 1073741823,
+                                                         'minimum': -2147483648}},
+                                'logical_inputs': {},
+                                'metadata': {'alpha': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 1},
+                                             'n': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 1},
+                                             'value': {'category': 'complex',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                             'x': {'category': 'complex',
+                                                   'intent': 'in',
+                                                   'rank': 1}},
+                                'minimums': {'count': 0},
+                                'outputs': ['value'],
+                                'shapes': {'alpha': ['count'],
+                                           'n': ['count'],
+                                           'value': ['count'],
+                                           'x': ['count']},
+                                'status': 'status',
+                                'symbol': 'scifort_complex_eval_genlaguerre_array_f64'},
+     'eval_jacobi_array': {'arguments': ['n', 'alpha', 'beta', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'alpha', 'beta', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                        'beta': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                        'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                        'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'alpha': ['count'],
+                                      'beta': ['count'],
+                                      'n': ['count'],
+                                      'value': ['count'],
+                                      'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_eval_jacobi_array_f64'},
+     'eval_laguerre_array': {'arguments': ['n', 'x', 'value', 'status'],
+                             'definitions': {'count': {'argument': 'x', 'axis': None}},
+                             'dimensions': ['count'],
+                             'inputs': ['n', 'x'],
+                             'integer_limits': {'n': {'maximum': 1073741823,
+                                                      'minimum': -2147483648}},
+                             'logical_inputs': {},
+                             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                          'value': {'category': 'complex',
+                                                    'intent': 'out',
+                                                    'rank': 1},
+                                          'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'count': 0},
+                             'outputs': ['value'],
+                             'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                             'status': 'status',
+                             'symbol': 'scifort_complex_eval_laguerre_array_f64'},
+     'eval_legendre_array': {'arguments': ['n', 'x', 'value', 'status'],
+                             'definitions': {'count': {'argument': 'x', 'axis': None}},
+                             'dimensions': ['count'],
+                             'inputs': ['n', 'x'],
+                             'integer_limits': {'n': {'maximum': 1073741823,
+                                                      'minimum': -2147483648}},
+                             'logical_inputs': {},
+                             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                          'value': {'category': 'complex',
+                                                    'intent': 'out',
+                                                    'rank': 1},
+                                          'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'count': 0},
+                             'outputs': ['value'],
+                             'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                             'status': 'status',
+                             'symbol': 'scifort_complex_eval_legendre_array_f64'},
+     'eval_sh_chebyt_array': {'arguments': ['n', 'x', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['n', 'x'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'complex',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_complex_eval_sh_chebyt_array_f64'},
+     'eval_sh_chebyu_array': {'arguments': ['n', 'x', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['n', 'x'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'complex',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_complex_eval_sh_chebyu_array_f64'},
+     'eval_sh_jacobi_array': {'arguments': ['n', 'p', 'q', 'x', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['n', 'p', 'q', 'x'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'p': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                           'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'complex',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'],
+                                         'p': ['count'],
+                                         'q': ['count'],
+                                         'value': ['count'],
+                                         'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_complex_eval_sh_jacobi_array_f64'},
+     'eval_sh_legendre_array': {'arguments': ['n', 'x', 'value', 'status'],
+                                'definitions': {'count': {'argument': 'x', 'axis': None}},
+                                'dimensions': ['count'],
+                                'inputs': ['n', 'x'],
+                                'integer_limits': {'n': {'maximum': 1073741823,
+                                                         'minimum': -2147483648}},
+                                'logical_inputs': {},
+                                'metadata': {'n': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 1},
+                                             'value': {'category': 'complex',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                             'x': {'category': 'complex',
+                                                   'intent': 'in',
+                                                   'rank': 1}},
+                                'minimums': {'count': 0},
+                                'outputs': ['value'],
+                                'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                                'status': 'status',
+                                'symbol': 'scifort_complex_eval_sh_legendre_array_f64'}}
+
+    def assoc_laguerre_array(self, x, n, k=0.0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('assoc_laguerre_array', {'x': x, 'n': n, 'k': k}, out)
+
+    def eval_chebyc_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyc_array', {'n': n, 'x': x}, out)
+
+    def eval_chebys_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebys_array', {'n': n, 'x': x}, out)
+
+    def eval_chebyt_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyt_array', {'n': n, 'x': x}, out)
+
+    def eval_chebyu_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyu_array', {'n': n, 'x': x}, out)
+
+    def eval_gegenbauer_array(self, n, alpha, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_gegenbauer_array', {'n': n, 'alpha': alpha, 'x': x}, out)
+
+    def eval_genlaguerre_array(self, n, alpha, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_genlaguerre_array', {'n': n, 'alpha': alpha, 'x': x}, out)
+
+    def eval_jacobi_array(self, n, alpha, beta, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_jacobi_array', {'n': n, 'alpha': alpha, 'beta': beta, 'x': x}, out)
+
+    def eval_laguerre_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_laguerre_array', {'n': n, 'x': x}, out)
+
+    def eval_legendre_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_legendre_array', {'n': n, 'x': x}, out)
+
+    def eval_sh_chebyt_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_chebyt_array', {'n': n, 'x': x}, out)
+
+    def eval_sh_chebyu_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_chebyu_array', {'n': n, 'x': x}, out)
+
+    def eval_sh_jacobi_array(self, n, p, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_jacobi_array', {'n': n, 'p': p, 'q': q, 'x': x}, out)
+
+    def eval_sh_legendre_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_legendre_array', {'n': n, 'x': x}, out)
+
 class Complex_spherical_bessel_values(ArrayGroup):
     _specs = {'spherical_in_array': {'arguments': ['n', 'z', 'derivative', 'value', 'status'],
                             'definitions': {'count': {'argument': 'z', 'axis': None}},
@@ -118719,6 +119045,649 @@ class Poisson_binom(ArrayGroup):
         """Return the native scalar value."""
         return self._invoke('sf', {'k': k, 'p': p, 'loc': loc}, None)
 
+class Polynomial_values(ArrayGroup):
+    _specs = {'assoc_laguerre': {'arguments': ['x', 'n', 'k', 'value', 'status'],
+                        'definitions': {},
+                        'dimensions': [],
+                        'inputs': ['x', 'n', 'k'],
+                        'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                        'logical_inputs': {},
+                        'metadata': {'k': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                     'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                        'minimums': {},
+                        'outputs': ['value'],
+                        'shapes': {},
+                        'status': 'status',
+                        'symbol': 'scifort_assoc_laguerre_f64'},
+     'assoc_laguerre_array': {'arguments': ['x', 'n', 'k', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['x', 'n', 'k'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'k': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                           'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_assoc_laguerre_array_f64'},
+     'eval_chebyc': {'arguments': ['n', 'x', 'value', 'status'],
+                     'definitions': {},
+                     'dimensions': [],
+                     'inputs': ['n', 'x'],
+                     'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                     'logical_inputs': {},
+                     'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {},
+                     'outputs': ['value'],
+                     'shapes': {},
+                     'status': 'status',
+                     'symbol': 'scifort_eval_chebyc_f64'},
+     'eval_chebyc_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_eval_chebyc_array_f64'},
+     'eval_chebys': {'arguments': ['n', 'x', 'value', 'status'],
+                     'definitions': {},
+                     'dimensions': [],
+                     'inputs': ['n', 'x'],
+                     'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                     'logical_inputs': {},
+                     'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {},
+                     'outputs': ['value'],
+                     'shapes': {},
+                     'status': 'status',
+                     'symbol': 'scifort_eval_chebys_f64'},
+     'eval_chebys_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_eval_chebys_array_f64'},
+     'eval_chebyt': {'arguments': ['n', 'x', 'value', 'status'],
+                     'definitions': {},
+                     'dimensions': [],
+                     'inputs': ['n', 'x'],
+                     'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                     'logical_inputs': {},
+                     'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {},
+                     'outputs': ['value'],
+                     'shapes': {},
+                     'status': 'status',
+                     'symbol': 'scifort_eval_chebyt_f64'},
+     'eval_chebyt_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_eval_chebyt_array_f64'},
+     'eval_chebyu': {'arguments': ['n', 'x', 'value', 'status'],
+                     'definitions': {},
+                     'dimensions': [],
+                     'inputs': ['n', 'x'],
+                     'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                     'logical_inputs': {},
+                     'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {},
+                     'outputs': ['value'],
+                     'shapes': {},
+                     'status': 'status',
+                     'symbol': 'scifort_eval_chebyu_f64'},
+     'eval_chebyu_array': {'arguments': ['n', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_eval_chebyu_array_f64'},
+     'eval_gegenbauer': {'arguments': ['n', 'alpha', 'x', 'value', 'status'],
+                         'definitions': {},
+                         'dimensions': [],
+                         'inputs': ['n', 'alpha', 'x'],
+                         'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                         'logical_inputs': {},
+                         'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                         'minimums': {},
+                         'outputs': ['value'],
+                         'shapes': {},
+                         'status': 'status',
+                         'symbol': 'scifort_eval_gegenbauer_f64'},
+     'eval_gegenbauer_array': {'arguments': ['n', 'alpha', 'x', 'value', 'status'],
+                               'definitions': {'count': {'argument': 'x', 'axis': None}},
+                               'dimensions': ['count'],
+                               'inputs': ['n', 'alpha', 'x'],
+                               'integer_limits': {'n': {'maximum': 1073741823,
+                                                        'minimum': -2147483648}},
+                               'logical_inputs': {},
+                               'metadata': {'alpha': {'category': 'real',
+                                                      'intent': 'in',
+                                                      'rank': 1},
+                                            'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1},
+                                            'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                               'minimums': {'count': 0},
+                               'outputs': ['value'],
+                               'shapes': {'alpha': ['count'],
+                                          'n': ['count'],
+                                          'value': ['count'],
+                                          'x': ['count']},
+                               'status': 'status',
+                               'symbol': 'scifort_eval_gegenbauer_array_f64'},
+     'eval_genlaguerre': {'arguments': ['n', 'alpha', 'x', 'value', 'status'],
+                          'definitions': {},
+                          'dimensions': [],
+                          'inputs': ['n', 'alpha', 'x'],
+                          'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                          'logical_inputs': {},
+                          'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                       'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                          'minimums': {},
+                          'outputs': ['value'],
+                          'shapes': {},
+                          'status': 'status',
+                          'symbol': 'scifort_eval_genlaguerre_f64'},
+     'eval_genlaguerre_array': {'arguments': ['n', 'alpha', 'x', 'value', 'status'],
+                                'definitions': {'count': {'argument': 'x', 'axis': None}},
+                                'dimensions': ['count'],
+                                'inputs': ['n', 'alpha', 'x'],
+                                'integer_limits': {'n': {'maximum': 1073741823,
+                                                         'minimum': -2147483648}},
+                                'logical_inputs': {},
+                                'metadata': {'alpha': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 1},
+                                             'n': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 1},
+                                             'value': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                             'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                                'minimums': {'count': 0},
+                                'outputs': ['value'],
+                                'shapes': {'alpha': ['count'],
+                                           'n': ['count'],
+                                           'value': ['count'],
+                                           'x': ['count']},
+                                'status': 'status',
+                                'symbol': 'scifort_eval_genlaguerre_array_f64'},
+     'eval_hermite': {'arguments': ['n', 'x', 'value', 'status'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['n', 'x'],
+                      'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                      'logical_inputs': {},
+                      'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'outputs': ['value'],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_eval_hermite_f64'},
+     'eval_hermite_array': {'arguments': ['n', 'x', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['n', 'x'],
+                            'integer_limits': {'n': {'maximum': 1073741823,
+                                                     'minimum': -2147483648}},
+                            'logical_inputs': {},
+                            'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                         'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_eval_hermite_array_f64'},
+     'eval_hermitenorm': {'arguments': ['n', 'x', 'value', 'status'],
+                          'definitions': {},
+                          'dimensions': [],
+                          'inputs': ['n', 'x'],
+                          'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                          'logical_inputs': {},
+                          'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                          'minimums': {},
+                          'outputs': ['value'],
+                          'shapes': {},
+                          'status': 'status',
+                          'symbol': 'scifort_eval_hermitenorm_f64'},
+     'eval_hermitenorm_array': {'arguments': ['n', 'x', 'value', 'status'],
+                                'definitions': {'count': {'argument': 'x', 'axis': None}},
+                                'dimensions': ['count'],
+                                'inputs': ['n', 'x'],
+                                'integer_limits': {'n': {'maximum': 1073741823,
+                                                         'minimum': -2147483648}},
+                                'logical_inputs': {},
+                                'metadata': {'n': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 1},
+                                             'value': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                             'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                                'minimums': {'count': 0},
+                                'outputs': ['value'],
+                                'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                                'status': 'status',
+                                'symbol': 'scifort_eval_hermitenorm_array_f64'},
+     'eval_jacobi': {'arguments': ['n', 'alpha', 'beta', 'x', 'value', 'status'],
+                     'definitions': {},
+                     'dimensions': [],
+                     'inputs': ['n', 'alpha', 'beta', 'x'],
+                     'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                     'logical_inputs': {},
+                     'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                  'beta': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                  'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {},
+                     'outputs': ['value'],
+                     'shapes': {},
+                     'status': 'status',
+                     'symbol': 'scifort_eval_jacobi_f64'},
+     'eval_jacobi_array': {'arguments': ['n', 'alpha', 'beta', 'x', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'alpha', 'beta', 'x'],
+                           'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                           'logical_inputs': {},
+                           'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                        'beta': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                        'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'alpha': ['count'],
+                                      'beta': ['count'],
+                                      'n': ['count'],
+                                      'value': ['count'],
+                                      'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_eval_jacobi_array_f64'},
+     'eval_laguerre': {'arguments': ['n', 'x', 'value', 'status'],
+                       'definitions': {},
+                       'dimensions': [],
+                       'inputs': ['n', 'x'],
+                       'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                       'logical_inputs': {},
+                       'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                       'minimums': {},
+                       'outputs': ['value'],
+                       'shapes': {},
+                       'status': 'status',
+                       'symbol': 'scifort_eval_laguerre_f64'},
+     'eval_laguerre_array': {'arguments': ['n', 'x', 'value', 'status'],
+                             'definitions': {'count': {'argument': 'x', 'axis': None}},
+                             'dimensions': ['count'],
+                             'inputs': ['n', 'x'],
+                             'integer_limits': {'n': {'maximum': 1073741823,
+                                                      'minimum': -2147483648}},
+                             'logical_inputs': {},
+                             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                          'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'count': 0},
+                             'outputs': ['value'],
+                             'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                             'status': 'status',
+                             'symbol': 'scifort_eval_laguerre_array_f64'},
+     'eval_legendre': {'arguments': ['n', 'x', 'value', 'status'],
+                       'definitions': {},
+                       'dimensions': [],
+                       'inputs': ['n', 'x'],
+                       'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                       'logical_inputs': {},
+                       'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                       'minimums': {},
+                       'outputs': ['value'],
+                       'shapes': {},
+                       'status': 'status',
+                       'symbol': 'scifort_eval_legendre_f64'},
+     'eval_legendre_array': {'arguments': ['n', 'x', 'value', 'status'],
+                             'definitions': {'count': {'argument': 'x', 'axis': None}},
+                             'dimensions': ['count'],
+                             'inputs': ['n', 'x'],
+                             'integer_limits': {'n': {'maximum': 1073741823,
+                                                      'minimum': -2147483648}},
+                             'logical_inputs': {},
+                             'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                          'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'count': 0},
+                             'outputs': ['value'],
+                             'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                             'status': 'status',
+                             'symbol': 'scifort_eval_legendre_array_f64'},
+     'eval_sh_chebyt': {'arguments': ['n', 'x', 'value', 'status'],
+                        'definitions': {},
+                        'dimensions': [],
+                        'inputs': ['n', 'x'],
+                        'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                        'logical_inputs': {},
+                        'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                        'minimums': {},
+                        'outputs': ['value'],
+                        'shapes': {},
+                        'status': 'status',
+                        'symbol': 'scifort_eval_sh_chebyt_f64'},
+     'eval_sh_chebyt_array': {'arguments': ['n', 'x', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['n', 'x'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_eval_sh_chebyt_array_f64'},
+     'eval_sh_chebyu': {'arguments': ['n', 'x', 'value', 'status'],
+                        'definitions': {},
+                        'dimensions': [],
+                        'inputs': ['n', 'x'],
+                        'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                        'logical_inputs': {},
+                        'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                        'minimums': {},
+                        'outputs': ['value'],
+                        'shapes': {},
+                        'status': 'status',
+                        'symbol': 'scifort_eval_sh_chebyu_f64'},
+     'eval_sh_chebyu_array': {'arguments': ['n', 'x', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['n', 'x'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_eval_sh_chebyu_array_f64'},
+     'eval_sh_jacobi': {'arguments': ['n', 'p', 'q', 'x', 'value', 'status'],
+                        'definitions': {},
+                        'dimensions': [],
+                        'inputs': ['n', 'p', 'q', 'x'],
+                        'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                        'logical_inputs': {},
+                        'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'p': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                     'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                        'minimums': {},
+                        'outputs': ['value'],
+                        'shapes': {},
+                        'status': 'status',
+                        'symbol': 'scifort_eval_sh_jacobi_f64'},
+     'eval_sh_jacobi_array': {'arguments': ['n', 'p', 'q', 'x', 'value', 'status'],
+                              'definitions': {'count': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['count'],
+                              'inputs': ['n', 'p', 'q', 'x'],
+                              'integer_limits': {'n': {'maximum': 1073741823,
+                                                       'minimum': -2147483648}},
+                              'logical_inputs': {},
+                              'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                           'p': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                           'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                           'value': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'count': 0},
+                              'outputs': ['value'],
+                              'shapes': {'n': ['count'],
+                                         'p': ['count'],
+                                         'q': ['count'],
+                                         'value': ['count'],
+                                         'x': ['count']},
+                              'status': 'status',
+                              'symbol': 'scifort_eval_sh_jacobi_array_f64'},
+     'eval_sh_legendre': {'arguments': ['n', 'x', 'value', 'status'],
+                          'definitions': {},
+                          'dimensions': [],
+                          'inputs': ['n', 'x'],
+                          'integer_limits': {'n': {'maximum': 1073741823, 'minimum': -2147483648}},
+                          'logical_inputs': {},
+                          'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                          'minimums': {},
+                          'outputs': ['value'],
+                          'shapes': {},
+                          'status': 'status',
+                          'symbol': 'scifort_eval_sh_legendre_f64'},
+     'eval_sh_legendre_array': {'arguments': ['n', 'x', 'value', 'status'],
+                                'definitions': {'count': {'argument': 'x', 'axis': None}},
+                                'dimensions': ['count'],
+                                'inputs': ['n', 'x'],
+                                'integer_limits': {'n': {'maximum': 1073741823,
+                                                         'minimum': -2147483648}},
+                                'logical_inputs': {},
+                                'metadata': {'n': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 1},
+                                             'value': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                             'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                                'minimums': {'count': 0},
+                                'outputs': ['value'],
+                                'shapes': {'n': ['count'], 'value': ['count'], 'x': ['count']},
+                                'status': 'status',
+                                'symbol': 'scifort_eval_sh_legendre_array_f64'}}
+
+    def assoc_laguerre(self, x, n, k=0.0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('assoc_laguerre', {'x': x, 'n': n, 'k': k}, out)
+
+    def assoc_laguerre_array(self, x, n, k=0.0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('assoc_laguerre_array', {'x': x, 'n': n, 'k': k}, out)
+
+    def eval_chebyc(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyc', {'n': n, 'x': x}, out)
+
+    def eval_chebyc_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyc_array', {'n': n, 'x': x}, out)
+
+    def eval_chebys(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebys', {'n': n, 'x': x}, out)
+
+    def eval_chebys_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebys_array', {'n': n, 'x': x}, out)
+
+    def eval_chebyt(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyt', {'n': n, 'x': x}, out)
+
+    def eval_chebyt_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyt_array', {'n': n, 'x': x}, out)
+
+    def eval_chebyu(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyu', {'n': n, 'x': x}, out)
+
+    def eval_chebyu_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_chebyu_array', {'n': n, 'x': x}, out)
+
+    def eval_gegenbauer(self, n, alpha, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_gegenbauer', {'n': n, 'alpha': alpha, 'x': x}, out)
+
+    def eval_gegenbauer_array(self, n, alpha, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_gegenbauer_array', {'n': n, 'alpha': alpha, 'x': x}, out)
+
+    def eval_genlaguerre(self, n, alpha, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_genlaguerre', {'n': n, 'alpha': alpha, 'x': x}, out)
+
+    def eval_genlaguerre_array(self, n, alpha, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_genlaguerre_array', {'n': n, 'alpha': alpha, 'x': x}, out)
+
+    def eval_hermite(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_hermite', {'n': n, 'x': x}, out)
+
+    def eval_hermite_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_hermite_array', {'n': n, 'x': x}, out)
+
+    def eval_hermitenorm(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_hermitenorm', {'n': n, 'x': x}, out)
+
+    def eval_hermitenorm_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_hermitenorm_array', {'n': n, 'x': x}, out)
+
+    def eval_jacobi(self, n, alpha, beta, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_jacobi', {'n': n, 'alpha': alpha, 'beta': beta, 'x': x}, out)
+
+    def eval_jacobi_array(self, n, alpha, beta, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_jacobi_array', {'n': n, 'alpha': alpha, 'beta': beta, 'x': x}, out)
+
+    def eval_laguerre(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_laguerre', {'n': n, 'x': x}, out)
+
+    def eval_laguerre_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_laguerre_array', {'n': n, 'x': x}, out)
+
+    def eval_legendre(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_legendre', {'n': n, 'x': x}, out)
+
+    def eval_legendre_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_legendre_array', {'n': n, 'x': x}, out)
+
+    def eval_sh_chebyt(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_chebyt', {'n': n, 'x': x}, out)
+
+    def eval_sh_chebyt_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_chebyt_array', {'n': n, 'x': x}, out)
+
+    def eval_sh_chebyu(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_chebyu', {'n': n, 'x': x}, out)
+
+    def eval_sh_chebyu_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_chebyu_array', {'n': n, 'x': x}, out)
+
+    def eval_sh_jacobi(self, n, p, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_jacobi', {'n': n, 'p': p, 'q': q, 'x': x}, out)
+
+    def eval_sh_jacobi_array(self, n, p, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_jacobi_array', {'n': n, 'p': p, 'q': q, 'x': x}, out)
+
+    def eval_sh_legendre(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_legendre', {'n': n, 'x': x}, out)
+
+    def eval_sh_legendre_array(self, n, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('eval_sh_legendre_array', {'n': n, 'x': x}, out)
+
 class Power_transform(ReductionGroup):
     _specs = {'boxcox_fit': {'arguments': ['x', 'y', 'lmbda', 'status'],
                     'definitions': {'n': {'argument': 'x', 'axis': None}},
@@ -129636,6 +130605,7 @@ class API(Library):
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
         self.complex_carlson_values = Complex_carlson_values(self._library)
         self.complex_hankel_values = Complex_hankel_values(self._library)
+        self.complex_polynomial_values = Complex_polynomial_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
         self.density_batch = Density_batch(self._library)
         self.dirichlet = Dirichlet(self._library)
@@ -129666,6 +130636,7 @@ class API(Library):
         self.ortho_group = Ortho_group(self._library)
         self.plots = Plots(self._library)
         self.poisson_binom = Poisson_binom(self._library)
+        self.polynomial_values = Polynomial_values(self._library)
         self.power_transform = Power_transform(self._library)
         self.qmc = Qmc(self._library)
         self.qmc_engine = Qmc_engine(self._library)

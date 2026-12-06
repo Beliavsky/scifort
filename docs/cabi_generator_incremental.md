@@ -163,3 +163,11 @@ unchanged. The reviewed pipeline contains 1056 artifacts, covering Legendre
 integrals, real/complex Carlson forms and four-output Jacobi elliptic calls.
 Paired-array contracts and native parameter, branch and principal-value
 conventions are reviewed independently of observed internal C reachability.
+
+
+The [orthogonal-polynomial batch](polynomial_values_c_api.md) adds 46 interfaces
+through two project-owned bridges, with no generator implementation changes.
+The reviewed pipeline contains 1064 artifacts. Paired integer degree arrays,
+real parameter arrays, supported complex arguments and uniform associated-
+Laguerre defaults are explicit policies; normalization and native domain
+contracts are reviewed separately from observed C call reachability.

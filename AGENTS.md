@@ -145,7 +145,7 @@ Never trade away correctness or provenance merely to add more functions.
   multivariate-sampling batch bridges, reviewed QMC array utility, engine and sampler bridges,
   and reviewed Airy/Bessel zero result procedures, Airy-value/Bessel-derivative bridges,
   complex-Bessel/Hankel value bridges, spherical-Bessel bridges, Riccati-Bessel results,
-  and reviewed Legendre/Carlson/Jacobi elliptic bridges.
+  reviewed Legendre/Carlson/Jacobi elliptic bridges, and orthogonal-polynomial evaluator bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

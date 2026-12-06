@@ -1,3 +1,12 @@
+## 2026-12-06 - Orthogonal-polynomial C and Python interfaces
+
+- Add 46 generated real scalar/bulk and supported complex bulk interfaces for
+  16 orthogonal-polynomial families, including shifted and associated forms.
+- Document paired degrees/parameters, Hermite and Chebyshev normalizations,
+  shifted-Jacobi scaling, associated-Laguerre defaults and caller buffers.
+- Preserve native numerical bodies and generator implementation; check all new
+  native/C paths, C/C++ clients, SciPy values, identities and native regressions.
+
 ## 2026-12-06 - Elliptic-function C and Python interfaces
 
 - Add 27 generated real scalar/bulk and complex bulk interfaces for Legendre

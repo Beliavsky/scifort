@@ -5422,3 +5422,12 @@ incomplete integrals. `api.carlson_elliptic_values` and
 forms. `api.jacobi_elliptic_values.ellipj` and `ellipj_array` return sn, cn, dn
 and unwrapped amplitude together. See [elliptic contracts](../../docs/elliptic_values_c_api.md)
 for the m parameter, radians, native domains, principal values and output buffers.
+
+## Orthogonal-polynomial evaluation
+
+`api.polynomial_values` provides scalar and paired-array evaluation for 16 real
+families; `api.complex_polynomial_values` provides the 14 families with native
+complex support. Degree arrays contain integers. Associated Laguerre retains
+argument order `(x,n,k)` and Python default `k=0`, uniform across a batch.
+See [polynomial contracts](../../docs/polynomial_values_c_api.md) for parameters,
+normalizations, shifted forms, degree limits and output buffers.

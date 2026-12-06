@@ -194,5 +194,7 @@
   "legendre_elliptic_values.json",
   "carlson_elliptic_values.json",
   "complex_carlson_values.json",
-  "jacobi_elliptic_values.json"
+  "jacobi_elliptic_values.json",
+  "polynomial_values.json",
+  "complex_polynomial_values.json"
 ]

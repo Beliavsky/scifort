@@ -12,6 +12,7 @@
     "complex_bessel_zeros",
     "complex_carlson_values",
     "complex_hankel_values",
+    "complex_polynomial_values",
     "complex_spherical_bessel_values",
     "density_batch",
     "dirichlet",
@@ -42,6 +43,7 @@
     "ortho_group",
     "plots",
     "poisson_binom",
+    "polynomial_values",
     "power_transform",
     "qmc",
     "qmc_engine",
@@ -684,6 +686,10 @@
       "src/kinds.f90",
       "src/special/hankel.f90"
     ],
+    "src/c_api/complex_polynomial_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/orthogonal_polynomials.f90"
+    ],
     "src/c_api/complex_spherical_bessel_values_bridge.f90": [
       "src/kinds.f90",
       "src/special/spherical_bessel_complex.f90"
@@ -944,6 +950,10 @@
     ],
     "src/c_api/generated/complex_hankel_values_generated.f90": [
       "src/c_api/complex_hankel_values_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/complex_polynomial_values_generated.f90": [
+      "src/c_api/complex_polynomial_values_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/complex_spherical_bessel_values_generated.f90": [
@@ -1432,6 +1442,10 @@
     ],
     "src/c_api/generated/poisson_generated.f90": [
       "src/c_api/poisson_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/polynomial_values_generated.f90": [
+      "src/c_api/polynomial_values_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/power_transform_generated.f90": [
@@ -1950,6 +1964,10 @@
     "src/c_api/poisson_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/poisson.f90"
+    ],
+    "src/c_api/polynomial_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/orthogonal_polynomials.f90"
     ],
     "src/c_api/power_transform_bridge.f90": [
       "src/kinds.f90",
@@ -2634,6 +2652,10 @@
       "src/stats/ncf.f90",
       "src/stats/nct.f90",
       "src/stats/ncx2.f90"
+    ],
+    "src/special/orthogonal_polynomials.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
     ],
     "src/special/orthogonal_roots.f90": [
       "src/constants.f90",
@@ -3852,6 +3874,7 @@
     "scifort_c_api_generated_complex_bessel_zeros": "src/c_api/generated/complex_bessel_zeros_generated.f90",
     "scifort_c_api_generated_complex_carlson_values": "src/c_api/generated/complex_carlson_values_generated.f90",
     "scifort_c_api_generated_complex_hankel_values": "src/c_api/generated/complex_hankel_values_generated.f90",
+    "scifort_c_api_generated_complex_polynomial_values": "src/c_api/generated/complex_polynomial_values_generated.f90",
     "scifort_c_api_generated_complex_spherical_bessel_values": "src/c_api/generated/complex_spherical_bessel_values_generated.f90",
     "scifort_c_api_generated_continuous_likelihood": "src/c_api/generated/continuous_likelihood_generated.f90",
     "scifort_c_api_generated_continuous_likelihood_nd": "src/c_api/generated/continuous_likelihood_nd_generated.f90",
@@ -3967,6 +3990,7 @@
     "scifort_c_api_generated_planck": "src/c_api/generated/planck_generated.f90",
     "scifort_c_api_generated_poisson": "src/c_api/generated/poisson_generated.f90",
     "scifort_c_api_generated_poisson_binom": "src/c_api/generated/poisson_binom_generated.f90",
+    "scifort_c_api_generated_polynomial_values": "src/c_api/generated/polynomial_values_generated.f90",
     "scifort_c_api_generated_power_transform": "src/c_api/generated/power_transform_generated.f90",
     "scifort_c_api_generated_power_transform_nd": "src/c_api/generated/power_transform_nd_generated.f90",
     "scifort_c_api_generated_powerlaw": "src/c_api/generated/powerlaw_generated.f90",
@@ -4032,6 +4056,7 @@
     "scifort_complex_bessel_values_bridge": "src/c_api/complex_bessel_values_bridge.f90",
     "scifort_complex_carlson_values_bridge": "src/c_api/complex_carlson_values_bridge.f90",
     "scifort_complex_hankel_values_bridge": "src/c_api/complex_hankel_values_bridge.f90",
+    "scifort_complex_polynomial_values_bridge": "src/c_api/complex_polynomial_values_bridge.f90",
     "scifort_complex_spherical_bessel_values_bridge": "src/c_api/complex_spherical_bessel_values_bridge.f90",
     "scifort_complex_zeta": "src/special/complex_zeta.f90",
     "scifort_confidence_interval": "src/confidence_interval.f90",
@@ -4235,6 +4260,7 @@
     "scifort_norminvgauss": "src/stats/norminvgauss.f90",
     "scifort_norminvgauss_probability_bridge": "src/c_api/norminvgauss_probability_bridge.f90",
     "scifort_ortho_group": "src/stats/ortho_group.f90",
+    "scifort_orthogonal_polynomials": "src/special/orthogonal_polynomials.f90",
     "scifort_orthogonal_roots": "src/special/orthogonal_roots.f90",
     "scifort_owens_t": "src/special/owens_t.f90",
     "scifort_pareto": "src/stats/pareto.f90",
@@ -4246,6 +4272,7 @@
     "scifort_poisson": "src/stats/poisson.f90",
     "scifort_poisson_binom": "src/stats/poisson_binom.f90",
     "scifort_poisson_probability_bridge": "src/c_api/poisson_probability_bridge.f90",
+    "scifort_polynomial_values_bridge": "src/c_api/polynomial_values_bridge.f90",
     "scifort_power_transform": "src/stats/power_transform.f90",
     "scifort_power_transform_1_8": "src/stats/power_transform_1_8.f90",
     "scifort_power_transform_9_15": "src/stats/power_transform_9_15.f90",
@@ -4502,6 +4529,7 @@
     "src/c_api/complex_bessel_values_bridge.f90": "a43f55d18a34162a0f6ecad6463f72355582fe6a821b7630ad98c9ff6c06d56e",
     "src/c_api/complex_carlson_values_bridge.f90": "261ec19a48c39e0b40883d21372a824260317e94913a0a8dc5ce1744bc1c012a",
     "src/c_api/complex_hankel_values_bridge.f90": "fffb2fb2540f57a7873227018d4bbe11c753efbc17558fbca78c113b9b4c937a",
+    "src/c_api/complex_polynomial_values_bridge.f90": "a81ab4ed9b6dae85b8531dd1c4366fc376c63eaa4d915b58fb011c0839ee9764",
     "src/c_api/complex_spherical_bessel_values_bridge.f90": "d17e54702e5a313310fae2395227dc465dd96b4be75b399a61c5f0e5dca89ad4",
     "src/c_api/continuous_likelihood_bridge.f90": "0dbc7e8100bf113d8e286ba830831d0ed4ca474b78f8e707ffa4aafef8f680f0",
     "src/c_api/continuous_likelihood_nd_bridge.f90": "ece154631225ebbb2923246511ce9ddaf64269fad6133cc9fdb231f3a629f7c6",
@@ -4560,6 +4588,7 @@
     "src/c_api/generated/complex_bessel_zeros_generated.f90": "9a53ada6ebad1e55d28a24a62b3294fbd173ba28a7300127e61604f00b21fb79",
     "src/c_api/generated/complex_carlson_values_generated.f90": "46ad5000115dcc018504a3b60349a98ee9a984f21b2189888c7d70b08ca10eae",
     "src/c_api/generated/complex_hankel_values_generated.f90": "4722f1d73c1b5e3b80d3dd9f280f7f1fb4bfdc2be613cfb0896f57193c5fc734",
+    "src/c_api/generated/complex_polynomial_values_generated.f90": "788bbe353a46515e23f880d2a83c7f0659171c2e9977da8cab95080a926119f5",
     "src/c_api/generated/complex_spherical_bessel_values_generated.f90": "917a28074044a1e6aeb0486872fe230c11262168b0f3d433f6261fcada30430e",
     "src/c_api/generated/continuous_likelihood_generated.f90": "09f45530b4e38c17e345ca7a37f713ce0809fddfdf277a16fa8dab0e0edb33d9",
     "src/c_api/generated/continuous_likelihood_nd_generated.f90": "83f5e3de7aaf82450a87dfc8d2e7e71ab9f810c477ccaa97ba032e1237b167f6",
@@ -4675,6 +4704,7 @@
     "src/c_api/generated/planck_generated.f90": "8c51202a4e78c5ac10b2e7c6b0685c189b2269b8afc1409e96ed886bef06330e",
     "src/c_api/generated/poisson_binom_generated.f90": "c1f17721ad3045772b05378009919e6212aeb9cabe373c4ec60584aca0b420e6",
     "src/c_api/generated/poisson_generated.f90": "997e2e6be992358955d6a2e1da30c254cdf5b4ca769dc0ed5b07a62579bc5e27",
+    "src/c_api/generated/polynomial_values_generated.f90": "238d572113ed09ffcf7aff0476d14a411846b647a83a542186ca204b24db8218",
     "src/c_api/generated/power_transform_generated.f90": "424b4c3c55ba4a1ab858b41c4e370a095787fec53b9ac524ed859559437b0508",
     "src/c_api/generated/power_transform_nd_generated.f90": "e8b506fc9e291a9f688cff47e819694f9ea013fd0c9aab8243ba813e0e50a812",
     "src/c_api/generated/powerlaw_generated.f90": "664ab55bf7e21adbfbd9f60d0d39d58e5a8a7ce7514dfec6c3571308625129e5",
@@ -4793,6 +4823,7 @@
     "src/c_api/pearson3_probability_bridge.f90": "2ada402b13122bec9627ee27ddc3b95ca529cbb6e2274f4befc04e1d3453b4a3",
     "src/c_api/planck_probability_bridge.f90": "60e5f8a3925191901b293a91813e20aeaead8730f60906d76da1bba1f51e6fc0",
     "src/c_api/poisson_probability_bridge.f90": "caacade442240d4f4d18c99271a5def1113d0f8a0fd08317638c89c72b2f3ebe",
+    "src/c_api/polynomial_values_bridge.f90": "27461c140196c8dce16cfa05dd4c6d411df682cadc692cb12b1d06247026015f",
     "src/c_api/power_transform_bridge.f90": "e6674f3c21d8adcdc5a6dbe42976a7a8fbeda7b3fa76743ea8d6cf3e9a4138d6",
     "src/c_api/power_transform_nd_bridge.f90": "69608bb588c01afe71979fe39350187c216601379c90936b388341598d92b556",
     "src/c_api/powerlaw_probability_bridge.f90": "a77fd26c249a0a3afd77b243454a9660baad95642e4e6f81965c7ad48a744bd0",
@@ -4873,6 +4904,7 @@
     "src/special/legendre_elliptic.f90": "95ae8dd88d375de66afee09c25f3219c9eb651ff00d0a65bad12e879e523f54d",
     "src/special/log_gamma.f90": "6b8eef3378bc4fbad5cd20d89749d849b7367b222a61c416eb7a9605271937b8",
     "src/special/noncentral_distribution_helpers.f90": "38723f3f2ee7d5f3e90a7a74b9de0b4738fa776fb842f514148db7a043f26483",
+    "src/special/orthogonal_polynomials.f90": "0aabae9487c4a29a1ddaaff3453007e081e8b61e04044088d174c4fdd70c3dc3",
     "src/special/orthogonal_roots.f90": "963834ff6810298a8a86290c4addb9f7f3581155ef4b9af25268dfa32dd87014",
     "src/special/owens_t.f90": "6a6cd18eb423e609c390823ac487c6d26248b10c23aa4fdd58a474b86d0212c2",
     "src/special/spherical_bessel.f90": "25da5288cc528f58e0bbb4038b66e8282744115a52f78a4fa7329e9343ae43e3",
@@ -5494,6 +5526,9 @@
     "src/c_api/generated/complex_carlson_values_generated.f90",
     "src/c_api/complex_hankel_values_bridge.f90",
     "src/c_api/generated/complex_hankel_values_generated.f90",
+    "src/special/orthogonal_polynomials.f90",
+    "src/c_api/complex_polynomial_values_bridge.f90",
+    "src/c_api/generated/complex_polynomial_values_generated.f90",
     "src/special/spherical_bessel.f90",
     "src/special/spherical_bessel_complex.f90",
     "src/c_api/complex_spherical_bessel_values_bridge.f90",
@@ -5656,6 +5691,8 @@
     "src/c_api/generated/planck_generated.f90",
     "src/c_api/generated/poisson_binom_generated.f90",
     "src/c_api/generated/poisson_generated.f90",
+    "src/c_api/polynomial_values_bridge.f90",
+    "src/c_api/generated/polynomial_values_generated.f90",
     "src/stats/power_transform_engine.f90",
     "src/c_api/power_transform_bridge.f90",
     "src/c_api/generated/power_transform_generated.f90",

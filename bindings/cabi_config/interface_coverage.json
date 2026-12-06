@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2169,
+    "array_adapters": 2215,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3440,
-    "python": 3347,
+    "exports": 3486,
+    "python": 3393,
     "scalar": 1172
   },
   "procedures": [
@@ -4478,6 +4478,90 @@
       "module": "scifort_complex_hankel_values_bridge",
       "procedure": "values_hankel2e_array",
       "python": "complex_hankel_values.hankel2e_array"
+    },
+    {
+      "array_adapter": "scifort_complex_assoc_laguerre_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_assoc_laguerre_array",
+      "python": "complex_polynomial_values.assoc_laguerre_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_chebyc_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_chebyc_array",
+      "python": "complex_polynomial_values.eval_chebyc_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_chebys_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_chebys_array",
+      "python": "complex_polynomial_values.eval_chebys_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_chebyt_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_chebyt_array",
+      "python": "complex_polynomial_values.eval_chebyt_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_chebyu_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_chebyu_array",
+      "python": "complex_polynomial_values.eval_chebyu_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_gegenbauer_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_gegenbauer_array",
+      "python": "complex_polynomial_values.eval_gegenbauer_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_genlaguerre_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_genlaguerre_array",
+      "python": "complex_polynomial_values.eval_genlaguerre_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_jacobi_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_jacobi_array",
+      "python": "complex_polynomial_values.eval_jacobi_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_laguerre_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_laguerre_array",
+      "python": "complex_polynomial_values.eval_laguerre_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_legendre_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_legendre_array",
+      "python": "complex_polynomial_values.eval_legendre_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_sh_chebyt_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_sh_chebyt_array",
+      "python": "complex_polynomial_values.eval_sh_chebyt_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_sh_chebyu_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_sh_chebyu_array",
+      "python": "complex_polynomial_values.eval_sh_chebyu_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_sh_jacobi_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_sh_jacobi_array",
+      "python": "complex_polynomial_values.eval_sh_jacobi_array"
+    },
+    {
+      "array_adapter": "scifort_complex_eval_sh_legendre_array_f64",
+      "module": "scifort_complex_polynomial_values_bridge",
+      "procedure": "values_eval_sh_legendre_array",
+      "python": "complex_polynomial_values.eval_sh_legendre_array"
     },
     {
       "array_adapter": "scifort_complex_spherical_in_array_f64",
@@ -20454,6 +20538,198 @@
       "python": "poisson.sf",
       "scalar": "scifort_poisson_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_assoc_laguerre_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_assoc_laguerre",
+      "python": "polynomial_values.assoc_laguerre"
+    },
+    {
+      "array_adapter": "scifort_assoc_laguerre_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_assoc_laguerre_array",
+      "python": "polynomial_values.assoc_laguerre_array"
+    },
+    {
+      "array_adapter": "scifort_eval_chebyc_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebyc",
+      "python": "polynomial_values.eval_chebyc"
+    },
+    {
+      "array_adapter": "scifort_eval_chebyc_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebyc_array",
+      "python": "polynomial_values.eval_chebyc_array"
+    },
+    {
+      "array_adapter": "scifort_eval_chebys_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebys",
+      "python": "polynomial_values.eval_chebys"
+    },
+    {
+      "array_adapter": "scifort_eval_chebys_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebys_array",
+      "python": "polynomial_values.eval_chebys_array"
+    },
+    {
+      "array_adapter": "scifort_eval_chebyt_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebyt",
+      "python": "polynomial_values.eval_chebyt"
+    },
+    {
+      "array_adapter": "scifort_eval_chebyt_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebyt_array",
+      "python": "polynomial_values.eval_chebyt_array"
+    },
+    {
+      "array_adapter": "scifort_eval_chebyu_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebyu",
+      "python": "polynomial_values.eval_chebyu"
+    },
+    {
+      "array_adapter": "scifort_eval_chebyu_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_chebyu_array",
+      "python": "polynomial_values.eval_chebyu_array"
+    },
+    {
+      "array_adapter": "scifort_eval_gegenbauer_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_gegenbauer",
+      "python": "polynomial_values.eval_gegenbauer"
+    },
+    {
+      "array_adapter": "scifort_eval_gegenbauer_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_gegenbauer_array",
+      "python": "polynomial_values.eval_gegenbauer_array"
+    },
+    {
+      "array_adapter": "scifort_eval_genlaguerre_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_genlaguerre",
+      "python": "polynomial_values.eval_genlaguerre"
+    },
+    {
+      "array_adapter": "scifort_eval_genlaguerre_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_genlaguerre_array",
+      "python": "polynomial_values.eval_genlaguerre_array"
+    },
+    {
+      "array_adapter": "scifort_eval_hermite_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_hermite",
+      "python": "polynomial_values.eval_hermite"
+    },
+    {
+      "array_adapter": "scifort_eval_hermite_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_hermite_array",
+      "python": "polynomial_values.eval_hermite_array"
+    },
+    {
+      "array_adapter": "scifort_eval_hermitenorm_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_hermitenorm",
+      "python": "polynomial_values.eval_hermitenorm"
+    },
+    {
+      "array_adapter": "scifort_eval_hermitenorm_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_hermitenorm_array",
+      "python": "polynomial_values.eval_hermitenorm_array"
+    },
+    {
+      "array_adapter": "scifort_eval_jacobi_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_jacobi",
+      "python": "polynomial_values.eval_jacobi"
+    },
+    {
+      "array_adapter": "scifort_eval_jacobi_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_jacobi_array",
+      "python": "polynomial_values.eval_jacobi_array"
+    },
+    {
+      "array_adapter": "scifort_eval_laguerre_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_laguerre",
+      "python": "polynomial_values.eval_laguerre"
+    },
+    {
+      "array_adapter": "scifort_eval_laguerre_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_laguerre_array",
+      "python": "polynomial_values.eval_laguerre_array"
+    },
+    {
+      "array_adapter": "scifort_eval_legendre_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_legendre",
+      "python": "polynomial_values.eval_legendre"
+    },
+    {
+      "array_adapter": "scifort_eval_legendre_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_legendre_array",
+      "python": "polynomial_values.eval_legendre_array"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_chebyt_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_chebyt",
+      "python": "polynomial_values.eval_sh_chebyt"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_chebyt_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_chebyt_array",
+      "python": "polynomial_values.eval_sh_chebyt_array"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_chebyu_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_chebyu",
+      "python": "polynomial_values.eval_sh_chebyu"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_chebyu_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_chebyu_array",
+      "python": "polynomial_values.eval_sh_chebyu_array"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_jacobi_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_jacobi",
+      "python": "polynomial_values.eval_sh_jacobi"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_jacobi_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_jacobi_array",
+      "python": "polynomial_values.eval_sh_jacobi_array"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_legendre_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_legendre",
+      "python": "polynomial_values.eval_sh_legendre"
+    },
+    {
+      "array_adapter": "scifort_eval_sh_legendre_array_f64",
+      "module": "scifort_polynomial_values_bridge",
+      "procedure": "values_eval_sh_legendre_array",
+      "python": "polynomial_values.eval_sh_legendre_array"
     },
     {
       "array_adapter": "scifort_boxcox_fit_f64",

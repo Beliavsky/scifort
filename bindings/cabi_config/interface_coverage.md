@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3440 |
+| exports | 3486 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2169 |
+| array_adapters | 2215 |
 | elementwise | 1172 |
-| python | 3347 |
+| python | 3393 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -664,6 +664,20 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_hankel_values_bridge | values_hankel1e_array |  |  | scifort_complex_hankel1e_array_f64 |  | complex_hankel_values.hankel1e_array |
 | scifort_complex_hankel_values_bridge | values_hankel2_array |  |  | scifort_complex_hankel2_array_f64 |  | complex_hankel_values.hankel2_array |
 | scifort_complex_hankel_values_bridge | values_hankel2e_array |  |  | scifort_complex_hankel2e_array_f64 |  | complex_hankel_values.hankel2e_array |
+| scifort_complex_polynomial_values_bridge | values_assoc_laguerre_array |  |  | scifort_complex_assoc_laguerre_array_f64 |  | complex_polynomial_values.assoc_laguerre_array |
+| scifort_complex_polynomial_values_bridge | values_eval_chebyc_array |  |  | scifort_complex_eval_chebyc_array_f64 |  | complex_polynomial_values.eval_chebyc_array |
+| scifort_complex_polynomial_values_bridge | values_eval_chebys_array |  |  | scifort_complex_eval_chebys_array_f64 |  | complex_polynomial_values.eval_chebys_array |
+| scifort_complex_polynomial_values_bridge | values_eval_chebyt_array |  |  | scifort_complex_eval_chebyt_array_f64 |  | complex_polynomial_values.eval_chebyt_array |
+| scifort_complex_polynomial_values_bridge | values_eval_chebyu_array |  |  | scifort_complex_eval_chebyu_array_f64 |  | complex_polynomial_values.eval_chebyu_array |
+| scifort_complex_polynomial_values_bridge | values_eval_gegenbauer_array |  |  | scifort_complex_eval_gegenbauer_array_f64 |  | complex_polynomial_values.eval_gegenbauer_array |
+| scifort_complex_polynomial_values_bridge | values_eval_genlaguerre_array |  |  | scifort_complex_eval_genlaguerre_array_f64 |  | complex_polynomial_values.eval_genlaguerre_array |
+| scifort_complex_polynomial_values_bridge | values_eval_jacobi_array |  |  | scifort_complex_eval_jacobi_array_f64 |  | complex_polynomial_values.eval_jacobi_array |
+| scifort_complex_polynomial_values_bridge | values_eval_laguerre_array |  |  | scifort_complex_eval_laguerre_array_f64 |  | complex_polynomial_values.eval_laguerre_array |
+| scifort_complex_polynomial_values_bridge | values_eval_legendre_array |  |  | scifort_complex_eval_legendre_array_f64 |  | complex_polynomial_values.eval_legendre_array |
+| scifort_complex_polynomial_values_bridge | values_eval_sh_chebyt_array |  |  | scifort_complex_eval_sh_chebyt_array_f64 |  | complex_polynomial_values.eval_sh_chebyt_array |
+| scifort_complex_polynomial_values_bridge | values_eval_sh_chebyu_array |  |  | scifort_complex_eval_sh_chebyu_array_f64 |  | complex_polynomial_values.eval_sh_chebyu_array |
+| scifort_complex_polynomial_values_bridge | values_eval_sh_jacobi_array |  |  | scifort_complex_eval_sh_jacobi_array_f64 |  | complex_polynomial_values.eval_sh_jacobi_array |
+| scifort_complex_polynomial_values_bridge | values_eval_sh_legendre_array |  |  | scifort_complex_eval_sh_legendre_array_f64 |  | complex_polynomial_values.eval_sh_legendre_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_in_array |  |  | scifort_complex_spherical_in_array_f64 |  | complex_spherical_bessel_values.spherical_in_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_jn_array |  |  | scifort_complex_spherical_jn_array_f64 |  | complex_spherical_bessel_values.spherical_jn_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_kn_array |  |  | scifort_complex_spherical_kn_array_f64 |  | complex_spherical_bessel_values.spherical_kn_array |
@@ -2798,6 +2812,38 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_poisson_probability_bridge | poisson_pmf | scifort_poisson_pmf_f64 | scifort_poisson_pmf_vec_f64 |  | scifort_poisson_pmf_elementwise_f64 | poisson.pmf |
 | scifort_poisson_probability_bridge | poisson_ppf | scifort_poisson_ppf_f64 | scifort_poisson_ppf_vec_f64 |  | scifort_poisson_ppf_elementwise_f64 | poisson.ppf |
 | scifort_poisson_probability_bridge | poisson_sf | scifort_poisson_sf_f64 | scifort_poisson_sf_vec_f64 |  | scifort_poisson_sf_elementwise_f64 | poisson.sf |
+| scifort_polynomial_values_bridge | values_assoc_laguerre |  |  | scifort_assoc_laguerre_f64 |  | polynomial_values.assoc_laguerre |
+| scifort_polynomial_values_bridge | values_assoc_laguerre_array |  |  | scifort_assoc_laguerre_array_f64 |  | polynomial_values.assoc_laguerre_array |
+| scifort_polynomial_values_bridge | values_eval_chebyc |  |  | scifort_eval_chebyc_f64 |  | polynomial_values.eval_chebyc |
+| scifort_polynomial_values_bridge | values_eval_chebyc_array |  |  | scifort_eval_chebyc_array_f64 |  | polynomial_values.eval_chebyc_array |
+| scifort_polynomial_values_bridge | values_eval_chebys |  |  | scifort_eval_chebys_f64 |  | polynomial_values.eval_chebys |
+| scifort_polynomial_values_bridge | values_eval_chebys_array |  |  | scifort_eval_chebys_array_f64 |  | polynomial_values.eval_chebys_array |
+| scifort_polynomial_values_bridge | values_eval_chebyt |  |  | scifort_eval_chebyt_f64 |  | polynomial_values.eval_chebyt |
+| scifort_polynomial_values_bridge | values_eval_chebyt_array |  |  | scifort_eval_chebyt_array_f64 |  | polynomial_values.eval_chebyt_array |
+| scifort_polynomial_values_bridge | values_eval_chebyu |  |  | scifort_eval_chebyu_f64 |  | polynomial_values.eval_chebyu |
+| scifort_polynomial_values_bridge | values_eval_chebyu_array |  |  | scifort_eval_chebyu_array_f64 |  | polynomial_values.eval_chebyu_array |
+| scifort_polynomial_values_bridge | values_eval_gegenbauer |  |  | scifort_eval_gegenbauer_f64 |  | polynomial_values.eval_gegenbauer |
+| scifort_polynomial_values_bridge | values_eval_gegenbauer_array |  |  | scifort_eval_gegenbauer_array_f64 |  | polynomial_values.eval_gegenbauer_array |
+| scifort_polynomial_values_bridge | values_eval_genlaguerre |  |  | scifort_eval_genlaguerre_f64 |  | polynomial_values.eval_genlaguerre |
+| scifort_polynomial_values_bridge | values_eval_genlaguerre_array |  |  | scifort_eval_genlaguerre_array_f64 |  | polynomial_values.eval_genlaguerre_array |
+| scifort_polynomial_values_bridge | values_eval_hermite |  |  | scifort_eval_hermite_f64 |  | polynomial_values.eval_hermite |
+| scifort_polynomial_values_bridge | values_eval_hermite_array |  |  | scifort_eval_hermite_array_f64 |  | polynomial_values.eval_hermite_array |
+| scifort_polynomial_values_bridge | values_eval_hermitenorm |  |  | scifort_eval_hermitenorm_f64 |  | polynomial_values.eval_hermitenorm |
+| scifort_polynomial_values_bridge | values_eval_hermitenorm_array |  |  | scifort_eval_hermitenorm_array_f64 |  | polynomial_values.eval_hermitenorm_array |
+| scifort_polynomial_values_bridge | values_eval_jacobi |  |  | scifort_eval_jacobi_f64 |  | polynomial_values.eval_jacobi |
+| scifort_polynomial_values_bridge | values_eval_jacobi_array |  |  | scifort_eval_jacobi_array_f64 |  | polynomial_values.eval_jacobi_array |
+| scifort_polynomial_values_bridge | values_eval_laguerre |  |  | scifort_eval_laguerre_f64 |  | polynomial_values.eval_laguerre |
+| scifort_polynomial_values_bridge | values_eval_laguerre_array |  |  | scifort_eval_laguerre_array_f64 |  | polynomial_values.eval_laguerre_array |
+| scifort_polynomial_values_bridge | values_eval_legendre |  |  | scifort_eval_legendre_f64 |  | polynomial_values.eval_legendre |
+| scifort_polynomial_values_bridge | values_eval_legendre_array |  |  | scifort_eval_legendre_array_f64 |  | polynomial_values.eval_legendre_array |
+| scifort_polynomial_values_bridge | values_eval_sh_chebyt |  |  | scifort_eval_sh_chebyt_f64 |  | polynomial_values.eval_sh_chebyt |
+| scifort_polynomial_values_bridge | values_eval_sh_chebyt_array |  |  | scifort_eval_sh_chebyt_array_f64 |  | polynomial_values.eval_sh_chebyt_array |
+| scifort_polynomial_values_bridge | values_eval_sh_chebyu |  |  | scifort_eval_sh_chebyu_f64 |  | polynomial_values.eval_sh_chebyu |
+| scifort_polynomial_values_bridge | values_eval_sh_chebyu_array |  |  | scifort_eval_sh_chebyu_array_f64 |  | polynomial_values.eval_sh_chebyu_array |
+| scifort_polynomial_values_bridge | values_eval_sh_jacobi |  |  | scifort_eval_sh_jacobi_f64 |  | polynomial_values.eval_sh_jacobi |
+| scifort_polynomial_values_bridge | values_eval_sh_jacobi_array |  |  | scifort_eval_sh_jacobi_array_f64 |  | polynomial_values.eval_sh_jacobi_array |
+| scifort_polynomial_values_bridge | values_eval_sh_legendre |  |  | scifort_eval_sh_legendre_f64 |  | polynomial_values.eval_sh_legendre |
+| scifort_polynomial_values_bridge | values_eval_sh_legendre_array |  |  | scifort_eval_sh_legendre_array_f64 |  | polynomial_values.eval_sh_legendre_array |
 | scifort_power_transform_bridge | power_boxcox_fit |  |  | scifort_boxcox_fit_f64 |  | power_transform.boxcox_fit |
 | scifort_power_transform_bridge | power_boxcox_llf |  |  | scifort_boxcox_llf_f64 |  | power_transform.boxcox_llf |
 | scifort_power_transform_bridge | power_boxcox_llf_columns |  |  | scifort_boxcox_llf_columns_f64 |  | power_transform.boxcox_llf_columns |

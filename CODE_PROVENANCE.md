@@ -1,3 +1,15 @@
+## 2026-12-06 - Orthogonal-polynomial transport
+
+The real/complex evaluator bridges, generation manifests and ABI integration
+tests are original MIT SciFort code. They call the existing orthogonal-polynomial
+module without changing numerical algorithms or coefficients. Native edits add
+procedure summaries only. Existing DLMF Chapter 18 provenance and notices remain
+unchanged; no upstream implementation, constants, dependency or license was
+imported. References use installed SciPy, elementary low-degree identities,
+Hermite/Chebyshev/shifted-family normalization identities, native/C agreement and
+the existing native regression assertions. No complex Hermite implementation or
+noninteger-degree continuation is introduced by this transport batch.
+
 ## 2026-12-06 - Elliptic-function transport
 
 The four scalar/paired-array bridges, generation manifests and ABI integration

@@ -104,6 +104,7 @@ module scifort_orthogonal_polynomials
 contains
 
     pure elemental function assoc_laguerre_real(x, n, k) result(value)
+        !! Evaluate generalized Laguerre with argument order (x,n,k), default k=0.
         real(dp), intent(in) :: x !! finite real evaluation argument
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in), optional :: k !! generalized-Laguerre order, > -1; default 0
@@ -117,6 +118,7 @@ contains
     end function assoc_laguerre_real
 
     pure elemental function assoc_laguerre_complex(x, n, k) result(value)
+        !! Evaluate generalized Laguerre with argument order (x,n,k), default k=0.
         complex(dp), intent(in) :: x !! finite complex evaluation argument
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in), optional :: k !! generalized-Laguerre order, > -1; default 0
@@ -130,6 +132,7 @@ contains
     end function assoc_laguerre_complex
 
     pure elemental function eval_legendre_real(n, x) result(value)
+        !! Evaluate legendre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -138,6 +141,7 @@ contains
     end function eval_legendre_real
 
     pure elemental function eval_legendre_complex(n, x) result(value)
+        !! Evaluate legendre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite complex evaluation argument
         complex(dp) :: value
@@ -173,6 +177,7 @@ contains
     end function eval_legendre_complex
 
     pure elemental function eval_jacobi_real(n, alpha, beta, x) result(value)
+        !! Evaluate jacobi with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: alpha !! Jacobi alpha parameter, > -1
         real(dp), intent(in) :: beta !! Jacobi beta parameter, > -1
@@ -183,6 +188,7 @@ contains
     end function eval_jacobi_real
 
     pure elemental function eval_jacobi_complex(n, alpha, beta, x) result(value)
+        !! Evaluate jacobi with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: alpha !! Jacobi alpha parameter, > -1
         real(dp), intent(in) :: beta !! Jacobi beta parameter, > -1
@@ -233,6 +239,7 @@ contains
     end function eval_jacobi_complex
 
     pure elemental function eval_gegenbauer_real(n, alpha, x) result(value)
+        !! Evaluate gegenbauer with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: alpha !! Gegenbauer parameter, > -1/2
         real(dp), intent(in) :: x !! finite real evaluation argument
@@ -242,6 +249,7 @@ contains
     end function eval_gegenbauer_real
 
     pure elemental function eval_gegenbauer_complex(n, alpha, x) result(value)
+        !! Evaluate gegenbauer with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: alpha !! Gegenbauer parameter, > -1/2
         complex(dp), intent(in) :: x !! finite complex evaluation argument
@@ -279,6 +287,7 @@ contains
     end function eval_gegenbauer_complex
 
     pure elemental function eval_laguerre_real(n, x) result(value)
+        !! Evaluate laguerre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -287,6 +296,7 @@ contains
     end function eval_laguerre_real
 
     pure elemental function eval_laguerre_complex(n, x) result(value)
+        !! Evaluate laguerre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite complex evaluation argument
         complex(dp) :: value
@@ -295,6 +305,7 @@ contains
     end function eval_laguerre_complex
 
     pure elemental function eval_genlaguerre_real(n, alpha, x) result(value)
+        !! Evaluate genlaguerre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: alpha !! generalized-Laguerre parameter, > -1
         real(dp), intent(in) :: x !! finite real evaluation argument
@@ -304,6 +315,7 @@ contains
     end function eval_genlaguerre_real
 
     pure elemental function eval_genlaguerre_complex(n, alpha, x) result(value)
+        !! Evaluate genlaguerre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: alpha !! generalized-Laguerre parameter, > -1
         complex(dp), intent(in) :: x !! finite complex evaluation argument
@@ -341,6 +353,7 @@ contains
     end function eval_genlaguerre_complex
 
     pure elemental function eval_hermite(n, x) result(value)
+        !! Evaluate hermite with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -374,6 +387,7 @@ contains
     end function eval_hermite
 
     pure elemental function eval_hermitenorm(n, x) result(value)
+        !! Evaluate hermitenorm with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -407,6 +421,7 @@ contains
     end function eval_hermitenorm
 
     pure elemental function eval_chebyt_real(n, x) result(value)
+        !! Evaluate chebyt with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -415,6 +430,7 @@ contains
     end function eval_chebyt_real
 
     pure elemental function eval_chebyt_complex(n, x) result(value)
+        !! Evaluate chebyt with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite complex evaluation argument
         complex(dp) :: value
@@ -423,6 +439,7 @@ contains
     end function eval_chebyt_complex
 
     pure elemental function eval_chebyu_real(n, x) result(value)
+        !! Evaluate chebyu with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -431,6 +448,7 @@ contains
     end function eval_chebyu_real
 
     pure elemental function eval_chebyu_complex(n, x) result(value)
+        !! Evaluate chebyu with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite complex evaluation argument
         complex(dp) :: value
@@ -439,6 +457,7 @@ contains
     end function eval_chebyu_complex
 
     pure elemental function eval_chebyc_real(n, x) result(value)
+        !! Evaluate chebyc with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -447,6 +466,7 @@ contains
     end function eval_chebyc_real
 
     pure elemental function eval_chebyc_complex(n, x) result(value)
+        !! Evaluate chebyc with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite complex evaluation argument
         complex(dp) :: value
@@ -455,6 +475,7 @@ contains
     end function eval_chebyc_complex
 
     pure elemental function eval_chebys_real(n, x) result(value)
+        !! Evaluate chebys with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite real evaluation argument
         real(dp) :: value
@@ -463,6 +484,7 @@ contains
     end function eval_chebys_real
 
     pure elemental function eval_chebys_complex(n, x) result(value)
+        !! Evaluate chebys with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite complex evaluation argument
         complex(dp) :: value
@@ -471,6 +493,7 @@ contains
     end function eval_chebys_complex
 
     pure elemental function eval_sh_legendre_real(n, x) result(value)
+        !! Evaluate sh legendre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite shifted argument
         real(dp) :: value
@@ -479,6 +502,7 @@ contains
     end function eval_sh_legendre_real
 
     pure elemental function eval_sh_legendre_complex(n, x) result(value)
+        !! Evaluate sh legendre with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite shifted complex argument
         complex(dp) :: value
@@ -487,6 +511,7 @@ contains
     end function eval_sh_legendre_complex
 
     pure elemental function eval_sh_chebyt_real(n, x) result(value)
+        !! Evaluate sh chebyt with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite shifted argument
         real(dp) :: value
@@ -495,6 +520,7 @@ contains
     end function eval_sh_chebyt_real
 
     pure elemental function eval_sh_chebyt_complex(n, x) result(value)
+        !! Evaluate sh chebyt with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite shifted complex argument
         complex(dp) :: value
@@ -503,6 +529,7 @@ contains
     end function eval_sh_chebyt_complex
 
     pure elemental function eval_sh_chebyu_real(n, x) result(value)
+        !! Evaluate sh chebyu with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: x !! finite shifted argument
         real(dp) :: value
@@ -511,6 +538,7 @@ contains
     end function eval_sh_chebyu_real
 
     pure elemental function eval_sh_chebyu_complex(n, x) result(value)
+        !! Evaluate sh chebyu with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         complex(dp), intent(in) :: x !! finite shifted complex argument
         complex(dp) :: value
@@ -519,6 +547,7 @@ contains
     end function eval_sh_chebyu_complex
 
     pure elemental function eval_sh_jacobi_real(n, p, q, x) result(value)
+        !! Evaluate sh jacobi with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: p !! shifted-Jacobi parameter satisfying p - q > -1
         real(dp), intent(in) :: q !! shifted-Jacobi parameter, > 0
@@ -540,6 +569,7 @@ contains
     end function eval_sh_jacobi_real
 
     pure elemental function eval_sh_jacobi_complex(n, p, q, x) result(value)
+        !! Evaluate sh jacobi with nonnegative integer degree.
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: p !! shifted-Jacobi parameter satisfying p - q > -1
         real(dp), intent(in) :: q !! shifted-Jacobi parameter, > 0

@@ -21107,6 +21107,31 @@
       ],
       "prefix": "values_",
       "defaults": {}
+    },
+    "polynomial_values": {
+      "manifests": [
+        "bindings/cabi_config/polynomial_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_assoc_laguerre": {
+          "k": 0.0
+        },
+        "values_assoc_laguerre_array": {
+          "k": 0.0
+        }
+      }
+    },
+    "complex_polynomial_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_polynomial_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_assoc_laguerre_array": {
+          "k": 0.0
+        }
+      }
     }
   },
   "reduction_facades": {
