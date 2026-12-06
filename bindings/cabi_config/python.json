@@ -21079,6 +21079,34 @@
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "legendre_elliptic_values": {
+      "manifests": [
+        "bindings/cabi_config/legendre_elliptic_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "carlson_elliptic_values": {
+      "manifests": [
+        "bindings/cabi_config/carlson_elliptic_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "complex_carlson_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_carlson_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "jacobi_elliptic_values": {
+      "manifests": [
+        "bindings/cabi_config/jacobi_elliptic_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

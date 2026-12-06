@@ -1,3 +1,12 @@
+## 2026-12-06 - Elliptic-function C and Python interfaces
+
+- Add 27 generated real scalar/bulk and complex bulk interfaces for Legendre
+  integrals, Carlson symmetric forms and four-output Jacobi elliptic values.
+- Document paired shapes, parameter/amplitude conventions, principal values,
+  complex-domain limits, empty arrays and caller-owned result buffers.
+- Preserve numerical bodies, generator implementation and existing BSD Carlson
+  notices; add native/C, C/C++, SciPy, identity and native regression checks.
+
 ## 2026-12-05 - Spherical and Riccati-Bessel interfaces
 
 - Add safe opt-in constant offsets for scalar-derived output dimensions in the

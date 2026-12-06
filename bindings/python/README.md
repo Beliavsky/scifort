@@ -5413,3 +5413,12 @@ The Boolean `derivative` option defaults to false. `api.riccati_bessel` returns
 values and derivatives for orders zero through highest order `n`, deriving exact
 n+1 buffer lengths. See [spherical contracts](../../docs/spherical_values_c_api.md)
 for integer input arrays, native endpoints, output order and buffer/error behavior.
+
+## Elliptic-function values
+
+`api.legendre_elliptic_values` exposes real scalar and paired-array complete/
+incomplete integrals. `api.carlson_elliptic_values` and
+`api.complex_carlson_values` provide real scalar/bulk and complex bulk symmetric
+forms. `api.jacobi_elliptic_values.ellipj` and `ellipj_array` return sn, cn, dn
+and unwrapped amplitude together. See [elliptic contracts](../../docs/elliptic_values_c_api.md)
+for the m parameter, radians, native domains, principal values and output buffers.

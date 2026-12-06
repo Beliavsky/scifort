@@ -155,3 +155,11 @@ C validates dimensions by subtraction after minimum checks; Python validates
 computed lengths before allocation. The reviewed pipeline contains 1040 artifacts.
 Native zero-based Riccati allocations remain inside Fortran and are copied in
 order to caller buffers. Original exact-size string policies remain supported.
+
+
+The [elliptic-function batch](elliptic_values_c_api.md) adds 27 scalar/bulk
+interfaces through four project-owned bridges. Generator implementation is
+unchanged. The reviewed pipeline contains 1056 artifacts, covering Legendre
+integrals, real/complex Carlson forms and four-output Jacobi elliptic calls.
+Paired-array contracts and native parameter, branch and principal-value
+conventions are reviewed independently of observed internal C reachability.

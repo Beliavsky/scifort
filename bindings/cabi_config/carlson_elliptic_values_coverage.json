@@ -1,0 +1,429 @@
+{
+  "generated_symbol_count": 10,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "x",
+        "y",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprc_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprc_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprc_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprd_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprd_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprd_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprf_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprf_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprg",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprg_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprg_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprg_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "p",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprj",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprj_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "y",
+        "z",
+        "p",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_elliprj_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "p": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_elliprj_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 10,
+  "source": "src/c_api/carlson_elliptic_values_bridge.f90",
+  "source_sha256": "9601d0b4643209a6baacc1af62277e8df2260021b7451f877b2b05b6e2d9d1e6"
+}

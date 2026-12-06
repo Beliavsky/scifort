@@ -21,6 +21,7 @@ module scifort_jacobi_elliptic
 contains
 
     pure elemental subroutine ellipj(u, m, sn, cn, dn, ph)
+        !! Evaluate Jacobi sn, cn, dn and unwrapped amplitude for real u and 0 <= m <= 1.
         real(dp), intent(in) :: u !! real argument
         real(dp), intent(in) :: m !! Legendre parameter, in the closed interval [0, 1]
         real(dp), intent(out) :: sn !! Jacobi sn(u|m)

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2142,
+    "array_adapters": 2169,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3413,
-    "python": 3320,
+    "exports": 3440,
+    "python": 3347,
     "scalar": 1172
   },
   "procedures": [
@@ -1346,6 +1346,66 @@
       "python": "burr.sf",
       "scalar": "scifort_burr_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_elliprc_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprc",
+      "python": "carlson_elliptic_values.elliprc"
+    },
+    {
+      "array_adapter": "scifort_elliprc_array_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprc_array",
+      "python": "carlson_elliptic_values.elliprc_array"
+    },
+    {
+      "array_adapter": "scifort_elliprd_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprd",
+      "python": "carlson_elliptic_values.elliprd"
+    },
+    {
+      "array_adapter": "scifort_elliprd_array_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprd_array",
+      "python": "carlson_elliptic_values.elliprd_array"
+    },
+    {
+      "array_adapter": "scifort_elliprf_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprf",
+      "python": "carlson_elliptic_values.elliprf"
+    },
+    {
+      "array_adapter": "scifort_elliprf_array_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprf_array",
+      "python": "carlson_elliptic_values.elliprf_array"
+    },
+    {
+      "array_adapter": "scifort_elliprg_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprg",
+      "python": "carlson_elliptic_values.elliprg"
+    },
+    {
+      "array_adapter": "scifort_elliprg_array_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprg_array",
+      "python": "carlson_elliptic_values.elliprg_array"
+    },
+    {
+      "array_adapter": "scifort_elliprj_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprj",
+      "python": "carlson_elliptic_values.elliprj"
+    },
+    {
+      "array_adapter": "scifort_elliprj_array_f64",
+      "module": "scifort_carlson_elliptic_values_bridge",
+      "procedure": "values_elliprj_array",
+      "python": "carlson_elliptic_values.elliprj_array"
     },
     {
       "array_adapter": "scifort_dirichlet_logpdf_batch_f64",
@@ -4352,6 +4412,36 @@
       "module": "scifort_complex_bessel_values_bridge",
       "procedure": "values_yve_array",
       "python": "complex_bessel_values.yve_array"
+    },
+    {
+      "array_adapter": "scifort_complex_elliprc_array_f64",
+      "module": "scifort_complex_carlson_values_bridge",
+      "procedure": "values_elliprc_array",
+      "python": "complex_carlson_values.elliprc_array"
+    },
+    {
+      "array_adapter": "scifort_complex_elliprd_array_f64",
+      "module": "scifort_complex_carlson_values_bridge",
+      "procedure": "values_elliprd_array",
+      "python": "complex_carlson_values.elliprd_array"
+    },
+    {
+      "array_adapter": "scifort_complex_elliprf_array_f64",
+      "module": "scifort_complex_carlson_values_bridge",
+      "procedure": "values_elliprf_array",
+      "python": "complex_carlson_values.elliprf_array"
+    },
+    {
+      "array_adapter": "scifort_complex_elliprg_array_f64",
+      "module": "scifort_complex_carlson_values_bridge",
+      "procedure": "values_elliprg_array",
+      "python": "complex_carlson_values.elliprg_array"
+    },
+    {
+      "array_adapter": "scifort_complex_elliprj_array_f64",
+      "module": "scifort_complex_carlson_values_bridge",
+      "procedure": "values_elliprj_array",
+      "python": "complex_carlson_values.elliprj_array"
     },
     {
       "array_adapter": "scifort_complex_h1vp_array_f64",
@@ -16419,6 +16509,18 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_ellipj_f64",
+      "module": "scifort_jacobi_elliptic_values_bridge",
+      "procedure": "values_ellipj",
+      "python": "jacobi_elliptic_values.ellipj"
+    },
+    {
+      "array_adapter": "scifort_ellipj_array_f64",
+      "module": "scifort_jacobi_elliptic_values_bridge",
+      "procedure": "values_ellipj_array",
+      "python": "jacobi_elliptic_values.ellipj_array"
+    },
+    {
       "bulk": "scifort_jf_skew_t_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_jf_skew_t_cdf_elementwise_f64",
@@ -17297,6 +17399,66 @@
       "python": "laplace_asymmetric.sf",
       "scalar": "scifort_laplace_asymmetric_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_ellipe_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipe",
+      "python": "legendre_elliptic_values.ellipe"
+    },
+    {
+      "array_adapter": "scifort_ellipe_array_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipe_array",
+      "python": "legendre_elliptic_values.ellipe_array"
+    },
+    {
+      "array_adapter": "scifort_ellipeinc_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipeinc",
+      "python": "legendre_elliptic_values.ellipeinc"
+    },
+    {
+      "array_adapter": "scifort_ellipeinc_array_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipeinc_array",
+      "python": "legendre_elliptic_values.ellipeinc_array"
+    },
+    {
+      "array_adapter": "scifort_ellipk_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipk",
+      "python": "legendre_elliptic_values.ellipk"
+    },
+    {
+      "array_adapter": "scifort_ellipk_array_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipk_array",
+      "python": "legendre_elliptic_values.ellipk_array"
+    },
+    {
+      "array_adapter": "scifort_ellipkinc_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipkinc",
+      "python": "legendre_elliptic_values.ellipkinc"
+    },
+    {
+      "array_adapter": "scifort_ellipkinc_array_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipkinc_array",
+      "python": "legendre_elliptic_values.ellipkinc_array"
+    },
+    {
+      "array_adapter": "scifort_ellipkm1_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipkm1",
+      "python": "legendre_elliptic_values.ellipkm1"
+    },
+    {
+      "array_adapter": "scifort_ellipkm1_array_f64",
+      "module": "scifort_legendre_elliptic_values_bridge",
+      "procedure": "values_ellipkm1_array",
+      "python": "legendre_elliptic_values.ellipkm1_array"
     },
     {
       "bulk": "scifort_levy_l_cdf_vec_f64",

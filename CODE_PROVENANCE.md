@@ -1,3 +1,16 @@
+## 2026-12-06 - Elliptic-function transport
+
+The four scalar/paired-array bridges, generation manifests and ABI integration
+tests are original MIT SciFort code. They call existing Legendre, Carlson and
+Jacobi numerical routines without changing numerical bodies or coefficients.
+Native edits add procedure summaries only. The BSD-3-Clause SPDX identifier,
+Jacob Williams copyright/license/disclaimer and adaptation notice in
+src/special/carlson_elliptic.f90 remain unchanged, as do existing full license
+texts and DLMF-based Legendre/Jacobi/complex Carlson provenance. No upstream
+implementation, constants, license or dependency was imported. References use
+installed SciPy special functions, homogeneity/diagonal/Jacobi identities,
+native/C agreement and existing native numerical regression assertions.
+
 ## 2026-12-05 - Spherical and Riccati-Bessel transport
 
 The constant-offset dimension policy, validation/emission/runtime changes,

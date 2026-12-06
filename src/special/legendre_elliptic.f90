@@ -24,6 +24,7 @@ module scifort_legendre_elliptic
 contains
 
     pure elemental function ellipk(m) result(value)
+        !! Evaluate the complete first-kind elliptic integral K(m) on its real branch.
         real(dp), intent(in) :: m !! Legendre parameter m; real branch requires m <= 1
         real(dp) :: value
 
@@ -41,6 +42,7 @@ contains
     end function ellipk
 
     pure elemental function ellipkm1(p) result(value)
+        !! Evaluate K(1-p) using the complementary parameter p directly.
         real(dp), intent(in) :: p !! complementary parameter p = 1 - m; must be nonnegative
         real(dp) :: value
 
@@ -58,6 +60,7 @@ contains
     end function ellipkm1
 
     pure elemental function ellipe(m) result(value)
+        !! Evaluate the complete second-kind elliptic integral E(m) on its real branch.
         real(dp), intent(in) :: m !! Legendre parameter m; real branch requires m <= 1
         real(dp) :: value
 
@@ -91,6 +94,7 @@ contains
     end function ellipe
 
     pure elemental function ellipkinc(phi, m) result(value)
+        !! Evaluate the incomplete first-kind integral F(phi|m), retaining amplitude periods.
         real(dp), intent(in) :: phi !! real amplitude in radians
         real(dp), intent(in) :: m !! Legendre parameter m; real branch requires m <= 1
         real(dp) :: value
@@ -134,6 +138,7 @@ contains
     end function ellipkinc
 
     pure elemental function ellipeinc(phi, m) result(value)
+        !! Evaluate the incomplete second-kind integral E(phi|m), retaining amplitude periods.
         real(dp), intent(in) :: phi !! real amplitude in radians
         real(dp), intent(in) :: m !! Legendre parameter m; real branch requires m <= 1
         real(dp) :: value

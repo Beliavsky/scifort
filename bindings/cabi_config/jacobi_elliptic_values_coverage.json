@@ -1,0 +1,103 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "u",
+        "m",
+        "sn",
+        "cn",
+        "dn",
+        "ph",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellipj",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellipj_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "u",
+        "m",
+        "sn",
+        "cn",
+        "dn",
+        "ph",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellipj_array",
+      "shape_contract": {
+        "conditions": [
+          {
+            "description": "outputs are empty and no numerical arguments are evaluated",
+            "dimension": "count",
+            "value": 0
+          }
+        ],
+        "definitions": {
+          "count": {
+            "argument": "u",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "cn": [
+          "count"
+        ],
+        "dn": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "ph": [
+          "count"
+        ],
+        "sn": [
+          "count"
+        ],
+        "u": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellipj_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/jacobi_elliptic_values_bridge.f90",
+  "source_sha256": "4651009053907fe05d49d2bc5145894ffe1c39f90dc7810e4e8f46770a508f91"
+}

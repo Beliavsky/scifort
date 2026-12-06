@@ -79,6 +79,7 @@ module scifort_carlson_elliptic
 contains
 
     pure elemental function elliprc_real(x, y) result(value)
+        !! Evaluate Carlson RC with native domain and branch conventions.
         real(dp), intent(in) :: x !! first RC argument; must be nonnegative on the real axis
         real(dp), intent(in) :: y !! nonzero second RC argument; negative values use principal value
         real(dp) :: value
@@ -118,6 +119,7 @@ contains
     end function elliprc_real
 
     pure elemental function elliprf_real(x, y, z) result(value)
+        !! Evaluate Carlson RF with native domain and branch conventions.
         real(dp), intent(in) :: x !! first RF argument; nonnegative
         real(dp), intent(in) :: y !! second RF argument; nonnegative
         real(dp), intent(in) :: z !! third RF argument; nonnegative
@@ -156,6 +158,7 @@ contains
     end function elliprf_real
 
     pure elemental function elliprd_real(x, y, z) result(value)
+        !! Evaluate Carlson RD with native domain and branch conventions.
         real(dp), intent(in) :: x !! first RD argument; nonnegative
         real(dp), intent(in) :: y !! second RD argument; nonnegative
         real(dp), intent(in) :: z !! positive distinguished RD argument
@@ -190,6 +193,7 @@ contains
     end function elliprd_real
 
     pure elemental function elliprj_real(x, y, z, p) result(value)
+        !! Evaluate Carlson RJ with native domain and branch conventions.
         real(dp), intent(in) :: x !! first RJ argument; nonnegative
         real(dp), intent(in) :: y !! second RJ argument; nonnegative
         real(dp), intent(in) :: z !! third RJ argument; nonnegative
@@ -236,6 +240,7 @@ contains
     end function elliprj_real
 
     pure elemental function elliprg_real(x, y, z) result(value)
+        !! Evaluate Carlson RG with native domain and branch conventions.
         real(dp), intent(in) :: x !! first RG argument; nonnegative
         real(dp), intent(in) :: y !! second RG argument; nonnegative
         real(dp), intent(in) :: z !! third RG argument; nonnegative
@@ -286,6 +291,7 @@ contains
     end function elliprg_real
 
     pure elemental function elliprc_complex(x, y) result(value)
+        !! Evaluate Carlson RC with native domain and branch conventions.
         complex(dp), intent(in) :: x !! first complex RC argument; off the negative-real cut
         complex(dp), intent(in) :: y !! nonzero second complex RC argument
         complex(dp) :: value
@@ -332,6 +338,7 @@ contains
     end function elliprc_complex
 
     pure elemental function elliprf_complex(x, y, z) result(value)
+        !! Evaluate Carlson RF with native domain and branch conventions.
         complex(dp), intent(in) :: x !! first complex RF argument; off the negative-real cut
         complex(dp), intent(in) :: y !! second complex RF argument; off the negative-real cut
         complex(dp), intent(in) :: z !! third complex RF argument; off the negative-real cut
@@ -379,6 +386,7 @@ contains
     end function elliprf_complex
 
     pure elemental function elliprd_complex(x, y, z) result(value)
+        !! Evaluate Carlson RD with native domain and branch conventions.
         complex(dp), intent(in) :: x !! first complex RD argument; off the negative-real cut
         complex(dp), intent(in) :: y !! second complex RD argument; off the negative-real cut
         complex(dp), intent(in) :: z !! nonzero complex distinguished RD argument
@@ -424,6 +432,7 @@ contains
     end function elliprd_complex
 
     pure elemental function elliprg_complex(x, y, z) result(value)
+        !! Evaluate Carlson RG with native domain and branch conventions.
         complex(dp), intent(in) :: x !! first complex RG argument; off the negative-real cut
         complex(dp), intent(in) :: y !! second complex RG argument; off the negative-real cut
         complex(dp), intent(in) :: z !! third complex RG argument; off the negative-real cut
@@ -489,6 +498,7 @@ contains
     end function elliprg_complex
 
     pure elemental function elliprj_complex(x, y, z, p) result(value)
+        !! Evaluate Carlson RJ with native domain and branch conventions.
         complex(dp), intent(in) :: x !! first complex RJ symmetric argument
         complex(dp), intent(in) :: y !! second complex RJ symmetric argument
         complex(dp), intent(in) :: z !! third complex RJ symmetric argument

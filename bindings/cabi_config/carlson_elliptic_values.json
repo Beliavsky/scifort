@@ -1,0 +1,220 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/carlson_elliptic_values_bridge.f90",
+  "module": "scifort_carlson_elliptic_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_carlson_elliptic_values",
+  "header_guard": "SCIFORT_GENERATED_CARLSON_ELLIPTIC_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_elliprc": {
+      "symbol": "scifort_elliprc_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprc real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_elliprc_array": {
+      "symbol": "scifort_elliprc_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprc real paired arrays.",
+      "shape_contract": true
+    },
+    "values_elliprf": {
+      "symbol": "scifort_elliprf_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprf real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_elliprf_array": {
+      "symbol": "scifort_elliprf_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprf real paired arrays.",
+      "shape_contract": true
+    },
+    "values_elliprd": {
+      "symbol": "scifort_elliprd_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprd real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_elliprd_array": {
+      "symbol": "scifort_elliprd_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprd real paired arrays.",
+      "shape_contract": true
+    },
+    "values_elliprg": {
+      "symbol": "scifort_elliprg_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprg real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_elliprg_array": {
+      "symbol": "scifort_elliprg_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprg real paired arrays.",
+      "shape_contract": true
+    },
+    "values_elliprj": {
+      "symbol": "scifort_elliprj_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprj real scalar values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_elliprj_array": {
+      "symbol": "scifort_elliprj_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate elliprj real paired arrays.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "number of paired evaluation points, nonnegative",
+    "m": "Legendre parameter m, not modulus k",
+    "p": "Carlson RJ pole argument; native domain applies",
+    "phi": "amplitude in radians",
+    "u": "real Jacobi argument",
+    "x": "first Carlson argument; native domain applies",
+    "y": "second Carlson argument; native domain applies",
+    "z": "third Carlson argument; native domain applies",
+    "value": "elliptic integral value; native special values retained",
+    "sn": "Jacobi sn(u|m)",
+    "cn": "Jacobi cn(u|m)",
+    "dn": "Jacobi dn(u|m)",
+    "ph": "unwrapped Jacobi amplitude in radians",
+    "status": "0 valid call; 1 array shape error; native special values retained"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/carlson_elliptic_values_generated.f90",
+    "header": "include/scifort_generated_carlson_elliptic_values.h",
+    "coverage": "bindings/cabi_config/carlson_elliptic_values_coverage.json",
+    "shape_documentation": "docs/carlson_elliptic_values_shapes.md"
+  }
+}

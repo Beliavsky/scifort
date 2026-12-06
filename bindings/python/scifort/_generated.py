@@ -12504,6 +12504,201 @@ class Bessel_zeros(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('ynp_zeros', {'n': n, 'nt': nt}, out)
 
+class Carlson_elliptic_values(ArrayGroup):
+    _specs = {'elliprc': {'arguments': ['x', 'y', 'value', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['x', 'y'],
+                 'logical_inputs': {},
+                 'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'y': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                 'minimums': {},
+                 'outputs': ['value'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_elliprc_f64'},
+     'elliprc_array': {'arguments': ['x', 'y', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'], 'x': ['count'], 'y': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_elliprc_array_f64'},
+     'elliprd': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['x', 'y', 'z'],
+                 'logical_inputs': {},
+                 'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'y': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'z': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                 'minimums': {},
+                 'outputs': ['value'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_elliprd_f64'},
+     'elliprd_array': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_elliprd_array_f64'},
+     'elliprf': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['x', 'y', 'z'],
+                 'logical_inputs': {},
+                 'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'y': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'z': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                 'minimums': {},
+                 'outputs': ['value'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_elliprf_f64'},
+     'elliprf_array': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_elliprf_array_f64'},
+     'elliprg': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['x', 'y', 'z'],
+                 'logical_inputs': {},
+                 'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'y': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'z': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                 'minimums': {},
+                 'outputs': ['value'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_elliprg_f64'},
+     'elliprg_array': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_elliprg_array_f64'},
+     'elliprj': {'arguments': ['x', 'y', 'z', 'p', 'value', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['x', 'y', 'z', 'p'],
+                 'logical_inputs': {},
+                 'metadata': {'p': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'y': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'z': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                 'minimums': {},
+                 'outputs': ['value'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_elliprj_f64'},
+     'elliprj_array': {'arguments': ['x', 'y', 'z', 'p', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z', 'p'],
+                       'logical_inputs': {},
+                       'metadata': {'p': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'p': ['count'],
+                                  'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_elliprj_array_f64'}}
+
+    def elliprc(self, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprc', {'x': x, 'y': y}, out)
+
+    def elliprc_array(self, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprc_array', {'x': x, 'y': y}, out)
+
+    def elliprd(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprd', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprd_array(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprd_array', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprf(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprf', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprf_array(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprf_array', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprg(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprg', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprg_array(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprg_array', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprj(self, x, y, z, p, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprj', {'x': x, 'y': y, 'z': z, 'p': p}, out)
+
+    def elliprj_array(self, x, y, z, p, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprj_array', {'x': x, 'y': y, 'z': z, 'p': p}, out)
+
 class Censored_bridge(ArrayGroup):
     _specs = {'alpha_loglikelihood': {'arguments': ['uncensored',
                                            'left',
@@ -45025,6 +45220,111 @@ class Complex_bessel_zeros(ArrayGroup):
     def y1p_zeros(self, nt, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('y1p_zeros', {'nt': nt}, out)
+
+class Complex_carlson_values(ArrayGroup):
+    _specs = {'elliprc_array': {'arguments': ['x', 'y', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'], 'x': ['count'], 'y': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_elliprc_array_f64'},
+     'elliprd_array': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_elliprd_array_f64'},
+     'elliprf_array': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_elliprf_array_f64'},
+     'elliprg_array': {'arguments': ['x', 'y', 'z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_elliprg_array_f64'},
+     'elliprj_array': {'arguments': ['x', 'y', 'z', 'p', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y', 'z', 'p'],
+                       'logical_inputs': {},
+                       'metadata': {'p': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'p': ['count'],
+                                  'value': ['count'],
+                                  'x': ['count'],
+                                  'y': ['count'],
+                                  'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_elliprj_array_f64'}}
+
+    def elliprc_array(self, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprc_array', {'x': x, 'y': y}, out)
+
+    def elliprd_array(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprd_array', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprf_array(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprf_array', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprg_array(self, x, y, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprg_array', {'x': x, 'y': y, 'z': z}, out)
+
+    def elliprj_array(self, x, y, z, p, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('elliprj_array', {'x': x, 'y': y, 'z': z, 'p': p}, out)
 
 class Complex_hankel_values(ArrayGroup):
     _specs = {'h1vp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
@@ -87717,6 +88017,53 @@ class Invwishart(ArrayGroup):
         """Return the native array result; optionally use caller-owned out."""
         return self._invoke('var', {'df': df, 'scale': scale}, out)
 
+class Jacobi_elliptic_values(ArrayGroup):
+    _specs = {'ellipj': {'arguments': ['u', 'm', 'sn', 'cn', 'dn', 'ph', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['u', 'm'],
+                'logical_inputs': {},
+                'metadata': {'cn': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'dn': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'm': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'ph': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'sn': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'u': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['sn', 'cn', 'dn', 'ph'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_ellipj_f64'},
+     'ellipj_array': {'arguments': ['u', 'm', 'sn', 'cn', 'dn', 'ph', 'status'],
+                      'definitions': {'count': {'argument': 'u', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['u', 'm'],
+                      'logical_inputs': {},
+                      'metadata': {'cn': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'dn': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'm': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'ph': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'sn': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'u': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['sn', 'cn', 'dn', 'ph'],
+                      'shapes': {'cn': ['count'],
+                                 'dn': ['count'],
+                                 'm': ['count'],
+                                 'ph': ['count'],
+                                 'sn': ['count'],
+                                 'u': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_ellipj_array_f64'}}
+
+    def ellipj(self, u, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipj', {'u': u, 'm': m}, out)
+
+    def ellipj_array(self, u, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipj_array', {'u': u, 'm': m}, out)
+
 class Kde_bridge(ArrayGroup):
     _specs = {'covariance': {'arguments': ['handle', 'matrix', 'status'],
                     'definitions': {'d': {'argument': 'matrix', 'axis': 1}},
@@ -88020,6 +88367,172 @@ class Kde_bridge(ArrayGroup):
     def set_bandwidth(self, handle, bandwidth, factor, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('set_bandwidth', {'handle': handle, 'bandwidth': bandwidth, 'factor': factor}, out)
+
+class Legendre_elliptic_values(ArrayGroup):
+    _specs = {'ellipe': {'arguments': ['m', 'value', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['m'],
+                'logical_inputs': {},
+                'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['value'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_ellipe_f64'},
+     'ellipe_array': {'arguments': ['m', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'm', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['m'],
+                      'logical_inputs': {},
+                      'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'m': ['count'], 'value': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_ellipe_array_f64'},
+     'ellipeinc': {'arguments': ['phi', 'm', 'value', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['phi', 'm'],
+                   'logical_inputs': {},
+                   'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'phi': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                   'minimums': {},
+                   'outputs': ['value'],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_ellipeinc_f64'},
+     'ellipeinc_array': {'arguments': ['phi', 'm', 'value', 'status'],
+                         'definitions': {'count': {'argument': 'phi', 'axis': None}},
+                         'dimensions': ['count'],
+                         'inputs': ['phi', 'm'],
+                         'logical_inputs': {},
+                         'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'phi': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 0},
+                         'outputs': ['value'],
+                         'shapes': {'m': ['count'], 'phi': ['count'], 'value': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_ellipeinc_array_f64'},
+     'ellipk': {'arguments': ['m', 'value', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['m'],
+                'logical_inputs': {},
+                'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['value'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_ellipk_f64'},
+     'ellipk_array': {'arguments': ['m', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'm', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['m'],
+                      'logical_inputs': {},
+                      'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'m': ['count'], 'value': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_ellipk_array_f64'},
+     'ellipkinc': {'arguments': ['phi', 'm', 'value', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['phi', 'm'],
+                   'logical_inputs': {},
+                   'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'phi': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                   'minimums': {},
+                   'outputs': ['value'],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_ellipkinc_f64'},
+     'ellipkinc_array': {'arguments': ['phi', 'm', 'value', 'status'],
+                         'definitions': {'count': {'argument': 'phi', 'axis': None}},
+                         'dimensions': ['count'],
+                         'inputs': ['phi', 'm'],
+                         'logical_inputs': {},
+                         'metadata': {'m': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'phi': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 0},
+                         'outputs': ['value'],
+                         'shapes': {'m': ['count'], 'phi': ['count'], 'value': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_ellipkinc_array_f64'},
+     'ellipkm1': {'arguments': ['p', 'value', 'status'],
+                  'definitions': {},
+                  'dimensions': [],
+                  'inputs': ['p'],
+                  'logical_inputs': {},
+                  'metadata': {'p': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                  'minimums': {},
+                  'outputs': ['value'],
+                  'shapes': {},
+                  'status': 'status',
+                  'symbol': 'scifort_ellipkm1_f64'},
+     'ellipkm1_array': {'arguments': ['p', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'p', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['p'],
+                        'logical_inputs': {},
+                        'metadata': {'p': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'p': ['count'], 'value': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_ellipkm1_array_f64'}}
+
+    def ellipe(self, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipe', {'m': m}, out)
+
+    def ellipe_array(self, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipe_array', {'m': m}, out)
+
+    def ellipeinc(self, phi, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipeinc', {'phi': phi, 'm': m}, out)
+
+    def ellipeinc_array(self, phi, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipeinc_array', {'phi': phi, 'm': m}, out)
+
+    def ellipk(self, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipk', {'m': m}, out)
+
+    def ellipk_array(self, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipk_array', {'m': m}, out)
+
+    def ellipkinc(self, phi, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipkinc', {'phi': phi, 'm': m}, out)
+
+    def ellipkinc_array(self, phi, m, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipkinc_array', {'phi': phi, 'm': m}, out)
+
+    def ellipkm1(self, p, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipkm1', {'p': p}, out)
+
+    def ellipkm1_array(self, p, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ellipkm1_array', {'p': p}, out)
 
 class Likelihood_bridge(ArrayGroup):
     _specs = {'alpha_loglikelihood': {'arguments': ['data', 'a', 'loc', 'scale', 'value', 'status'],
@@ -129115,11 +129628,13 @@ class API(Library):
         self.airy_zeros = Airy_zeros(self._library)
         self.bessel_derivatives = Bessel_derivatives(self._library)
         self.bessel_zeros = Bessel_zeros(self._library)
+        self.carlson_elliptic_values = Carlson_elliptic_values(self._library)
         self.censored_bridge = Censored_bridge(self._library)
         self.censored_nd = Censored_nd(self._library)
         self.complex_bessel_derivatives = Complex_bessel_derivatives(self._library)
         self.complex_bessel_values = Complex_bessel_values(self._library)
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
+        self.complex_carlson_values = Complex_carlson_values(self._library)
         self.complex_hankel_values = Complex_hankel_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
         self.density_batch = Density_batch(self._library)
@@ -129132,7 +129647,9 @@ class API(Library):
         self.hankel_values = Hankel_values(self._library)
         self.integrals = Integrals(self._library)
         self.invwishart = Invwishart(self._library)
+        self.jacobi_elliptic_values = Jacobi_elliptic_values(self._library)
         self.kde_bridge = Kde_bridge(self._library)
+        self.legendre_elliptic_values = Legendre_elliptic_values(self._library)
         self.likelihood_bridge = Likelihood_bridge(self._library)
         self.likelihood_nd = Likelihood_nd(self._library)
         self.linalg = Linalg(self._library)

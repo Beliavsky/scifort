@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3413 |
+| exports | 3440 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2142 |
+| array_adapters | 2169 |
 | elementwise | 1172 |
-| python | 3320 |
+| python | 3347 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -158,6 +158,16 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_burr_probability_bridge | burr_pdf | scifort_burr_pdf_f64 | scifort_burr_pdf_vec_f64 |  | scifort_burr_pdf_elementwise_f64 | burr.pdf |
 | scifort_burr_probability_bridge | burr_ppf | scifort_burr_ppf_f64 | scifort_burr_ppf_vec_f64 |  | scifort_burr_ppf_elementwise_f64 | burr.ppf |
 | scifort_burr_probability_bridge | burr_sf | scifort_burr_sf_f64 | scifort_burr_sf_vec_f64 |  | scifort_burr_sf_elementwise_f64 | burr.sf |
+| scifort_carlson_elliptic_values_bridge | values_elliprc |  |  | scifort_elliprc_f64 |  | carlson_elliptic_values.elliprc |
+| scifort_carlson_elliptic_values_bridge | values_elliprc_array |  |  | scifort_elliprc_array_f64 |  | carlson_elliptic_values.elliprc_array |
+| scifort_carlson_elliptic_values_bridge | values_elliprd |  |  | scifort_elliprd_f64 |  | carlson_elliptic_values.elliprd |
+| scifort_carlson_elliptic_values_bridge | values_elliprd_array |  |  | scifort_elliprd_array_f64 |  | carlson_elliptic_values.elliprd_array |
+| scifort_carlson_elliptic_values_bridge | values_elliprf |  |  | scifort_elliprf_f64 |  | carlson_elliptic_values.elliprf |
+| scifort_carlson_elliptic_values_bridge | values_elliprf_array |  |  | scifort_elliprf_array_f64 |  | carlson_elliptic_values.elliprf_array |
+| scifort_carlson_elliptic_values_bridge | values_elliprg |  |  | scifort_elliprg_f64 |  | carlson_elliptic_values.elliprg |
+| scifort_carlson_elliptic_values_bridge | values_elliprg_array |  |  | scifort_elliprg_array_f64 |  | carlson_elliptic_values.elliprg_array |
+| scifort_carlson_elliptic_values_bridge | values_elliprj |  |  | scifort_elliprj_f64 |  | carlson_elliptic_values.elliprj |
+| scifort_carlson_elliptic_values_bridge | values_elliprj_array |  |  | scifort_elliprj_array_f64 |  | carlson_elliptic_values.elliprj_array |
 | scifort_categorical_density_batch_bridge | density_dirichlet_logpdf |  |  | scifort_dirichlet_logpdf_batch_f64 |  | density_batch.dirichlet_logpdf |
 | scifort_categorical_density_batch_bridge | density_dirichlet_multinomial_logpmf |  |  | scifort_dirichlet_multinomial_logpmf_batch_f64 |  | density_batch.dirichlet_multinomial_logpmf |
 | scifort_categorical_density_batch_bridge | density_dirichlet_multinomial_pmf |  |  | scifort_dirichlet_multinomial_pmf_batch_f64 |  | density_batch.dirichlet_multinomial_pmf |
@@ -643,6 +653,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_bessel_values_bridge | values_kve_array |  |  | scifort_complex_kve_array_f64 |  | complex_bessel_values.kve_array |
 | scifort_complex_bessel_values_bridge | values_yv_array |  |  | scifort_complex_yv_array_f64 |  | complex_bessel_values.yv_array |
 | scifort_complex_bessel_values_bridge | values_yve_array |  |  | scifort_complex_yve_array_f64 |  | complex_bessel_values.yve_array |
+| scifort_complex_carlson_values_bridge | values_elliprc_array |  |  | scifort_complex_elliprc_array_f64 |  | complex_carlson_values.elliprc_array |
+| scifort_complex_carlson_values_bridge | values_elliprd_array |  |  | scifort_complex_elliprd_array_f64 |  | complex_carlson_values.elliprd_array |
+| scifort_complex_carlson_values_bridge | values_elliprf_array |  |  | scifort_complex_elliprf_array_f64 |  | complex_carlson_values.elliprf_array |
+| scifort_complex_carlson_values_bridge | values_elliprg_array |  |  | scifort_complex_elliprg_array_f64 |  | complex_carlson_values.elliprg_array |
+| scifort_complex_carlson_values_bridge | values_elliprj_array |  |  | scifort_complex_elliprj_array_f64 |  | complex_carlson_values.elliprj_array |
 | scifort_complex_hankel_values_bridge | values_h1vp_array |  |  | scifort_complex_h1vp_array_f64 |  | complex_hankel_values.h1vp_array |
 | scifort_complex_hankel_values_bridge | values_h2vp_array |  |  | scifort_complex_h2vp_array_f64 |  | complex_hankel_values.h2vp_array |
 | scifort_complex_hankel_values_bridge | values_hankel1_array |  |  | scifort_complex_hankel1_array_f64 |  | complex_hankel_values.hankel1_array |
@@ -2335,6 +2350,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_irwinhall_probability_bridge | irwinhall_pdf | scifort_irwinhall_pdf_f64 | scifort_irwinhall_pdf_vec_f64 |  | scifort_irwinhall_pdf_elementwise_f64 | irwinhall.pdf |
 | scifort_irwinhall_probability_bridge | irwinhall_ppf | scifort_irwinhall_ppf_f64 | scifort_irwinhall_ppf_vec_f64 |  | scifort_irwinhall_ppf_elementwise_f64 | irwinhall.ppf |
 | scifort_irwinhall_probability_bridge | irwinhall_sf | scifort_irwinhall_sf_f64 | scifort_irwinhall_sf_vec_f64 |  | scifort_irwinhall_sf_elementwise_f64 | irwinhall.sf |
+| scifort_jacobi_elliptic_values_bridge | values_ellipj |  |  | scifort_ellipj_f64 |  | jacobi_elliptic_values.ellipj |
+| scifort_jacobi_elliptic_values_bridge | values_ellipj_array |  |  | scifort_ellipj_array_f64 |  | jacobi_elliptic_values.ellipj_array |
 | scifort_jf_skew_t_probability_bridge | jf_skew_t_cdf | scifort_jf_skew_t_cdf_f64 | scifort_jf_skew_t_cdf_vec_f64 |  | scifort_jf_skew_t_cdf_elementwise_f64 | jf_skew_t.cdf |
 | scifort_jf_skew_t_probability_bridge | jf_skew_t_isf | scifort_jf_skew_t_isf_f64 | scifort_jf_skew_t_isf_vec_f64 |  | scifort_jf_skew_t_isf_elementwise_f64 | jf_skew_t.isf |
 | scifort_jf_skew_t_probability_bridge | jf_skew_t_logcdf | scifort_jf_skew_t_logcdf_f64 | scifort_jf_skew_t_logcdf_vec_f64 |  | scifort_jf_skew_t_logcdf_elementwise_f64 | jf_skew_t.logcdf |
@@ -2423,6 +2440,16 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_pdf | scifort_laplace_asymmetric_pdf_f64 | scifort_laplace_asymmetric_pdf_vec_f64 |  | scifort_laplace_asymmetric_pdf_elementwise_f64 | laplace_asymmetric.pdf |
 | scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_ppf | scifort_laplace_asymmetric_ppf_f64 | scifort_laplace_asymmetric_ppf_vec_f64 |  | scifort_laplace_asymmetric_ppf_elementwise_f64 | laplace_asymmetric.ppf |
 | scifort_laplace_asymmetric_probability_bridge | laplace_asymmetric_sf | scifort_laplace_asymmetric_sf_f64 | scifort_laplace_asymmetric_sf_vec_f64 |  | scifort_laplace_asymmetric_sf_elementwise_f64 | laplace_asymmetric.sf |
+| scifort_legendre_elliptic_values_bridge | values_ellipe |  |  | scifort_ellipe_f64 |  | legendre_elliptic_values.ellipe |
+| scifort_legendre_elliptic_values_bridge | values_ellipe_array |  |  | scifort_ellipe_array_f64 |  | legendre_elliptic_values.ellipe_array |
+| scifort_legendre_elliptic_values_bridge | values_ellipeinc |  |  | scifort_ellipeinc_f64 |  | legendre_elliptic_values.ellipeinc |
+| scifort_legendre_elliptic_values_bridge | values_ellipeinc_array |  |  | scifort_ellipeinc_array_f64 |  | legendre_elliptic_values.ellipeinc_array |
+| scifort_legendre_elliptic_values_bridge | values_ellipk |  |  | scifort_ellipk_f64 |  | legendre_elliptic_values.ellipk |
+| scifort_legendre_elliptic_values_bridge | values_ellipk_array |  |  | scifort_ellipk_array_f64 |  | legendre_elliptic_values.ellipk_array |
+| scifort_legendre_elliptic_values_bridge | values_ellipkinc |  |  | scifort_ellipkinc_f64 |  | legendre_elliptic_values.ellipkinc |
+| scifort_legendre_elliptic_values_bridge | values_ellipkinc_array |  |  | scifort_ellipkinc_array_f64 |  | legendre_elliptic_values.ellipkinc_array |
+| scifort_legendre_elliptic_values_bridge | values_ellipkm1 |  |  | scifort_ellipkm1_f64 |  | legendre_elliptic_values.ellipkm1 |
+| scifort_legendre_elliptic_values_bridge | values_ellipkm1_array |  |  | scifort_ellipkm1_array_f64 |  | legendre_elliptic_values.ellipkm1_array |
 | scifort_levy_l_probability_bridge | levy_l_cdf | scifort_levy_l_cdf_f64 | scifort_levy_l_cdf_vec_f64 |  | scifort_levy_l_cdf_elementwise_f64 | levy_l.cdf |
 | scifort_levy_l_probability_bridge | levy_l_isf | scifort_levy_l_isf_f64 | scifort_levy_l_isf_vec_f64 |  | scifort_levy_l_isf_elementwise_f64 | levy_l.isf |
 | scifort_levy_l_probability_bridge | levy_l_logcdf | scifort_levy_l_logcdf_f64 | scifort_levy_l_logcdf_vec_f64 |  | scifort_levy_l_logcdf_elementwise_f64 | levy_l.logcdf |

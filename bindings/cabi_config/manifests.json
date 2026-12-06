@@ -190,5 +190,9 @@
   "complex_hankel_values.json",
   "spherical_bessel_values.json",
   "complex_spherical_bessel_values.json",
-  "riccati_bessel.json"
+  "riccati_bessel.json",
+  "legendre_elliptic_values.json",
+  "carlson_elliptic_values.json",
+  "complex_carlson_values.json",
+  "jacobi_elliptic_values.json"
 ]
