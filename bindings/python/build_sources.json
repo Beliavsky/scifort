@@ -2,11 +2,13 @@
   "array_groups": [
     "airy_values",
     "airy_zeros",
+    "associated_legendre_values",
     "bessel_derivatives",
     "bessel_zeros",
     "carlson_elliptic_values",
     "censored_bridge",
     "censored_nd",
+    "complex_associated_legendre_values",
     "complex_bessel_derivatives",
     "complex_bessel_values",
     "complex_bessel_zeros",
@@ -603,6 +605,10 @@
       "src/kinds.f90",
       "src/stats/argus.f90"
     ],
+    "src/c_api/associated_legendre_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/associated_legendre.f90"
+    ],
     "src/c_api/bernoulli_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/bernoulli.f90"
@@ -669,6 +675,10 @@
     "src/c_api/chi_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/chi.f90"
+    ],
+    "src/c_api/complex_associated_legendre_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/associated_legendre.f90"
     ],
     "src/c_api/complex_bessel_derivatives_bridge.f90": [
       "src/kinds.f90",
@@ -856,6 +866,10 @@
       "src/c_api/argus_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/associated_legendre_values_generated.f90": [
+      "src/c_api/associated_legendre_values_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/bernoulli_generated.f90": [
       "src/c_api/bernoulli_probability_bridge.f90",
       "src/kinds.f90"
@@ -930,6 +944,10 @@
     ],
     "src/c_api/generated/chi_generated.f90": [
       "src/c_api/chi_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/complex_associated_legendre_values_generated.f90": [
+      "src/c_api/complex_associated_legendre_values_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/complex_bessel_derivatives_generated.f90": [
@@ -2492,6 +2510,14 @@
       "src/special/bessel_jy.f90",
       "src/special/bessel_order.f90"
     ],
+    "src/special/associated_legendre.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/elementary.f90",
+      "src/special/gamma_family.f90",
+      "src/special/hypergeometric.f90"
+    ],
     "src/special/bessel_classic.f90": [
       "src/kinds.f90",
       "src/math.f90",
@@ -3816,6 +3842,8 @@
     "scifort_arcsine_probability_bridge": "src/c_api/arcsine_probability_bridge.f90",
     "scifort_argus": "src/stats/argus.f90",
     "scifort_argus_probability_bridge": "src/c_api/argus_probability_bridge.f90",
+    "scifort_associated_legendre": "src/special/associated_legendre.f90",
+    "scifort_associated_legendre_values_bridge": "src/c_api/associated_legendre_values_bridge.f90",
     "scifort_bernoulli": "src/stats/bernoulli.f90",
     "scifort_bernoulli_probability_bridge": "src/c_api/bernoulli_probability_bridge.f90",
     "scifort_bessel_classic": "src/special/bessel_classic.f90",
@@ -3850,6 +3878,7 @@
     "scifort_c_api_generated_anglit": "src/c_api/generated/anglit_generated.f90",
     "scifort_c_api_generated_arcsine": "src/c_api/generated/arcsine_generated.f90",
     "scifort_c_api_generated_argus": "src/c_api/generated/argus_generated.f90",
+    "scifort_c_api_generated_associated_legendre_values": "src/c_api/generated/associated_legendre_values_generated.f90",
     "scifort_c_api_generated_bernoulli": "src/c_api/generated/bernoulli_generated.f90",
     "scifort_c_api_generated_bessel_derivatives": "src/c_api/generated/bessel_derivatives_generated.f90",
     "scifort_c_api_generated_bessel_zeros": "src/c_api/generated/bessel_zeros_generated.f90",
@@ -3869,6 +3898,7 @@
     "scifort_c_api_generated_censored_nd": "src/c_api/generated/censored_nd_generated.f90",
     "scifort_c_api_generated_chi": "src/c_api/generated/chi_generated.f90",
     "scifort_c_api_generated_chi2": "src/c_api/generated/chi2_generated.f90",
+    "scifort_c_api_generated_complex_associated_legendre_values": "src/c_api/generated/complex_associated_legendre_values_generated.f90",
     "scifort_c_api_generated_complex_bessel_derivatives": "src/c_api/generated/complex_bessel_derivatives_generated.f90",
     "scifort_c_api_generated_complex_bessel_values": "src/c_api/generated/complex_bessel_values_generated.f90",
     "scifort_c_api_generated_complex_bessel_zeros": "src/c_api/generated/complex_bessel_zeros_generated.f90",
@@ -4052,6 +4082,7 @@
     "scifort_chi": "src/stats/chi.f90",
     "scifort_chi2": "src/stats/chi2.f90",
     "scifort_chi_probability_bridge": "src/c_api/chi_probability_bridge.f90",
+    "scifort_complex_associated_legendre_values_bridge": "src/c_api/complex_associated_legendre_values_bridge.f90",
     "scifort_complex_bessel_derivatives_bridge": "src/c_api/complex_bessel_derivatives_bridge.f90",
     "scifort_complex_bessel_values_bridge": "src/c_api/complex_bessel_values_bridge.f90",
     "scifort_complex_carlson_values_bridge": "src/c_api/complex_carlson_values_bridge.f90",
@@ -4510,6 +4541,7 @@
     "src/c_api/anglit_probability_bridge.f90": "e606ebe699e7d94c1de2b4f8b10537928cc8fc7bf62cb85884fbea91de1f1a92",
     "src/c_api/arcsine_probability_bridge.f90": "f8fac5a4b866bdfa86955cc5062d73022a89ae04ddd4145b6d9c736f2e29a4f8",
     "src/c_api/argus_probability_bridge.f90": "7a28abbe7afe1ab54314f09b15366dac4ed975ace24eda02eacbf409fafa2188",
+    "src/c_api/associated_legendre_values_bridge.f90": "8fe68700e5c2026727d4215d4e0eca07b430def1b9eafbbf0b456386db184624",
     "src/c_api/bernoulli_probability_bridge.f90": "10631c88593de69740d149f49df603c2978f9453f7eac231087752a3d0fe0667",
     "src/c_api/bessel_derivatives_bridge.f90": "e3d84f6da26159a2b370902db239268ef84b7e6b829b622f7a9ca011f36ecd82",
     "src/c_api/betabinom_probability_bridge.f90": "67f609611a62a071941e3164e7b0c9beeade421dfad4ed47dad637714d31d210",
@@ -4525,6 +4557,7 @@
     "src/c_api/censored_bridge.f90": "ee6ed42e5d7f0124a2732ff399f6098cb7eaca52adb6dabf375e4b6d6c8baf73",
     "src/c_api/censored_nd_bridge.f90": "b1c5ae1bc04b20c2a13db4521af631d7a10fcdae3010a3251c5c963c8030085f",
     "src/c_api/chi_probability_bridge.f90": "e7e77a758fd7f63aa9de3ae070a7ada22a79dac56ff840305ea68343bfec6b9a",
+    "src/c_api/complex_associated_legendre_values_bridge.f90": "b8ebabd32e390388b6b1752222b93a1eb5be6c085408897dab4ebc4b6c39945c",
     "src/c_api/complex_bessel_derivatives_bridge.f90": "931742344e759bbdf68d6aceef59d91f9e6f79c2e48f96914e16cea2699d5537",
     "src/c_api/complex_bessel_values_bridge.f90": "a43f55d18a34162a0f6ecad6463f72355582fe6a821b7630ad98c9ff6c06d56e",
     "src/c_api/complex_carlson_values_bridge.f90": "261ec19a48c39e0b40883d21372a824260317e94913a0a8dc5ce1744bc1c012a",
@@ -4564,6 +4597,7 @@
     "src/c_api/generated/anglit_generated.f90": "710078545dff34cfc172f0bb83ddec83527c1a2f475bbaddc12468fe13bc0d5b",
     "src/c_api/generated/arcsine_generated.f90": "a62d7dd10add6eefdac0a9791e8a4083bfae9d52f159398f8e31a96d22f24560",
     "src/c_api/generated/argus_generated.f90": "2182e1ff7391ea56c6d69ebd2c20ab7c0430ddacf769f397e03a30fa2d18e20d",
+    "src/c_api/generated/associated_legendre_values_generated.f90": "5620509c3846a1552a947216b800cdbc3c36492ab1e0b49e4c024b0bc4083ef6",
     "src/c_api/generated/bernoulli_generated.f90": "98af782d2ccfd0c00db6046a78e2af0c8d138b461572b04e00aa76a25b83adf3",
     "src/c_api/generated/bessel_derivatives_generated.f90": "f3e7de16430deb4a4d24a9a08eb9ca848437ee9fc12dff3c818244ebf0a85569",
     "src/c_api/generated/bessel_zeros_generated.f90": "c9eaafdc32440e6d2037536c31cc90b280964552db6b6b69c8e5a9d994f60502",
@@ -4583,6 +4617,7 @@
     "src/c_api/generated/censored_nd_generated.f90": "cb18b4736b61e66a0c303431a233cad6ccc3bcc750d4139d883ebc25bdcc1ea3",
     "src/c_api/generated/chi2_generated.f90": "eb77a10fcddecf5889c3580d3e03c8cd9ab4accfcb1188ba9d9ac019a55ed458",
     "src/c_api/generated/chi_generated.f90": "f8780b2b72ca75a90b22d84d8f59f29e3dab318364e1ef4dea1804f13f079605",
+    "src/c_api/generated/complex_associated_legendre_values_generated.f90": "b5b8a3b927e5389962edf0e827545dd253e28f7cc3954dacf09b6c0fcbec1725",
     "src/c_api/generated/complex_bessel_derivatives_generated.f90": "113963c9fb08db1d06a544c0db95978be87d2c13f9e031fdbe627e823b17aeb3",
     "src/c_api/generated/complex_bessel_values_generated.f90": "edce52dc75388d97be72cbfbfde390af1697be6d289ebcd87301271557ca4246",
     "src/c_api/generated/complex_bessel_zeros_generated.f90": "9a53ada6ebad1e55d28a24a62b3294fbd173ba28a7300127e61604f00b21fb79",
@@ -4878,6 +4913,7 @@
     "src/random.f90": "47d6780213372febbbaabea82cf8acb52acb5425e9eced867f4750a8d6a3d098",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
+    "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
     "src/special/bessel_complex.f90": "678a3b6b7891a3ac80f0c1c52d3821cef35e497c518d741bdff85846662cfabf",
     "src/special/bessel_derivatives.f90": "82c6c923360266f7b34bc05ec673a94d5bca508cad2003fd5093b346377d2852",
@@ -5473,6 +5509,10 @@
     "src/c_api/generated/anglit_generated.f90",
     "src/c_api/generated/arcsine_generated.f90",
     "src/c_api/generated/argus_generated.f90",
+    "src/special/hypergeometric.f90",
+    "src/special/associated_legendre.f90",
+    "src/c_api/associated_legendre_values_bridge.f90",
+    "src/c_api/generated/associated_legendre_values_generated.f90",
     "src/c_api/generated/bernoulli_generated.f90",
     "src/special/bessel_derivatives.f90",
     "src/c_api/bessel_derivatives_bridge.f90",
@@ -5517,6 +5557,8 @@
     "src/c_api/generated/censored_nd_generated.f90",
     "src/c_api/generated/chi2_generated.f90",
     "src/c_api/generated/chi_generated.f90",
+    "src/c_api/complex_associated_legendre_values_bridge.f90",
+    "src/c_api/generated/complex_associated_legendre_values_generated.f90",
     "src/c_api/complex_bessel_derivatives_bridge.f90",
     "src/c_api/generated/complex_bessel_derivatives_generated.f90",
     "src/c_api/complex_bessel_values_bridge.f90",
@@ -5566,7 +5608,6 @@
     "src/special/distribution_helpers.f90",
     "src/special/gamma_combinatorics.f90",
     "src/special/factorials.f90",
-    "src/special/hypergeometric.f90",
     "src/special/noncentral_distribution_helpers.f90",
     "src/c_api/distribution_special_bridge.f90",
     "src/c_api/generated/distribution_special_generated.f90",

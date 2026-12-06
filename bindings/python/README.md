@@ -5431,3 +5431,15 @@ complex support. Degree arrays contain integers. Associated Laguerre retains
 argument order `(x,n,k)` and Python default `k=0`, uniform across a batch.
 See [polynomial contracts](../../docs/polynomial_values_c_api.md) for parameters,
 normalizations, shifted forms, degree limits and output buffers.
+
+## Legendre and spherical-harmonic values
+
+`api.associated_legendre_values` provides real Legendre/Ferrers values,
+associated and spherical functions, derivatives, P tables and Q sequences.
+Spherical harmonics have complex outputs. `api.complex_associated_legendre_values`
+provides the native complex-argument Legendre and associated-Legendre variants;
+a complex evaluation point is passed as a length-one array.
+
+See [Legendre and harmonic contracts](../../docs/associated_legendre_c_api.md)
+for derivative axes, signed-order indexing, branch conventions, normalization,
+integer safety limits and caller-owned buffers.

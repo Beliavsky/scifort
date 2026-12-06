@@ -298,7 +298,8 @@ class ArrayGroup:
                 rule = spec['dimension_inputs'][dim]
                 arg = rule if isinstance(rule, str) else rule['argument']
                 offset = 0 if isinstance(rule, str) else rule['offset']
-                length = int(originals[arg]) + offset
+                multiplier = 1 if isinstance(rule, str) else rule.get('multiplier', 1)
+                length = multiplier * int(originals[arg]) + offset
                 if not spec['minimums'][dim] <= length <= np.iinfo(np.intc).max:
                     raise ValueError(f'{dim} is outside the supported C integer extent range')
                 dimensions[dim] = length

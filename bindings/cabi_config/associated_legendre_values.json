@@ -1,0 +1,698 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/associated_legendre_values_bridge.f90",
+  "module": "scifort_associated_legendre_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_associated_legendre_values",
+  "header_guard": "SCIFORT_GENERATED_ASSOCIATED_LEGENDRE_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_lpmv": {
+      "symbol": "scifort_lpmv_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate lpmv using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_legendre_p": {
+      "symbol": "scifort_legendre_p_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate legendre_p using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_assoc_legendre_p": {
+      "symbol": "scifort_assoc_legendre_p_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate assoc_legendre_p using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "values_sph_legendre_p": {
+      "symbol": "scifort_sph_legendre_p_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate sph_legendre_p using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_sph_harm_y": {
+      "symbol": "scifort_sph_harm_y_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate sph_harm_y using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_legendre_p_derivatives": {
+      "symbol": "scifort_legendre_p_derivatives_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate legendre_p_derivatives using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_assoc_legendre_p_derivatives": {
+      "symbol": "scifort_assoc_legendre_p_derivatives_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate assoc_legendre_p_derivatives using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      },
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "values_sph_legendre_p_derivatives": {
+      "symbol": "scifort_sph_legendre_p_derivatives_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate sph_legendre_p_derivatives using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_sph_harm_y_derivatives": {
+      "symbol": "scifort_sph_harm_y_derivatives_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "derivative_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate sph_harm_y_derivatives using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_legendre_p_all": {
+      "symbol": "scifort_legendre_p_all_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        },
+        {
+          "name": "degree_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "degree_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate legendre_p_all using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        },
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_assoc_legendre_p_all": {
+      "symbol": "scifort_assoc_legendre_p_all_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        },
+        {
+          "name": "degree_count",
+          "minimum": 1
+        },
+        {
+          "name": "order_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "degree_count",
+          "order_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate assoc_legendre_p_all using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        },
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "order_count": {
+          "argument": "m",
+          "offset": 1,
+          "multiplier": 2
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      },
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        }
+      }
+    },
+    "values_sph_legendre_p_all": {
+      "symbol": "scifort_sph_legendre_p_all_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        },
+        {
+          "name": "degree_count",
+          "minimum": 1
+        },
+        {
+          "name": "order_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "degree_count",
+          "order_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate sph_legendre_p_all using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        },
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "order_count": {
+          "argument": "m",
+          "offset": 1,
+          "multiplier": 2
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_sph_harm_y_all": {
+      "symbol": "scifort_sph_harm_y_all_f64",
+      "dimensions": [
+        {
+          "name": "derivative_count",
+          "minimum": 1
+        },
+        {
+          "name": "degree_count",
+          "minimum": 1
+        },
+        {
+          "name": "order_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "derivative_count",
+          "degree_count",
+          "order_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate sph_harm_y_all using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        },
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "order_count": {
+          "argument": "m",
+          "offset": 1,
+          "multiplier": 2
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "m": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "diff_n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_lqn": {
+      "symbol": "scifort_lqn_f64",
+      "dimensions": [
+        {
+          "name": "degree_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "qn": [
+          "degree_count"
+        ],
+        "qnd": [
+          "degree_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate lqn using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "qn",
+        "qnd"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_lqmn": {
+      "symbol": "scifort_lqmn_f64",
+      "dimensions": [
+        {
+          "name": "order_count",
+          "minimum": 1
+        },
+        {
+          "name": "degree_count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "qmn": [
+          "order_count",
+          "degree_count"
+        ],
+        "qmnd": [
+          "order_count",
+          "degree_count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate lqmn using native derivative and table ordering.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "qmn",
+        "qmnd"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "order_count": {
+          "argument": "m",
+          "offset": 1
+        },
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "integer_limits": {
+        "m": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/associated_legendre_values_generated.f90",
+    "header": "include/scifort_generated_associated_legendre_values.h",
+    "coverage": "bindings/cabi_config/associated_legendre_values_coverage.json",
+    "shape_documentation": "docs/associated_legendre_values_shapes.md"
+  },
+  "argument_docs": {
+    "one": "exact scalar container length, must equal 1",
+    "degree_count": "exact degree extent n+1",
+    "order_count": "exact order extent; m+1 for Q or 2*m+1 for P",
+    "derivative_count": "exact derivative extent diff_n+1",
+    "m": "integer order, ABI range -32766..32766",
+    "v": "real degree",
+    "x": "Ferrers argument in [-1,1]",
+    "value": "native function value",
+    "status": "0 success; 1 invalid request; 3 native output shape error",
+    "n": "integer degree, ABI range -32766..32766",
+    "z": "evaluation argument",
+    "branch_cut": "branch convention, 2 or 3; Python default 2",
+    "norm": "use spherical normalization; Python default false",
+    "theta": "polar coordinate in radians",
+    "phi": "azimuthal coordinate in radians",
+    "diff_n": "highest derivative order, 0..32766",
+    "values": "result",
+    "qn": "degree sequence",
+    "qnd": "degree-sequence derivatives",
+    "qmn": "order/degree table",
+    "qmnd": "order/degree derivative table"
+  }
+}

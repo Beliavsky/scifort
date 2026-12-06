@@ -13779,3 +13779,21 @@ and licenses remain applicable. References reuse public installed SciPy/NumPy
 functions, native vector calls and the existing independent interval reference
 helper; the grouped generator fixture uses elementary finite sums. No external
 implementation or dependency is imported.
+
+
+## Associated-Legendre and spherical-harmonic ABI transport (2026-12-06)
+
+The project-owned MIT bridges `src/c_api/associated_legendre_values_bridge.f90`
+and `src/c_api/complex_associated_legendre_values_bridge.f90`, their generated
+adapters and Python policy call the existing `scifort_associated_legendre`
+implementation. They add allocation/shape validation and interoperable transport;
+they introduce no mathematical recurrence, coefficient or special-function
+algorithm. The numerical source changes only argument-shape documentation.
+Existing native DLMF references and numerical provenance remain applicable.
+
+Reusable rank-four transport and positive-integer affine-extent policies in
+`tools/cabi_generator` are original interface infrastructure, tested with an
+independent synthetic module. No implementation was imported from another
+project. Integration tests use the installed SciPy 1.15.3 public APIs as a
+numerical cross-check without copying SciPy implementation code. Existing
+Bessel dependencies retain their notices and provenance unchanged.

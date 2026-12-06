@@ -3,6 +3,16 @@
 import re
 
 
+def dimension_input_expression(rule):
+    """Format a validated affine extent without evaluating policy text."""
+    if isinstance(rule, str):
+        return rule
+    argument = rule['argument']
+    multiplier = rule.get('multiplier', 1)
+    expression = f'{multiplier}*{argument}' if multiplier != 1 else argument
+    return expression + (f"+{rule['offset']}" if rule['offset'] else '')
+
+
 def length_choices(policy, dimensions):
     """Validate finite choices of another dimension minus a nonnegative offset."""
     choices = policy.get('length_choices', {})
@@ -37,7 +47,7 @@ def prepare(node, source_lines, entry):
         if not text.startswith('!! @'):
             continue
         text = text[3:].strip()
-        match = re.fullmatch(r'@dimension\s+(\w+)\s*=\s*size\(\s*(\w+)\s*(?:,\s*([123]))?\s*\)',
+        match = re.fullmatch(r'@dimension\s+(\w+)\s*=\s*size\(\s*(\w+)\s*(?:,\s*([1234]))?\s*\)',
                              text, re.I)
         if match:
             dim, arg = match[1].lower(), match[2].lower()
@@ -146,7 +156,7 @@ def markdown(config, entries):
         for dim, rule in entry.get('dimension_inputs', {}).items():
             arg = rule if isinstance(rule, str) else rule['argument']
             offset = 0 if isinstance(rule, str) else rule['offset']
-            expression = f'{arg}+{offset}' if offset else arg
+            expression = dimension_input_expression(rule)
             lines += [f'Required exact extent: `{dim} == {expression}`; checked before native execution.', '']
         for arg, codec in entry.get('state_codecs', {}).items():
             lines += [f"`{arg}` is native `type({codec['type']})`; C uses caller-owned `int64_t[{codec['length']}]`.",

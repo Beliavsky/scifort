@@ -16,6 +16,7 @@
 ! degree/order/derivative recurrences elsewhere.
 
 module scifort_associated_legendre
+    !! Allocatable result shapes below describe successful requests; invalid sizes return empty arrays.
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
     use scifort_constants, only : scifort_pi
     use scifort_gamma_family, only : gammasgn
@@ -289,7 +290,7 @@ contains
     pure subroutine legendre_p_all_real(n, z, values, status, diff_n)
         integer, intent(in) :: n !! largest nonnegative degree requested
         real(dp), intent(in) :: z !! real evaluation argument
-        real(dp), allocatable, intent(out) :: values(:, :) !! derivatives by degree, indexed 0:d,0:n
+        real(dp), allocatable, intent(out) :: values(:, :) !! shape (d+1,n+1); bounds (0:d,0:n); d = diff_n or 0
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid n or diff_n
         integer, intent(in), optional :: diff_n !! highest derivative order, >= 0 (default 0)
 
@@ -314,7 +315,7 @@ contains
     pure subroutine legendre_p_all_complex(n, z, values, status, diff_n)
         integer, intent(in) :: n !! largest nonnegative degree requested
         complex(dp), intent(in) :: z !! complex evaluation argument
-        complex(dp), allocatable, intent(out) :: values(:, :) !! derivatives by degree, indexed 0:d,0:n
+        complex(dp), allocatable, intent(out) :: values(:, :) !! shape (d+1,n+1); bounds (0:d,0:n); d = diff_n or 0
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid n or diff_n
         integer, intent(in), optional :: diff_n !! highest derivative order, >= 0 (default 0)
 
@@ -340,7 +341,7 @@ contains
         integer, intent(in) :: n !! largest nonnegative degree requested
         integer, intent(in) :: m !! largest nonnegative absolute order requested
         real(dp), intent(in) :: z !! real evaluation argument
-        real(dp), allocatable, intent(out) :: values(:, :, :) !! derivatives, degree, order -m:m
+        real(dp), allocatable, intent(out) :: values(:, :, :) !! shape (d+1,n+1,2*m+1); bounds (0:d,0:n,-m:m); d = diff_n or 0
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid shape options
         integer, intent(in), optional :: branch_cut !! branch convention, 2 (default) or 3
         logical, intent(in), optional :: norm !! use spherical normalization when true
@@ -391,7 +392,7 @@ contains
         integer, intent(in) :: n !! largest nonnegative degree requested
         integer, intent(in) :: m !! largest nonnegative absolute order requested
         complex(dp), intent(in) :: z !! complex evaluation argument
-        complex(dp), allocatable, intent(out) :: values(:, :, :) !! derivatives, degree, order -m:m
+        complex(dp), allocatable, intent(out) :: values(:, :, :) !! shape (d+1,n+1,2*m+1); bounds (0:d,0:n,-m:m); d = diff_n or 0
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid shape options
         integer, intent(in), optional :: branch_cut !! branch convention, 2 (default) or 3
         logical, intent(in), optional :: norm !! use spherical normalization when true
@@ -706,7 +707,7 @@ contains
         integer, intent(in) :: n !! largest nonnegative spherical degree requested
         integer, intent(in) :: m !! largest nonnegative absolute order requested
         real(dp), intent(in) :: theta !! polar argument in radians
-        real(dp), allocatable, intent(out) :: values(:, :, :) !! derivatives, degree, order -m:m
+        real(dp), allocatable, intent(out) :: values(:, :, :) !! shape (d+1,n+1,2*m+1); bounds (0:d,0:n,-m:m); d = diff_n or 0
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid n, m, or diff_n
         integer, intent(in), optional :: diff_n !! highest theta-derivative order, >= 0 (default 0)
 
@@ -744,7 +745,8 @@ contains
         integer, intent(in) :: m !! largest nonnegative absolute order requested
         real(dp), intent(in) :: theta !! polar coordinate in radians
         real(dp), intent(in) :: phi !! azimuthal coordinate in radians
-        complex(dp), allocatable, intent(out) :: values(:, :, :, :) !! mixed derivatives by degree/order
+        !! d = diff_n or 0
+        complex(dp), allocatable, intent(out) :: values(:, :, :, :) !! shape (d+1,d+1,n+1,2*m+1); bounds (0:d,0:d,0:n,-m:m)
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid n, m, or diff_n
         integer, intent(in), optional :: diff_n !! maximum total derivative order, >= 0 (default 0)
 
@@ -785,8 +787,8 @@ contains
     pure subroutine lqn_real(n, z, qn, qnd, status)
         integer, intent(in) :: n !! highest nonnegative degree to return
         real(dp), intent(in) :: z !! real evaluation argument, excluding the singular points +/-1
-        real(dp), allocatable, intent(out) :: qn(:) !! Q_k(z), k=0,...,n, with lower bound zero
-        real(dp), allocatable, intent(out) :: qnd(:) !! derivatives dQ_k(z)/dz, k=0,...,n
+        real(dp), allocatable, intent(out) :: qn(:) !! shape (n+1); bound 0:n; Q_k(z), k=0,...,n
+        real(dp), allocatable, intent(out) :: qnd(:) !! shape (n+1); bound 0:n; derivatives dQ_k(z)/dz, k=0,...,n
         integer, intent(out), optional :: status !! zero on success; nonzero when n is negative
 
         real(dp), allocatable :: qtable(:, :)
@@ -809,8 +811,8 @@ contains
     pure subroutine lqn_complex(n, z, qn, qnd, status)
         integer, intent(in) :: n !! highest nonnegative degree to return
         complex(dp), intent(in) :: z !! complex evaluation argument, excluding the singular points +/-1
-        complex(dp), allocatable, intent(out) :: qn(:) !! Q_k(z), k=0,...,n, with lower bound zero
-        complex(dp), allocatable, intent(out) :: qnd(:) !! derivatives dQ_k(z)/dz, k=0,...,n
+        complex(dp), allocatable, intent(out) :: qn(:) !! shape (n+1); bound 0:n; Q_k(z), k=0,...,n
+        complex(dp), allocatable, intent(out) :: qnd(:) !! shape (n+1); bound 0:n; derivatives dQ_k(z)/dz, k=0,...,n
         integer, intent(out), optional :: status !! zero on success; nonzero when n is negative
 
         complex(dp), allocatable :: qtable(:, :)
@@ -834,8 +836,9 @@ contains
         integer, intent(in) :: m !! highest nonnegative order to return
         integer, intent(in) :: n !! highest nonnegative degree to return
         real(dp), intent(in) :: z !! real evaluation argument, excluding the singular points +/-1
-        real(dp), allocatable, intent(out) :: qmn(:, :) !! Q_degree^order(z), indexed 0:m,0:n
-        real(dp), allocatable, intent(out) :: qmnd(:, :) !! derivatives with respect to z, indexed 0:m,0:n
+        real(dp), allocatable, intent(out) :: qmn(:, :) !! shape (m+1,n+1); bounds (0:m,0:n); Q_degree^order(z), indexed 0:m,0:n
+        !! derivatives with respect to z, indexed 0:m,0:n
+        real(dp), allocatable, intent(out) :: qmnd(:, :) !! shape (m+1,n+1); bounds (0:m,0:n)
         integer, intent(out), optional :: status !! zero on success; nonzero for negative m or n
 
         complex(dp), allocatable :: cq(:, :)
@@ -859,8 +862,9 @@ contains
         integer, intent(in) :: m !! highest nonnegative order to return
         integer, intent(in) :: n !! highest nonnegative degree to return
         complex(dp), intent(in) :: z !! complex evaluation argument, excluding the singular points +/-1
-        complex(dp), allocatable, intent(out) :: qmn(:, :) !! Q_degree^order(z), indexed 0:m,0:n
-        complex(dp), allocatable, intent(out) :: qmnd(:, :) !! derivatives with respect to z, indexed 0:m,0:n
+        complex(dp), allocatable, intent(out) :: qmn(:, :) !! shape (m+1,n+1); bounds (0:m,0:n); Q_degree^order(z), indexed 0:m,0:n
+        !! derivatives with respect to z, indexed 0:m,0:n
+        complex(dp), allocatable, intent(out) :: qmnd(:, :) !! shape (m+1,n+1); bounds (0:m,0:n)
         integer, intent(out), optional :: status !! zero on success; nonzero for negative m or n
 
         complex(dp) :: denominator_inverse
@@ -1134,7 +1138,7 @@ contains
     pure subroutine legendre_nonfinite_derivatives_real(n, z, values)
         integer, intent(in) :: n !! nonnegative polynomial degree
         real(dp), intent(in) :: z !! NaN or infinite real argument
-        real(dp), intent(out) :: values(0:) !! value and derivatives with respect to z
+        real(dp), intent(out) :: values(0:) !! shape (d+1); d = size(values)-1 >= 0; value and derivatives with respect to z
 
         integer :: derivative
         real(dp) :: highest_derivative
@@ -1180,8 +1184,8 @@ contains
 
     pure subroutine legendre_jet_real(n, zjet, coefficients)
         integer, intent(in) :: n !! nonnegative polynomial degree
-        real(dp), intent(in) :: zjet(0:) !! Taylor coefficients of z+t
-        real(dp), intent(out) :: coefficients(0:) !! Taylor coefficients of P_n(z+t)
+        real(dp), intent(in) :: zjet(0:) !! shape (d+1); d = size(zjet)-1 >= 0; Taylor coefficients of z+t
+        real(dp), intent(out) :: coefficients(0:) !! shape (d+1); d = size(zjet)-1 >= 0; Taylor coefficients of P_n(z+t)
 
         real(dp) :: current(0:ubound(coefficients, 1))
         integer :: degree
@@ -1215,8 +1219,8 @@ contains
 
     pure subroutine legendre_jet_complex(n, zjet, coefficients)
         integer, intent(in) :: n !! nonnegative polynomial degree
-        complex(dp), intent(in) :: zjet(0:) !! Taylor coefficients of z+t
-        complex(dp), intent(out) :: coefficients(0:) !! Taylor coefficients of P_n(z+t)
+        complex(dp), intent(in) :: zjet(0:) !! shape (d+1); d = size(zjet)-1 >= 0; Taylor coefficients of z+t
+        complex(dp), intent(out) :: coefficients(0:) !! shape (d+1); d = size(zjet)-1 >= 0; Taylor coefficients of P_n(z+t)
 
         complex(dp) :: current(0:ubound(coefficients, 1))
         integer :: degree
@@ -1250,8 +1254,8 @@ contains
 
     pure subroutine legendre_argument_product_real(z, input, product)
         real(dp), intent(in) :: z !! finite expansion point
-        real(dp), intent(in) :: input(0:) !! Taylor coefficients of the multiplicand
-        real(dp), intent(out) :: product(0:) !! Taylor coefficients of (z+t)*input
+        real(dp), intent(in) :: input(0:) !! shape (d+1); d = size(product)-1 >= 0; Taylor coefficients of the multiplicand
+        real(dp), intent(out) :: product(0:) !! shape (d+1); d = size(product)-1 >= 0; Taylor coefficients of (z+t)*input
 
         integer :: k
 
@@ -1264,8 +1268,8 @@ contains
 
     pure subroutine legendre_argument_product_complex(z, input, product)
         complex(dp), intent(in) :: z !! finite expansion point
-        complex(dp), intent(in) :: input(0:) !! Taylor coefficients of the multiplicand
-        complex(dp), intent(out) :: product(0:) !! Taylor coefficients of (z+t)*input
+        complex(dp), intent(in) :: input(0:) !! shape (d+1); d = size(product)-1 >= 0; Taylor coefficients of the multiplicand
+        complex(dp), intent(out) :: product(0:) !! shape (d+1); d = size(product)-1 >= 0; Taylor coefficients of (z+t)*input
 
         integer :: k
 
@@ -1279,10 +1283,10 @@ contains
     pure subroutine assoc_legendre_jet(n, m, zjet, branch_cut, norm, coefficients)
         integer, intent(in) :: n !! nonnegative integer degree
         integer, intent(in) :: m !! integer order
-        complex(dp), intent(in) :: zjet(0:) !! Taylor coefficients of the argument
+        complex(dp), intent(in) :: zjet(0:) !! shape (d+1); d = size(zjet)-1 >= 0; Taylor coefficients of the argument
         integer, intent(in) :: branch_cut !! branch convention, 2 or 3
         logical, intent(in) :: norm !! use spherical normalization when true
-        complex(dp), intent(out) :: coefficients(0:) !! Taylor coefficients of the result
+        complex(dp), intent(out) :: coefficients(0:) !! shape (d+1); d = size(zjet)-1 >= 0; Taylor coefficients of the result
 
         complex(dp) :: current(0:ubound(zjet, 1))
         integer :: degree
@@ -1362,9 +1366,9 @@ contains
     end subroutine assoc_legendre_jet
 
     pure subroutine jet_multiply(a, b, product)
-        complex(dp), intent(in) :: a(0:) !! first Taylor-coefficient sequence
-        complex(dp), intent(in) :: b(0:) !! second Taylor-coefficient sequence
-        complex(dp), intent(out) :: product(0:) !! Taylor coefficients of a*b
+        complex(dp), intent(in) :: a(0:) !! shape (d+1); d = size(product)-1 >= 0; first Taylor-coefficient sequence
+        complex(dp), intent(in) :: b(0:) !! shape (d+1); d = size(product)-1 >= 0; second Taylor-coefficient sequence
+        complex(dp), intent(out) :: product(0:) !! shape (d+1); d = size(product)-1 >= 0; Taylor coefficients of a*b
 
         integer :: j
         integer :: k
@@ -1378,8 +1382,8 @@ contains
     end subroutine jet_multiply
 
     pure subroutine jet_sqrt(q, root)
-        complex(dp), intent(in) :: q(0:) !! Taylor coefficients of the radicand
-        complex(dp), intent(out) :: root(0:) !! principal-square-root Taylor coefficients
+        complex(dp), intent(in) :: q(0:) !! shape (d+1); d = size(root)-1 >= 0; Taylor coefficients of the radicand
+        complex(dp), intent(out) :: root(0:) !! shape (d+1); d = size(root)-1 >= 0; principal-square-root Taylor coefficients
 
         complex(dp) :: accumulated
         integer :: j
@@ -1406,7 +1410,8 @@ contains
 
     pure subroutine cosine_jet(theta, coefficients)
         real(dp), intent(in) :: theta !! expansion point in radians
-        complex(dp), intent(out) :: coefficients(0:) !! Taylor coefficients of cos(theta+t)
+        !! Taylor coefficients of cos(theta+t)
+        complex(dp), intent(out) :: coefficients(0:) !! shape (d+1); d = size(coefficients)-1 >= 0
 
         real(dp) :: factorial_value
         integer :: k

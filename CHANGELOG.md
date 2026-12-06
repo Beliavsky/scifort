@@ -1,3 +1,14 @@
+## 2026-12-06 - Legendre and spherical-harmonic C and Python interfaces
+
+- Add 23 real/complex value, derivative and table interfaces, including P/Q
+  sequences and rank-four mixed spherical-harmonic derivatives.
+- Extend the reusable generator with rank-four numeric subroutine arrays and
+  overflow-safe positive-integer affine extents such as `2*m+1`.
+- Document successful allocation shapes, Taylor-jet helper constraints,
+  signed-order indexing, normalization, branch conventions and integer limits.
+- Preserve native numerical bodies; add independent generator fixtures,
+  native/C agreement, C/C++ clients, SciPy comparisons and focused regressions.
+
 ## 2026-12-06 - Orthogonal-polynomial C and Python interfaces
 
 - Add 46 generated real scalar/bulk and supported complex bulk interfaces for

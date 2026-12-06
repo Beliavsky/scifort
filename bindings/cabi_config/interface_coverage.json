@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2215,
+    "array_adapters": 2238,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3486,
-    "python": 3393,
+    "exports": 3509,
+    "python": 3416,
     "scalar": 1172
   },
   "procedures": [
@@ -411,6 +411,96 @@
       "python": "argus.sf",
       "scalar": "scifort_argus_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_assoc_legendre_p_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_assoc_legendre_p",
+      "python": "associated_legendre_values.assoc_legendre_p"
+    },
+    {
+      "array_adapter": "scifort_assoc_legendre_p_all_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_assoc_legendre_p_all",
+      "python": "associated_legendre_values.assoc_legendre_p_all"
+    },
+    {
+      "array_adapter": "scifort_assoc_legendre_p_derivatives_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_assoc_legendre_p_derivatives",
+      "python": "associated_legendre_values.assoc_legendre_p_derivatives"
+    },
+    {
+      "array_adapter": "scifort_legendre_p_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_legendre_p",
+      "python": "associated_legendre_values.legendre_p"
+    },
+    {
+      "array_adapter": "scifort_legendre_p_all_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_legendre_p_all",
+      "python": "associated_legendre_values.legendre_p_all"
+    },
+    {
+      "array_adapter": "scifort_legendre_p_derivatives_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_legendre_p_derivatives",
+      "python": "associated_legendre_values.legendre_p_derivatives"
+    },
+    {
+      "array_adapter": "scifort_lpmv_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_lpmv",
+      "python": "associated_legendre_values.lpmv"
+    },
+    {
+      "array_adapter": "scifort_lqmn_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_lqmn",
+      "python": "associated_legendre_values.lqmn"
+    },
+    {
+      "array_adapter": "scifort_lqn_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_lqn",
+      "python": "associated_legendre_values.lqn"
+    },
+    {
+      "array_adapter": "scifort_sph_harm_y_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_sph_harm_y",
+      "python": "associated_legendre_values.sph_harm_y"
+    },
+    {
+      "array_adapter": "scifort_sph_harm_y_all_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_sph_harm_y_all",
+      "python": "associated_legendre_values.sph_harm_y_all"
+    },
+    {
+      "array_adapter": "scifort_sph_harm_y_derivatives_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_sph_harm_y_derivatives",
+      "python": "associated_legendre_values.sph_harm_y_derivatives"
+    },
+    {
+      "array_adapter": "scifort_sph_legendre_p_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_sph_legendre_p",
+      "python": "associated_legendre_values.sph_legendre_p"
+    },
+    {
+      "array_adapter": "scifort_sph_legendre_p_all_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_sph_legendre_p_all",
+      "python": "associated_legendre_values.sph_legendre_p_all"
+    },
+    {
+      "array_adapter": "scifort_sph_legendre_p_derivatives_f64",
+      "module": "scifort_associated_legendre_values_bridge",
+      "procedure": "values_sph_legendre_p_derivatives",
+      "python": "associated_legendre_values.sph_legendre_p_derivatives"
     },
     {
       "bulk": "scifort_bernoulli_cdf_vec_f64",
@@ -4334,6 +4424,54 @@
       "python": "chi.sf",
       "scalar": "scifort_chi_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_complex_assoc_legendre_p_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_assoc_legendre_p",
+      "python": "complex_associated_legendre_values.assoc_legendre_p"
+    },
+    {
+      "array_adapter": "scifort_complex_assoc_legendre_p_all_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_assoc_legendre_p_all",
+      "python": "complex_associated_legendre_values.assoc_legendre_p_all"
+    },
+    {
+      "array_adapter": "scifort_complex_assoc_legendre_p_derivatives_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_assoc_legendre_p_derivatives",
+      "python": "complex_associated_legendre_values.assoc_legendre_p_derivatives"
+    },
+    {
+      "array_adapter": "scifort_complex_legendre_p_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_legendre_p",
+      "python": "complex_associated_legendre_values.legendre_p"
+    },
+    {
+      "array_adapter": "scifort_complex_legendre_p_all_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_legendre_p_all",
+      "python": "complex_associated_legendre_values.legendre_p_all"
+    },
+    {
+      "array_adapter": "scifort_complex_legendre_p_derivatives_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_legendre_p_derivatives",
+      "python": "complex_associated_legendre_values.legendre_p_derivatives"
+    },
+    {
+      "array_adapter": "scifort_complex_lqmn_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_lqmn",
+      "python": "complex_associated_legendre_values.lqmn"
+    },
+    {
+      "array_adapter": "scifort_complex_lqn_f64",
+      "module": "scifort_complex_associated_legendre_values_bridge",
+      "procedure": "values_lqn",
+      "python": "complex_associated_legendre_values.lqn"
     },
     {
       "array_adapter": "scifort_complex_ivp_array_f64",

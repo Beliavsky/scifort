@@ -267,14 +267,14 @@ def prepare(config, api, identifier, source_lines):
                                                   or any(str(item) != ":" for item in shape.items))):
                 raise ValueError(f"{name}: {arg} must be scalar or assumed-shape with ':' bounds")
             rank = len(shape.items) if shape else 0
-            if rank > 2 and not (rank == 3 and category in ('real', 'integer', 'complex')
+            if rank > 2 and not (rank in (3, 4) and category in ('real', 'integer', 'complex')
                                  and intent in ('in', 'out')):
-                raise ValueError(f"{name}: rank-three arrays require numeric intent(in/out); higher ranks are unsupported")
+                raise ValueError(f"{name}: rank-three/four arrays require numeric intent(in/out); higher ranks are unsupported")
             if category == 'complex' and (not rank or intent == 'inout'):
                 raise ValueError(f'{name}: complex arrays require intent(in/out); scalars are unsupported')
-            if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 3
+            if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 4
                                              or 'optional' in attrs):
-                raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one/two/three intent(out)')
+                raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one/two/three/four intent(out)')
             if category == 'integer' and intent == 'inout':
                 raise ValueError(f'{name}: integer intent(inout) arguments are unsupported')
             if arg in promoted and (rank or intent != 'in' or 'optional' not in attrs):
@@ -296,8 +296,12 @@ def prepare(config, api, identifier, source_lines):
         for dim, rule in dimension_inputs.items():
             if isinstance(rule, str):
                 arg, offset = rule, 0
-            elif isinstance(rule, dict) and set(rule) == {'argument', 'offset'}:
+            elif (isinstance(rule, dict) and {'argument', 'offset'} <= set(rule)
+                  and set(rule) <= {'argument', 'offset', 'multiplier'}):
                 arg, offset = rule['argument'], rule['offset']
+                multiplier = rule.get('multiplier', 1)
+                if type(multiplier) is not int or not 1 <= multiplier <= 2147483647:
+                    raise ValueError(f'{name}: dimension input multiplier must be a positive C int')
                 if (not isinstance(arg, str) or type(offset) is not int
                         or not 0 <= offset <= 2147483647):
                     raise ValueError(f'{name}: dimension input offsets require an argument and nonnegative C int')
@@ -584,6 +588,11 @@ def emit(entry, index, config):
         arg = rule if isinstance(rule, str) else rule['argument']
         offset = 0 if isinstance(rule, str) else rule['offset']
         extent = f'{dim} - {offset}_c_int' if offset else dim
+        multiplier = 1 if isinstance(rule, str) else rule.get('multiplier', 1)
+        if multiplier != 1:
+            lines += [f'        if (mod({extent}, {multiplier}_c_int) /= 0_c_int) then',
+                      f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
+            extent = f'({extent}) / {multiplier}_c_int'
         lines += [f'        if ({extent} /= {arg}) then',
                   f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if']
     for dim, rule in entry.get('length_choices', {}).items():
@@ -691,7 +700,7 @@ def emit(entry, index, config):
     for dim, rule in entry.get('dimension_inputs', {}).items():
         arg = rule if isinstance(rule, str) else rule['argument']
         offset = 0 if isinstance(rule, str) else rule['offset']
-        expression = f'{arg}+{offset}' if offset else arg
+        expression = shape_contracts.dimension_input_expression(rule)
         header[-3:-3] = [f' * Required exact output/input extent: {dim} == {expression}; mismatch preserves outputs.']
     if complex_args:
         record_complex = {a: 'interleaved_f64' for a in complex_args}

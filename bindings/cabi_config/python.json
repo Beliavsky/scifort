@@ -21132,6 +21132,91 @@
           "k": 0.0
         }
       }
+    },
+    "associated_legendre_values": {
+      "manifests": [
+        "bindings/cabi_config/associated_legendre_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_assoc_legendre_p": {
+          "branch_cut": 2,
+          "norm": false
+        },
+        "values_legendre_p_derivatives": {
+          "diff_n": 0
+        },
+        "values_assoc_legendre_p_derivatives": {
+          "diff_n": 0,
+          "branch_cut": 2,
+          "norm": false
+        },
+        "values_sph_legendre_p_derivatives": {
+          "diff_n": 0
+        },
+        "values_sph_harm_y_derivatives": {
+          "diff_n": 0
+        },
+        "values_legendre_p_all": {
+          "diff_n": 0
+        },
+        "values_assoc_legendre_p_all": {
+          "diff_n": 0,
+          "branch_cut": 2,
+          "norm": false
+        },
+        "values_sph_legendre_p_all": {
+          "diff_n": 0
+        },
+        "values_sph_harm_y_all": {
+          "diff_n": 0
+        }
+      },
+      "output_dimensions": {
+        "values_lpmv": {
+          "one": 1
+        },
+        "values_legendre_p": {
+          "one": 1
+        },
+        "values_assoc_legendre_p": {
+          "one": 1
+        },
+        "values_sph_legendre_p": {
+          "one": 1
+        },
+        "values_sph_harm_y": {
+          "one": 1
+        }
+      }
+    },
+    "complex_associated_legendre_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_associated_legendre_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_assoc_legendre_p": {
+          "branch_cut": 2,
+          "norm": false
+        },
+        "values_legendre_p_derivatives": {
+          "diff_n": 0
+        },
+        "values_assoc_legendre_p_derivatives": {
+          "diff_n": 0,
+          "branch_cut": 2,
+          "norm": false
+        },
+        "values_legendre_p_all": {
+          "diff_n": 0
+        },
+        "values_assoc_legendre_p_all": {
+          "diff_n": 0,
+          "branch_cut": 2,
+          "norm": false
+        }
+      }
     }
   },
   "reduction_facades": {

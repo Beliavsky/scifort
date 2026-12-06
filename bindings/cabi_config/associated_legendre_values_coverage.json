@@ -1,0 +1,1073 @@
+{
+  "generated_symbol_count": 15,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "z",
+        "branch_cut",
+        "norm",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_assoc_legendre_p",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "value",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_assoc_legendre_p_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "z",
+        "diff_n",
+        "branch_cut",
+        "norm",
+        "values",
+        "status"
+      ],
+      "dimension_inputs": {
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        },
+        "order_count": {
+          "argument": "m",
+          "multiplier": 2,
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count",
+        "degree_count",
+        "order_count"
+      ],
+      "dimensions": {
+        "degree_count": 1,
+        "derivative_count": 1,
+        "order_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "m": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_assoc_legendre_p_all",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "degree_count": {
+            "argument": "values",
+            "axis": 2
+          },
+          "derivative_count": {
+            "argument": "values",
+            "axis": 1
+          },
+          "order_count": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "degree_count": 1,
+          "derivative_count": 1,
+          "order_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "degree_count",
+          "order_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_assoc_legendre_p_all_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "z",
+        "diff_n",
+        "branch_cut",
+        "norm",
+        "values",
+        "status"
+      ],
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count"
+      ],
+      "dimensions": {
+        "derivative_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "m": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "logical_inputs": {
+        "norm": {
+          "false": 0,
+          "true": 1
+        }
+      },
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_assoc_legendre_p_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "derivative_count": {
+            "argument": "values",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "derivative_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_assoc_legendre_p_derivatives_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "n",
+        "z",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_legendre_p",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "value",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_legendre_p_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "z",
+        "diff_n",
+        "values",
+        "status"
+      ],
+      "dimension_inputs": {
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count",
+        "degree_count"
+      ],
+      "dimensions": {
+        "degree_count": 1,
+        "derivative_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_legendre_p_all",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "degree_count": {
+            "argument": "values",
+            "axis": 2
+          },
+          "derivative_count": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "degree_count": 1,
+          "derivative_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "degree_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_legendre_p_all_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "z",
+        "diff_n",
+        "values",
+        "status"
+      ],
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count"
+      ],
+      "dimensions": {
+        "derivative_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_legendre_p_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "derivative_count": {
+            "argument": "values",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "derivative_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_legendre_p_derivatives_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "m",
+        "v",
+        "x",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_lpmv",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "value",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lpmv_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "qmn",
+        "qmnd"
+      ],
+      "arguments": [
+        "m",
+        "n",
+        "z",
+        "qmn",
+        "qmnd",
+        "status"
+      ],
+      "dimension_inputs": {
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "order_count": {
+          "argument": "m",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "order_count",
+        "degree_count"
+      ],
+      "dimensions": {
+        "degree_count": 1,
+        "order_count": 1
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_lqmn",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "degree_count": {
+            "argument": "qmn",
+            "axis": 2
+          },
+          "order_count": {
+            "argument": "qmn",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "degree_count": 1,
+          "order_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "qmn": [
+          "order_count",
+          "degree_count"
+        ],
+        "qmnd": [
+          "order_count",
+          "degree_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lqmn_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "qn",
+        "qnd"
+      ],
+      "arguments": [
+        "n",
+        "z",
+        "qn",
+        "qnd",
+        "status"
+      ],
+      "dimension_inputs": {
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "degree_count"
+      ],
+      "dimensions": {
+        "degree_count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_lqn",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "degree_count": {
+            "argument": "qn",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "degree_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "qn": [
+          "degree_count"
+        ],
+        "qnd": [
+          "degree_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lqn_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "theta",
+        "phi",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sph_harm_y",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "value",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sph_harm_y_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "theta",
+        "phi",
+        "diff_n",
+        "values",
+        "status"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_inputs": {
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        },
+        "order_count": {
+          "argument": "m",
+          "multiplier": 2,
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count",
+        "degree_count",
+        "order_count"
+      ],
+      "dimensions": {
+        "degree_count": 1,
+        "derivative_count": 1,
+        "order_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "m": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sph_harm_y_all",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "degree_count": {
+            "argument": "values",
+            "axis": 3
+          },
+          "derivative_count": {
+            "argument": "values",
+            "axis": 1
+          },
+          "order_count": {
+            "argument": "values",
+            "axis": 4
+          }
+        },
+        "minimums": {
+          "degree_count": 1,
+          "derivative_count": 1,
+          "order_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "derivative_count",
+          "degree_count",
+          "order_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sph_harm_y_all_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "theta",
+        "phi",
+        "diff_n",
+        "values",
+        "status"
+      ],
+      "complex_arrays": {
+        "values": "interleaved_f64"
+      },
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count"
+      ],
+      "dimensions": {
+        "derivative_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "m": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sph_harm_y_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "derivative_count": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "derivative_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "derivative_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sph_harm_y_derivatives_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "theta",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sph_legendre_p",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "value",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sph_legendre_p_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "theta",
+        "diff_n",
+        "values",
+        "status"
+      ],
+      "dimension_inputs": {
+        "degree_count": {
+          "argument": "n",
+          "offset": 1
+        },
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        },
+        "order_count": {
+          "argument": "m",
+          "multiplier": 2,
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count",
+        "degree_count",
+        "order_count"
+      ],
+      "dimensions": {
+        "degree_count": 1,
+        "derivative_count": 1,
+        "order_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "m": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sph_legendre_p_all",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "degree_count": {
+            "argument": "values",
+            "axis": 2
+          },
+          "derivative_count": {
+            "argument": "values",
+            "axis": 1
+          },
+          "order_count": {
+            "argument": "values",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "degree_count": 1,
+          "derivative_count": 1,
+          "order_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count",
+          "degree_count",
+          "order_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sph_legendre_p_all_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values"
+      ],
+      "arguments": [
+        "n",
+        "m",
+        "theta",
+        "diff_n",
+        "values",
+        "status"
+      ],
+      "dimension_inputs": {
+        "derivative_count": {
+          "argument": "diff_n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "derivative_count"
+      ],
+      "dimensions": {
+        "derivative_count": 1
+      },
+      "integer_limits": {
+        "diff_n": {
+          "maximum": 32766,
+          "minimum": 0
+        },
+        "m": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sph_legendre_p_derivatives",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "derivative_count": {
+            "argument": "values",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "derivative_count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "derivative_count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_sph_legendre_p_derivatives_f64"
+      ]
+    }
+  ],
+  "public_api_count": 15,
+  "source": "src/c_api/associated_legendre_values_bridge.f90",
+  "source_sha256": "8fe68700e5c2026727d4215d4e0eca07b430def1b9eafbbf0b456386db184624"
+}

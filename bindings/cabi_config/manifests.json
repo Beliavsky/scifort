@@ -196,5 +196,7 @@
   "complex_carlson_values.json",
   "jacobi_elliptic_values.json",
   "polynomial_values.json",
-  "complex_polynomial_values.json"
+  "complex_polynomial_values.json",
+  "associated_legendre_values.json",
+  "complex_associated_legendre_values.json"
 ]

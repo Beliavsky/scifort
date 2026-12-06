@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3486 |
+| exports | 3509 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2215 |
+| array_adapters | 2238 |
 | elementwise | 1172 |
-| python | 3393 |
+| python | 3416 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,6 +58,21 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_argus_probability_bridge | argus_pdf | scifort_argus_pdf_f64 | scifort_argus_pdf_vec_f64 |  | scifort_argus_pdf_elementwise_f64 | argus.pdf |
 | scifort_argus_probability_bridge | argus_ppf | scifort_argus_ppf_f64 | scifort_argus_ppf_vec_f64 |  | scifort_argus_ppf_elementwise_f64 | argus.ppf |
 | scifort_argus_probability_bridge | argus_sf | scifort_argus_sf_f64 | scifort_argus_sf_vec_f64 |  | scifort_argus_sf_elementwise_f64 | argus.sf |
+| scifort_associated_legendre_values_bridge | values_assoc_legendre_p |  |  | scifort_assoc_legendre_p_f64 |  | associated_legendre_values.assoc_legendre_p |
+| scifort_associated_legendre_values_bridge | values_assoc_legendre_p_all |  |  | scifort_assoc_legendre_p_all_f64 |  | associated_legendre_values.assoc_legendre_p_all |
+| scifort_associated_legendre_values_bridge | values_assoc_legendre_p_derivatives |  |  | scifort_assoc_legendre_p_derivatives_f64 |  | associated_legendre_values.assoc_legendre_p_derivatives |
+| scifort_associated_legendre_values_bridge | values_legendre_p |  |  | scifort_legendre_p_f64 |  | associated_legendre_values.legendre_p |
+| scifort_associated_legendre_values_bridge | values_legendre_p_all |  |  | scifort_legendre_p_all_f64 |  | associated_legendre_values.legendre_p_all |
+| scifort_associated_legendre_values_bridge | values_legendre_p_derivatives |  |  | scifort_legendre_p_derivatives_f64 |  | associated_legendre_values.legendre_p_derivatives |
+| scifort_associated_legendre_values_bridge | values_lpmv |  |  | scifort_lpmv_f64 |  | associated_legendre_values.lpmv |
+| scifort_associated_legendre_values_bridge | values_lqmn |  |  | scifort_lqmn_f64 |  | associated_legendre_values.lqmn |
+| scifort_associated_legendre_values_bridge | values_lqn |  |  | scifort_lqn_f64 |  | associated_legendre_values.lqn |
+| scifort_associated_legendre_values_bridge | values_sph_harm_y |  |  | scifort_sph_harm_y_f64 |  | associated_legendre_values.sph_harm_y |
+| scifort_associated_legendre_values_bridge | values_sph_harm_y_all |  |  | scifort_sph_harm_y_all_f64 |  | associated_legendre_values.sph_harm_y_all |
+| scifort_associated_legendre_values_bridge | values_sph_harm_y_derivatives |  |  | scifort_sph_harm_y_derivatives_f64 |  | associated_legendre_values.sph_harm_y_derivatives |
+| scifort_associated_legendre_values_bridge | values_sph_legendre_p |  |  | scifort_sph_legendre_p_f64 |  | associated_legendre_values.sph_legendre_p |
+| scifort_associated_legendre_values_bridge | values_sph_legendre_p_all |  |  | scifort_sph_legendre_p_all_f64 |  | associated_legendre_values.sph_legendre_p_all |
+| scifort_associated_legendre_values_bridge | values_sph_legendre_p_derivatives |  |  | scifort_sph_legendre_p_derivatives_f64 |  | associated_legendre_values.sph_legendre_p_derivatives |
 | scifort_bernoulli_probability_bridge | bernoulli_cdf | scifort_bernoulli_cdf_f64 | scifort_bernoulli_cdf_vec_f64 |  | scifort_bernoulli_cdf_elementwise_f64 | bernoulli.cdf |
 | scifort_bernoulli_probability_bridge | bernoulli_isf | scifort_bernoulli_isf_f64 | scifort_bernoulli_isf_vec_f64 |  | scifort_bernoulli_isf_elementwise_f64 | bernoulli.isf |
 | scifort_bernoulli_probability_bridge | bernoulli_logcdf | scifort_bernoulli_logcdf_f64 | scifort_bernoulli_logcdf_vec_f64 |  | scifort_bernoulli_logcdf_elementwise_f64 | bernoulli.logcdf |
@@ -640,6 +655,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_chi_probability_bridge | chi_pdf | scifort_chi_pdf_f64 | scifort_chi_pdf_vec_f64 |  | scifort_chi_pdf_elementwise_f64 | chi.pdf |
 | scifort_chi_probability_bridge | chi_ppf | scifort_chi_ppf_f64 | scifort_chi_ppf_vec_f64 |  | scifort_chi_ppf_elementwise_f64 | chi.ppf |
 | scifort_chi_probability_bridge | chi_sf | scifort_chi_sf_f64 | scifort_chi_sf_vec_f64 |  | scifort_chi_sf_elementwise_f64 | chi.sf |
+| scifort_complex_associated_legendre_values_bridge | values_assoc_legendre_p |  |  | scifort_complex_assoc_legendre_p_f64 |  | complex_associated_legendre_values.assoc_legendre_p |
+| scifort_complex_associated_legendre_values_bridge | values_assoc_legendre_p_all |  |  | scifort_complex_assoc_legendre_p_all_f64 |  | complex_associated_legendre_values.assoc_legendre_p_all |
+| scifort_complex_associated_legendre_values_bridge | values_assoc_legendre_p_derivatives |  |  | scifort_complex_assoc_legendre_p_derivatives_f64 |  | complex_associated_legendre_values.assoc_legendre_p_derivatives |
+| scifort_complex_associated_legendre_values_bridge | values_legendre_p |  |  | scifort_complex_legendre_p_f64 |  | complex_associated_legendre_values.legendre_p |
+| scifort_complex_associated_legendre_values_bridge | values_legendre_p_all |  |  | scifort_complex_legendre_p_all_f64 |  | complex_associated_legendre_values.legendre_p_all |
+| scifort_complex_associated_legendre_values_bridge | values_legendre_p_derivatives |  |  | scifort_complex_legendre_p_derivatives_f64 |  | complex_associated_legendre_values.legendre_p_derivatives |
+| scifort_complex_associated_legendre_values_bridge | values_lqmn |  |  | scifort_complex_lqmn_f64 |  | complex_associated_legendre_values.lqmn |
+| scifort_complex_associated_legendre_values_bridge | values_lqn |  |  | scifort_complex_lqn_f64 |  | complex_associated_legendre_values.lqn |
 | scifort_complex_bessel_derivatives_bridge | values_ivp_array |  |  | scifort_complex_ivp_array_f64 |  | complex_bessel_derivatives.ivp_array |
 | scifort_complex_bessel_derivatives_bridge | values_jvp_array |  |  | scifort_complex_jvp_array_f64 |  | complex_bessel_derivatives.jvp_array |
 | scifort_complex_bessel_derivatives_bridge | values_kvp_array |  |  | scifort_complex_kvp_array_f64 |  | complex_bessel_derivatives.kvp_array |
