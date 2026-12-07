@@ -5455,3 +5455,15 @@ and first derivatives, plus raw checked sequence methods.
 Existing real hypergeometric interfaces remain available through `api.special`.
 See [the contracts and examples](../../docs/cylinder_hypergeometric_c_api.md)
 for sequence ordering, length rules, domains, layout and status behavior.
+
+## Kelvin and Mathieu functions
+
+`api.kelvin_values` provides scalar/array Kelvin values and derivatives,
+combined complex values, all eight individual zero sequences and the combined
+eight-sequence call. `api.mathieu_values` provides scalar/paired characteristic,
+angular and modified/radial values, with native coordinate derivatives.
+`mathieu_even_coef` and `mathieu_odd_coef` return `coeff` plus `n_coeff`;
+`coeff[:int(n_coeff)]` is the native coefficient sequence, with spare capacity
+zero-filled. The optional buffer capacity defaults to 256.
+See [Kelvin and Mathieu contracts](../../docs/kelvin_mathieu_c_api.md) for
+coordinate units, coefficient capacity queries, integer guards and examples.

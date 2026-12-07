@@ -13815,3 +13815,25 @@ applicable; no new third-party implementation or dependency is imported.
 Integration references use installed SciPy 1.15.3 public APIs and polynomial
 identities evaluated with NumPy 2.2.6. Neither implementation source is copied.
 The reusable generator implementation remains unchanged and project-independent.
+
+
+## Kelvin and Mathieu ABI transport (2026-12-06)
+
+Original MIT project bridges `src/c_api/kelvin_values_bridge.f90` and
+`src/c_api/mathieu_values_bridge.f90` call existing `scifort_kelvin` and
+`scifort_mathieu` routines. They add scalar/paired transport, allocated zero
+result staging, coefficient capacity/count handling and input guards before
+native integer sizing. The generated C adapters and Python classes use existing
+reusable generator capabilities; no generator implementation changes are made.
+Native source changes only describe allocation shapes and indexing. Existing
+DLMF 10.61/10.67 Kelvin and DLMF chapter 28 Mathieu numerical provenance, and
+unchanged Bessel/linalg dependency notices, remain applicable.
+
+Tests compare installed SciPy 1.15.3 public APIs and Fourier normalization/
+reconstruction identities. Near Kelvin x=10, independent 70-digit checks used
+mpmath 1.3.0 J0/J1 and K0/K1 on the defining complex rays (DLMF 10.61). The
+committed x=10 references already appear in the native Kelvin regression.
+SciPy comparisons at that point use a separate tolerance because its installed
+values differ from the high-precision references by up to about 9.3e-10
+relatively. mpmath was used for local reference checking, not as a new runtime
+or test dependency. No third-party implementation source is copied or imported.

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3524 |
+| exports | 3569 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2253 |
+| array_adapters | 2298 |
 | elementwise | 1172 |
-| python | 3431 |
+| python | 3476 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2435,6 +2435,33 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_kappa4_probability_bridge | kappa4_pdf | scifort_kappa4_pdf_f64 | scifort_kappa4_pdf_vec_f64 |  | scifort_kappa4_pdf_elementwise_f64 | kappa4.pdf |
 | scifort_kappa4_probability_bridge | kappa4_ppf | scifort_kappa4_ppf_f64 | scifort_kappa4_ppf_vec_f64 |  | scifort_kappa4_ppf_elementwise_f64 | kappa4.ppf |
 | scifort_kappa4_probability_bridge | kappa4_sf | scifort_kappa4_sf_f64 | scifort_kappa4_sf_vec_f64 |  | scifort_kappa4_sf_elementwise_f64 | kappa4.sf |
+| scifort_kelvin_values_bridge | values_bei |  |  | scifort_bei_f64 |  | kelvin_values.bei |
+| scifort_kelvin_values_bridge | values_bei_array |  |  | scifort_bei_array_f64 |  | kelvin_values.bei_array |
+| scifort_kelvin_values_bridge | values_bei_zeros |  |  | scifort_bei_zeros_f64 |  | kelvin_values.bei_zeros |
+| scifort_kelvin_values_bridge | values_beip |  |  | scifort_beip_f64 |  | kelvin_values.beip |
+| scifort_kelvin_values_bridge | values_beip_array |  |  | scifort_beip_array_f64 |  | kelvin_values.beip_array |
+| scifort_kelvin_values_bridge | values_beip_zeros |  |  | scifort_beip_zeros_f64 |  | kelvin_values.beip_zeros |
+| scifort_kelvin_values_bridge | values_ber |  |  | scifort_ber_f64 |  | kelvin_values.ber |
+| scifort_kelvin_values_bridge | values_ber_array |  |  | scifort_ber_array_f64 |  | kelvin_values.ber_array |
+| scifort_kelvin_values_bridge | values_ber_zeros |  |  | scifort_ber_zeros_f64 |  | kelvin_values.ber_zeros |
+| scifort_kelvin_values_bridge | values_berp |  |  | scifort_berp_f64 |  | kelvin_values.berp |
+| scifort_kelvin_values_bridge | values_berp_array |  |  | scifort_berp_array_f64 |  | kelvin_values.berp_array |
+| scifort_kelvin_values_bridge | values_berp_zeros |  |  | scifort_berp_zeros_f64 |  | kelvin_values.berp_zeros |
+| scifort_kelvin_values_bridge | values_kei |  |  | scifort_kei_f64 |  | kelvin_values.kei |
+| scifort_kelvin_values_bridge | values_kei_array |  |  | scifort_kei_array_f64 |  | kelvin_values.kei_array |
+| scifort_kelvin_values_bridge | values_kei_zeros |  |  | scifort_kei_zeros_f64 |  | kelvin_values.kei_zeros |
+| scifort_kelvin_values_bridge | values_keip |  |  | scifort_keip_f64 |  | kelvin_values.keip |
+| scifort_kelvin_values_bridge | values_keip_array |  |  | scifort_keip_array_f64 |  | kelvin_values.keip_array |
+| scifort_kelvin_values_bridge | values_keip_zeros |  |  | scifort_keip_zeros_f64 |  | kelvin_values.keip_zeros |
+| scifort_kelvin_values_bridge | values_kelvin |  |  | scifort_kelvin_f64 |  | kelvin_values.kelvin |
+| scifort_kelvin_values_bridge | values_kelvin_array |  |  | scifort_kelvin_array_f64 |  | kelvin_values.kelvin_array |
+| scifort_kelvin_values_bridge | values_kelvin_zeros |  |  | scifort_kelvin_zeros_f64 |  | kelvin_values.kelvin_zeros |
+| scifort_kelvin_values_bridge | values_ker |  |  | scifort_ker_f64 |  | kelvin_values.ker |
+| scifort_kelvin_values_bridge | values_ker_array |  |  | scifort_ker_array_f64 |  | kelvin_values.ker_array |
+| scifort_kelvin_values_bridge | values_ker_zeros |  |  | scifort_ker_zeros_f64 |  | kelvin_values.ker_zeros |
+| scifort_kelvin_values_bridge | values_kerp |  |  | scifort_kerp_f64 |  | kelvin_values.kerp |
+| scifort_kelvin_values_bridge | values_kerp_array |  |  | scifort_kerp_array_f64 |  | kelvin_values.kerp_array |
+| scifort_kelvin_values_bridge | values_kerp_zeros |  |  | scifort_kerp_zeros_f64 |  | kelvin_values.kerp_zeros |
 | scifort_ksone_probability_bridge | ksone_cdf | scifort_ksone_cdf_f64 | scifort_ksone_cdf_vec_f64 |  | scifort_ksone_cdf_elementwise_f64 | ksone.cdf |
 | scifort_ksone_probability_bridge | ksone_isf | scifort_ksone_isf_f64 | scifort_ksone_isf_vec_f64 |  | scifort_ksone_isf_elementwise_f64 | ksone.isf |
 | scifort_ksone_probability_bridge | ksone_logcdf | scifort_ksone_logcdf_f64 | scifort_ksone_logcdf_vec_f64 |  | scifort_ksone_logcdf_elementwise_f64 | ksone.logcdf |
@@ -2584,6 +2611,24 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_lomax_probability_bridge | lomax_pdf | scifort_lomax_pdf_f64 | scifort_lomax_pdf_vec_f64 |  | scifort_lomax_pdf_elementwise_f64 | lomax.pdf |
 | scifort_lomax_probability_bridge | lomax_ppf | scifort_lomax_ppf_f64 | scifort_lomax_ppf_vec_f64 |  | scifort_lomax_ppf_elementwise_f64 | lomax.ppf |
 | scifort_lomax_probability_bridge | lomax_sf | scifort_lomax_sf_f64 | scifort_lomax_sf_vec_f64 |  | scifort_lomax_sf_elementwise_f64 | lomax.sf |
+| scifort_mathieu_values_bridge | values_mathieu_a |  |  | scifort_mathieu_a_f64 |  | mathieu_values.mathieu_a |
+| scifort_mathieu_values_bridge | values_mathieu_a_array |  |  | scifort_mathieu_a_array_f64 |  | mathieu_values.mathieu_a_array |
+| scifort_mathieu_values_bridge | values_mathieu_b |  |  | scifort_mathieu_b_f64 |  | mathieu_values.mathieu_b |
+| scifort_mathieu_values_bridge | values_mathieu_b_array |  |  | scifort_mathieu_b_array_f64 |  | mathieu_values.mathieu_b_array |
+| scifort_mathieu_values_bridge | values_mathieu_cem |  |  | scifort_mathieu_cem_f64 |  | mathieu_values.mathieu_cem |
+| scifort_mathieu_values_bridge | values_mathieu_cem_array |  |  | scifort_mathieu_cem_array_f64 |  | mathieu_values.mathieu_cem_array |
+| scifort_mathieu_values_bridge | values_mathieu_even_coef |  |  | scifort_mathieu_even_coef_f64 |  | mathieu_values.mathieu_even_coef |
+| scifort_mathieu_values_bridge | values_mathieu_modcem1 |  |  | scifort_mathieu_modcem1_f64 |  | mathieu_values.mathieu_modcem1 |
+| scifort_mathieu_values_bridge | values_mathieu_modcem1_array |  |  | scifort_mathieu_modcem1_array_f64 |  | mathieu_values.mathieu_modcem1_array |
+| scifort_mathieu_values_bridge | values_mathieu_modcem2 |  |  | scifort_mathieu_modcem2_f64 |  | mathieu_values.mathieu_modcem2 |
+| scifort_mathieu_values_bridge | values_mathieu_modcem2_array |  |  | scifort_mathieu_modcem2_array_f64 |  | mathieu_values.mathieu_modcem2_array |
+| scifort_mathieu_values_bridge | values_mathieu_modsem1 |  |  | scifort_mathieu_modsem1_f64 |  | mathieu_values.mathieu_modsem1 |
+| scifort_mathieu_values_bridge | values_mathieu_modsem1_array |  |  | scifort_mathieu_modsem1_array_f64 |  | mathieu_values.mathieu_modsem1_array |
+| scifort_mathieu_values_bridge | values_mathieu_modsem2 |  |  | scifort_mathieu_modsem2_f64 |  | mathieu_values.mathieu_modsem2 |
+| scifort_mathieu_values_bridge | values_mathieu_modsem2_array |  |  | scifort_mathieu_modsem2_array_f64 |  | mathieu_values.mathieu_modsem2_array |
+| scifort_mathieu_values_bridge | values_mathieu_odd_coef |  |  | scifort_mathieu_odd_coef_f64 |  | mathieu_values.mathieu_odd_coef |
+| scifort_mathieu_values_bridge | values_mathieu_sem |  |  | scifort_mathieu_sem_f64 |  | mathieu_values.mathieu_sem |
+| scifort_mathieu_values_bridge | values_mathieu_sem_array |  |  | scifort_mathieu_sem_array_f64 |  | mathieu_values.mathieu_sem_array |
 | scifort_matrix_distribution_helpers | invert_lower |  |  | scifort_invert_lower_f64 |  | linalg.invert_lower |
 | scifort_matrix_distribution_helpers | log_multivariate_gamma |  |  |  |  |  |
 | scifort_matrix_distribution_helpers | matrix_status_invalid_parameter |  |  |  |  |  |

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2253,
+    "array_adapters": 2298,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3524,
-    "python": 3431,
+    "exports": 3569,
+    "python": 3476,
     "scalar": 1172
   },
   "procedures": [
@@ -17179,6 +17179,168 @@
       "scalar_generated": true
     },
     {
+      "array_adapter": "scifort_bei_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_bei",
+      "python": "kelvin_values.bei"
+    },
+    {
+      "array_adapter": "scifort_bei_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_bei_array",
+      "python": "kelvin_values.bei_array"
+    },
+    {
+      "array_adapter": "scifort_bei_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_bei_zeros",
+      "python": "kelvin_values.bei_zeros"
+    },
+    {
+      "array_adapter": "scifort_beip_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_beip",
+      "python": "kelvin_values.beip"
+    },
+    {
+      "array_adapter": "scifort_beip_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_beip_array",
+      "python": "kelvin_values.beip_array"
+    },
+    {
+      "array_adapter": "scifort_beip_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_beip_zeros",
+      "python": "kelvin_values.beip_zeros"
+    },
+    {
+      "array_adapter": "scifort_ber_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_ber",
+      "python": "kelvin_values.ber"
+    },
+    {
+      "array_adapter": "scifort_ber_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_ber_array",
+      "python": "kelvin_values.ber_array"
+    },
+    {
+      "array_adapter": "scifort_ber_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_ber_zeros",
+      "python": "kelvin_values.ber_zeros"
+    },
+    {
+      "array_adapter": "scifort_berp_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_berp",
+      "python": "kelvin_values.berp"
+    },
+    {
+      "array_adapter": "scifort_berp_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_berp_array",
+      "python": "kelvin_values.berp_array"
+    },
+    {
+      "array_adapter": "scifort_berp_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_berp_zeros",
+      "python": "kelvin_values.berp_zeros"
+    },
+    {
+      "array_adapter": "scifort_kei_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kei",
+      "python": "kelvin_values.kei"
+    },
+    {
+      "array_adapter": "scifort_kei_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kei_array",
+      "python": "kelvin_values.kei_array"
+    },
+    {
+      "array_adapter": "scifort_kei_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kei_zeros",
+      "python": "kelvin_values.kei_zeros"
+    },
+    {
+      "array_adapter": "scifort_keip_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_keip",
+      "python": "kelvin_values.keip"
+    },
+    {
+      "array_adapter": "scifort_keip_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_keip_array",
+      "python": "kelvin_values.keip_array"
+    },
+    {
+      "array_adapter": "scifort_keip_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_keip_zeros",
+      "python": "kelvin_values.keip_zeros"
+    },
+    {
+      "array_adapter": "scifort_kelvin_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kelvin",
+      "python": "kelvin_values.kelvin"
+    },
+    {
+      "array_adapter": "scifort_kelvin_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kelvin_array",
+      "python": "kelvin_values.kelvin_array"
+    },
+    {
+      "array_adapter": "scifort_kelvin_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kelvin_zeros",
+      "python": "kelvin_values.kelvin_zeros"
+    },
+    {
+      "array_adapter": "scifort_ker_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_ker",
+      "python": "kelvin_values.ker"
+    },
+    {
+      "array_adapter": "scifort_ker_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_ker_array",
+      "python": "kelvin_values.ker_array"
+    },
+    {
+      "array_adapter": "scifort_ker_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_ker_zeros",
+      "python": "kelvin_values.ker_zeros"
+    },
+    {
+      "array_adapter": "scifort_kerp_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kerp",
+      "python": "kelvin_values.kerp"
+    },
+    {
+      "array_adapter": "scifort_kerp_array_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kerp_array",
+      "python": "kelvin_values.kerp_array"
+    },
+    {
+      "array_adapter": "scifort_kerp_zeros_f64",
+      "module": "scifort_kelvin_values_bridge",
+      "procedure": "values_kerp_zeros",
+      "python": "kelvin_values.kerp_zeros"
+    },
+    {
       "bulk": "scifort_ksone_cdf_vec_f64",
       "bulk_generated": true,
       "elementwise": "scifort_ksone_cdf_elementwise_f64",
@@ -18589,6 +18751,114 @@
       "python": "lomax.sf",
       "scalar": "scifort_lomax_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_mathieu_a_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_a",
+      "python": "mathieu_values.mathieu_a"
+    },
+    {
+      "array_adapter": "scifort_mathieu_a_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_a_array",
+      "python": "mathieu_values.mathieu_a_array"
+    },
+    {
+      "array_adapter": "scifort_mathieu_b_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_b",
+      "python": "mathieu_values.mathieu_b"
+    },
+    {
+      "array_adapter": "scifort_mathieu_b_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_b_array",
+      "python": "mathieu_values.mathieu_b_array"
+    },
+    {
+      "array_adapter": "scifort_mathieu_cem_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_cem",
+      "python": "mathieu_values.mathieu_cem"
+    },
+    {
+      "array_adapter": "scifort_mathieu_cem_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_cem_array",
+      "python": "mathieu_values.mathieu_cem_array"
+    },
+    {
+      "array_adapter": "scifort_mathieu_even_coef_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_even_coef",
+      "python": "mathieu_values.mathieu_even_coef"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modcem1_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modcem1",
+      "python": "mathieu_values.mathieu_modcem1"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modcem1_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modcem1_array",
+      "python": "mathieu_values.mathieu_modcem1_array"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modcem2_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modcem2",
+      "python": "mathieu_values.mathieu_modcem2"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modcem2_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modcem2_array",
+      "python": "mathieu_values.mathieu_modcem2_array"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modsem1_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modsem1",
+      "python": "mathieu_values.mathieu_modsem1"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modsem1_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modsem1_array",
+      "python": "mathieu_values.mathieu_modsem1_array"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modsem2_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modsem2",
+      "python": "mathieu_values.mathieu_modsem2"
+    },
+    {
+      "array_adapter": "scifort_mathieu_modsem2_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_modsem2_array",
+      "python": "mathieu_values.mathieu_modsem2_array"
+    },
+    {
+      "array_adapter": "scifort_mathieu_odd_coef_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_odd_coef",
+      "python": "mathieu_values.mathieu_odd_coef"
+    },
+    {
+      "array_adapter": "scifort_mathieu_sem_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_sem",
+      "python": "mathieu_values.mathieu_sem"
+    },
+    {
+      "array_adapter": "scifort_mathieu_sem_array_f64",
+      "module": "scifort_mathieu_values_bridge",
+      "procedure": "values_mathieu_sem_array",
+      "python": "mathieu_values.mathieu_sem_array"
     },
     {
       "array_adapter": "scifort_invert_lower_f64",

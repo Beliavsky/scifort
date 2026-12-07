@@ -89579,6 +89579,524 @@ class Kde_bridge(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('set_bandwidth', {'handle': handle, 'bandwidth': bandwidth, 'factor': factor}, out)
 
+class Kelvin_values(ArrayGroup):
+    _specs = {'bei': {'arguments': ['x', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['x'],
+             'logical_inputs': {},
+             'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_bei_f64'},
+     'bei_array': {'arguments': ['x', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['x'],
+                   'logical_inputs': {},
+                   'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_bei_array_f64'},
+     'bei_zeros': {'allocatable_outputs': ['zeros'],
+                   'arguments': ['nt', 'zeros', 'status'],
+                   'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'count': 'nt'},
+                   'dimensions': ['count'],
+                   'inputs': ['nt'],
+                   'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros'],
+                   'shapes': {'zeros': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_bei_zeros_f64'},
+     'beip': {'arguments': ['x', 'value', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['x'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['value'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_beip_f64'},
+     'beip_array': {'arguments': ['x', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_beip_array_f64'},
+     'beip_zeros': {'allocatable_outputs': ['zeros'],
+                    'arguments': ['nt', 'zeros', 'status'],
+                    'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                    'dimension_inputs': {'count': 'nt'},
+                    'dimensions': ['count'],
+                    'inputs': ['nt'],
+                    'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                    'logical_inputs': {},
+                    'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                    'minimums': {'count': 1},
+                    'output_error_status': 3,
+                    'outputs': ['zeros'],
+                    'shapes': {'zeros': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_beip_zeros_f64'},
+     'ber': {'arguments': ['x', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['x'],
+             'logical_inputs': {},
+             'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_ber_f64'},
+     'ber_array': {'arguments': ['x', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['x'],
+                   'logical_inputs': {},
+                   'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_ber_array_f64'},
+     'ber_zeros': {'allocatable_outputs': ['zeros'],
+                   'arguments': ['nt', 'zeros', 'status'],
+                   'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'count': 'nt'},
+                   'dimensions': ['count'],
+                   'inputs': ['nt'],
+                   'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros'],
+                   'shapes': {'zeros': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_ber_zeros_f64'},
+     'berp': {'arguments': ['x', 'value', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['x'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['value'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_berp_f64'},
+     'berp_array': {'arguments': ['x', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_berp_array_f64'},
+     'berp_zeros': {'allocatable_outputs': ['zeros'],
+                    'arguments': ['nt', 'zeros', 'status'],
+                    'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                    'dimension_inputs': {'count': 'nt'},
+                    'dimensions': ['count'],
+                    'inputs': ['nt'],
+                    'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                    'logical_inputs': {},
+                    'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                    'minimums': {'count': 1},
+                    'output_error_status': 3,
+                    'outputs': ['zeros'],
+                    'shapes': {'zeros': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_berp_zeros_f64'},
+     'kei': {'arguments': ['x', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['x'],
+             'logical_inputs': {},
+             'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_kei_f64'},
+     'kei_array': {'arguments': ['x', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['x'],
+                   'logical_inputs': {},
+                   'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_kei_array_f64'},
+     'kei_zeros': {'allocatable_outputs': ['zeros'],
+                   'arguments': ['nt', 'zeros', 'status'],
+                   'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'count': 'nt'},
+                   'dimensions': ['count'],
+                   'inputs': ['nt'],
+                   'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros'],
+                   'shapes': {'zeros': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_kei_zeros_f64'},
+     'keip': {'arguments': ['x', 'value', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['x'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['value'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_keip_f64'},
+     'keip_array': {'arguments': ['x', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_keip_array_f64'},
+     'keip_zeros': {'allocatable_outputs': ['zeros'],
+                    'arguments': ['nt', 'zeros', 'status'],
+                    'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                    'dimension_inputs': {'count': 'nt'},
+                    'dimensions': ['count'],
+                    'inputs': ['nt'],
+                    'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                    'logical_inputs': {},
+                    'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                    'minimums': {'count': 1},
+                    'output_error_status': 3,
+                    'outputs': ['zeros'],
+                    'shapes': {'zeros': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_keip_zeros_f64'},
+     'kelvin': {'arguments': ['x', 'be', 'ke', 'bep', 'kep', 'status'],
+                'definitions': {'one': {'argument': 'be', 'axis': None}},
+                'dimensions': ['one'],
+                'inputs': ['x'],
+                'logical_inputs': {},
+                'metadata': {'be': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'bep': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'ke': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'kep': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {'one': 1},
+                'output_dimensions': {'one': 1},
+                'outputs': ['be', 'ke', 'bep', 'kep'],
+                'shapes': {'be': ['one'], 'bep': ['one'], 'ke': ['one'], 'kep': ['one']},
+                'status': 'status',
+                'symbol': 'scifort_kelvin_f64'},
+     'kelvin_array': {'arguments': ['x', 'be', 'ke', 'bep', 'kep', 'status'],
+                      'definitions': {'count': {'argument': 'x', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['x'],
+                      'logical_inputs': {},
+                      'metadata': {'be': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'bep': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'ke': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'kep': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['be', 'ke', 'bep', 'kep'],
+                      'shapes': {'be': ['count'],
+                                 'bep': ['count'],
+                                 'ke': ['count'],
+                                 'kep': ['count'],
+                                 'x': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_kelvin_array_f64'},
+     'kelvin_zeros': {'allocatable_outputs': ['berz',
+                                              'beiz',
+                                              'kerz',
+                                              'keiz',
+                                              'berpz',
+                                              'beipz',
+                                              'kerpz',
+                                              'keipz'],
+                      'arguments': ['nt',
+                                    'berz',
+                                    'beiz',
+                                    'kerz',
+                                    'keiz',
+                                    'berpz',
+                                    'beipz',
+                                    'kerpz',
+                                    'keipz',
+                                    'status'],
+                      'definitions': {'count': {'argument': 'berz', 'axis': None}},
+                      'dimension_inputs': {'count': 'nt'},
+                      'dimensions': ['count'],
+                      'inputs': ['nt'],
+                      'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                      'logical_inputs': {},
+                      'metadata': {'beipz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'beiz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'berpz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'berz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'keipz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'keiz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'kerpz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'kerz': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'nt': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                      'minimums': {'count': 1},
+                      'output_error_status': 3,
+                      'outputs': ['berz',
+                                  'beiz',
+                                  'kerz',
+                                  'keiz',
+                                  'berpz',
+                                  'beipz',
+                                  'kerpz',
+                                  'keipz'],
+                      'shapes': {'beipz': ['count'],
+                                 'beiz': ['count'],
+                                 'berpz': ['count'],
+                                 'berz': ['count'],
+                                 'keipz': ['count'],
+                                 'keiz': ['count'],
+                                 'kerpz': ['count'],
+                                 'kerz': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_kelvin_zeros_f64'},
+     'ker': {'arguments': ['x', 'value', 'status'],
+             'definitions': {},
+             'dimensions': [],
+             'inputs': ['x'],
+             'logical_inputs': {},
+             'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+             'minimums': {},
+             'outputs': ['value'],
+             'shapes': {},
+             'status': 'status',
+             'symbol': 'scifort_ker_f64'},
+     'ker_array': {'arguments': ['x', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['x'],
+                   'logical_inputs': {},
+                   'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'value': ['count'], 'x': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_ker_array_f64'},
+     'ker_zeros': {'allocatable_outputs': ['zeros'],
+                   'arguments': ['nt', 'zeros', 'status'],
+                   'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'count': 'nt'},
+                   'dimensions': ['count'],
+                   'inputs': ['nt'],
+                   'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros'],
+                   'shapes': {'zeros': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_ker_zeros_f64'},
+     'kerp': {'arguments': ['x', 'value', 'status'],
+              'definitions': {},
+              'dimensions': [],
+              'inputs': ['x'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+              'minimums': {},
+              'outputs': ['value'],
+              'shapes': {},
+              'status': 'status',
+              'symbol': 'scifort_kerp_f64'},
+     'kerp_array': {'arguments': ['x', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'x': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_kerp_array_f64'},
+     'kerp_zeros': {'allocatable_outputs': ['zeros'],
+                    'arguments': ['nt', 'zeros', 'status'],
+                    'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                    'dimension_inputs': {'count': 'nt'},
+                    'dimensions': ['count'],
+                    'inputs': ['nt'],
+                    'integer_limits': {'nt': {'maximum': 200, 'minimum': 1}},
+                    'logical_inputs': {},
+                    'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'zeros': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                    'minimums': {'count': 1},
+                    'output_error_status': 3,
+                    'outputs': ['zeros'],
+                    'shapes': {'zeros': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_kerp_zeros_f64'}}
+
+    def bei(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('bei', {'x': x}, out)
+
+    def bei_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('bei_array', {'x': x}, out)
+
+    def bei_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('bei_zeros', {'nt': nt}, out)
+
+    def beip(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('beip', {'x': x}, out)
+
+    def beip_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('beip_array', {'x': x}, out)
+
+    def beip_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('beip_zeros', {'nt': nt}, out)
+
+    def ber(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ber', {'x': x}, out)
+
+    def ber_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ber_array', {'x': x}, out)
+
+    def ber_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('ber_zeros', {'nt': nt}, out)
+
+    def berp(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('berp', {'x': x}, out)
+
+    def berp_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('berp_array', {'x': x}, out)
+
+    def berp_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('berp_zeros', {'nt': nt}, out)
+
+    def kei(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kei', {'x': x}, out)
+
+    def kei_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kei_array', {'x': x}, out)
+
+    def kei_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('kei_zeros', {'nt': nt}, out)
+
+    def keip(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('keip', {'x': x}, out)
+
+    def keip_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('keip_array', {'x': x}, out)
+
+    def keip_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('keip_zeros', {'nt': nt}, out)
+
+    def kelvin(self, x, *, one=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kelvin', {'x': x, 'one': one}, out)
+
+    def kelvin_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kelvin_array', {'x': x}, out)
+
+    def kelvin_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('kelvin_zeros', {'nt': nt}, out)
+
+    def ker(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ker', {'x': x}, out)
+
+    def ker_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ker_array', {'x': x}, out)
+
+    def ker_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('ker_zeros', {'nt': nt}, out)
+
+    def kerp(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kerp', {'x': x}, out)
+
+    def kerp_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('kerp_array', {'x': x}, out)
+
+    def kerp_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('kerp_zeros', {'nt': nt}, out)
+
 class Legendre_elliptic_values(ArrayGroup):
     _specs = {'ellipe': {'arguments': ['m', 'value', 'status'],
                 'definitions': {},
@@ -117421,6 +117939,420 @@ class Linalg(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('spd_factor', {'a': a}, out)
 
+class Mathieu_values(ArrayGroup):
+    _specs = {'mathieu_a': {'arguments': ['m', 'q', 'value', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['m', 'q'],
+                   'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                   'logical_inputs': {},
+                   'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                   'minimums': {},
+                   'outputs': ['value'],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_mathieu_a_f64'},
+     'mathieu_a_array': {'arguments': ['m', 'q', 'value', 'status'],
+                         'definitions': {'count': {'argument': 'm', 'axis': None}},
+                         'dimensions': ['count'],
+                         'inputs': ['m', 'q'],
+                         'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                         'logical_inputs': {},
+                         'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 0},
+                         'outputs': ['value'],
+                         'shapes': {'m': ['count'], 'q': ['count'], 'value': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_mathieu_a_array_f64'},
+     'mathieu_b': {'arguments': ['m', 'q', 'value', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['m', 'q'],
+                   'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                   'logical_inputs': {},
+                   'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                   'minimums': {},
+                   'outputs': ['value'],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_mathieu_b_f64'},
+     'mathieu_b_array': {'arguments': ['m', 'q', 'value', 'status'],
+                         'definitions': {'count': {'argument': 'm', 'axis': None}},
+                         'dimensions': ['count'],
+                         'inputs': ['m', 'q'],
+                         'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                         'logical_inputs': {},
+                         'metadata': {'m': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 0},
+                         'outputs': ['value'],
+                         'shapes': {'m': ['count'], 'q': ['count'], 'value': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_mathieu_b_array_f64'},
+     'mathieu_cem': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                     'definitions': {},
+                     'dimensions': [],
+                     'inputs': ['m', 'q', 'x'],
+                     'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                     'logical_inputs': {},
+                     'metadata': {'derivative': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {},
+                     'outputs': ['value', 'derivative'],
+                     'shapes': {},
+                     'status': 'status',
+                     'symbol': 'scifort_mathieu_cem_f64'},
+     'mathieu_cem_array': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                           'definitions': {'count': {'argument': 'm', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['m', 'q', 'x'],
+                           'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                           'logical_inputs': {},
+                           'metadata': {'derivative': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                        'm': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value', 'derivative'],
+                           'shapes': {'derivative': ['count'],
+                                      'm': ['count'],
+                                      'q': ['count'],
+                                      'value': ['count'],
+                                      'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_mathieu_cem_array_f64'},
+     'mathieu_even_coef': {'arguments': ['m', 'q', 'coeff', 'n_coeff', 'status'],
+                           'definitions': {'capacity': {'argument': 'coeff', 'axis': None}},
+                           'dimensions': ['capacity'],
+                           'inputs': ['m', 'q'],
+                           'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                           'logical_inputs': {},
+                           'metadata': {'coeff': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                        'n_coeff': {'category': 'integer',
+                                                    'intent': 'out',
+                                                    'rank': 0},
+                                        'q': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                           'minimums': {'capacity': 0},
+                           'output_dimensions': {'capacity': 256},
+                           'outputs': ['coeff', 'n_coeff'],
+                           'shapes': {'coeff': ['capacity']},
+                           'status': 'status',
+                           'symbol': 'scifort_mathieu_even_coef_f64'},
+     'mathieu_modcem1': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                         'definitions': {},
+                         'dimensions': [],
+                         'inputs': ['m', 'q', 'x'],
+                         'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                         'logical_inputs': {},
+                         'metadata': {'derivative': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 0},
+                                      'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                         'minimums': {},
+                         'outputs': ['value', 'derivative'],
+                         'shapes': {},
+                         'status': 'status',
+                         'symbol': 'scifort_mathieu_modcem1_f64'},
+     'mathieu_modcem1_array': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                               'definitions': {'count': {'argument': 'm', 'axis': None}},
+                               'dimensions': ['count'],
+                               'inputs': ['m', 'q', 'x'],
+                               'integer_limits': {'m': {'maximum': 1073741823,
+                                                        'minimum': -1073741823}},
+                               'logical_inputs': {},
+                               'metadata': {'derivative': {'category': 'real',
+                                                           'intent': 'out',
+                                                           'rank': 1},
+                                            'm': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                            'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1},
+                                            'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                               'minimums': {'count': 0},
+                               'outputs': ['value', 'derivative'],
+                               'shapes': {'derivative': ['count'],
+                                          'm': ['count'],
+                                          'q': ['count'],
+                                          'value': ['count'],
+                                          'x': ['count']},
+                               'status': 'status',
+                               'symbol': 'scifort_mathieu_modcem1_array_f64'},
+     'mathieu_modcem2': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                         'definitions': {},
+                         'dimensions': [],
+                         'inputs': ['m', 'q', 'x'],
+                         'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                         'logical_inputs': {},
+                         'metadata': {'derivative': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 0},
+                                      'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                         'minimums': {},
+                         'outputs': ['value', 'derivative'],
+                         'shapes': {},
+                         'status': 'status',
+                         'symbol': 'scifort_mathieu_modcem2_f64'},
+     'mathieu_modcem2_array': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                               'definitions': {'count': {'argument': 'm', 'axis': None}},
+                               'dimensions': ['count'],
+                               'inputs': ['m', 'q', 'x'],
+                               'integer_limits': {'m': {'maximum': 1073741823,
+                                                        'minimum': -1073741823}},
+                               'logical_inputs': {},
+                               'metadata': {'derivative': {'category': 'real',
+                                                           'intent': 'out',
+                                                           'rank': 1},
+                                            'm': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                            'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1},
+                                            'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                               'minimums': {'count': 0},
+                               'outputs': ['value', 'derivative'],
+                               'shapes': {'derivative': ['count'],
+                                          'm': ['count'],
+                                          'q': ['count'],
+                                          'value': ['count'],
+                                          'x': ['count']},
+                               'status': 'status',
+                               'symbol': 'scifort_mathieu_modcem2_array_f64'},
+     'mathieu_modsem1': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                         'definitions': {},
+                         'dimensions': [],
+                         'inputs': ['m', 'q', 'x'],
+                         'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                         'logical_inputs': {},
+                         'metadata': {'derivative': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 0},
+                                      'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                         'minimums': {},
+                         'outputs': ['value', 'derivative'],
+                         'shapes': {},
+                         'status': 'status',
+                         'symbol': 'scifort_mathieu_modsem1_f64'},
+     'mathieu_modsem1_array': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                               'definitions': {'count': {'argument': 'm', 'axis': None}},
+                               'dimensions': ['count'],
+                               'inputs': ['m', 'q', 'x'],
+                               'integer_limits': {'m': {'maximum': 1073741823,
+                                                        'minimum': -1073741823}},
+                               'logical_inputs': {},
+                               'metadata': {'derivative': {'category': 'real',
+                                                           'intent': 'out',
+                                                           'rank': 1},
+                                            'm': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                            'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1},
+                                            'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                               'minimums': {'count': 0},
+                               'outputs': ['value', 'derivative'],
+                               'shapes': {'derivative': ['count'],
+                                          'm': ['count'],
+                                          'q': ['count'],
+                                          'value': ['count'],
+                                          'x': ['count']},
+                               'status': 'status',
+                               'symbol': 'scifort_mathieu_modsem1_array_f64'},
+     'mathieu_modsem2': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                         'definitions': {},
+                         'dimensions': [],
+                         'inputs': ['m', 'q', 'x'],
+                         'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                         'logical_inputs': {},
+                         'metadata': {'derivative': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 0},
+                                      'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                         'minimums': {},
+                         'outputs': ['value', 'derivative'],
+                         'shapes': {},
+                         'status': 'status',
+                         'symbol': 'scifort_mathieu_modsem2_f64'},
+     'mathieu_modsem2_array': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                               'definitions': {'count': {'argument': 'm', 'axis': None}},
+                               'dimensions': ['count'],
+                               'inputs': ['m', 'q', 'x'],
+                               'integer_limits': {'m': {'maximum': 1073741823,
+                                                        'minimum': -1073741823}},
+                               'logical_inputs': {},
+                               'metadata': {'derivative': {'category': 'real',
+                                                           'intent': 'out',
+                                                           'rank': 1},
+                                            'm': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                            'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1},
+                                            'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                               'minimums': {'count': 0},
+                               'outputs': ['value', 'derivative'],
+                               'shapes': {'derivative': ['count'],
+                                          'm': ['count'],
+                                          'q': ['count'],
+                                          'value': ['count'],
+                                          'x': ['count']},
+                               'status': 'status',
+                               'symbol': 'scifort_mathieu_modsem2_array_f64'},
+     'mathieu_odd_coef': {'arguments': ['m', 'q', 'coeff', 'n_coeff', 'status'],
+                          'definitions': {'capacity': {'argument': 'coeff', 'axis': None}},
+                          'dimensions': ['capacity'],
+                          'inputs': ['m', 'q'],
+                          'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                          'logical_inputs': {},
+                          'metadata': {'coeff': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                       'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'n_coeff': {'category': 'integer',
+                                                   'intent': 'out',
+                                                   'rank': 0},
+                                       'q': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                          'minimums': {'capacity': 0},
+                          'output_dimensions': {'capacity': 256},
+                          'outputs': ['coeff', 'n_coeff'],
+                          'shapes': {'coeff': ['capacity']},
+                          'status': 'status',
+                          'symbol': 'scifort_mathieu_odd_coef_f64'},
+     'mathieu_sem': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                     'definitions': {},
+                     'dimensions': [],
+                     'inputs': ['m', 'q', 'x'],
+                     'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                     'logical_inputs': {},
+                     'metadata': {'derivative': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'm': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                  'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {},
+                     'outputs': ['value', 'derivative'],
+                     'shapes': {},
+                     'status': 'status',
+                     'symbol': 'scifort_mathieu_sem_f64'},
+     'mathieu_sem_array': {'arguments': ['m', 'q', 'x', 'value', 'derivative', 'status'],
+                           'definitions': {'count': {'argument': 'm', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['m', 'q', 'x'],
+                           'integer_limits': {'m': {'maximum': 1073741823, 'minimum': -1073741823}},
+                           'logical_inputs': {},
+                           'metadata': {'derivative': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                        'm': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                        'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value', 'derivative'],
+                           'shapes': {'derivative': ['count'],
+                                      'm': ['count'],
+                                      'q': ['count'],
+                                      'value': ['count'],
+                                      'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_mathieu_sem_array_f64'}}
+
+    def mathieu_a(self, m, q, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_a', {'m': m, 'q': q}, out)
+
+    def mathieu_a_array(self, m, q, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_a_array', {'m': m, 'q': q}, out)
+
+    def mathieu_b(self, m, q, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_b', {'m': m, 'q': q}, out)
+
+    def mathieu_b_array(self, m, q, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_b_array', {'m': m, 'q': q}, out)
+
+    def mathieu_cem(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_cem', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_cem_array(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_cem_array', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_even_coef(self, m, q, *, capacity=256, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_even_coef', {'m': m, 'q': q, 'capacity': capacity}, out)
+
+    def mathieu_modcem1(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modcem1', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_modcem1_array(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modcem1_array', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_modcem2(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modcem2', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_modcem2_array(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modcem2_array', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_modsem1(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modsem1', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_modsem1_array(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modsem1_array', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_modsem2(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modsem2', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_modsem2_array(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_modsem2_array', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_odd_coef(self, m, q, *, capacity=256, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_odd_coef', {'m': m, 'q': q, 'capacity': capacity}, out)
+
+    def mathieu_sem(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_sem', {'m': m, 'q': q, 'x': x}, out)
+
+    def mathieu_sem_array(self, m, q, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('mathieu_sem_array', {'m': m, 'q': q, 'x': x}, out)
+
 class Matrix_normal(ArrayGroup):
     _specs = {'entropy': {'arguments': ['rowcov', 'colcov', 'value', 'status'],
                  'array_defaults': {'colcov': 'identity', 'rowcov': 'identity'},
@@ -131685,10 +132617,12 @@ class API(Library):
         self.invwishart = Invwishart(self._library)
         self.jacobi_elliptic_values = Jacobi_elliptic_values(self._library)
         self.kde_bridge = Kde_bridge(self._library)
+        self.kelvin_values = Kelvin_values(self._library)
         self.legendre_elliptic_values = Legendre_elliptic_values(self._library)
         self.likelihood_bridge = Likelihood_bridge(self._library)
         self.likelihood_nd = Likelihood_nd(self._library)
         self.linalg = Linalg(self._library)
+        self.mathieu_values = Mathieu_values(self._library)
         self.matrix_normal = Matrix_normal(self._library)
         self.matrix_t = Matrix_t(self._library)
         self.multinomial = Multinomial(self._library)

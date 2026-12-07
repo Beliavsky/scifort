@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/mathieu_values_bridge.f90",
+  "module": "scifort_mathieu_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_mathieu_values",
+  "header_guard": "SCIFORT_GENERATED_MATHIEU_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_mathieu_a": {
+      "symbol": "scifort_mathieu_a_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_a with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_a_array": {
+      "symbol": "scifort_mathieu_a_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_a on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_b": {
+      "symbol": "scifort_mathieu_b_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_b with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_b_array": {
+      "symbol": "scifort_mathieu_b_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_b on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_cem": {
+      "symbol": "scifort_mathieu_cem_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_cem with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_cem_array": {
+      "symbol": "scifort_mathieu_cem_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_cem on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_sem": {
+      "symbol": "scifort_mathieu_sem_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_sem with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_sem_array": {
+      "symbol": "scifort_mathieu_sem_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_sem on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modcem1": {
+      "symbol": "scifort_mathieu_modcem1_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modcem1 with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modcem1_array": {
+      "symbol": "scifort_mathieu_modcem1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modcem1 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modcem2": {
+      "symbol": "scifort_mathieu_modcem2_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modcem2 with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modcem2_array": {
+      "symbol": "scifort_mathieu_modcem2_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modcem2 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modsem1": {
+      "symbol": "scifort_mathieu_modsem1_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modsem1 with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modsem1_array": {
+      "symbol": "scifort_mathieu_modsem1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modsem1 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modsem2": {
+      "symbol": "scifort_mathieu_modsem2_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modsem2 with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_modsem2_array": {
+      "symbol": "scifort_mathieu_modsem2_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_modsem2 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_even_coef": {
+      "symbol": "scifort_mathieu_even_coef_f64",
+      "dimensions": [
+        {
+          "name": "capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coeff": [
+          "capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_even_coef with native normalization.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    },
+    "values_mathieu_odd_coef": {
+      "symbol": "scifort_mathieu_odd_coef_f64",
+      "dimensions": [
+        {
+          "name": "capacity",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "coeff": [
+          "capacity"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate mathieu_odd_coef with native normalization.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -1073741823,
+          "maximum": 1073741823
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired length or exact zero count",
+    "capacity": "coefficient buffer capacity; must cover returned n_coeff",
+    "one": "complex scalar output extent, must equal 1",
+    "m": "integer order; ABI range -1073741823..1073741823",
+    "q": "Mathieu parameter; finite abs(q) <= 13456 for this ABI",
+    "value": "native function value",
+    "status": "0 valid call; 1 invalid request; native errors retained",
+    "x": "angular coordinate in degrees; derivative uses radians",
+    "derivative": "first derivative in the native coordinate",
+    "coeff": "normalized Fourier coefficients in harmonic order",
+    "n_coeff": "used or required coefficient count; zero on native failure"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/mathieu_values_generated.f90",
+    "header": "include/scifort_generated_mathieu_values.h",
+    "coverage": "bindings/cabi_config/mathieu_values_coverage.json",
+    "shape_documentation": "docs/mathieu_values_shapes.md"
+  }
+}

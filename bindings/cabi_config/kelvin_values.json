@@ -1,0 +1,653 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/kelvin_values_bridge.f90",
+  "module": "scifort_kelvin_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_kelvin_values",
+  "header_guard": "SCIFORT_GENERATED_KELVIN_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_ber": {
+      "symbol": "scifort_ber_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ber with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_ber_array": {
+      "symbol": "scifort_ber_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ber on paired arrays.",
+      "shape_contract": true
+    },
+    "values_bei": {
+      "symbol": "scifort_bei_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate bei with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_bei_array": {
+      "symbol": "scifort_bei_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate bei on paired arrays.",
+      "shape_contract": true
+    },
+    "values_ker": {
+      "symbol": "scifort_ker_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ker with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_ker_array": {
+      "symbol": "scifort_ker_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ker on paired arrays.",
+      "shape_contract": true
+    },
+    "values_kei": {
+      "symbol": "scifort_kei_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kei with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_kei_array": {
+      "symbol": "scifort_kei_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kei on paired arrays.",
+      "shape_contract": true
+    },
+    "values_berp": {
+      "symbol": "scifort_berp_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate berp with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_berp_array": {
+      "symbol": "scifort_berp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate berp on paired arrays.",
+      "shape_contract": true
+    },
+    "values_beip": {
+      "symbol": "scifort_beip_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate beip with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_beip_array": {
+      "symbol": "scifort_beip_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate beip on paired arrays.",
+      "shape_contract": true
+    },
+    "values_kerp": {
+      "symbol": "scifort_kerp_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kerp with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_kerp_array": {
+      "symbol": "scifort_kerp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kerp on paired arrays.",
+      "shape_contract": true
+    },
+    "values_keip": {
+      "symbol": "scifort_keip_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate keip with native normalization.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_keip_array": {
+      "symbol": "scifort_keip_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate keip on paired arrays.",
+      "shape_contract": true
+    },
+    "values_kelvin": {
+      "symbol": "scifort_kelvin_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "be": [
+          "one"
+        ],
+        "ke": [
+          "one"
+        ],
+        "bep": [
+          "one"
+        ],
+        "kep": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kelvin with native normalization.",
+      "shape_contract": true
+    },
+    "values_kelvin_array": {
+      "symbol": "scifort_kelvin_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "be": [
+          "count"
+        ],
+        "ke": [
+          "count"
+        ],
+        "bep": [
+          "count"
+        ],
+        "kep": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kelvin on paired arrays.",
+      "shape_contract": true
+    },
+    "values_ber_zeros": {
+      "symbol": "scifort_ber_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ber_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_bei_zeros": {
+      "symbol": "scifort_bei_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate bei_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_ker_zeros": {
+      "symbol": "scifort_ker_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ker_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_kei_zeros": {
+      "symbol": "scifort_kei_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kei_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_berp_zeros": {
+      "symbol": "scifort_berp_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate berp_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_beip_zeros": {
+      "symbol": "scifort_beip_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate beip_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_kerp_zeros": {
+      "symbol": "scifort_kerp_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kerp_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_keip_zeros": {
+      "symbol": "scifort_keip_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate keip_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    },
+    "values_kelvin_zeros": {
+      "symbol": "scifort_kelvin_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "berz": [
+          "count"
+        ],
+        "beiz": [
+          "count"
+        ],
+        "kerz": [
+          "count"
+        ],
+        "keiz": [
+          "count"
+        ],
+        "berpz": [
+          "count"
+        ],
+        "beipz": [
+          "count"
+        ],
+        "kerpz": [
+          "count"
+        ],
+        "keipz": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate kelvin_zeros with native normalization.",
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "berz",
+        "beiz",
+        "kerz",
+        "keiz",
+        "berpz",
+        "beipz",
+        "kerpz",
+        "keipz"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      },
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 200
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired length or exact zero count",
+    "capacity": "coefficient buffer capacity; must cover returned n_coeff",
+    "one": "complex scalar output extent, must equal 1",
+    "x": "real Kelvin argument; K family requires x >= 0",
+    "value": "native function value",
+    "status": "0 valid call; 1 invalid request; native errors retained",
+    "be": "ber + i*bei",
+    "ke": "ker + i*kei",
+    "bep": "ber derivative + i*bei derivative",
+    "kep": "ker derivative + i*kei derivative",
+    "nt": "positive roots requested per family, 1..200",
+    "zeros": "strictly positive roots in increasing order",
+    "berz": "strictly positive roots in increasing order",
+    "beiz": "strictly positive roots in increasing order",
+    "kerz": "strictly positive roots in increasing order",
+    "keiz": "strictly positive roots in increasing order",
+    "berpz": "strictly positive roots in increasing order",
+    "beipz": "strictly positive roots in increasing order",
+    "kerpz": "strictly positive roots in increasing order",
+    "keipz": "strictly positive roots in increasing order"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/kelvin_values_generated.f90",
+    "header": "include/scifort_generated_kelvin_values.h",
+    "coverage": "bindings/cabi_config/kelvin_values_coverage.json",
+    "shape_documentation": "docs/kelvin_values_shapes.md"
+  }
+}

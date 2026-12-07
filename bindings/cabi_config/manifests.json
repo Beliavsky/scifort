@@ -200,5 +200,7 @@
   "associated_legendre_values.json",
   "complex_associated_legendre_values.json",
   "parabolic_cylinder_values.json",
-  "complex_hypergeometric_values.json"
+  "complex_hypergeometric_values.json",
+  "kelvin_values.json",
+  "mathieu_values.json"
 ]

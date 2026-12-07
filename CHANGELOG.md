@@ -1,3 +1,16 @@
+## 2026-12-06 - Kelvin and Mathieu C and Python interfaces
+
+- Add 45 interfaces: Kelvin scalar/bulk values, combined complex values and
+  nine zero routines; Mathieu characteristic, angular and radial values and
+  derivatives, plus variable-length Fourier coefficient buffers.
+- Validate all eight Kelvin zero allocations before publishing results.
+  Mathieu coefficient calls return the required/used count, preserve undersized
+  buffers and zero-fill spare capacity; Python defaults to capacity 256.
+- Guard Mathieu integer sizing before native calls and document angular degrees
+  versus radian derivatives, supported sizes, shapes and error behavior.
+- Preserve numerical bodies and generator implementation; check native/C,
+  C/C++, SciPy, Fourier reconstructions and existing native regressions.
+
 ## 2026-12-06 - Parabolic-cylinder and complex hypergeometric interfaces
 
 - Add 15 C/Python interfaces for D/V/W values and derivatives, three native

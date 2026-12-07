@@ -1,0 +1,845 @@
+{
+  "generated_symbol_count": 18,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "m",
+        "q",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_a",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_a_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_a_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_a_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_b",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_b_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_b_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_b_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_cem",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_cem_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_cem_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_cem_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "coeff",
+        "n_coeff",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity"
+      ],
+      "dimensions": {
+        "capacity": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_even_coef",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity": {
+            "argument": "coeff",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "capacity": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "capacity"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_even_coef_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modcem1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modcem1_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modcem1_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modcem1_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modcem2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modcem2_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modcem2_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modcem2_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modsem1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modsem1_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modsem1_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modsem1_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modsem2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modsem2_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_modsem2_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_modsem2_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "coeff",
+        "n_coeff",
+        "status"
+      ],
+      "dimension_order": [
+        "capacity"
+      ],
+      "dimensions": {
+        "capacity": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_odd_coef",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "capacity": {
+            "argument": "coeff",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "capacity": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coeff": [
+          "capacity"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_odd_coef_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_sem",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_sem_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "m",
+        "q",
+        "x",
+        "value",
+        "derivative",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "m": {
+          "maximum": 1073741823,
+          "minimum": -1073741823
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_mathieu_sem_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "m",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivative": [
+          "count"
+        ],
+        "m": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_mathieu_sem_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 18,
+  "source": "src/c_api/mathieu_values_bridge.f90",
+  "source_sha256": "3d753865c49c87f1b4bf03c5d87dc02d1b2d8e510d0864a53adf43201d9d0efa"
+}

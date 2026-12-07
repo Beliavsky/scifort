@@ -21242,6 +21242,33 @@
       ],
       "prefix": "values_",
       "defaults": {}
+    },
+    "kelvin_values": {
+      "manifests": [
+        "bindings/cabi_config/kelvin_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {},
+      "output_dimensions": {
+        "values_kelvin": {
+          "one": 1
+        }
+      }
+    },
+    "mathieu_values": {
+      "manifests": [
+        "bindings/cabi_config/mathieu_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {},
+      "output_dimensions": {
+        "values_mathieu_even_coef": {
+          "capacity": 256
+        },
+        "values_mathieu_odd_coef": {
+          "capacity": 256
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -29,10 +29,12 @@
     "invwishart",
     "jacobi_elliptic_values",
     "kde_bridge",
+    "kelvin_values",
     "legendre_elliptic_values",
     "likelihood_bridge",
     "likelihood_nd",
     "linalg",
+    "mathieu_values",
     "matrix_normal",
     "matrix_t",
     "multinomial",
@@ -1252,6 +1254,10 @@
       "src/c_api/kappa4_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/kelvin_values_generated.f90": [
+      "src/c_api/kelvin_values_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/ksone_generated.f90": [
       "src/c_api/ksone_probability_bridge.f90",
       "src/kinds.f90"
@@ -1326,6 +1332,10 @@
     ],
     "src/c_api/generated/lomax_generated.f90": [
       "src/c_api/lomax_probability_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/mathieu_values_generated.f90": [
+      "src/c_api/mathieu_values_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/matrix_helpers_generated.f90": [
@@ -1836,6 +1846,10 @@
       "src/kinds.f90",
       "src/stats/kappa4.f90"
     ],
+    "src/c_api/kelvin_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/kelvin.f90"
+    ],
     "src/c_api/ksone_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/ksone.f90"
@@ -1896,6 +1910,10 @@
     "src/c_api/lomax_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/lomax.f90"
+    ],
+    "src/c_api/mathieu_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/mathieu.f90"
     ],
     "src/c_api/matrix_summary_batch_bridge.f90": [
       "src/kinds.f90",
@@ -2678,6 +2696,11 @@
       "src/math.f90",
       "src/special/legendre_elliptic.f90"
     ],
+    "src/special/kelvin.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/special/legendre_elliptic.f90": [
       "src/constants.f90",
       "src/kinds.f90",
@@ -2688,6 +2711,13 @@
       "src/constants.f90",
       "src/kinds.f90",
       "src/math.f90"
+    ],
+    "src/special/mathieu.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/math.f90",
+      "src/special/bessel_jy.f90"
     ],
     "src/special/noncentral_distribution_helpers.f90": [
       "src/kinds.f90",
@@ -3997,6 +4027,7 @@
     "scifort_c_api_generated_johnsonsu": "src/c_api/generated/johnsonsu_generated.f90",
     "scifort_c_api_generated_kappa3": "src/c_api/generated/kappa3_generated.f90",
     "scifort_c_api_generated_kappa4": "src/c_api/generated/kappa4_generated.f90",
+    "scifort_c_api_generated_kelvin_values": "src/c_api/generated/kelvin_values_generated.f90",
     "scifort_c_api_generated_ksone": "src/c_api/generated/ksone_generated.f90",
     "scifort_c_api_generated_kstwo": "src/c_api/generated/kstwo_generated.f90",
     "scifort_c_api_generated_kstwobign": "src/c_api/generated/kstwobign_generated.f90",
@@ -4016,6 +4047,7 @@
     "scifort_c_api_generated_logser": "src/c_api/generated/logser_generated.f90",
     "scifort_c_api_generated_loguniform": "src/c_api/generated/loguniform_generated.f90",
     "scifort_c_api_generated_lomax": "src/c_api/generated/lomax_generated.f90",
+    "scifort_c_api_generated_mathieu_values": "src/c_api/generated/mathieu_values_generated.f90",
     "scifort_c_api_generated_matrix_helpers": "src/c_api/generated/matrix_helpers_generated.f90",
     "scifort_c_api_generated_matrix_normal": "src/c_api/generated/matrix_normal_generated.f90",
     "scifort_c_api_generated_matrix_summary_batch": "src/c_api/generated/matrix_summary_batch_generated.f90",
@@ -4244,6 +4276,8 @@
     "scifort_kappa3_probability_bridge": "src/c_api/kappa3_probability_bridge.f90",
     "scifort_kappa4": "src/stats/kappa4.f90",
     "scifort_kappa4_probability_bridge": "src/c_api/kappa4_probability_bridge.f90",
+    "scifort_kelvin": "src/special/kelvin.f90",
+    "scifort_kelvin_values_bridge": "src/c_api/kelvin_values_bridge.f90",
     "scifort_kinds": "src/kinds.f90",
     "scifort_ksone": "src/stats/ksone.f90",
     "scifort_ksone_probability_bridge": "src/c_api/ksone_probability_bridge.f90",
@@ -4281,6 +4315,8 @@
     "scifort_lomax": "src/stats/lomax.f90",
     "scifort_lomax_probability_bridge": "src/c_api/lomax_probability_bridge.f90",
     "scifort_math": "src/math.f90",
+    "scifort_mathieu": "src/special/mathieu.f90",
+    "scifort_mathieu_values_bridge": "src/c_api/mathieu_values_bridge.f90",
     "scifort_matrix_distribution_helpers": "src/stats/matrix_distribution_helpers.f90",
     "scifort_matrix_normal": "src/stats/matrix_normal.f90",
     "scifort_matrix_summary_batch_bridge": "src/c_api/matrix_summary_batch_bridge.f90",
@@ -4722,6 +4758,7 @@
     "src/c_api/generated/johnsonsu_generated.f90": "1331a6260759d42a4e3f06a5d7ecdabc2f3c8ba3c0e7b58fd52d095c11e3988c",
     "src/c_api/generated/kappa3_generated.f90": "e7f5127eff5d51f821a0c33111fea9d90e728e638f56d5d2352aa7ca43ff5a23",
     "src/c_api/generated/kappa4_generated.f90": "10a571d6181f88938cd208349d09b2e41eb1c57732fb8224c6f7ec9f1e2f841f",
+    "src/c_api/generated/kelvin_values_generated.f90": "d7138b408120d23248c9d695427f116289a06c9af0b3418b9d24cbda6bcdc081",
     "src/c_api/generated/ksone_generated.f90": "ad5e731e27a1287340df3892e9f984d7f0abea9f9c88214045033b6f46312aab",
     "src/c_api/generated/kstwo_generated.f90": "a415345e02416a3d791d700fcccfd4c040b59d7d88bf9ebf74a2187f99d137ea",
     "src/c_api/generated/kstwobign_generated.f90": "91bd98a8cf23fc3b586463313083f4e927bc4f2f5adaa3e111c792bbedff9e37",
@@ -4741,6 +4778,7 @@
     "src/c_api/generated/logser_generated.f90": "d7c86e73ca82e4334986c3e6be558469bb89e46ae3048b9cec7a0c31536b53da",
     "src/c_api/generated/loguniform_generated.f90": "6b9f6daae76bb833ee14abc9f5fbd0b128ceeec24788fc4dcddb920ee65e414a",
     "src/c_api/generated/lomax_generated.f90": "33745217be745e174003d607223e54009e0fe590b8bfda737ceb7843eaebfb31",
+    "src/c_api/generated/mathieu_values_generated.f90": "5bfaf45603e3121408c8191430127144dd4f3e053c94e65a17a5a5bb4e407e89",
     "src/c_api/generated/matrix_helpers_generated.f90": "44692a5f0358ff147b968a8d2b95cbf033d87ba02899c3f670c9ee1df0095eb5",
     "src/c_api/generated/matrix_normal_generated.f90": "c2ce9aee5194ba90ad4f698b538ff0c99847a1f480d34033df7f584d7ba08b28",
     "src/c_api/generated/matrix_summary_batch_generated.f90": "5248b5fbaf1c6afdfa0e6c9b638333b96dd07b0fcd8f6df2b6ae95f898bbe0a4",
@@ -4857,6 +4895,7 @@
     "src/c_api/johnsonsu_probability_bridge.f90": "8f744a83e0ee436951e1646dc4135514cd0079d250f43f6f3255a8d7543c8b0b",
     "src/c_api/kappa3_probability_bridge.f90": "6da661e66418bb750c45b8ef37bcc3245a3a00c04fc0cd60ede74e070ac0e3b2",
     "src/c_api/kappa4_probability_bridge.f90": "84f8025f739d9c364002ac2c975304d0c35384c9f557b2b6dfc8bb4ba00a7164",
+    "src/c_api/kelvin_values_bridge.f90": "ad86aaad6548d18bd57241a96ff50db72d725ecfc2e0643da27ab8135b36320d",
     "src/c_api/ksone_probability_bridge.f90": "f37fed26f88e9abdad6bd6ef2bd4cb3f4478b06a2516e974b7a2a9462a54d025",
     "src/c_api/kstwo_probability_bridge.f90": "e6d17e4b5365fd7d4161a4dff1bc9134edb6aa82c5b89abb5d72f0ba5331e073",
     "src/c_api/kstwobign_probability_bridge.f90": "7a533d0b8e6812b003bf25542a18b49bd1a870ed5ed59027085ad0ea59029911",
@@ -4872,6 +4911,7 @@
     "src/c_api/logser_probability_bridge.f90": "2c34ca8c9df9c5e5c9fcef176f7d62303b7d4c4c0fa52d99708ae24e312a2b46",
     "src/c_api/loguniform_probability_bridge.f90": "f817de51eccfd742cfbe12a11c09d0391d62a6ebcc656b9bea08a7c16c99a387",
     "src/c_api/lomax_probability_bridge.f90": "b718ec319bb71f280b14308a74f477ced48713ef8d121f0cc862e1b5e12da704",
+    "src/c_api/mathieu_values_bridge.f90": "3d753865c49c87f1b4bf03c5d87dc02d1b2d8e510d0864a53adf43201d9d0efa",
     "src/c_api/matrix_summary_batch_bridge.f90": "35b00bd580214da554f0b8b061c3995802ca8861c5cf68e82ae128bd35e90dc5",
     "src/c_api/maxwell_probability_bridge.f90": "1e5c8afb6826c8c160a3f210030b5f0a967c06de52428a91d4c6c56b0d3a7dd3",
     "src/c_api/mielke_probability_bridge.f90": "27980cd4e7a6dc8e272e8122e2d619dbe05be33bed475d6fadb3217e259efbbb",
@@ -4972,8 +5012,10 @@
     "src/special/incomplete_beta.f90": "dd7bd608158f5ec852aea0c6282a00d6d8b363316f26c688f986324ea69312a6",
     "src/special/incomplete_gamma.f90": "a875fd5ea91ab4c560738d90e8c0f7e81da35fdf76719f378b26f87c063504c4",
     "src/special/jacobi_elliptic.f90": "68427c08fb2f15d08202753381877b9baf27b27e0da10266b341d2915f4be6d0",
+    "src/special/kelvin.f90": "7a2fa85ce6f324bcadfdbc7b4c6f92b35d35e10d5cea64dc2c6f062127e5e68d",
     "src/special/legendre_elliptic.f90": "95ae8dd88d375de66afee09c25f3219c9eb651ff00d0a65bad12e879e523f54d",
     "src/special/log_gamma.f90": "6b8eef3378bc4fbad5cd20d89749d849b7367b222a61c416eb7a9605271937b8",
+    "src/special/mathieu.f90": "4a9503bb7cdf6565706c066dccb26976e286a9793591f4432451bc120b4f5f7a",
     "src/special/noncentral_distribution_helpers.f90": "38723f3f2ee7d5f3e90a7a74b9de0b4738fa776fb842f514148db7a043f26483",
     "src/special/orthogonal_polynomials.f90": "0aabae9487c4a29a1ddaaff3453007e081e8b61e04044088d174c4fdd70c3dc3",
     "src/special/orthogonal_roots.f90": "963834ff6810298a8a86290c4addb9f7f3581155ef4b9af25268dfa32dd87014",
@@ -5712,6 +5754,9 @@
     "src/c_api/generated/johnsonsu_generated.f90",
     "src/c_api/generated/kappa3_generated.f90",
     "src/c_api/generated/kappa4_generated.f90",
+    "src/special/kelvin.f90",
+    "src/c_api/kelvin_values_bridge.f90",
+    "src/c_api/generated/kelvin_values_generated.f90",
     "src/c_api/generated/ksone_generated.f90",
     "src/c_api/generated/kstwo_generated.f90",
     "src/c_api/generated/kstwobign_generated.f90",
@@ -5733,6 +5778,9 @@
     "src/c_api/generated/logser_generated.f90",
     "src/c_api/generated/loguniform_generated.f90",
     "src/c_api/generated/lomax_generated.f90",
+    "src/special/mathieu.f90",
+    "src/c_api/mathieu_values_bridge.f90",
+    "src/c_api/generated/mathieu_values_generated.f90",
     "src/c_api/generated/matrix_helpers_generated.f90",
     "src/c_api/generated/matrix_normal_generated.f90",
     "src/c_api/matrix_summary_batch_bridge.f90",
