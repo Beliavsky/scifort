@@ -46294,6 +46294,72 @@ class Complex_carlson_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('elliprj_array', {'x': x, 'y': y, 'z': z, 'p': p}, out)
 
+class Complex_digamma_values(ArrayGroup):
+    _specs = {'digamma': {'arguments': ['z', 'value', 'status'],
+                 'definitions': {'one': {'argument': 'z', 'axis': None}},
+                 'dimensions': ['one'],
+                 'inputs': ['z'],
+                 'logical_inputs': {},
+                 'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                              'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                 'minimums': {'one': 1},
+                 'outputs': ['value'],
+                 'shapes': {'value': ['one'], 'z': ['one']},
+                 'status': 'status',
+                 'symbol': 'scifort_complex_digamma_f64'},
+     'digamma_array': {'arguments': ['z', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'z', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['z'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'], 'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_digamma_array_f64'},
+     'psi': {'arguments': ['z', 'value', 'status'],
+             'definitions': {'one': {'argument': 'z', 'axis': None}},
+             'dimensions': ['one'],
+             'inputs': ['z'],
+             'logical_inputs': {},
+             'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                          'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+             'minimums': {'one': 1},
+             'outputs': ['value'],
+             'shapes': {'value': ['one'], 'z': ['one']},
+             'status': 'status',
+             'symbol': 'scifort_complex_psi_f64'},
+     'psi_array': {'arguments': ['z', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['z'],
+                   'logical_inputs': {},
+                   'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_psi_array_f64'}}
+
+    def digamma(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('digamma', {'z': z}, out)
+
+    def digamma_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('digamma_array', {'z': z}, out)
+
+    def psi(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('psi', {'z': z}, out)
+
+    def psi_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('psi_array', {'z': z}, out)
+
 class Complex_error_values(ArrayGroup):
     _specs = {'dawsn': {'arguments': ['z', 'value', 'status'],
                'definitions': {'one': {'argument': 'z', 'axis': None}},
@@ -46696,6 +46762,104 @@ class Complex_exponential_values(ArrayGroup):
     def expi_array(self, z, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('expi_array', {'z': z}, out)
+
+class Complex_gamma_values(ArrayGroup):
+    _specs = {'gamma': {'arguments': ['z', 'value', 'status'],
+               'definitions': {'one': {'argument': 'z', 'axis': None}},
+               'dimensions': ['one'],
+               'inputs': ['z'],
+               'logical_inputs': {},
+               'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                            'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+               'minimums': {'one': 1},
+               'outputs': ['value'],
+               'shapes': {'value': ['one'], 'z': ['one']},
+               'status': 'status',
+               'symbol': 'scifort_complex_gamma_f64'},
+     'gamma_array': {'arguments': ['z', 'value', 'status'],
+                     'definitions': {'count': {'argument': 'z', 'axis': None}},
+                     'dimensions': ['count'],
+                     'inputs': ['z'],
+                     'logical_inputs': {},
+                     'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'count': 0},
+                     'outputs': ['value'],
+                     'shapes': {'value': ['count'], 'z': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_gamma_array_f64'},
+     'loggamma': {'arguments': ['z', 'value', 'status'],
+                  'definitions': {'one': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['one'],
+                  'inputs': ['z'],
+                  'logical_inputs': {},
+                  'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'one': 1},
+                  'outputs': ['value'],
+                  'shapes': {'value': ['one'], 'z': ['one']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_loggamma_f64'},
+     'loggamma_array': {'arguments': ['z', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'z', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['z'],
+                        'logical_inputs': {},
+                        'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'value': ['count'], 'z': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_complex_loggamma_array_f64'},
+     'rgamma': {'arguments': ['z', 'value', 'status'],
+                'definitions': {'one': {'argument': 'z', 'axis': None}},
+                'dimensions': ['one'],
+                'inputs': ['z'],
+                'logical_inputs': {},
+                'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'one': 1},
+                'outputs': ['value'],
+                'shapes': {'value': ['one'], 'z': ['one']},
+                'status': 'status',
+                'symbol': 'scifort_complex_rgamma_f64'},
+     'rgamma_array': {'arguments': ['z', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'z', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['z'],
+                      'logical_inputs': {},
+                      'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'value': ['count'], 'z': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_rgamma_array_f64'}}
+
+    def gamma(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('gamma', {'z': z}, out)
+
+    def gamma_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('gamma_array', {'z': z}, out)
+
+    def loggamma(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('loggamma', {'z': z}, out)
+
+    def loggamma_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('loggamma_array', {'z': z}, out)
+
+    def rgamma(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rgamma', {'z': z}, out)
+
+    def rgamma_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('rgamma_array', {'z': z}, out)
 
 class Complex_hankel_values(ArrayGroup):
     _specs = {'h1vp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
@@ -47506,6 +47670,40 @@ class Complex_zeros(ArrayGroup):
     def fresnels_zeros(self, nt, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('fresnels_zeros', {'nt': nt}, out)
+
+class Complex_zeta_values(ArrayGroup):
+    _specs = {'zeta': {'arguments': ['z', 'value', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['value'],
+              'shapes': {'value': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_zeta_f64'},
+     'zeta_array': {'arguments': ['z', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_zeta_array_f64'}}
+
+    def zeta(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('zeta', {'z': z}, out)
+
+    def zeta_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('zeta_array', {'z': z}, out)
 
 class Density_batch(ArrayGroup):
     _specs = {'dirichlet_logpdf': {'arguments': ['x', 'alpha', 'value', 'status'],
@@ -135287,14 +135485,17 @@ class API(Library):
         self.complex_bessel_values = Complex_bessel_values(self._library)
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
         self.complex_carlson_values = Complex_carlson_values(self._library)
+        self.complex_digamma_values = Complex_digamma_values(self._library)
         self.complex_error_values = Complex_error_values(self._library)
         self.complex_exponential_values = Complex_exponential_values(self._library)
+        self.complex_gamma_values = Complex_gamma_values(self._library)
         self.complex_hankel_values = Complex_hankel_values(self._library)
         self.complex_hypergeometric_values = Complex_hypergeometric_values(self._library)
         self.complex_polynomial_values = Complex_polynomial_values(self._library)
         self.complex_sine_values = Complex_sine_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
         self.complex_zeros = Complex_zeros(self._library)
+        self.complex_zeta_values = Complex_zeta_values(self._library)
         self.density_batch = Density_batch(self._library)
         self.dirichlet = Dirichlet(self._library)
         self.dirichlet_multinomial = Dirichlet_multinomial(self._library)

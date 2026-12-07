@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_zeta_values_bridge.f90",
+  "module": "scifort_complex_zeta_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_zeta_values",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_ZETA_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_zeta": {
+      "symbol": "scifort_complex_zeta_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex Riemann zeta, including native real-axis dispatch. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_zeta_array": {
+      "symbol": "scifort_complex_zeta_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex Riemann zeta, including native real-axis dispatch. Empty pairs allowed.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "one": "single-point array extent; must equal one",
+    "count": "paired array length; zero is permitted",
+    "z": "complex evaluation point; native branch and range conventions apply",
+    "value": "native complex result; numerical NaNs and infinities are retained",
+    "status": "0 valid call including numerical NaNs; 1 invalid shape or ABI range"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_zeta_values_generated.f90",
+    "header": "include/scifort_generated_complex_zeta_values.h",
+    "coverage": "bindings/cabi_config/complex_zeta_values_coverage.json",
+    "shape_documentation": "docs/complex_zeta_values_shapes.md"
+  }
+}

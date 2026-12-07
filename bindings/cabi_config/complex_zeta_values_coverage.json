@@ -1,0 +1,103 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_zeta",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_zeta_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_zeta_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_zeta_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/complex_zeta_values_bridge.f90",
+  "source_sha256": "6d5ba6e516c51cc4f2694ce3aedbe3bb3d4fcd996f1575acdd7e95363f1294b4"
+}

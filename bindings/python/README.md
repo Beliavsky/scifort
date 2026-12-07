@@ -5524,3 +5524,13 @@ Complex single-point arguments use length-one arrays; bulk inputs pair equal
 lengths and permit empty arrays. Native branch-cut and signed-zero behavior
 is retained. See [complex integral contracts](../../docs/complex_integrals_c_api.md)
 for output names, real-input exceptions, C layout, buffer rules and validation.
+
+## Complex gamma, digamma and zeta
+
+`api.complex_gamma_values` provides complex `gamma`, `loggamma` and `rgamma`;
+`api.complex_digamma_values` provides `digamma` and its `psi` alias;
+`api.complex_zeta_values` provides complex Riemann `zeta`. Each has length-one
+single-point and `_array` methods, preserving native branches and signed zero.
+The existing real gamma/beta/polygamma and zeta methods remain in `api.special`.
+See [gamma and zeta contracts](../../docs/gamma_zeta_c_api.md) for gamma ABI
+bounds, native zeta limits, pole conventions, shapes, caller buffers and provenance.

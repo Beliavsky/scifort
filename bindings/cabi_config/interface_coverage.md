@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3696 |
+| exports | 3708 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2425 |
+| array_adapters | 2437 |
 | elementwise | 1172 |
-| python | 3603 |
+| python | 3615 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -692,6 +692,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_carlson_values_bridge | values_elliprf_array |  |  | scifort_complex_elliprf_array_f64 |  | complex_carlson_values.elliprf_array |
 | scifort_complex_carlson_values_bridge | values_elliprg_array |  |  | scifort_complex_elliprg_array_f64 |  | complex_carlson_values.elliprg_array |
 | scifort_complex_carlson_values_bridge | values_elliprj_array |  |  | scifort_complex_elliprj_array_f64 |  | complex_carlson_values.elliprj_array |
+| scifort_complex_digamma_values_bridge | values_digamma |  |  | scifort_complex_digamma_f64 |  | complex_digamma_values.digamma |
+| scifort_complex_digamma_values_bridge | values_digamma_array |  |  | scifort_complex_digamma_array_f64 |  | complex_digamma_values.digamma_array |
+| scifort_complex_digamma_values_bridge | values_psi |  |  | scifort_complex_psi_f64 |  | complex_digamma_values.psi |
+| scifort_complex_digamma_values_bridge | values_psi_array |  |  | scifort_complex_psi_array_f64 |  | complex_digamma_values.psi_array |
 | scifort_complex_error_values_bridge | values_dawsn |  |  | scifort_complex_dawsn_f64 |  | complex_error_values.dawsn |
 | scifort_complex_error_values_bridge | values_dawsn_array |  |  | scifort_complex_dawsn_array_f64 |  | complex_error_values.dawsn_array |
 | scifort_complex_error_values_bridge | values_erf |  |  | scifort_complex_erf_f64 |  | complex_error_values.erf |
@@ -716,6 +720,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_exponential_values_bridge | values_exp1_array |  |  | scifort_complex_exp1_array_f64 |  | complex_exponential_values.exp1_array |
 | scifort_complex_exponential_values_bridge | values_expi |  |  | scifort_complex_expi_f64 |  | complex_exponential_values.expi |
 | scifort_complex_exponential_values_bridge | values_expi_array |  |  | scifort_complex_expi_array_f64 |  | complex_exponential_values.expi_array |
+| scifort_complex_gamma_values_bridge | values_gamma |  |  | scifort_complex_gamma_f64 |  | complex_gamma_values.gamma |
+| scifort_complex_gamma_values_bridge | values_gamma_array |  |  | scifort_complex_gamma_array_f64 |  | complex_gamma_values.gamma_array |
+| scifort_complex_gamma_values_bridge | values_loggamma |  |  | scifort_complex_loggamma_f64 |  | complex_gamma_values.loggamma |
+| scifort_complex_gamma_values_bridge | values_loggamma_array |  |  | scifort_complex_loggamma_array_f64 |  | complex_gamma_values.loggamma_array |
+| scifort_complex_gamma_values_bridge | values_rgamma |  |  | scifort_complex_rgamma_f64 |  | complex_gamma_values.rgamma |
+| scifort_complex_gamma_values_bridge | values_rgamma_array |  |  | scifort_complex_rgamma_array_f64 |  | complex_gamma_values.rgamma_array |
 | scifort_complex_hankel_values_bridge | values_h1vp_array |  |  | scifort_complex_h1vp_array_f64 |  | complex_hankel_values.h1vp_array |
 | scifort_complex_hankel_values_bridge | values_h2vp_array |  |  | scifort_complex_h2vp_array_f64 |  | complex_hankel_values.h2vp_array |
 | scifort_complex_hankel_values_bridge | values_hankel1_array |  |  | scifort_complex_hankel1_array_f64 |  | complex_hankel_values.hankel1_array |
@@ -754,6 +764,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_zeros_bridge | values_fresnel_zeros |  |  | scifort_fresnel_zeros_f64 |  | complex_zeros.fresnel_zeros |
 | scifort_complex_zeros_bridge | values_fresnelc_zeros |  |  | scifort_fresnelc_zeros_f64 |  | complex_zeros.fresnelc_zeros |
 | scifort_complex_zeros_bridge | values_fresnels_zeros |  |  | scifort_fresnels_zeros_f64 |  | complex_zeros.fresnels_zeros |
+| scifort_complex_zeta_values_bridge | values_zeta |  |  | scifort_complex_zeta_f64 |  | complex_zeta_values.zeta |
+| scifort_complex_zeta_values_bridge | values_zeta_array |  |  | scifort_complex_zeta_array_f64 |  | complex_zeta_values.zeta_array |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_loglikelihood |  |  | scifort_alpha_loglikelihood_f64 |  | likelihood_bridge.alpha_loglikelihood |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_nnlf |  |  | scifort_alpha_nnlf_f64 |  | likelihood_bridge.alpha_nnlf |
 | scifort_continuous_likelihood_bridge | likelihood_anglit_loglikelihood |  |  | scifort_anglit_loglikelihood_f64 |  | likelihood_bridge.anglit_loglikelihood |

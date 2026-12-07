@@ -215,5 +215,8 @@
   "bessel_misc_values.json",
   "complex_error_values.json",
   "complex_exponential_values.json",
-  "complex_sine_values.json"
+  "complex_sine_values.json",
+  "complex_gamma_values.json",
+  "complex_digamma_values.json",
+  "complex_zeta_values.json"
 ]

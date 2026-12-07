@@ -21436,6 +21436,27 @@
       ],
       "prefix": "values_",
       "defaults": {}
+    },
+    "complex_gamma_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_gamma_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "complex_digamma_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_digamma_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "complex_zeta_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_zeta_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

@@ -1,3 +1,13 @@
+## 2026-12-07 - Complex gamma, digamma and zeta interfaces
+
+- Add 12 C/Python interfaces for existing complex gamma/log-gamma/reciprocal
+  gamma, digamma/psi and Riemann-zeta overloads; preserve existing real APIs.
+- Document assumed-shape bridge constraints, native poles and signed-zero
+  branches; guard unsafe gamma recurrence-shift conversion at the ABI.
+- Check 42 existing real gamma/beta/polygamma/zeta C paths alongside the new
+  interfaces, C/C++ clients, mathematical identities and six native regressions.
+- Preserve numerical kernels, existing attribution and reusable generator code.
+
 ## 2026-12-07 - Complex error, Fresnel and integral interfaces
 
 - Add 28 C/Python interfaces for complex Faddeeva, error/Dawson and Fresnel

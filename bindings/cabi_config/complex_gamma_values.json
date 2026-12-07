@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_gamma_values_bridge.f90",
+  "module": "scifort_complex_gamma_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_gamma_values",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_GAMMA_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_gamma": {
+      "symbol": "scifort_complex_gamma_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex Gamma with native poles and overflow behavior. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_gamma_array": {
+      "symbol": "scifort_complex_gamma_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex Gamma with native poles and overflow behavior. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_loggamma": {
+      "symbol": "scifort_complex_loggamma_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex log Gamma on its native negative-real-axis cut. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_loggamma_array": {
+      "symbol": "scifort_complex_loggamma_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex log Gamma on its native negative-real-axis cut. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_rgamma": {
+      "symbol": "scifort_complex_rgamma_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the entire reciprocal Gamma function. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_rgamma_array": {
+      "symbol": "scifort_complex_rgamma_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the entire reciprocal Gamma function. Empty pairs allowed.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "one": "single-point array extent; must equal one",
+    "count": "paired array length; zero is permitted",
+    "z": "complex point; finite nonreal inputs require abs(real(z))<=1e6",
+    "value": "native complex result; numerical NaNs and infinities are retained",
+    "status": "0 valid call including numerical NaNs; 1 invalid shape or ABI range"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_gamma_values_generated.f90",
+    "header": "include/scifort_generated_complex_gamma_values.h",
+    "coverage": "bindings/cabi_config/complex_gamma_values_coverage.json",
+    "shape_documentation": "docs/complex_gamma_values_shapes.md"
+  }
+}

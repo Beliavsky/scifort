@@ -13951,3 +13951,29 @@ Fresnel negative-limit behavior and infinity/NaN endpoints are preserved and
 documented. No SciPy, mpmath or other implementation source is copied,
 translated or adapted. No new numerical algorithm, coefficient or stopping
 rule is introduced.
+
+## Complex gamma, digamma and zeta ABI transport (2026-12-07)
+
+Original MIT bridges `src/c_api/complex_gamma_values_bridge.f90`,
+`src/c_api/complex_digamma_values_bridge.f90` and
+`src/c_api/complex_zeta_values_bridge.f90` call existing native complex
+overloads through reviewed single-point and array interfaces. Gamma bridges
+guard finite nonreal arguments before unsafe native recurrence-shift integer
+conversion. Shape contracts, buffer publication, symbol naming and Python
+policies remain in SciFort's configuration/integration layer. The reusable
+generator, existing real bridge and numerical source files are unchanged.
+
+Gamma and digamma retain their independent DLMF recurrence/reflection/asymptotic
+provenance. Complex zeta retains the existing adaptation of Alexey Kuznetsov's
+`Riemann_zeta-and-Gamma` at commit
+`1f1ad8934044cfb20d6d70137868ddd0c74652c4`, documented in the Complex Riemann
+zeta entry above. Its source copyright, BSD-3-Clause notice and full license
+in `LICENSES/kuznetsov-zeta-BSD-3-Clause.txt` remain unchanged. MIT bridges and
+generated transport do not relicense that implementation or its dependencies.
+
+Tests use installed SciPy 1.15.3 public APIs, references already stored in native
+regressions, functional equations, recurrence/reflection identities and a
+finite-difference log-gamma derivative. They also check the unchanged real
+gamma/beta/polygamma/zeta ABI and real/complex agreement. No upstream numerical
+source, constants or stopping rules are copied, translated, imported or newly
+derived for this transport batch; no dependency or numerical algorithm is added.

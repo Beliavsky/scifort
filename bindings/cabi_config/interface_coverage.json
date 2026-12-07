@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2425,
+    "array_adapters": 2437,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3696,
-    "python": 3603,
+    "exports": 3708,
+    "python": 3615,
     "scalar": 1172
   },
   "procedures": [
@@ -4648,6 +4648,30 @@
       "python": "complex_carlson_values.elliprj_array"
     },
     {
+      "array_adapter": "scifort_complex_digamma_f64",
+      "module": "scifort_complex_digamma_values_bridge",
+      "procedure": "values_digamma",
+      "python": "complex_digamma_values.digamma"
+    },
+    {
+      "array_adapter": "scifort_complex_digamma_array_f64",
+      "module": "scifort_complex_digamma_values_bridge",
+      "procedure": "values_digamma_array",
+      "python": "complex_digamma_values.digamma_array"
+    },
+    {
+      "array_adapter": "scifort_complex_psi_f64",
+      "module": "scifort_complex_digamma_values_bridge",
+      "procedure": "values_psi",
+      "python": "complex_digamma_values.psi"
+    },
+    {
+      "array_adapter": "scifort_complex_psi_array_f64",
+      "module": "scifort_complex_digamma_values_bridge",
+      "procedure": "values_psi_array",
+      "python": "complex_digamma_values.psi_array"
+    },
+    {
       "array_adapter": "scifort_complex_dawsn_f64",
       "module": "scifort_complex_error_values_bridge",
       "procedure": "values_dawsn",
@@ -4790,6 +4814,42 @@
       "module": "scifort_complex_exponential_values_bridge",
       "procedure": "values_expi_array",
       "python": "complex_exponential_values.expi_array"
+    },
+    {
+      "array_adapter": "scifort_complex_gamma_f64",
+      "module": "scifort_complex_gamma_values_bridge",
+      "procedure": "values_gamma",
+      "python": "complex_gamma_values.gamma"
+    },
+    {
+      "array_adapter": "scifort_complex_gamma_array_f64",
+      "module": "scifort_complex_gamma_values_bridge",
+      "procedure": "values_gamma_array",
+      "python": "complex_gamma_values.gamma_array"
+    },
+    {
+      "array_adapter": "scifort_complex_loggamma_f64",
+      "module": "scifort_complex_gamma_values_bridge",
+      "procedure": "values_loggamma",
+      "python": "complex_gamma_values.loggamma"
+    },
+    {
+      "array_adapter": "scifort_complex_loggamma_array_f64",
+      "module": "scifort_complex_gamma_values_bridge",
+      "procedure": "values_loggamma_array",
+      "python": "complex_gamma_values.loggamma_array"
+    },
+    {
+      "array_adapter": "scifort_complex_rgamma_f64",
+      "module": "scifort_complex_gamma_values_bridge",
+      "procedure": "values_rgamma",
+      "python": "complex_gamma_values.rgamma"
+    },
+    {
+      "array_adapter": "scifort_complex_rgamma_array_f64",
+      "module": "scifort_complex_gamma_values_bridge",
+      "procedure": "values_rgamma_array",
+      "python": "complex_gamma_values.rgamma_array"
     },
     {
       "array_adapter": "scifort_complex_h1vp_array_f64",
@@ -5018,6 +5078,18 @@
       "module": "scifort_complex_zeros_bridge",
       "procedure": "values_fresnels_zeros",
       "python": "complex_zeros.fresnels_zeros"
+    },
+    {
+      "array_adapter": "scifort_complex_zeta_f64",
+      "module": "scifort_complex_zeta_values_bridge",
+      "procedure": "values_zeta",
+      "python": "complex_zeta_values.zeta"
+    },
+    {
+      "array_adapter": "scifort_complex_zeta_array_f64",
+      "module": "scifort_complex_zeta_values_bridge",
+      "procedure": "values_zeta_array",
+      "python": "complex_zeta_values.zeta_array"
     },
     {
       "array_adapter": "scifort_alpha_loglikelihood_f64",
