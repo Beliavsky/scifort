@@ -21407,6 +21407,35 @@
           "count": 1
         }
       }
+    },
+    "complex_error_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_error_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {},
+      "output_dimensions": {
+        "values_modfresnelp": {
+          "one": 1
+        },
+        "values_modfresnelm": {
+          "one": 1
+        }
+      }
+    },
+    "complex_exponential_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_exponential_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "complex_sine_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_sine_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

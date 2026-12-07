@@ -1,0 +1,466 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_error_values_bridge.f90",
+  "module": "scifort_complex_error_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_error_values",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_ERROR_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_wofz": {
+      "symbol": "scifort_complex_wofz_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the Faddeeva function exp(-z*z)*erfc(-i*z). Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_wofz_array": {
+      "symbol": "scifort_complex_wofz_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the Faddeeva function exp(-z*z)*erfc(-i*z). Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_erf": {
+      "symbol": "scifort_complex_erf_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex error function. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_erf_array": {
+      "symbol": "scifort_complex_erf_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex error function. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_erfc": {
+      "symbol": "scifort_complex_erfc_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex complementary error function. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_erfc_array": {
+      "symbol": "scifort_complex_erfc_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex complementary error function. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_erfcx": {
+      "symbol": "scifort_complex_erfcx_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the scaled complex complement exp(z*z)*erfc(z). Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_erfcx_array": {
+      "symbol": "scifort_complex_erfcx_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the scaled complex complement exp(z*z)*erfc(z). Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_erfi": {
+      "symbol": "scifort_complex_erfi_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex imaginary error function -i*erf(i*z). Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_erfi_array": {
+      "symbol": "scifort_complex_erfi_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex imaginary error function -i*erf(i*z). Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_dawsn": {
+      "symbol": "scifort_complex_dawsn_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex Dawson integral. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_dawsn_array": {
+      "symbol": "scifort_complex_dawsn_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex Dawson integral. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_fresnel": {
+      "symbol": "scifort_complex_fresnel_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "s": [
+          "one"
+        ],
+        "c": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex Fresnel sine and cosine integrals, in that order. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_fresnel_array": {
+      "symbol": "scifort_complex_fresnel_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "s": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the complex Fresnel sine and cosine integrals, in that order. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_modfresnelp": {
+      "symbol": "scifort_complex_modfresnelp_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "fp": [
+          "one"
+        ],
+        "kp": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the positive-phase modified Fresnel tail and its scaled value. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_modfresnelp_array": {
+      "symbol": "scifort_complex_modfresnelp_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "fp": [
+          "count"
+        ],
+        "kp": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the positive-phase modified Fresnel tail and its scaled value. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_modfresnelm": {
+      "symbol": "scifort_complex_modfresnelm_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "fm": [
+          "one"
+        ],
+        "km": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the negative-phase modified Fresnel tail and its scaled value. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_modfresnelm_array": {
+      "symbol": "scifort_complex_modfresnelm_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "fm": [
+          "count"
+        ],
+        "km": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the negative-phase modified Fresnel tail and its scaled value. Empty pairs allowed.",
+      "shape_contract": true
+    },
+    "values_voigt_profile": {
+      "symbol": "scifort_complex_voigt_profile_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the convolution of Gaussian and Cauchy profiles with native signed widths.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_voigt_profile_array": {
+      "symbol": "scifort_complex_voigt_profile_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "sigma": [
+          "count"
+        ],
+        "gamma": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the convolution of Gaussian and Cauchy profiles with native signed widths. Empty pairs allowed.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "z": "complex evaluation argument; see method branch conventions",
+    "x": "real coordinate or modified Fresnel lower integration limit",
+    "sigma": "Gaussian standard deviation parameter; native signed widths are retained",
+    "gamma": "Cauchy half width parameter; native signed widths are retained",
+    "value": "native function value; mathematical NaNs and infinities are retained",
+    "s": "complex Fresnel sine integral",
+    "c": "complex Fresnel cosine integral",
+    "fp": "positive-phase modified Fresnel tail integral",
+    "kp": "scaled positive-phase modified Fresnel tail integral",
+    "fm": "negative-phase modified Fresnel tail integral",
+    "km": "scaled negative-phase modified Fresnel tail integral",
+    "si": "complex sine integral",
+    "ci": "complex cosine integral",
+    "shi": "complex hyperbolic sine integral",
+    "chi": "complex hyperbolic cosine integral",
+    "count": "paired array length; zero is permitted",
+    "one": "single-point transport extent; must equal 1",
+    "status": "0 valid call, including numerical NaNs; 1 invalid transport shape"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_error_values_generated.f90",
+    "header": "include/scifort_generated_complex_error_values.h",
+    "coverage": "bindings/cabi_config/complex_error_values_coverage.json",
+    "shape_documentation": "docs/complex_error_values_shapes.md"
+  }
+}

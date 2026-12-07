@@ -5513,3 +5513,14 @@ provides scalar/paired `besselpoly` and raw Lambda sequences;
 See [Struve, Wright and Lambda contracts](../../docs/struve_wright_c_api.md)
 for ABI ranges, fractional-order indexing, caller buffers and observed
 differences from installed SciPy at selected reference points.
+
+## Complex error, Fresnel and exponential/sine integrals
+
+`api.complex_error_values` exposes single-point and paired-array Faddeeva,
+complex error/Dawson and Fresnel values, modified Fresnel pairs and Voigt
+profiles. `api.complex_exponential_values` provides complex E1/Ei;
+`api.complex_sine_values` provides complex Si/Ci and Shi/Chi pairs.
+Complex single-point arguments use length-one arrays; bulk inputs pair equal
+lengths and permit empty arrays. Native branch-cut and signed-zero behavior
+is retained. See [complex integral contracts](../../docs/complex_integrals_c_api.md)
+for output names, real-input exceptions, C layout, buffer rules and validation.

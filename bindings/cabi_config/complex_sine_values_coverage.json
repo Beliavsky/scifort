@@ -1,0 +1,217 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "z",
+        "shi",
+        "chi",
+        "status"
+      ],
+      "complex_arrays": {
+        "chi": "interleaved_f64",
+        "shi": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_shichi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "chi": [
+          "one"
+        ],
+        "shi": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_shichi_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "shi",
+        "chi",
+        "status"
+      ],
+      "complex_arrays": {
+        "chi": "interleaved_f64",
+        "shi": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_shichi_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "chi": [
+          "count"
+        ],
+        "shi": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_shichi_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "si",
+        "ci",
+        "status"
+      ],
+      "complex_arrays": {
+        "ci": "interleaved_f64",
+        "si": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_sici",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ci": [
+          "one"
+        ],
+        "si": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_sici_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "si",
+        "ci",
+        "status"
+      ],
+      "complex_arrays": {
+        "ci": "interleaved_f64",
+        "si": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_sici_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "ci": [
+          "count"
+        ],
+        "si": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_sici_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/complex_sine_values_bridge.f90",
+  "source_sha256": "646e29d48efce6c92291853cb6a48940c011f0043339f99dfa1f245ece9600c7"
+}

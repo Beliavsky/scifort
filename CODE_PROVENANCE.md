@@ -13927,3 +13927,27 @@ integral references. Installed SciPy differs at an oscillatory Bessel-poly
 reference and selected Lambda derivative/zero-argument cases; the existing
 mathematical references and native behavior are retained and documented.
 No SciPy or other implementation source is copied, translated or imported.
+
+## Complex error, Fresnel and integral ABI transport (2026-12-07)
+
+Original MIT bridges `src/c_api/complex_error_values_bridge.f90`,
+`src/c_api/complex_exponential_values_bridge.f90` and
+`src/c_api/complex_sine_values_bridge.f90` transport existing scalar native
+operations through reviewed single-point and paired-array interfaces. The
+generator produces explicit-shape C adapters, headers, shape documentation and
+NumPy/ctypes bindings from project-owned manifests. Existing numerical kernels
+and the reusable generator implementation are unchanged. No dependency is added.
+
+The existing independent DLMF chapter 7 Faddeeva/error/Fresnel provenance and
+DLMF chapter 6 exponential/sine-integral provenance remain applicable, including
+the modified Fresnel compensated-phase calculation and stored high-precision
+references. Existing dependency licenses and notices are retained unchanged;
+MIT transport does not relicense numerical dependencies.
+
+Tests use installed SciPy 1.15.3 public numerical APIs, existing native reference
+values and regression assertions, defining identities and finite-difference
+derivatives. Native negative-real-axis and signed-zero conventions, modified
+Fresnel negative-limit behavior and infinity/NaN endpoints are preserved and
+documented. No SciPy, mpmath or other implementation source is copied,
+translated or adapted. No new numerical algorithm, coefficient or stopping
+rule is introduced.

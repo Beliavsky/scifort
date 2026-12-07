@@ -1,0 +1,953 @@
+{
+  "generated_symbol_count": 20,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_dawsn",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_dawsn_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_dawsn_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_dawsn_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erf",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erf_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erf_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erf_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erfc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erfc_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erfc_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erfc_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erfcx",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erfcx_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erfcx_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erfcx_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erfi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erfi_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_erfi_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_erfi_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "s",
+        "c",
+        "status"
+      ],
+      "complex_arrays": {
+        "c": "interleaved_f64",
+        "s": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_fresnel",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "one"
+        ],
+        "s": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_fresnel_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "s",
+        "c",
+        "status"
+      ],
+      "complex_arrays": {
+        "c": "interleaved_f64",
+        "s": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_fresnel_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "c": [
+          "count"
+        ],
+        "s": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_fresnel_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fm",
+        "km",
+        "status"
+      ],
+      "complex_arrays": {
+        "fm": "interleaved_f64",
+        "km": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_modfresnelm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "fm",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fm": [
+          "one"
+        ],
+        "km": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_modfresnelm_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fm",
+        "km",
+        "status"
+      ],
+      "complex_arrays": {
+        "fm": "interleaved_f64",
+        "km": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_modfresnelm_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fm": [
+          "count"
+        ],
+        "km": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_modfresnelm_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fp",
+        "kp",
+        "status"
+      ],
+      "complex_arrays": {
+        "fp": "interleaved_f64",
+        "kp": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_modfresnelp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "fp",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fp": [
+          "one"
+        ],
+        "kp": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_modfresnelp_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "fp",
+        "kp",
+        "status"
+      ],
+      "complex_arrays": {
+        "fp": "interleaved_f64",
+        "kp": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_modfresnelp_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fp": [
+          "count"
+        ],
+        "kp": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_modfresnelp_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "sigma",
+        "gamma",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_voigt_profile",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_voigt_profile_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "sigma",
+        "gamma",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_voigt_profile_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "gamma": [
+          "count"
+        ],
+        "sigma": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_voigt_profile_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "one"
+      ],
+      "dimensions": {
+        "one": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_wofz",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "one": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "one": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "one"
+        ],
+        "z": [
+          "one"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_wofz_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "z",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "z": "interleaved_f64"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_wofz_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "z",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "count"
+        ],
+        "z": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_wofz_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 20,
+  "source": "src/c_api/complex_error_values_bridge.f90",
+  "source_sha256": "986af5bed4e07682d077f736828ddc6b3baeda744c52c80c839b6b6ce4cd3487"
+}

@@ -1,3 +1,12 @@
+## 2026-12-07 - Complex error, Fresnel and integral interfaces
+
+- Add 28 C/Python interfaces for complex Faddeeva, error/Dawson and Fresnel
+  values, modified Fresnel pairs, Voigt profiles and complex E1/Ei/Si/Ci/Shi/Chi.
+- Document constrained bridge array shapes, single-point lengths, empty bulk
+  calls, complex layout, native branches, signed zero and nonfinite endpoints.
+- Preserve numerical kernels and the reusable generator; validate native/C
+  agreement, C/C++ clients, references, identities, buffers and native regressions.
+
 ## 2026-12-07 - Struve, Wright Bessel and Lambda interfaces
 
 - Add 17 C/Python interfaces for Struve values/integrals, Wright Bessel values

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3668 |
+| exports | 3696 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2397 |
+| array_adapters | 2425 |
 | elementwise | 1172 |
-| python | 3575 |
+| python | 3603 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -692,6 +692,30 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_carlson_values_bridge | values_elliprf_array |  |  | scifort_complex_elliprf_array_f64 |  | complex_carlson_values.elliprf_array |
 | scifort_complex_carlson_values_bridge | values_elliprg_array |  |  | scifort_complex_elliprg_array_f64 |  | complex_carlson_values.elliprg_array |
 | scifort_complex_carlson_values_bridge | values_elliprj_array |  |  | scifort_complex_elliprj_array_f64 |  | complex_carlson_values.elliprj_array |
+| scifort_complex_error_values_bridge | values_dawsn |  |  | scifort_complex_dawsn_f64 |  | complex_error_values.dawsn |
+| scifort_complex_error_values_bridge | values_dawsn_array |  |  | scifort_complex_dawsn_array_f64 |  | complex_error_values.dawsn_array |
+| scifort_complex_error_values_bridge | values_erf |  |  | scifort_complex_erf_f64 |  | complex_error_values.erf |
+| scifort_complex_error_values_bridge | values_erf_array |  |  | scifort_complex_erf_array_f64 |  | complex_error_values.erf_array |
+| scifort_complex_error_values_bridge | values_erfc |  |  | scifort_complex_erfc_f64 |  | complex_error_values.erfc |
+| scifort_complex_error_values_bridge | values_erfc_array |  |  | scifort_complex_erfc_array_f64 |  | complex_error_values.erfc_array |
+| scifort_complex_error_values_bridge | values_erfcx |  |  | scifort_complex_erfcx_f64 |  | complex_error_values.erfcx |
+| scifort_complex_error_values_bridge | values_erfcx_array |  |  | scifort_complex_erfcx_array_f64 |  | complex_error_values.erfcx_array |
+| scifort_complex_error_values_bridge | values_erfi |  |  | scifort_complex_erfi_f64 |  | complex_error_values.erfi |
+| scifort_complex_error_values_bridge | values_erfi_array |  |  | scifort_complex_erfi_array_f64 |  | complex_error_values.erfi_array |
+| scifort_complex_error_values_bridge | values_fresnel |  |  | scifort_complex_fresnel_f64 |  | complex_error_values.fresnel |
+| scifort_complex_error_values_bridge | values_fresnel_array |  |  | scifort_complex_fresnel_array_f64 |  | complex_error_values.fresnel_array |
+| scifort_complex_error_values_bridge | values_modfresnelm |  |  | scifort_complex_modfresnelm_f64 |  | complex_error_values.modfresnelm |
+| scifort_complex_error_values_bridge | values_modfresnelm_array |  |  | scifort_complex_modfresnelm_array_f64 |  | complex_error_values.modfresnelm_array |
+| scifort_complex_error_values_bridge | values_modfresnelp |  |  | scifort_complex_modfresnelp_f64 |  | complex_error_values.modfresnelp |
+| scifort_complex_error_values_bridge | values_modfresnelp_array |  |  | scifort_complex_modfresnelp_array_f64 |  | complex_error_values.modfresnelp_array |
+| scifort_complex_error_values_bridge | values_voigt_profile |  |  | scifort_complex_voigt_profile_f64 |  | complex_error_values.voigt_profile |
+| scifort_complex_error_values_bridge | values_voigt_profile_array |  |  | scifort_complex_voigt_profile_array_f64 |  | complex_error_values.voigt_profile_array |
+| scifort_complex_error_values_bridge | values_wofz |  |  | scifort_complex_wofz_f64 |  | complex_error_values.wofz |
+| scifort_complex_error_values_bridge | values_wofz_array |  |  | scifort_complex_wofz_array_f64 |  | complex_error_values.wofz_array |
+| scifort_complex_exponential_values_bridge | values_exp1 |  |  | scifort_complex_exp1_f64 |  | complex_exponential_values.exp1 |
+| scifort_complex_exponential_values_bridge | values_exp1_array |  |  | scifort_complex_exp1_array_f64 |  | complex_exponential_values.exp1_array |
+| scifort_complex_exponential_values_bridge | values_expi |  |  | scifort_complex_expi_f64 |  | complex_exponential_values.expi |
+| scifort_complex_exponential_values_bridge | values_expi_array |  |  | scifort_complex_expi_array_f64 |  | complex_exponential_values.expi_array |
 | scifort_complex_hankel_values_bridge | values_h1vp_array |  |  | scifort_complex_h1vp_array_f64 |  | complex_hankel_values.h1vp_array |
 | scifort_complex_hankel_values_bridge | values_h2vp_array |  |  | scifort_complex_h2vp_array_f64 |  | complex_hankel_values.h2vp_array |
 | scifort_complex_hankel_values_bridge | values_hankel1_array |  |  | scifort_complex_hankel1_array_f64 |  | complex_hankel_values.hankel1_array |
@@ -718,6 +742,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_polynomial_values_bridge | values_eval_sh_chebyu_array |  |  | scifort_complex_eval_sh_chebyu_array_f64 |  | complex_polynomial_values.eval_sh_chebyu_array |
 | scifort_complex_polynomial_values_bridge | values_eval_sh_jacobi_array |  |  | scifort_complex_eval_sh_jacobi_array_f64 |  | complex_polynomial_values.eval_sh_jacobi_array |
 | scifort_complex_polynomial_values_bridge | values_eval_sh_legendre_array |  |  | scifort_complex_eval_sh_legendre_array_f64 |  | complex_polynomial_values.eval_sh_legendre_array |
+| scifort_complex_sine_values_bridge | values_shichi |  |  | scifort_complex_shichi_f64 |  | complex_sine_values.shichi |
+| scifort_complex_sine_values_bridge | values_shichi_array |  |  | scifort_complex_shichi_array_f64 |  | complex_sine_values.shichi_array |
+| scifort_complex_sine_values_bridge | values_sici |  |  | scifort_complex_sici_f64 |  | complex_sine_values.sici |
+| scifort_complex_sine_values_bridge | values_sici_array |  |  | scifort_complex_sici_array_f64 |  | complex_sine_values.sici_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_in_array |  |  | scifort_complex_spherical_in_array_f64 |  | complex_spherical_bessel_values.spherical_in_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_jn_array |  |  | scifort_complex_spherical_jn_array_f64 |  | complex_spherical_bessel_values.spherical_jn_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_kn_array |  |  | scifort_complex_spherical_kn_array_f64 |  | complex_spherical_bessel_values.spherical_kn_array |

@@ -151,7 +151,8 @@ Never trade away correctness or provenance merely to add more functions.
   spheroidal/ellipsoidal value and characteristic-sequence bridges, and reviewed
   orthogonal-polynomial coefficient and quadrature bridges, Bessel-integral,
   complex erf/Fresnel-zero and integer-number-sequence bridges, and reviewed
-  Struve/Wright-Bessel/Bessel-misc value and Lambda-sequence bridges.
+  Struve/Wright-Bessel/Bessel-misc value and Lambda-sequence bridges, and reviewed
+  complex error/Fresnel and complex exponential/sine-integral value bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

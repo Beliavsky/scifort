@@ -46294,6 +46294,409 @@ class Complex_carlson_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('elliprj_array', {'x': x, 'y': y, 'z': z, 'p': p}, out)
 
+class Complex_error_values(ArrayGroup):
+    _specs = {'dawsn': {'arguments': ['z', 'value', 'status'],
+               'definitions': {'one': {'argument': 'z', 'axis': None}},
+               'dimensions': ['one'],
+               'inputs': ['z'],
+               'logical_inputs': {},
+               'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                            'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+               'minimums': {'one': 1},
+               'outputs': ['value'],
+               'shapes': {'value': ['one'], 'z': ['one']},
+               'status': 'status',
+               'symbol': 'scifort_complex_dawsn_f64'},
+     'dawsn_array': {'arguments': ['z', 'value', 'status'],
+                     'definitions': {'count': {'argument': 'z', 'axis': None}},
+                     'dimensions': ['count'],
+                     'inputs': ['z'],
+                     'logical_inputs': {},
+                     'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'count': 0},
+                     'outputs': ['value'],
+                     'shapes': {'value': ['count'], 'z': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_dawsn_array_f64'},
+     'erf': {'arguments': ['z', 'value', 'status'],
+             'definitions': {'one': {'argument': 'z', 'axis': None}},
+             'dimensions': ['one'],
+             'inputs': ['z'],
+             'logical_inputs': {},
+             'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                          'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+             'minimums': {'one': 1},
+             'outputs': ['value'],
+             'shapes': {'value': ['one'], 'z': ['one']},
+             'status': 'status',
+             'symbol': 'scifort_complex_erf_f64'},
+     'erf_array': {'arguments': ['z', 'value', 'status'],
+                   'definitions': {'count': {'argument': 'z', 'axis': None}},
+                   'dimensions': ['count'],
+                   'inputs': ['z'],
+                   'logical_inputs': {},
+                   'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'count': 0},
+                   'outputs': ['value'],
+                   'shapes': {'value': ['count'], 'z': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_complex_erf_array_f64'},
+     'erfc': {'arguments': ['z', 'value', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['value'],
+              'shapes': {'value': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_erfc_f64'},
+     'erfc_array': {'arguments': ['z', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_erfc_array_f64'},
+     'erfcx': {'arguments': ['z', 'value', 'status'],
+               'definitions': {'one': {'argument': 'z', 'axis': None}},
+               'dimensions': ['one'],
+               'inputs': ['z'],
+               'logical_inputs': {},
+               'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                            'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+               'minimums': {'one': 1},
+               'outputs': ['value'],
+               'shapes': {'value': ['one'], 'z': ['one']},
+               'status': 'status',
+               'symbol': 'scifort_complex_erfcx_f64'},
+     'erfcx_array': {'arguments': ['z', 'value', 'status'],
+                     'definitions': {'count': {'argument': 'z', 'axis': None}},
+                     'dimensions': ['count'],
+                     'inputs': ['z'],
+                     'logical_inputs': {},
+                     'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'count': 0},
+                     'outputs': ['value'],
+                     'shapes': {'value': ['count'], 'z': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_erfcx_array_f64'},
+     'erfi': {'arguments': ['z', 'value', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['value'],
+              'shapes': {'value': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_erfi_f64'},
+     'erfi_array': {'arguments': ['z', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_erfi_array_f64'},
+     'fresnel': {'arguments': ['z', 's', 'c', 'status'],
+                 'definitions': {'one': {'argument': 'z', 'axis': None}},
+                 'dimensions': ['one'],
+                 'inputs': ['z'],
+                 'logical_inputs': {},
+                 'metadata': {'c': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                              's': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                              'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                 'minimums': {'one': 1},
+                 'outputs': ['s', 'c'],
+                 'shapes': {'c': ['one'], 's': ['one'], 'z': ['one']},
+                 'status': 'status',
+                 'symbol': 'scifort_complex_fresnel_f64'},
+     'fresnel_array': {'arguments': ['z', 's', 'c', 'status'],
+                       'definitions': {'count': {'argument': 'z', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['z'],
+                       'logical_inputs': {},
+                       'metadata': {'c': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    's': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['s', 'c'],
+                       'shapes': {'c': ['count'], 's': ['count'], 'z': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_fresnel_array_f64'},
+     'modfresnelm': {'arguments': ['x', 'fm', 'km', 'status'],
+                     'definitions': {'one': {'argument': 'fm', 'axis': None}},
+                     'dimensions': ['one'],
+                     'inputs': ['x'],
+                     'logical_inputs': {},
+                     'metadata': {'fm': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'km': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {'one': 1},
+                     'output_dimensions': {'one': 1},
+                     'outputs': ['fm', 'km'],
+                     'shapes': {'fm': ['one'], 'km': ['one']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_modfresnelm_f64'},
+     'modfresnelm_array': {'arguments': ['x', 'fm', 'km', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['x'],
+                           'logical_inputs': {},
+                           'metadata': {'fm': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                        'km': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['fm', 'km'],
+                           'shapes': {'fm': ['count'], 'km': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_modfresnelm_array_f64'},
+     'modfresnelp': {'arguments': ['x', 'fp', 'kp', 'status'],
+                     'definitions': {'one': {'argument': 'fp', 'axis': None}},
+                     'dimensions': ['one'],
+                     'inputs': ['x'],
+                     'logical_inputs': {},
+                     'metadata': {'fp': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'kp': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                     'minimums': {'one': 1},
+                     'output_dimensions': {'one': 1},
+                     'outputs': ['fp', 'kp'],
+                     'shapes': {'fp': ['one'], 'kp': ['one']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_modfresnelp_f64'},
+     'modfresnelp_array': {'arguments': ['x', 'fp', 'kp', 'status'],
+                           'definitions': {'count': {'argument': 'x', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['x'],
+                           'logical_inputs': {},
+                           'metadata': {'fp': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                        'kp': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['fp', 'kp'],
+                           'shapes': {'fp': ['count'], 'kp': ['count'], 'x': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_modfresnelp_array_f64'},
+     'voigt_profile': {'arguments': ['x', 'sigma', 'gamma', 'value', 'status'],
+                       'definitions': {},
+                       'dimensions': [],
+                       'inputs': ['x', 'sigma', 'gamma'],
+                       'logical_inputs': {},
+                       'metadata': {'gamma': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                    'sigma': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                    'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                       'minimums': {},
+                       'outputs': ['value'],
+                       'shapes': {},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_voigt_profile_f64'},
+     'voigt_profile_array': {'arguments': ['x', 'sigma', 'gamma', 'value', 'status'],
+                             'definitions': {'count': {'argument': 'x', 'axis': None}},
+                             'dimensions': ['count'],
+                             'inputs': ['x', 'sigma', 'gamma'],
+                             'logical_inputs': {},
+                             'metadata': {'gamma': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                          'sigma': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                          'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'count': 0},
+                             'outputs': ['value'],
+                             'shapes': {'gamma': ['count'],
+                                        'sigma': ['count'],
+                                        'value': ['count'],
+                                        'x': ['count']},
+                             'status': 'status',
+                             'symbol': 'scifort_complex_voigt_profile_array_f64'},
+     'wofz': {'arguments': ['z', 'value', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['value'],
+              'shapes': {'value': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_wofz_f64'},
+     'wofz_array': {'arguments': ['z', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_wofz_array_f64'}}
+
+    def dawsn(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('dawsn', {'z': z}, out)
+
+    def dawsn_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('dawsn_array', {'z': z}, out)
+
+    def erf(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erf', {'z': z}, out)
+
+    def erf_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erf_array', {'z': z}, out)
+
+    def erfc(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erfc', {'z': z}, out)
+
+    def erfc_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erfc_array', {'z': z}, out)
+
+    def erfcx(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erfcx', {'z': z}, out)
+
+    def erfcx_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erfcx_array', {'z': z}, out)
+
+    def erfi(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erfi', {'z': z}, out)
+
+    def erfi_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('erfi_array', {'z': z}, out)
+
+    def fresnel(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fresnel', {'z': z}, out)
+
+    def fresnel_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fresnel_array', {'z': z}, out)
+
+    def modfresnelm(self, x, *, one=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('modfresnelm', {'x': x, 'one': one}, out)
+
+    def modfresnelm_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('modfresnelm_array', {'x': x}, out)
+
+    def modfresnelp(self, x, *, one=1, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('modfresnelp', {'x': x, 'one': one}, out)
+
+    def modfresnelp_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('modfresnelp_array', {'x': x}, out)
+
+    def voigt_profile(self, x, sigma, gamma, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('voigt_profile', {'x': x, 'sigma': sigma, 'gamma': gamma}, out)
+
+    def voigt_profile_array(self, x, sigma, gamma, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('voigt_profile_array', {'x': x, 'sigma': sigma, 'gamma': gamma}, out)
+
+    def wofz(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wofz', {'z': z}, out)
+
+    def wofz_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wofz_array', {'z': z}, out)
+
+class Complex_exponential_values(ArrayGroup):
+    _specs = {'exp1': {'arguments': ['z', 'value', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['value'],
+              'shapes': {'value': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_exp1_f64'},
+     'exp1_array': {'arguments': ['z', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_exp1_array_f64'},
+     'expi': {'arguments': ['z', 'value', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['value'],
+              'shapes': {'value': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_expi_f64'},
+     'expi_array': {'arguments': ['z', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_expi_array_f64'}}
+
+    def exp1(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('exp1', {'z': z}, out)
+
+    def exp1_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('exp1_array', {'z': z}, out)
+
+    def expi(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('expi', {'z': z}, out)
+
+    def expi_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('expi_array', {'z': z}, out)
+
 class Complex_hankel_values(ArrayGroup):
     _specs = {'h1vp_array': {'arguments': ['v', 'z', 'n', 'value', 'status'],
                     'definitions': {'count': {'argument': 'z', 'axis': None}},
@@ -46844,6 +47247,76 @@ class Complex_polynomial_values(ArrayGroup):
     def eval_sh_legendre_array(self, n, x, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('eval_sh_legendre_array', {'n': n, 'x': x}, out)
+
+class Complex_sine_values(ArrayGroup):
+    _specs = {'shichi': {'arguments': ['z', 'shi', 'chi', 'status'],
+                'definitions': {'one': {'argument': 'z', 'axis': None}},
+                'dimensions': ['one'],
+                'inputs': ['z'],
+                'logical_inputs': {},
+                'metadata': {'chi': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'shi': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'one': 1},
+                'outputs': ['shi', 'chi'],
+                'shapes': {'chi': ['one'], 'shi': ['one'], 'z': ['one']},
+                'status': 'status',
+                'symbol': 'scifort_complex_shichi_f64'},
+     'shichi_array': {'arguments': ['z', 'shi', 'chi', 'status'],
+                      'definitions': {'count': {'argument': 'z', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['z'],
+                      'logical_inputs': {},
+                      'metadata': {'chi': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'shi': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['shi', 'chi'],
+                      'shapes': {'chi': ['count'], 'shi': ['count'], 'z': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_shichi_array_f64'},
+     'sici': {'arguments': ['z', 'si', 'ci', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'ci': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'si': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['si', 'ci'],
+              'shapes': {'ci': ['one'], 'si': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_sici_f64'},
+     'sici_array': {'arguments': ['z', 'si', 'ci', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'ci': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'si': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['si', 'ci'],
+                    'shapes': {'ci': ['count'], 'si': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_sici_array_f64'}}
+
+    def shichi(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('shichi', {'z': z}, out)
+
+    def shichi_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('shichi_array', {'z': z}, out)
+
+    def sici(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('sici', {'z': z}, out)
+
+    def sici_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('sici_array', {'z': z}, out)
 
 class Complex_spherical_bessel_values(ArrayGroup):
     _specs = {'spherical_in_array': {'arguments': ['n', 'z', 'derivative', 'value', 'status'],
@@ -134814,9 +135287,12 @@ class API(Library):
         self.complex_bessel_values = Complex_bessel_values(self._library)
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
         self.complex_carlson_values = Complex_carlson_values(self._library)
+        self.complex_error_values = Complex_error_values(self._library)
+        self.complex_exponential_values = Complex_exponential_values(self._library)
         self.complex_hankel_values = Complex_hankel_values(self._library)
         self.complex_hypergeometric_values = Complex_hypergeometric_values(self._library)
         self.complex_polynomial_values = Complex_polynomial_values(self._library)
+        self.complex_sine_values = Complex_sine_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
         self.complex_zeros = Complex_zeros(self._library)
         self.density_batch = Density_batch(self._library)
