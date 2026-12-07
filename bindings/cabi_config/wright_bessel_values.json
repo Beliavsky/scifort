@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/wright_bessel_values_bridge.f90",
+  "module": "scifort_wright_bessel_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_wright_bessel_values",
+  "header_guard": "SCIFORT_GENERATED_WRIGHT_BESSEL_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_wright_bessel": {
+      "symbol": "scifort_wright_bessel_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate wright_bessel with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_wright_bessel_array": {
+      "symbol": "scifort_wright_bessel_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate wright_bessel with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    },
+    "values_log_wright_bessel": {
+      "symbol": "scifort_log_wright_bessel_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate log_wright_bessel with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_log_wright_bessel_array": {
+      "symbol": "scifort_log_wright_bessel_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate log_wright_bessel with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired array length or exact Lambda sequence length",
+    "value": "native function value; NaN on an ABI real-range error",
+    "status": "0 valid call; 1 invalid shape/range; 3 allocated-result shape error",
+    "values": "Lambda values in ascending order, starting at frac(v)",
+    "derivatives": "corresponding derivatives with respect to x",
+    "a": "finite nonnegative first Wright parameter",
+    "b": "finite nonnegative second Wright parameter",
+    "x": "nonnegative real argument; positive infinity is permitted"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/wright_bessel_values_generated.f90",
+    "header": "include/scifort_generated_wright_bessel_values.h",
+    "coverage": "bindings/cabi_config/wright_bessel_values_coverage.json",
+    "shape_documentation": "docs/wright_bessel_values_shapes.md"
+  }
+}

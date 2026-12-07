@@ -1,0 +1,165 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_log_wright_bessel",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_log_wright_bessel_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_log_wright_bessel_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_log_wright_bessel_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_wright_bessel",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wright_bessel_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_wright_bessel_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_wright_bessel_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/wright_bessel_values_bridge.f90",
+  "source_sha256": "7b216c87052815ec7960bf1fa83211a9fc309d908d0def23d46f47150a339be1"
+}

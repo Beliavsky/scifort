@@ -12931,6 +12931,68 @@ class Bessel_integrals(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('itj0y0_array', {'x': x}, out)
 
+class Bessel_misc_values(ArrayGroup):
+    _specs = {'besselpoly': {'arguments': ['a', 'lmb', 'nu', 'value', 'status'],
+                    'definitions': {},
+                    'dimensions': [],
+                    'inputs': ['a', 'lmb', 'nu'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'lmb': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'nu': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                    'minimums': {},
+                    'outputs': ['value'],
+                    'shapes': {},
+                    'status': 'status',
+                    'symbol': 'scifort_besselpoly_f64'},
+     'besselpoly_array': {'arguments': ['a', 'lmb', 'nu', 'value', 'status'],
+                          'definitions': {'count': {'argument': 'a', 'axis': None}},
+                          'dimensions': ['count'],
+                          'inputs': ['a', 'lmb', 'nu'],
+                          'logical_inputs': {},
+                          'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                       'lmb': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                       'nu': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                       'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                          'minimums': {'count': 0},
+                          'outputs': ['value'],
+                          'shapes': {'a': ['count'],
+                                     'lmb': ['count'],
+                                     'nu': ['count'],
+                                     'value': ['count']},
+                          'status': 'status',
+                          'symbol': 'scifort_besselpoly_array_f64'},
+     'lmbda': {'allocatable_outputs': ['values', 'derivatives'],
+               'arguments': ['v', 'x', 'values', 'derivatives', 'status'],
+               'definitions': {'count': {'argument': 'values', 'axis': None}},
+               'dimensions': ['count'],
+               'inputs': ['v', 'x'],
+               'logical_inputs': {},
+               'metadata': {'derivatives': {'category': 'real', 'intent': 'out', 'rank': 1},
+                            'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                            'values': {'category': 'real', 'intent': 'out', 'rank': 1},
+                            'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+               'minimums': {'count': 1},
+               'output_dimensions': {'count': 1},
+               'output_error_status': 3,
+               'outputs': ['values', 'derivatives'],
+               'shapes': {'derivatives': ['count'], 'values': ['count']},
+               'status': 'status',
+               'symbol': 'scifort_lmbda_f64'}}
+
+    def besselpoly(self, a, lmb, nu, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('besselpoly', {'a': a, 'lmb': lmb, 'nu': nu}, out)
+
+    def besselpoly_array(self, a, lmb, nu, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('besselpoly_array', {'a': a, 'lmb': lmb, 'nu': nu}, out)
+
+    def lmbda(self, v, x, *, count=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('lmbda', {'v': v, 'x': x, 'count': count}, out)
+
 class Bessel_zeros(ArrayGroup):
     _specs = {'jn_zeros': {'allocatable_outputs': ['zeros'],
                   'arguments': ['n', 'nt', 'zeros', 'status'],
@@ -133301,6 +133363,172 @@ class Spheroidal_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('pro_rad2_cv_array', {'m': m, 'n': n, 'c': c, 'cv': cv, 'x': x}, out)
 
+class Struve_values(ArrayGroup):
+    _specs = {'it2struve0': {'arguments': ['x', 'value', 'status'],
+                    'definitions': {},
+                    'dimensions': [],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                    'minimums': {},
+                    'outputs': ['value'],
+                    'shapes': {},
+                    'status': 'status',
+                    'symbol': 'scifort_it2struve0_f64'},
+     'it2struve0_array': {'arguments': ['x', 'value', 'status'],
+                          'definitions': {'count': {'argument': 'x', 'axis': None}},
+                          'dimensions': ['count'],
+                          'inputs': ['x'],
+                          'logical_inputs': {},
+                          'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                       'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                          'minimums': {'count': 0},
+                          'outputs': ['value'],
+                          'shapes': {'value': ['count'], 'x': ['count']},
+                          'status': 'status',
+                          'symbol': 'scifort_it2struve0_array_f64'},
+     'itmodstruve0': {'arguments': ['x', 'value', 'status'],
+                      'definitions': {},
+                      'dimensions': [],
+                      'inputs': ['x'],
+                      'logical_inputs': {},
+                      'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                      'minimums': {},
+                      'outputs': ['value'],
+                      'shapes': {},
+                      'status': 'status',
+                      'symbol': 'scifort_itmodstruve0_f64'},
+     'itmodstruve0_array': {'arguments': ['x', 'value', 'status'],
+                            'definitions': {'count': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['count'],
+                            'inputs': ['x'],
+                            'logical_inputs': {},
+                            'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'count': 0},
+                            'outputs': ['value'],
+                            'shapes': {'value': ['count'], 'x': ['count']},
+                            'status': 'status',
+                            'symbol': 'scifort_itmodstruve0_array_f64'},
+     'itstruve0': {'arguments': ['x', 'value', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['x'],
+                   'logical_inputs': {},
+                   'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                   'minimums': {},
+                   'outputs': ['value'],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_itstruve0_f64'},
+     'itstruve0_array': {'arguments': ['x', 'value', 'status'],
+                         'definitions': {'count': {'argument': 'x', 'axis': None}},
+                         'dimensions': ['count'],
+                         'inputs': ['x'],
+                         'logical_inputs': {},
+                         'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                         'minimums': {'count': 0},
+                         'outputs': ['value'],
+                         'shapes': {'value': ['count'], 'x': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_itstruve0_array_f64'},
+     'modstruve': {'arguments': ['v', 'x', 'value', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['v', 'x'],
+                   'logical_inputs': {},
+                   'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                   'minimums': {},
+                   'outputs': ['value'],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_modstruve_f64'},
+     'modstruve_array': {'arguments': ['v', 'x', 'value', 'status'],
+                         'definitions': {'count': {'argument': 'v', 'axis': None}},
+                         'dimensions': ['count'],
+                         'inputs': ['v', 'x'],
+                         'logical_inputs': {},
+                         'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                         'minimums': {'count': 0},
+                         'outputs': ['value'],
+                         'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_modstruve_array_f64'},
+     'struve': {'arguments': ['v', 'x', 'value', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['v', 'x'],
+                'logical_inputs': {},
+                'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['value'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_struve_f64'},
+     'struve_array': {'arguments': ['v', 'x', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'v', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['v', 'x'],
+                      'logical_inputs': {},
+                      'metadata': {'v': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'v': ['count'], 'value': ['count'], 'x': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_struve_array_f64'}}
+
+    def it2struve0(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('it2struve0', {'x': x}, out)
+
+    def it2struve0_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('it2struve0_array', {'x': x}, out)
+
+    def itmodstruve0(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itmodstruve0', {'x': x}, out)
+
+    def itmodstruve0_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itmodstruve0_array', {'x': x}, out)
+
+    def itstruve0(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itstruve0', {'x': x}, out)
+
+    def itstruve0_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itstruve0_array', {'x': x}, out)
+
+    def modstruve(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('modstruve', {'v': v, 'x': x}, out)
+
+    def modstruve_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('modstruve_array', {'v': v, 'x': x}, out)
+
+    def struve(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('struve', {'v': v, 'x': x}, out)
+
+    def struve_array(self, v, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('struve_array', {'v': v, 'x': x}, out)
+
 class Summary_batch(ArrayGroup):
     _specs = {'dirichlet_cov': {'arguments': ['alpha', 'value', 'status'],
                        'definitions': {'k': {'argument': 'alpha', 'axis': 1},
@@ -134355,6 +134583,88 @@ class Wishart(ArrayGroup):
         """Return the native array result; optionally use caller-owned out."""
         return self._invoke('var', {'df': df, 'scale': scale}, out)
 
+class Wright_bessel_values(ArrayGroup):
+    _specs = {'log_wright_bessel': {'arguments': ['a', 'b', 'x', 'value', 'status'],
+                           'definitions': {},
+                           'dimensions': [],
+                           'inputs': ['a', 'b', 'x'],
+                           'logical_inputs': {},
+                           'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                        'b': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                           'minimums': {},
+                           'outputs': ['value'],
+                           'shapes': {},
+                           'status': 'status',
+                           'symbol': 'scifort_log_wright_bessel_f64'},
+     'log_wright_bessel_array': {'arguments': ['a', 'b', 'x', 'value', 'status'],
+                                 'definitions': {'count': {'argument': 'a', 'axis': None}},
+                                 'dimensions': ['count'],
+                                 'inputs': ['a', 'b', 'x'],
+                                 'logical_inputs': {},
+                                 'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                              'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                              'value': {'category': 'real',
+                                                        'intent': 'out',
+                                                        'rank': 1},
+                                              'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                                 'minimums': {'count': 0},
+                                 'outputs': ['value'],
+                                 'shapes': {'a': ['count'],
+                                            'b': ['count'],
+                                            'value': ['count'],
+                                            'x': ['count']},
+                                 'status': 'status',
+                                 'symbol': 'scifort_log_wright_bessel_array_f64'},
+     'wright_bessel': {'arguments': ['a', 'b', 'x', 'value', 'status'],
+                       'definitions': {},
+                       'dimensions': [],
+                       'inputs': ['a', 'b', 'x'],
+                       'logical_inputs': {},
+                       'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                    'b': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                    'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                       'minimums': {},
+                       'outputs': ['value'],
+                       'shapes': {},
+                       'status': 'status',
+                       'symbol': 'scifort_wright_bessel_f64'},
+     'wright_bessel_array': {'arguments': ['a', 'b', 'x', 'value', 'status'],
+                             'definitions': {'count': {'argument': 'a', 'axis': None}},
+                             'dimensions': ['count'],
+                             'inputs': ['a', 'b', 'x'],
+                             'logical_inputs': {},
+                             'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                          'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                          'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'count': 0},
+                             'outputs': ['value'],
+                             'shapes': {'a': ['count'],
+                                        'b': ['count'],
+                                        'value': ['count'],
+                                        'x': ['count']},
+                             'status': 'status',
+                             'symbol': 'scifort_wright_bessel_array_f64'}}
+
+    def log_wright_bessel(self, a, b, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('log_wright_bessel', {'a': a, 'b': b, 'x': x}, out)
+
+    def log_wright_bessel_array(self, a, b, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('log_wright_bessel_array', {'a': a, 'b': b, 'x': x}, out)
+
+    def wright_bessel(self, a, b, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wright_bessel', {'a': a, 'b': b, 'x': x}, out)
+
+    def wright_bessel_array(self, a, b, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wright_bessel_array', {'a': a, 'b': b, 'x': x}, out)
+
 class API(Library):
     """Explicit shared-library owner exposing the configured distribution and array groups."""
     def __init__(self, path, *, dll_directories=()):
@@ -134494,6 +134804,7 @@ class API(Library):
         self.associated_legendre_values = Associated_legendre_values(self._library)
         self.bessel_derivatives = Bessel_derivatives(self._library)
         self.bessel_integrals = Bessel_integrals(self._library)
+        self.bessel_misc_values = Bessel_misc_values(self._library)
         self.bessel_zeros = Bessel_zeros(self._library)
         self.carlson_elliptic_values = Carlson_elliptic_values(self._library)
         self.censored_bridge = Censored_bridge(self._library)
@@ -134558,11 +134869,13 @@ class API(Library):
         self.special_ortho_group = Special_ortho_group(self._library)
         self.spherical_bessel_values = Spherical_bessel_values(self._library)
         self.spheroidal_values = Spheroidal_values(self._library)
+        self.struve_values = Struve_values(self._library)
         self.summary_batch = Summary_batch(self._library)
         self.survival = Survival(self._library)
         self.uniform_direction = Uniform_direction(self._library)
         self.unitary_group = Unitary_group(self._library)
         self.vonmises_fisher = Vonmises_fisher(self._library)
         self.wishart = Wishart(self._library)
+        self.wright_bessel_values = Wright_bessel_values(self._library)
 
 __all__ = ["API"]

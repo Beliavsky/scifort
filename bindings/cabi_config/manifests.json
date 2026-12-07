@@ -209,5 +209,8 @@
   "polynomial_quadrature.json",
   "bessel_integrals.json",
   "complex_zeros.json",
-  "integer_sequences.json"
+  "integer_sequences.json",
+  "struve_values.json",
+  "wright_bessel_values.json",
+  "bessel_misc_values.json"
 ]

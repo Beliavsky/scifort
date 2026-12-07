@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3651 |
+| exports | 3668 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2380 |
+| array_adapters | 2397 |
 | elementwise | 1172 |
-| python | 3558 |
+| python | 3575 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -97,6 +97,9 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_bessel_integrals_bridge | values_iti0k0_array |  |  | scifort_iti0k0_array_f64 |  | bessel_integrals.iti0k0_array |
 | scifort_bessel_integrals_bridge | values_itj0y0 |  |  | scifort_itj0y0_f64 |  | bessel_integrals.itj0y0 |
 | scifort_bessel_integrals_bridge | values_itj0y0_array |  |  | scifort_itj0y0_array_f64 |  | bessel_integrals.itj0y0_array |
+| scifort_bessel_misc_values_bridge | values_besselpoly |  |  | scifort_besselpoly_f64 |  | bessel_misc_values.besselpoly |
+| scifort_bessel_misc_values_bridge | values_besselpoly_array |  |  | scifort_besselpoly_array_f64 |  | bessel_misc_values.besselpoly_array |
+| scifort_bessel_misc_values_bridge | values_lmbda |  |  | scifort_lmbda_f64 |  | bessel_misc_values.lmbda |
 | scifort_bessel_zeros | bessel_zeros_status_invalid_argument |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_numerical_failure |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_success |  |  |  |  |  |
@@ -3463,6 +3466,16 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spheroidal_values_bridge | values_pro_rad2_array |  |  | scifort_pro_rad2_array_f64 |  | spheroidal_values.pro_rad2_array |
 | scifort_spheroidal_values_bridge | values_pro_rad2_cv |  |  | scifort_pro_rad2_cv_f64 |  | spheroidal_values.pro_rad2_cv |
 | scifort_spheroidal_values_bridge | values_pro_rad2_cv_array |  |  | scifort_pro_rad2_cv_array_f64 |  | spheroidal_values.pro_rad2_cv_array |
+| scifort_struve_values_bridge | values_it2struve0 |  |  | scifort_it2struve0_f64 |  | struve_values.it2struve0 |
+| scifort_struve_values_bridge | values_it2struve0_array |  |  | scifort_it2struve0_array_f64 |  | struve_values.it2struve0_array |
+| scifort_struve_values_bridge | values_itmodstruve0 |  |  | scifort_itmodstruve0_f64 |  | struve_values.itmodstruve0 |
+| scifort_struve_values_bridge | values_itmodstruve0_array |  |  | scifort_itmodstruve0_array_f64 |  | struve_values.itmodstruve0_array |
+| scifort_struve_values_bridge | values_itstruve0 |  |  | scifort_itstruve0_f64 |  | struve_values.itstruve0 |
+| scifort_struve_values_bridge | values_itstruve0_array |  |  | scifort_itstruve0_array_f64 |  | struve_values.itstruve0_array |
+| scifort_struve_values_bridge | values_modstruve |  |  | scifort_modstruve_f64 |  | struve_values.modstruve |
+| scifort_struve_values_bridge | values_modstruve_array |  |  | scifort_modstruve_array_f64 |  | struve_values.modstruve_array |
+| scifort_struve_values_bridge | values_struve |  |  | scifort_struve_f64 |  | struve_values.struve |
+| scifort_struve_values_bridge | values_struve_array |  |  | scifort_struve_array_f64 |  | struve_values.struve_array |
 | scifort_student_t | t_cdf | scifort_t_cdf_f64 | scifort_t_cdf_vec_f64 |  | scifort_t_cdf_elementwise_f64 | t.cdf |
 | scifort_student_t | t_isf | scifort_t_isf_f64 | scifort_t_isf_vec_f64 |  | scifort_t_isf_elementwise_f64 | t.isf |
 | scifort_student_t | t_logcdf | scifort_t_logcdf_f64 | scifort_t_logcdf_vec_f64 |  | scifort_t_logcdf_elementwise_f64 | t.logcdf |
@@ -3640,6 +3653,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_wrapcauchy_probability_bridge | wrapcauchy_pdf | scifort_wrapcauchy_pdf_f64 | scifort_wrapcauchy_pdf_vec_f64 |  | scifort_wrapcauchy_pdf_elementwise_f64 | wrapcauchy.pdf |
 | scifort_wrapcauchy_probability_bridge | wrapcauchy_ppf | scifort_wrapcauchy_ppf_f64 | scifort_wrapcauchy_ppf_vec_f64 |  | scifort_wrapcauchy_ppf_elementwise_f64 | wrapcauchy.ppf |
 | scifort_wrapcauchy_probability_bridge | wrapcauchy_sf | scifort_wrapcauchy_sf_f64 | scifort_wrapcauchy_sf_vec_f64 |  | scifort_wrapcauchy_sf_elementwise_f64 | wrapcauchy.sf |
+| scifort_wright_bessel_values_bridge | values_log_wright_bessel |  |  | scifort_log_wright_bessel_f64 |  | wright_bessel_values.log_wright_bessel |
+| scifort_wright_bessel_values_bridge | values_log_wright_bessel_array |  |  | scifort_log_wright_bessel_array_f64 |  | wright_bessel_values.log_wright_bessel_array |
+| scifort_wright_bessel_values_bridge | values_wright_bessel |  |  | scifort_wright_bessel_f64 |  | wright_bessel_values.wright_bessel |
+| scifort_wright_bessel_values_bridge | values_wright_bessel_array |  |  | scifort_wright_bessel_array_f64 |  | wright_bessel_values.wright_bessel_array |
 | scifort_yulesimon_probability_bridge | yulesimon_cdf | scifort_yulesimon_cdf_f64 | scifort_yulesimon_cdf_vec_f64 |  | scifort_yulesimon_cdf_elementwise_f64 | yulesimon.cdf |
 | scifort_yulesimon_probability_bridge | yulesimon_isf | scifort_yulesimon_isf_f64 | scifort_yulesimon_isf_vec_f64 |  | scifort_yulesimon_isf_elementwise_f64 | yulesimon.isf |
 | scifort_yulesimon_probability_bridge | yulesimon_logcdf | scifort_yulesimon_logcdf_f64 | scifort_yulesimon_logcdf_vec_f64 |  | scifort_yulesimon_logcdf_elementwise_f64 | yulesimon.logcdf |

@@ -21381,6 +21381,32 @@
       ],
       "prefix": "values_",
       "defaults": {}
+    },
+    "struve_values": {
+      "manifests": [
+        "bindings/cabi_config/struve_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "wright_bessel_values": {
+      "manifests": [
+        "bindings/cabi_config/wright_bessel_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "bessel_misc_values": {
+      "manifests": [
+        "bindings/cabi_config/bessel_misc_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {},
+      "output_dimensions": {
+        "values_lmbda": {
+          "count": 1
+        }
+      }
     }
   },
   "reduction_facades": {

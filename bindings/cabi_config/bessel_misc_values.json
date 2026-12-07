@@ -1,0 +1,94 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/bessel_misc_values_bridge.f90",
+  "module": "scifort_bessel_misc_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_bessel_misc_values",
+  "header_guard": "SCIFORT_GENERATED_BESSEL_MISC_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_besselpoly": {
+      "symbol": "scifort_besselpoly_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate besselpoly with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_besselpoly_array": {
+      "symbol": "scifort_besselpoly_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "lmb": [
+          "count"
+        ],
+        "nu": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate besselpoly with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    },
+    "values_lmbda": {
+      "symbol": "scifort_lmbda_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ],
+        "derivatives": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Return Lambda values and x derivatives for native fractional starting orders.",
+      "allocatable_outputs": [
+        "values",
+        "derivatives"
+      ],
+      "output_error_status": 3
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired array length or exact Lambda sequence length",
+    "value": "native function value; NaN on an ABI real-range error",
+    "status": "0 valid call; 1 invalid shape/range; 3 allocated-result shape error",
+    "values": "Lambda values in ascending order, starting at frac(v)",
+    "derivatives": "corresponding derivatives with respect to x",
+    "a": "finite nonnegative Bessel scale; ABI maximum 1e6",
+    "lmb": "finite real power on the integration variable",
+    "nu": "finite real Bessel order; ABI abs(nu)<=32766",
+    "v": "highest Lambda order, finite and in 0..100000",
+    "x": "finite real Lambda evaluation argument"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/bessel_misc_values_generated.f90",
+    "header": "include/scifort_generated_bessel_misc_values.h",
+    "coverage": "bindings/cabi_config/bessel_misc_values_coverage.json",
+    "shape_documentation": "docs/bessel_misc_values_shapes.md"
+  }
+}

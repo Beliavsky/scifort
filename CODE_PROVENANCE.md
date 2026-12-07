@@ -13901,3 +13901,29 @@ native regressions, derivative identities, root residuals and an independently
 evaluated exact-integer Stirling recurrence. No SciPy or other third-party
 implementation source is copied, translated or imported. No new dependency
 is added.
+
+## Struve, Wright Bessel and Lambda ABI transport (2026-12-07)
+
+Original MIT bridges `src/c_api/struve_values_bridge.f90`,
+`src/c_api/wright_bessel_values_bridge.f90` and
+`src/c_api/bessel_misc_values_bridge.f90` call existing native numerical
+routines. They add scalar/paired transport, explicit ABI real-range guards
+before native integer sizing, and checked allocated Lambda results. The
+project-owned `bindings/python/scifort/lambda_sequences.py` computes native
+real-order sequence lengths outside the reusable generator. Native edits only
+document Lambda shapes, bounds, indexing and invalid outputs; declarations
+and numerical bodies are unchanged. No generator implementation is changed.
+
+Existing DLMF chapter 11 Struve, DLMF 10.46.1 Wright, Lambda hypergeometric
+identity and defining Bessel-integral provenance remains applicable. All
+existing Bessel/MATH77, gamma and other dependency notices remain unchanged;
+the MIT transport does not relicense those implementations. No new numerical
+algorithm, coefficient, stopping rule, third-party implementation or dependency
+is introduced.
+
+Tests cross-check installed SciPy 1.15.3 public APIs, half-integer/Bessel
+identities, finite-difference derivatives and existing high-precision native
+integral references. Installed SciPy differs at an oscillatory Bessel-poly
+reference and selected Lambda derivative/zero-argument cases; the existing
+mathematical references and native behavior are retained and documented.
+No SciPy or other implementation source is copied, translated or imported.

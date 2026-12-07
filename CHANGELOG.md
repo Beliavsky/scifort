@@ -1,3 +1,14 @@
+## 2026-12-07 - Struve, Wright Bessel and Lambda interfaces
+
+- Add 17 C/Python interfaces for Struve values/integrals, Wright Bessel values
+  and logarithms, weighted Bessel integrals and Lambda sequences.
+- Add a SciFort Python helper for fractional Lambda sequence lengths and
+  checked caller-owned value/derivative buffers.
+- Guard unsafe real-to-integer/order sizing at the ABI and document native
+  shapes, numerical limits and selected differences from installed SciPy.
+- Preserve numerical bodies and generator implementation; check native/C,
+  C/C++ clients, defining identities, references and existing native regressions.
+
 ## 2026-12-07 - Bessel integrals, complex zeros and number-sequence interfaces
 
 - Add 16 C/Python interfaces for Bessel integral pairs, complex erf/Fresnel zeros,

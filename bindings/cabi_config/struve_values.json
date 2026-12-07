@@ -1,0 +1,189 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/struve_values_bridge.f90",
+  "module": "scifort_struve_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_struve_values",
+  "header_guard": "SCIFORT_GENERATED_STRUVE_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_struve": {
+      "symbol": "scifort_struve_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate struve with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_struve_array": {
+      "symbol": "scifort_struve_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate struve with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    },
+    "values_modstruve": {
+      "symbol": "scifort_modstruve_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate modstruve with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_modstruve_array": {
+      "symbol": "scifort_modstruve_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "v": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate modstruve with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    },
+    "values_itstruve0": {
+      "symbol": "scifort_itstruve0_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate itstruve0 with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_itstruve0_array": {
+      "symbol": "scifort_itstruve0_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate itstruve0 with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    },
+    "values_it2struve0": {
+      "symbol": "scifort_it2struve0_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate it2struve0 with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_it2struve0_array": {
+      "symbol": "scifort_it2struve0_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate it2struve0 with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    },
+    "values_itmodstruve0": {
+      "symbol": "scifort_itmodstruve0_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate itmodstruve0 with native conventions and reviewed ABI bounds.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_itmodstruve0_array": {
+      "symbol": "scifort_itmodstruve0_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate itmodstruve0 with native conventions and reviewed ABI bounds.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired array length or exact Lambda sequence length",
+    "value": "native function value; NaN on an ABI real-range error",
+    "status": "0 valid call; 1 invalid shape/range; 3 allocated-result shape error",
+    "values": "Lambda values in ascending order, starting at frac(v)",
+    "derivatives": "corresponding derivatives with respect to x",
+    "v": "real order; finite ABI values require abs(v)<=32766",
+    "x": "real argument; integral helpers require finite abs(x)<=1e6"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/struve_values_generated.f90",
+    "header": "include/scifort_generated_struve_values.h",
+    "coverage": "bindings/cabi_config/struve_values_coverage.json",
+    "shape_documentation": "docs/struve_values_shapes.md"
+  }
+}

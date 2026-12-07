@@ -5502,3 +5502,14 @@ from zero, plus scalar/paired-array Stirling numbers of the second kind.
 These are binary64 number sequences, distinct from probability distributions.
 See [integral and sequence contracts](../../docs/integral_sequence_c_api.md)
 for endpoints, output ordering, lengths, complex layout and caller buffers.
+
+## Struve, Wright Bessel and Lambda functions
+
+`api.struve_values` provides scalar/paired Struve H/L functions and three
+order-zero integral helpers. `api.wright_bessel_values` provides scalar/paired
+Wright generalized Bessel values and logarithms. `api.bessel_misc_values`
+provides scalar/paired `besselpoly` and raw Lambda sequences;
+`api.lambda_sequences.lmbda(v,x)` computes the sequence length automatically.
+See [Struve, Wright and Lambda contracts](../../docs/struve_wright_c_api.md)
+for ABI ranges, fractional-order indexing, caller buffers and observed
+differences from installed SciPy at selected reference points.

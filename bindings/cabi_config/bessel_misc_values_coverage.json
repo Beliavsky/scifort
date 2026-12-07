@@ -1,0 +1,137 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "lmb",
+        "nu",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_besselpoly",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_besselpoly_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "lmb",
+        "nu",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_besselpoly_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "lmb": [
+          "count"
+        ],
+        "nu": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_besselpoly_array_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "values",
+        "derivatives"
+      ],
+      "arguments": [
+        "v",
+        "x",
+        "values",
+        "derivatives",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_lmbda",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "values",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "derivatives": [
+          "count"
+        ],
+        "values": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lmbda_f64"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/bessel_misc_values_bridge.f90",
+  "source_sha256": "9b9d2aec325a95c8fb83dca23a1652302ff1d11d899f215d97a46a1f25011a59"
+}

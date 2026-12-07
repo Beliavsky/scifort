@@ -44,10 +44,12 @@ module scifort_bessel_misc
 contains
 
     pure subroutine lmbda(v, x, values, derivatives, status)
-        real(dp), intent(in) :: v !! highest Lambda order; finite and >= 0
+        !! Success allocates count=int(v)+1 >= 1; invalid inputs give shape (0).
+        !! Both arrays have lower bound one; entry k+1 has order frac(v)+k, k=0..int(v).
+        real(dp), intent(in) :: v !! highest Lambda order; finite and in 0..100000
         real(dp), intent(in) :: x !! finite real evaluation argument
-        real(dp), allocatable, intent(out) :: values(:) !! Lambda values from frac(v) through v
-        real(dp), allocatable, intent(out) :: derivatives(:) !! corresponding derivatives in x
+        real(dp), allocatable, intent(out) :: values(:) !! shape (count); Lambda values from frac(v) through v
+        real(dp), allocatable, intent(out) :: derivatives(:) !! shape (count); corresponding derivatives in x
         integer, intent(out), optional :: status !! zero on success; nonzero on invalid input
 
         integer :: k
