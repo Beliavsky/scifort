@@ -32,9 +32,10 @@ module scifort_orthogonal_constructors
 contains
 
     pure function legendre(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -68,11 +69,12 @@ contains
     end function legendre
 
     pure function jacobi(n, alpha, beta, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         real(dp), intent(in) :: alpha !! Jacobi alpha parameter, > -1
         real(dp), intent(in) :: beta !! Jacobi beta parameter, > -1
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -119,10 +121,11 @@ contains
     end function jacobi
 
     pure function gegenbauer(n, alpha, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         real(dp), intent(in) :: alpha !! Gegenbauer parameter, > -1/2
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -162,18 +165,20 @@ contains
     end function gegenbauer
 
     pure function laguerre(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         coefficients = genlaguerre(n, 0.0_dp, optional_monic(monic))
     end function laguerre
 
     pure function genlaguerre(n, alpha, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         real(dp), intent(in) :: alpha !! generalized-Laguerre parameter, > -1
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -208,41 +213,46 @@ contains
     end function genlaguerre
 
     pure function hermite(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         coefficients = hermite_family(n, .false., optional_monic(monic))
     end function hermite
 
     pure function hermitenorm(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         coefficients = hermite_family(n, .true., optional_monic(monic))
     end function hermitenorm
 
     pure function chebyt(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         coefficients = chebyshev_family(n, .true., optional_monic(monic))
     end function chebyt
 
     pure function chebyu(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         coefficients = chebyshev_family(n, .false., optional_monic(monic))
     end function chebyu
 
     pure function chebyc(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: base(:)
 
@@ -257,9 +267,10 @@ contains
     end function chebyc
 
     pure function chebys(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: base(:)
 
@@ -273,9 +284,10 @@ contains
     end function chebys
 
     pure function sh_legendre(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -307,11 +319,12 @@ contains
     end function sh_legendre
 
     pure function sh_jacobi(n, p, q, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         real(dp), intent(in) :: p !! shifted-Jacobi parameter satisfying p - q > -1
         real(dp), intent(in) :: q !! shifted-Jacobi parameter, > 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -363,26 +376,29 @@ contains
     end function sh_jacobi
 
     pure function sh_chebyt(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         coefficients = shifted_chebyshev_family(n, .true., optional_monic(monic))
     end function sh_chebyt
 
     pure function sh_chebyu(n, monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in), optional :: monic !! normalize leading coefficient to one; default false
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         coefficients = shifted_chebyshev_family(n, .false., optional_monic(monic))
     end function sh_chebyu
 
     pure function hermite_family(n, probabilists, make_monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in) :: probabilists !! true for probabilists' Hermite normalization
         logical, intent(in) :: make_monic !! normalize leading coefficient to one
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -425,10 +441,11 @@ contains
     end function hermite_family
 
     pure function chebyshev_family(n, first_kind, make_monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in) :: first_kind !! true for T_n, false for U_n
         logical, intent(in) :: make_monic !! normalize leading coefficient to one
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -463,9 +480,10 @@ contains
     end function chebyshev_family
 
     pure function monic_gegenbauer_coefficients(n, alpha) result(coefficients)
+        !! Result shape (n+1), in descending powers; requires n >= 1.
         integer, intent(in) :: n !! positive polynomial degree
         real(dp), intent(in) :: alpha !! Gegenbauer parameter, > -1/2
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers
 
         real(dp) :: denominator
         real(dp) :: factor
@@ -489,10 +507,11 @@ contains
     end function monic_gegenbauer_coefficients
 
     pure function shifted_chebyshev_family(n, first_kind, make_monic) result(coefficients)
+        !! Result shape (n+1), in descending powers; invalid parameters give shape (0).
         integer, intent(in) :: n !! polynomial degree, >= 0
         logical, intent(in) :: first_kind !! true for shifted T_n, false for shifted U_n
         logical, intent(in) :: make_monic !! normalize leading coefficient to one
-        real(dp), allocatable :: coefficients(:)
+        real(dp), allocatable :: coefficients(:) !! shape (n+1); descending powers; empty on invalid input
 
         real(dp), allocatable :: current(:)
         real(dp), allocatable :: next_value(:)
@@ -527,8 +546,9 @@ contains
 
     pure function recurrence_step(previous, current, xscale, constant, prevscale, denominator) &
             result(next_value)
-        real(dp), intent(in) :: previous(:) !! ascending coefficients of degree k-1 polynomial
-        real(dp), intent(in) :: current(:) !! ascending coefficients of degree k polynomial
+        !! k=size(current)-1 >= 1; result shape (k+2), in ascending powers.
+        real(dp), intent(in) :: previous(:) !! shape (k); ascending coefficients of degree k-1 polynomial
+        real(dp), intent(in) :: current(:) !! shape (k+1); ascending coefficients of degree k polynomial
         real(dp), intent(in) :: xscale !! multiplier of x times current polynomial
         real(dp), intent(in) :: constant !! constant multiplier of current polynomial
         real(dp), intent(in) :: prevscale !! subtracted multiplier of previous polynomial
@@ -543,7 +563,8 @@ contains
     end function recurrence_step
 
     pure function finalize_coefficients(ascending, make_monic) result(coefficients)
-        real(dp), intent(in) :: ascending(:) !! coefficients ordered from constant to leading power
+        !! k=size(ascending), including zero; result shape (k).
+        real(dp), intent(in) :: ascending(:) !! shape (k); coefficients ordered from constant to leading power
         logical, intent(in) :: make_monic !! normalize leading coefficient to one
         real(dp), allocatable :: coefficients(:)
 
@@ -559,7 +580,8 @@ contains
     end function finalize_coefficients
 
     pure function affine_transform(coefficients, slope, intercept) result(transformed)
-        real(dp), intent(in) :: coefficients(:) !! descending coefficients of p(x)
+        !! k=size(coefficients), including zero; result shape (k).
+        real(dp), intent(in) :: coefficients(:) !! shape (k); descending coefficients of p(x)
         real(dp), intent(in) :: slope !! affine argument slope in p(slope*x+intercept)
         real(dp), intent(in) :: intercept !! affine argument intercept in p(slope*x+intercept)
         real(dp), allocatable :: transformed(:)
@@ -586,7 +608,8 @@ contains
     end function affine_transform
 
     pure subroutine normalize_monic(coefficients)
-        real(dp), intent(inout) :: coefficients(:) !! descending coefficients to normalize in place
+        !! k=size(coefficients); any array length, including zero, is permitted.
+        real(dp), intent(inout) :: coefficients(:) !! shape (k); descending coefficients to normalize in place
 
         real(dp) :: leading
 

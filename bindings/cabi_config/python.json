@@ -21300,6 +21300,66 @@
           "signn": 1
         }
       }
+    },
+    "polynomial_coefficients": {
+      "manifests": [
+        "bindings/cabi_config/polynomial_coefficients.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_legendre": {
+          "monic": 0
+        },
+        "values_jacobi": {
+          "monic": 0
+        },
+        "values_gegenbauer": {
+          "monic": 0
+        },
+        "values_laguerre": {
+          "monic": 0
+        },
+        "values_genlaguerre": {
+          "monic": 0
+        },
+        "values_hermite": {
+          "monic": 0
+        },
+        "values_hermitenorm": {
+          "monic": 0
+        },
+        "values_chebyt": {
+          "monic": 0
+        },
+        "values_chebyu": {
+          "monic": 0
+        },
+        "values_chebyc": {
+          "monic": 0
+        },
+        "values_chebys": {
+          "monic": 0
+        },
+        "values_sh_legendre": {
+          "monic": 0
+        },
+        "values_sh_jacobi": {
+          "monic": 0
+        },
+        "values_sh_chebyt": {
+          "monic": 0
+        },
+        "values_sh_chebyu": {
+          "monic": 0
+        }
+      }
+    },
+    "polynomial_quadrature": {
+      "manifests": [
+        "bindings/cabi_config/polynomial_quadrature.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

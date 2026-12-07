@@ -204,5 +204,7 @@
   "kelvin_values.json",
   "mathieu_values.json",
   "spheroidal_values.json",
-  "ellipsoidal_values.json"
+  "ellipsoidal_values.json",
+  "polynomial_coefficients.json",
+  "polynomial_quadrature.json"
 ]

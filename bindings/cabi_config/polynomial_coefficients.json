@@ -1,0 +1,603 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/polynomial_coefficients_bridge.f90",
+  "module": "scifort_polynomial_coefficients_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_polynomial_coefficients",
+  "header_guard": "SCIFORT_GENERATED_POLYNOMIAL_COEFFICIENTS_H",
+  "functions": {},
+  "subroutines": {
+    "values_legendre": {
+      "symbol": "scifort_coefficients_legendre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return legendre descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_jacobi": {
+      "symbol": "scifort_coefficients_jacobi_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return jacobi descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_gegenbauer": {
+      "symbol": "scifort_coefficients_gegenbauer_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return gegenbauer descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_laguerre": {
+      "symbol": "scifort_coefficients_laguerre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return laguerre descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_genlaguerre": {
+      "symbol": "scifort_coefficients_genlaguerre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return genlaguerre descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_hermite": {
+      "symbol": "scifort_coefficients_hermite_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return hermite descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_hermitenorm": {
+      "symbol": "scifort_coefficients_hermitenorm_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return hermitenorm descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_chebyt": {
+      "symbol": "scifort_coefficients_chebyt_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return chebyt descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_chebyu": {
+      "symbol": "scifort_coefficients_chebyu_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return chebyu descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_chebyc": {
+      "symbol": "scifort_coefficients_chebyc_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return chebyc descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_chebys": {
+      "symbol": "scifort_coefficients_chebys_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return chebys descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_sh_legendre": {
+      "symbol": "scifort_coefficients_sh_legendre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return sh_legendre descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_sh_jacobi": {
+      "symbol": "scifort_coefficients_sh_jacobi_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return sh_jacobi descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_sh_chebyt": {
+      "symbol": "scifort_coefficients_sh_chebyt_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return sh_chebyt descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_sh_chebyu": {
+      "symbol": "scifort_coefficients_sh_chebyu_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return sh_chebyu descending coefficients.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        },
+        "monic": {
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "n": "degree/order; ABI maximum 32766",
+    "count": "exact output length",
+    "alpha": "finite parameter; Jacobi/Laguerre > -1; Gegenbauer > -1/2",
+    "beta": "finite Jacobi exponent, > -1",
+    "p": "finite shifted-Jacobi parameter, p-q > -1",
+    "q": "finite shifted-Jacobi parameter, > 0",
+    "monic": "0 for native normalization; 1 for leading coefficient one",
+    "coefficients": "coefficients in descending powers",
+    "nodes": "ascending quadrature nodes",
+    "weights": "corresponding quadrature weights",
+    "mu": "native total weight; may be nonfinite for extreme parameters",
+    "status": "0 success; 1 invalid request; 2 native numerical failure; 3 output shape error"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/polynomial_coefficients_generated.f90",
+    "header": "include/scifort_generated_polynomial_coefficients.h",
+    "coverage": "bindings/cabi_config/polynomial_coefficients_coverage.json",
+    "shape_documentation": "docs/polynomial_coefficients_shapes.md"
+  }
+}

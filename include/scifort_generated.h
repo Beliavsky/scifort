@@ -155,6 +155,8 @@
 #include "scifort_generated_planck.h"
 #include "scifort_generated_poisson.h"
 #include "scifort_generated_poisson_binom.h"
+#include "scifort_generated_polynomial_coefficients.h"
+#include "scifort_generated_polynomial_quadrature.h"
 #include "scifort_generated_polynomial_values.h"
 #include "scifort_generated_power_transform.h"
 #include "scifort_generated_power_transform_nd.h"

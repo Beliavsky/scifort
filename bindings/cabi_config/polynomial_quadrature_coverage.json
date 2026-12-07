@@ -1,0 +1,900 @@
+{
+  "generated_symbol_count": 15,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_chebyc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_chebyc_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_chebys",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_chebys_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_chebyt",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_chebyt_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_chebyu",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_chebyu_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "alpha",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_gegenbauer",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_gegenbauer_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "alpha",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_genlaguerre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_genlaguerre_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_hermite",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_hermite_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_hermitenorm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_hermitenorm_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "alpha",
+        "beta",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_jacobi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_jacobi_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_laguerre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_laguerre_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_legendre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_legendre_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_sh_chebyt",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_sh_chebyt_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_sh_chebyu",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_sh_chebyu_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "p",
+        "q",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_sh_jacobi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_sh_jacobi_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "arguments": [
+        "n",
+        "nodes",
+        "weights",
+        "mu",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": "n"
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": 1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_roots_sh_legendre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_roots_sh_legendre_f64"
+      ]
+    }
+  ],
+  "public_api_count": 15,
+  "source": "src/c_api/polynomial_quadrature_bridge.f90",
+  "source_sha256": "168489935d2498db8f394b28b18ad63064b2b192719cb3ab1b55b1194049c54a"
+}

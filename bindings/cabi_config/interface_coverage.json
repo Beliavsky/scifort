@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2334,
+    "array_adapters": 2364,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3605,
-    "python": 3512,
+    "exports": 3635,
+    "python": 3542,
     "scalar": 1172
   },
   "procedures": [
@@ -21072,6 +21072,186 @@
       "python": "poisson.sf",
       "scalar": "scifort_poisson_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_coefficients_chebyc_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_chebyc",
+      "python": "polynomial_coefficients.chebyc"
+    },
+    {
+      "array_adapter": "scifort_coefficients_chebys_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_chebys",
+      "python": "polynomial_coefficients.chebys"
+    },
+    {
+      "array_adapter": "scifort_coefficients_chebyt_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_chebyt",
+      "python": "polynomial_coefficients.chebyt"
+    },
+    {
+      "array_adapter": "scifort_coefficients_chebyu_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_chebyu",
+      "python": "polynomial_coefficients.chebyu"
+    },
+    {
+      "array_adapter": "scifort_coefficients_gegenbauer_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_gegenbauer",
+      "python": "polynomial_coefficients.gegenbauer"
+    },
+    {
+      "array_adapter": "scifort_coefficients_genlaguerre_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_genlaguerre",
+      "python": "polynomial_coefficients.genlaguerre"
+    },
+    {
+      "array_adapter": "scifort_coefficients_hermite_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_hermite",
+      "python": "polynomial_coefficients.hermite"
+    },
+    {
+      "array_adapter": "scifort_coefficients_hermitenorm_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_hermitenorm",
+      "python": "polynomial_coefficients.hermitenorm"
+    },
+    {
+      "array_adapter": "scifort_coefficients_jacobi_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_jacobi",
+      "python": "polynomial_coefficients.jacobi"
+    },
+    {
+      "array_adapter": "scifort_coefficients_laguerre_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_laguerre",
+      "python": "polynomial_coefficients.laguerre"
+    },
+    {
+      "array_adapter": "scifort_coefficients_legendre_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_legendre",
+      "python": "polynomial_coefficients.legendre"
+    },
+    {
+      "array_adapter": "scifort_coefficients_sh_chebyt_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_sh_chebyt",
+      "python": "polynomial_coefficients.sh_chebyt"
+    },
+    {
+      "array_adapter": "scifort_coefficients_sh_chebyu_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_sh_chebyu",
+      "python": "polynomial_coefficients.sh_chebyu"
+    },
+    {
+      "array_adapter": "scifort_coefficients_sh_jacobi_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_sh_jacobi",
+      "python": "polynomial_coefficients.sh_jacobi"
+    },
+    {
+      "array_adapter": "scifort_coefficients_sh_legendre_f64",
+      "module": "scifort_polynomial_coefficients_bridge",
+      "procedure": "values_sh_legendre",
+      "python": "polynomial_coefficients.sh_legendre"
+    },
+    {
+      "array_adapter": "scifort_roots_chebyc_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_chebyc",
+      "python": "polynomial_quadrature.roots_chebyc"
+    },
+    {
+      "array_adapter": "scifort_roots_chebys_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_chebys",
+      "python": "polynomial_quadrature.roots_chebys"
+    },
+    {
+      "array_adapter": "scifort_roots_chebyt_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_chebyt",
+      "python": "polynomial_quadrature.roots_chebyt"
+    },
+    {
+      "array_adapter": "scifort_roots_chebyu_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_chebyu",
+      "python": "polynomial_quadrature.roots_chebyu"
+    },
+    {
+      "array_adapter": "scifort_roots_gegenbauer_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_gegenbauer",
+      "python": "polynomial_quadrature.roots_gegenbauer"
+    },
+    {
+      "array_adapter": "scifort_roots_genlaguerre_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_genlaguerre",
+      "python": "polynomial_quadrature.roots_genlaguerre"
+    },
+    {
+      "array_adapter": "scifort_roots_hermite_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_hermite",
+      "python": "polynomial_quadrature.roots_hermite"
+    },
+    {
+      "array_adapter": "scifort_roots_hermitenorm_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_hermitenorm",
+      "python": "polynomial_quadrature.roots_hermitenorm"
+    },
+    {
+      "array_adapter": "scifort_roots_jacobi_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_jacobi",
+      "python": "polynomial_quadrature.roots_jacobi"
+    },
+    {
+      "array_adapter": "scifort_roots_laguerre_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_laguerre",
+      "python": "polynomial_quadrature.roots_laguerre"
+    },
+    {
+      "array_adapter": "scifort_roots_legendre_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_legendre",
+      "python": "polynomial_quadrature.roots_legendre"
+    },
+    {
+      "array_adapter": "scifort_roots_sh_chebyt_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_sh_chebyt",
+      "python": "polynomial_quadrature.roots_sh_chebyt"
+    },
+    {
+      "array_adapter": "scifort_roots_sh_chebyu_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_sh_chebyu",
+      "python": "polynomial_quadrature.roots_sh_chebyu"
+    },
+    {
+      "array_adapter": "scifort_roots_sh_jacobi_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_sh_jacobi",
+      "python": "polynomial_quadrature.roots_sh_jacobi"
+    },
+    {
+      "array_adapter": "scifort_roots_sh_legendre_f64",
+      "module": "scifort_polynomial_quadrature_bridge",
+      "procedure": "values_roots_sh_legendre",
+      "python": "polynomial_quadrature.roots_sh_legendre"
     },
     {
       "array_adapter": "scifort_assoc_laguerre_f64",

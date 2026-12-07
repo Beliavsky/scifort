@@ -148,7 +148,8 @@ Never trade away correctness or provenance merely to add more functions.
   reviewed Legendre/Carlson/Jacobi elliptic bridges, orthogonal-polynomial evaluator
   bridges, associated-Legendre/spherical-harmonic bridges, and parabolic-cylinder/complex
   hypergeometric bridges, Kelvin/Mathieu value, zero and coefficient bridges,
-  and spheroidal/ellipsoidal value and characteristic-sequence bridges.
+  spheroidal/ellipsoidal value and characteristic-sequence bridges, and reviewed
+  orthogonal-polynomial coefficient and quadrature bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

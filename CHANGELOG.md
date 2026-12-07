@@ -1,3 +1,15 @@
+## 2026-12-07 - Polynomial coefficient and quadrature interfaces
+
+- Add C and Python interfaces for all 15 native classical polynomial coefficient
+  constructors and the corresponding 15 Gaussian-quadrature node/weight families.
+- Derive output lengths from degree/order, retain monic and family normalization,
+  and validate every native allocation before publishing caller-owned arrays.
+- Document native result lengths and private array constraints, parameter domains,
+  integer guards, total-weight behavior, and high-order numerical limitations.
+- Preserve numerical bodies and the reusable generator. Check all 30 native/C
+  paths, C/C++ clients, SciPy references, quadrature exactness and three native
+  regression programs in debug and optimized builds.
+
 ## 2026-12-07 - Spheroidal and ellipsoidal C and Python interfaces
 
 - Add 36 scalar, paired-array and characteristic-sequence interfaces for

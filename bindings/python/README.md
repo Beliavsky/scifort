@@ -5480,3 +5480,14 @@ and `ellip_normal`; first-kind sign controls are uniform across a batch and
 default to one in Python.
 See [spheroidal and ellipsoidal contracts](../../docs/spheroidal_ellipsoidal_c_api.md)
 for domains, argument order, buffer sizes, integer guards and numerical limits.
+
+## Polynomial coefficients and Gaussian quadrature
+
+`api.polynomial_coefficients` exposes all 15 native classical coefficient
+constructors, returning descending-power arrays with length `n+1`.
+The integer `monic` option defaults to zero; set it to one for leading
+coefficient one. `api.polynomial_quadrature` exposes the corresponding 15
+`roots_...` families, returning ascending `nodes`, matching `weights` and
+scalar total weight `mu`. Python derives the output lengths from `n`.
+See [coefficient and quadrature contracts](../../docs/orthogonal_construction_c_api.md)
+for family domains, normalizations, caller-owned buffers and numerical limits.

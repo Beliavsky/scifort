@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3605 |
+| exports | 3635 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2334 |
+| array_adapters | 2364 |
 | elementwise | 1172 |
-| python | 3512 |
+| python | 3542 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2901,6 +2901,36 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_poisson_probability_bridge | poisson_pmf | scifort_poisson_pmf_f64 | scifort_poisson_pmf_vec_f64 |  | scifort_poisson_pmf_elementwise_f64 | poisson.pmf |
 | scifort_poisson_probability_bridge | poisson_ppf | scifort_poisson_ppf_f64 | scifort_poisson_ppf_vec_f64 |  | scifort_poisson_ppf_elementwise_f64 | poisson.ppf |
 | scifort_poisson_probability_bridge | poisson_sf | scifort_poisson_sf_f64 | scifort_poisson_sf_vec_f64 |  | scifort_poisson_sf_elementwise_f64 | poisson.sf |
+| scifort_polynomial_coefficients_bridge | values_chebyc |  |  | scifort_coefficients_chebyc_f64 |  | polynomial_coefficients.chebyc |
+| scifort_polynomial_coefficients_bridge | values_chebys |  |  | scifort_coefficients_chebys_f64 |  | polynomial_coefficients.chebys |
+| scifort_polynomial_coefficients_bridge | values_chebyt |  |  | scifort_coefficients_chebyt_f64 |  | polynomial_coefficients.chebyt |
+| scifort_polynomial_coefficients_bridge | values_chebyu |  |  | scifort_coefficients_chebyu_f64 |  | polynomial_coefficients.chebyu |
+| scifort_polynomial_coefficients_bridge | values_gegenbauer |  |  | scifort_coefficients_gegenbauer_f64 |  | polynomial_coefficients.gegenbauer |
+| scifort_polynomial_coefficients_bridge | values_genlaguerre |  |  | scifort_coefficients_genlaguerre_f64 |  | polynomial_coefficients.genlaguerre |
+| scifort_polynomial_coefficients_bridge | values_hermite |  |  | scifort_coefficients_hermite_f64 |  | polynomial_coefficients.hermite |
+| scifort_polynomial_coefficients_bridge | values_hermitenorm |  |  | scifort_coefficients_hermitenorm_f64 |  | polynomial_coefficients.hermitenorm |
+| scifort_polynomial_coefficients_bridge | values_jacobi |  |  | scifort_coefficients_jacobi_f64 |  | polynomial_coefficients.jacobi |
+| scifort_polynomial_coefficients_bridge | values_laguerre |  |  | scifort_coefficients_laguerre_f64 |  | polynomial_coefficients.laguerre |
+| scifort_polynomial_coefficients_bridge | values_legendre |  |  | scifort_coefficients_legendre_f64 |  | polynomial_coefficients.legendre |
+| scifort_polynomial_coefficients_bridge | values_sh_chebyt |  |  | scifort_coefficients_sh_chebyt_f64 |  | polynomial_coefficients.sh_chebyt |
+| scifort_polynomial_coefficients_bridge | values_sh_chebyu |  |  | scifort_coefficients_sh_chebyu_f64 |  | polynomial_coefficients.sh_chebyu |
+| scifort_polynomial_coefficients_bridge | values_sh_jacobi |  |  | scifort_coefficients_sh_jacobi_f64 |  | polynomial_coefficients.sh_jacobi |
+| scifort_polynomial_coefficients_bridge | values_sh_legendre |  |  | scifort_coefficients_sh_legendre_f64 |  | polynomial_coefficients.sh_legendre |
+| scifort_polynomial_quadrature_bridge | values_roots_chebyc |  |  | scifort_roots_chebyc_f64 |  | polynomial_quadrature.roots_chebyc |
+| scifort_polynomial_quadrature_bridge | values_roots_chebys |  |  | scifort_roots_chebys_f64 |  | polynomial_quadrature.roots_chebys |
+| scifort_polynomial_quadrature_bridge | values_roots_chebyt |  |  | scifort_roots_chebyt_f64 |  | polynomial_quadrature.roots_chebyt |
+| scifort_polynomial_quadrature_bridge | values_roots_chebyu |  |  | scifort_roots_chebyu_f64 |  | polynomial_quadrature.roots_chebyu |
+| scifort_polynomial_quadrature_bridge | values_roots_gegenbauer |  |  | scifort_roots_gegenbauer_f64 |  | polynomial_quadrature.roots_gegenbauer |
+| scifort_polynomial_quadrature_bridge | values_roots_genlaguerre |  |  | scifort_roots_genlaguerre_f64 |  | polynomial_quadrature.roots_genlaguerre |
+| scifort_polynomial_quadrature_bridge | values_roots_hermite |  |  | scifort_roots_hermite_f64 |  | polynomial_quadrature.roots_hermite |
+| scifort_polynomial_quadrature_bridge | values_roots_hermitenorm |  |  | scifort_roots_hermitenorm_f64 |  | polynomial_quadrature.roots_hermitenorm |
+| scifort_polynomial_quadrature_bridge | values_roots_jacobi |  |  | scifort_roots_jacobi_f64 |  | polynomial_quadrature.roots_jacobi |
+| scifort_polynomial_quadrature_bridge | values_roots_laguerre |  |  | scifort_roots_laguerre_f64 |  | polynomial_quadrature.roots_laguerre |
+| scifort_polynomial_quadrature_bridge | values_roots_legendre |  |  | scifort_roots_legendre_f64 |  | polynomial_quadrature.roots_legendre |
+| scifort_polynomial_quadrature_bridge | values_roots_sh_chebyt |  |  | scifort_roots_sh_chebyt_f64 |  | polynomial_quadrature.roots_sh_chebyt |
+| scifort_polynomial_quadrature_bridge | values_roots_sh_chebyu |  |  | scifort_roots_sh_chebyu_f64 |  | polynomial_quadrature.roots_sh_chebyu |
+| scifort_polynomial_quadrature_bridge | values_roots_sh_jacobi |  |  | scifort_roots_sh_jacobi_f64 |  | polynomial_quadrature.roots_sh_jacobi |
+| scifort_polynomial_quadrature_bridge | values_roots_sh_legendre |  |  | scifort_roots_sh_legendre_f64 |  | polynomial_quadrature.roots_sh_legendre |
 | scifort_polynomial_values_bridge | values_assoc_laguerre |  |  | scifort_assoc_laguerre_f64 |  | polynomial_values.assoc_laguerre |
 | scifort_polynomial_values_bridge | values_assoc_laguerre_array |  |  | scifort_assoc_laguerre_array_f64 |  | polynomial_values.assoc_laguerre_array |
 | scifort_polynomial_values_bridge | values_eval_chebyc |  |  | scifort_eval_chebyc_f64 |  | polynomial_values.eval_chebyc |

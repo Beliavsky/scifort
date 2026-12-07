@@ -121202,6 +121202,688 @@ class Poisson_binom(ArrayGroup):
         """Return the native scalar value."""
         return self._invoke('sf', {'k': k, 'p': p, 'loc': loc}, None)
 
+class Polynomial_coefficients(ArrayGroup):
+    _specs = {'chebyc': {'allocatable_outputs': ['coefficients'],
+                'arguments': ['n', 'monic', 'coefficients', 'status'],
+                'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                'dimensions': ['count'],
+                'inputs': ['n', 'monic'],
+                'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                   'n': {'maximum': 32766, 'minimum': 0}},
+                'logical_inputs': {},
+                'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                             'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                'minimums': {'count': 1},
+                'output_error_status': 3,
+                'outputs': ['coefficients'],
+                'shapes': {'coefficients': ['count']},
+                'status': 'status',
+                'symbol': 'scifort_coefficients_chebyc_f64'},
+     'chebys': {'allocatable_outputs': ['coefficients'],
+                'arguments': ['n', 'monic', 'coefficients', 'status'],
+                'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                'dimensions': ['count'],
+                'inputs': ['n', 'monic'],
+                'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                   'n': {'maximum': 32766, 'minimum': 0}},
+                'logical_inputs': {},
+                'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                             'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                'minimums': {'count': 1},
+                'output_error_status': 3,
+                'outputs': ['coefficients'],
+                'shapes': {'coefficients': ['count']},
+                'status': 'status',
+                'symbol': 'scifort_coefficients_chebys_f64'},
+     'chebyt': {'allocatable_outputs': ['coefficients'],
+                'arguments': ['n', 'monic', 'coefficients', 'status'],
+                'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                'dimensions': ['count'],
+                'inputs': ['n', 'monic'],
+                'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                   'n': {'maximum': 32766, 'minimum': 0}},
+                'logical_inputs': {},
+                'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                             'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                'minimums': {'count': 1},
+                'output_error_status': 3,
+                'outputs': ['coefficients'],
+                'shapes': {'coefficients': ['count']},
+                'status': 'status',
+                'symbol': 'scifort_coefficients_chebyt_f64'},
+     'chebyu': {'allocatable_outputs': ['coefficients'],
+                'arguments': ['n', 'monic', 'coefficients', 'status'],
+                'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                'dimensions': ['count'],
+                'inputs': ['n', 'monic'],
+                'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                   'n': {'maximum': 32766, 'minimum': 0}},
+                'logical_inputs': {},
+                'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                             'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                'minimums': {'count': 1},
+                'output_error_status': 3,
+                'outputs': ['coefficients'],
+                'shapes': {'coefficients': ['count']},
+                'status': 'status',
+                'symbol': 'scifort_coefficients_chebyu_f64'},
+     'gegenbauer': {'allocatable_outputs': ['coefficients'],
+                    'arguments': ['n', 'alpha', 'monic', 'coefficients', 'status'],
+                    'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                    'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                    'dimensions': ['count'],
+                    'inputs': ['n', 'alpha', 'monic'],
+                    'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                       'n': {'maximum': 32766, 'minimum': 0}},
+                    'logical_inputs': {},
+                    'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                    'minimums': {'count': 1},
+                    'output_error_status': 3,
+                    'outputs': ['coefficients'],
+                    'shapes': {'coefficients': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_coefficients_gegenbauer_f64'},
+     'genlaguerre': {'allocatable_outputs': ['coefficients'],
+                     'arguments': ['n', 'alpha', 'monic', 'coefficients', 'status'],
+                     'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                     'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                     'dimensions': ['count'],
+                     'inputs': ['n', 'alpha', 'monic'],
+                     'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                        'n': {'maximum': 32766, 'minimum': 0}},
+                     'logical_inputs': {},
+                     'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                  'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                     'minimums': {'count': 1},
+                     'output_error_status': 3,
+                     'outputs': ['coefficients'],
+                     'shapes': {'coefficients': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_coefficients_genlaguerre_f64'},
+     'hermite': {'allocatable_outputs': ['coefficients'],
+                 'arguments': ['n', 'monic', 'coefficients', 'status'],
+                 'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                 'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                 'dimensions': ['count'],
+                 'inputs': ['n', 'monic'],
+                 'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                    'n': {'maximum': 32766, 'minimum': 0}},
+                 'logical_inputs': {},
+                 'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                              'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                 'minimums': {'count': 1},
+                 'output_error_status': 3,
+                 'outputs': ['coefficients'],
+                 'shapes': {'coefficients': ['count']},
+                 'status': 'status',
+                 'symbol': 'scifort_coefficients_hermite_f64'},
+     'hermitenorm': {'allocatable_outputs': ['coefficients'],
+                     'arguments': ['n', 'monic', 'coefficients', 'status'],
+                     'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                     'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                     'dimensions': ['count'],
+                     'inputs': ['n', 'monic'],
+                     'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                        'n': {'maximum': 32766, 'minimum': 0}},
+                     'logical_inputs': {},
+                     'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                     'minimums': {'count': 1},
+                     'output_error_status': 3,
+                     'outputs': ['coefficients'],
+                     'shapes': {'coefficients': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_coefficients_hermitenorm_f64'},
+     'jacobi': {'allocatable_outputs': ['coefficients'],
+                'arguments': ['n', 'alpha', 'beta', 'monic', 'coefficients', 'status'],
+                'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                'dimensions': ['count'],
+                'inputs': ['n', 'alpha', 'beta', 'monic'],
+                'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                   'n': {'maximum': 32766, 'minimum': 0}},
+                'logical_inputs': {},
+                'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'beta': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                             'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                'minimums': {'count': 1},
+                'output_error_status': 3,
+                'outputs': ['coefficients'],
+                'shapes': {'coefficients': ['count']},
+                'status': 'status',
+                'symbol': 'scifort_coefficients_jacobi_f64'},
+     'laguerre': {'allocatable_outputs': ['coefficients'],
+                  'arguments': ['n', 'monic', 'coefficients', 'status'],
+                  'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                  'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                  'dimensions': ['count'],
+                  'inputs': ['n', 'monic'],
+                  'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                     'n': {'maximum': 32766, 'minimum': 0}},
+                  'logical_inputs': {},
+                  'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'count': 1},
+                  'output_error_status': 3,
+                  'outputs': ['coefficients'],
+                  'shapes': {'coefficients': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_coefficients_laguerre_f64'},
+     'legendre': {'allocatable_outputs': ['coefficients'],
+                  'arguments': ['n', 'monic', 'coefficients', 'status'],
+                  'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                  'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                  'dimensions': ['count'],
+                  'inputs': ['n', 'monic'],
+                  'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                     'n': {'maximum': 32766, 'minimum': 0}},
+                  'logical_inputs': {},
+                  'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                  'minimums': {'count': 1},
+                  'output_error_status': 3,
+                  'outputs': ['coefficients'],
+                  'shapes': {'coefficients': ['count']},
+                  'status': 'status',
+                  'symbol': 'scifort_coefficients_legendre_f64'},
+     'sh_chebyt': {'allocatable_outputs': ['coefficients'],
+                   'arguments': ['n', 'monic', 'coefficients', 'status'],
+                   'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                   'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                   'dimensions': ['count'],
+                   'inputs': ['n', 'monic'],
+                   'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                      'n': {'maximum': 32766, 'minimum': 0}},
+                   'logical_inputs': {},
+                   'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['coefficients'],
+                   'shapes': {'coefficients': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_coefficients_sh_chebyt_f64'},
+     'sh_chebyu': {'allocatable_outputs': ['coefficients'],
+                   'arguments': ['n', 'monic', 'coefficients', 'status'],
+                   'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                   'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                   'dimensions': ['count'],
+                   'inputs': ['n', 'monic'],
+                   'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                      'n': {'maximum': 32766, 'minimum': 0}},
+                   'logical_inputs': {},
+                   'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['coefficients'],
+                   'shapes': {'coefficients': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_coefficients_sh_chebyu_f64'},
+     'sh_jacobi': {'allocatable_outputs': ['coefficients'],
+                   'arguments': ['n', 'p', 'q', 'monic', 'coefficients', 'status'],
+                   'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                   'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                   'dimensions': ['count'],
+                   'inputs': ['n', 'p', 'q', 'monic'],
+                   'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                      'n': {'maximum': 32766, 'minimum': 0}},
+                   'logical_inputs': {},
+                   'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'p': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'q': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['coefficients'],
+                   'shapes': {'coefficients': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_coefficients_sh_jacobi_f64'},
+     'sh_legendre': {'allocatable_outputs': ['coefficients'],
+                     'arguments': ['n', 'monic', 'coefficients', 'status'],
+                     'definitions': {'count': {'argument': 'coefficients', 'axis': None}},
+                     'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                     'dimensions': ['count'],
+                     'inputs': ['n', 'monic'],
+                     'integer_limits': {'monic': {'maximum': 1, 'minimum': 0},
+                                        'n': {'maximum': 32766, 'minimum': 0}},
+                     'logical_inputs': {},
+                     'metadata': {'coefficients': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                  'monic': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                  'n': {'category': 'integer', 'intent': 'in', 'rank': 0}},
+                     'minimums': {'count': 1},
+                     'output_error_status': 3,
+                     'outputs': ['coefficients'],
+                     'shapes': {'coefficients': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_coefficients_sh_legendre_f64'}}
+
+    def chebyc(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('chebyc', {'n': n, 'monic': monic}, out)
+
+    def chebys(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('chebys', {'n': n, 'monic': monic}, out)
+
+    def chebyt(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('chebyt', {'n': n, 'monic': monic}, out)
+
+    def chebyu(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('chebyu', {'n': n, 'monic': monic}, out)
+
+    def gegenbauer(self, n, alpha, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('gegenbauer', {'n': n, 'alpha': alpha, 'monic': monic}, out)
+
+    def genlaguerre(self, n, alpha, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('genlaguerre', {'n': n, 'alpha': alpha, 'monic': monic}, out)
+
+    def hermite(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('hermite', {'n': n, 'monic': monic}, out)
+
+    def hermitenorm(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('hermitenorm', {'n': n, 'monic': monic}, out)
+
+    def jacobi(self, n, alpha, beta, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('jacobi', {'n': n, 'alpha': alpha, 'beta': beta, 'monic': monic}, out)
+
+    def laguerre(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('laguerre', {'n': n, 'monic': monic}, out)
+
+    def legendre(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('legendre', {'n': n, 'monic': monic}, out)
+
+    def sh_chebyt(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('sh_chebyt', {'n': n, 'monic': monic}, out)
+
+    def sh_chebyu(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('sh_chebyu', {'n': n, 'monic': monic}, out)
+
+    def sh_jacobi(self, n, p, q, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('sh_jacobi', {'n': n, 'p': p, 'q': q, 'monic': monic}, out)
+
+    def sh_legendre(self, n, monic=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('sh_legendre', {'n': n, 'monic': monic}, out)
+
+class Polynomial_quadrature(ArrayGroup):
+    _specs = {'roots_chebyc': {'allocatable_outputs': ['nodes', 'weights'],
+                      'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                      'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                      'dimension_inputs': {'count': 'n'},
+                      'dimensions': ['count'],
+                      'inputs': ['n'],
+                      'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                      'logical_inputs': {},
+                      'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'count': 1},
+                      'output_error_status': 3,
+                      'outputs': ['nodes', 'weights', 'mu'],
+                      'shapes': {'nodes': ['count'], 'weights': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_roots_chebyc_f64'},
+     'roots_chebys': {'allocatable_outputs': ['nodes', 'weights'],
+                      'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                      'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                      'dimension_inputs': {'count': 'n'},
+                      'dimensions': ['count'],
+                      'inputs': ['n'],
+                      'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                      'logical_inputs': {},
+                      'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'count': 1},
+                      'output_error_status': 3,
+                      'outputs': ['nodes', 'weights', 'mu'],
+                      'shapes': {'nodes': ['count'], 'weights': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_roots_chebys_f64'},
+     'roots_chebyt': {'allocatable_outputs': ['nodes', 'weights'],
+                      'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                      'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                      'dimension_inputs': {'count': 'n'},
+                      'dimensions': ['count'],
+                      'inputs': ['n'],
+                      'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                      'logical_inputs': {},
+                      'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'count': 1},
+                      'output_error_status': 3,
+                      'outputs': ['nodes', 'weights', 'mu'],
+                      'shapes': {'nodes': ['count'], 'weights': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_roots_chebyt_f64'},
+     'roots_chebyu': {'allocatable_outputs': ['nodes', 'weights'],
+                      'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                      'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                      'dimension_inputs': {'count': 'n'},
+                      'dimensions': ['count'],
+                      'inputs': ['n'],
+                      'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                      'logical_inputs': {},
+                      'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'count': 1},
+                      'output_error_status': 3,
+                      'outputs': ['nodes', 'weights', 'mu'],
+                      'shapes': {'nodes': ['count'], 'weights': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_roots_chebyu_f64'},
+     'roots_gegenbauer': {'allocatable_outputs': ['nodes', 'weights'],
+                          'arguments': ['n', 'alpha', 'nodes', 'weights', 'mu', 'status'],
+                          'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                          'dimension_inputs': {'count': 'n'},
+                          'dimensions': ['count'],
+                          'inputs': ['n', 'alpha'],
+                          'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                          'logical_inputs': {},
+                          'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                       'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                       'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                       'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                          'minimums': {'count': 1},
+                          'output_error_status': 3,
+                          'outputs': ['nodes', 'weights', 'mu'],
+                          'shapes': {'nodes': ['count'], 'weights': ['count']},
+                          'status': 'status',
+                          'symbol': 'scifort_roots_gegenbauer_f64'},
+     'roots_genlaguerre': {'allocatable_outputs': ['nodes', 'weights'],
+                           'arguments': ['n', 'alpha', 'nodes', 'weights', 'mu', 'status'],
+                           'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                           'dimension_inputs': {'count': 'n'},
+                           'dimensions': ['count'],
+                           'inputs': ['n', 'alpha'],
+                           'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                           'logical_inputs': {},
+                           'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                        'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                        'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                        'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'weights': {'category': 'real',
+                                                    'intent': 'out',
+                                                    'rank': 1}},
+                           'minimums': {'count': 1},
+                           'output_error_status': 3,
+                           'outputs': ['nodes', 'weights', 'mu'],
+                           'shapes': {'nodes': ['count'], 'weights': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_roots_genlaguerre_f64'},
+     'roots_hermite': {'allocatable_outputs': ['nodes', 'weights'],
+                       'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                       'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                       'dimension_inputs': {'count': 'n'},
+                       'dimensions': ['count'],
+                       'inputs': ['n'],
+                       'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                       'logical_inputs': {},
+                       'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                    'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                       'minimums': {'count': 1},
+                       'output_error_status': 3,
+                       'outputs': ['nodes', 'weights', 'mu'],
+                       'shapes': {'nodes': ['count'], 'weights': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_roots_hermite_f64'},
+     'roots_hermitenorm': {'allocatable_outputs': ['nodes', 'weights'],
+                           'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                           'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                           'dimension_inputs': {'count': 'n'},
+                           'dimensions': ['count'],
+                           'inputs': ['n'],
+                           'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                           'logical_inputs': {},
+                           'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                        'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                        'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'weights': {'category': 'real',
+                                                    'intent': 'out',
+                                                    'rank': 1}},
+                           'minimums': {'count': 1},
+                           'output_error_status': 3,
+                           'outputs': ['nodes', 'weights', 'mu'],
+                           'shapes': {'nodes': ['count'], 'weights': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_roots_hermitenorm_f64'},
+     'roots_jacobi': {'allocatable_outputs': ['nodes', 'weights'],
+                      'arguments': ['n', 'alpha', 'beta', 'nodes', 'weights', 'mu', 'status'],
+                      'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                      'dimension_inputs': {'count': 'n'},
+                      'dimensions': ['count'],
+                      'inputs': ['n', 'alpha', 'beta'],
+                      'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                      'logical_inputs': {},
+                      'metadata': {'alpha': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                   'beta': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                   'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                   'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                      'minimums': {'count': 1},
+                      'output_error_status': 3,
+                      'outputs': ['nodes', 'weights', 'mu'],
+                      'shapes': {'nodes': ['count'], 'weights': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_roots_jacobi_f64'},
+     'roots_laguerre': {'allocatable_outputs': ['nodes', 'weights'],
+                        'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                        'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                        'dimension_inputs': {'count': 'n'},
+                        'dimensions': ['count'],
+                        'inputs': ['n'],
+                        'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                        'logical_inputs': {},
+                        'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                     'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                        'minimums': {'count': 1},
+                        'output_error_status': 3,
+                        'outputs': ['nodes', 'weights', 'mu'],
+                        'shapes': {'nodes': ['count'], 'weights': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_roots_laguerre_f64'},
+     'roots_legendre': {'allocatable_outputs': ['nodes', 'weights'],
+                        'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                        'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                        'dimension_inputs': {'count': 'n'},
+                        'dimensions': ['count'],
+                        'inputs': ['n'],
+                        'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                        'logical_inputs': {},
+                        'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                     'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                     'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                        'minimums': {'count': 1},
+                        'output_error_status': 3,
+                        'outputs': ['nodes', 'weights', 'mu'],
+                        'shapes': {'nodes': ['count'], 'weights': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_roots_legendre_f64'},
+     'roots_sh_chebyt': {'allocatable_outputs': ['nodes', 'weights'],
+                         'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                         'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                         'dimension_inputs': {'count': 'n'},
+                         'dimensions': ['count'],
+                         'inputs': ['n'],
+                         'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                         'logical_inputs': {},
+                         'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 1},
+                         'output_error_status': 3,
+                         'outputs': ['nodes', 'weights', 'mu'],
+                         'shapes': {'nodes': ['count'], 'weights': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_roots_sh_chebyt_f64'},
+     'roots_sh_chebyu': {'allocatable_outputs': ['nodes', 'weights'],
+                         'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                         'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                         'dimension_inputs': {'count': 'n'},
+                         'dimensions': ['count'],
+                         'inputs': ['n'],
+                         'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                         'logical_inputs': {},
+                         'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 1},
+                         'output_error_status': 3,
+                         'outputs': ['nodes', 'weights', 'mu'],
+                         'shapes': {'nodes': ['count'], 'weights': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_roots_sh_chebyu_f64'},
+     'roots_sh_jacobi': {'allocatable_outputs': ['nodes', 'weights'],
+                         'arguments': ['n', 'p', 'q', 'nodes', 'weights', 'mu', 'status'],
+                         'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                         'dimension_inputs': {'count': 'n'},
+                         'dimensions': ['count'],
+                         'inputs': ['n', 'p', 'q'],
+                         'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                         'logical_inputs': {},
+                         'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                      'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                      'p': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'weights': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 1},
+                         'output_error_status': 3,
+                         'outputs': ['nodes', 'weights', 'mu'],
+                         'shapes': {'nodes': ['count'], 'weights': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_roots_sh_jacobi_f64'},
+     'roots_sh_legendre': {'allocatable_outputs': ['nodes', 'weights'],
+                           'arguments': ['n', 'nodes', 'weights', 'mu', 'status'],
+                           'definitions': {'count': {'argument': 'nodes', 'axis': None}},
+                           'dimension_inputs': {'count': 'n'},
+                           'dimensions': ['count'],
+                           'inputs': ['n'],
+                           'integer_limits': {'n': {'maximum': 32766, 'minimum': 1}},
+                           'logical_inputs': {},
+                           'metadata': {'mu': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                        'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                        'nodes': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'weights': {'category': 'real',
+                                                    'intent': 'out',
+                                                    'rank': 1}},
+                           'minimums': {'count': 1},
+                           'output_error_status': 3,
+                           'outputs': ['nodes', 'weights', 'mu'],
+                           'shapes': {'nodes': ['count'], 'weights': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_roots_sh_legendre_f64'}}
+
+    def roots_chebyc(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_chebyc', {'n': n}, out)
+
+    def roots_chebys(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_chebys', {'n': n}, out)
+
+    def roots_chebyt(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_chebyt', {'n': n}, out)
+
+    def roots_chebyu(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_chebyu', {'n': n}, out)
+
+    def roots_gegenbauer(self, n, alpha, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_gegenbauer', {'n': n, 'alpha': alpha}, out)
+
+    def roots_genlaguerre(self, n, alpha, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_genlaguerre', {'n': n, 'alpha': alpha}, out)
+
+    def roots_hermite(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_hermite', {'n': n}, out)
+
+    def roots_hermitenorm(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_hermitenorm', {'n': n}, out)
+
+    def roots_jacobi(self, n, alpha, beta, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_jacobi', {'n': n, 'alpha': alpha, 'beta': beta}, out)
+
+    def roots_laguerre(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_laguerre', {'n': n}, out)
+
+    def roots_legendre(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_legendre', {'n': n}, out)
+
+    def roots_sh_chebyt(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_sh_chebyt', {'n': n}, out)
+
+    def roots_sh_chebyu(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_sh_chebyu', {'n': n}, out)
+
+    def roots_sh_jacobi(self, n, p, q, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_sh_jacobi', {'n': n, 'p': p, 'q': q}, out)
+
+    def roots_sh_legendre(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('roots_sh_legendre', {'n': n}, out)
+
 class Polynomial_values(ArrayGroup):
     _specs = {'assoc_laguerre': {'arguments': ['x', 'n', 'k', 'value', 'status'],
                         'definitions': {},
@@ -133552,6 +134234,8 @@ class API(Library):
         self.parabolic_cylinder_values = Parabolic_cylinder_values(self._library)
         self.plots = Plots(self._library)
         self.poisson_binom = Poisson_binom(self._library)
+        self.polynomial_coefficients = Polynomial_coefficients(self._library)
+        self.polynomial_quadrature = Polynomial_quadrature(self._library)
         self.polynomial_values = Polynomial_values(self._library)
         self.power_transform = Power_transform(self._library)
         self.qmc = Qmc(self._library)

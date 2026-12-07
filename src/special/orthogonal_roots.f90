@@ -115,9 +115,10 @@ module scifort_orthogonal_roots
 contains
 
     pure subroutine roots_legendre(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending Gauss-Legendre nodes on [-1,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! positive quadrature weights
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending Gauss-Legendre nodes on [-1,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; positive quadrature weights
         real(dp), intent(out), optional :: mu !! exact total weight, 2
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -130,11 +131,12 @@ contains
     end subroutine roots_legendre
 
     pure subroutine roots_jacobi(n, alpha, beta, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
         real(dp), intent(in) :: alpha !! exponent of (1-x), > -1
         real(dp), intent(in) :: beta !! exponent of (1+x), > -1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending Gauss-Jacobi nodes on [-1,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! positive quadrature weights
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending Gauss-Jacobi nodes on [-1,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; positive quadrature weights
         real(dp), intent(out), optional :: mu !! integral of the Jacobi weight on [-1,1]
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -190,10 +192,11 @@ contains
     end subroutine roots_jacobi
 
     pure subroutine roots_gegenbauer(n, alpha, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
         real(dp), intent(in) :: alpha !! Gegenbauer parameter, > -1/2
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending nodes on [-1,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for (1-x^2)^(alpha-1/2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending nodes on [-1,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for (1-x^2)^(alpha-1/2)
         real(dp), intent(out), optional :: mu !! integral of the Gegenbauer weight
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -211,9 +214,10 @@ contains
     end subroutine roots_gegenbauer
 
     pure subroutine roots_laguerre(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending Gauss-Laguerre nodes on [0,infinity)
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for exp(-x)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending Gauss-Laguerre nodes on [0,infinity)
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for exp(-x)
         real(dp), intent(out), optional :: mu !! exact total weight, 1
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -226,10 +230,11 @@ contains
     end subroutine roots_laguerre
 
     pure subroutine roots_genlaguerre(n, alpha, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
         real(dp), intent(in) :: alpha !! generalized-Laguerre exponent, > -1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending nodes on [0,infinity)
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for x^alpha*exp(-x)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending nodes on [0,infinity)
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for x^alpha*exp(-x)
         real(dp), intent(out), optional :: mu !! integral Gamma(alpha+1) of the weight
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -258,9 +263,10 @@ contains
     end subroutine roots_genlaguerre
 
     pure subroutine roots_hermite(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending physicists' Hermite nodes
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for exp(-x^2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending physicists' Hermite nodes
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for exp(-x^2)
         real(dp), intent(out), optional :: mu !! exact total weight, sqrt(pi)
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -287,9 +293,10 @@ contains
     end subroutine roots_hermite
 
     pure subroutine roots_hermitenorm(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending probabilists' Hermite nodes
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for exp(-x^2/2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending probabilists' Hermite nodes
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for exp(-x^2/2)
         real(dp), intent(out), optional :: mu !! exact total weight, sqrt(2*pi)
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -316,9 +323,10 @@ contains
     end subroutine roots_hermitenorm
 
     pure subroutine roots_chebyt(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending first-kind Chebyshev nodes on [-1,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for 1/sqrt(1-x^2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending first-kind Chebyshev nodes on [-1,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for 1/sqrt(1-x^2)
         real(dp), intent(out), optional :: mu !! exact total weight, pi
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -341,9 +349,10 @@ contains
     end subroutine roots_chebyt
 
     pure subroutine roots_chebyu(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending second-kind Chebyshev nodes on [-1,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for sqrt(1-x^2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending second-kind Chebyshev nodes on [-1,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for sqrt(1-x^2)
         real(dp), intent(out), optional :: mu !! exact total weight, pi/2
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -366,9 +375,10 @@ contains
     end subroutine roots_chebyu
 
     pure subroutine roots_chebyc(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending C_n nodes on [-2,2]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for 1/sqrt(1-(x/2)^2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending C_n nodes on [-2,2]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for 1/sqrt(1-(x/2)^2)
         real(dp), intent(out), optional :: mu !! exact total weight, 2*pi
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -386,9 +396,10 @@ contains
     end subroutine roots_chebyc
 
     pure subroutine roots_chebys(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending S_n nodes on [-2,2]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for sqrt(1-(x/2)^2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending S_n nodes on [-2,2]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for sqrt(1-(x/2)^2)
         real(dp), intent(out), optional :: mu !! exact total weight, pi
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -406,9 +417,10 @@ contains
     end subroutine roots_chebys
 
     pure subroutine roots_sh_legendre(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending shifted-Legendre nodes on [0,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for unit weight on [0,1]
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending shifted-Legendre nodes on [0,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for unit weight on [0,1]
         real(dp), intent(out), optional :: mu !! exact total weight, 1
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -426,11 +438,12 @@ contains
     end subroutine roots_sh_legendre
 
     pure subroutine roots_sh_jacobi(n, p, q, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
         real(dp), intent(in) :: p !! shifted-Jacobi parameter, p-q > -1
         real(dp), intent(in) :: q !! shifted-Jacobi parameter, q > 0
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending shifted-Jacobi nodes on [0,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for (1-x)^(p-q)*x^(q-1)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending shifted-Jacobi nodes on [0,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for (1-x)^(p-q)*x^(q-1)
         real(dp), intent(out), optional :: mu !! integral of the shifted-Jacobi weight
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -455,9 +468,10 @@ contains
     end subroutine roots_sh_jacobi
 
     pure subroutine roots_sh_chebyt(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending shifted first-kind nodes on [0,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for 1/sqrt(x-x^2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending shifted first-kind nodes on [0,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for 1/sqrt(x-x^2)
         real(dp), intent(out), optional :: mu !! exact total weight, pi
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -471,9 +485,10 @@ contains
     end subroutine roots_sh_chebyt
 
     pure subroutine roots_sh_chebyu(n, nodes, weights, mu, status)
+        !! Successful outputs have shape (n); invalid requests return shape (0).
         integer, intent(in) :: n !! quadrature order, >= 1
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending shifted second-kind nodes on [0,1]
-        real(dp), allocatable, intent(out) :: weights(:) !! weights for sqrt(x-x^2)
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n) on success; ascending shifted second-kind nodes on [0,1]
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n) on success; weights for sqrt(x-x^2)
         real(dp), intent(out), optional :: mu !! exact total weight, pi/8
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -491,11 +506,13 @@ contains
     end subroutine roots_sh_chebyu
 
     pure subroutine golub_welsch(diagonal, offdiagonal, total, nodes, weights, status)
-        real(dp), intent(in) :: diagonal(:) !! Jacobi-matrix diagonal coefficients
-        real(dp), intent(in) :: offdiagonal(:) !! positive Jacobi-matrix subdiagonal coefficients
+        !! n=size(diagonal) >= 1; k=size(offdiagonal) >= n-1; unused entries are ignored.
+        !! Output shape (n) is retained on numerical failure.
+        real(dp), intent(in) :: diagonal(:) !! shape (n); Jacobi-matrix diagonal coefficients
+        real(dp), intent(in) :: offdiagonal(:) !! shape (k); positive Jacobi-matrix subdiagonal coefficients
         real(dp), intent(in) :: total !! zeroth moment of the quadrature weight
-        real(dp), allocatable, intent(out) :: nodes(:) !! ascending eigenvalues of the Jacobi matrix
-        real(dp), allocatable, intent(out) :: weights(:) !! Gaussian quadrature weights
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (n); ascending eigenvalues of the Jacobi matrix
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n); Gaussian quadrature weights
         integer, intent(out) :: status !! zero on success; nonzero on eigensolver failure
 
         real(dp), allocatable :: eigenvectors(:, :)
@@ -529,8 +546,9 @@ contains
     end subroutine golub_welsch
 
     pure subroutine symmetrize_rule(nodes, weights)
-        real(dp), intent(inout) :: nodes(:) !! ascending symmetric nodes to average in opposite pairs
-        real(dp), intent(inout) :: weights(:) !! corresponding symmetric weights to average in pairs
+        !! n=size(nodes) >= 0; k=size(weights) >= n; extra weights are unchanged.
+        real(dp), intent(inout) :: nodes(:) !! shape (n); ascending symmetric nodes to average in opposite pairs
+        real(dp), intent(inout) :: weights(:) !! shape (k); corresponding symmetric weights to average in pairs
 
         integer :: i
         integer :: j
@@ -550,8 +568,8 @@ contains
     end subroutine symmetrize_rule
 
     pure subroutine invalid_rule(nodes, weights, mu, status)
-        real(dp), allocatable, intent(out) :: nodes(:) !! empty node array on invalid input
-        real(dp), allocatable, intent(out) :: weights(:) !! empty weight array on invalid input
+        real(dp), allocatable, intent(out) :: nodes(:) !! shape (0); empty node array on invalid input
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (0); empty weight array on invalid input
         real(dp), intent(out), optional :: mu !! NaN on invalid input
         integer, intent(out), optional :: status !! invalid-argument status when present
 

@@ -13858,3 +13858,24 @@ transport does not relicense that implementation or its dependencies.
 Tests cross-check installed SciPy 1.15.3 public APIs, degree-zero identities,
 angular finite differences and radial Wronskians, without copying implementation
 source. No third-party source or dependency is imported in this batch.
+
+## Orthogonal-polynomial coefficient and quadrature ABI transport (2026-12-07)
+
+The original MIT bridges `src/c_api/polynomial_coefficients_bridge.f90` and
+`src/c_api/polynomial_quadrature_bridge.f90` call the existing native
+`scifort_orthogonal_constructors` and `scifort_orthogonal_roots` routines.
+They add interoperable transport, degree/flag guards, allocation shape checks
+and caller-owned C buffers. Integer monic flags are converted inside Fortran;
+native logical representation and allocation ownership do not cross the ABI.
+The native source edits only document result lengths and array contracts.
+
+Existing original SciFort DLMF chapter 18 coefficient-recurrence and DLMF
+3.5(vi) Golub-Welsch provenance remains applicable, as do the unchanged
+linalg and special-function dependency notices. No numerical implementation,
+recurrence, coefficient or stopping rule is added or changed. The reusable
+generator implementation remains unchanged and project-independent.
+
+Integration tests use installed SciPy 1.15.3 public coefficient and root APIs,
+polynomial residuals and exact quadrature moments as cross-checks. Native/C
+agreement also covers every family and both coefficient normalizations.
+No third-party implementation source or new dependency is imported.

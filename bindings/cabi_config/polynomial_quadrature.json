@@ -1,0 +1,558 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/polynomial_quadrature_bridge.f90",
+  "module": "scifort_polynomial_quadrature_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_polynomial_quadrature",
+  "header_guard": "SCIFORT_GENERATED_POLYNOMIAL_QUADRATURE_H",
+  "functions": {},
+  "subroutines": {
+    "values_roots_legendre": {
+      "symbol": "scifort_roots_legendre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_legendre nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_jacobi": {
+      "symbol": "scifort_roots_jacobi_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_jacobi nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_gegenbauer": {
+      "symbol": "scifort_roots_gegenbauer_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_gegenbauer nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_laguerre": {
+      "symbol": "scifort_roots_laguerre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_laguerre nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_genlaguerre": {
+      "symbol": "scifort_roots_genlaguerre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_genlaguerre nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_hermite": {
+      "symbol": "scifort_roots_hermite_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_hermite nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_hermitenorm": {
+      "symbol": "scifort_roots_hermitenorm_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_hermitenorm nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_chebyt": {
+      "symbol": "scifort_roots_chebyt_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_chebyt nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_chebyu": {
+      "symbol": "scifort_roots_chebyu_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_chebyu nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_chebyc": {
+      "symbol": "scifort_roots_chebyc_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_chebyc nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_chebys": {
+      "symbol": "scifort_roots_chebys_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_chebys nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_sh_legendre": {
+      "symbol": "scifort_roots_sh_legendre_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_sh_legendre nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_sh_jacobi": {
+      "symbol": "scifort_roots_sh_jacobi_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_sh_jacobi nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_sh_chebyt": {
+      "symbol": "scifort_roots_sh_chebyt_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_sh_chebyt nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    },
+    "values_roots_sh_chebyu": {
+      "symbol": "scifort_roots_sh_chebyu_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "count"
+        ],
+        "weights": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return roots_sh_chebyu nodes, weights and total weight.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "nodes",
+        "weights"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "n"
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "n": "degree/order; ABI maximum 32766",
+    "count": "exact output length",
+    "alpha": "finite parameter; Jacobi/Laguerre > -1; Gegenbauer > -1/2",
+    "beta": "finite Jacobi exponent, > -1",
+    "p": "finite shifted-Jacobi parameter, p-q > -1",
+    "q": "finite shifted-Jacobi parameter, > 0",
+    "monic": "0 for native normalization; 1 for leading coefficient one",
+    "coefficients": "coefficients in descending powers",
+    "nodes": "ascending quadrature nodes",
+    "weights": "corresponding quadrature weights",
+    "mu": "native total weight; may be nonfinite for extreme parameters",
+    "status": "0 success; 1 invalid request; 2 native numerical failure; 3 output shape error"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/polynomial_quadrature_generated.f90",
+    "header": "include/scifort_generated_polynomial_quadrature.h",
+    "coverage": "bindings/cabi_config/polynomial_quadrature_coverage.json",
+    "shape_documentation": "docs/polynomial_quadrature_shapes.md"
+  }
+}

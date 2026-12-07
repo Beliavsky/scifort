@@ -1,0 +1,930 @@
+{
+  "generated_symbol_count": 15,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_chebyc",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_chebyc_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_chebys",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_chebys_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_chebyt",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_chebyt_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_chebyu",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_chebyu_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "alpha",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_gegenbauer",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_gegenbauer_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "alpha",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_genlaguerre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_genlaguerre_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_hermite",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_hermite_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_hermitenorm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_hermitenorm_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "alpha",
+        "beta",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_jacobi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_jacobi_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_laguerre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_laguerre_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_legendre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_legendre_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sh_chebyt",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_sh_chebyt_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sh_chebyu",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_sh_chebyu_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "p",
+        "q",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sh_jacobi",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_sh_jacobi_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "coefficients"
+      ],
+      "arguments": [
+        "n",
+        "monic",
+        "coefficients",
+        "status"
+      ],
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      },
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 1
+      },
+      "integer_limits": {
+        "monic": {
+          "maximum": 1,
+          "minimum": 0
+        },
+        "n": {
+          "maximum": 32766,
+          "minimum": 0
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_sh_legendre",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "coefficients",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "coefficients": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_coefficients_sh_legendre_f64"
+      ]
+    }
+  ],
+  "public_api_count": 15,
+  "source": "src/c_api/polynomial_coefficients_bridge.f90",
+  "source_sha256": "33167a39c88dff483d8664164a8184f31ab195bfc06b78c8b0cf37ac4cca6755"
+}
