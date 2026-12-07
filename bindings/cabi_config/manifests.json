@@ -218,5 +218,8 @@
   "complex_sine_values.json",
   "complex_gamma_values.json",
   "complex_digamma_values.json",
-  "complex_zeta_values.json"
+  "complex_zeta_values.json",
+  "complex_elementary_values.json",
+  "complex_spence_values.json",
+  "spence_values.json"
 ]

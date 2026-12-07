@@ -5534,3 +5534,14 @@ single-point and `_array` methods, preserving native branches and signed zero.
 The existing real gamma/beta/polygamma and zeta methods remain in `api.special`.
 See [gamma and zeta contracts](../../docs/gamma_zeta_c_api.md) for gamma ABI
 bounds, native zeta limits, pole conventions, shapes, caller buffers and provenance.
+
+## Complex elementary and Spence functions
+
+`api.complex_elementary_values` provides complex `ndtr`, `log_ndtr`, `expm1`,
+`log1p`, `xlogy` and `xlog1py`, with length-one single-point and paired-array
+methods. `api.complex_spence_values` provides complex Spence values;
+`api.spence_values` provides scalar and array real Spence values.
+Spence uses the convention `Li_2(1-z)`. Native stable tails, logarithm cuts,
+signed zero and zero-multiplier rules are retained.
+See [elementary and Spence contracts](../../docs/elementary_spence_c_api.md)
+for shapes, output buffers, native limits and reference validation.

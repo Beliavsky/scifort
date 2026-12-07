@@ -1,0 +1,292 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_elementary_values_bridge.f90",
+  "module": "scifort_complex_elementary_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_elementary_values",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_ELEMENTARY_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_ndtr": {
+      "symbol": "scifort_complex_ndtr_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the analytic complex standard-normal CDF. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_ndtr_array": {
+      "symbol": "scifort_complex_ndtr_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the analytic complex standard-normal CDF. Empty arrays allowed.",
+      "shape_contract": true
+    },
+    "values_log_ndtr": {
+      "symbol": "scifort_complex_log_ndtr_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the native principal logarithm of the complex normal CDF. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_log_ndtr_array": {
+      "symbol": "scifort_complex_log_ndtr_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate the native principal logarithm of the complex normal CDF. Empty arrays allowed.",
+      "shape_contract": true
+    },
+    "values_expm1": {
+      "symbol": "scifort_complex_expm1_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex exp(z)-1 with native small-argument accuracy. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_expm1_array": {
+      "symbol": "scifort_complex_expm1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate complex exp(z)-1 with native small-argument accuracy. Empty arrays allowed.",
+      "shape_contract": true
+    },
+    "values_log1p": {
+      "symbol": "scifort_complex_log1p_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate principal complex log(1+z) with native small-argument accuracy. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_log1p_array": {
+      "symbol": "scifort_complex_log1p_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate principal complex log(1+z) with native small-argument accuracy. Empty arrays allowed.",
+      "shape_contract": true
+    },
+    "values_xlogy": {
+      "symbol": "scifort_complex_xlogy_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "one"
+        ],
+        "y": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate x*log(y), with native zero-multiplier and NaN rules. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_xlogy_array": {
+      "symbol": "scifort_complex_xlogy_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate x*log(y), with native zero-multiplier and NaN rules. Empty arrays allowed.",
+      "shape_contract": true
+    },
+    "values_xlog1py": {
+      "symbol": "scifort_complex_xlog1py_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "one"
+        ],
+        "y": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate x*log(1+y), with native zero-multiplier and NaN rules. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_xlog1py_array": {
+      "symbol": "scifort_complex_xlog1py_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate x*log(1+y), with native zero-multiplier and NaN rules. Empty arrays allowed.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "one": "single-point array extent; must equal one",
+    "count": "paired array length; zero is permitted",
+    "z": "complex evaluation argument; see the method definition and branch rules",
+    "x": "complex multiplier",
+    "y": "complex logarithm input; see the method definition",
+    "value": "native result; numerical NaNs and infinities are retained",
+    "status": "0 valid call including numerical NaNs; 1 invalid transport shape"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_elementary_values_generated.f90",
+    "header": "include/scifort_generated_complex_elementary_values.h",
+    "coverage": "bindings/cabi_config/complex_elementary_values_coverage.json",
+    "shape_documentation": "docs/complex_elementary_values_shapes.md"
+  }
+}

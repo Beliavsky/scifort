@@ -13977,3 +13977,29 @@ finite-difference log-gamma derivative. They also check the unchanged real
 gamma/beta/polygamma/zeta ABI and real/complex agreement. No upstream numerical
 source, constants or stopping rules are copied, translated, imported or newly
 derived for this transport batch; no dependency or numerical algorithm is added.
+
+## Complex elementary and Spence ABI transport (2026-12-07)
+
+Original MIT bridges `src/c_api/complex_elementary_values_bridge.f90`,
+`src/c_api/complex_spence_values_bridge.f90` and
+`src/c_api/spence_values_bridge.f90` transport existing native elementary and
+real/complex Spence values. They add reviewed single-point and paired-array
+calls, explicit shape contracts and generated C/Python interfaces. The native
+numerical modules and reusable generator implementation remain unchanged.
+
+Existing independent DLMF chapter 7 normal/error-function identities,
+elementary Cartesian rearrangements and DLMF 25.12 Spence/dilogarithm
+provenance remain applicable. Existing numerical coefficients, region choices,
+stopping rules, licenses and notices are unchanged. No third-party numerical
+implementation or new dependency is added.
+
+Tests use installed SciPy 1.15.3 public APIs, existing native regression values,
+branch and endpoint identities, and finite-difference derivatives. A new fixed
+reference for `log_ndtr(30-30i)` is independently evaluated with mpmath 1.3.0
+at 90 decimal digits using the defining identity
+`log(erfc(-z/sqrt(2))/2)`, for exact integer components of z. Installed SciPy
+differs by about 3.8e-12 relatively there; the existing native checked result
+differs from the high-precision reference by about 2.3e-13 relatively.
+The test stores the rounded reference, without adding a runtime mpmath
+dependency or copying its implementation. No SciPy, mpmath or other upstream
+implementation source is copied, translated or imported.

@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/spence_values_bridge.f90",
+  "module": "scifort_spence_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spence_values",
+  "header_guard": "SCIFORT_GENERATED_SPENCE_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_spence": {
+      "symbol": "scifort_spence_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate real Spence(x)=Li_2(1-x) on the native nonnegative domain.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_spence_array": {
+      "symbol": "scifort_spence_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate real Spence(x)=Li_2(1-x) on the native nonnegative domain. Empty arrays allowed.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "one": "single-point array extent; must equal one",
+    "count": "paired array length; zero is permitted",
+    "z": "complex evaluation argument; see the method definition and branch rules",
+    "x": "real Spence argument; finite and nonnegative for a finite result",
+    "y": "complex logarithm input; see the method definition",
+    "value": "native result; numerical NaNs and infinities are retained",
+    "status": "0 valid call including numerical NaNs; 1 invalid transport shape"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spence_values_generated.f90",
+    "header": "include/scifort_generated_spence_values.h",
+    "coverage": "bindings/cabi_config/spence_values_coverage.json",
+    "shape_documentation": "docs/spence_values_shapes.md"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_spence_values_bridge.f90",
+  "module": "scifort_complex_spence_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_spence_values",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_SPENCE_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_spence": {
+      "symbol": "scifort_complex_spence_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate Spence(z)=Li_2(1-z), retaining native branch conventions. Point extents equal one.",
+      "shape_contract": true
+    },
+    "values_spence_array": {
+      "symbol": "scifort_complex_spence_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate Spence(z)=Li_2(1-z), retaining native branch conventions. Empty arrays allowed.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "one": "single-point array extent; must equal one",
+    "count": "paired array length; zero is permitted",
+    "z": "complex evaluation argument; see the method definition and branch rules",
+    "x": "complex multiplier",
+    "y": "complex logarithm input; see the method definition",
+    "value": "native result; numerical NaNs and infinities are retained",
+    "status": "0 valid call including numerical NaNs; 1 invalid transport shape"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_spence_values_generated.f90",
+    "header": "include/scifort_generated_complex_spence_values.h",
+    "coverage": "bindings/cabi_config/complex_spence_values_coverage.json",
+    "shape_documentation": "docs/complex_spence_values_shapes.md"
+  }
+}

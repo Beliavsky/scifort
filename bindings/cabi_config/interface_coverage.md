@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3708 |
+| exports | 3724 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2437 |
+| array_adapters | 2453 |
 | elementwise | 1172 |
-| python | 3615 |
+| python | 3631 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -696,6 +696,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_digamma_values_bridge | values_digamma_array |  |  | scifort_complex_digamma_array_f64 |  | complex_digamma_values.digamma_array |
 | scifort_complex_digamma_values_bridge | values_psi |  |  | scifort_complex_psi_f64 |  | complex_digamma_values.psi |
 | scifort_complex_digamma_values_bridge | values_psi_array |  |  | scifort_complex_psi_array_f64 |  | complex_digamma_values.psi_array |
+| scifort_complex_elementary_values_bridge | values_expm1 |  |  | scifort_complex_expm1_f64 |  | complex_elementary_values.expm1 |
+| scifort_complex_elementary_values_bridge | values_expm1_array |  |  | scifort_complex_expm1_array_f64 |  | complex_elementary_values.expm1_array |
+| scifort_complex_elementary_values_bridge | values_log1p |  |  | scifort_complex_log1p_f64 |  | complex_elementary_values.log1p |
+| scifort_complex_elementary_values_bridge | values_log1p_array |  |  | scifort_complex_log1p_array_f64 |  | complex_elementary_values.log1p_array |
+| scifort_complex_elementary_values_bridge | values_log_ndtr |  |  | scifort_complex_log_ndtr_f64 |  | complex_elementary_values.log_ndtr |
+| scifort_complex_elementary_values_bridge | values_log_ndtr_array |  |  | scifort_complex_log_ndtr_array_f64 |  | complex_elementary_values.log_ndtr_array |
+| scifort_complex_elementary_values_bridge | values_ndtr |  |  | scifort_complex_ndtr_f64 |  | complex_elementary_values.ndtr |
+| scifort_complex_elementary_values_bridge | values_ndtr_array |  |  | scifort_complex_ndtr_array_f64 |  | complex_elementary_values.ndtr_array |
+| scifort_complex_elementary_values_bridge | values_xlog1py |  |  | scifort_complex_xlog1py_f64 |  | complex_elementary_values.xlog1py |
+| scifort_complex_elementary_values_bridge | values_xlog1py_array |  |  | scifort_complex_xlog1py_array_f64 |  | complex_elementary_values.xlog1py_array |
+| scifort_complex_elementary_values_bridge | values_xlogy |  |  | scifort_complex_xlogy_f64 |  | complex_elementary_values.xlogy |
+| scifort_complex_elementary_values_bridge | values_xlogy_array |  |  | scifort_complex_xlogy_array_f64 |  | complex_elementary_values.xlogy_array |
 | scifort_complex_error_values_bridge | values_dawsn |  |  | scifort_complex_dawsn_f64 |  | complex_error_values.dawsn |
 | scifort_complex_error_values_bridge | values_dawsn_array |  |  | scifort_complex_dawsn_array_f64 |  | complex_error_values.dawsn_array |
 | scifort_complex_error_values_bridge | values_erf |  |  | scifort_complex_erf_f64 |  | complex_error_values.erf |
@@ -756,6 +768,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_sine_values_bridge | values_shichi_array |  |  | scifort_complex_shichi_array_f64 |  | complex_sine_values.shichi_array |
 | scifort_complex_sine_values_bridge | values_sici |  |  | scifort_complex_sici_f64 |  | complex_sine_values.sici |
 | scifort_complex_sine_values_bridge | values_sici_array |  |  | scifort_complex_sici_array_f64 |  | complex_sine_values.sici_array |
+| scifort_complex_spence_values_bridge | values_spence |  |  | scifort_complex_spence_f64 |  | complex_spence_values.spence |
+| scifort_complex_spence_values_bridge | values_spence_array |  |  | scifort_complex_spence_array_f64 |  | complex_spence_values.spence_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_in_array |  |  | scifort_complex_spherical_in_array_f64 |  | complex_spherical_bessel_values.spherical_in_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_jn_array |  |  | scifort_complex_spherical_jn_array_f64 |  | complex_spherical_bessel_values.spherical_jn_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_kn_array |  |  | scifort_complex_spherical_kn_array_f64 |  | complex_spherical_bessel_values.spherical_kn_array |
@@ -3460,6 +3474,8 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_special_ortho_group | special_ortho_group_status_invalid_shape |  |  |  |  |  |
 | scifort_special_ortho_group | special_ortho_group_status_numerical_failure |  |  |  |  |  |
 | scifort_special_ortho_group | special_ortho_group_status_success |  |  |  |  |  |
+| scifort_spence_values_bridge | values_spence |  |  | scifort_spence_f64 |  | spence_values.spence |
+| scifort_spence_values_bridge | values_spence_array |  |  | scifort_spence_array_f64 |  | spence_values.spence_array |
 | scifort_spherical_bessel | riccati_jn |  |  | scifort_riccati_jn_f64 |  | riccati_bessel.riccati_jn |
 | scifort_spherical_bessel | riccati_yn |  |  | scifort_riccati_yn_f64 |  | riccati_bessel.riccati_yn |
 | scifort_spherical_bessel | spherical_bessel_status_invalid_argument |  |  |  |  |  |

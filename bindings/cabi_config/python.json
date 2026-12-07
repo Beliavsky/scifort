@@ -21457,6 +21457,27 @@
       ],
       "prefix": "values_",
       "defaults": {}
+    },
+    "complex_elementary_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_elementary_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "complex_spence_values": {
+      "manifests": [
+        "bindings/cabi_config/complex_spence_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "spence_values": {
+      "manifests": [
+        "bindings/cabi_config/spence_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

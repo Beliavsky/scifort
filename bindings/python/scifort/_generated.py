@@ -46360,6 +46360,204 @@ class Complex_digamma_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('psi_array', {'z': z}, out)
 
+class Complex_elementary_values(ArrayGroup):
+    _specs = {'expm1': {'arguments': ['z', 'value', 'status'],
+               'definitions': {'one': {'argument': 'z', 'axis': None}},
+               'dimensions': ['one'],
+               'inputs': ['z'],
+               'logical_inputs': {},
+               'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                            'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+               'minimums': {'one': 1},
+               'outputs': ['value'],
+               'shapes': {'value': ['one'], 'z': ['one']},
+               'status': 'status',
+               'symbol': 'scifort_complex_expm1_f64'},
+     'expm1_array': {'arguments': ['z', 'value', 'status'],
+                     'definitions': {'count': {'argument': 'z', 'axis': None}},
+                     'dimensions': ['count'],
+                     'inputs': ['z'],
+                     'logical_inputs': {},
+                     'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'count': 0},
+                     'outputs': ['value'],
+                     'shapes': {'value': ['count'], 'z': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_expm1_array_f64'},
+     'log1p': {'arguments': ['z', 'value', 'status'],
+               'definitions': {'one': {'argument': 'z', 'axis': None}},
+               'dimensions': ['one'],
+               'inputs': ['z'],
+               'logical_inputs': {},
+               'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                            'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+               'minimums': {'one': 1},
+               'outputs': ['value'],
+               'shapes': {'value': ['one'], 'z': ['one']},
+               'status': 'status',
+               'symbol': 'scifort_complex_log1p_f64'},
+     'log1p_array': {'arguments': ['z', 'value', 'status'],
+                     'definitions': {'count': {'argument': 'z', 'axis': None}},
+                     'dimensions': ['count'],
+                     'inputs': ['z'],
+                     'logical_inputs': {},
+                     'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'count': 0},
+                     'outputs': ['value'],
+                     'shapes': {'value': ['count'], 'z': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_log1p_array_f64'},
+     'log_ndtr': {'arguments': ['z', 'value', 'status'],
+                  'definitions': {'one': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['one'],
+                  'inputs': ['z'],
+                  'logical_inputs': {},
+                  'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'one': 1},
+                  'outputs': ['value'],
+                  'shapes': {'value': ['one'], 'z': ['one']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_log_ndtr_f64'},
+     'log_ndtr_array': {'arguments': ['z', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'z', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['z'],
+                        'logical_inputs': {},
+                        'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'value': ['count'], 'z': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_complex_log_ndtr_array_f64'},
+     'ndtr': {'arguments': ['z', 'value', 'status'],
+              'definitions': {'one': {'argument': 'z', 'axis': None}},
+              'dimensions': ['one'],
+              'inputs': ['z'],
+              'logical_inputs': {},
+              'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                           'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+              'minimums': {'one': 1},
+              'outputs': ['value'],
+              'shapes': {'value': ['one'], 'z': ['one']},
+              'status': 'status',
+              'symbol': 'scifort_complex_ndtr_f64'},
+     'ndtr_array': {'arguments': ['z', 'value', 'status'],
+                    'definitions': {'count': {'argument': 'z', 'axis': None}},
+                    'dimensions': ['count'],
+                    'inputs': ['z'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'count': 0},
+                    'outputs': ['value'],
+                    'shapes': {'value': ['count'], 'z': ['count']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_ndtr_array_f64'},
+     'xlog1py': {'arguments': ['x', 'y', 'value', 'status'],
+                 'definitions': {'one': {'argument': 'x', 'axis': None}},
+                 'dimensions': ['one'],
+                 'inputs': ['x', 'y'],
+                 'logical_inputs': {},
+                 'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                              'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                              'y': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                 'minimums': {'one': 1},
+                 'outputs': ['value'],
+                 'shapes': {'value': ['one'], 'x': ['one'], 'y': ['one']},
+                 'status': 'status',
+                 'symbol': 'scifort_complex_xlog1py_f64'},
+     'xlog1py_array': {'arguments': ['x', 'y', 'value', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x', 'y'],
+                       'logical_inputs': {},
+                       'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                    'y': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['value'],
+                       'shapes': {'value': ['count'], 'x': ['count'], 'y': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_complex_xlog1py_array_f64'},
+     'xlogy': {'arguments': ['x', 'y', 'value', 'status'],
+               'definitions': {'one': {'argument': 'x', 'axis': None}},
+               'dimensions': ['one'],
+               'inputs': ['x', 'y'],
+               'logical_inputs': {},
+               'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                            'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                            'y': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+               'minimums': {'one': 1},
+               'outputs': ['value'],
+               'shapes': {'value': ['one'], 'x': ['one'], 'y': ['one']},
+               'status': 'status',
+               'symbol': 'scifort_complex_xlogy_f64'},
+     'xlogy_array': {'arguments': ['x', 'y', 'value', 'status'],
+                     'definitions': {'count': {'argument': 'x', 'axis': None}},
+                     'dimensions': ['count'],
+                     'inputs': ['x', 'y'],
+                     'logical_inputs': {},
+                     'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'x': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                  'y': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'count': 0},
+                     'outputs': ['value'],
+                     'shapes': {'value': ['count'], 'x': ['count'], 'y': ['count']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_xlogy_array_f64'}}
+
+    def expm1(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('expm1', {'z': z}, out)
+
+    def expm1_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('expm1_array', {'z': z}, out)
+
+    def log1p(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('log1p', {'z': z}, out)
+
+    def log1p_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('log1p_array', {'z': z}, out)
+
+    def log_ndtr(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('log_ndtr', {'z': z}, out)
+
+    def log_ndtr_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('log_ndtr_array', {'z': z}, out)
+
+    def ndtr(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ndtr', {'z': z}, out)
+
+    def ndtr_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('ndtr_array', {'z': z}, out)
+
+    def xlog1py(self, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('xlog1py', {'x': x, 'y': y}, out)
+
+    def xlog1py_array(self, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('xlog1py_array', {'x': x, 'y': y}, out)
+
+    def xlogy(self, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('xlogy', {'x': x, 'y': y}, out)
+
+    def xlogy_array(self, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('xlogy_array', {'x': x, 'y': y}, out)
+
 class Complex_error_values(ArrayGroup):
     _specs = {'dawsn': {'arguments': ['z', 'value', 'status'],
                'definitions': {'one': {'argument': 'z', 'axis': None}},
@@ -47481,6 +47679,40 @@ class Complex_sine_values(ArrayGroup):
     def sici_array(self, z, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('sici_array', {'z': z}, out)
+
+class Complex_spence_values(ArrayGroup):
+    _specs = {'spence': {'arguments': ['z', 'value', 'status'],
+                'definitions': {'one': {'argument': 'z', 'axis': None}},
+                'dimensions': ['one'],
+                'inputs': ['z'],
+                'logical_inputs': {},
+                'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                             'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                'minimums': {'one': 1},
+                'outputs': ['value'],
+                'shapes': {'value': ['one'], 'z': ['one']},
+                'status': 'status',
+                'symbol': 'scifort_complex_spence_f64'},
+     'spence_array': {'arguments': ['z', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'z', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['z'],
+                      'logical_inputs': {},
+                      'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'value': ['count'], 'z': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_spence_array_f64'}}
+
+    def spence(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spence', {'z': z}, out)
+
+    def spence_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spence_array', {'z': z}, out)
 
 class Complex_spherical_bessel_values(ArrayGroup):
     _specs = {'spherical_in_array': {'arguments': ['n', 'z', 'derivative', 'value', 'status'],
@@ -133100,6 +133332,40 @@ class Special_ortho_group(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rvs_array', {'state': state, 'n': n, 'n_samples': n_samples}, out)
 
+class Spence_values(ArrayGroup):
+    _specs = {'spence': {'arguments': ['x', 'value', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['x'],
+                'logical_inputs': {},
+                'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['value'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_spence_f64'},
+     'spence_array': {'arguments': ['x', 'value', 'status'],
+                      'definitions': {'count': {'argument': 'x', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['x'],
+                      'logical_inputs': {},
+                      'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['value'],
+                      'shapes': {'value': ['count'], 'x': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_spence_array_f64'}}
+
+    def spence(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spence', {'x': x}, out)
+
+    def spence_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('spence_array', {'x': x}, out)
+
 class Spherical_bessel_values(ArrayGroup):
     _specs = {'spherical_in': {'arguments': ['n', 'x', 'derivative', 'value', 'status'],
                       'definitions': {},
@@ -135486,6 +135752,7 @@ class API(Library):
         self.complex_bessel_zeros = Complex_bessel_zeros(self._library)
         self.complex_carlson_values = Complex_carlson_values(self._library)
         self.complex_digamma_values = Complex_digamma_values(self._library)
+        self.complex_elementary_values = Complex_elementary_values(self._library)
         self.complex_error_values = Complex_error_values(self._library)
         self.complex_exponential_values = Complex_exponential_values(self._library)
         self.complex_gamma_values = Complex_gamma_values(self._library)
@@ -135493,6 +135760,7 @@ class API(Library):
         self.complex_hypergeometric_values = Complex_hypergeometric_values(self._library)
         self.complex_polynomial_values = Complex_polynomial_values(self._library)
         self.complex_sine_values = Complex_sine_values(self._library)
+        self.complex_spence_values = Complex_spence_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
         self.complex_zeros = Complex_zeros(self._library)
         self.complex_zeta_values = Complex_zeta_values(self._library)
@@ -135544,6 +135812,7 @@ class API(Library):
         self.sampling_nd = Sampling_nd(self._library)
         self.score_batch = Score_batch(self._library)
         self.special_ortho_group = Special_ortho_group(self._library)
+        self.spence_values = Spence_values(self._library)
         self.spherical_bessel_values = Spherical_bessel_values(self._library)
         self.spheroidal_values = Spheroidal_values(self._library)
         self.struve_values = Struve_values(self._library)

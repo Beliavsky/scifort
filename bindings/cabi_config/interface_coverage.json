@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2437,
+    "array_adapters": 2453,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3708,
-    "python": 3615,
+    "exports": 3724,
+    "python": 3631,
     "scalar": 1172
   },
   "procedures": [
@@ -4672,6 +4672,78 @@
       "python": "complex_digamma_values.psi_array"
     },
     {
+      "array_adapter": "scifort_complex_expm1_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_expm1",
+      "python": "complex_elementary_values.expm1"
+    },
+    {
+      "array_adapter": "scifort_complex_expm1_array_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_expm1_array",
+      "python": "complex_elementary_values.expm1_array"
+    },
+    {
+      "array_adapter": "scifort_complex_log1p_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_log1p",
+      "python": "complex_elementary_values.log1p"
+    },
+    {
+      "array_adapter": "scifort_complex_log1p_array_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_log1p_array",
+      "python": "complex_elementary_values.log1p_array"
+    },
+    {
+      "array_adapter": "scifort_complex_log_ndtr_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_log_ndtr",
+      "python": "complex_elementary_values.log_ndtr"
+    },
+    {
+      "array_adapter": "scifort_complex_log_ndtr_array_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_log_ndtr_array",
+      "python": "complex_elementary_values.log_ndtr_array"
+    },
+    {
+      "array_adapter": "scifort_complex_ndtr_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_ndtr",
+      "python": "complex_elementary_values.ndtr"
+    },
+    {
+      "array_adapter": "scifort_complex_ndtr_array_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_ndtr_array",
+      "python": "complex_elementary_values.ndtr_array"
+    },
+    {
+      "array_adapter": "scifort_complex_xlog1py_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_xlog1py",
+      "python": "complex_elementary_values.xlog1py"
+    },
+    {
+      "array_adapter": "scifort_complex_xlog1py_array_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_xlog1py_array",
+      "python": "complex_elementary_values.xlog1py_array"
+    },
+    {
+      "array_adapter": "scifort_complex_xlogy_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_xlogy",
+      "python": "complex_elementary_values.xlogy"
+    },
+    {
+      "array_adapter": "scifort_complex_xlogy_array_f64",
+      "module": "scifort_complex_elementary_values_bridge",
+      "procedure": "values_xlogy_array",
+      "python": "complex_elementary_values.xlogy_array"
+    },
+    {
       "array_adapter": "scifort_complex_dawsn_f64",
       "module": "scifort_complex_error_values_bridge",
       "procedure": "values_dawsn",
@@ -5030,6 +5102,18 @@
       "module": "scifort_complex_sine_values_bridge",
       "procedure": "values_sici_array",
       "python": "complex_sine_values.sici_array"
+    },
+    {
+      "array_adapter": "scifort_complex_spence_f64",
+      "module": "scifort_complex_spence_values_bridge",
+      "procedure": "values_spence",
+      "python": "complex_spence_values.spence"
+    },
+    {
+      "array_adapter": "scifort_complex_spence_array_f64",
+      "module": "scifort_complex_spence_values_bridge",
+      "procedure": "values_spence_array",
+      "python": "complex_spence_values.spence_array"
     },
     {
       "array_adapter": "scifort_complex_spherical_in_array_f64",
@@ -24853,6 +24937,18 @@
       "module": "scifort_special_ortho_group",
       "procedure": "special_ortho_group_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_spence_f64",
+      "module": "scifort_spence_values_bridge",
+      "procedure": "values_spence",
+      "python": "spence_values.spence"
+    },
+    {
+      "array_adapter": "scifort_spence_array_f64",
+      "module": "scifort_spence_values_bridge",
+      "procedure": "values_spence_array",
+      "python": "spence_values.spence_array"
     },
     {
       "array_adapter": "scifort_riccati_jn_f64",

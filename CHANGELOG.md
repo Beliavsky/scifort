@@ -1,3 +1,14 @@
+## 2026-12-07 - Complex elementary and Spence interfaces
+
+- Add 16 C/Python interfaces for complex normal CDF/log-CDF, expm1/log1p,
+  xlogy/xlog1py and real/complex Spence values, including paired arrays.
+- Document bridge shapes, native branch cuts, signed zero, nonfinite inputs,
+  zero-multiplier priority, caller buffers and the Spence dilogarithm convention.
+- Validate native/C agreement, C/C++ clients, identities, derivatives, tails and
+  three native regressions in checked and optimized builds.
+- Retain numerical kernels and generator implementation; use an independent
+  high-precision reference at a selected installed-SciPy complex-log-CDF discrepancy.
+
 ## 2026-12-07 - Complex gamma, digamma and zeta interfaces
 
 - Add 12 C/Python interfaces for existing complex gamma/log-gamma/reciprocal
