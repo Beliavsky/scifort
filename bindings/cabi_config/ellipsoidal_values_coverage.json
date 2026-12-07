@@ -1,0 +1,348 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "h2",
+        "k2",
+        "n",
+        "p",
+        "s",
+        "signm",
+        "signn",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "p": {
+          "maximum": 65533,
+          "minimum": -65533
+        },
+        "signm": {
+          "maximum": 1,
+          "minimum": -1
+        },
+        "signn": {
+          "maximum": 1,
+          "minimum": -1
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellip_harm",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellip_harm_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "h2",
+        "k2",
+        "n",
+        "p",
+        "s",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "p": {
+          "maximum": 65533,
+          "minimum": -65533
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellip_harm_2",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellip_harm_2_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "h2",
+        "k2",
+        "n",
+        "p",
+        "s",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "p": {
+          "maximum": 65533,
+          "minimum": -65533
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellip_harm_2_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "h2",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h2": [
+          "count"
+        ],
+        "k2": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "s": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellip_harm_2_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "h2",
+        "k2",
+        "n",
+        "p",
+        "s",
+        "signm",
+        "signn",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "p": {
+          "maximum": 65533,
+          "minimum": -65533
+        },
+        "signm": {
+          "maximum": 1,
+          "minimum": -1
+        },
+        "signn": {
+          "maximum": 1,
+          "minimum": -1
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellip_harm_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "h2",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h2": [
+          "count"
+        ],
+        "k2": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "s": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellip_harm_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "h2",
+        "k2",
+        "n",
+        "p",
+        "value",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "p": {
+          "maximum": 65533,
+          "minimum": -65533
+        }
+      },
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellip_normal",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellip_normal_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "h2",
+        "k2",
+        "n",
+        "p",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "integer_limits": {
+        "n": {
+          "maximum": 32766,
+          "minimum": -32766
+        },
+        "p": {
+          "maximum": 65533,
+          "minimum": -65533
+        }
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "values_ellip_normal_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "h2",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "h2": [
+          "count"
+        ],
+        "k2": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ellip_normal_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/ellipsoidal_values_bridge.f90",
+  "source_sha256": "5b6865d6bac6d49fca040166cedf1337b711593d904af5ae11637e62d6796321"
+}

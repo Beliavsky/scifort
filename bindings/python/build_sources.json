@@ -22,6 +22,7 @@
     "dirichlet_multinomial",
     "distribution_batch",
     "ecdf_bridge",
+    "ellipsoidal_values",
     "fit_batch",
     "fit_bridge",
     "hankel_values",
@@ -62,6 +63,7 @@
     "score_batch",
     "special_ortho_group",
     "spherical_bessel_values",
+    "spheroidal_values",
     "summary_batch",
     "survival",
     "uniform_direction",
@@ -793,6 +795,10 @@
       "src/kinds.f90",
       "src/math.f90"
     ],
+    "src/c_api/ellipsoidal_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/ellipsoidal_harmonics.f90"
+    ],
     "src/c_api/erlang_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/erlang.f90"
@@ -1056,6 +1062,10 @@
     ],
     "src/c_api/generated/ecdf_generated.f90": [
       "src/c_api/ecdf_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/ellipsoidal_values_generated.f90": [
+      "src/c_api/ellipsoidal_values_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/erlang_generated.f90": [
@@ -1614,6 +1624,10 @@
       "src/c_api/spherical_bessel_values_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/spheroidal_values_generated.f90": [
+      "src/c_api/spheroidal_values_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/student_t_generated.f90": [
       "src/kinds.f90",
       "src/stats/student_t.f90"
@@ -2142,6 +2156,10 @@
       "src/kinds.f90",
       "src/special/spherical_bessel.f90"
     ],
+    "src/c_api/spheroidal_values_bridge.f90": [
+      "src/kinds.f90",
+      "src/special/spheroidal.f90"
+    ],
     "src/c_api/studentized_range_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/studentized_range.f90"
@@ -2631,6 +2649,12 @@
       "src/special/log_gamma.f90",
       "src/stats/normal.f90"
     ],
+    "src/special/ellipsoidal_harmonics.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/linalg.f90",
+      "src/math.f90"
+    ],
     "src/special/error_fresnel.f90": [
       "src/constants.f90",
       "src/kinds.f90",
@@ -2762,6 +2786,11 @@
       "src/kinds.f90",
       "src/math.f90",
       "src/special/bessel_complex.f90",
+      "src/special/spherical_bessel.f90"
+    ],
+    "src/special/spheroidal.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
       "src/special/spherical_bessel.f90"
     ],
     "src/special/zeta.f90": [
@@ -3979,6 +4008,7 @@
     "scifort_c_api_generated_dpareto_lognorm": "src/c_api/generated/dpareto_lognorm_generated.f90",
     "scifort_c_api_generated_dweibull": "src/c_api/generated/dweibull_generated.f90",
     "scifort_c_api_generated_ecdf": "src/c_api/generated/ecdf_generated.f90",
+    "scifort_c_api_generated_ellipsoidal_values": "src/c_api/generated/ellipsoidal_values_generated.f90",
     "scifort_c_api_generated_erlang": "src/c_api/generated/erlang_generated.f90",
     "scifort_c_api_generated_exponential": "src/c_api/generated/exponential_generated.f90",
     "scifort_c_api_generated_exponnorm": "src/c_api/generated/exponnorm_generated.f90",
@@ -4108,6 +4138,7 @@
     "scifort_c_api_generated_skewnorm": "src/c_api/generated/skewnorm_generated.f90",
     "scifort_c_api_generated_special_ortho_group": "src/c_api/generated/special_ortho_group_generated.f90",
     "scifort_c_api_generated_spherical_bessel_values": "src/c_api/generated/spherical_bessel_values_generated.f90",
+    "scifort_c_api_generated_spheroidal_values": "src/c_api/generated/spheroidal_values_generated.f90",
     "scifort_c_api_generated_student_t": "src/c_api/generated/student_t_generated.f90",
     "scifort_c_api_generated_studentized_range": "src/c_api/generated/studentized_range_generated.f90",
     "scifort_c_api_generated_summary_batch": "src/c_api/generated/summary_batch_generated.f90",
@@ -4176,6 +4207,8 @@
     "scifort_dweibull": "src/stats/dweibull.f90",
     "scifort_dweibull_probability_bridge": "src/c_api/dweibull_probability_bridge.f90",
     "scifort_ecdf_bridge": "src/c_api/ecdf_bridge.f90",
+    "scifort_ellipsoidal_harmonics": "src/special/ellipsoidal_harmonics.f90",
+    "scifort_ellipsoidal_values_bridge": "src/c_api/ellipsoidal_values_bridge.f90",
     "scifort_empirical_distribution": "src/empirical_distribution.f90",
     "scifort_erlang": "src/stats/erlang.f90",
     "scifort_erlang_probability_bridge": "src/c_api/erlang_probability_bridge.f90",
@@ -4427,6 +4460,8 @@
     "scifort_spherical_bessel": "src/special/spherical_bessel.f90",
     "scifort_spherical_bessel_complex": "src/special/spherical_bessel_complex.f90",
     "scifort_spherical_bessel_values_bridge": "src/c_api/spherical_bessel_values_bridge.f90",
+    "scifort_spheroidal": "src/special/spheroidal.f90",
+    "scifort_spheroidal_values_bridge": "src/c_api/spheroidal_values_bridge.f90",
     "scifort_student_t": "src/stats/student_t.f90",
     "scifort_studentized_range": "src/stats/studentized_range.f90",
     "scifort_studentized_range_probability_bridge": "src/c_api/studentized_range_probability_bridge.f90",
@@ -4646,6 +4681,7 @@
     "src/c_api/dpareto_lognorm_probability_bridge.f90": "9d154dd08e3689677622ccb44d4e4fcb65afff7a46e7f6f5ea52cda63b26e3b4",
     "src/c_api/dweibull_probability_bridge.f90": "c3f0484be619cc010898dfbc598325b612e2cf81bbf83057cf2f10959ce6fdd3",
     "src/c_api/ecdf_bridge.f90": "c25caf091f0ecc365243aa873a84d9f49756b557852941ad6c93f9a76b52e776",
+    "src/c_api/ellipsoidal_values_bridge.f90": "5b6865d6bac6d49fca040166cedf1337b711593d904af5ae11637e62d6796321",
     "src/c_api/erlang_probability_bridge.f90": "0a9f59912923d99bdc36a33dc30ca194bff98efc28175762b48bfded9c89ff0f",
     "src/c_api/exponnorm_probability_bridge.f90": "455992b42d343b53ff35ab112c5c4f867f82ad3c57e8051b47f9f01277e24b4f",
     "src/c_api/exponpow_probability_bridge.f90": "073cf8845d466bd935cf5ce5ef3265c5cb459e8dfeba5ecb613ce39306570514",
@@ -4710,6 +4746,7 @@
     "src/c_api/generated/dpareto_lognorm_generated.f90": "bb30e112b8f86b385062dfba77220632cec11c38802a3ebaa40ada5786d6e0ba",
     "src/c_api/generated/dweibull_generated.f90": "f5c34a2574574c50d8198bb6465fd58a7b05018dcacab7959866932339a1315c",
     "src/c_api/generated/ecdf_generated.f90": "74640f1c7fcc68aa52ce2a92aba5a0f6518907705dbe8d585c858c96ea8a9702",
+    "src/c_api/generated/ellipsoidal_values_generated.f90": "42c285dc0da2331e25a3ecae2817f6a2013f2a7e56a1a65b321aaf5d5d5ebb88",
     "src/c_api/generated/erlang_generated.f90": "8e586e96c1d836fe398e894d63bb1dd2dd5f7ac6677c993ee4a057aba8a22409",
     "src/c_api/generated/exponential_generated.f90": "099dd394d78654ea1c8c062a3d045a545e91092a28dd7d7fd485220fb2b7763e",
     "src/c_api/generated/exponnorm_generated.f90": "926efd4d93ea123ecec4a8f8067366db146ae4979458115a36aa89e2a241b6f3",
@@ -4839,6 +4876,7 @@
     "src/c_api/generated/skewnorm_generated.f90": "5523ef80bbe38879dd04e02929ec39d5e7d53d47d32964c60ae287f692da5fb2",
     "src/c_api/generated/special_ortho_group_generated.f90": "9559dcf5f3aa726d01fb8788484722774b543d2709b191fccf8051d7a6890d16",
     "src/c_api/generated/spherical_bessel_values_generated.f90": "9e21efddb67998c6cbf22225eac30fafedd4e985a46a67a10de47fc6e79e49f6",
+    "src/c_api/generated/spheroidal_values_generated.f90": "601b2fdcaac64a742771b297eaa155b7ccee08c42c2bc04283d5363e794cc64b",
     "src/c_api/generated/student_t_generated.f90": "c86f8767f5e7114308c357eef3046b69df86442d2a864517b5987d93ee40ebdc",
     "src/c_api/generated/studentized_range_generated.f90": "e0f8b5759d978d7a5c6eaa6be8889f1023bcab1fd925826cb110f0b56af5d576",
     "src/c_api/generated/summary_batch_generated.f90": "bef84b1d0f46d45ffe7f11649a50c73236e5c138e41fda8c5ea58b43308af267",
@@ -4958,6 +4996,7 @@
     "src/c_api/skewcauchy_probability_bridge.f90": "009a9f2eaa15b603890a05ed43e379d1c87c3be296e741d38ca9ffe600c14810",
     "src/c_api/skewnorm_probability_bridge.f90": "ddbfcf9067fe1a8cad9e7e77c8fe9b89ebad51cb7b5355f721eaa29cebeca908",
     "src/c_api/spherical_bessel_values_bridge.f90": "f2e11c2064ca4e65c64d32529d49037bc71beb39a194864ba92477bb93ec2c90",
+    "src/c_api/spheroidal_values_bridge.f90": "128b9b167ed6dd9e9f2939b5f0e64219b1417e72f06bf028757f3070f3ea7ab5",
     "src/c_api/studentized_range_probability_bridge.f90": "f87ee7aa390105735ce59623401c7ceba845d4c14cfc0dee05b3cf20d979f6d6",
     "src/c_api/summary_batch_bridge.f90": "c8a94f25fb7e69a321a6194fc694c2d0b43d720d9060d0d191417c255fa8ba79",
     "src/c_api/trapezoid_probability_bridge.f90": "aaa79770bac5e66fd8a3c2fcf2e0e27a8e94d1cd102d3e45447065b9275eeed0",
@@ -5002,6 +5041,7 @@
     "src/special/digamma.f90": "dd412031581245e621853d5ef8cb8347c28364fc4a8aa0c6735546b30aaca1aa",
     "src/special/distribution_helpers.f90": "17938def7de4d6ed3763f9b5d8759675a71fceb9a58dbce2c5fb72ca0cf22d81",
     "src/special/elementary.f90": "6602603d453eca7cbe570ccc9747d1474dda4022520ba5317c9e4e47fb2d383d",
+    "src/special/ellipsoidal_harmonics.f90": "005b4bc08e96273fa004b04898f837c5709893b21a13530da3bda9bb26631ca2",
     "src/special/error_fresnel.f90": "204fedcb22148234e5a9a02cc5451299aebe06b9aa7ee184a61a1ac765cdb1e5",
     "src/special/exponential_integrals.f90": "fa746b8c650f627e897a62d9aea1b20525b95dc7f1d9c2e4d3c3d37f983d49c8",
     "src/special/factorials.f90": "d5475f5c938ac86be15a61479092a32f88d30bf95d53885a5b0888978137b9fa",
@@ -5023,6 +5063,7 @@
     "src/special/parabolic_cylinder.f90": "15de59a24ec2c9458d5029fe9227cb591466930724d8ddc45962f3604be4875b",
     "src/special/spherical_bessel.f90": "25da5288cc528f58e0bbb4038b66e8282744115a52f78a4fa7329e9343ae43e3",
     "src/special/spherical_bessel_complex.f90": "896a959eec44ee313a9cfb8bd7aaec94a1d765bf2111340ca314cefb68c7a19a",
+    "src/special/spheroidal.f90": "e91521acb29302aeb5f4114b1d913ad79a6ecb9d1938bc57f96920596a682514",
     "src/special/zeta.f90": "e62c2ca522ec11ea5b1c4f4f9ea7a238249ee2398e249008c04c2457945dda12",
     "src/stats/alpha.f90": "b1483d3a4b0b320e420cff1025895049bcddf6417e839467594a1deb8eafc7bb",
     "src/stats/anglit.f90": "b9dc7e8b3806e335820dda9b5167e2ce93785682bc2b818dbe9e653adc7fc8ef",
@@ -5696,6 +5737,9 @@
     "src/c_api/generated/dweibull_generated.f90",
     "src/c_api/ecdf_bridge.f90",
     "src/c_api/generated/ecdf_generated.f90",
+    "src/special/ellipsoidal_harmonics.f90",
+    "src/c_api/ellipsoidal_values_bridge.f90",
+    "src/c_api/generated/ellipsoidal_values_generated.f90",
     "src/c_api/generated/erlang_generated.f90",
     "src/c_api/generated/exponential_generated.f90",
     "src/c_api/generated/exponnorm_generated.f90",
@@ -5871,6 +5915,9 @@
     "src/c_api/generated/special_ortho_group_generated.f90",
     "src/c_api/spherical_bessel_values_bridge.f90",
     "src/c_api/generated/spherical_bessel_values_generated.f90",
+    "src/special/spheroidal.f90",
+    "src/c_api/spheroidal_values_bridge.f90",
+    "src/c_api/generated/spheroidal_values_generated.f90",
     "src/c_api/generated/student_t_generated.f90",
     "src/c_api/generated/studentized_range_generated.f90",
     "src/c_api/summary_batch_bridge.f90",

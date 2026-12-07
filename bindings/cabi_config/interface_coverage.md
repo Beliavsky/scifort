@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3569 |
+| exports | 3605 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2298 |
+| array_adapters | 2334 |
 | elementwise | 1172 |
-| python | 3476 |
+| python | 3512 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1549,6 +1549,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ecdf_bridge | ecdf_info |  |  | scifort_ecdf_info_f64 |  | ecdf_bridge.info |
 | scifort_ecdf_bridge | ecdf_interval |  |  | scifort_ecdf_interval_f64 |  | ecdf_bridge.interval |
 | scifort_ecdf_bridge | ecdf_values |  |  | scifort_ecdf_values_f64 |  | ecdf_bridge.values |
+| scifort_ellipsoidal_values_bridge | values_ellip_harm |  |  | scifort_ellip_harm_f64 |  | ellipsoidal_values.ellip_harm |
+| scifort_ellipsoidal_values_bridge | values_ellip_harm_2 |  |  | scifort_ellip_harm_2_f64 |  | ellipsoidal_values.ellip_harm_2 |
+| scifort_ellipsoidal_values_bridge | values_ellip_harm_2_array |  |  | scifort_ellip_harm_2_array_f64 |  | ellipsoidal_values.ellip_harm_2_array |
+| scifort_ellipsoidal_values_bridge | values_ellip_harm_array |  |  | scifort_ellip_harm_array_f64 |  | ellipsoidal_values.ellip_harm_array |
+| scifort_ellipsoidal_values_bridge | values_ellip_normal |  |  | scifort_ellip_normal_f64 |  | ellipsoidal_values.ellip_normal |
+| scifort_ellipsoidal_values_bridge | values_ellip_normal_array |  |  | scifort_ellip_normal_array_f64 |  | ellipsoidal_values.ellip_normal_array |
 | scifort_erlang_probability_bridge | erlang_cdf | scifort_erlang_cdf_f64 | scifort_erlang_cdf_vec_f64 |  | scifort_erlang_cdf_elementwise_f64 | erlang.cdf |
 | scifort_erlang_probability_bridge | erlang_isf | scifort_erlang_isf_f64 | scifort_erlang_isf_vec_f64 |  | scifort_erlang_isf_elementwise_f64 | erlang.isf |
 | scifort_erlang_probability_bridge | erlang_logcdf | scifort_erlang_logcdf_f64 | scifort_erlang_logcdf_vec_f64 |  | scifort_erlang_logcdf_elementwise_f64 | erlang.logcdf |
@@ -3381,6 +3387,36 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spherical_bessel_values_bridge | values_spherical_kn_array |  |  | scifort_spherical_kn_array_f64 |  | spherical_bessel_values.spherical_kn_array |
 | scifort_spherical_bessel_values_bridge | values_spherical_yn |  |  | scifort_spherical_yn_f64 |  | spherical_bessel_values.spherical_yn |
 | scifort_spherical_bessel_values_bridge | values_spherical_yn_array |  |  | scifort_spherical_yn_array_f64 |  | spherical_bessel_values.spherical_yn_array |
+| scifort_spheroidal_values_bridge | values_obl_ang1 |  |  | scifort_obl_ang1_f64 |  | spheroidal_values.obl_ang1 |
+| scifort_spheroidal_values_bridge | values_obl_ang1_array |  |  | scifort_obl_ang1_array_f64 |  | spheroidal_values.obl_ang1_array |
+| scifort_spheroidal_values_bridge | values_obl_ang1_cv |  |  | scifort_obl_ang1_cv_f64 |  | spheroidal_values.obl_ang1_cv |
+| scifort_spheroidal_values_bridge | values_obl_ang1_cv_array |  |  | scifort_obl_ang1_cv_array_f64 |  | spheroidal_values.obl_ang1_cv_array |
+| scifort_spheroidal_values_bridge | values_obl_cv |  |  | scifort_obl_cv_f64 |  | spheroidal_values.obl_cv |
+| scifort_spheroidal_values_bridge | values_obl_cv_array |  |  | scifort_obl_cv_array_f64 |  | spheroidal_values.obl_cv_array |
+| scifort_spheroidal_values_bridge | values_obl_cv_seq |  |  | scifort_obl_cv_seq_f64 |  | spheroidal_values.obl_cv_seq |
+| scifort_spheroidal_values_bridge | values_obl_rad1 |  |  | scifort_obl_rad1_f64 |  | spheroidal_values.obl_rad1 |
+| scifort_spheroidal_values_bridge | values_obl_rad1_array |  |  | scifort_obl_rad1_array_f64 |  | spheroidal_values.obl_rad1_array |
+| scifort_spheroidal_values_bridge | values_obl_rad1_cv |  |  | scifort_obl_rad1_cv_f64 |  | spheroidal_values.obl_rad1_cv |
+| scifort_spheroidal_values_bridge | values_obl_rad1_cv_array |  |  | scifort_obl_rad1_cv_array_f64 |  | spheroidal_values.obl_rad1_cv_array |
+| scifort_spheroidal_values_bridge | values_obl_rad2 |  |  | scifort_obl_rad2_f64 |  | spheroidal_values.obl_rad2 |
+| scifort_spheroidal_values_bridge | values_obl_rad2_array |  |  | scifort_obl_rad2_array_f64 |  | spheroidal_values.obl_rad2_array |
+| scifort_spheroidal_values_bridge | values_obl_rad2_cv |  |  | scifort_obl_rad2_cv_f64 |  | spheroidal_values.obl_rad2_cv |
+| scifort_spheroidal_values_bridge | values_obl_rad2_cv_array |  |  | scifort_obl_rad2_cv_array_f64 |  | spheroidal_values.obl_rad2_cv_array |
+| scifort_spheroidal_values_bridge | values_pro_ang1 |  |  | scifort_pro_ang1_f64 |  | spheroidal_values.pro_ang1 |
+| scifort_spheroidal_values_bridge | values_pro_ang1_array |  |  | scifort_pro_ang1_array_f64 |  | spheroidal_values.pro_ang1_array |
+| scifort_spheroidal_values_bridge | values_pro_ang1_cv |  |  | scifort_pro_ang1_cv_f64 |  | spheroidal_values.pro_ang1_cv |
+| scifort_spheroidal_values_bridge | values_pro_ang1_cv_array |  |  | scifort_pro_ang1_cv_array_f64 |  | spheroidal_values.pro_ang1_cv_array |
+| scifort_spheroidal_values_bridge | values_pro_cv |  |  | scifort_pro_cv_f64 |  | spheroidal_values.pro_cv |
+| scifort_spheroidal_values_bridge | values_pro_cv_array |  |  | scifort_pro_cv_array_f64 |  | spheroidal_values.pro_cv_array |
+| scifort_spheroidal_values_bridge | values_pro_cv_seq |  |  | scifort_pro_cv_seq_f64 |  | spheroidal_values.pro_cv_seq |
+| scifort_spheroidal_values_bridge | values_pro_rad1 |  |  | scifort_pro_rad1_f64 |  | spheroidal_values.pro_rad1 |
+| scifort_spheroidal_values_bridge | values_pro_rad1_array |  |  | scifort_pro_rad1_array_f64 |  | spheroidal_values.pro_rad1_array |
+| scifort_spheroidal_values_bridge | values_pro_rad1_cv |  |  | scifort_pro_rad1_cv_f64 |  | spheroidal_values.pro_rad1_cv |
+| scifort_spheroidal_values_bridge | values_pro_rad1_cv_array |  |  | scifort_pro_rad1_cv_array_f64 |  | spheroidal_values.pro_rad1_cv_array |
+| scifort_spheroidal_values_bridge | values_pro_rad2 |  |  | scifort_pro_rad2_f64 |  | spheroidal_values.pro_rad2 |
+| scifort_spheroidal_values_bridge | values_pro_rad2_array |  |  | scifort_pro_rad2_array_f64 |  | spheroidal_values.pro_rad2_array |
+| scifort_spheroidal_values_bridge | values_pro_rad2_cv |  |  | scifort_pro_rad2_cv_f64 |  | spheroidal_values.pro_rad2_cv |
+| scifort_spheroidal_values_bridge | values_pro_rad2_cv_array |  |  | scifort_pro_rad2_cv_array_f64 |  | spheroidal_values.pro_rad2_cv_array |
 | scifort_student_t | t_cdf | scifort_t_cdf_f64 | scifort_t_cdf_vec_f64 |  | scifort_t_cdf_elementwise_f64 | t.cdf |
 | scifort_student_t | t_isf | scifort_t_isf_f64 | scifort_t_isf_vec_f64 |  | scifort_t_isf_elementwise_f64 | t.isf |
 | scifort_student_t | t_logcdf | scifort_t_logcdf_f64 | scifort_t_logcdf_vec_f64 |  | scifort_t_logcdf_elementwise_f64 | t.logcdf |

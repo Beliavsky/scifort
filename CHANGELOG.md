@@ -1,3 +1,15 @@
+## 2026-12-07 - Spheroidal and ellipsoidal C and Python interfaces
+
+- Add 36 scalar, paired-array and characteristic-sequence interfaces for
+  prolate/oblate spheroidal functions and ellipsoidal harmonics.
+- Preserve supplied characteristic values, coordinate derivatives and native
+  sign conventions. Add a SciFort Python helper for degree-range sizing.
+- Validate caller-owned sequence buffers and guard integer arithmetic before
+  native calls; document domains, allocation shapes and numerical limits.
+- Keep numerical bodies and the reusable generator unchanged. Check all native/C
+  paths, C/C++ clients, SciPy references, radial Wronskians and five native
+  regression programs in checked and optimized builds.
+
 ## 2026-12-06 - Kelvin and Mathieu C and Python interfaces
 
 - Add 45 interfaces: Kelvin scalar/bulk values, combined complex values and

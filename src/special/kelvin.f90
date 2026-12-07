@@ -7,6 +7,8 @@
 ! copied or adapted.
 
 module scifort_kelvin
+    !! Root-array shapes describe valid nt; invalid counts allocate empty arrays.
+    !! Numerical root failures may leave partially filled or empty native results.
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
     use scifort_constants, only : scifort_pi
     use scifort_kinds, only : dp
@@ -397,7 +399,7 @@ contains
 
     pure subroutine ber_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! number of positive ber zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of ber
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of ber
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_ber, zeros, status)
@@ -405,7 +407,7 @@ contains
 
     pure subroutine bei_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! number of positive bei zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of bei
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of bei
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_bei, zeros, status)
@@ -413,7 +415,7 @@ contains
 
     pure subroutine ker_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! number of positive ker zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of ker
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of ker
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_ker, zeros, status)
@@ -421,7 +423,7 @@ contains
 
     pure subroutine kei_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! number of positive kei zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of kei
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of kei
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_kei, zeros, status)
@@ -429,7 +431,7 @@ contains
 
     pure subroutine berp_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! positive ber-prime zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of ber derivative
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of ber derivative
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_berp, zeros, status)
@@ -437,7 +439,7 @@ contains
 
     pure subroutine beip_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! positive bei-prime zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of bei derivative
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of bei derivative
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_beip, zeros, status)
@@ -445,7 +447,7 @@ contains
 
     pure subroutine kerp_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! positive ker-prime zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of ker derivative
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of ker derivative
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_kerp, zeros, status)
@@ -453,22 +455,23 @@ contains
 
     pure subroutine keip_zeros(nt, zeros, status)
         integer, intent(in) :: nt !! positive kei-prime zeros requested, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive zeros of kei derivative
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive zeros of kei derivative
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_kelvin_zeros(nt, root_keip, zeros, status)
     end subroutine keip_zeros
 
     pure subroutine kelvin_zeros(nt, berz, beiz, kerz, keiz, berpz, beipz, kerpz, keipz, status)
+        !! All eight arrays have shape (nt) on success; later arrays may be empty after failure.
         integer, intent(in) :: nt !! zeros requested from each Kelvin family, 1..kelvin_max_zeros
-        real(dp), allocatable, intent(out) :: berz(:) !! positive zeros of ber
-        real(dp), allocatable, intent(out) :: beiz(:) !! positive zeros of bei
-        real(dp), allocatable, intent(out) :: kerz(:) !! positive zeros of ker
-        real(dp), allocatable, intent(out) :: keiz(:) !! positive zeros of kei
-        real(dp), allocatable, intent(out) :: berpz(:) !! positive zeros of ber derivative
-        real(dp), allocatable, intent(out) :: beipz(:) !! positive zeros of bei derivative
-        real(dp), allocatable, intent(out) :: kerpz(:) !! positive zeros of ker derivative
-        real(dp), allocatable, intent(out) :: keipz(:) !! positive zeros of kei derivative
+        real(dp), allocatable, intent(out) :: berz(:) !! shape (nt); positive zeros of ber
+        real(dp), allocatable, intent(out) :: beiz(:) !! shape (nt); positive zeros of bei
+        real(dp), allocatable, intent(out) :: kerz(:) !! shape (nt); positive zeros of ker
+        real(dp), allocatable, intent(out) :: keiz(:) !! shape (nt); positive zeros of kei
+        real(dp), allocatable, intent(out) :: berpz(:) !! shape (nt); positive zeros of ber derivative
+        real(dp), allocatable, intent(out) :: beipz(:) !! shape (nt); positive zeros of bei derivative
+        real(dp), allocatable, intent(out) :: kerpz(:) !! shape (nt); positive zeros of ker derivative
+        real(dp), allocatable, intent(out) :: keipz(:) !! shape (nt); positive zeros of kei derivative
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         integer :: info
@@ -520,13 +523,14 @@ contains
     end subroutine kelvin_zeros
 
     pure subroutine allocate_empty_remaining(a1, a2, a3, a4, a5, a6, a7)
-        real(dp), allocatable, intent(out) :: a1(:) !! first unused output array
-        real(dp), allocatable, intent(out), optional :: a2(:) !! second unused output array
-        real(dp), allocatable, intent(out), optional :: a3(:) !! third unused output array
-        real(dp), allocatable, intent(out), optional :: a4(:) !! fourth unused output array
-        real(dp), allocatable, intent(out), optional :: a5(:) !! fifth unused output array
-        real(dp), allocatable, intent(out), optional :: a6(:) !! sixth unused output array
-        real(dp), allocatable, intent(out), optional :: a7(:) !! seventh unused output array
+        !! Every present unused result is allocated empty, with length zero.
+        real(dp), allocatable, intent(out) :: a1(:) !! shape (0); first unused output array
+        real(dp), allocatable, intent(out), optional :: a2(:) !! shape (0); second unused output array
+        real(dp), allocatable, intent(out), optional :: a3(:) !! shape (0); third unused output array
+        real(dp), allocatable, intent(out), optional :: a4(:) !! shape (0); fourth unused output array
+        real(dp), allocatable, intent(out), optional :: a5(:) !! shape (0); fifth unused output array
+        real(dp), allocatable, intent(out), optional :: a6(:) !! shape (0); sixth unused output array
+        real(dp), allocatable, intent(out), optional :: a7(:) !! shape (0); seventh unused output array
 
         allocate(a1(0))
         if (present(a2)) allocate(a2(0))
@@ -540,7 +544,7 @@ contains
     pure subroutine compute_kelvin_zeros(nt, root_kind, zeros, status)
         integer, intent(in) :: nt !! number of positive roots requested, 1..kelvin_max_zeros
         integer, intent(in) :: root_kind !! internal Kelvin root selector
-        real(dp), allocatable, intent(out) :: zeros(:) !! first nt positive roots
+        real(dp), allocatable, intent(out) :: zeros(:) !! shape (nt); first nt positive roots
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         integer :: count

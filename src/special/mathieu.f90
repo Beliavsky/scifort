@@ -80,9 +80,11 @@ contains
     end function mathieu_b
 
     pure subroutine mathieu_even_coef(m, q, coeff, status)
+        !! On success k = max(32,m/2+25,ceiling(2*sqrt(q))+24), k <= 256.
+        !! Coefficients have lower bound one; invalid or failed solves return empty arrays.
         integer, intent(in) :: m !! nonnegative integer Mathieu order
         real(dp), intent(in) :: q !! nonnegative finite Mathieu parameter
-        real(dp), allocatable, intent(out) :: coeff(:) !! normalized Fourier coefficients in ascending harmonic order
+        real(dp), allocatable, intent(out) :: coeff(:) !! shape (k); normalized Fourier coefficients in ascending harmonic order
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input or eigensolver failure
 
         integer :: info
@@ -99,9 +101,11 @@ contains
     end subroutine mathieu_even_coef
 
     pure subroutine mathieu_odd_coef(m, q, coeff, status)
+        !! On success k = max(32,m/2+25,ceiling(2*sqrt(q))+24), k <= 256.
+        !! Coefficients have lower bound one; invalid or failed solves return empty arrays.
         integer, intent(in) :: m !! positive integer Mathieu order
         real(dp), intent(in) :: q !! nonnegative finite Mathieu parameter
-        real(dp), allocatable, intent(out) :: coeff(:) !! normalized Fourier coefficients in ascending harmonic order
+        real(dp), allocatable, intent(out) :: coeff(:) !! shape (k); normalized Fourier coefficients in ascending harmonic order
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input or eigensolver failure
 
         integer :: info
@@ -521,11 +525,13 @@ contains
     end function parity_sign
 
     pure subroutine solve_positive_mode(m, q, family, eigenvalue, coeff, status)
+        !! On success k = max(32,m/2+25,ceiling(2*sqrt(q))+24), k <= 256.
+        !! Coefficients have lower bound one; invalid or failed solves return empty arrays.
         integer, intent(in) :: m !! nonnegative integer order; odd-family requires m >= 1
         real(dp), intent(in) :: q !! nonnegative finite Mathieu parameter
         integer, intent(in) :: family !! family_even for ce/a or family_odd for se/b
         real(dp), intent(out) :: eigenvalue !! characteristic value for the requested mode
-        real(dp), allocatable, intent(out) :: coeff(:) !! normalized Fourier coefficients
+        real(dp), allocatable, intent(out) :: coeff(:) !! shape (k); normalized Fourier coefficients
         integer, intent(out) :: status !! mathieu status code
 
         integer :: eig_index

@@ -249,20 +249,24 @@ contains
     end function obl_cv
 
     pure subroutine pro_cv_seq(m, n, c, values, status)
+        !! On success count=max(0,n-m+1), including empty output when n<m.
+        !! Invalid m/c gives empty output; numerical failure may leave a partial sequence.
         integer, intent(in) :: m !! nonnegative spheroidal order
         integer, intent(in) :: n !! largest spheroidal degree requested
         real(dp), intent(in) :: c !! finite real prolate spheroidal parameter
-        real(dp), allocatable, intent(out) :: values(:) !! characteristic values for degrees m through n
+        real(dp), allocatable, intent(out) :: values(:) !! shape (count); characteristic values for degrees m through n
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input or numerical failure
 
         call spheroidal_cv_sequence(m, n, c, 1.0_dp, values, status)
     end subroutine pro_cv_seq
 
     pure subroutine obl_cv_seq(m, n, c, values, status)
+        !! On success count=max(0,n-m+1), including empty output when n<m.
+        !! Invalid m/c gives empty output; numerical failure may leave a partial sequence.
         integer, intent(in) :: m !! nonnegative spheroidal order
         integer, intent(in) :: n !! largest spheroidal degree requested
         real(dp), intent(in) :: c !! finite real oblate spheroidal parameter
-        real(dp), allocatable, intent(out) :: values(:) !! characteristic values for degrees m through n
+        real(dp), allocatable, intent(out) :: values(:) !! shape (count); characteristic values for degrees m through n
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input or numerical failure
 
         call spheroidal_cv_sequence(m, n, c, -1.0_dp, values, status)
@@ -937,10 +941,12 @@ contains
 
     pure subroutine spheroidal_minus_order_coefficients(m, n, coefficients, &
             minus_coefficients, status)
+        !! k=size(coefficients); both arrays have shape (k), including k=0.
+        !! Successful conversion needs 1 <= (n-m)/2+1 <= k.
         integer, intent(in) :: m !! nonnegative spheroidal order
         integer, intent(in) :: n !! spheroidal degree, n >= m
-        real(dp), intent(in) :: coefficients(:) !! relative coefficients a_n,k^m
-        real(dp), allocatable, intent(out) :: minus_coefficients(:) !! scaled coefficients a_n,k^-m
+        real(dp), intent(in) :: coefficients(:) !! shape (k); relative coefficients a_n,k^m
+        real(dp), allocatable, intent(out) :: minus_coefficients(:) !! shape (k); scaled coefficients a_n,k^-m
         integer, intent(out) :: status !! zero on success; nonzero on numerical failure
 
         integer :: degree
@@ -1281,13 +1287,15 @@ contains
 
     pure subroutine spheroidal_angular_coefficients(m, n, c, cv, gamma_sign, &
             dimension, coefficients, status)
+        !! Output shape is (dimension), including on numerical failure.
+        !! Required expansion target (n-m)/2+1 lies in 1..dimension.
         integer, intent(in) :: m !! nonnegative spheroidal order
         integer, intent(in) :: n !! spheroidal degree, n >= m
         real(dp), intent(in) :: c !! finite real spheroidal parameter
         real(dp), intent(in) :: cv !! precomputed SciPy-convention characteristic value
         real(dp), intent(in) :: gamma_sign !! +1 prolate; -1 oblate
         integer, intent(in) :: dimension !! finite tridiagonal expansion dimension
-        real(dp), allocatable, intent(out) :: coefficients(:) !! relative DLMF eigenvector
+        real(dp), allocatable, intent(out) :: coefficients(:) !! shape (dimension); relative DLMF eigenvector
         integer, intent(out) :: status !! zero on success; nonzero on numerical failure
 
         real(dp), allocatable :: ratios(:)
@@ -1429,11 +1437,12 @@ contains
     end subroutine phase_free_ferrers_value
 
     pure subroutine ferrers_sequence(m, max_degree, x, values, derivatives, status)
+        !! Valid inputs give count=max_degree-m+1 >= 1; invalid inputs give empty arrays.
         integer, intent(in) :: m !! nonnegative associated-Legendre order
         integer, intent(in) :: max_degree !! largest degree requested, >= m
         real(dp), intent(in) :: x !! Ferrers argument, abs(x) < 1
-        real(dp), allocatable, intent(out) :: values(:) !! P_l^m(x), l=m..max_degree
-        real(dp), allocatable, intent(out) :: derivatives(:) !! derivatives for l=m..max_degree
+        real(dp), allocatable, intent(out) :: values(:) !! shape (count); P_l^m(x), l=m..max_degree
+        real(dp), allocatable, intent(out) :: derivatives(:) !! shape (count); derivatives for l=m..max_degree
         integer, intent(out) :: status !! zero on success; nonzero on numerical failure
 
         integer :: count
@@ -1516,11 +1525,13 @@ contains
     end subroutine compensated_add
 
     pure subroutine spheroidal_cv_sequence(m, n, c, gamma_sign, values, status)
+        !! On success count=max(0,n-m+1), including empty output when n<m.
+        !! Invalid m/c gives empty output; numerical failure may leave a partial sequence.
         integer, intent(in) :: m !! nonnegative spheroidal order
         integer, intent(in) :: n !! largest spheroidal degree requested
         real(dp), intent(in) :: c !! finite real spheroidal parameter
         real(dp), intent(in) :: gamma_sign !! +1 prolate; -1 oblate
-        real(dp), allocatable, intent(out) :: values(:) !! characteristic values for degrees m through n
+        real(dp), allocatable, intent(out) :: values(:) !! shape (count); characteristic values for degrees m through n
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input or numerical failure
 
         integer :: degree
@@ -1680,8 +1691,9 @@ contains
 
     pure subroutine symmetric_tridiagonal_eigenvalue(diagonal, off_diagonal, target, &
             value, status)
-        real(dp), intent(in) :: diagonal(:) !! diagonal of a real symmetric tridiagonal matrix
-        real(dp), intent(in) :: off_diagonal(:) !! first subdiagonal, size n-1
+        !! n=size(diagonal) >= 1; off_diagonal has length n-1, including zero.
+        real(dp), intent(in) :: diagonal(:) !! shape (n); diagonal of a real symmetric tridiagonal matrix
+        real(dp), intent(in) :: off_diagonal(:) !! shape (n-1); first subdiagonal, size n-1
         integer, intent(in) :: target !! zero-based ordered eigenvalue index
         real(dp), intent(out) :: value !! requested eigenvalue
         integer, intent(out) :: status !! zero on success; nonzero on invalid/numerical failure
@@ -1760,8 +1772,9 @@ contains
     end subroutine symmetric_tridiagonal_eigenvalue
 
     pure integer function sturm_count(diagonal, off_diagonal, x, pivmin) result(count)
-        real(dp), intent(in) :: diagonal(:) !! tridiagonal diagonal
-        real(dp), intent(in) :: off_diagonal(:) !! tridiagonal first subdiagonal
+        !! n=size(diagonal) >= 1; off_diagonal has length n-1, including zero.
+        real(dp), intent(in) :: diagonal(:) !! shape (n); tridiagonal diagonal
+        real(dp), intent(in) :: off_diagonal(:) !! shape (n-1); tridiagonal first subdiagonal
         real(dp), intent(in) :: x !! trial eigenvalue
         real(dp), intent(in) :: pivmin !! minimum safe pivot magnitude
 
@@ -1781,7 +1794,7 @@ contains
     end function sturm_count
 
     pure function tridiagonal_pivmin(off_diagonal) result(value)
-        real(dp), intent(in) :: off_diagonal(:) !! tridiagonal first subdiagonal
+        real(dp), intent(in) :: off_diagonal(:) !! any length, including zero; tridiagonal first subdiagonal
         real(dp) :: value
 
         real(dp) :: largest

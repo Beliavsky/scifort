@@ -21269,6 +21269,37 @@
           "capacity": 256
         }
       }
+    },
+    "spheroidal_values": {
+      "manifests": [
+        "bindings/cabi_config/spheroidal_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {},
+      "output_dimensions": {
+        "values_pro_cv_seq": {
+          "count": 1
+        },
+        "values_obl_cv_seq": {
+          "count": 1
+        }
+      }
+    },
+    "ellipsoidal_values": {
+      "manifests": [
+        "bindings/cabi_config/ellipsoidal_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_ellip_harm": {
+          "signm": 1,
+          "signn": 1
+        },
+        "values_ellip_harm_array": {
+          "signm": 1,
+          "signn": 1
+        }
+      }
     }
   },
   "reduction_facades": {

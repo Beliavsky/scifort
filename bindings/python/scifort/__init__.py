@@ -21,6 +21,7 @@ from .kde import GaussianKDE
 from .survival import logrank, LogrankResult
 from .ecdf import ecdf, EmpiricalDistributionFunction, ECDFResult, ECDFConfidenceInterval
 from .parabolic_sequences import ParabolicCylinderSequences
+from .spheroidal_sequences import SpheroidalSequences
 
 from ._runtime import ArrayResult
 
@@ -44,6 +45,7 @@ class Scifort(API):
         self.score = Scores(self)
         self.power_transform = PowerTransforms(self._library)
         self.parabolic_cylinder_sequences = ParabolicCylinderSequences(self.parabolic_cylinder_values)
+        self.spheroidal_sequences = SpheroidalSequences(self.spheroidal_values)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

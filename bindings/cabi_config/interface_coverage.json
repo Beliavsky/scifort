@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2298,
+    "array_adapters": 2334,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3569,
-    "python": 3476,
+    "exports": 3605,
+    "python": 3512,
     "scalar": 1172
   },
   "procedures": [
@@ -10544,6 +10544,42 @@
       "module": "scifort_ecdf_bridge",
       "procedure": "ecdf_values",
       "python": "ecdf_bridge.values"
+    },
+    {
+      "array_adapter": "scifort_ellip_harm_f64",
+      "module": "scifort_ellipsoidal_values_bridge",
+      "procedure": "values_ellip_harm",
+      "python": "ellipsoidal_values.ellip_harm"
+    },
+    {
+      "array_adapter": "scifort_ellip_harm_2_f64",
+      "module": "scifort_ellipsoidal_values_bridge",
+      "procedure": "values_ellip_harm_2",
+      "python": "ellipsoidal_values.ellip_harm_2"
+    },
+    {
+      "array_adapter": "scifort_ellip_harm_2_array_f64",
+      "module": "scifort_ellipsoidal_values_bridge",
+      "procedure": "values_ellip_harm_2_array",
+      "python": "ellipsoidal_values.ellip_harm_2_array"
+    },
+    {
+      "array_adapter": "scifort_ellip_harm_array_f64",
+      "module": "scifort_ellipsoidal_values_bridge",
+      "procedure": "values_ellip_harm_array",
+      "python": "ellipsoidal_values.ellip_harm_array"
+    },
+    {
+      "array_adapter": "scifort_ellip_normal_f64",
+      "module": "scifort_ellipsoidal_values_bridge",
+      "procedure": "values_ellip_normal",
+      "python": "ellipsoidal_values.ellip_normal"
+    },
+    {
+      "array_adapter": "scifort_ellip_normal_array_f64",
+      "module": "scifort_ellipsoidal_values_bridge",
+      "procedure": "values_ellip_normal_array",
+      "python": "ellipsoidal_values.ellip_normal_array"
     },
     {
       "bulk": "scifort_erlang_cdf_vec_f64",
@@ -24385,6 +24421,186 @@
       "module": "scifort_spherical_bessel_values_bridge",
       "procedure": "values_spherical_yn_array",
       "python": "spherical_bessel_values.spherical_yn_array"
+    },
+    {
+      "array_adapter": "scifort_obl_ang1_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_ang1",
+      "python": "spheroidal_values.obl_ang1"
+    },
+    {
+      "array_adapter": "scifort_obl_ang1_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_ang1_array",
+      "python": "spheroidal_values.obl_ang1_array"
+    },
+    {
+      "array_adapter": "scifort_obl_ang1_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_ang1_cv",
+      "python": "spheroidal_values.obl_ang1_cv"
+    },
+    {
+      "array_adapter": "scifort_obl_ang1_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_ang1_cv_array",
+      "python": "spheroidal_values.obl_ang1_cv_array"
+    },
+    {
+      "array_adapter": "scifort_obl_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_cv",
+      "python": "spheroidal_values.obl_cv"
+    },
+    {
+      "array_adapter": "scifort_obl_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_cv_array",
+      "python": "spheroidal_values.obl_cv_array"
+    },
+    {
+      "array_adapter": "scifort_obl_cv_seq_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_cv_seq",
+      "python": "spheroidal_values.obl_cv_seq"
+    },
+    {
+      "array_adapter": "scifort_obl_rad1_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad1",
+      "python": "spheroidal_values.obl_rad1"
+    },
+    {
+      "array_adapter": "scifort_obl_rad1_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad1_array",
+      "python": "spheroidal_values.obl_rad1_array"
+    },
+    {
+      "array_adapter": "scifort_obl_rad1_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad1_cv",
+      "python": "spheroidal_values.obl_rad1_cv"
+    },
+    {
+      "array_adapter": "scifort_obl_rad1_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad1_cv_array",
+      "python": "spheroidal_values.obl_rad1_cv_array"
+    },
+    {
+      "array_adapter": "scifort_obl_rad2_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad2",
+      "python": "spheroidal_values.obl_rad2"
+    },
+    {
+      "array_adapter": "scifort_obl_rad2_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad2_array",
+      "python": "spheroidal_values.obl_rad2_array"
+    },
+    {
+      "array_adapter": "scifort_obl_rad2_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad2_cv",
+      "python": "spheroidal_values.obl_rad2_cv"
+    },
+    {
+      "array_adapter": "scifort_obl_rad2_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_obl_rad2_cv_array",
+      "python": "spheroidal_values.obl_rad2_cv_array"
+    },
+    {
+      "array_adapter": "scifort_pro_ang1_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_ang1",
+      "python": "spheroidal_values.pro_ang1"
+    },
+    {
+      "array_adapter": "scifort_pro_ang1_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_ang1_array",
+      "python": "spheroidal_values.pro_ang1_array"
+    },
+    {
+      "array_adapter": "scifort_pro_ang1_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_ang1_cv",
+      "python": "spheroidal_values.pro_ang1_cv"
+    },
+    {
+      "array_adapter": "scifort_pro_ang1_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_ang1_cv_array",
+      "python": "spheroidal_values.pro_ang1_cv_array"
+    },
+    {
+      "array_adapter": "scifort_pro_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_cv",
+      "python": "spheroidal_values.pro_cv"
+    },
+    {
+      "array_adapter": "scifort_pro_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_cv_array",
+      "python": "spheroidal_values.pro_cv_array"
+    },
+    {
+      "array_adapter": "scifort_pro_cv_seq_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_cv_seq",
+      "python": "spheroidal_values.pro_cv_seq"
+    },
+    {
+      "array_adapter": "scifort_pro_rad1_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad1",
+      "python": "spheroidal_values.pro_rad1"
+    },
+    {
+      "array_adapter": "scifort_pro_rad1_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad1_array",
+      "python": "spheroidal_values.pro_rad1_array"
+    },
+    {
+      "array_adapter": "scifort_pro_rad1_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad1_cv",
+      "python": "spheroidal_values.pro_rad1_cv"
+    },
+    {
+      "array_adapter": "scifort_pro_rad1_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad1_cv_array",
+      "python": "spheroidal_values.pro_rad1_cv_array"
+    },
+    {
+      "array_adapter": "scifort_pro_rad2_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad2",
+      "python": "spheroidal_values.pro_rad2"
+    },
+    {
+      "array_adapter": "scifort_pro_rad2_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad2_array",
+      "python": "spheroidal_values.pro_rad2_array"
+    },
+    {
+      "array_adapter": "scifort_pro_rad2_cv_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad2_cv",
+      "python": "spheroidal_values.pro_rad2_cv"
+    },
+    {
+      "array_adapter": "scifort_pro_rad2_cv_array_f64",
+      "module": "scifort_spheroidal_values_bridge",
+      "procedure": "values_pro_rad2_cv_array",
+      "python": "spheroidal_values.pro_rad2_cv_array"
     },
     {
       "bulk": "scifort_t_cdf_vec_f64",

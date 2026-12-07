@@ -5467,3 +5467,16 @@ angular and modified/radial values, with native coordinate derivatives.
 zero-filled. The optional buffer capacity defaults to 256.
 See [Kelvin and Mathieu contracts](../../docs/kelvin_mathieu_c_api.md) for
 coordinate units, coefficient capacity queries, integer guards and examples.
+
+## Spheroidal and ellipsoidal functions
+
+`api.spheroidal_values` provides scalar/paired prolate and oblate characteristic,
+angular and radial functions, with coordinate derivatives and supplied-
+characteristic-value variants. `api.spheroidal_sequences.pro_cv_seq(m,n,c)`
+and `obl_cv_seq(m,n,c)` compute output lengths for degrees `m..n`; empty ranges
+are valid. Raw sequence methods also accept an explicit `count`.
+`api.ellipsoidal_values` provides scalar/paired `ellip_harm`, `ellip_harm_2`
+and `ellip_normal`; first-kind sign controls are uniform across a batch and
+default to one in Python.
+See [spheroidal and ellipsoidal contracts](../../docs/spheroidal_ellipsoidal_c_api.md)
+for domains, argument order, buffer sizes, integer guards and numerical limits.

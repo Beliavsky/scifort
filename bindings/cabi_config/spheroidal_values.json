@@ -1,0 +1,983 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/spheroidal_values_bridge.f90",
+  "module": "scifort_spheroidal_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_spheroidal_values",
+  "header_guard": "SCIFORT_GENERATED_SPHEROIDAL_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_pro_cv": {
+      "symbol": "scifort_pro_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_pro_cv_array": {
+      "symbol": "scifort_pro_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_pro_ang1": {
+      "symbol": "scifort_pro_ang1_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_ang1 with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_pro_ang1_array": {
+      "symbol": "scifort_pro_ang1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_ang1 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_pro_ang1_cv": {
+      "symbol": "scifort_pro_ang1_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_ang1_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_pro_ang1_cv_array": {
+      "symbol": "scifort_pro_ang1_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "cv": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_ang1_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_pro_rad1": {
+      "symbol": "scifort_pro_rad1_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad1 with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_pro_rad1_array": {
+      "symbol": "scifort_pro_rad1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad1 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_pro_rad1_cv": {
+      "symbol": "scifort_pro_rad1_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad1_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_pro_rad1_cv_array": {
+      "symbol": "scifort_pro_rad1_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "cv": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad1_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_pro_rad2": {
+      "symbol": "scifort_pro_rad2_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad2 with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_pro_rad2_array": {
+      "symbol": "scifort_pro_rad2_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad2 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_pro_rad2_cv": {
+      "symbol": "scifort_pro_rad2_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad2_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_pro_rad2_cv_array": {
+      "symbol": "scifort_pro_rad2_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "cv": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_rad2_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_pro_cv_seq": {
+      "symbol": "scifort_pro_cv_seq_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate pro_cv_seq with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3
+    },
+    "values_obl_cv": {
+      "symbol": "scifort_obl_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_obl_cv_array": {
+      "symbol": "scifort_obl_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_obl_ang1": {
+      "symbol": "scifort_obl_ang1_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_ang1 with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_obl_ang1_array": {
+      "symbol": "scifort_obl_ang1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_ang1 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_obl_ang1_cv": {
+      "symbol": "scifort_obl_ang1_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_ang1_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_obl_ang1_cv_array": {
+      "symbol": "scifort_obl_ang1_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "cv": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_ang1_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_obl_rad1": {
+      "symbol": "scifort_obl_rad1_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad1 with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_obl_rad1_array": {
+      "symbol": "scifort_obl_rad1_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad1 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_obl_rad1_cv": {
+      "symbol": "scifort_obl_rad1_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad1_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_obl_rad1_cv_array": {
+      "symbol": "scifort_obl_rad1_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "cv": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad1_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_obl_rad2": {
+      "symbol": "scifort_obl_rad2_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad2 with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_obl_rad2_array": {
+      "symbol": "scifort_obl_rad2_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad2 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_obl_rad2_cv": {
+      "symbol": "scifort_obl_rad2_cv_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad2_cv with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "scalar_only": true
+    },
+    "values_obl_rad2_cv_array": {
+      "symbol": "scifort_obl_rad2_cv_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "m": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "c": [
+          "count"
+        ],
+        "cv": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ],
+        "derivative": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_rad2_cv on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_obl_cv_seq": {
+      "symbol": "scifort_obl_cv_seq_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate obl_cv_seq with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "m": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired-array length or exact characteristic sequence length",
+    "m": "spheroidal order; ABI range -32766..32766",
+    "n": "degree; ABI range -32766..32766",
+    "c": "finite real spheroidal parameter",
+    "value": "native function value",
+    "status": "0 valid call; 1 invalid shape/unsafe integer; native errors retained",
+    "x": "coordinate; angular abs(x)<1; prolate radial x>1; oblate radial x>=0",
+    "derivative": "first derivative with respect to x",
+    "cv": "precomputed SciPy-convention characteristic value",
+    "values": "characteristic values in degree order"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/spheroidal_values_generated.f90",
+    "header": "include/scifort_generated_spheroidal_values.h",
+    "coverage": "bindings/cabi_config/spheroidal_values_coverage.json",
+    "shape_documentation": "docs/spheroidal_values_shapes.md"
+  }
+}

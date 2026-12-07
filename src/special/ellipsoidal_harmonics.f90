@@ -161,13 +161,15 @@ contains
     end function ellip_normal
 
     pure subroutine lame_coefficients(h2, k2, n, p, signm, signn, coefficients, cls, status)
+        !! With r=n/2, k=r+1 for K, n-r for L/M, and r for N; valid classes have k>=1.
+        !! Successful coefficients have shape (k); invalid/failed solves return an empty array.
         real(dp), intent(in) :: h2 !! squared first focal semiaxis
         real(dp), intent(in) :: k2 !! squared second focal semiaxis
         integer, intent(in) :: n !! nonnegative polynomial degree
         integer, intent(in) :: p !! harmonic order in [1, 2*n+1]
         integer, intent(in) :: signm !! L/N square-root sign, +1 or -1
         integer, intent(in) :: signn !! M/N square-root sign, +1 or -1
-        real(dp), allocatable, intent(out) :: coefficients(:) !! Lame polynomial coefficients
+        real(dp), allocatable, intent(out) :: coefficients(:) !! shape (k); Lame polynomial coefficients
         integer, intent(out) :: cls !! internal K/L/M/N family code
         integer, intent(out) :: status !! ellipsoidal status code
 
@@ -329,12 +331,13 @@ contains
     end subroutine lame_coefficients
 
     pure function evaluate_lame(h2, k2, n, cls, s, coefficients, signm, signn) result(value)
+        !! With r=n/2, k=r+1 for K, n-r for L/M, and r for N; valid classes have k>=1.
         real(dp), intent(in) :: h2 !! squared first focal semiaxis
         real(dp), intent(in) :: k2 !! squared second focal semiaxis
         integer, intent(in) :: n !! polynomial degree
         integer, intent(in) :: cls !! internal K/L/M/N family code
         real(dp), intent(in) :: s !! real coordinate
-        real(dp), intent(in) :: coefficients(:) !! normalized polynomial coefficients
+        real(dp), intent(in) :: coefficients(:) !! shape (k); normalized polynomial coefficients
         integer, intent(in) :: signm !! L/N square-root sign
         integer, intent(in) :: signn !! M/N square-root sign
         real(dp) :: value
@@ -409,12 +412,13 @@ contains
     end function evaluate_lame
 
     pure function second_kind_integral(h2, k2, n, cls, s, coefficients) result(value)
+        !! With r=n/2, k=r+1 for K, n-r for L/M, and r for N; valid classes have k>=1.
         real(dp), intent(in) :: h2 !! squared first focal semiaxis
         real(dp), intent(in) :: k2 !! squared second focal semiaxis
         integer, intent(in) :: n !! polynomial degree
         integer, intent(in) :: cls !! internal K/L/M/N family code
         real(dp), intent(in) :: s !! positive external coordinate, >= sqrt(k2)
-        real(dp), intent(in) :: coefficients(:) !! normalized polynomial coefficients
+        real(dp), intent(in) :: coefficients(:) !! shape (k); normalized polynomial coefficients
         real(dp) :: value
 
         value = adaptive_integral(1, 0.0_dp, 0.5_dp * scifort_pi, h2, k2, n, cls, &
@@ -422,11 +426,12 @@ contains
     end function second_kind_integral
 
     pure subroutine normal_moments(h2, k2, n, cls, coefficients, a0, a2, b0, b2)
+        !! With r=n/2, k=r+1 for K, n-r for L/M, and r for N; valid classes have k>=1.
         real(dp), intent(in) :: h2 !! squared first focal semiaxis
         real(dp), intent(in) :: k2 !! squared second focal semiaxis
         integer, intent(in) :: n !! polynomial degree
         integer, intent(in) :: cls !! internal K/L/M/N family code
-        real(dp), intent(in) :: coefficients(:) !! normalized polynomial coefficients
+        real(dp), intent(in) :: coefficients(:) !! shape (k); normalized polynomial coefficients
         real(dp), intent(out) :: a0 !! outer-coordinate zeroth moment
         real(dp), intent(out) :: a2 !! outer-coordinate second moment
         real(dp), intent(out) :: b0 !! inner-coordinate zeroth moment
@@ -442,6 +447,7 @@ contains
 
     pure recursive function adaptive_integral(mode, left, right, h2, k2, n, cls, &
             s_external, coefficients, depth) result(value)
+        !! With r=n/2, k=r+1 for K, n-r for L/M, and r for N; valid classes have k>=1.
         integer, intent(in) :: mode !! integrand selector, 1 through 5
         real(dp), intent(in) :: left !! lower integration angle
         real(dp), intent(in) :: right !! upper integration angle
@@ -450,7 +456,7 @@ contains
         integer, intent(in) :: n !! polynomial degree
         integer, intent(in) :: cls !! internal K/L/M/N family code
         real(dp), intent(in) :: s_external !! positive external coordinate for mode 1
-        real(dp), intent(in) :: coefficients(:) !! normalized polynomial coefficients
+        real(dp), intent(in) :: coefficients(:) !! shape (k); normalized polynomial coefficients
         integer, intent(in) :: depth !! current adaptive subdivision depth
         real(dp) :: value
 
@@ -488,6 +494,7 @@ contains
 
     pure function gauss16_interval(mode, left, right, h2, k2, n, cls, &
             s_external, coefficients) result(value)
+        !! With r=n/2, k=r+1 for K, n-r for L/M, and r for N; valid classes have k>=1.
         integer, intent(in) :: mode !! integrand selector, 1 through 5
         real(dp), intent(in) :: left !! lower integration angle
         real(dp), intent(in) :: right !! upper integration angle
@@ -496,7 +503,7 @@ contains
         integer, intent(in) :: n !! polynomial degree
         integer, intent(in) :: cls !! internal K/L/M/N family code
         real(dp), intent(in) :: s_external !! positive external coordinate for mode 1
-        real(dp), intent(in) :: coefficients(:) !! normalized polynomial coefficients
+        real(dp), intent(in) :: coefficients(:) !! shape (k); normalized polynomial coefficients
         real(dp) :: value
 
         integer :: i
@@ -520,6 +527,7 @@ contains
 
     pure function ellipsoidal_integrand(mode, theta, h2, k2, n, cls, &
             s_external, coefficients) result(value)
+        !! With r=n/2, k=r+1 for K, n-r for L/M, and r for N; valid classes have k>=1.
         integer, intent(in) :: mode !! integrand selector, 1 through 5
         real(dp), intent(in) :: theta !! transformed integration angle
         real(dp), intent(in) :: h2 !! squared first focal semiaxis
@@ -527,7 +535,7 @@ contains
         integer, intent(in) :: n !! polynomial degree
         integer, intent(in) :: cls !! internal K/L/M/N family code
         real(dp), intent(in) :: s_external !! positive external coordinate for mode 1
-        real(dp), intent(in) :: coefficients(:) !! normalized polynomial coefficients
+        real(dp), intent(in) :: coefficients(:) !! shape (k); normalized polynomial coefficients
         real(dp) :: value
 
         real(dp) :: c

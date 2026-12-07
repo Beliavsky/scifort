@@ -13837,3 +13837,24 @@ SciPy comparisons at that point use a separate tolerance because its installed
 values differ from the high-precision references by up to about 9.3e-10
 relatively. mpmath was used for local reference checking, not as a new runtime
 or test dependency. No third-party implementation source is copied or imported.
+
+## Spheroidal and ellipsoidal ABI transport (2026-12-07)
+
+Original MIT bridges `src/c_api/spheroidal_values_bridge.f90` and
+`src/c_api/ellipsoidal_values_bridge.f90` call the existing native procedures.
+They add scalar/paired-array transport, checked sequence allocation staging,
+integer safety guards and caller-owned explicit-shape C adapters. The Python
+helper `bindings/python/scifort/spheroidal_sequences.py` computes the native
+degree-range length; this project convention remains outside the reusable
+generator. No generator implementation or numerical algorithm is changed.
+The native source edits document array shapes and allocation behavior only.
+
+Existing spheroidal DLMF chapter 30 provenance remains applicable. The
+ellipsoidal implementation retains its BSD-2-Clause license and Bardhan,
+Knepley and Padmanabhan notices, its existing SciPy adaptation record, and the
+full license already recorded in `THIRD_PARTY_LICENSES.md`. The new MIT
+transport does not relicense that implementation or its dependencies.
+
+Tests cross-check installed SciPy 1.15.3 public APIs, degree-zero identities,
+angular finite differences and radial Wronskians, without copying implementation
+source. No third-party source or dependency is imported in this batch.

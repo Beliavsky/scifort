@@ -202,5 +202,7 @@
   "parabolic_cylinder_values.json",
   "complex_hypergeometric_values.json",
   "kelvin_values.json",
-  "mathieu_values.json"
+  "mathieu_values.json",
+  "spheroidal_values.json",
+  "ellipsoidal_values.json"
 ]

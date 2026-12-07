@@ -1,0 +1,233 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/ellipsoidal_values_bridge.f90",
+  "module": "scifort_ellipsoidal_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_ellipsoidal_values",
+  "header_guard": "SCIFORT_GENERATED_ELLIPSOIDAL_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_ellip_harm": {
+      "symbol": "scifort_ellip_harm_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ellip_harm with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "p": {
+          "minimum": -65533,
+          "maximum": 65533
+        },
+        "signm": {
+          "minimum": -1,
+          "maximum": 1
+        },
+        "signn": {
+          "minimum": -1,
+          "maximum": 1
+        }
+      },
+      "scalar_only": true
+    },
+    "values_ellip_harm_array": {
+      "symbol": "scifort_ellip_harm_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h2": [
+          "count"
+        ],
+        "k2": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "s": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ellip_harm on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "p": {
+          "minimum": -65533,
+          "maximum": 65533
+        },
+        "signm": {
+          "minimum": -1,
+          "maximum": 1
+        },
+        "signn": {
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "values_ellip_harm_2": {
+      "symbol": "scifort_ellip_harm_2_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ellip_harm_2 with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "p": {
+          "minimum": -65533,
+          "maximum": 65533
+        }
+      },
+      "scalar_only": true
+    },
+    "values_ellip_harm_2_array": {
+      "symbol": "scifort_ellip_harm_2_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h2": [
+          "count"
+        ],
+        "k2": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "s": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ellip_harm_2 on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "p": {
+          "minimum": -65533,
+          "maximum": 65533
+        }
+      }
+    },
+    "values_ellip_normal": {
+      "symbol": "scifort_ellip_normal_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ellip_normal with native conventions.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "p": {
+          "minimum": -65533,
+          "maximum": 65533
+        }
+      },
+      "scalar_only": true
+    },
+    "values_ellip_normal_array": {
+      "symbol": "scifort_ellip_normal_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "h2": [
+          "count"
+        ],
+        "k2": [
+          "count"
+        ],
+        "n": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate ellip_normal on paired arrays.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "p": {
+          "minimum": -65533,
+          "maximum": 65533
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired-array length",
+    "h2": "squared first focal semiaxis, finite and positive",
+    "k2": "squared second focal semiaxis, finite and greater than h2",
+    "n": "degree; ABI range -32766..32766",
+    "p": "harmonic order in 1..2*n+1; ABI range -65533..65533",
+    "s": "real ellipsoidal coordinate; second kind requires abs(s)>=sqrt(k2)",
+    "signm": "L/N square-root sign, +/-1; Python default +1",
+    "signn": "M/N square-root sign, +/-1; Python default +1",
+    "value": "native function value",
+    "status": "0 valid call; 1 invalid shape/unsafe integer; native errors retained"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/ellipsoidal_values_generated.f90",
+    "header": "include/scifort_generated_ellipsoidal_values.h",
+    "coverage": "bindings/cabi_config/ellipsoidal_values_coverage.json",
+    "shape_documentation": "docs/ellipsoidal_values_shapes.md"
+  }
+}
