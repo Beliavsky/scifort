@@ -13879,3 +13879,25 @@ Integration tests use installed SciPy 1.15.3 public coefficient and root APIs,
 polynomial residuals and exact quadrature moments as cross-checks. Native/C
 agreement also covers every family and both coefficient normalizations.
 No third-party implementation source or new dependency is imported.
+
+## Bessel-integral, complex-zero and number-sequence ABI transport (2026-12-07)
+
+Original MIT bridges `src/c_api/bessel_integrals_bridge.f90`,
+`src/c_api/complex_zeros_bridge.f90` and
+`src/c_api/integer_sequences_bridge.f90` call the existing native numerical
+routines. They add scalar/paired-array transport, integer/count guards and
+staging of allocated results before copying into caller-owned C buffers.
+The native source changes only document shapes, lower bounds and error outputs.
+No numerical algorithm, coefficient, recurrence or stopping rule is changed;
+the reusable generator implementation is unchanged and project-independent.
+
+Existing DLMF 10.22/10.43 Bessel-integral, DLMF 7.13 complex-zero, DLMF
+chapter 24 Bernoulli/Euler and Concrete Mathematics Stirling provenance remains
+applicable. The existing Bessel and zeta dependency licenses and notices are
+retained unchanged; MIT transport does not relicense those dependencies.
+
+Tests use installed SciPy 1.15.3 public APIs, numerical references already in
+native regressions, derivative identities, root residuals and an independently
+evaluated exact-integer Stirling recurrence. No SciPy or other third-party
+implementation source is copied, translated or imported. No new dependency
+is added.

@@ -206,5 +206,8 @@
   "spheroidal_values.json",
   "ellipsoidal_values.json",
   "polynomial_coefficients.json",
-  "polynomial_quadrature.json"
+  "polynomial_quadrature.json",
+  "bessel_integrals.json",
+  "complex_zeros.json",
+  "integer_sequences.json"
 ]

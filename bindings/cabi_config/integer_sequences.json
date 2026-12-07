@@ -1,0 +1,158 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/integer_sequences_bridge.f90",
+  "module": "scifort_integer_sequences_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_integer_sequences",
+  "header_guard": "SCIFORT_GENERATED_INTEGER_SEQUENCES_H",
+  "functions": {},
+  "subroutines": {
+    "values_bernoulli": {
+      "symbol": "scifort_bernoulli_numbers_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native bernoulli values.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_euler": {
+      "symbol": "scifort_euler_numbers_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "values": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native euler values.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": 0,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "values"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": {
+          "argument": "n",
+          "offset": 1
+        }
+      }
+    },
+    "values_stirling2": {
+      "symbol": "scifort_stirling2_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native stirling2 values.",
+      "shape_contract": true,
+      "scalar_only": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "k": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    },
+    "values_stirling2_array": {
+      "symbol": "scifort_stirling2_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "n": [
+          "count"
+        ],
+        "k": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native stirling2_array values.",
+      "shape_contract": true,
+      "integer_limits": {
+        "n": {
+          "minimum": -32766,
+          "maximum": 32766
+        },
+        "k": {
+          "minimum": -32766,
+          "maximum": 32766
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired length or exact sequence length",
+    "x": "real integration argument; negative Y/K outputs are NaN",
+    "ij0": "native J0-related integral",
+    "iy0": "native Y0-related integral",
+    "ii0": "native I0-related integral",
+    "ik0": "native K0-related integral",
+    "status": "0 valid call; 1 invalid request; 2 numerical failure; 3 allocation shape error",
+    "nt": "number of first-quadrant nonzero roots, 1..32766",
+    "zeros": "first-quadrant nonzero roots in increasing magnitude order",
+    "zeros_sine": "first-quadrant Fresnel S roots in increasing magnitude order",
+    "zeros_cosine": "first-quadrant Fresnel C roots in increasing magnitude order",
+    "n": "highest number index or set size; ABI magnitude <= 32766",
+    "k": "number of nonempty subsets; ABI magnitude <= 32766",
+    "values": "number sequence for indices 0 through n",
+    "value": "binary64 Stirling number of the second kind"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/integer_sequences_generated.f90",
+    "header": "include/scifort_generated_integer_sequences.h",
+    "coverage": "bindings/cabi_config/integer_sequences_coverage.json",
+    "shape_documentation": "docs/integer_sequences_shapes.md"
+  }
+}

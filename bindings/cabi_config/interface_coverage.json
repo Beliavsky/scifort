@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2364,
+    "array_adapters": 2380,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3635,
-    "python": 3542,
+    "exports": 3651,
+    "python": 3558,
     "scalar": 1172
   },
   "procedures": [
@@ -629,6 +629,54 @@
       "module": "scifort_bessel_derivatives_bridge",
       "procedure": "values_yvp_array",
       "python": "bessel_derivatives.yvp_array"
+    },
+    {
+      "array_adapter": "scifort_it2i0k0_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_it2i0k0",
+      "python": "bessel_integrals.it2i0k0"
+    },
+    {
+      "array_adapter": "scifort_it2i0k0_array_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_it2i0k0_array",
+      "python": "bessel_integrals.it2i0k0_array"
+    },
+    {
+      "array_adapter": "scifort_it2j0y0_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_it2j0y0",
+      "python": "bessel_integrals.it2j0y0"
+    },
+    {
+      "array_adapter": "scifort_it2j0y0_array_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_it2j0y0_array",
+      "python": "bessel_integrals.it2j0y0_array"
+    },
+    {
+      "array_adapter": "scifort_iti0k0_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_iti0k0",
+      "python": "bessel_integrals.iti0k0"
+    },
+    {
+      "array_adapter": "scifort_iti0k0_array_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_iti0k0_array",
+      "python": "bessel_integrals.iti0k0_array"
+    },
+    {
+      "array_adapter": "scifort_itj0y0_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_itj0y0",
+      "python": "bessel_integrals.itj0y0"
+    },
+    {
+      "array_adapter": "scifort_itj0y0_array_f64",
+      "module": "scifort_bessel_integrals_bridge",
+      "procedure": "values_itj0y0_array",
+      "python": "bessel_integrals.itj0y0_array"
     },
     {
       "bulk_generated": false,
@@ -4760,6 +4808,30 @@
       "module": "scifort_complex_spherical_bessel_values_bridge",
       "procedure": "values_spherical_yn_array",
       "python": "complex_spherical_bessel_values.spherical_yn_array"
+    },
+    {
+      "array_adapter": "scifort_erf_zeros_f64",
+      "module": "scifort_complex_zeros_bridge",
+      "procedure": "values_erf_zeros",
+      "python": "complex_zeros.erf_zeros"
+    },
+    {
+      "array_adapter": "scifort_fresnel_zeros_f64",
+      "module": "scifort_complex_zeros_bridge",
+      "procedure": "values_fresnel_zeros",
+      "python": "complex_zeros.fresnel_zeros"
+    },
+    {
+      "array_adapter": "scifort_fresnelc_zeros_f64",
+      "module": "scifort_complex_zeros_bridge",
+      "procedure": "values_fresnelc_zeros",
+      "python": "complex_zeros.fresnelc_zeros"
+    },
+    {
+      "array_adapter": "scifort_fresnels_zeros_f64",
+      "module": "scifort_complex_zeros_bridge",
+      "procedure": "values_fresnels_zeros",
+      "python": "complex_zeros.fresnels_zeros"
     },
     {
       "array_adapter": "scifort_alpha_loglikelihood_f64",
@@ -16380,6 +16452,30 @@
       "python": "hypsecant.sf",
       "scalar": "scifort_hypsecant_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_bernoulli_numbers_f64",
+      "module": "scifort_integer_sequences_bridge",
+      "procedure": "values_bernoulli",
+      "python": "integer_sequences.bernoulli"
+    },
+    {
+      "array_adapter": "scifort_euler_numbers_f64",
+      "module": "scifort_integer_sequences_bridge",
+      "procedure": "values_euler",
+      "python": "integer_sequences.euler"
+    },
+    {
+      "array_adapter": "scifort_stirling2_f64",
+      "module": "scifort_integer_sequences_bridge",
+      "procedure": "values_stirling2",
+      "python": "integer_sequences.stirling2"
+    },
+    {
+      "array_adapter": "scifort_stirling2_array_f64",
+      "module": "scifort_integer_sequences_bridge",
+      "procedure": "values_stirling2_array",
+      "python": "integer_sequences.stirling2_array"
     },
     {
       "array_adapter": "scifort_shichi_f64",

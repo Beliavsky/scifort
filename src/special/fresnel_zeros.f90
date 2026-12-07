@@ -29,9 +29,11 @@ module scifort_fresnel_zeros
 contains
 
     pure subroutine fresnel_zeros(nt, zeros_sine, zeros_cosine, status)
+        !! Successful arrays have shape (nt); invalid requests return empty arrays.
+        !! On numerical failure arrays may be partial; combined outputs can differ in length.
         integer, intent(in) :: nt !! number of first-quadrant zeros requested, >= 1
-        complex(dp), allocatable, intent(out) :: zeros_sine(:) !! first nt zeros of Fresnel S
-        complex(dp), allocatable, intent(out) :: zeros_cosine(:) !! first nt zeros of Fresnel C
+        complex(dp), allocatable, intent(out) :: zeros_sine(:) !! shape (nt) on success; first nt zeros of Fresnel S
+        complex(dp), allocatable, intent(out) :: zeros_cosine(:) !! shape (nt) on success; first nt zeros of Fresnel C
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         integer :: info
@@ -47,25 +49,31 @@ contains
     end subroutine fresnel_zeros
 
     pure subroutine fresnels_zeros(nt, zeros, status)
+        !! Successful arrays have shape (nt); invalid requests return empty arrays.
+        !! On numerical failure arrays retain length nt with partial/NaN entries.
         integer, intent(in) :: nt !! number of first-quadrant S zeros requested, >= 1
-        complex(dp), allocatable, intent(out) :: zeros(:) !! first nt zeros of Fresnel S
+        complex(dp), allocatable, intent(out) :: zeros(:) !! shape (nt) on success; first nt zeros of Fresnel S
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_fresnel_zeros(nt, root_s, zeros, status)
     end subroutine fresnels_zeros
 
     pure subroutine fresnelc_zeros(nt, zeros, status)
+        !! Successful arrays have shape (nt); invalid requests return empty arrays.
+        !! On numerical failure arrays retain length nt with partial/NaN entries.
         integer, intent(in) :: nt !! number of first-quadrant C zeros requested, >= 1
-        complex(dp), allocatable, intent(out) :: zeros(:) !! first nt zeros of Fresnel C
+        complex(dp), allocatable, intent(out) :: zeros(:) !! shape (nt) on success; first nt zeros of Fresnel C
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         call compute_fresnel_zeros(nt, root_c, zeros, status)
     end subroutine fresnelc_zeros
 
     pure subroutine compute_fresnel_zeros(nt, root_kind, zeros, status)
+        !! Successful arrays have shape (nt); invalid requests return empty arrays.
+        !! On numerical failure arrays retain length nt with partial/NaN entries.
         integer, intent(in) :: nt !! number of first-quadrant zeros requested, >= 1
         integer, intent(in) :: root_kind !! root_s or root_c
-        complex(dp), allocatable, intent(out) :: zeros(:) !! refined first-quadrant zeros
+        complex(dp), allocatable, intent(out) :: zeros(:) !! shape (nt) on success; refined first-quadrant zeros
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         integer :: k

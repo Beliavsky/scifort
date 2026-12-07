@@ -5491,3 +5491,14 @@ coefficient one. `api.polynomial_quadrature` exposes the corresponding 15
 scalar total weight `mu`. Python derives the output lengths from `n`.
 See [coefficient and quadrature contracts](../../docs/orthogonal_construction_c_api.md)
 for family domains, normalizations, caller-owned buffers and numerical limits.
+
+## Bessel integrals, complex zeros and number sequences
+
+`api.bessel_integrals` provides scalar/array pairs for `itj0y0`, `it2j0y0`,
+`iti0k0` and `it2i0k0`. `api.complex_zeros` provides first-quadrant erf and
+Fresnel S/C zero arrays, including the combined Fresnel call.
+`api.integer_sequences` provides Bernoulli and Euler number sequences indexed
+from zero, plus scalar/paired-array Stirling numbers of the second kind.
+These are binary64 number sequences, distinct from probability distributions.
+See [integral and sequence contracts](../../docs/integral_sequence_c_api.md)
+for endpoints, output ordering, lengths, complex layout and caller buffers.

@@ -30,8 +30,9 @@ module scifort_integer_sequences
 contains
 
     pure subroutine bernoulli(n, values, status)
+        !! Success allocates shape (n+1) with bounds 0:n; invalid n gives shape (0).
         integer, intent(in) :: n !! highest Bernoulli index requested, >= 0
-        real(dp), allocatable, intent(out) :: values(:) !! B_0 through B_n, indexed 0:n
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n+1) on success; B_0 through B_n, indexed 0:n
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
         integer :: k
@@ -67,8 +68,9 @@ contains
     end subroutine bernoulli
 
     pure subroutine euler(n, values, status)
+        !! Success allocates shape (n+1) with bounds 0:n; invalid n gives shape (0).
         integer, intent(in) :: n !! highest Euler-number index requested, >= 0
-        real(dp), allocatable, intent(out) :: values(:) !! E_0 through E_n, indexed 0:n
+        real(dp), allocatable, intent(out) :: values(:) !! shape (n+1) on success; E_0 through E_n, indexed 0:n
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
         integer :: even_index

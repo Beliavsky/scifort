@@ -23,8 +23,10 @@ module scifort_erf_zeros
 contains
 
     pure subroutine erf_zeros(nt, zeros, status)
+        !! Successful arrays have shape (nt); invalid requests return empty arrays.
+        !! On numerical failure arrays retain length nt with partial/NaN entries.
         integer, intent(in) :: nt !! number of first-quadrant nonzero erf zeros requested, >= 1
-        complex(dp), allocatable, intent(out) :: zeros(:) !! first nt zeros ordered by magnitude
+        complex(dp), allocatable, intent(out) :: zeros(:) !! shape (nt) on success; first nt zeros ordered by magnitude
         integer, intent(out), optional :: status !! status: 0 success; nonzero otherwise
 
         integer :: info

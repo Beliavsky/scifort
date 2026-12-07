@@ -12793,6 +12793,144 @@ class Bessel_derivatives(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('yvp_array', {'v': v, 'x': x, 'n': n}, out)
 
+class Bessel_integrals(ArrayGroup):
+    _specs = {'it2i0k0': {'arguments': ['x', 'ii0', 'ik0', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['x'],
+                 'logical_inputs': {},
+                 'metadata': {'ii0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'ik0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                 'minimums': {},
+                 'outputs': ['ii0', 'ik0'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_it2i0k0_f64'},
+     'it2i0k0_array': {'arguments': ['x', 'ii0', 'ik0', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x'],
+                       'logical_inputs': {},
+                       'metadata': {'ii0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'ik0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['ii0', 'ik0'],
+                       'shapes': {'ii0': ['count'], 'ik0': ['count'], 'x': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_it2i0k0_array_f64'},
+     'it2j0y0': {'arguments': ['x', 'ij0', 'iy0', 'status'],
+                 'definitions': {},
+                 'dimensions': [],
+                 'inputs': ['x'],
+                 'logical_inputs': {},
+                 'metadata': {'ij0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'iy0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                 'minimums': {},
+                 'outputs': ['ij0', 'iy0'],
+                 'shapes': {},
+                 'status': 'status',
+                 'symbol': 'scifort_it2j0y0_f64'},
+     'it2j0y0_array': {'arguments': ['x', 'ij0', 'iy0', 'status'],
+                       'definitions': {'count': {'argument': 'x', 'axis': None}},
+                       'dimensions': ['count'],
+                       'inputs': ['x'],
+                       'logical_inputs': {},
+                       'metadata': {'ij0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'iy0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                    'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                       'minimums': {'count': 0},
+                       'outputs': ['ij0', 'iy0'],
+                       'shapes': {'ij0': ['count'], 'iy0': ['count'], 'x': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_it2j0y0_array_f64'},
+     'iti0k0': {'arguments': ['x', 'ii0', 'ik0', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['x'],
+                'logical_inputs': {},
+                'metadata': {'ii0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'ik0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['ii0', 'ik0'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_iti0k0_f64'},
+     'iti0k0_array': {'arguments': ['x', 'ii0', 'ik0', 'status'],
+                      'definitions': {'count': {'argument': 'x', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['x'],
+                      'logical_inputs': {},
+                      'metadata': {'ii0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'ik0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['ii0', 'ik0'],
+                      'shapes': {'ii0': ['count'], 'ik0': ['count'], 'x': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_iti0k0_array_f64'},
+     'itj0y0': {'arguments': ['x', 'ij0', 'iy0', 'status'],
+                'definitions': {},
+                'dimensions': [],
+                'inputs': ['x'],
+                'logical_inputs': {},
+                'metadata': {'ij0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'iy0': {'category': 'real', 'intent': 'out', 'rank': 0},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                'minimums': {},
+                'outputs': ['ij0', 'iy0'],
+                'shapes': {},
+                'status': 'status',
+                'symbol': 'scifort_itj0y0_f64'},
+     'itj0y0_array': {'arguments': ['x', 'ij0', 'iy0', 'status'],
+                      'definitions': {'count': {'argument': 'x', 'axis': None}},
+                      'dimensions': ['count'],
+                      'inputs': ['x'],
+                      'logical_inputs': {},
+                      'metadata': {'ij0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'iy0': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'count': 0},
+                      'outputs': ['ij0', 'iy0'],
+                      'shapes': {'ij0': ['count'], 'iy0': ['count'], 'x': ['count']},
+                      'status': 'status',
+                      'symbol': 'scifort_itj0y0_array_f64'}}
+
+    def it2i0k0(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('it2i0k0', {'x': x}, out)
+
+    def it2i0k0_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('it2i0k0_array', {'x': x}, out)
+
+    def it2j0y0(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('it2j0y0', {'x': x}, out)
+
+    def it2j0y0_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('it2j0y0_array', {'x': x}, out)
+
+    def iti0k0(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('iti0k0', {'x': x}, out)
+
+    def iti0k0_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('iti0k0_array', {'x': x}, out)
+
+    def itj0y0(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itj0y0', {'x': x}, out)
+
+    def itj0y0_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('itj0y0_array', {'x': x}, out)
+
 class Bessel_zeros(ArrayGroup):
     _specs = {'jn_zeros': {'allocatable_outputs': ['zeros'],
                   'arguments': ['n', 'nt', 'zeros', 'status'],
@@ -46746,6 +46884,93 @@ class Complex_spherical_bessel_values(ArrayGroup):
     def spherical_yn_array(self, n, z, derivative=False, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('spherical_yn_array', {'n': n, 'z': z, 'derivative': derivative}, out)
+
+class Complex_zeros(ArrayGroup):
+    _specs = {'erf_zeros': {'allocatable_outputs': ['zeros'],
+                   'arguments': ['nt', 'zeros', 'status'],
+                   'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                   'dimension_inputs': {'count': 'nt'},
+                   'dimensions': ['count'],
+                   'inputs': ['nt'],
+                   'integer_limits': {'nt': {'maximum': 32766, 'minimum': 1}},
+                   'logical_inputs': {},
+                   'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'zeros': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['zeros'],
+                   'shapes': {'zeros': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_erf_zeros_f64'},
+     'fresnel_zeros': {'allocatable_outputs': ['zeros_sine', 'zeros_cosine'],
+                       'arguments': ['nt', 'zeros_sine', 'zeros_cosine', 'status'],
+                       'definitions': {'count': {'argument': 'zeros_sine', 'axis': None}},
+                       'dimension_inputs': {'count': 'nt'},
+                       'dimensions': ['count'],
+                       'inputs': ['nt'],
+                       'integer_limits': {'nt': {'maximum': 32766, 'minimum': 1}},
+                       'logical_inputs': {},
+                       'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                    'zeros_cosine': {'category': 'complex',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                    'zeros_sine': {'category': 'complex',
+                                                   'intent': 'out',
+                                                   'rank': 1}},
+                       'minimums': {'count': 1},
+                       'output_error_status': 3,
+                       'outputs': ['zeros_sine', 'zeros_cosine'],
+                       'shapes': {'zeros_cosine': ['count'], 'zeros_sine': ['count']},
+                       'status': 'status',
+                       'symbol': 'scifort_fresnel_zeros_f64'},
+     'fresnelc_zeros': {'allocatable_outputs': ['zeros'],
+                        'arguments': ['nt', 'zeros', 'status'],
+                        'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                        'dimension_inputs': {'count': 'nt'},
+                        'dimensions': ['count'],
+                        'inputs': ['nt'],
+                        'integer_limits': {'nt': {'maximum': 32766, 'minimum': 1}},
+                        'logical_inputs': {},
+                        'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'zeros': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                        'minimums': {'count': 1},
+                        'output_error_status': 3,
+                        'outputs': ['zeros'],
+                        'shapes': {'zeros': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_fresnelc_zeros_f64'},
+     'fresnels_zeros': {'allocatable_outputs': ['zeros'],
+                        'arguments': ['nt', 'zeros', 'status'],
+                        'definitions': {'count': {'argument': 'zeros', 'axis': None}},
+                        'dimension_inputs': {'count': 'nt'},
+                        'dimensions': ['count'],
+                        'inputs': ['nt'],
+                        'integer_limits': {'nt': {'maximum': 32766, 'minimum': 1}},
+                        'logical_inputs': {},
+                        'metadata': {'nt': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'zeros': {'category': 'complex', 'intent': 'out', 'rank': 1}},
+                        'minimums': {'count': 1},
+                        'output_error_status': 3,
+                        'outputs': ['zeros'],
+                        'shapes': {'zeros': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_fresnels_zeros_f64'}}
+
+    def erf_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('erf_zeros', {'nt': nt}, out)
+
+    def fresnel_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('fresnel_zeros', {'nt': nt}, out)
+
+    def fresnelc_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('fresnelc_zeros', {'nt': nt}, out)
+
+    def fresnels_zeros(self, nt, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('fresnels_zeros', {'nt': nt}, out)
 
 class Density_batch(ArrayGroup):
     _specs = {'dirichlet_logpdf': {'arguments': ['x', 'alpha', 'value', 'status'],
@@ -89178,6 +89403,86 @@ class Hankel_values(ArrayGroup):
     def hankel2e_array(self, v, x, *, out=None):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('hankel2e_array', {'v': v, 'x': x}, out)
+
+class Integer_sequences(ArrayGroup):
+    _specs = {'bernoulli': {'allocatable_outputs': ['values'],
+                   'arguments': ['n', 'values', 'status'],
+                   'definitions': {'count': {'argument': 'values', 'axis': None}},
+                   'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+                   'dimensions': ['count'],
+                   'inputs': ['n'],
+                   'integer_limits': {'n': {'maximum': 32766, 'minimum': 0}},
+                   'logical_inputs': {},
+                   'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'values': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                   'minimums': {'count': 1},
+                   'output_error_status': 3,
+                   'outputs': ['values'],
+                   'shapes': {'values': ['count']},
+                   'status': 'status',
+                   'symbol': 'scifort_bernoulli_numbers_f64'},
+     'euler': {'allocatable_outputs': ['values'],
+               'arguments': ['n', 'values', 'status'],
+               'definitions': {'count': {'argument': 'values', 'axis': None}},
+               'dimension_inputs': {'count': {'argument': 'n', 'offset': 1}},
+               'dimensions': ['count'],
+               'inputs': ['n'],
+               'integer_limits': {'n': {'maximum': 32766, 'minimum': 0}},
+               'logical_inputs': {},
+               'metadata': {'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'values': {'category': 'real', 'intent': 'out', 'rank': 1}},
+               'minimums': {'count': 1},
+               'output_error_status': 3,
+               'outputs': ['values'],
+               'shapes': {'values': ['count']},
+               'status': 'status',
+               'symbol': 'scifort_euler_numbers_f64'},
+     'stirling2': {'arguments': ['n', 'k', 'value', 'status'],
+                   'definitions': {},
+                   'dimensions': [],
+                   'inputs': ['n', 'k'],
+                   'integer_limits': {'k': {'maximum': 32766, 'minimum': -32766},
+                                      'n': {'maximum': 32766, 'minimum': -32766}},
+                   'logical_inputs': {},
+                   'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'n': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                   'minimums': {},
+                   'outputs': ['value'],
+                   'shapes': {},
+                   'status': 'status',
+                   'symbol': 'scifort_stirling2_f64'},
+     'stirling2_array': {'arguments': ['n', 'k', 'value', 'status'],
+                         'definitions': {'count': {'argument': 'n', 'axis': None}},
+                         'dimensions': ['count'],
+                         'inputs': ['n', 'k'],
+                         'integer_limits': {'k': {'maximum': 32766, 'minimum': -32766},
+                                            'n': {'maximum': 32766, 'minimum': -32766}},
+                         'logical_inputs': {},
+                         'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'n': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                         'minimums': {'count': 0},
+                         'outputs': ['value'],
+                         'shapes': {'k': ['count'], 'n': ['count'], 'value': ['count']},
+                         'status': 'status',
+                         'symbol': 'scifort_stirling2_array_f64'}}
+
+    def bernoulli(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('bernoulli', {'n': n}, out)
+
+    def euler(self, n, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('euler', {'n': n}, out)
+
+    def stirling2(self, n, k, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('stirling2', {'n': n, 'k': k}, out)
+
+    def stirling2_array(self, n, k, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('stirling2_array', {'n': n, 'k': k}, out)
 
 class Integrals(ArrayGroup):
     _specs = {'shichi': {'arguments': ['x', 'shi', 'chi', 'status'],
@@ -134188,6 +134493,7 @@ class API(Library):
         self.airy_zeros = Airy_zeros(self._library)
         self.associated_legendre_values = Associated_legendre_values(self._library)
         self.bessel_derivatives = Bessel_derivatives(self._library)
+        self.bessel_integrals = Bessel_integrals(self._library)
         self.bessel_zeros = Bessel_zeros(self._library)
         self.carlson_elliptic_values = Carlson_elliptic_values(self._library)
         self.censored_bridge = Censored_bridge(self._library)
@@ -134201,6 +134507,7 @@ class API(Library):
         self.complex_hypergeometric_values = Complex_hypergeometric_values(self._library)
         self.complex_polynomial_values = Complex_polynomial_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
+        self.complex_zeros = Complex_zeros(self._library)
         self.density_batch = Density_batch(self._library)
         self.dirichlet = Dirichlet(self._library)
         self.dirichlet_multinomial = Dirichlet_multinomial(self._library)
@@ -134210,6 +134517,7 @@ class API(Library):
         self.fit_batch = Fit_batch(self._library)
         self.fit_bridge = Fit_bridge(self._library)
         self.hankel_values = Hankel_values(self._library)
+        self.integer_sequences = Integer_sequences(self._library)
         self.integrals = Integrals(self._library)
         self.invwishart = Invwishart(self._library)
         self.jacobi_elliptic_values = Jacobi_elliptic_values(self._library)

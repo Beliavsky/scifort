@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3635 |
+| exports | 3651 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2364 |
+| array_adapters | 2380 |
 | elementwise | 1172 |
-| python | 3542 |
+| python | 3558 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -89,6 +89,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_bessel_derivatives_bridge | values_kvp_array |  |  | scifort_kvp_array_f64 |  | bessel_derivatives.kvp_array |
 | scifort_bessel_derivatives_bridge | values_yvp |  |  | scifort_yvp_f64 |  | bessel_derivatives.yvp |
 | scifort_bessel_derivatives_bridge | values_yvp_array |  |  | scifort_yvp_array_f64 |  | bessel_derivatives.yvp_array |
+| scifort_bessel_integrals_bridge | values_it2i0k0 |  |  | scifort_it2i0k0_f64 |  | bessel_integrals.it2i0k0 |
+| scifort_bessel_integrals_bridge | values_it2i0k0_array |  |  | scifort_it2i0k0_array_f64 |  | bessel_integrals.it2i0k0_array |
+| scifort_bessel_integrals_bridge | values_it2j0y0 |  |  | scifort_it2j0y0_f64 |  | bessel_integrals.it2j0y0 |
+| scifort_bessel_integrals_bridge | values_it2j0y0_array |  |  | scifort_it2j0y0_array_f64 |  | bessel_integrals.it2j0y0_array |
+| scifort_bessel_integrals_bridge | values_iti0k0 |  |  | scifort_iti0k0_f64 |  | bessel_integrals.iti0k0 |
+| scifort_bessel_integrals_bridge | values_iti0k0_array |  |  | scifort_iti0k0_array_f64 |  | bessel_integrals.iti0k0_array |
+| scifort_bessel_integrals_bridge | values_itj0y0 |  |  | scifort_itj0y0_f64 |  | bessel_integrals.itj0y0 |
+| scifort_bessel_integrals_bridge | values_itj0y0_array |  |  | scifort_itj0y0_array_f64 |  | bessel_integrals.itj0y0_array |
 | scifort_bessel_zeros | bessel_zeros_status_invalid_argument |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_numerical_failure |  |  |  |  |  |
 | scifort_bessel_zeros | bessel_zeros_status_success |  |  |  |  |  |
@@ -711,6 +719,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_jn_array |  |  | scifort_complex_spherical_jn_array_f64 |  | complex_spherical_bessel_values.spherical_jn_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_kn_array |  |  | scifort_complex_spherical_kn_array_f64 |  | complex_spherical_bessel_values.spherical_kn_array |
 | scifort_complex_spherical_bessel_values_bridge | values_spherical_yn_array |  |  | scifort_complex_spherical_yn_array_f64 |  | complex_spherical_bessel_values.spherical_yn_array |
+| scifort_complex_zeros_bridge | values_erf_zeros |  |  | scifort_erf_zeros_f64 |  | complex_zeros.erf_zeros |
+| scifort_complex_zeros_bridge | values_fresnel_zeros |  |  | scifort_fresnel_zeros_f64 |  | complex_zeros.fresnel_zeros |
+| scifort_complex_zeros_bridge | values_fresnelc_zeros |  |  | scifort_fresnelc_zeros_f64 |  | complex_zeros.fresnelc_zeros |
+| scifort_complex_zeros_bridge | values_fresnels_zeros |  |  | scifort_fresnels_zeros_f64 |  | complex_zeros.fresnels_zeros |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_loglikelihood |  |  | scifort_alpha_loglikelihood_f64 |  | likelihood_bridge.alpha_loglikelihood |
 | scifort_continuous_likelihood_bridge | likelihood_alpha_nnlf |  |  | scifort_alpha_nnlf_f64 |  | likelihood_bridge.alpha_nnlf |
 | scifort_continuous_likelihood_bridge | likelihood_anglit_loglikelihood |  |  | scifort_anglit_loglikelihood_f64 |  | likelihood_bridge.anglit_loglikelihood |
@@ -2351,6 +2363,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_hypsecant_probability_bridge | hypsecant_pdf | scifort_hypsecant_pdf_f64 | scifort_hypsecant_pdf_vec_f64 |  | scifort_hypsecant_pdf_elementwise_f64 | hypsecant.pdf |
 | scifort_hypsecant_probability_bridge | hypsecant_ppf | scifort_hypsecant_ppf_f64 | scifort_hypsecant_ppf_vec_f64 |  | scifort_hypsecant_ppf_elementwise_f64 | hypsecant.ppf |
 | scifort_hypsecant_probability_bridge | hypsecant_sf | scifort_hypsecant_sf_f64 | scifort_hypsecant_sf_vec_f64 |  | scifort_hypsecant_sf_elementwise_f64 | hypsecant.sf |
+| scifort_integer_sequences_bridge | values_bernoulli |  |  | scifort_bernoulli_numbers_f64 |  | integer_sequences.bernoulli |
+| scifort_integer_sequences_bridge | values_euler |  |  | scifort_euler_numbers_f64 |  | integer_sequences.euler |
+| scifort_integer_sequences_bridge | values_stirling2 |  |  | scifort_stirling2_f64 |  | integer_sequences.stirling2 |
+| scifort_integer_sequences_bridge | values_stirling2_array |  |  | scifort_stirling2_array_f64 |  | integer_sequences.stirling2_array |
 | scifort_integrals_bridge | integrals_shichi |  |  | scifort_shichi_f64 |  | integrals.shichi |
 | scifort_integrals_bridge | integrals_shichi_array |  |  | scifort_shichi_array_f64 |  | integrals.shichi_array |
 | scifort_integrals_bridge | integrals_sici |  |  | scifort_sici_f64 |  | integrals.sici |

@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/bessel_integrals_bridge.f90",
+  "module": "scifort_bessel_integrals_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_bessel_integrals",
+  "header_guard": "SCIFORT_GENERATED_BESSEL_INTEGRALS_H",
+  "functions": {},
+  "subroutines": {
+    "values_itj0y0": {
+      "symbol": "scifort_itj0y0_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native itj0y0 values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_itj0y0_array": {
+      "symbol": "scifort_itj0y0_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "ij0": [
+          "count"
+        ],
+        "iy0": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native itj0y0_array values.",
+      "shape_contract": true
+    },
+    "values_it2j0y0": {
+      "symbol": "scifort_it2j0y0_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native it2j0y0 values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_it2j0y0_array": {
+      "symbol": "scifort_it2j0y0_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "ij0": [
+          "count"
+        ],
+        "iy0": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native it2j0y0_array values.",
+      "shape_contract": true
+    },
+    "values_iti0k0": {
+      "symbol": "scifort_iti0k0_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native iti0k0 values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_iti0k0_array": {
+      "symbol": "scifort_iti0k0_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "ii0": [
+          "count"
+        ],
+        "ik0": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native iti0k0_array values.",
+      "shape_contract": true
+    },
+    "values_it2i0k0": {
+      "symbol": "scifort_it2i0k0_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native it2i0k0 values.",
+      "shape_contract": true,
+      "scalar_only": true
+    },
+    "values_it2i0k0_array": {
+      "symbol": "scifort_it2i0k0_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "ii0": [
+          "count"
+        ],
+        "ik0": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native it2i0k0_array values.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired length or exact sequence length",
+    "x": "real integration argument; negative Y/K outputs are NaN",
+    "ij0": "native J0-related integral",
+    "iy0": "native Y0-related integral",
+    "ii0": "native I0-related integral",
+    "ik0": "native K0-related integral",
+    "status": "0 valid call; 1 invalid request; 2 numerical failure; 3 allocation shape error",
+    "nt": "number of first-quadrant nonzero roots, 1..32766",
+    "zeros": "first-quadrant nonzero roots in increasing magnitude order",
+    "zeros_sine": "first-quadrant Fresnel S roots in increasing magnitude order",
+    "zeros_cosine": "first-quadrant Fresnel C roots in increasing magnitude order",
+    "n": "highest number index or set size; ABI magnitude <= 32766",
+    "k": "number of nonempty subsets; ABI magnitude <= 32766",
+    "values": "number sequence for indices 0 through n",
+    "value": "binary64 Stirling number of the second kind"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/bessel_integrals_generated.f90",
+    "header": "include/scifort_generated_bessel_integrals.h",
+    "coverage": "bindings/cabi_config/bessel_integrals_coverage.json",
+    "shape_documentation": "docs/bessel_integrals_shapes.md"
+  }
+}

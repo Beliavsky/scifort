@@ -21360,6 +21360,27 @@
       ],
       "prefix": "values_",
       "defaults": {}
+    },
+    "bessel_integrals": {
+      "manifests": [
+        "bindings/cabi_config/bessel_integrals.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "complex_zeros": {
+      "manifests": [
+        "bindings/cabi_config/complex_zeros.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
+    },
+    "integer_sequences": {
+      "manifests": [
+        "bindings/cabi_config/integer_sequences.json"
+      ],
+      "prefix": "values_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

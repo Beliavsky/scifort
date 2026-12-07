@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_zeros_bridge.f90",
+  "module": "scifort_complex_zeros_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_zeros",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_ZEROS_H",
+  "functions": {},
+  "subroutines": {
+    "values_erf_zeros": {
+      "symbol": "scifort_erf_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native erf_zeros values.",
+      "shape_contract": true,
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      }
+    },
+    "values_fresnel_zeros": {
+      "symbol": "scifort_fresnel_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros_sine": [
+          "count"
+        ],
+        "zeros_cosine": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native fresnel_zeros values.",
+      "shape_contract": true,
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "zeros_sine",
+        "zeros_cosine"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      }
+    },
+    "values_fresnels_zeros": {
+      "symbol": "scifort_fresnels_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native fresnels_zeros values.",
+      "shape_contract": true,
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      }
+    },
+    "values_fresnelc_zeros": {
+      "symbol": "scifort_fresnelc_zeros_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "zeros": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Return native fresnelc_zeros values.",
+      "shape_contract": true,
+      "integer_limits": {
+        "nt": {
+          "minimum": 1,
+          "maximum": 32766
+        }
+      },
+      "allocatable_outputs": [
+        "zeros"
+      ],
+      "output_error_status": 3,
+      "dimension_inputs": {
+        "count": "nt"
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "count": "paired length or exact sequence length",
+    "x": "real integration argument; negative Y/K outputs are NaN",
+    "ij0": "native J0-related integral",
+    "iy0": "native Y0-related integral",
+    "ii0": "native I0-related integral",
+    "ik0": "native K0-related integral",
+    "status": "0 valid call; 1 invalid request; 2 numerical failure; 3 allocation shape error",
+    "nt": "number of first-quadrant nonzero roots, 1..32766",
+    "zeros": "first-quadrant roots by increasing magnitude",
+    "zeros_sine": "first-quadrant Fresnel S roots",
+    "zeros_cosine": "first-quadrant Fresnel C roots",
+    "n": "highest number index or set size; ABI magnitude <= 32766",
+    "k": "number of nonempty subsets; ABI magnitude <= 32766",
+    "values": "number sequence for indices 0 through n",
+    "value": "binary64 Stirling number of the second kind"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_zeros_generated.f90",
+    "header": "include/scifort_generated_complex_zeros.h",
+    "coverage": "bindings/cabi_config/complex_zeros_coverage.json",
+    "shape_documentation": "docs/complex_zeros_shapes.md"
+  }
+}

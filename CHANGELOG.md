@@ -1,3 +1,14 @@
+## 2026-12-07 - Bessel integrals, complex zeros and number-sequence interfaces
+
+- Add 16 C/Python interfaces for Bessel integral pairs, complex erf/Fresnel zeros,
+  Bernoulli/Euler number sequences and scalar/paired Stirling numbers.
+- Preserve native endpoints, number indexing and complex-zero ordering; stage
+  all allocated results before publishing caller-owned output arrays.
+- Add integer/count guards and native allocation-shape documentation while
+  preserving numerical bodies and the reusable generator implementation.
+- Check native/C agreement, C/C++ clients, reference values, integral identities,
+  root residuals, exact combinatorial references and existing native regressions.
+
 ## 2026-12-07 - Polynomial coefficient and quadrature interfaces
 
 - Add C and Python interfaces for all 15 native classical polynomial coefficient
