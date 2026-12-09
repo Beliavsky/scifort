@@ -40,6 +40,18 @@ void scifort_complex_log_softmax_1d_f64(int arg_n, const double * arg_x, double 
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_log_softmax_2d_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, int arg_axis, double * arg_value, int *arg_status);
 
+/* Evaluate native log_softmax_axes_10d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_log_softmax_axes_10d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n10, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
 /* Evaluate native log_softmax_axes_2d with explicit reduced axes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -100,6 +112,42 @@ void scifort_complex_log_softmax_axes_5d_f64(int arg_n1, int arg_n2, int arg_n3,
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_log_softmax_axes_6d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
 
+/* Evaluate native log_softmax_axes_7d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_log_softmax_axes_7d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
+/* Evaluate native log_softmax_axes_8d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_log_softmax_axes_8d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
+/* Evaluate native log_softmax_axes_9d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_log_softmax_axes_9d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
 /* Evaluate native complex logsumexp_1d with reviewed output shapes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -147,6 +195,18 @@ void scifort_complex_logsumexp_2d_columns_f64(int arg_n_rows, int arg_n_cols, co
  * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_logsumexp_2d_rows_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, const double * arg_b, int arg_has_b, double * arg_value, int *arg_status);
+
+/* Evaluate native logsumexp_keepdims_10d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_keepdims_10d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n10, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, int arg_o8, int arg_o9, int arg_o10, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_value, int *arg_status);
 
 /* Evaluate native logsumexp_keepdims_2d with explicit reduced axes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -208,6 +268,42 @@ void scifort_complex_logsumexp_keepdims_5d_f64(int arg_n1, int arg_n2, int arg_n
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_logsumexp_keepdims_6d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_value, int *arg_status);
 
+/* Evaluate native logsumexp_keepdims_7d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_keepdims_7d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_value, int *arg_status);
+
+/* Evaluate native logsumexp_keepdims_8d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_keepdims_8d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, int arg_o8, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_value, int *arg_status);
+
+/* Evaluate native logsumexp_keepdims_9d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_keepdims_9d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, int arg_o8, int arg_o9, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_value, int *arg_status);
+
 /* Evaluate native complex logsumexp_signed_1d with reviewed output shapes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -255,6 +351,18 @@ void scifort_complex_logsumexp_signed_2d_columns_f64(int arg_n_rows, int arg_n_c
  * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_logsumexp_signed_2d_rows_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, const double * arg_b, int arg_has_b, double * arg_logabs, double * arg_sign_value, int *arg_status);
+
+/* Evaluate native logsumexp_signed_keepdims_10d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_signed_keepdims_10d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n10, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, int arg_o8, int arg_o9, int arg_o10, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_logabs, double * arg_sign_value, int *arg_status);
 
 /* Evaluate native logsumexp_signed_keepdims_2d with explicit reduced axes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -316,6 +424,42 @@ void scifort_complex_logsumexp_signed_keepdims_5d_f64(int arg_n1, int arg_n2, in
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_logsumexp_signed_keepdims_6d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_logabs, double * arg_sign_value, int *arg_status);
 
+/* Evaluate native logsumexp_signed_keepdims_7d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_signed_keepdims_7d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_logabs, double * arg_sign_value, int *arg_status);
+
+/* Evaluate native logsumexp_signed_keepdims_8d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_signed_keepdims_8d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, int arg_o8, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_logabs, double * arg_sign_value, int *arg_status);
+
+/* Evaluate native logsumexp_signed_keepdims_9d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_logsumexp_signed_keepdims_9d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n_dims, int arg_o1, int arg_o2, int arg_o3, int arg_o4, int arg_o5, int arg_o6, int arg_o7, int arg_o8, int arg_o9, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_logabs, double * arg_sign_value, int *arg_status);
+
 /* Evaluate native complex softmax_1d with reviewed output shapes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -339,6 +483,18 @@ void scifort_complex_softmax_1d_f64(int arg_n, const double * arg_x, double * ar
  * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_softmax_2d_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, int arg_axis, double * arg_value, int *arg_status);
+
+/* Evaluate native softmax_axes_10d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_softmax_axes_10d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n10, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
 
 /* Evaluate native softmax_axes_2d with explicit reduced axes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -399,6 +555,42 @@ void scifort_complex_softmax_axes_5d_f64(int arg_n1, int arg_n2, int arg_n3, int
  * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_complex_softmax_axes_6d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
+/* Evaluate native softmax_axes_7d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_softmax_axes_7d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
+/* Evaluate native softmax_axes_8d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_softmax_axes_8d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
+/* Evaluate native softmax_axes_9d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Complex arrays use pairs of doubles: real first, imaginary second.
+ * Complex outputs are published only on status 0; otherwise their buffers are unchanged.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_complex_softmax_axes_9d_f64(int arg_n1, int arg_n2, int arg_n3, int arg_n4, int arg_n5, int arg_n6, int arg_n7, int arg_n8, int arg_n9, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
 
 #ifdef __cplusplus
 }

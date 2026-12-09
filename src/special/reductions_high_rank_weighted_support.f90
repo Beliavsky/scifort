@@ -41,8 +41,10 @@ contains
     end function complex_nan
 
     pure function reduction_dims_mode_nd(rank_value, dims) result(mode)
+        !! nd=size(dims)>=0; valid dims are unique axes from 1 through rank_value.
+        !! Empty dims selects none; invalid axes return mode=-1.
         integer, intent(in) :: rank_value !! rank of the input array, from 1 through 15
-        integer, intent(in) :: dims(:) !! unique Fortran dimensions selected for reduction
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         integer :: mode
 
         integer :: i
@@ -63,8 +65,12 @@ contains
 
     pure subroutine prepare_reduction_layout(xshape, dims, mode, outshape, strides, &
             reduction_size, valid)
-        integer, intent(in) :: xshape(:) !! input extents in Fortran dimension order
-        integer, intent(in) :: dims(:) !! unique dimensions selected for reduction
+        !! r=size(xshape), 1<=r<=15; xshape contains nonnegative input extents.
+        !! All extent products and column-major indices must fit the default integer.
+        !! nd=size(dims)>=0; valid dims are at most r unique axes from 1 through r.
+        !! Empty dims selects none; invalid dims take the documented invalid-result path.
+        integer, intent(in) :: xshape(:) !! shape (r); input extents
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         integer, intent(out) :: mode !! bit mask identifying reduced dimensions
         integer, intent(out) :: outshape(size(xshape)) !! keepdims output extents
         integer, intent(out) :: strides(size(xshape)) !! column-major input strides
@@ -98,7 +104,10 @@ contains
     end subroutine prepare_reduction_layout
 
     pure subroutine drop_dimension_shape(xshape, dim, outshape)
-        integer, intent(in) :: xshape(:) !! input extents
+        !! r=size(xshape), 1<=r<=15; xshape contains nonnegative input extents.
+        !! All extent products and column-major indices must fit the default integer.
+        !! Callers supply 1<=dim<=r; output preserves the order of the remaining extents.
+        integer, intent(in) :: xshape(:) !! shape (r); input extents
         integer, intent(in) :: dim !! dimension omitted from the output shape
         integer, intent(out) :: outshape(size(xshape) - 1) !! extents with dim removed
 
@@ -115,12 +124,18 @@ contains
 
     pure subroutine reduction_group_indices(xshape, outshape, strides, mode, output_index, &
             indices, count)
-        integer, intent(in) :: xshape(:) !! broadcast extents in Fortran dimension order
-        integer, intent(in) :: outshape(:) !! keepdims output extents
-        integer, intent(in) :: strides(:) !! column-major broadcast strides
+        !! r=size(xshape), 1<=r<=15; xshape contains nonnegative input extents.
+        !! All extent products and column-major indices must fit the default integer.
+        !! outshape and strides come from prepare_reduction_layout for this mode.
+        !! 1<=output_index<=product(outshape); strides use column-major input order.
+        !! g is the product of reduced extents (empty product one); capacity=size(indices)>=g.
+        !! Only indices(1:count) is populated; count=g, including zero for an empty group.
+        integer, intent(in) :: xshape(:) !! shape (r); input extents
+        integer, intent(in) :: outshape(:) !! shape (r); kept extents
+        integer, intent(in) :: strides(:) !! shape (r); input strides
         integer, intent(in) :: mode !! bit mask identifying reduced dimensions
         integer, intent(in) :: output_index !! one-based flattened keepdims group index
-        integer, intent(out) :: indices(:) !! flattened broadcast indices for this group
+        integer, intent(out) :: indices(:) !! shape (capacity); group indices
         integer, intent(out) :: count !! number of populated entries in indices
 
         integer :: base
@@ -163,11 +178,17 @@ contains
     end subroutine reduction_group_indices
 
     pure subroutine prepare_broadcast_maps(xshape, bshape, joint_shape, xmap, bmap, valid)
-        integer, intent(in) :: xshape(:) !! input extents
-        integer, intent(in) :: bshape(:) !! weight extents before trailing alignment
+        !! r=size(xshape), 1<=r<=15; xshape contains nonnegative input extents.
+        !! All extent products and column-major indices must fit the default integer.
+        !! br=size(bshape)>=0; bshape contains nonnegative weight extents.
+        !! Valid broadcasting requires br<=r and trailing equal/singleton extents.
+        !! On success nj=product(joint_shape); on invalid broadcasting nj=0.
+        !! Maps hold one-based indices into the original flattened inputs.
+        integer, intent(in) :: xshape(:) !! shape (r); input extents
+        integer, intent(in) :: bshape(:) !! shape (br); weight extents
         integer, intent(out) :: joint_shape(size(xshape)) !! NumPy-compatible joint extents
-        integer, allocatable, intent(out) :: xmap(:) !! joint-index to input-index map
-        integer, allocatable, intent(out) :: bmap(:) !! joint-index to weight-index map
+        integer, allocatable, intent(out) :: xmap(:) !! shape (nj); input index map
+        integer, allocatable, intent(out) :: bmap(:) !! shape (nj); weight index map
         logical, intent(out) :: valid !! true when the shapes broadcast together
 
         integer, allocatable :: bstrides(:)
@@ -256,13 +277,25 @@ contains
 
     pure subroutine weighted_real_prepared(x, xshape, dims, b, bshape, logabs, sign_value, &
             outshape, valid_dims)
-        real(dp), intent(in) :: x(:) !! flattened real input values
-        integer, intent(in) :: xshape(:) !! input extents
-        integer, intent(in) :: dims(:) !! dimensions selected for reduction
-        real(dp), intent(in) :: b(:) !! flattened real weights
-        integer, intent(in) :: bshape(:) !! original weight extents
-        real(dp), allocatable, intent(out) :: logabs(:) !! flattened keepdims log-magnitudes
-        real(dp), allocatable, intent(out) :: sign_value(:) !! flattened keepdims signs
+        !! r=size(xshape), 1<=r<=15; xshape contains nonnegative input extents.
+        !! All extent products and column-major indices must fit the default integer.
+        !! nd=size(dims)>=0; valid dims are at most r unique axes from 1 through r.
+        !! Empty dims selects none; invalid dims take the documented invalid-result path.
+        !! nx=product(xshape); x stores that input in Fortran element order.
+        !! br=size(bshape)>=0; bshape contains nonnegative weight extents.
+        !! Valid broadcasting requires br<=r and trailing equal/singleton extents.
+        !! nb=product(bshape), with empty product one for scalar weights.
+        !! Successful broadcasting uses joint extents; incompatible weights use input extents.
+        !! Reduced axes have extent one; retained extents keep their original order.
+        !! Invalid dims allocate zero-length flat results; incompatible weights give NaNs.
+        !! m=product(outshape) on valid dims and m=0 on invalid dims.
+        real(dp), intent(in) :: x(:) !! shape (nx); logarithmic inputs
+        integer, intent(in) :: xshape(:) !! shape (r); input extents
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(:) !! shape (nb); expanded weights
+        integer, intent(in) :: bshape(:) !! shape (br); weight extents
+        real(dp), allocatable, intent(out) :: logabs(:) !! shape (m); log magnitude
+        real(dp), allocatable, intent(out) :: sign_value(:) !! shape (m); sum sign
         integer, intent(out) :: outshape(size(xshape)) !! keepdims result extents
         logical, intent(out) :: valid_dims !! true when dimensions are unique and in range
 
@@ -315,13 +348,25 @@ contains
 
     pure subroutine weighted_complex_prepared(x, xshape, dims, b, bshape, logabs, phase, &
             outshape, valid_dims)
-        complex(dp), intent(in) :: x(:) !! flattened complex input values
-        integer, intent(in) :: xshape(:) !! input extents
-        integer, intent(in) :: dims(:) !! dimensions selected for reduction
-        complex(dp), intent(in) :: b(:) !! flattened complex weights
-        integer, intent(in) :: bshape(:) !! original weight extents
-        real(dp), allocatable, intent(out) :: logabs(:) !! flattened keepdims log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:) !! flattened keepdims unit phases
+        !! r=size(xshape), 1<=r<=15; xshape contains nonnegative input extents.
+        !! All extent products and column-major indices must fit the default integer.
+        !! nd=size(dims)>=0; valid dims are at most r unique axes from 1 through r.
+        !! Empty dims selects none; invalid dims take the documented invalid-result path.
+        !! nx=product(xshape); x stores that input in Fortran element order.
+        !! br=size(bshape)>=0; bshape contains nonnegative weight extents.
+        !! Valid broadcasting requires br<=r and trailing equal/singleton extents.
+        !! nb=product(bshape), with empty product one for scalar weights.
+        !! Successful broadcasting uses joint extents; incompatible weights use input extents.
+        !! Reduced axes have extent one; retained extents keep their original order.
+        !! Invalid dims allocate zero-length flat results; incompatible weights give NaNs.
+        !! m=product(outshape) on valid dims and m=0 on invalid dims.
+        complex(dp), intent(in) :: x(:) !! shape (nx); logarithmic inputs
+        integer, intent(in) :: xshape(:) !! shape (r); input extents
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(:) !! shape (nb); expanded weights
+        integer, intent(in) :: bshape(:) !! shape (br); weight extents
+        real(dp), allocatable, intent(out) :: logabs(:) !! shape (m); log magnitude
+        complex(dp), allocatable, intent(out) :: phase(:) !! shape (m); unit phase
         integer, intent(out) :: outshape(size(xshape)) !! keepdims result extents
         logical, intent(out) :: valid_dims !! true when dimensions are unique and in range
 
@@ -373,9 +418,11 @@ contains
     end subroutine weighted_complex_prepared
 
     pure subroutine flatten_real_weights(b, flat, bshape)
+        !! r=rank(b), 0<=r<=15; b is unrestricted in shape, including empty extents.
+        !! n=size(b) for arrays and n=1 for scalar b; flattening preserves Fortran order.
         real(dp), intent(in) :: b(..) !! scalar or array weights to flatten
-        real(dp), allocatable, intent(out) :: flat(:) !! weights in Fortran element order
-        integer, allocatable, intent(out) :: bshape(:) !! original weight extents
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (n); flattened weights
+        integer, allocatable, intent(out) :: bshape(:) !! shape (r); weight extents
 
         select rank (b)
         rank (0)
@@ -463,9 +510,11 @@ contains
     end subroutine flatten_real_weights
 
     pure subroutine flatten_complex_weights(b, flat, bshape)
+        !! r=rank(b), 0<=r<=15; b is unrestricted in shape, including empty extents.
+        !! n=size(b) for arrays and n=1 for scalar b; flattening preserves Fortran order.
         complex(dp), intent(in) :: b(..) !! scalar or array weights to flatten
-        complex(dp), allocatable, intent(out) :: flat(:) !! weights in Fortran element order
-        integer, allocatable, intent(out) :: bshape(:) !! original weight extents
+        complex(dp), allocatable, intent(out) :: flat(:) !! shape (n); flattened weights
+        integer, allocatable, intent(out) :: bshape(:) !! shape (r); weight extents
 
         select rank (b)
         rank (0)

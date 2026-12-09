@@ -6,6 +6,11 @@ module scifort_complex_reductions_bridge
         native_signed=>logsumexp_signed, &
         native_keep=>logsumexp_keepdims, native_signed_keep=>logsumexp_signed_keepdims, &
         native_softmax=>softmax, native_log_softmax=>log_softmax
+    use scifort_special_reductions_high_rank, only : high_keep=>logsumexp_keepdims, &
+        high_signed_keep=>logsumexp_signed_keepdims, high_softmax=>softmax, &
+        high_log_softmax=>log_softmax
+    use scifort_special_reductions_high_rank_weighted_6_10, only : &
+        weighted_keep=>logsumexp_keepdims, weighted_signed_keep=>logsumexp_signed_keepdims
     implicit none
     private
     public :: values_logsumexp_1d
@@ -40,6 +45,22 @@ module scifort_complex_reductions_bridge
     public :: values_logsumexp_signed_keepdims_6d
     public :: values_softmax_axes_6d
     public :: values_log_softmax_axes_6d
+    public :: values_logsumexp_keepdims_7d
+    public :: values_logsumexp_signed_keepdims_7d
+    public :: values_softmax_axes_7d
+    public :: values_log_softmax_axes_7d
+    public :: values_logsumexp_keepdims_8d
+    public :: values_logsumexp_signed_keepdims_8d
+    public :: values_softmax_axes_8d
+    public :: values_log_softmax_axes_8d
+    public :: values_logsumexp_keepdims_9d
+    public :: values_logsumexp_signed_keepdims_9d
+    public :: values_softmax_axes_9d
+    public :: values_log_softmax_axes_9d
+    public :: values_logsumexp_keepdims_10d
+    public :: values_logsumexp_signed_keepdims_10d
+    public :: values_softmax_axes_10d
+    public :: values_log_softmax_axes_10d
 contains
 
     pure subroutine values_logsumexp_1d(x, b, has_b, value, status)
@@ -1142,5 +1163,844 @@ contains
             packed_b(row,column) = flat_b(k+1)
         end do
     end subroutine pack_weighted_6d
+
+    pure subroutine values_logsumexp_keepdims_7d(x, b, has_b, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 7; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(value,1)
+        !! @dimension o2 = size(value,2)
+        !! @dimension o3 = size(value,3)
+        !! @dimension o4 = size(value,4)
+        !! @dimension o5 = size(value,5)
+        !! @dimension o6 = size(value,6)
+        !! @dimension o7 = size(value,7)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 7; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 7) return
+        if (any(dims < 1) .or. any(dims > 7)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            value = weighted_keep(x,dims,b=b)
+        else
+            value = high_keep(x,dims)
+        end if
+        status = 0
+    end subroutine values_logsumexp_keepdims_7d
+
+    pure subroutine values_logsumexp_signed_keepdims_7d( &
+        x, b, has_b, dims, logabs, sign_value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 7; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(logabs,1)
+        !! @dimension o2 = size(logabs,2)
+        !! @dimension o3 = size(logabs,3)
+        !! @dimension o4 = size(logabs,4)
+        !! @dimension o5 = size(logabs,5)
+        !! @dimension o6 = size(logabs,6)
+        !! @dimension o7 = size(logabs,7)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 7; empty permitted
+        real(dp), allocatable, intent(out) :: logabs(:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7); log absolute exponential sum
+        !! sign or unit phase; zero for zero sum
+        complex(dp), allocatable, intent(out) :: sign_value(:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7); result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 7) return
+        if (any(dims < 1) .or. any(dims > 7)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            call weighted_signed_keep(x,dims,logabs,sign_value,b=b)
+        else
+            call high_signed_keep(x,dims,logabs,sign_value)
+        end if
+        status = 0
+    end subroutine values_logsumexp_signed_keepdims_7d
+
+    pure subroutine values_softmax_axes_7d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 7; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 7; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 7) return
+        if (any(dims < 1) .or. any(dims > 7)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_softmax(x,dims)
+        status = 0
+    end subroutine values_softmax_axes_7d
+
+    pure subroutine values_log_softmax_axes_7d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 7; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 7; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 7) return
+        if (any(dims < 1) .or. any(dims > 7)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_log_softmax(x,dims)
+        status = 0
+    end subroutine values_log_softmax_axes_7d
+
+    pure subroutine values_logsumexp_keepdims_8d(x, b, has_b, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 8; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(value,1)
+        !! @dimension o2 = size(value,2)
+        !! @dimension o3 = size(value,3)
+        !! @dimension o4 = size(value,4)
+        !! @dimension o5 = size(value,5)
+        !! @dimension o6 = size(value,6)
+        !! @dimension o7 = size(value,7)
+        !! @dimension o8 = size(value,8)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        !! @require o8 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 8; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 8) return
+        if (any(dims < 1) .or. any(dims > 8)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            value = weighted_keep(x,dims,b=b)
+        else
+            value = high_keep(x,dims)
+        end if
+        status = 0
+    end subroutine values_logsumexp_keepdims_8d
+
+    pure subroutine values_logsumexp_signed_keepdims_8d( &
+        x, b, has_b, dims, logabs, sign_value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 8; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(logabs,1)
+        !! @dimension o2 = size(logabs,2)
+        !! @dimension o3 = size(logabs,3)
+        !! @dimension o4 = size(logabs,4)
+        !! @dimension o5 = size(logabs,5)
+        !! @dimension o6 = size(logabs,6)
+        !! @dimension o7 = size(logabs,7)
+        !! @dimension o8 = size(logabs,8)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        !! @require o8 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 8; empty permitted
+        !! log absolute exponential sum
+        real(dp), allocatable, intent(out) :: logabs(:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8); result
+        !! sign or unit phase; zero for zero sum
+        complex(dp), allocatable, intent(out) :: sign_value(:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8); result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 8) return
+        if (any(dims < 1) .or. any(dims > 8)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            call weighted_signed_keep(x,dims,logabs,sign_value,b=b)
+        else
+            call high_signed_keep(x,dims,logabs,sign_value)
+        end if
+        status = 0
+    end subroutine values_logsumexp_signed_keepdims_8d
+
+    pure subroutine values_softmax_axes_8d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 8; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 8; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 8) return
+        if (any(dims < 1) .or. any(dims > 8)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_softmax(x,dims)
+        status = 0
+    end subroutine values_softmax_axes_8d
+
+    pure subroutine values_log_softmax_axes_8d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 8; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 8; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 8) return
+        if (any(dims < 1) .or. any(dims > 8)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_log_softmax(x,dims)
+        status = 0
+    end subroutine values_log_softmax_axes_8d
+
+    pure subroutine values_logsumexp_keepdims_9d(x, b, has_b, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 9; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(value,1)
+        !! @dimension o2 = size(value,2)
+        !! @dimension o3 = size(value,3)
+        !! @dimension o4 = size(value,4)
+        !! @dimension o5 = size(value,5)
+        !! @dimension o6 = size(value,6)
+        !! @dimension o7 = size(value,7)
+        !! @dimension o8 = size(value,8)
+        !! @dimension o9 = size(value,9)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        !! @require o8 >= 0
+        !! @require o9 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 9; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 9) return
+        if (any(dims < 1) .or. any(dims > 9)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            value = weighted_keep(x,dims,b=b)
+        else
+            value = high_keep(x,dims)
+        end if
+        status = 0
+    end subroutine values_logsumexp_keepdims_9d
+
+    pure subroutine values_logsumexp_signed_keepdims_9d( &
+        x, b, has_b, dims, logabs, sign_value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 9; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(logabs,1)
+        !! @dimension o2 = size(logabs,2)
+        !! @dimension o3 = size(logabs,3)
+        !! @dimension o4 = size(logabs,4)
+        !! @dimension o5 = size(logabs,5)
+        !! @dimension o6 = size(logabs,6)
+        !! @dimension o7 = size(logabs,7)
+        !! @dimension o8 = size(logabs,8)
+        !! @dimension o9 = size(logabs,9)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        !! @require o8 >= 0
+        !! @require o9 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 9; empty permitted
+        !! log absolute exponential sum
+        real(dp), allocatable, intent(out) :: logabs(:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9); result
+        !! sign or unit phase; zero for zero sum
+        complex(dp), allocatable, intent(out) :: sign_value(:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9); result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 9) return
+        if (any(dims < 1) .or. any(dims > 9)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            call weighted_signed_keep(x,dims,logabs,sign_value,b=b)
+        else
+            call high_signed_keep(x,dims,logabs,sign_value)
+        end if
+        status = 0
+    end subroutine values_logsumexp_signed_keepdims_9d
+
+    pure subroutine values_softmax_axes_9d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 9; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 9; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 9) return
+        if (any(dims < 1) .or. any(dims > 9)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_softmax(x,dims)
+        status = 0
+    end subroutine values_softmax_axes_9d
+
+    pure subroutine values_log_softmax_axes_9d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 9; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 9; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 9) return
+        if (any(dims < 1) .or. any(dims > 9)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_log_softmax(x,dims)
+        status = 0
+    end subroutine values_log_softmax_axes_9d
+
+    pure subroutine values_logsumexp_keepdims_10d(x, b, has_b, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 10; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n10 = size(x,10)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(value,1)
+        !! @dimension o2 = size(value,2)
+        !! @dimension o3 = size(value,3)
+        !! @dimension o4 = size(value,4)
+        !! @dimension o5 = size(value,5)
+        !! @dimension o6 = size(value,6)
+        !! @dimension o7 = size(value,7)
+        !! @dimension o8 = size(value,8)
+        !! @dimension o9 = size(value,9)
+        !! @dimension o10 = size(value,10)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n10 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        !! @require o8 >= 0
+        !! @require o9 >= 0
+        !! @require o10 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 10; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 10) return
+        if (any(dims < 1) .or. any(dims > 10)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            value = weighted_keep(x,dims,b=b)
+        else
+            value = high_keep(x,dims)
+        end if
+        status = 0
+    end subroutine values_logsumexp_keepdims_10d
+
+    pure subroutine values_logsumexp_signed_keepdims_10d( &
+        x, b, has_b, dims, logabs, sign_value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Reduced axes have extent one; unreduced axes retain their input extents.
+        !! n_dims <= 10; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n10 = size(x,10)
+        !! @dimension n_dims = size(dims)
+        !! @dimension o1 = size(logabs,1)
+        !! @dimension o2 = size(logabs,2)
+        !! @dimension o3 = size(logabs,3)
+        !! @dimension o4 = size(logabs,4)
+        !! @dimension o5 = size(logabs,5)
+        !! @dimension o6 = size(logabs,6)
+        !! @dimension o7 = size(logabs,7)
+        !! @dimension o8 = size(logabs,8)
+        !! @dimension o9 = size(logabs,9)
+        !! @dimension o10 = size(logabs,10)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n10 >= 0
+        !! @require n_dims >= 0
+        !! @require o1 >= 0
+        !! @require o2 >= 0
+        !! @require o3 >= 0
+        !! @require o4 >= 0
+        !! @require o5 >= 0
+        !! @require o6 >= 0
+        !! @require o7 >= 0
+        !! @require o8 >= 0
+        !! @require o9 >= 0
+        !! @require o10 >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 10; empty permitted
+        !! log absolute exponential sum
+        real(dp), allocatable, intent(out) :: logabs(:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10); result
+        !! sign or unit phase; zero for zero sum
+        complex(dp), allocatable, intent(out) :: sign_value(:,:,:,:,:,:,:,:,:,:) !! shape (o1,o2,o3,o4,o5,o6,o7,o8,o9,o10); result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 10) return
+        if (any(dims < 1) .or. any(dims > 10)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            call weighted_signed_keep(x,dims,logabs,sign_value,b=b)
+        else
+            call high_signed_keep(x,dims,logabs,sign_value)
+        end if
+        status = 0
+    end subroutine values_logsumexp_signed_keepdims_10d
+
+    pure subroutine values_softmax_axes_10d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 10; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n10 = size(x,10)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n10 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 10; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 10) return
+        if (any(dims < 1) .or. any(dims > 10)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_softmax(x,dims)
+        status = 0
+    end subroutine values_softmax_axes_10d
+
+    pure subroutine values_log_softmax_axes_10d(x, dims, value, status)
+        !! Empty input extents are permitted; invalid calls leave outputs unallocated.
+        !! Normalized axes retain their input extents.
+        !! n_dims <= 10; axes must be unique; these options are checked by the bridge.
+        !! @dimension n1 = size(x,1)
+        !! @dimension n2 = size(x,2)
+        !! @dimension n3 = size(x,3)
+        !! @dimension n4 = size(x,4)
+        !! @dimension n5 = size(x,5)
+        !! @dimension n6 = size(x,6)
+        !! @dimension n7 = size(x,7)
+        !! @dimension n8 = size(x,8)
+        !! @dimension n9 = size(x,9)
+        !! @dimension n10 = size(x,10)
+        !! @dimension n_dims = size(dims)
+        !! @require n1 >= 0
+        !! @require n2 >= 0
+        !! @require n3 >= 0
+        !! @require n4 >= 0
+        !! @require n5 >= 0
+        !! @require n6 >= 0
+        !! @require n7 >= 0
+        !! @require n8 >= 0
+        !! @require n9 >= 0
+        !! @require n10 >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from 1 through 10; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:,:,:,:,:,:,:,:,:) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); native result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+        integer :: i !! position in the reduced-axis list
+
+        status = 1
+        if (size(dims) > 10) return
+        if (any(dims < 1) .or. any(dims > 10)) return
+        do i=1,size(dims)
+            if (any(dims(:i-1) == dims(i))) return
+        end do
+        value = high_log_softmax(x,dims)
+        status = 0
+    end subroutine values_log_softmax_axes_10d
 
 end module scifort_complex_reductions_bridge

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Lambert/Wright functions and rank-one through rank-six reductions."""
+"""Lambert/Wright functions and rank-one through rank-ten reductions."""
 import ctypes as C
 import importlib.util
 import json
@@ -289,7 +289,7 @@ class LambertReductionTests(unittest.TestCase):
             with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(x,axis)
         for kwargs in ({'keepdims':1},{'return_sign':1},{'b':np.ones((4,))}):
             with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(x,**kwargs)
-        for data in (1.,np.zeros((1,1,1,1,1,1,1)),['bad']):
+        for data in (1.,np.zeros((1,)*11),['bad']):
             with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(data)
         for value in (np.empty((),dtype=np.float32),np.empty((),dtype='>f8'),np.empty((1,))):
             with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(x,out={'value':value})
@@ -415,7 +415,7 @@ class LambertReductionTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.reductions.softmax(x,out={'value':strided})
             with self.assertRaises(ValueError):self.reductions.logsumexp(x,axis=(0,-rank))
         with self.assertRaises(ValueError):
-            self.reductions.logsumexp([1.,2.],b=np.ones((1,1,1,1,1,1,2)))
+            self.reductions.logsumexp([1.,2.],b=np.ones((1,)*10+(2,)))
 
     def test_rank_five_six_axes_weights_and_expansion(self):
         for shape in ((2,1,2,1,3),(2,1,2,1,2,3)):
@@ -518,7 +518,7 @@ class LambertReductionTests(unittest.TestCase):
             with self.assertRaises(ValueError):self.reductions.softmax(x,out={'value':strided})
             with self.assertRaises(ValueError):self.reductions.logsumexp(x,axis=(0,-rank))
         with self.assertRaises(ValueError):
-            self.reductions.logsumexp([1.,2.],b=np.ones((1,1,1,1,1,1,2)))
+            self.reductions.logsumexp([1.,2.],b=np.ones((1,)*10+(2,)))
 
     def test_fortran_c_cpp_clients_and_native_regressions(self):
         includes=[x for p in self.includes for x in ('-I',str(p))]

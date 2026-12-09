@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2527,
+    "array_adapters": 2559,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3818,
-    "python": 3725,
+    "exports": 3850,
+    "python": 3757,
     "scalar": 1192
   },
   "procedures": [
@@ -5116,6 +5116,12 @@
       "python": "complex_reductions.log_softmax_2d"
     },
     {
+      "array_adapter": "scifort_complex_log_softmax_axes_10d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_log_softmax_axes_10d",
+      "python": "complex_reductions.log_softmax_axes_10d"
+    },
+    {
       "array_adapter": "scifort_complex_log_softmax_axes_2d_f64",
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_log_softmax_axes_2d",
@@ -5146,6 +5152,24 @@
       "python": "complex_reductions.log_softmax_axes_6d"
     },
     {
+      "array_adapter": "scifort_complex_log_softmax_axes_7d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_log_softmax_axes_7d",
+      "python": "complex_reductions.log_softmax_axes_7d"
+    },
+    {
+      "array_adapter": "scifort_complex_log_softmax_axes_8d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_log_softmax_axes_8d",
+      "python": "complex_reductions.log_softmax_axes_8d"
+    },
+    {
+      "array_adapter": "scifort_complex_log_softmax_axes_9d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_log_softmax_axes_9d",
+      "python": "complex_reductions.log_softmax_axes_9d"
+    },
+    {
       "array_adapter": "scifort_complex_logsumexp_1d_f64",
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_logsumexp_1d",
@@ -5168,6 +5192,12 @@
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_logsumexp_2d_rows",
       "python": "complex_reductions.logsumexp_2d_rows"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_keepdims_10d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_10d",
+      "python": "complex_reductions.logsumexp_keepdims_10d"
     },
     {
       "array_adapter": "scifort_complex_logsumexp_keepdims_2d_f64",
@@ -5200,6 +5230,24 @@
       "python": "complex_reductions.logsumexp_keepdims_6d"
     },
     {
+      "array_adapter": "scifort_complex_logsumexp_keepdims_7d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_7d",
+      "python": "complex_reductions.logsumexp_keepdims_7d"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_keepdims_8d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_8d",
+      "python": "complex_reductions.logsumexp_keepdims_8d"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_keepdims_9d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_9d",
+      "python": "complex_reductions.logsumexp_keepdims_9d"
+    },
+    {
       "array_adapter": "scifort_complex_logsumexp_signed_1d_f64",
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_logsumexp_signed_1d",
@@ -5222,6 +5270,12 @@
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_logsumexp_signed_2d_rows",
       "python": "complex_reductions.logsumexp_signed_2d_rows"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_signed_keepdims_10d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_10d",
+      "python": "complex_reductions.logsumexp_signed_keepdims_10d"
     },
     {
       "array_adapter": "scifort_complex_logsumexp_signed_keepdims_2d_f64",
@@ -5254,6 +5308,24 @@
       "python": "complex_reductions.logsumexp_signed_keepdims_6d"
     },
     {
+      "array_adapter": "scifort_complex_logsumexp_signed_keepdims_7d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_7d",
+      "python": "complex_reductions.logsumexp_signed_keepdims_7d"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_signed_keepdims_8d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_8d",
+      "python": "complex_reductions.logsumexp_signed_keepdims_8d"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_signed_keepdims_9d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_9d",
+      "python": "complex_reductions.logsumexp_signed_keepdims_9d"
+    },
+    {
       "array_adapter": "scifort_complex_softmax_1d_f64",
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_softmax_1d",
@@ -5264,6 +5336,12 @@
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_softmax_2d",
       "python": "complex_reductions.softmax_2d"
+    },
+    {
+      "array_adapter": "scifort_complex_softmax_axes_10d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_softmax_axes_10d",
+      "python": "complex_reductions.softmax_axes_10d"
     },
     {
       "array_adapter": "scifort_complex_softmax_axes_2d_f64",
@@ -5294,6 +5372,24 @@
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_softmax_axes_6d",
       "python": "complex_reductions.softmax_axes_6d"
+    },
+    {
+      "array_adapter": "scifort_complex_softmax_axes_7d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_softmax_axes_7d",
+      "python": "complex_reductions.softmax_axes_7d"
+    },
+    {
+      "array_adapter": "scifort_complex_softmax_axes_8d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_softmax_axes_8d",
+      "python": "complex_reductions.softmax_axes_8d"
+    },
+    {
+      "array_adapter": "scifort_complex_softmax_axes_9d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_softmax_axes_9d",
+      "python": "complex_reductions.softmax_axes_9d"
     },
     {
       "array_adapter": "scifort_complex_shichi_f64",
@@ -23110,6 +23206,12 @@
       "python": "real_reductions.log_softmax_2d"
     },
     {
+      "array_adapter": "scifort_log_softmax_axes_10d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_log_softmax_axes_10d",
+      "python": "real_reductions.log_softmax_axes_10d"
+    },
+    {
       "array_adapter": "scifort_log_softmax_axes_2d_f64",
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_log_softmax_axes_2d",
@@ -23140,6 +23242,24 @@
       "python": "real_reductions.log_softmax_axes_6d"
     },
     {
+      "array_adapter": "scifort_log_softmax_axes_7d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_log_softmax_axes_7d",
+      "python": "real_reductions.log_softmax_axes_7d"
+    },
+    {
+      "array_adapter": "scifort_log_softmax_axes_8d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_log_softmax_axes_8d",
+      "python": "real_reductions.log_softmax_axes_8d"
+    },
+    {
+      "array_adapter": "scifort_log_softmax_axes_9d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_log_softmax_axes_9d",
+      "python": "real_reductions.log_softmax_axes_9d"
+    },
+    {
       "array_adapter": "scifort_logsumexp_1d_f64",
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_logsumexp_1d",
@@ -23162,6 +23282,12 @@
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_logsumexp_2d_rows",
       "python": "real_reductions.logsumexp_2d_rows"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_keepdims_10d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_10d",
+      "python": "real_reductions.logsumexp_keepdims_10d"
     },
     {
       "array_adapter": "scifort_logsumexp_keepdims_2d_f64",
@@ -23194,6 +23320,24 @@
       "python": "real_reductions.logsumexp_keepdims_6d"
     },
     {
+      "array_adapter": "scifort_logsumexp_keepdims_7d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_7d",
+      "python": "real_reductions.logsumexp_keepdims_7d"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_keepdims_8d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_8d",
+      "python": "real_reductions.logsumexp_keepdims_8d"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_keepdims_9d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_9d",
+      "python": "real_reductions.logsumexp_keepdims_9d"
+    },
+    {
       "array_adapter": "scifort_logsumexp_signed_1d_f64",
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_logsumexp_signed_1d",
@@ -23216,6 +23360,12 @@
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_logsumexp_signed_2d_rows",
       "python": "real_reductions.logsumexp_signed_2d_rows"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_signed_keepdims_10d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_10d",
+      "python": "real_reductions.logsumexp_signed_keepdims_10d"
     },
     {
       "array_adapter": "scifort_logsumexp_signed_keepdims_2d_f64",
@@ -23248,6 +23398,24 @@
       "python": "real_reductions.logsumexp_signed_keepdims_6d"
     },
     {
+      "array_adapter": "scifort_logsumexp_signed_keepdims_7d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_7d",
+      "python": "real_reductions.logsumexp_signed_keepdims_7d"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_signed_keepdims_8d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_8d",
+      "python": "real_reductions.logsumexp_signed_keepdims_8d"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_signed_keepdims_9d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_9d",
+      "python": "real_reductions.logsumexp_signed_keepdims_9d"
+    },
+    {
       "array_adapter": "scifort_softmax_1d_f64",
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_softmax_1d",
@@ -23258,6 +23426,12 @@
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_softmax_2d",
       "python": "real_reductions.softmax_2d"
+    },
+    {
+      "array_adapter": "scifort_softmax_axes_10d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_softmax_axes_10d",
+      "python": "real_reductions.softmax_axes_10d"
     },
     {
       "array_adapter": "scifort_softmax_axes_2d_f64",
@@ -23288,6 +23462,24 @@
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_softmax_axes_6d",
       "python": "real_reductions.softmax_axes_6d"
+    },
+    {
+      "array_adapter": "scifort_softmax_axes_7d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_softmax_axes_7d",
+      "python": "real_reductions.softmax_axes_7d"
+    },
+    {
+      "array_adapter": "scifort_softmax_axes_8d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_softmax_axes_8d",
+      "python": "real_reductions.softmax_axes_8d"
+    },
+    {
+      "array_adapter": "scifort_softmax_axes_9d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_softmax_axes_9d",
+      "python": "real_reductions.softmax_axes_9d"
     },
     {
       "bulk": "scifort_recipinvgauss_cdf_vec_f64",

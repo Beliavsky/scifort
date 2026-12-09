@@ -1,8 +1,12 @@
 # Kept dimensions and Python reduction axes
 
-Forty C interfaces provide kept dimensions and explicit axis lists in
-the reviewed real/complex rank-two through rank-six reduction bridges.
-Native numerical kernels and existing symbols are unchanged.
+The [rank-seven through rank-ten extension](reduction_high_rank_c_api.md) adds
+native weighted high-rank transport and its focused validation record.
+
+Seventy-two C interfaces provide kept dimensions and explicit axis lists in
+the reviewed real/complex rank-two through rank-ten reduction bridges.
+Native scalar formulas and existing symbols are preserved; the linked
+high-rank extension documents the complex array-evaluation repair.
 Rank-one Python inputs use a singleton leading dimension internally.
 
 | Raw method on `real_reductions` / `complex_reductions` | Output shape |
@@ -12,7 +16,7 @@ Rank-one Python inputs use a singleton leading dimension internally.
 | `softmax_axes_2d` | Input shape |
 | `log_softmax_axes_2d` | Input shape |
 
-The same four methods are available with suffixes `_3d`, `_4d`, `_5d` and `_6d`.
+The same four methods are available with suffixes `_3d` through `_10d`.
 `dims` contains unique one-based Fortran axes through the input rank. An empty
 integer array means no reduction; axis order is immaterial. `n_dims` is between
 zero and the input rank. Empty input extents are valid. For kept-dimension
@@ -63,9 +67,9 @@ logs, signs = signed.outputs["logabs"], signed.outputs["sign_value"]
 probabilities = api.reductions.softmax(x, axis=-1).outputs["value"]
 ```
 
-- Inputs must have rank one through six. Weights may be scalar or broadcastable;
+- Inputs must have rank one through ten. Weights may be scalar or broadcastable;
   singleton expansion of `x` is allowed, and the joint rank must remain one
-  through six. Integer/real inputs use float64; any complex input uses complex128.
+  through ten. Integer/real inputs use float64; any complex input uses complex128.
 - `axis=None` selects every axis of the joint broadcast shape. An integer or
   tuple selects axes using NumPy numbering, including negative indices.
   Duplicate axes, booleans, noninteger axes and out-of-range axes are rejected.
@@ -82,7 +86,10 @@ probabilities = api.reductions.softmax(x, axis=-1).outputs["value"]
   other. Checks precede broadcast/dtype copies; returned buffers retain their
   identities. Python validation errors raise exceptions before native calls.
 
-## Validation and limits
+## Original rank-one through rank-six validation
+
+The record below predates the rank-seven through rank-ten extension. Current
+extension checks and commands are in the [high-rank contract](reduction_high_rank_c_api.md).
 
 All seventeen focused tests pass in checked and optimized Windows builds with
 Equation gfortran/gcc/g++ 17.0.0 20261129 (experimental), Python 3.13.3,
@@ -129,7 +136,7 @@ set SCIFORT_LAMBERT_REDUCTIONS_PYTHON=
 set SCIFORT_LAMBERT_REDUCTIONS_BASELINE=
 ```
 
-This interface is limited to joint ranks one through six. Native higher-rank
+This interface is limited to joint ranks one through ten. Native higher-rank
 overloads remain outside this reviewed ABI. No Linux/macOS validation or
 full `fpm test` is implied by the focused Windows checks.
 
@@ -184,9 +191,10 @@ shape. Their native declarations and executable statements are unchanged.
 
 ## Weighted rank-six transport
 
-Native rank-six procedures currently have no weight argument. C/Python weighted
-rank-six calls use private SciFort bridge helpers; this does not add a weighted
-rank-six overload to the native Fortran API. For each validated axis set, the
+The low-rank native module used by the existing rank-six bridge has no weighted
+rank-six overload. Weighted overloads also exist in the separate native
+`scifort_special_reductions_high_rank_weighted_6_10` module; this batch leaves
+the rank-six bridge on its existing private packing helpers. For each validated axis set, the
 helpers gather selected axes into matrix rows and unselected axes into columns,
 preserving Fortran order within both sets. They call the existing weighted
 rank-two ordinary/signed log-sum-exp kernels along dimension one and reshape

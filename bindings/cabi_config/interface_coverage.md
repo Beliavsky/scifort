@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3818 |
+| exports | 3850 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2527 |
+| array_adapters | 2559 |
 | elementwise | 1192 |
-| python | 3725 |
+| python | 3757 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -770,36 +770,52 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_polynomial_values_bridge | values_eval_sh_legendre_array |  |  | scifort_complex_eval_sh_legendre_array_f64 |  | complex_polynomial_values.eval_sh_legendre_array |
 | scifort_complex_reductions_bridge | values_log_softmax_1d |  |  | scifort_complex_log_softmax_1d_f64 |  | complex_reductions.log_softmax_1d |
 | scifort_complex_reductions_bridge | values_log_softmax_2d |  |  | scifort_complex_log_softmax_2d_f64 |  | complex_reductions.log_softmax_2d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_10d |  |  | scifort_complex_log_softmax_axes_10d_f64 |  | complex_reductions.log_softmax_axes_10d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_2d |  |  | scifort_complex_log_softmax_axes_2d_f64 |  | complex_reductions.log_softmax_axes_2d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_3d |  |  | scifort_complex_log_softmax_axes_3d_f64 |  | complex_reductions.log_softmax_axes_3d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_4d |  |  | scifort_complex_log_softmax_axes_4d_f64 |  | complex_reductions.log_softmax_axes_4d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_5d |  |  | scifort_complex_log_softmax_axes_5d_f64 |  | complex_reductions.log_softmax_axes_5d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_6d |  |  | scifort_complex_log_softmax_axes_6d_f64 |  | complex_reductions.log_softmax_axes_6d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_7d |  |  | scifort_complex_log_softmax_axes_7d_f64 |  | complex_reductions.log_softmax_axes_7d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_8d |  |  | scifort_complex_log_softmax_axes_8d_f64 |  | complex_reductions.log_softmax_axes_8d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_9d |  |  | scifort_complex_log_softmax_axes_9d_f64 |  | complex_reductions.log_softmax_axes_9d |
 | scifort_complex_reductions_bridge | values_logsumexp_1d |  |  | scifort_complex_logsumexp_1d_f64 |  | complex_reductions.logsumexp_1d |
 | scifort_complex_reductions_bridge | values_logsumexp_2d_all |  |  | scifort_complex_logsumexp_2d_all_f64 |  | complex_reductions.logsumexp_2d_all |
 | scifort_complex_reductions_bridge | values_logsumexp_2d_columns |  |  | scifort_complex_logsumexp_2d_columns_f64 |  | complex_reductions.logsumexp_2d_columns |
 | scifort_complex_reductions_bridge | values_logsumexp_2d_rows |  |  | scifort_complex_logsumexp_2d_rows_f64 |  | complex_reductions.logsumexp_2d_rows |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_10d |  |  | scifort_complex_logsumexp_keepdims_10d_f64 |  | complex_reductions.logsumexp_keepdims_10d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_2d |  |  | scifort_complex_logsumexp_keepdims_2d_f64 |  | complex_reductions.logsumexp_keepdims_2d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_3d |  |  | scifort_complex_logsumexp_keepdims_3d_f64 |  | complex_reductions.logsumexp_keepdims_3d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_4d |  |  | scifort_complex_logsumexp_keepdims_4d_f64 |  | complex_reductions.logsumexp_keepdims_4d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_5d |  |  | scifort_complex_logsumexp_keepdims_5d_f64 |  | complex_reductions.logsumexp_keepdims_5d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_6d |  |  | scifort_complex_logsumexp_keepdims_6d_f64 |  | complex_reductions.logsumexp_keepdims_6d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_7d |  |  | scifort_complex_logsumexp_keepdims_7d_f64 |  | complex_reductions.logsumexp_keepdims_7d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_8d |  |  | scifort_complex_logsumexp_keepdims_8d_f64 |  | complex_reductions.logsumexp_keepdims_8d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_9d |  |  | scifort_complex_logsumexp_keepdims_9d_f64 |  | complex_reductions.logsumexp_keepdims_9d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_1d |  |  | scifort_complex_logsumexp_signed_1d_f64 |  | complex_reductions.logsumexp_signed_1d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_2d_all |  |  | scifort_complex_logsumexp_signed_2d_all_f64 |  | complex_reductions.logsumexp_signed_2d_all |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_2d_columns |  |  | scifort_complex_logsumexp_signed_2d_columns_f64 |  | complex_reductions.logsumexp_signed_2d_columns |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_2d_rows |  |  | scifort_complex_logsumexp_signed_2d_rows_f64 |  | complex_reductions.logsumexp_signed_2d_rows |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_10d |  |  | scifort_complex_logsumexp_signed_keepdims_10d_f64 |  | complex_reductions.logsumexp_signed_keepdims_10d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_2d |  |  | scifort_complex_logsumexp_signed_keepdims_2d_f64 |  | complex_reductions.logsumexp_signed_keepdims_2d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_3d |  |  | scifort_complex_logsumexp_signed_keepdims_3d_f64 |  | complex_reductions.logsumexp_signed_keepdims_3d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_4d |  |  | scifort_complex_logsumexp_signed_keepdims_4d_f64 |  | complex_reductions.logsumexp_signed_keepdims_4d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_5d |  |  | scifort_complex_logsumexp_signed_keepdims_5d_f64 |  | complex_reductions.logsumexp_signed_keepdims_5d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_6d |  |  | scifort_complex_logsumexp_signed_keepdims_6d_f64 |  | complex_reductions.logsumexp_signed_keepdims_6d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_7d |  |  | scifort_complex_logsumexp_signed_keepdims_7d_f64 |  | complex_reductions.logsumexp_signed_keepdims_7d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_8d |  |  | scifort_complex_logsumexp_signed_keepdims_8d_f64 |  | complex_reductions.logsumexp_signed_keepdims_8d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_9d |  |  | scifort_complex_logsumexp_signed_keepdims_9d_f64 |  | complex_reductions.logsumexp_signed_keepdims_9d |
 | scifort_complex_reductions_bridge | values_softmax_1d |  |  | scifort_complex_softmax_1d_f64 |  | complex_reductions.softmax_1d |
 | scifort_complex_reductions_bridge | values_softmax_2d |  |  | scifort_complex_softmax_2d_f64 |  | complex_reductions.softmax_2d |
+| scifort_complex_reductions_bridge | values_softmax_axes_10d |  |  | scifort_complex_softmax_axes_10d_f64 |  | complex_reductions.softmax_axes_10d |
 | scifort_complex_reductions_bridge | values_softmax_axes_2d |  |  | scifort_complex_softmax_axes_2d_f64 |  | complex_reductions.softmax_axes_2d |
 | scifort_complex_reductions_bridge | values_softmax_axes_3d |  |  | scifort_complex_softmax_axes_3d_f64 |  | complex_reductions.softmax_axes_3d |
 | scifort_complex_reductions_bridge | values_softmax_axes_4d |  |  | scifort_complex_softmax_axes_4d_f64 |  | complex_reductions.softmax_axes_4d |
 | scifort_complex_reductions_bridge | values_softmax_axes_5d |  |  | scifort_complex_softmax_axes_5d_f64 |  | complex_reductions.softmax_axes_5d |
 | scifort_complex_reductions_bridge | values_softmax_axes_6d |  |  | scifort_complex_softmax_axes_6d_f64 |  | complex_reductions.softmax_axes_6d |
+| scifort_complex_reductions_bridge | values_softmax_axes_7d |  |  | scifort_complex_softmax_axes_7d_f64 |  | complex_reductions.softmax_axes_7d |
+| scifort_complex_reductions_bridge | values_softmax_axes_8d |  |  | scifort_complex_softmax_axes_8d_f64 |  | complex_reductions.softmax_axes_8d |
+| scifort_complex_reductions_bridge | values_softmax_axes_9d |  |  | scifort_complex_softmax_axes_9d_f64 |  | complex_reductions.softmax_axes_9d |
 | scifort_complex_sine_values_bridge | values_shichi |  |  | scifort_complex_shichi_f64 |  | complex_sine_values.shichi |
 | scifort_complex_sine_values_bridge | values_shichi_array |  |  | scifort_complex_shichi_array_f64 |  | complex_sine_values.shichi_array |
 | scifort_complex_sine_values_bridge | values_sici |  |  | scifort_complex_sici_f64 |  | complex_sine_values.sici |
@@ -3197,36 +3213,52 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_rdist_probability_bridge | rdist_sf | scifort_rdist_sf_f64 | scifort_rdist_sf_vec_f64 |  | scifort_rdist_sf_elementwise_f64 | rdist.sf |
 | scifort_real_reductions_bridge | values_log_softmax_1d |  |  | scifort_log_softmax_1d_f64 |  | real_reductions.log_softmax_1d |
 | scifort_real_reductions_bridge | values_log_softmax_2d |  |  | scifort_log_softmax_2d_f64 |  | real_reductions.log_softmax_2d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_10d |  |  | scifort_log_softmax_axes_10d_f64 |  | real_reductions.log_softmax_axes_10d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_2d |  |  | scifort_log_softmax_axes_2d_f64 |  | real_reductions.log_softmax_axes_2d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_3d |  |  | scifort_log_softmax_axes_3d_f64 |  | real_reductions.log_softmax_axes_3d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_4d |  |  | scifort_log_softmax_axes_4d_f64 |  | real_reductions.log_softmax_axes_4d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_5d |  |  | scifort_log_softmax_axes_5d_f64 |  | real_reductions.log_softmax_axes_5d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_6d |  |  | scifort_log_softmax_axes_6d_f64 |  | real_reductions.log_softmax_axes_6d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_7d |  |  | scifort_log_softmax_axes_7d_f64 |  | real_reductions.log_softmax_axes_7d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_8d |  |  | scifort_log_softmax_axes_8d_f64 |  | real_reductions.log_softmax_axes_8d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_9d |  |  | scifort_log_softmax_axes_9d_f64 |  | real_reductions.log_softmax_axes_9d |
 | scifort_real_reductions_bridge | values_logsumexp_1d |  |  | scifort_logsumexp_1d_f64 |  | real_reductions.logsumexp_1d |
 | scifort_real_reductions_bridge | values_logsumexp_2d_all |  |  | scifort_logsumexp_2d_all_f64 |  | real_reductions.logsumexp_2d_all |
 | scifort_real_reductions_bridge | values_logsumexp_2d_columns |  |  | scifort_logsumexp_2d_columns_f64 |  | real_reductions.logsumexp_2d_columns |
 | scifort_real_reductions_bridge | values_logsumexp_2d_rows |  |  | scifort_logsumexp_2d_rows_f64 |  | real_reductions.logsumexp_2d_rows |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_10d |  |  | scifort_logsumexp_keepdims_10d_f64 |  | real_reductions.logsumexp_keepdims_10d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_2d |  |  | scifort_logsumexp_keepdims_2d_f64 |  | real_reductions.logsumexp_keepdims_2d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_3d |  |  | scifort_logsumexp_keepdims_3d_f64 |  | real_reductions.logsumexp_keepdims_3d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_4d |  |  | scifort_logsumexp_keepdims_4d_f64 |  | real_reductions.logsumexp_keepdims_4d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_5d |  |  | scifort_logsumexp_keepdims_5d_f64 |  | real_reductions.logsumexp_keepdims_5d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_6d |  |  | scifort_logsumexp_keepdims_6d_f64 |  | real_reductions.logsumexp_keepdims_6d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_7d |  |  | scifort_logsumexp_keepdims_7d_f64 |  | real_reductions.logsumexp_keepdims_7d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_8d |  |  | scifort_logsumexp_keepdims_8d_f64 |  | real_reductions.logsumexp_keepdims_8d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_9d |  |  | scifort_logsumexp_keepdims_9d_f64 |  | real_reductions.logsumexp_keepdims_9d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_1d |  |  | scifort_logsumexp_signed_1d_f64 |  | real_reductions.logsumexp_signed_1d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_2d_all |  |  | scifort_logsumexp_signed_2d_all_f64 |  | real_reductions.logsumexp_signed_2d_all |
 | scifort_real_reductions_bridge | values_logsumexp_signed_2d_columns |  |  | scifort_logsumexp_signed_2d_columns_f64 |  | real_reductions.logsumexp_signed_2d_columns |
 | scifort_real_reductions_bridge | values_logsumexp_signed_2d_rows |  |  | scifort_logsumexp_signed_2d_rows_f64 |  | real_reductions.logsumexp_signed_2d_rows |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_10d |  |  | scifort_logsumexp_signed_keepdims_10d_f64 |  | real_reductions.logsumexp_signed_keepdims_10d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_2d |  |  | scifort_logsumexp_signed_keepdims_2d_f64 |  | real_reductions.logsumexp_signed_keepdims_2d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_3d |  |  | scifort_logsumexp_signed_keepdims_3d_f64 |  | real_reductions.logsumexp_signed_keepdims_3d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_4d |  |  | scifort_logsumexp_signed_keepdims_4d_f64 |  | real_reductions.logsumexp_signed_keepdims_4d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_5d |  |  | scifort_logsumexp_signed_keepdims_5d_f64 |  | real_reductions.logsumexp_signed_keepdims_5d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_6d |  |  | scifort_logsumexp_signed_keepdims_6d_f64 |  | real_reductions.logsumexp_signed_keepdims_6d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_7d |  |  | scifort_logsumexp_signed_keepdims_7d_f64 |  | real_reductions.logsumexp_signed_keepdims_7d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_8d |  |  | scifort_logsumexp_signed_keepdims_8d_f64 |  | real_reductions.logsumexp_signed_keepdims_8d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_9d |  |  | scifort_logsumexp_signed_keepdims_9d_f64 |  | real_reductions.logsumexp_signed_keepdims_9d |
 | scifort_real_reductions_bridge | values_softmax_1d |  |  | scifort_softmax_1d_f64 |  | real_reductions.softmax_1d |
 | scifort_real_reductions_bridge | values_softmax_2d |  |  | scifort_softmax_2d_f64 |  | real_reductions.softmax_2d |
+| scifort_real_reductions_bridge | values_softmax_axes_10d |  |  | scifort_softmax_axes_10d_f64 |  | real_reductions.softmax_axes_10d |
 | scifort_real_reductions_bridge | values_softmax_axes_2d |  |  | scifort_softmax_axes_2d_f64 |  | real_reductions.softmax_axes_2d |
 | scifort_real_reductions_bridge | values_softmax_axes_3d |  |  | scifort_softmax_axes_3d_f64 |  | real_reductions.softmax_axes_3d |
 | scifort_real_reductions_bridge | values_softmax_axes_4d |  |  | scifort_softmax_axes_4d_f64 |  | real_reductions.softmax_axes_4d |
 | scifort_real_reductions_bridge | values_softmax_axes_5d |  |  | scifort_softmax_axes_5d_f64 |  | real_reductions.softmax_axes_5d |
 | scifort_real_reductions_bridge | values_softmax_axes_6d |  |  | scifort_softmax_axes_6d_f64 |  | real_reductions.softmax_axes_6d |
+| scifort_real_reductions_bridge | values_softmax_axes_7d |  |  | scifort_softmax_axes_7d_f64 |  | real_reductions.softmax_axes_7d |
+| scifort_real_reductions_bridge | values_softmax_axes_8d |  |  | scifort_softmax_axes_8d_f64 |  | real_reductions.softmax_axes_8d |
+| scifort_real_reductions_bridge | values_softmax_axes_9d |  |  | scifort_softmax_axes_9d_f64 |  | real_reductions.softmax_axes_9d |
 | scifort_recipinvgauss_probability_bridge | recipinvgauss_cdf | scifort_recipinvgauss_cdf_f64 | scifort_recipinvgauss_cdf_vec_f64 |  | scifort_recipinvgauss_cdf_elementwise_f64 | recipinvgauss.cdf |
 | scifort_recipinvgauss_probability_bridge | recipinvgauss_isf | scifort_recipinvgauss_isf_f64 | scifort_recipinvgauss_isf_vec_f64 |  | scifort_recipinvgauss_isf_elementwise_f64 | recipinvgauss.isf |
 | scifort_recipinvgauss_probability_bridge | recipinvgauss_logcdf | scifort_recipinvgauss_logcdf_f64 | scifort_recipinvgauss_logcdf_vec_f64 |  | scifort_recipinvgauss_logcdf_elementwise_f64 | recipinvgauss.logcdf |

@@ -267,14 +267,14 @@ def prepare(config, api, identifier, source_lines):
                                                   or any(str(item) != ":" for item in shape.items))):
                 raise ValueError(f"{name}: {arg} must be scalar or assumed-shape with ':' bounds")
             rank = len(shape.items) if shape else 0
-            if rank > 2 and not (3 <= rank <= 6 and category in ('real', 'integer', 'complex')
+            if rank > 2 and not (3 <= rank <= 10 and category in ('real', 'integer', 'complex')
                                  and intent in ('in', 'out')):
-                raise ValueError(f"{name}: ranks three through six require numeric intent(in/out); higher ranks are unsupported")
+                raise ValueError(f"{name}: ranks three through ten require numeric intent(in/out); higher ranks are unsupported")
             if category == 'complex' and (not rank or intent == 'inout'):
                 raise ValueError(f'{name}: complex arrays require intent(in/out); scalars are unsupported')
-            if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 6
+            if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 10
                                              or 'optional' in attrs):
-                raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one through rank-six intent(out)')
+                raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one through rank-ten intent(out)')
             if category == 'integer' and intent == 'inout':
                 raise ValueError(f'{name}: integer intent(inout) arguments are unsupported')
             if arg in promoted and (rank or intent != 'in' or 'optional' not in attrs):

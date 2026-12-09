@@ -56,6 +56,41 @@ Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
 Missing/wrong-sized results return status 3.
 
+## values_log_softmax_axes_10d
+
+Evaluate native log_softmax_axes_10d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## values_log_softmax_axes_2d
 
 Evaluate native log_softmax_axes_2d with explicit reduced axes.
@@ -201,6 +236,105 @@ Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
 Missing/wrong-sized results return status 3.
 
+## values_log_softmax_axes_7d
+
+Evaluate native log_softmax_axes_7d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_log_softmax_axes_8d
+
+Evaluate native log_softmax_axes_8d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_log_softmax_axes_9d
+
+Evaluate native log_softmax_axes_9d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## values_logsumexp_1d
 
 Evaluate native complex logsumexp_1d with reviewed output shapes.
@@ -213,7 +347,7 @@ Evaluate native complex logsumexp_1d with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:)` | `(n)` | logarithmic inputs or values to normalize |
-| `b` | `(:)` | `(n)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:)` | `(n)` | weights; ignored when has_b=0 |
 | `value` | `(:)` | `(one)` | native reduction or normalization result |
 
 `x` is native complex; C uses double pairs (real, imaginary),
@@ -243,7 +377,7 @@ Evaluate native complex logsumexp_2d_all with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `value` | `(:)` | `(one)` | native reduction or normalization result |
 
 `x` is native complex; C uses double pairs (real, imaginary),
@@ -272,7 +406,7 @@ Evaluate native complex logsumexp_2d_columns with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `value` | `(:)` | `(n_cols)` | native reduction or normalization result |
 
 `x` is native complex; C uses double pairs (real, imaginary),
@@ -301,7 +435,7 @@ Evaluate native complex logsumexp_2d_rows with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `value` | `(:)` | `(n_rows)` | native reduction or normalization result |
 
 `x` is native complex; C uses double pairs (real, imaginary),
@@ -312,6 +446,55 @@ with physical Fortran shape `(2,n_rows,n_cols)`.
 
 `value` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n_rows)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_10d
+
+Evaluate native logsumexp_keepdims_10d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+| `o9` | `size(value,9)` | 0 |
+| `o10` | `size(value,10)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10)`.
 The adapter publishes this buffer only on status 0; errors preserve it.
 
 Native allocatable results remain inside Fortran. Caller buffers are published
@@ -333,7 +516,7 @@ Evaluate native logsumexp_keepdims_2d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `value` | `(:,:)` | `(out_rows,out_cols)` | native reduction or normalization result |
 
@@ -368,7 +551,7 @@ Evaluate native logsumexp_keepdims_3d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:)` | `(n1,n2,n3)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:)` | `(n1,n2,n3)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:)` | `(n1,n2,n3)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `value` | `(:,:,:)` | `(o1,o2,o3)` | native reduction or normalization result |
 
@@ -405,7 +588,7 @@ Evaluate native logsumexp_keepdims_4d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:,:)` | `(n1,n2,n3,n4)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:,:)` | `(n1,n2,n3,n4)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:,:)` | `(n1,n2,n3,n4)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `value` | `(:,:,:,:)` | `(o1,o2,o3,o4)` | native reduction or normalization result |
 
@@ -444,7 +627,7 @@ Evaluate native logsumexp_keepdims_5d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:,:,:)` | `(n1,n2,n3,n4,n5)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:,:,:)` | `(n1,n2,n3,n4,n5)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:,:,:)` | `(n1,n2,n3,n4,n5)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `value` | `(:,:,:,:,:)` | `(o1,o2,o3,o4,o5)` | native reduction or normalization result |
 
@@ -485,7 +668,7 @@ Evaluate native logsumexp_keepdims_6d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `value` | `(:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6)` | native reduction or normalization result |
 
@@ -497,6 +680,141 @@ with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6)`.
 
 `value` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_7d
+
+Evaluate native logsumexp_keepdims_7d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_8d
+
+Evaluate native logsumexp_keepdims_8d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7,o8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_9d
+
+Evaluate native logsumexp_keepdims_9d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+| `o9` | `size(value,9)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7,o8,o9)`.
 The adapter publishes this buffer only on status 0; errors preserve it.
 
 Native allocatable results remain inside Fortran. Caller buffers are published
@@ -515,9 +833,9 @@ Evaluate native complex logsumexp_signed_1d with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:)` | `(n)` | logarithmic inputs or values to normalize |
-| `b` | `(:)` | `(n)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:)` | `(n)` | weights; ignored when has_b=0 |
 | `logabs` | `(:)` | `(one)` | log absolute exponential sum |
-| `sign_value` | `(:)` | `(one)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:)` | `(one)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n)`.
@@ -546,9 +864,9 @@ Evaluate native complex logsumexp_signed_2d_all with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `logabs` | `(:)` | `(one)` | log absolute exponential sum |
-| `sign_value` | `(:)` | `(one)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:)` | `(one)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n_rows,n_cols)`.
@@ -576,9 +894,9 @@ Evaluate native complex logsumexp_signed_2d_columns with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `logabs` | `(:)` | `(n_cols)` | log absolute exponential sum |
-| `sign_value` | `(:)` | `(n_cols)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:)` | `(n_cols)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n_rows,n_cols)`.
@@ -606,9 +924,9 @@ Evaluate native complex logsumexp_signed_2d_rows with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `logabs` | `(:)` | `(n_rows)` | log absolute exponential sum |
-| `sign_value` | `(:)` | `(n_rows)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:)` | `(n_rows)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n_rows,n_cols)`.
@@ -618,6 +936,56 @@ with physical Fortran shape `(2,n_rows,n_cols)`.
 
 `sign_value` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n_rows)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_10d
+
+Evaluate native logsumexp_signed_keepdims_10d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+| `o9` | `size(logabs,9)` | 0 |
+| `o10` | `size(logabs,10)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10)` | sign or unit phase; zero for zero sum |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
+
+`sign_value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10)`.
 The adapter publishes this buffer only on status 0; errors preserve it.
 
 Native allocatable results remain inside Fortran. Caller buffers are published
@@ -639,10 +1007,10 @@ Evaluate native logsumexp_signed_keepdims_2d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `logabs` | `(:,:)` | `(out_rows,out_cols)` | log absolute exponential sum |
-| `sign_value` | `(:,:)` | `(out_rows,out_cols)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:,:)` | `(out_rows,out_cols)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n_rows,n_cols)`.
@@ -675,10 +1043,10 @@ Evaluate native logsumexp_signed_keepdims_3d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:)` | `(n1,n2,n3)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:)` | `(n1,n2,n3)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:)` | `(n1,n2,n3)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `logabs` | `(:,:,:)` | `(o1,o2,o3)` | log absolute exponential sum |
-| `sign_value` | `(:,:,:)` | `(o1,o2,o3)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:,:,:)` | `(o1,o2,o3)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n1,n2,n3)`.
@@ -713,10 +1081,10 @@ Evaluate native logsumexp_signed_keepdims_4d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:,:)` | `(n1,n2,n3,n4)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:,:)` | `(n1,n2,n3,n4)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:,:)` | `(n1,n2,n3,n4)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `logabs` | `(:,:,:,:)` | `(o1,o2,o3,o4)` | log absolute exponential sum |
-| `sign_value` | `(:,:,:,:)` | `(o1,o2,o3,o4)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:,:,:,:)` | `(o1,o2,o3,o4)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n1,n2,n3,n4)`.
@@ -753,10 +1121,10 @@ Evaluate native logsumexp_signed_keepdims_5d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:,:,:)` | `(n1,n2,n3,n4,n5)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:,:,:)` | `(n1,n2,n3,n4,n5)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:,:,:)` | `(n1,n2,n3,n4,n5)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `logabs` | `(:,:,:,:,:)` | `(o1,o2,o3,o4,o5)` | log absolute exponential sum |
-| `sign_value` | `(:,:,:,:,:)` | `(o1,o2,o3,o4,o5)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:,:,:,:,:)` | `(o1,o2,o3,o4,o5)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n1,n2,n3,n4,n5)`.
@@ -795,10 +1163,10 @@ Evaluate native logsumexp_signed_keepdims_6d with explicit reduced axes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6)` | logarithmic inputs or values to normalize |
-| `b` | `(:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6)` | weights with exactly the input shape; ignored when has_b is zero |
+| `b` | `(:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `logabs` | `(:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6)` | log absolute exponential sum |
-| `sign_value` | `(:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6)` | real sign or complex unit phase; zero for zero sum |
+| `sign_value` | `(:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6)` | sign or unit phase; zero for zero sum |
 
 `x` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6)`.
@@ -808,6 +1176,144 @@ with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6)`.
 
 `sign_value` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_7d
+
+Evaluate native logsumexp_signed_keepdims_7d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7)` | sign or unit phase; zero for zero sum |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+
+`sign_value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_8d
+
+Evaluate native logsumexp_signed_keepdims_8d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8)` | sign or unit phase; zero for zero sum |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+
+`sign_value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7,o8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_9d
+
+Evaluate native logsumexp_signed_keepdims_9d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+| `o9` | `size(logabs,9)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9)` | sign or unit phase; zero for zero sum |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
+
+`b` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
+
+`sign_value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,o1,o2,o3,o4,o5,o6,o7,o8,o9)`.
 The adapter publishes this buffer only on status 0; errors preserve it.
 
 Native allocatable results remain inside Fortran. Caller buffers are published
@@ -857,6 +1363,41 @@ with physical Fortran shape `(2,n_rows,n_cols)`.
 
 `value` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n_rows,n_cols)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_10d
+
+Evaluate native softmax_axes_10d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)`.
 The adapter publishes this buffer only on status 0; errors preserve it.
 
 Native allocatable results remain inside Fortran. Caller buffers are published
@@ -1002,6 +1543,105 @@ with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6)`.
 
 `value` is native complex; C uses double pairs (real, imaginary),
 with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_7d
+
+Evaluate native softmax_axes_7d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_8d
+
+Evaluate native softmax_axes_8d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8)`.
+The adapter publishes this buffer only on status 0; errors preserve it.
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_9d
+
+Evaluate native softmax_axes_9d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9)` | native reduction or normalization result |
+
+`x` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
+
+`value` is native complex; C uses double pairs (real, imaginary),
+with physical Fortran shape `(2,n1,n2,n3,n4,n5,n6,n7,n8,n9)`.
 The adapter publishes this buffer only on status 0; errors preserve it.
 
 Native allocatable results remain inside Fortran. Caller buffers are published

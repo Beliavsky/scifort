@@ -155,7 +155,7 @@ Never trade away correctness or provenance merely to add more functions.
   complex error/Fresnel and complex exponential/sine-integral value bridges,
   plus reviewed complex gamma/digamma/zeta value bridges and complex elementary
   and real/complex Spence value bridges, Lambert/Wright value bridges and
-  reviewed rank-one through rank-six real/complex reduction bridges, including
+  reviewed rank-one through rank-ten real/complex reduction bridges, including
   kept-dimension and explicit-axis-list methods.
   Reviewed paired incomplete-beta value/inverse bridges also opt into the prototype.
   Keep readable shape comments

@@ -1,3 +1,16 @@
+## 2026-12-09 - Rank-seven through rank-ten reduction interfaces
+
+- Extend reusable numeric input/output and staged allocation transport to rank
+  ten, with independent real/integer/complex checked and optimized fixtures.
+- Add 32 real/complex reduction adapters and extend the NumPy facade to joint
+  broadcast ranks one through ten; use existing native weighted kernels.
+- Document 209 selected native procedures and shared helpers, preserving
+  existing symbols and buffer contracts.
+- Flatten 48 complex phase-conversion array expressions before reshaping,
+  avoiding observed checked-build aborts while retaining the scalar formula.
+- Extend native/C/C++, Python and lower-rank generator checks for axis subsets,
+  broadcast weights, cancellation, empty inputs and output-buffer errors.
+
 ## 2026-12-09 - Elementary, statistical and paired-beta interfaces
 
 - Add twenty elementary/statistical scalar methods with bulk and elementwise

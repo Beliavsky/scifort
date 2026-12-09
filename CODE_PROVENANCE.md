@@ -14030,6 +14030,31 @@ transport clients. No upstream implementation is imported, translated or
 adapted for this batch; no dependency is added. MIT transport does not relicense
 the numerical dependencies it calls.
 
+## Rank-seven through rank-ten reduction transport (2026-12-09)
+
+Original MIT extensions to the real/complex reduction bridges add 32 interfaces
+to existing high-rank weighted/unweighted sums and normalizers. The SciFort
+Python facade extends joint broadcast axes and result reshaping through rank
+ten. Project-independent generator validation accepts numeric input/output
+and staged allocatable-output arrays through rank ten; an independent arithmetic
+fixture validates real, integer and complex transport. No SciFort name or
+numerical policy is added to reusable generator logic.
+
+The native review adds shape documentation to 209 procedures in
+`reductions_high_rank.f90`, `reductions_high_rank_weighted_6_10.f90` and
+`reductions_high_rank_weighted_support.f90`. Forty-eight high-rank array
+assignments now apply the same scalar complex-log/phase conversion to flattened
+inputs and reshape the result, avoiding observed gfortran checked-build aborts.
+No scalar formula or branch convention changes; other numerical tokens remain
+unchanged.
+The existing independent grouping/broadcast implementations and the low-rank
+kernel's SciPy BSD-3-Clause complex log-softmax attribution and license remain
+unchanged. MIT bridge code does not relicense its numerical dependencies.
+
+Tests use installed SciPy 1.15.3 public numerical outputs, native/C agreement,
+existing native regressions and sum/normalization identities. No upstream
+implementation, coefficient, stopping rule or new dependency is imported.
+
 ## Elementary/statistical and paired-beta transport (2026-12-09)
 
 Original MIT bridges `src/c_api/elementary_bridge.f90`,

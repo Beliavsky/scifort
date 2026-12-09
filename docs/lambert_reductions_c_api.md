@@ -1,20 +1,23 @@
-# Lambert/Wright and rank-one through rank-six reduction interfaces
+# Lambert/Wright and rank-one through rank-ten reduction interfaces
 
-Seventy C/Python interfaces expose existing Lambert W/Wright omega routines and
-real/complex softmax, log-softmax and log-sum-exp reductions. Native numerical
-statements are unchanged. The reusable generator supports numeric arrays and
-shape annotations through rank six, validated by independent arithmetic clients.
-Native reduction edits document reviewed rank-one through rank-six argument
+One hundred and two C/Python interfaces expose existing Lambert W/Wright omega routines and
+real/complex softmax, log-softmax and log-sum-exp reductions. Native scalar formulas are preserved; the high-rank extension adjusts
+complex array evaluation to avoid observed checked-build aborts. The reusable generator supports numeric arrays and
+shape annotations through rank ten, validated by independent arithmetic clients.
+Native reduction edits document reviewed rank-one through rank-ten argument
 shapes and private helper contracts.
 
 | Python group | Coverage | Interfaces |
 | --- | --- | ---: |
 | `lambert_values` | Single-point/array complex Lambert W, complex Wright omega, real Wright omega | 6 |
-| `real_reductions` | Rank-one through rank-six normalization, explicit axes and signed kept reductions | 32 |
-| `complex_reductions` | Rank-one through rank-six normalization, explicit axes and phased kept reductions | 32 |
+| `real_reductions` | Rank-one through rank-ten normalization, explicit axes and signed kept reductions | 48 |
+| `complex_reductions` | Rank-one through rank-ten normalization, explicit axes and phased kept reductions | 48 |
 
 The [kept-dimension and Python facade contract](reduction_keepdims_c_api.md)
 describes broadcast weights, NumPy axes and scalar/kept result shapes.
+
+See the [rank-seven through rank-ten contract](reduction_high_rank_c_api.md) for
+the additional native kernels, shape review and validation commands.
 
 ## Lambert W and Wright omega
 
@@ -55,7 +58,7 @@ claim. No extra ABI parameter bounds or numerical algorithms are introduced.
 ## Reduction methods and dimensions
 
 Both reduction groups provide the following vector/matrix raw methods. The
-complex group promotes real numeric inputs to complex128. Rank-three through rank-six
+complex group promotes real numeric inputs to complex128. Rank-three through rank-ten
 explicit-axis methods are described in the linked kept-dimension contract.
 
 | Methods | Result shape | Meaning |
@@ -163,7 +166,11 @@ omit redundant shape annotations and inherit module imports and typing rules.
 - [Real reduction shape contracts](real_reductions_shapes.md)
 - [Complex reduction shape contracts](complex_reductions_shapes.md)
 
-## Provenance and validation
+## Provenance and original rank-one through rank-six validation
+
+The validation record below predates the rank-seven through rank-ten extension.
+See its [current validation contract](reduction_high_rank_c_api.md) for the new
+interfaces and dependency-closure builds.
 
 Original MIT bridge code calls existing native routines. Lambert/Wright retains
 its independent DLMF 4.13 provenance. Reduction kernels retain their existing
@@ -224,12 +231,13 @@ Linux/macOS checks are not performed. Regeneration is checked with:
 build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check --timing
 ```
 
-The consistency check covers 1176 pipeline artifacts. The scoped audit finds
+The earlier consistency check covered 1176 pipeline artifacts. Its scoped audit found
 64 configured reduction bridge interfaces, six reachable native exports, zero
 candidates and zero unresolved exports or source-inspection errors. The
 Lambert group is outside this reduction-only audit scope. Audit counts
 describe module/generic reachability rather than coverage
-of every overload; reviewed C transport is limited to ranks one through six.
+of every overload; that audit covered reviewed C transport through rank six.
+The current rank-ten pipeline has 1191 artifacts.
 Audit-only assumed-rank/SELECT RANK projections do not feed wrapper generation.
 Source ASCII, Fortran column limits, local links, notices and the final diff
 are checked. The historical whole-project inventory is not refreshed.

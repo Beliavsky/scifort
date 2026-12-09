@@ -329,10 +329,19 @@ contains
     end subroutine logsumexp_signed_keepdims_real_6d_complex_b
 
     pure function logsumexp_keepdims_real_6d_complex_b(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+        !! n_i=size(x,i) for i=1..6; all input extents may be zero.
+        !! Valid b has rank 0..6; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 6 unique axes from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :)
@@ -345,7 +354,9 @@ contains
         allocate(values(size(logabs, 1), size(logabs, 2), &
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_real_6d_complex_b
 
     pure subroutine logsumexp_signed_real_6d_all_complex_b(x, logabs, phase, b)
@@ -413,10 +424,17 @@ contains
     end subroutine logsumexp_signed_real_6d_dim_complex_b
 
     pure function logsumexp_real_6d_dim_complex_b(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..6; all input extents may be zero.
+        !! Valid b has rank 0..6; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 6
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :) !! shape (u1,u2,u3,u4,u5); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :)
@@ -426,7 +444,9 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_real_6d_dim_complex_b
 
     pure subroutine logsumexp_signed_keepdims_complex_6d_weighted(x, dims, logabs, phase, b)
@@ -460,10 +480,19 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_6d_weighted
 
     pure function logsumexp_keepdims_complex_6d_weighted(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+        !! n_i=size(x,i) for i=1..6; all input extents may be zero.
+        !! Valid b has rank 0..6; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 6 unique axes from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :)
@@ -476,7 +505,9 @@ contains
         allocate(values(size(logabs, 1), size(logabs, 2), &
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_6d_weighted
 
     pure subroutine logsumexp_signed_complex_6d_all_weighted(x, logabs, phase, b)
@@ -544,10 +575,17 @@ contains
     end subroutine logsumexp_signed_complex_6d_dim_weighted
 
     pure function logsumexp_complex_6d_dim_weighted(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..6; all input extents may be zero.
+        !! Valid b has rank 0..6; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 6
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :) !! shape (u1,u2,u3,u4,u5); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :)
@@ -557,7 +595,9 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_6d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_complex_6d_real_b(x, dims, logabs, phase, b)
@@ -594,10 +634,19 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_6d_real_b
 
     pure function logsumexp_keepdims_complex_6d_real_b(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+        !! n_i=size(x,i) for i=1..6; all input extents may be zero.
+        !! Valid b has rank 0..6; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 6 unique axes from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :)
@@ -610,7 +659,9 @@ contains
         allocate(values(size(logabs, 1), size(logabs, 2), &
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_6d_real_b
 
     pure subroutine logsumexp_signed_complex_6d_all_real_b(x, logabs, phase, b)
@@ -678,10 +729,17 @@ contains
     end subroutine logsumexp_signed_complex_6d_dim_real_b
 
     pure function logsumexp_complex_6d_dim_real_b(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..6; all input extents may be zero.
+        !! Valid b has rank 0..6; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 6
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :) !! shape (u1,u2,u3,u4,u5); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :)
@@ -691,18 +749,29 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_6d_dim_real_b
 
     ! Weighted rank-7 wrappers.
     pure subroutine logsumexp_signed_keepdims_7d_weighted(x, dims, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :, :) !! signs of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -726,10 +795,19 @@ contains
     end subroutine logsumexp_signed_keepdims_7d_weighted
 
     pure function logsumexp_keepdims_7d_weighted(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        real(dp), allocatable :: values(:, :, :, :, :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        real(dp), allocatable :: values(:, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         real(dp), allocatable :: sign_value(:, :, :, :, :, &
@@ -751,10 +829,16 @@ contains
     end function logsumexp_keepdims_7d_weighted
 
     pure subroutine logsumexp_signed_7d_all_weighted(x, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -772,8 +856,14 @@ contains
     end subroutine logsumexp_signed_7d_all_weighted
 
     pure function logsumexp_7d_all_weighted(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -783,13 +873,20 @@ contains
     end function logsumexp_7d_all_weighted
 
     pure subroutine logsumexp_signed_7d_dim_weighted(x, dim, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :) !! reduced signs
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -816,10 +913,17 @@ contains
     end subroutine logsumexp_signed_7d_dim_weighted
 
     pure function logsumexp_7d_dim_weighted(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        real(dp), allocatable :: values(:, :, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        real(dp), allocatable :: values(:, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :)
         real(dp), allocatable :: sign_value(:, :, :, :, :, &
@@ -837,13 +941,22 @@ contains
     end function logsumexp_7d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_real_7d_complex_b(x, dims, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -870,11 +983,20 @@ contains
     end subroutine logsumexp_signed_keepdims_real_7d_complex_b
 
     pure function logsumexp_keepdims_real_7d_complex_b(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp with reduced dimensions retained
+            & :) !! shape (r1,r2,r3,r4,r5,r6,r7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :, &
@@ -889,14 +1011,22 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_real_7d_complex_b
 
     pure subroutine logsumexp_signed_real_7d_all_complex_b(x, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -914,8 +1044,14 @@ contains
     end subroutine logsumexp_signed_real_7d_all_complex_b
 
     pure function logsumexp_real_7d_all_complex_b(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -926,13 +1062,20 @@ contains
     end function logsumexp_real_7d_all_complex_b
 
     pure subroutine logsumexp_signed_real_7d_dim_complex_b(x, dim, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -959,10 +1102,17 @@ contains
     end subroutine logsumexp_signed_real_7d_dim_complex_b
 
     pure function logsumexp_real_7d_dim_complex_b(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :)
@@ -972,17 +1122,28 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_real_7d_dim_complex_b
 
     pure subroutine logsumexp_signed_keepdims_complex_7d_weighted(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -1006,11 +1167,20 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_7d_weighted
 
     pure function logsumexp_keepdims_complex_7d_weighted(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp with reduced dimensions retained
+            & :) !! shape (r1,r2,r3,r4,r5,r6,r7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :, &
@@ -1025,14 +1195,22 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_7d_weighted
 
     pure subroutine logsumexp_signed_complex_7d_all_weighted(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -1050,8 +1228,14 @@ contains
     end subroutine logsumexp_signed_complex_7d_all_weighted
 
     pure function logsumexp_complex_7d_all_weighted(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -1062,13 +1246,20 @@ contains
     end function logsumexp_complex_7d_all_weighted
 
     pure subroutine logsumexp_signed_complex_7d_dim_weighted(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -1095,10 +1286,17 @@ contains
     end subroutine logsumexp_signed_complex_7d_dim_weighted
 
     pure function logsumexp_complex_7d_dim_weighted(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :)
@@ -1108,17 +1306,28 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_7d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_complex_7d_real_b(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :) !! unit phases of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -1145,11 +1354,20 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_7d_real_b
 
     pure function logsumexp_keepdims_complex_7d_real_b(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 7 unique axes from 1 through 7.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp with reduced dimensions retained
+            & :) !! shape (r1,r2,r3,r4,r5,r6,r7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :, &
@@ -1164,14 +1382,22 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_7d_real_b
 
     pure subroutine logsumexp_signed_complex_7d_all_real_b(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -1189,8 +1415,14 @@ contains
     end subroutine logsumexp_signed_complex_7d_all_real_b
 
     pure function logsumexp_complex_7d_all_real_b(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -1201,13 +1433,20 @@ contains
     end function logsumexp_complex_7d_all_real_b
 
     pure subroutine logsumexp_signed_complex_7d_dim_real_b(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :) !! reduced unit phases
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :)
@@ -1234,10 +1473,17 @@ contains
     end subroutine logsumexp_signed_complex_7d_dim_real_b
 
     pure function logsumexp_complex_7d_dim_real_b(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..7; all input extents may be zero.
+        !! Valid b has rank 0..7; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 7
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        complex(dp), allocatable :: values(:, :, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        complex(dp), allocatable :: values(:, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :)
@@ -1247,18 +1493,29 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_7d_dim_real_b
 
     ! Weighted rank-8 wrappers.
     pure subroutine logsumexp_signed_keepdims_8d_weighted(x, dims, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :, :, :) !! signs of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -1282,11 +1539,20 @@ contains
     end subroutine logsumexp_signed_keepdims_8d_weighted
 
     pure function logsumexp_keepdims_8d_weighted(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp), allocatable :: values(:, :, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp with reduced dimensions retained
+            & :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -1309,10 +1575,16 @@ contains
     end function logsumexp_keepdims_8d_weighted
 
     pure subroutine logsumexp_signed_8d_all_weighted(x, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1330,8 +1602,14 @@ contains
     end subroutine logsumexp_signed_8d_all_weighted
 
     pure function logsumexp_8d_all_weighted(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -1341,13 +1619,20 @@ contains
     end function logsumexp_8d_all_weighted
 
     pure subroutine logsumexp_signed_8d_dim_weighted(x, dim, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :, :) !! reduced signs
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1374,10 +1659,17 @@ contains
     end subroutine logsumexp_signed_8d_dim_weighted
 
     pure function logsumexp_8d_dim_weighted(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
-        real(dp), allocatable :: values(:, :, :, :, :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
+        real(dp), allocatable :: values(:, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         real(dp), allocatable :: sign_value(:, :, :, :, :, &
@@ -1396,13 +1688,22 @@ contains
     end function logsumexp_8d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_real_8d_complex_b(x, dims, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -1429,11 +1730,20 @@ contains
     end subroutine logsumexp_signed_keepdims_real_8d_complex_b
 
     pure function logsumexp_keepdims_real_8d_complex_b(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -1449,14 +1759,22 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_real_8d_complex_b
 
     pure subroutine logsumexp_signed_real_8d_all_complex_b(x, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1474,8 +1792,14 @@ contains
     end subroutine logsumexp_signed_real_8d_all_complex_b
 
     pure function logsumexp_real_8d_all_complex_b(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -1486,13 +1810,20 @@ contains
     end function logsumexp_real_8d_all_complex_b
 
     pure subroutine logsumexp_signed_real_8d_dim_complex_b(x, dim, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1519,11 +1850,18 @@ contains
     end subroutine logsumexp_signed_real_8d_dim_complex_b
 
     pure function logsumexp_real_8d_dim_complex_b(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :) !! shape (u1,u2,u3,u4,u5,u6,u7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :, &
@@ -1535,17 +1873,28 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_real_8d_dim_complex_b
 
     pure subroutine logsumexp_signed_keepdims_complex_8d_weighted(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -1569,11 +1918,20 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_8d_weighted
 
     pure function logsumexp_keepdims_complex_8d_weighted(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -1589,14 +1947,22 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_8d_weighted
 
     pure subroutine logsumexp_signed_complex_8d_all_weighted(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1614,8 +1980,14 @@ contains
     end subroutine logsumexp_signed_complex_8d_all_weighted
 
     pure function logsumexp_complex_8d_all_weighted(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -1626,13 +1998,20 @@ contains
     end function logsumexp_complex_8d_all_weighted
 
     pure subroutine logsumexp_signed_complex_8d_dim_weighted(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1659,11 +2038,18 @@ contains
     end subroutine logsumexp_signed_complex_8d_dim_weighted
 
     pure function logsumexp_complex_8d_dim_weighted(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :) !! shape (u1,u2,u3,u4,u5,u6,u7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :, &
@@ -1675,17 +2061,28 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_8d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_complex_8d_real_b(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -1712,11 +2109,20 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_8d_real_b
 
     pure function logsumexp_keepdims_complex_8d_real_b(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 8 unique axes from 1 through 8.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -1732,14 +2138,22 @@ contains
             & size(logabs, 3), size(logabs, 4), &
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_8d_real_b
 
     pure subroutine logsumexp_signed_complex_8d_all_real_b(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1757,8 +2171,14 @@ contains
     end subroutine logsumexp_signed_complex_8d_all_real_b
 
     pure function logsumexp_complex_8d_all_real_b(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -1769,13 +2189,20 @@ contains
     end function logsumexp_complex_8d_all_real_b
 
     pure subroutine logsumexp_signed_complex_8d_dim_real_b(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :) !! reduced unit phases
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :)
@@ -1802,11 +2229,18 @@ contains
     end subroutine logsumexp_signed_complex_8d_dim_real_b
 
     pure function logsumexp_complex_8d_dim_real_b(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..8; all input extents may be zero.
+        !! Valid b has rank 0..8; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 8
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :) !! shape (u1,u2,u3,u4,u5,u6,u7); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :)
         complex(dp), allocatable :: phase(:, :, :, :, :, :, &
@@ -1818,18 +2252,29 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_8d_dim_real_b
 
     ! Weighted rank-9 wrappers.
     pure subroutine logsumexp_signed_keepdims_9d_weighted(x, dims, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :, :, :, :) !! signs of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -1855,11 +2300,20 @@ contains
     end subroutine logsumexp_signed_keepdims_9d_weighted
 
     pure function logsumexp_keepdims_9d_weighted(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp), allocatable :: values(:, :, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -1883,10 +2337,16 @@ contains
     end function logsumexp_keepdims_9d_weighted
 
     pure subroutine logsumexp_signed_9d_all_weighted(x, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -1904,8 +2364,14 @@ contains
     end subroutine logsumexp_signed_9d_all_weighted
 
     pure function logsumexp_9d_all_weighted(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -1915,13 +2381,20 @@ contains
     end function logsumexp_9d_all_weighted
 
     pure subroutine logsumexp_signed_9d_dim_weighted(x, dim, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :, :, :) !! reduced signs
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -1948,11 +2421,18 @@ contains
     end subroutine logsumexp_signed_9d_dim_weighted
 
     pure function logsumexp_9d_dim_weighted(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp), allocatable :: values(:, :, :, :, :, :, :, &
-            & :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -1972,13 +2452,22 @@ contains
     end function logsumexp_9d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_real_9d_complex_b(x, dims, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -2007,11 +2496,20 @@ contains
     end subroutine logsumexp_signed_keepdims_real_9d_complex_b
 
     pure function logsumexp_keepdims_real_9d_complex_b(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -2028,14 +2526,22 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_real_9d_complex_b
 
     pure subroutine logsumexp_signed_real_9d_all_complex_b(x, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -2053,8 +2559,14 @@ contains
     end subroutine logsumexp_signed_real_9d_all_complex_b
 
     pure function logsumexp_real_9d_all_complex_b(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2065,13 +2577,20 @@ contains
     end function logsumexp_real_9d_all_complex_b
 
     pure subroutine logsumexp_signed_real_9d_dim_complex_b(x, dim, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -2098,11 +2617,18 @@ contains
     end subroutine logsumexp_signed_real_9d_dim_complex_b
 
     pure function logsumexp_real_9d_dim_complex_b(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! logarithmic terms to reduce
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -2115,18 +2641,29 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_real_9d_dim_complex_b
 
     pure subroutine logsumexp_signed_keepdims_complex_9d_weighted(x, dims, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -2152,12 +2689,21 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_9d_weighted
 
     pure function logsumexp_keepdims_complex_9d_weighted(x, dims, b) result(values)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -2174,15 +2720,23 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_9d_weighted
 
     pure subroutine logsumexp_signed_complex_9d_all_weighted(x, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -2200,9 +2754,15 @@ contains
     end subroutine logsumexp_signed_complex_9d_all_weighted
 
     pure function logsumexp_complex_9d_all_weighted(x, b) result(value)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2213,14 +2773,21 @@ contains
     end function logsumexp_complex_9d_all_weighted
 
     pure subroutine logsumexp_signed_complex_9d_dim_weighted(x, dim, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -2247,12 +2814,19 @@ contains
     end subroutine logsumexp_signed_complex_9d_dim_weighted
 
     pure function logsumexp_complex_9d_dim_weighted(x, dim, b) result(values)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -2265,18 +2839,29 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_9d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_complex_9d_real_b(x, dims, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -2305,12 +2890,21 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_9d_real_b
 
     pure function logsumexp_keepdims_complex_9d_real_b(x, dims, b) result(values)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 9 unique axes from 1 through 9.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -2327,15 +2921,23 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_9d_real_b
 
     pure subroutine logsumexp_signed_complex_9d_all_real_b(x, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -2353,9 +2955,15 @@ contains
     end subroutine logsumexp_signed_complex_9d_all_real_b
 
     pure function logsumexp_complex_9d_all_real_b(x, b) result(value)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2366,14 +2974,21 @@ contains
     end function logsumexp_complex_9d_all_real_b
 
     pure subroutine logsumexp_signed_complex_9d_dim_real_b(x, dim, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :) !! reduced unit phases
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :)
@@ -2400,12 +3015,19 @@ contains
     end subroutine logsumexp_signed_complex_9d_dim_real_b
 
     pure function logsumexp_complex_9d_dim_real_b(x, dim, b) result(values)
+        !! n_i=size(x,i) for i=1..9; all input extents may be zero.
+        !! Valid b has rank 0..9; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 9
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :)
@@ -2418,19 +3040,30 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_9d_dim_real_b
 
     ! Weighted rank-10 wrappers.
     pure subroutine logsumexp_signed_keepdims_10d_weighted(x, dims, logabs, sign_value, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :, :, :, :, :) !! signs of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -2456,12 +3089,21 @@ contains
     end subroutine logsumexp_signed_keepdims_10d_weighted
 
     pure function logsumexp_keepdims_10d_weighted(x, dims, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp), allocatable :: values(:, :, :, :, :, :, :, &
-            & :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :, :)
@@ -2485,11 +3127,17 @@ contains
     end function logsumexp_keepdims_10d_weighted
 
     pure subroutine logsumexp_signed_10d_all_weighted(x, logabs, sign_value, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -2507,9 +3155,15 @@ contains
     end subroutine logsumexp_signed_10d_all_weighted
 
     pure function logsumexp_10d_all_weighted(x, b) result(value)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -2519,14 +3173,21 @@ contains
     end function logsumexp_10d_all_weighted
 
     pure subroutine logsumexp_signed_10d_dim_weighted(x, dim, logabs, sign_value, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); log magnitude
         real(dp), allocatable, intent(out) :: sign_value(:, &
-            & :, :, :, :, :, :, :, :) !! reduced signs
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); sum sign
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -2555,12 +3216,19 @@ contains
     end subroutine logsumexp_signed_10d_dim_weighted
 
     pure function logsumexp_10d_dim_weighted(x, dim, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         real(dp), allocatable :: values(:, :, :, :, :, :, :, &
-            & :, :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -2581,14 +3249,23 @@ contains
     end function logsumexp_10d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_real_10d_complex_b(x, dims, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -2617,12 +3294,21 @@ contains
     end subroutine logsumexp_signed_keepdims_real_10d_complex_b
 
     pure function logsumexp_keepdims_real_10d_complex_b(x, dims, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :, :)
@@ -2639,15 +3325,23 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9), size(logabs, 10)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_real_10d_complex_b
 
     pure subroutine logsumexp_signed_real_10d_all_complex_b(x, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -2665,9 +3359,15 @@ contains
     end subroutine logsumexp_signed_real_10d_all_complex_b
 
     pure function logsumexp_real_10d_all_complex_b(x, b) result(value)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2678,14 +3378,21 @@ contains
     end function logsumexp_real_10d_all_complex_b
 
     pure subroutine logsumexp_signed_real_10d_dim_complex_b(x, dim, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -2714,12 +3421,19 @@ contains
     end subroutine logsumexp_signed_real_10d_dim_complex_b
 
     pure function logsumexp_real_10d_dim_complex_b(x, dim, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, &
-            & :) !! logarithmic terms to reduce
+            & :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -2733,18 +3447,29 @@ contains
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_real_10d_dim_complex_b
 
     pure subroutine logsumexp_signed_keepdims_complex_10d_weighted(x, dims, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         complex(dp), allocatable :: bflat(:)
@@ -2770,12 +3495,21 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_10d_weighted
 
     pure function logsumexp_keepdims_complex_10d_weighted(x, dims, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :, :)
@@ -2792,15 +3526,23 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9), size(logabs, 10)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_10d_weighted
 
     pure subroutine logsumexp_signed_complex_10d_all_weighted(x, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms reduced over all dimensions
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -2818,9 +3560,15 @@ contains
     end subroutine logsumexp_signed_complex_10d_all_weighted
 
     pure function logsumexp_complex_10d_all_weighted(x, b) result(value)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms reduced over all dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2831,14 +3579,21 @@ contains
     end function logsumexp_complex_10d_all_weighted
 
     pure subroutine logsumexp_signed_complex_10d_dim_weighted(x, dim, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); unit phase
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -2867,12 +3622,19 @@ contains
     end subroutine logsumexp_signed_complex_10d_dim_weighted
 
     pure function logsumexp_complex_10d_dim_weighted(x, dim, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
-        complex(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        complex(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -2886,18 +3648,29 @@ contains
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_10d_dim_weighted
 
     pure subroutine logsumexp_signed_keepdims_complex_10d_real_b(x, dims, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :, :) !! log-magnitudes of weighted exponential sums
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :, :) !! unit phases of weighted exponential sums
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         integer, allocatable :: bshape(:)
         real(dp), allocatable :: bflat(:)
@@ -2926,12 +3699,21 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_10d_real_b
 
     pure function logsumexp_keepdims_complex_10d_real_b(x, dims, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! nd=size(dims)>=0; valid dims has at most 10 unique axes from 1 through 10.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); invalid dims gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :, :) !! weighted log-sum-exp with reduced dimensions retained
+            & :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :, :)
@@ -2948,15 +3730,23 @@ contains
             & size(logabs, 5), size(logabs, 6), &
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9), size(logabs, 10)))
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_keepdims_complex_10d_real_b
 
     pure subroutine logsumexp_signed_complex_10d_all_real_b(x, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms reduced over all dimensions
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! unit phase of weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -2974,9 +3764,15 @@ contains
     end subroutine logsumexp_signed_complex_10d_all_real_b
 
     pure function logsumexp_complex_10d_all_real_b(x, b) result(value)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms reduced over all dimensions
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2987,14 +3783,21 @@ contains
     end function logsumexp_complex_10d_all_real_b
 
     pure subroutine logsumexp_signed_complex_10d_dim_real_b(x, dim, logabs, phase, b)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
         real(dp), allocatable, intent(out) :: logabs(:, :, &
-            & :, :, :, :, :, :, :) !! reduced log-magnitudes
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); log magnitude
         complex(dp), allocatable, intent(out) :: phase(:, :, &
-            & :, :, :, :, :, :, :) !! reduced unit phases
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+            & :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); unit phase
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, &
             & :, :, :, :, :)
@@ -3023,12 +3826,19 @@ contains
     end subroutine logsumexp_signed_complex_10d_dim_real_b
 
     pure function logsumexp_complex_10d_dim_real_b(x, dim, b) result(values)
+        !! n_i=size(x,i) for i=1..10; all input extents may be zero.
+        !! Valid b has rank 0..10; trailing axes align and equal or singleton extents broadcast.
+        !! Singleton input axes may expand; a zero extent with one remains zero.
+        !! j_i denotes the joint input/weight extent along axis i.
+        !! Incompatible weights give NaNs at the reduced original-input shape.
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9); invalid dim gives zero in every result extent.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, &
-            & :, :) !! logarithmic terms to reduce
+            & :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 10
-        real(dp), intent(in) :: b(..) !! scalar or trailing weights broadcast jointly with x
+        real(dp), intent(in) :: b(..) !! weights; scalar or trailing broadcast array; see joint extents above
         complex(dp), allocatable :: values(:, :, :, :, :, :, &
-            & :, :, :) !! weighted log-sum-exp after dropping the reduced dimension
+            & :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9); result
 
         real(dp), allocatable :: logabs(:, :, :, :, :, :, :, &
             & :, :)
@@ -3042,7 +3852,9 @@ contains
             & size(logabs, 7), size(logabs, 8), &
             & size(logabs, 9)))
         if (size(values) == 0) return
-        values = complex_log_from_phase(logabs, phase)
+        values = &
+            reshape(complex_log_from_phase(reshape(logabs, [size(logabs)]), &
+            reshape(phase, [size(phase)])), shape(values))
     end function logsumexp_complex_10d_dim_real_b
 
 end module scifort_special_reductions_high_rank_weighted_6_10

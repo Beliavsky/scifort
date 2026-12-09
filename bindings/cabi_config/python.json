@@ -21616,6 +21616,90 @@
           "o4": 1,
           "o5": 1,
           "o6": 1
+        },
+        "values_logsumexp_keepdims_7d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1
+        },
+        "values_logsumexp_signed_keepdims_7d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1
+        },
+        "values_logsumexp_keepdims_8d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1
+        },
+        "values_logsumexp_signed_keepdims_8d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1
+        },
+        "values_logsumexp_keepdims_9d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1
+        },
+        "values_logsumexp_signed_keepdims_9d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1
+        },
+        "values_logsumexp_keepdims_10d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1,
+          "o10": 1
+        },
+        "values_logsumexp_signed_keepdims_10d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1,
+          "o10": 1
         }
       }
     },
@@ -21728,6 +21812,90 @@
           "o4": 1,
           "o5": 1,
           "o6": 1
+        },
+        "values_logsumexp_keepdims_7d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1
+        },
+        "values_logsumexp_signed_keepdims_7d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1
+        },
+        "values_logsumexp_keepdims_8d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1
+        },
+        "values_logsumexp_signed_keepdims_8d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1
+        },
+        "values_logsumexp_keepdims_9d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1
+        },
+        "values_logsumexp_signed_keepdims_9d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1
+        },
+        "values_logsumexp_keepdims_10d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1,
+          "o10": 1
+        },
+        "values_logsumexp_signed_keepdims_10d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1,
+          "o5": 1,
+          "o6": 1,
+          "o7": 1,
+          "o8": 1,
+          "o9": 1,
+          "o10": 1
         }
       }
     },
