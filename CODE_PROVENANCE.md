@@ -14004,6 +14004,32 @@ The test stores the rounded reference, without adding a runtime mpmath
 dependency or copying its implementation. No SciPy, mpmath or other upstream
 implementation source is copied, translated or imported.
 
+## Rank-five/rank-six reduction transport (2026-12-09)
+
+Original MIT extensions to the real/complex reduction bridges add sixteen
+rank-five/rank-six kept-dimension and normalization interfaces. The SciFort
+Python facade extends axis conversion and broadcasting through joint rank six.
+The reusable generator extends only its numeric array rank and shape-axis
+validation, with a compiled independent arithmetic fixture for real, integer
+and complex rank-five/rank-six tensors. No SciFort policies enter that tool.
+
+Native weighted reductions stop at rank five. Original MIT private bridge
+helpers pack selected rank-six axes into matrix rows and retained axes into
+columns in Fortran storage order, then call the existing weighted rank-two
+log-sum-exp kernels and reshape results. This is transport/index rearrangement;
+it adds no summation algorithm, coefficient or stopping rule. Unweighted calls
+retain the native rank-six path. Seventy-four native procedures receive shape
+documentation; native declarations, numerical statements and notices remain
+unchanged. Existing reduction provenance, including BSD-3-Clause complex
+log-softmax attribution and full license text, remains applicable.
+
+Checks use installed SciPy 1.15.3 public numerical outputs, mathematical empty
+sum and cancellation identities, unit-weight agreement with native rank-six
+results, existing native regression assertions and independent arithmetic
+transport clients. No upstream implementation is imported, translated or
+adapted for this batch; no dependency is added. MIT transport does not relicense
+the numerical dependencies it calls.
+
 ## Rank-three/rank-four reduction transport (2026-12-09)
 
 Original MIT extensions to the real/complex reduction bridges add sixteen

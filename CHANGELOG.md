@@ -1,3 +1,18 @@
+## 2026-12-09 - Rank-five and rank-six reduction interfaces
+
+- Extend project-independent numeric array transport and shape annotations to
+  rank six, with an independent real/integer/complex compiled fixture.
+- Add sixteen real/complex reduction adapters and extend the Python facade to
+  joint broadcast ranks one through six.
+- Pack weighted rank-six reductions into the existing weighted matrix kernels;
+  preserve native numerical kernels and existing ABI symbols.
+- Document seventy-four native rank-five/rank-six procedures, including private
+  normalization, broadcast and allocation helpers.
+- Extend focused C/C++, Python and native regression checks for axis subsets,
+  empty arrays, signed sums, broadcast weights and caller-owned outputs.
+- Use `-Og` for one checked native regression caller and document its unresolved
+  compiler-sensitive `-O0` abort; retain the checked DLL and ABI client at `-O0`.
+
 ## 2026-12-09 - Rank-three and rank-four reduction interfaces
 
 - Add sixteen real/complex reduction adapters for every axis subset in ranks

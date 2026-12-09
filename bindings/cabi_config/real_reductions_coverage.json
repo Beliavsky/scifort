@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 24,
+  "generated_symbol_count": 32,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -332,6 +332,203 @@
       "status_argument": "status",
       "symbols": [
         "scifort_log_softmax_axes_4d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "dims",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n_dims"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n_dims": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_log_softmax_axes_5d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n_dims": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_log_softmax_axes_5d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "dims",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n_dims"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n6": 0,
+        "n_dims": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_log_softmax_axes_6d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n6": {
+            "argument": "x",
+            "axis": 6
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n6": 0,
+          "n_dims": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_log_softmax_axes_6d_f64"
       ]
     },
     {
@@ -893,6 +1090,299 @@
       "status_argument": "status",
       "symbols": [
         "scifort_logsumexp_keepdims_4d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "b",
+        "has_b",
+        "dims",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n_dims",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n_dims": 0,
+        "o1": 0,
+        "o2": 0,
+        "o3": 0,
+        "o4": 0,
+        "o5": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_logsumexp_keepdims_5d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "o1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "o2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "o3": {
+            "argument": "value",
+            "axis": 3
+          },
+          "o4": {
+            "argument": "value",
+            "axis": 4
+          },
+          "o5": {
+            "argument": "value",
+            "axis": 5
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n_dims": 0,
+          "o1": 0,
+          "o2": 0,
+          "o3": 0,
+          "o4": 0,
+          "o5": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logsumexp_keepdims_5d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "b",
+        "has_b",
+        "dims",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n_dims",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n6": 0,
+        "n_dims": 0,
+        "o1": 0,
+        "o2": 0,
+        "o3": 0,
+        "o4": 0,
+        "o5": 0,
+        "o6": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_logsumexp_keepdims_6d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n6": {
+            "argument": "x",
+            "axis": 6
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "o1": {
+            "argument": "value",
+            "axis": 1
+          },
+          "o2": {
+            "argument": "value",
+            "axis": 2
+          },
+          "o3": {
+            "argument": "value",
+            "axis": 3
+          },
+          "o4": {
+            "argument": "value",
+            "axis": 4
+          },
+          "o5": {
+            "argument": "value",
+            "axis": 5
+          },
+          "o6": {
+            "argument": "value",
+            "axis": 6
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n6": 0,
+          "n_dims": 0,
+          "o1": 0,
+          "o2": 0,
+          "o3": 0,
+          "o4": 0,
+          "o5": 0,
+          "o6": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logsumexp_keepdims_6d_f64"
       ]
     },
     {
@@ -1499,6 +1989,318 @@
     },
     {
       "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "arguments": [
+        "x",
+        "b",
+        "has_b",
+        "dims",
+        "logabs",
+        "sign_value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n_dims",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n_dims": 0,
+        "o1": 0,
+        "o2": 0,
+        "o3": 0,
+        "o4": 0,
+        "o5": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_logsumexp_signed_keepdims_5d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "o1": {
+            "argument": "logabs",
+            "axis": 1
+          },
+          "o2": {
+            "argument": "logabs",
+            "axis": 2
+          },
+          "o3": {
+            "argument": "logabs",
+            "axis": 3
+          },
+          "o4": {
+            "argument": "logabs",
+            "axis": 4
+          },
+          "o5": {
+            "argument": "logabs",
+            "axis": 5
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n_dims": 0,
+          "o1": 0,
+          "o2": 0,
+          "o3": 0,
+          "o4": 0,
+          "o5": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logsumexp_signed_keepdims_5d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "arguments": [
+        "x",
+        "b",
+        "has_b",
+        "dims",
+        "logabs",
+        "sign_value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n_dims",
+        "o1",
+        "o2",
+        "o3",
+        "o4",
+        "o5",
+        "o6"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n6": 0,
+        "n_dims": 0,
+        "o1": 0,
+        "o2": 0,
+        "o3": 0,
+        "o4": 0,
+        "o5": 0,
+        "o6": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_logsumexp_signed_keepdims_6d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n6": {
+            "argument": "x",
+            "axis": 6
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "o1": {
+            "argument": "logabs",
+            "axis": 1
+          },
+          "o2": {
+            "argument": "logabs",
+            "axis": 2
+          },
+          "o3": {
+            "argument": "logabs",
+            "axis": 3
+          },
+          "o4": {
+            "argument": "logabs",
+            "axis": 4
+          },
+          "o5": {
+            "argument": "logabs",
+            "axis": 5
+          },
+          "o6": {
+            "argument": "logabs",
+            "axis": 6
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n6": 0,
+          "n_dims": 0,
+          "o1": 0,
+          "o2": 0,
+          "o3": 0,
+          "o4": 0,
+          "o5": 0,
+          "o6": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_logsumexp_signed_keepdims_6d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
         "value"
       ],
       "arguments": [
@@ -1828,9 +2630,206 @@
       "symbols": [
         "scifort_softmax_axes_4d_f64"
       ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "dims",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n_dims"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n_dims": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_softmax_axes_5d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n_dims": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_softmax_axes_5d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "dims",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n_dims"
+      ],
+      "dimensions": {
+        "n1": 0,
+        "n2": 0,
+        "n3": 0,
+        "n4": 0,
+        "n5": 0,
+        "n6": 0,
+        "n_dims": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_softmax_axes_6d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n1": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n2": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n3": {
+            "argument": "x",
+            "axis": 3
+          },
+          "n4": {
+            "argument": "x",
+            "axis": 4
+          },
+          "n5": {
+            "argument": "x",
+            "axis": 5
+          },
+          "n6": {
+            "argument": "x",
+            "axis": 6
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n1": 0,
+          "n2": 0,
+          "n3": 0,
+          "n4": 0,
+          "n5": 0,
+          "n6": 0,
+          "n_dims": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_softmax_axes_6d_f64"
+      ]
     }
   ],
-  "public_api_count": 24,
+  "public_api_count": 32,
   "source": "src/c_api/real_reductions_bridge.f90",
-  "source_sha256": "3e263df1fa96f6ca4732db4a78d097f4d0928a2deaa48416c3a6c889a2de78c8"
+  "source_sha256": "cfae028b16513adbee21273a097292240a73a6e1ebc37fc5a42f331ba11f66d4"
 }

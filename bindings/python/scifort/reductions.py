@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""SciFort rank-one through rank-four reductions with NumPy axes and weights."""
+"""SciFort rank-one through rank-six reductions with NumPy axes and weights."""
 import operator
 
 import numpy as np
@@ -51,12 +51,12 @@ def _buffers(out, shape, dtypes, inputs):
 
 
 class Reductions:
-    """Rank-one through rank-four reductions with status and named array results.
+    """Rank-one through rank-six reductions with status and named array results.
 
     Axes refer to the joint broadcast shape, following NumPy: None means all,
     an integer selects one axis, and a tuple selects unique axes (including ()).
     Scalar weights and singleton expansion are supported; the joint rank must
-    be between one and four. Numerical NaNs retain native behavior and have status zero.
+    be between one and six. Numerical NaNs retain native behavior and have status zero.
     """
 
     def __init__(self, real, complex_values):
@@ -86,14 +86,14 @@ class Reductions:
 
     def _call(self, method, x, axis, b, keepdims, signed, out):
         original = [_array(x)]
-        if not 1 <= original[0].ndim <= 4:
-            raise ValueError('x must have rank one through four')
+        if not 1 <= original[0].ndim <= 6:
+            raise ValueError('x must have rank one through six')
         if b is not None:
             original.append(_array(b))
         arrays = np.broadcast_arrays(*original)
         shape = arrays[0].shape
-        if not 1 <= len(shape) <= 4:
-            raise ValueError('the joint broadcast rank must be one through four')
+        if not 1 <= len(shape) <= 6:
+            raise ValueError('the joint broadcast rank must be one through six')
         axes = _axes(axis, len(shape))
         dtype = np.complex128 if any(np.iscomplexobj(a) for a in original) else np.float64
         group = self._complex if dtype == np.complex128 else self._real

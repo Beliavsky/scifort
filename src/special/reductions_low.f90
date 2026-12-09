@@ -7944,10 +7944,23 @@ contains
 
 
     pure subroutine broadcast_real_terms_5d(x, b, terms, weights, ok)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 logarithmic terms to broadcast
-        real(dp), intent(in) :: b(..) !! scalar or trailing-array weights broadcast jointly with x
-        real(dp), allocatable, intent(out) :: terms(:, :, :, :, :) !! terms at the joint shape
-        real(dp), allocatable, intent(out) :: weights(:, :, :, :, :) !! weights at the joint shape
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Success allocates terms and weights to (j1,j2,j3,j4,j5); failure allocates (0,0,0,0,0).
+        !! t1,t2,t3,t4,t5 are joint extents on success and all zero on failure.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 logarithmic terms to broadcast
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
+        !! terms at the joint shape
+        real(dp), allocatable, intent(out) :: terms(:, :, :, :, :) !! shape (t1,t2,t3,t4,t5); broadcast terms
+        !! weights at the joint shape
+        real(dp), allocatable, intent(out) :: weights(:, :, :, :, :) !! shape (t1,t2,t3,t4,t5); broadcast weights
         logical, intent(out) :: ok !! true when x and b have a NumPy-compatible joint shape
 
         integer :: b1
@@ -8152,10 +8165,23 @@ contains
     end subroutine broadcast_real_terms_5d
 
     pure subroutine broadcast_complex_terms_5d(x, b, terms, weights, ok)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 logarithmic terms to broadcast
-        complex(dp), intent(in) :: b(..) !! scalar or trailing-array weights broadcast jointly with x
-        complex(dp), allocatable, intent(out) :: terms(:, :, :, :, :) !! terms at the joint shape
-        complex(dp), allocatable, intent(out) :: weights(:, :, :, :, :) !! weights at the joint shape
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Success allocates terms and weights to (j1,j2,j3,j4,j5); failure allocates (0,0,0,0,0).
+        !! t1,t2,t3,t4,t5 are joint extents on success and all zero on failure.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 logarithmic terms to broadcast
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
+        !! terms at the joint shape
+        complex(dp), allocatable, intent(out) :: terms(:, :, :, :, :) !! shape (t1,t2,t3,t4,t5); broadcast terms
+        !! weights at the joint shape
+        complex(dp), allocatable, intent(out) :: weights(:, :, :, :, :) !! shape (t1,t2,t3,t4,t5); broadcast weights
         logical, intent(out) :: ok !! true when x and b have a NumPy-compatible joint shape
 
         integer :: b1
@@ -8361,7 +8387,10 @@ contains
 
 
     pure function reduction_dims_mode_5d(dims) result(mode)
-        integer, intent(in) :: dims(:) !! Fortran dimensions to reduce
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The returned mode is the sum of 2**(axis-1); invalid axis sets return -1.
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions to reduce
         integer :: mode
 
         integer :: i
@@ -8388,7 +8417,11 @@ contains
     end function reduction_dims_mode_5d
 
     pure subroutine allocate_keepdims_real_5d(values, n1, n2, n3, n4, n5, mode)
-        real(dp), allocatable, intent(out) :: values(:, :, :, :, :) !! allocated keepdims result
+        !! Input extents n1,n2,n3,n4,n5 must be nonnegative.
+        !! For nonnegative mode, bit i-1 replaces extent n_i by one (i=1..5); higher bits are ignored.
+        !! r1,r2,r3,r4,r5 denote those kept extents. Negative mode allocates (0,0,0,0,0).
+        !! allocated keepdims result
+        real(dp), allocatable, intent(out) :: values(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); kept result
         integer, intent(in) :: n1 !! unreduced first-dimension extent
         integer, intent(in) :: n2 !! unreduced second-dimension extent
         integer, intent(in) :: n3 !! unreduced third-dimension extent
@@ -8406,7 +8439,11 @@ contains
     end subroutine allocate_keepdims_real_5d
 
     pure subroutine allocate_keepdims_complex_5d(values, n1, n2, n3, n4, n5, mode)
-        complex(dp), allocatable, intent(out) :: values(:, :, :, :, :) !! allocated keepdims result
+        !! Input extents n1,n2,n3,n4,n5 must be nonnegative.
+        !! For nonnegative mode, bit i-1 replaces extent n_i by one (i=1..5); higher bits are ignored.
+        !! r1,r2,r3,r4,r5 denote those kept extents. Negative mode allocates (0,0,0,0,0).
+        !! allocated keepdims result
+        complex(dp), allocatable, intent(out) :: values(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); kept result
         integer, intent(in) :: n1 !! unreduced first-dimension extent
         integer, intent(in) :: n2 !! unreduced second-dimension extent
         integer, intent(in) :: n3 !! unreduced third-dimension extent
@@ -8424,10 +8461,20 @@ contains
     end subroutine allocate_keepdims_complex_5d
 
     pure subroutine logsumexp_signed_keepdims_5d(x, dims, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! log-absolute sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :) !! signs of reduced sums
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); log-absolute sums
+        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); signs of reduced sums
 
         integer :: hi1
         integer :: hi2
@@ -8528,8 +8575,18 @@ contains
     end subroutine logsumexp_signed_keepdims_5d
 
     pure function logsumexp_keepdims_5d(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
         real(dp), allocatable :: values(:, :, :, :, :)
 
         real(dp), allocatable :: signs(:, :, :, :, :)
@@ -8542,7 +8599,13 @@ contains
     end function logsumexp_keepdims_5d
 
     pure function logsumexp_5d_all(x) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 values reduced over all dimensions
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -8552,7 +8615,15 @@ contains
     end function logsumexp_5d_all
 
     pure function logsumexp_5d_dim(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
         real(dp), allocatable :: values(:, :, :, :)
 
@@ -8579,7 +8650,13 @@ contains
     end function logsumexp_5d_dim
 
     pure subroutine logsumexp_signed_5d_all(x, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 values reduced over all dimensions
         real(dp), intent(out) :: logabs !! logarithm of the absolute exponential sum
         real(dp), intent(out) :: sign_value !! sign of the exponential sum: zero or +1
 
@@ -8587,10 +8664,18 @@ contains
     end subroutine logsumexp_signed_5d_all
 
     pure subroutine logsumexp_signed_5d_dim(x, dim, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :) !! signs of reduced sums
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! shape (u1,u2,u3,u4); log-absolute reduced sums
+        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :) !! shape (u1,u2,u3,u4); signs of reduced sums
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :)
         real(dp), allocatable :: kept_sign(:, :, :, :, :)
@@ -8622,11 +8707,25 @@ contains
     end subroutine logsumexp_signed_5d_dim
 
     pure subroutine logsumexp_signed_keepdims_5d_weighted(x, dims, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! reduced log-magnitudes
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :) !! reduced signs
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced log-magnitudes
+        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced signs
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         real(dp), allocatable :: buffer(:)
         integer :: hi1
@@ -8750,9 +8849,23 @@ contains
     end subroutine logsumexp_signed_keepdims_5d_weighted
 
     pure function logsumexp_keepdims_5d_weighted(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         real(dp), allocatable :: values(:, :, :, :, :)
 
         real(dp), allocatable :: signs(:, :, :, :, :)
@@ -8765,10 +8878,20 @@ contains
     end function logsumexp_keepdims_5d_weighted
 
     pure subroutine logsumexp_signed_5d_all_weighted(x, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of the weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         logical :: ok
         real(dp), allocatable :: terms(:, :, :, :, :)
@@ -8785,8 +8908,18 @@ contains
     end subroutine logsumexp_signed_5d_all_weighted
 
     pure function logsumexp_5d_all_weighted(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -8796,11 +8929,23 @@ contains
     end function logsumexp_5d_all_weighted
 
     pure subroutine logsumexp_signed_5d_dim_weighted(x, dim, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! reduced log-magnitudes
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :) !! reduced signs
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! shape (u1,u2,u3,u4); reduced log-magnitudes
+        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :) !! shape (u1,u2,u3,u4); reduced signs
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :)
         real(dp), allocatable :: kept_sign(:, :, :, :, :)
@@ -8842,9 +8987,21 @@ contains
     end subroutine logsumexp_signed_5d_dim_weighted
 
     pure function logsumexp_5d_dim_weighted(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         real(dp), allocatable :: values(:, :, :, :)
 
         real(dp), allocatable :: signs(:, :, :, :)
@@ -8857,7 +9014,14 @@ contains
     end function logsumexp_5d_dim_weighted
 
     pure function softmax_5d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
@@ -8869,15 +9033,31 @@ contains
     end function softmax_5d
 
     pure function softmax_5d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
         call normalize_real_5d_dims(x, dims, .false., values)
     end function softmax_5d_dims
 
     pure function log_softmax_5d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to log-normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to log-normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
@@ -8889,18 +9069,37 @@ contains
     end function log_softmax_5d
 
     pure function log_softmax_5d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to log-normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
         call normalize_real_5d_dims(x, dims, .true., values)
     end function log_softmax_5d_dims
 
     pure subroutine logsumexp_signed_keepdims_complex_5d(x, dims, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! log-magnitudes of sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! unit phases of sums
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); log-magnitudes of sums
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); unit phases of sums
 
         complex(dp), allocatable :: buffer(:)
         integer :: hi1
@@ -9001,8 +9200,18 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_5d
 
     pure function logsumexp_keepdims_complex_5d(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
         complex(dp), allocatable :: values(:, :, :, :, :)
 
         complex(dp), allocatable :: phase(:, :, :, :, :)
@@ -9031,7 +9240,13 @@ contains
     end function logsumexp_keepdims_complex_5d
 
     pure function logsumexp_complex_5d_all(x) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 values reduced over all dimensions
         complex(dp) :: value
 
         complex(dp) :: phase
@@ -9042,7 +9257,15 @@ contains
     end function logsumexp_complex_5d_all
 
     pure function logsumexp_complex_5d_dim(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
         complex(dp), allocatable :: values(:, :, :, :)
 
@@ -9069,7 +9292,13 @@ contains
     end function logsumexp_complex_5d_dim
 
     pure subroutine logsumexp_signed_complex_5d_all(x, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 values reduced over all dimensions
         real(dp), intent(out) :: logabs !! logarithm of the exponential-sum magnitude
         complex(dp), intent(out) :: phase !! unit complex phase of the exponential sum
 
@@ -9077,10 +9306,18 @@ contains
     end subroutine logsumexp_signed_complex_5d_all
 
     pure subroutine logsumexp_signed_complex_5d_dim(x, dim, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! unit phases of reduced sums
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! shape (u1,u2,u3,u4); log-magnitudes of reduced sums
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! shape (u1,u2,u3,u4); unit phases of reduced sums
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :)
         complex(dp), allocatable :: kept_phase(:, :, :, :, :)
@@ -9112,11 +9349,25 @@ contains
     end subroutine logsumexp_signed_complex_5d_dim
 
     pure subroutine logsumexp_signed_keepdims_complex_5d_weighted(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! reduced log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced log-magnitudes
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced unit phases
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         complex(dp), allocatable :: buffer(:)
         integer :: hi1
@@ -9241,9 +9492,23 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_5d_weighted
 
     pure function logsumexp_keepdims_complex_5d_weighted(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp), allocatable :: values(:, :, :, :, :)
 
         real(dp), allocatable :: logabs(:, :, :, :, :)
@@ -9272,10 +9537,20 @@ contains
     end function logsumexp_keepdims_complex_5d_weighted
 
     pure subroutine logsumexp_signed_complex_5d_all_weighted(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
         real(dp), intent(out) :: logabs !! logarithm of the weighted sum magnitude
         complex(dp), intent(out) :: phase !! unit phase of the weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         logical :: ok
         complex(dp), allocatable :: terms(:, :, :, :, :)
@@ -9292,8 +9567,18 @@ contains
     end subroutine logsumexp_signed_complex_5d_all_weighted
 
     pure function logsumexp_complex_5d_all_weighted(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -9304,11 +9589,23 @@ contains
     end function logsumexp_complex_5d_all_weighted
 
     pure subroutine logsumexp_signed_complex_5d_dim_weighted(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! reduced log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! shape (u1,u2,u3,u4); reduced log-magnitudes
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! shape (u1,u2,u3,u4); reduced unit phases
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :)
         complex(dp), allocatable :: kept_phase(:, :, :, :, :)
@@ -9351,9 +9648,21 @@ contains
     end subroutine logsumexp_signed_complex_5d_dim_weighted
 
     pure function logsumexp_complex_5d_dim_weighted(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp), allocatable :: values(:, :, :, :)
 
         real(dp), allocatable :: logabs(:, :, :, :)
@@ -9378,66 +9687,148 @@ contains
     end function logsumexp_complex_5d_dim_weighted
 
     pure function logsumexp_real_5d_all_complex_b(x, b) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp) :: value
 
         value = logsumexp_complex_5d_all_weighted(cmplx(x, 0.0_dp, kind=dp), b)
     end function logsumexp_real_5d_all_complex_b
 
     pure function logsumexp_real_5d_dim_complex_b(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp), allocatable :: values(:, :, :, :)
 
         values = logsumexp_complex_5d_dim_weighted(cmplx(x, 0.0_dp, kind=dp), dim, b)
     end function logsumexp_real_5d_dim_complex_b
 
     pure subroutine logsumexp_signed_real_5d_all_complex_b(x, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
         real(dp), intent(out) :: logabs !! logarithm of the weighted sum magnitude
         complex(dp), intent(out) :: phase !! unit phase of the weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         call logsumexp_signed_complex_5d_all_weighted( &
             cmplx(x, 0.0_dp, kind=dp), logabs, phase, b)
     end subroutine logsumexp_signed_real_5d_all_complex_b
 
     pure subroutine logsumexp_signed_real_5d_dim_complex_b(x, dim, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! reduced log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! shape (u1,u2,u3,u4); reduced log-magnitudes
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! shape (u1,u2,u3,u4); reduced unit phases
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         call logsumexp_signed_complex_5d_dim_weighted( &
             cmplx(x, 0.0_dp, kind=dp), dim, logabs, phase, b)
     end subroutine logsumexp_signed_real_5d_dim_complex_b
 
     pure function logsumexp_keepdims_real_5d_complex_b(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp), allocatable :: values(:, :, :, :, :)
 
         values = logsumexp_keepdims_complex_5d_weighted(cmplx(x, 0.0_dp, kind=dp), dims, b)
     end function logsumexp_keepdims_real_5d_complex_b
 
     pure subroutine logsumexp_signed_keepdims_real_5d_complex_b(x, dims, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 real logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! reduced log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! reduced unit phases
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 real logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced log-magnitudes
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced unit phases
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         call logsumexp_signed_keepdims_complex_5d_weighted( &
             cmplx(x, 0.0_dp, kind=dp), dims, logabs, phase, b)
     end subroutine logsumexp_signed_keepdims_real_5d_complex_b
 
     pure function logsumexp_complex_5d_all_real_b(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp) :: value
 
         complex(dp), allocatable :: b1(:)
@@ -9475,9 +9866,21 @@ contains
     end function logsumexp_complex_5d_all_real_b
 
     pure function logsumexp_complex_5d_dim_real_b(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp), allocatable :: values(:, :, :, :)
 
         complex(dp), allocatable :: b1(:)
@@ -9531,10 +9934,20 @@ contains
     end function logsumexp_complex_5d_dim_real_b
 
     pure subroutine logsumexp_signed_complex_5d_all_real_b(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! Incompatible weights give a scalar NaN (NaN log magnitude and phase for signed calls).
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
         real(dp), intent(out) :: logabs !! logarithm of the weighted sum magnitude
         complex(dp), intent(out) :: phase !! unit phase of the weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         complex(dp), allocatable :: b1(:)
         complex(dp), allocatable :: b2(:, :)
@@ -9573,11 +9986,23 @@ contains
     end subroutine logsumexp_signed_complex_5d_all_real_b
 
     pure subroutine logsumexp_signed_complex_5d_dim_real_b(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! u1,u2,u3,u4 are the joint extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        !! Incompatible weights give NaNs at the unreduced original input extents.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 5
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! reduced log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! reduced unit phases
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :) !! shape (u1,u2,u3,u4); reduced log-magnitudes
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :) !! shape (u1,u2,u3,u4); reduced unit phases
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         complex(dp), allocatable :: b1(:)
         complex(dp), allocatable :: b2(:, :)
@@ -9637,9 +10062,23 @@ contains
     end subroutine logsumexp_signed_complex_5d_dim_real_b
 
     pure function logsumexp_keepdims_complex_5d_real_b(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
         complex(dp), allocatable :: values(:, :, :, :, :)
 
         complex(dp), allocatable :: b1(:)
@@ -9680,11 +10119,25 @@ contains
     end function logsumexp_keepdims_complex_5d_real_b
 
     pure subroutine logsumexp_signed_keepdims_complex_5d_real_b(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! rank-5 complex logarithmic terms
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! reduced log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! reduced unit phases
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! Valid b ranks are 0 through 5; trailing axes align, with scalar b unrestricted in shape.
+        !! Aligned extents must agree or either must be one; singleton x axes may expand.
+        !! j1,j2,j3,j4,j5 denote joint broadcast extents; absent b uses j_i=n_i.
+        !! A zero extent paired with one remains zero. Incompatible weights take the error path.
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5 are joint extents with reduced axes replaced by one, including empty reduced axes.
+        !! Invalid dims gives shape (0,0,0,0,0). Incompatible weights use input extents before reduction.
+        !! Incompatible weights give NaNs at that kept input shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); rank-5 complex logarithmic terms
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced log-magnitudes
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! shape (r1,r2,r3,r4,r5); reduced unit phases
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or trailing broadcast array
 
         complex(dp), allocatable :: b1(:)
         complex(dp), allocatable :: b2(:, :)
@@ -9727,7 +10180,14 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_5d_real_b
 
     pure function softmax_complex_5d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
@@ -9739,15 +10199,31 @@ contains
     end function softmax_complex_5d
 
     pure function softmax_complex_5d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
         call normalize_complex_5d_dims(x, dims, .false., values)
     end function softmax_complex_5d_dims
 
     pure function log_softmax_complex_5d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to log-normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to log-normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
@@ -9759,8 +10235,17 @@ contains
     end function log_softmax_complex_5d
 
     pure function log_softmax_complex_5d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to log-normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5))
 
         call normalize_complex_5d_dims(x, dims, .true., values)
@@ -9768,10 +10253,19 @@ contains
 
 
     pure subroutine normalize_real_5d_dims(x, dims, logarithmic, values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         logical, intent(in) :: logarithmic !! return log-softmax when true, softmax otherwise
-        real(dp), intent(out) :: values(:, :, :, :, :) !! normalized values with the input shape
+        real(dp), intent(out) :: values(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); normalized values with the input shape
 
         real(dp), allocatable :: buffer(:)
         integer :: hi1
@@ -9903,10 +10397,19 @@ contains
     end subroutine normalize_real_5d_dims
 
     pure subroutine normalize_complex_5d_dims(x, dims, logarithmic, values)
-        complex(dp), intent(in) :: x(:, :, :, :, :) !! five-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5); all extents may be zero.
+        !! j1,j2,j3,j4,j5 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 5 unique entries from 1 through 5.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); five-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         logical, intent(in) :: logarithmic !! return log-softmax when true, softmax otherwise
-        complex(dp), intent(out) :: values(:, :, :, :, :) !! normalized values with input shape
+        complex(dp), intent(out) :: values(:, :, :, :, :) !! shape (n1,n2,n3,n4,n5); normalized values with input shape
 
         complex(dp), allocatable :: buffer(:)
         integer :: hi1
@@ -10038,7 +10541,10 @@ contains
     end subroutine normalize_complex_5d_dims
 
     pure function reduction_dims_mode_6d(dims) result(mode)
-        integer, intent(in) :: dims(:) !! Fortran dimensions to reduce
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The returned mode is the sum of 2**(axis-1); invalid axis sets return -1.
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions to reduce
         integer :: mode
 
         integer :: i
@@ -10065,10 +10571,21 @@ contains
     end function reduction_dims_mode_6d
 
     pure subroutine logsumexp_signed_keepdims_6d(x, dims, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :) !! log-absolute sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :) !! signs of reduced sums
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5,r6 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0,0).
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6); log-absolute sums
+        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6); signs of reduced sums
 
         integer :: hi1
         integer :: hi2
@@ -10184,8 +10701,19 @@ contains
     end subroutine logsumexp_signed_keepdims_6d
 
     pure function logsumexp_keepdims_6d(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5,r6 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0,0).
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
         real(dp), allocatable :: values(:, :, :, :, :, :)
 
         real(dp), allocatable :: signs(:, :, :, :, :, :)
@@ -10198,7 +10726,14 @@ contains
     end function logsumexp_keepdims_6d
 
     pure function logsumexp_6d_all(x) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! rank-6 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); rank-6 values reduced over all dimensions
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -10208,7 +10743,16 @@ contains
     end function logsumexp_6d_all
 
     pure function logsumexp_6d_dim(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4,u5 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 6
         real(dp), allocatable :: values(:, :, :, :, :)
 
@@ -10237,7 +10781,14 @@ contains
     end function logsumexp_6d_dim
 
     pure subroutine logsumexp_signed_6d_all(x, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! rank-6 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); rank-6 values reduced over all dimensions
         real(dp), intent(out) :: logabs !! logarithm of the absolute exponential sum
         real(dp), intent(out) :: sign_value !! sign of the exponential sum: zero or +1
 
@@ -10245,10 +10796,19 @@ contains
     end subroutine logsumexp_signed_6d_all
 
     pure subroutine logsumexp_signed_6d_dim(x, dim, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4,u5 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 6
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :) !! signs of reduced sums
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (u1,u2,u3,u4,u5); log-absolute reduced sums
+        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :) !! shape (u1,u2,u3,u4,u5); signs of reduced sums
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, :)
         real(dp), allocatable :: kept_sign(:, :, :, :, :, :)
@@ -10283,7 +10843,15 @@ contains
     end subroutine logsumexp_signed_6d_dim
 
     pure function softmax_6d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6))
 
@@ -10295,15 +10863,33 @@ contains
     end function softmax_6d
 
     pure function softmax_6d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6))
 
         call normalize_real_6d_dims(x, dims, .false., values)
     end function softmax_6d_dims
 
     pure function log_softmax_6d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to log-normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to log-normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6))
 
@@ -10315,18 +10901,39 @@ contains
     end function log_softmax_6d
 
     pure function log_softmax_6d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to log-normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6))
 
         call normalize_real_6d_dims(x, dims, .true., values)
     end function log_softmax_6d_dims
 
     pure subroutine logsumexp_signed_keepdims_complex_6d(x, dims, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :) !! log-magnitudes of sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :) !! unit phases of sums
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5,r6 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0,0).
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6); log-magnitudes of sums
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6); unit phases of sums
 
         complex(dp), allocatable :: buffer(:)
         integer :: hi1
@@ -10443,8 +11050,19 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_6d
 
     pure function logsumexp_keepdims_complex_6d(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r1,r2,r3,r4,r5,r6 are input extents with reduced axes replaced by one.
+        !! Invalid dims gives shape (0,0,0,0,0,0).
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
         complex(dp), allocatable :: values(:, :, :, :, :, :)
 
         complex(dp), allocatable :: phase(:, :, :, :, :, :)
@@ -10476,7 +11094,14 @@ contains
     end function logsumexp_keepdims_complex_6d
 
     pure function logsumexp_complex_6d_all(x) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! rank-6 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); rank-6 values reduced over all dimensions
         complex(dp) :: value
 
         complex(dp) :: phase
@@ -10487,7 +11112,16 @@ contains
     end function logsumexp_complex_6d_all
 
     pure function logsumexp_complex_6d_dim(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4,u5 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 6
         complex(dp), allocatable :: values(:, :, :, :, :)
 
@@ -10516,7 +11150,14 @@ contains
     end function logsumexp_complex_6d_dim
 
     pure subroutine logsumexp_signed_complex_6d_all(x, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! rank-6 values reduced over all dimensions
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); rank-6 values reduced over all dimensions
         real(dp), intent(out) :: logabs !! logarithm of the exponential-sum magnitude
         complex(dp), intent(out) :: phase !! unit complex phase of the exponential sum
 
@@ -10524,10 +11165,19 @@ contains
     end subroutine logsumexp_signed_complex_6d_all
 
     pure subroutine logsumexp_signed_complex_6d_dim(x, dim, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to reduce
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! u1,u2,u3,u4,u5 are input extents after removing dim, in original axis order.
+        !! Invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 6
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! reduced log-magnitudes
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! reduced unit phases
+        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :) !! shape (u1,u2,u3,u4,u5); reduced log-magnitudes
+        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :) !! shape (u1,u2,u3,u4,u5); reduced unit phases
 
         real(dp), allocatable :: kept_logabs(:, :, :, :, :, :)
         complex(dp), allocatable :: kept_phase(:, :, :, :, :, :)
@@ -10562,7 +11212,15 @@ contains
     end subroutine logsumexp_signed_complex_6d_dim
 
     pure function softmax_complex_6d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), &
             size(x, 4), size(x, 5), size(x, 6))
@@ -10575,8 +11233,18 @@ contains
     end function softmax_complex_6d
 
     pure function softmax_complex_6d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), &
             size(x, 4), size(x, 5), size(x, 6))
 
@@ -10584,7 +11252,15 @@ contains
     end function softmax_complex_6d_dims
 
     pure function log_softmax_complex_6d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to log-normalize
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to log-normalize
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), &
             size(x, 4), size(x, 5), size(x, 6))
@@ -10597,8 +11273,18 @@ contains
     end function log_softmax_complex_6d
 
     pure function log_softmax_complex_6d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to log-normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), &
             size(x, 4), size(x, 5), size(x, 6))
 
@@ -10606,10 +11292,20 @@ contains
     end function log_softmax_complex_6d_dims
 
     pure subroutine normalize_real_6d_dims(x, dims, logarithmic, values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         logical, intent(in) :: logarithmic !! return log-softmax when true, softmax otherwise
-        real(dp), intent(out) :: values(:, :, :, :, :, :) !! normalized values with input shape
+        real(dp), intent(out) :: values(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); normalized values with input shape
 
         real(dp), allocatable :: buffer(:)
         integer :: hi1
@@ -10758,10 +11454,20 @@ contains
     end subroutine normalize_real_6d_dims
 
     pure subroutine normalize_complex_6d_dims(x, dims, logarithmic, values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! six-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1);
+        !! n2=size(x,2);
+        !! n3=size(x,3);
+        !! n4=size(x,4);
+        !! n5=size(x,5);
+        !! n6=size(x,6); all extents may be zero.
+        !! j1,j2,j3,j4,j5,j6 equal the input extents (no weight expansion).
+        !! nd=size(dims)>=0; valid axis sets have at most 6 unique entries from 1 through 6.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6); invalid axes give NaNs with that same shape.
+        complex(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); six-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         logical, intent(in) :: logarithmic !! return log-softmax when true, softmax otherwise
-        complex(dp), intent(out) :: values(:, :, :, :, :, :) !! normalized values with input shape
+        complex(dp), intent(out) :: values(:, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6); normalized values with input shape
 
         complex(dp), allocatable :: buffer(:)
         integer :: hi1

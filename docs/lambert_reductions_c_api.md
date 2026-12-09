@@ -1,15 +1,17 @@
-# Lambert/Wright and rank-one through rank-four reduction interfaces
+# Lambert/Wright and rank-one through rank-six reduction interfaces
 
-Fifty-four C/Python interfaces expose existing Lambert W/Wright omega routines and
+Seventy C/Python interfaces expose existing Lambert W/Wright omega routines and
 real/complex softmax, log-softmax and log-sum-exp reductions. Native numerical
-statements and the reusable generator are unchanged. Native reduction edits
-document reviewed rank-one through rank-four argument shapes and private helper contracts.
+statements are unchanged. The reusable generator supports numeric arrays and
+shape annotations through rank six, validated by independent arithmetic clients.
+Native reduction edits document reviewed rank-one through rank-six argument
+shapes and private helper contracts.
 
 | Python group | Coverage | Interfaces |
 | --- | --- | ---: |
 | `lambert_values` | Single-point/array complex Lambert W, complex Wright omega, real Wright omega | 6 |
-| `real_reductions` | Rank-one through rank-four normalization, explicit axes and signed kept reductions | 24 |
-| `complex_reductions` | Rank-one through rank-four normalization, explicit axes and phased kept reductions | 24 |
+| `real_reductions` | Rank-one through rank-six normalization, explicit axes and signed kept reductions | 32 |
+| `complex_reductions` | Rank-one through rank-six normalization, explicit axes and phased kept reductions | 32 |
 
 The [kept-dimension and Python facade contract](reduction_keepdims_c_api.md)
 describes broadcast weights, NumPy axes and scalar/kept result shapes.
@@ -53,7 +55,7 @@ claim. No extra ABI parameter bounds or numerical algorithms are introduced.
 ## Reduction methods and dimensions
 
 Both reduction groups provide the following vector/matrix raw methods. The
-complex group promotes real numeric inputs to complex128. Rank-three/rank-four
+complex group promotes real numeric inputs to complex128. Rank-three through rank-six
 explicit-axis methods are described in the linked kept-dimension contract.
 
 | Methods | Result shape | Meaning |
@@ -171,14 +173,16 @@ log-softmax branch convention. The source notice and full license in
 No new third-party implementation or dependency is added; MIT transport does
 not relicense its numerical dependencies.
 
-All fourteen focused tests pass in checked and optimized builds. They cover all 54
-native/C paths, C11/C++11 clients, selected branches, defining residuals,
+All seventeen focused tests pass in checked and optimized builds, with the
+documented `-Og` native-caller exception below. They cover all 70 transport
+paths, C11/C++11 clients, selected branches, defining residuals,
 reference values, scalar/array agreement, real/complex weights, cancellation,
 signs/phases, normalization, both matrix axes, empty extents, zero-weight NaN
 masking, nonfinite cases, integer input checks, invalid options and atomic
-allocated-output publication. Eight existing native regressions retain their
+allocated-output publication. Eleven existing native regressions retain their
 assertions: Lambert W, complex/broadcast/expanding reductions, rank-three
-reductions and real/complex/weighted rank-four reductions. Test-only import
+reductions, real/complex/weighted rank-four reductions, ordinary/weighted
+rank-five reductions and rank-six reductions. Test-only import
 substitutions use the low-rank module
 directly to avoid compiling unrelated high-rank facade modules.
 
@@ -186,10 +190,14 @@ Compiler: Equation gfortran/gcc/g++ 17.0.0 20261129 (experimental), Python 3.13.
 NumPy 2.2.6, SciPy 1.15.3 and fparser 0.2.5. Checked flags:
 `-O0 -g -fcheck=all -fbacktrace -ftrapv`; optimized flags: `-O3`.
 Both use `-std=f2018 -fimplicit-none -Werror=implicit-interface`.
+The checked native `reductions_rank5_weighted` regression caller uses `-Og`
+with all checks/assertions retained; the DLL and ABI client stay at `-O0`.
+The [compiler-sensitive limitation](reduction_keepdims_c_api.md#validation-and-limits)
+records the reproducible `-O0` abort and the current workaround.
 Exact local CMD commands:
 
 ```bat
-set SCIFORT_LAMBERT_REDUCTIONS_PYTHON=%CD%\build\reductions-nd-work\python\_generated.py
+set SCIFORT_LAMBERT_REDUCTIONS_PYTHON=%CD%\build\reductions-56-work\python\_generated.py
 set SCIFORT_LAMBERT_REDUCTIONS_BASELINE=%CD%\build\python-bindings\8560a7a140252687
 python -m unittest discover -s bindings/python/tests -p test_lambert_reductions_c_api.py -v
 set SCIFORT_LAMBERT_REDUCTIONS_BASELINE=%CD%\build\python-bindings\a29a106d8c8cf97e
@@ -206,8 +214,10 @@ classes. Local policy files/scripts under `build/` are work products; maintained
 manifests and the test harness are checked in.
 
 Native declarations and executable statements are checked unchanged. The
-reusable generator is unchanged, so this bounded integration uses focused
-checks. Full `fpm test` and the unchanged generator unit suite are not rerun.
+generator rank/shape validation changes are covered by independent rank-five/six
+compiled fixtures and relevant existing generator regression tests. This bounded
+integration uses focused checks; full `fpm test` and the full generator unit suite
+are not rerun.
 Linux/macOS checks are not performed. Regeneration is checked with:
 
 ```bat
@@ -215,11 +225,11 @@ build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bi
 ```
 
 The consistency check covers 1176 pipeline artifacts. The scoped audit finds
-48 configured reduction bridge interfaces, six reachable native exports, zero
+64 configured reduction bridge interfaces, six reachable native exports, zero
 candidates and zero unresolved exports or source-inspection errors. The
 Lambert group is outside this reduction-only audit scope. Audit counts
 describe module/generic reachability rather than coverage
-of every overload; reviewed C transport is limited to ranks one through four.
+of every overload; reviewed C transport is limited to ranks one through six.
 Audit-only assumed-rank/SELECT RANK projections do not feed wrapper generation.
 Source ASCII, Fortran column limits, local links, notices and the final diff
 are checked. The historical whole-project inventory is not refreshed.

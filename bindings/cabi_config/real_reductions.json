@@ -1059,6 +1059,613 @@
       ],
       "output_error_status": 3,
       "description": "Evaluate native log_softmax_axes_4d with explicit reduced axes."
+    },
+    "values_logsumexp_keepdims_5d": {
+      "symbol": "scifort_logsumexp_keepdims_5d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_5d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_5d": {
+      "symbol": "scifort_logsumexp_signed_keepdims_5d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_5d with explicit reduced axes."
+    },
+    "values_softmax_axes_5d": {
+      "symbol": "scifort_softmax_axes_5d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_5d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_5d": {
+      "symbol": "scifort_log_softmax_axes_5d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_5d with explicit reduced axes."
+    },
+    "values_logsumexp_keepdims_6d": {
+      "symbol": "scifort_logsumexp_keepdims_6d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_6d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_6d": {
+      "symbol": "scifort_logsumexp_signed_keepdims_6d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_6d with explicit reduced axes."
+    },
+    "values_softmax_axes_6d": {
+      "symbol": "scifort_softmax_axes_6d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_6d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_6d": {
+      "symbol": "scifort_log_softmax_axes_6d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_6d with explicit reduced axes."
     }
   },
   "excluded": {},
@@ -1086,7 +1693,11 @@
     "n3": "input extent along Fortran dimension 3; zero permitted",
     "o3": "result extent along dimension 3; one when reduced, input extent otherwise",
     "n4": "input extent along Fortran dimension 4; zero permitted",
-    "o4": "result extent along dimension 4; one when reduced, input extent otherwise"
+    "o4": "result extent along dimension 4; one when reduced, input extent otherwise",
+    "n5": "input extent along Fortran dimension 5; zero permitted",
+    "o5": "result extent along dimension 5; one when reduced, input extent otherwise",
+    "n6": "input extent along Fortran dimension 6; zero permitted",
+    "o6": "result extent along dimension 6; one when reduced, input extent otherwise"
   },
   "outputs": {
     "fortran": "src/c_api/generated/real_reductions_generated.f90",

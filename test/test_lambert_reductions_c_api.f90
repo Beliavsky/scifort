@@ -851,8 +851,454 @@ program test_lambert_reductions_c_api
             end do
         end do
     end block
+    block
+        real(dp) :: data(2,2,2,2,3), weights(2,2,2,2,3)
+        complex(dp) :: zdata(2,2,2,2,3), zweights(2,2,2,2,3)
+        real(dp) :: result(96), log_result(48)
+        real(dp), allocatable :: expected(:,:,:,:,:), expected_sign(:,:,:,:,:)
+        complex(dp), allocatable :: zexpected(:,:,:,:,:), zsign(:,:,:,:,:)
+        integer :: dims(5), extents(5), mode, nd, i, weighted, total
+        data=reshape([(0.1_dp*i,i=1,48)],[2,2,2,2,3])
+        weights=1.0_dp+0.1_dp*data
+        zdata=cmplx(data,0.2_dp*data,kind=dp)
+        zweights=cmplx(weights,0.1_dp*weights,kind=dp)
+        do mode=0,31
+            nd=0
+            do i=1,5
+                if (btest(mode,i-1)) then
+                    nd=nd+1
+                    dims(nd)=i
+                end if
+            end do
+            do weighted=0,1
+                if (weighted==1) then
+                    expected=logsumexp_keepdims(data,dims(:nd),b=weights)
+                else
+                    expected=logsumexp_keepdims(data,dims(:nd))
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_keepdims_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                if (weighted==1) then
+                    call logsumexp_signed_keepdims(data,dims(:nd),expected,expected_sign,b=weights)
+                else
+                    call logsumexp_signed_keepdims(data,dims(:nd),expected,expected_sign)
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_signed_keepdims_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                call check(all(result(:total)==reshape(expected_sign,[total])))
+                expected=softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_softmax_axes_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                expected=log_softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_log_softmax_axes_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                if (weighted==1) then
+                    zexpected=logsumexp_keepdims(zdata,dims(:nd),b=zweights)
+                else
+                    zexpected=logsumexp_keepdims(zdata,dims(:nd))
+                end if
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_logsumexp_keepdims_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    reshape(pairs(reshape(zdata,[48])),[2,2,2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[48])),[2,2,2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                if (weighted==1) then
+                    call logsumexp_signed_keepdims(zdata,dims(:nd),expected,zsign,b=zweights)
+                else
+                    call logsumexp_signed_keepdims(zdata,dims(:nd),expected,zsign)
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_complex_logsumexp_signed_keepdims_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    reshape(pairs(reshape(zdata,[48])),[2,2,2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[48])),[2,2,2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                call check(all(decode(result(:2*total))==reshape(zsign,[total])))
+                zexpected=softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_softmax_axes_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[48])),[2,2,2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                zexpected=log_softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_log_softmax_axes_5d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[48])),[2,2,2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+            end do
+        end do
+    end block
+    block
+        real(dp) :: data(2,2,2,2,2,3), weights(2,2,2,2,2,3)
+        complex(dp) :: zdata(2,2,2,2,2,3), zweights(2,2,2,2,2,3)
+        real(dp) :: result(192), log_result(96)
+        real(dp), allocatable :: expected(:,:,:,:,:,:), expected_sign(:,:,:,:,:,:)
+        complex(dp), allocatable :: zexpected(:,:,:,:,:,:), zsign(:,:,:,:,:,:)
+        integer :: dims(6), extents(6), mode, nd, i, weighted, total
+        data=reshape([(0.1_dp*i,i=1,96)],[2,2,2,2,2,3])
+        weights=1.0_dp
+        zdata=cmplx(data,0.2_dp*data,kind=dp)
+        zweights=cmplx(weights,0.0_dp,kind=dp)
+        do mode=0,63
+            nd=0
+            do i=1,6
+                if (btest(mode,i-1)) then
+                    nd=nd+1
+                    dims(nd)=i
+                end if
+            end do
+            do weighted=0,1
+                expected=logsumexp_keepdims(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_keepdims_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    extents(6), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_real_identity(result(:total), reshape(expected,[total]))
+                else
+                call check(all(result(:total)==reshape(expected,[total])))
+                end if
+                call logsumexp_signed_keepdims(data,dims(:nd),expected,expected_sign)
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_signed_keepdims_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    extents(6), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_real_identity(log_result(:total), reshape(expected,[total]))
+                else
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                end if
+                if (weighted==1) then
+                    call check_real_identity(result(:total), reshape(expected_sign,[total]))
+                else
+                call check(all(result(:total)==reshape(expected_sign,[total])))
+                end if
+                expected=softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_softmax_axes_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_real_identity(result(:total), reshape(expected,[total]))
+                else
+                call check(all(result(:total)==reshape(expected,[total])))
+                end if
+                expected=log_softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_log_softmax_axes_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_real_identity(result(:total), reshape(expected,[total]))
+                else
+                call check(all(result(:total)==reshape(expected,[total])))
+                end if
+                zexpected=logsumexp_keepdims(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_logsumexp_keepdims_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    extents(6), &
+                    reshape(pairs(reshape(zdata,[96])),[2,2,2,2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[96])),[2,2,2,2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_complex_identity(decode(result(:2*total)), reshape(zexpected,[total]))
+                else
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                end if
+                call logsumexp_signed_keepdims(zdata,dims(:nd),expected,zsign)
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_complex_logsumexp_signed_keepdims_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    extents(5), &
+                    extents(6), &
+                    reshape(pairs(reshape(zdata,[96])),[2,2,2,2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[96])),[2,2,2,2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_real_identity(log_result(:total), reshape(expected,[total]))
+                else
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                end if
+                if (weighted==1) then
+                    call check_complex_identity(decode(result(:2*total)), reshape(zsign,[total]))
+                else
+                call check(all(decode(result(:2*total))==reshape(zsign,[total])))
+                end if
+                zexpected=softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_softmax_axes_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[96])),[2,2,2,2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_complex_identity(decode(result(:2*total)), reshape(zexpected,[total]))
+                else
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                end if
+                zexpected=log_softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_log_softmax_axes_6d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[96])),[2,2,2,2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                if (weighted==1) then
+                    call check_complex_identity(decode(result(:2*total)), reshape(zexpected,[total]))
+                else
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                end if
+            end do
+        end do
+    end block
     print '(a)', 'test_lambert_reductions_c_api: PASS'
 contains
+    subroutine check_real_identity(a, b)
+        !! n=size(a)>=0; size(b)=n. Compare a unit-weight identity, not transport bits.
+        real(dp), intent(in) :: a(:) !! shape (n); C adapter results
+        real(dp), intent(in) :: b(:) !! shape (n); unweighted native reference
+        call check(all(abs(a-b) <= 32.0_dp*epsilon(1.0_dp)*max(1.0_dp,abs(b))))
+    end subroutine check_real_identity
+    subroutine check_complex_identity(a, b)
+        !! n=size(a)>=0; size(b)=n. Compare a unit-weight identity, not transport bits.
+        complex(dp), intent(in) :: a(:) !! shape (n); C adapter results
+        complex(dp), intent(in) :: b(:) !! shape (n); unweighted native reference
+        call check(all(abs(a-b) <= 32.0_dp*epsilon(1.0_dp)*max(1.0_dp,abs(b))))
+    end subroutine check_complex_identity
     subroutine check(condition)
         logical, intent(in) :: condition !! required assertion
         if (.not. condition) error stop 'native/C Lambert or reduction disagreement'

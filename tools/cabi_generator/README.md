@@ -87,7 +87,7 @@ argument/result declarations, and `intent(in)` inputs. Elemental functions can
 also receive a bulk wrapper with one varying input and uniform scalar parameters.
 The native real kind and its module are configured; conversion to/from
 `c_double` is explicit. SciFort's initial integration uses binary64 throughout.
-Rank-one/rank-two arrays and rank-three/four numeric input/output arrays can receive explicit-shape
+Rank-one/rank-two arrays and rank-three through rank-six numeric input/output arrays can receive explicit-shape
 `bind(c)` adapters, with a native integer status output or an explicitly
 configured synthetic call status. Their native
 implementations are unchanged; no C implementation or pointer conversion is needed.
@@ -161,7 +161,7 @@ and copy them to explicit-shape caller buffers after successful validation:
 
 The ordinary `shapes` policy still declares the C buffer shapes, for example
 `roots: ["nz"]` and `values: ["nz"]`. The native declarations must be
-nonoptional `allocatable, intent(out)` numeric arrays of rank one through four.
+nonoptional `allocatable, intent(out)` numeric arrays of rank one through six.
 Real, default/fixed-width integer and complex arrays use their existing type
 policies. Allocatable inputs, inout arrays and allocatable function results are
 not supported by this policy. Every selected native allocation must be listed;
@@ -212,14 +212,23 @@ The multiplier defaults to one; zero, negative, Boolean and noninteger values
 are rejected. No expression strings are executed.
 
 Numeric subroutine input/output arrays and staged allocatable outputs now
-support rank four. Complex rank-four arrays use physical Fortran shape
-`(2,d1,d2,d3,d4)`, preserving the same component-first interleaving used at lower
+support ranks through six. Complex rank-six arrays use physical Fortran shape
+`(2,d1,d2,d3,d4,d5,d6)`, preserving the same component-first interleaving used at lower
 ranks. Optional arrays remain limited to real rank one through three, and
 higher-rank function results remain unsupported. The independent
 `test_rank_four_affine.py` fixture checks all numeric categories, zero extents,
 C/C++ clients, Python conversion/caller buffers, lower-bound rebasing,
 transactional publication and affine overflow guards in checked and optimized
 builds. It has no SciFort dependency.
+
+The independent `test_rank_five_six.py` fixture compiles both new ranks for
+real, integer and complex data with C11, C++11 and Python clients in checked
+and optimized builds. It verifies sixth-axis shape annotations, caller-owned
+buffers, strided/endian input conversion, empty extents, non-unit lower bounds
+and atomic publication of multiple allocated outputs, including native errors,
+missing results and one incorrectly sized allocation. Rank-seven arrays,
+higher-rank `intent(inout)` tensors and optional inputs above rank three remain
+rejected. No project-specific names or reduction policies enter the generator.
 
 
 This first contract covers results whose sizes are known before computation.
@@ -707,7 +716,7 @@ before allocating outputs. Exact array shapes and minimum sizes come from those
 checked contracts. All selected subroutines in the supplied manifests are exposed;
 names/defaults and group collisions are validated. Native scalar real inputs,
 scalar logical inputs with explicit C mappings, and real/integer scalar and
-rank-one/two array outputs are supported, plus rank-three/four numeric subroutine arrays. Native `intent(inout)` arguments need
+rank-one/two array outputs are supported, plus rank-three through rank-six numeric subroutine arrays. Native `intent(inout)` arguments need
 a reviewed state codec; optional real input arrays need a presence policy.
 Methods return `ArrayResult(status, outputs)`;
 numerical statuses and partial outputs are retained.
@@ -1074,8 +1083,8 @@ shape/dtype/alignment/writeability through the existing out mapping. The first
 axis varies fastest in C storage; a matrix batch `(p,p,n_samples)` stores each
 matrix contiguously. Empty extents use valid nonnull scratch buffers.
 
-Rank-three/four intent(inout) tensors, ranks above four and
-rank-three/four function results remain unsupported. Optional real inputs remain
+Rank-three through rank-six intent(inout) tensors, ranks above six and
+rank-three through rank-six function results remain unsupported. Optional real inputs remain
 rank one/two/three. Shape annotations still validate the referenced axis against the
 actual rank and configured extent. The independent cube-input fixture runs C11,
 C++17 and Python clients for all three numeric categories in checked and optimized
@@ -1142,13 +1151,13 @@ component count.
 Explicit-array adapters now accept default-integer `intent(out)` arrays with
 rank three, alongside real rank-three outputs. C uses `int *`; Python allocates
 or validates Fortran-contiguous `np.intc` output cubes. Dimension and state
-policies are unchanged. Rank-three intent(inout) arrays and higher ranks remain
-unsupported. The independent rank-three fixture compiles real and integer C and
+policies are unchanged. Rank-three through rank-six intent(inout) arrays and ranks
+above six remain unsupported. The independent rank-three fixture compiles real and integer C and
 Python clients; the random_table manifest exercises this pattern in SciFort.
 
 ## Complex explicit-array transport
 
-Complex arguments of the configured native kind are supported for rank-one/two/three/four
+Complex arguments of the configured native kind are supported for ranks one through six
 intent(in/out) arrays. Native complex scalars,
 intent(inout), higher ranks and complex function results are rejected. Existing
 real/integer interfaces keep their transport and error behavior.
