@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2599,
+    "array_adapters": 2606,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3890,
-    "python": 3797,
+    "exports": 3897,
+    "python": 3804,
     "scalar": 1192
   },
   "procedures": [
@@ -8454,6 +8454,48 @@
       "module": "scifort_density_batch_bridge",
       "procedure": "density_wishart_pdf",
       "python": "density_batch.wishart_pdf"
+    },
+    {
+      "array_adapter": "scifort_descriptive_iqr_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_iqr",
+      "python": "descriptive_slices.iqr"
+    },
+    {
+      "array_adapter": "scifort_descriptive_kurtosis_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_kurtosis",
+      "python": "descriptive_slices.kurtosis"
+    },
+    {
+      "array_adapter": "scifort_descriptive_median_abs_deviation_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_median_abs_deviation",
+      "python": "descriptive_slices.median_abs_deviation"
+    },
+    {
+      "array_adapter": "scifort_descriptive_moment_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_moment",
+      "python": "descriptive_slices.moment"
+    },
+    {
+      "array_adapter": "scifort_descriptive_sem_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_sem",
+      "python": "descriptive_slices.sem"
+    },
+    {
+      "array_adapter": "scifort_descriptive_skew_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_skew",
+      "python": "descriptive_slices.skew"
+    },
+    {
+      "array_adapter": "scifort_descriptive_variation_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_variation",
+      "python": "descriptive_slices.variation"
     },
     {
       "bulk": "scifort_dgamma_cdf_vec_f64",

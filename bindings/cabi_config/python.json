@@ -22205,6 +22205,14 @@
       ],
       "prefix": "pairs_",
       "defaults": {}
+    },
+    "descriptive_slices": {
+      "manifests": [
+        "bindings/cabi_config/descriptive_slices.json"
+      ],
+      "prefix": "slices_",
+      "defaults": {},
+      "output_dimensions": {}
     }
   },
   "reduction_facades": {

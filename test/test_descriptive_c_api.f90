@@ -1,0 +1,51 @@
+! SPDX-License-Identifier: MIT
+program test_descriptive_c_api
+    use, intrinsic :: ieee_arithmetic, only : ieee_value, ieee_quiet_nan
+    use scifort_kinds, only : dp
+    use scifort_descriptive_lowrank, only : sem, variation, iqr, &
+        median_abs_deviation, moment, skew, kurtosis
+    use scifort_c_api_generated_descriptive_slices
+    implicit none
+    real(dp) :: x(4,2), value(2), expected(2), nan
+    integer :: i, status
+
+    x = reshape([1.0_dp,2.0_dp,4.0_dp,8.0_dp,3.0_dp,6.0_dp,7.0_dp,11.0_dp],[4,2])
+    nan = ieee_value(0.0_dp,ieee_quiet_nan)
+    expected = [(sem(x(:,i),ddof=1),i=1,2)]
+    call scifort_descriptive_sem_slices_f64(4,2,x,1,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(variation(x(:,i),ddof=0),i=1,2)]
+    call scifort_descriptive_variation_slices_f64(4,2,x,0,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(iqr(x(:,i),rng=[10.0_dp,90.0_dp],scale=2.0_dp),i=1,2)]
+    call scifort_descriptive_iqr_slices_f64(4,2,x,10.0_dp,90.0_dp,2.0_dp,0,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(median_abs_deviation(x(:,i),scale=2.0_dp),i=1,2)]
+    call scifort_descriptive_median_abs_deviation_slices_f64(4,2,x,2.0_dp,0,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(moment(x(:,i),order=3,center=2.0_dp),i=1,2)]
+    call scifort_descriptive_moment_slices_f64(4,2,x,3,1,2.0_dp,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(skew(x(:,i),bias=.false.),i=1,2)]
+    call scifort_descriptive_skew_slices_f64(4,2,x,0,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(kurtosis(x(:,i),fisher=.false.,bias=.false.),i=1,2)]
+    call scifort_descriptive_kurtosis_slices_f64(4,2,x,0,0,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    x(1,2) = nan
+    value = 91.0_dp
+    call scifort_descriptive_sem_slices_f64(4,2,x,1,2,value,status)
+    call check(status == 2 .and. all(value == 91.0_dp))
+    expected = [(sem(x(:,i),ddof=1,nan_policy='omit'),i=1,2)]
+    call scifort_descriptive_sem_slices_f64(4,2,x,1,1,value,status)
+    call check(status == 0 .and. all(value == expected))
+    value = 92.0_dp
+    call scifort_descriptive_skew_slices_f64(4,2,x,2,0,value,status)
+    call check(status == 1 .and. all(value == 92.0_dp))
+    print '(a)', 'test_descriptive_c_api: PASS'
+contains
+    subroutine check(ok)
+        logical, intent(in) :: ok !! assertion result
+        if (.not. ok) error stop 'descriptive native/C agreement'
+    end subroutine check
+end program test_descriptive_c_api

@@ -54107,6 +54107,186 @@ class Density_batch(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('vonmises_fisher_pdf', {'x': x, 'mu': mu, 'kappa': kappa}, out)
 
+class Descriptive_slices(ArrayGroup):
+    _specs = {'iqr': {'allocatable_outputs': ['value'],
+             'arguments': ['x',
+                           'lower',
+                           'upper',
+                           'scale',
+                           'normal_scale',
+                           'nan_policy',
+                           'value',
+                           'status'],
+             'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                             'n_slices': {'argument': 'x', 'axis': 2}},
+             'dimensions': ['n_obs', 'n_slices'],
+             'inputs': ['x', 'lower', 'upper', 'scale', 'normal_scale', 'nan_policy'],
+             'logical_inputs': {},
+             'metadata': {'lower': {'category': 'real', 'intent': 'in', 'rank': 0},
+                          'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'normal_scale': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'scale': {'category': 'real', 'intent': 'in', 'rank': 0},
+                          'upper': {'category': 'real', 'intent': 'in', 'rank': 0},
+                          'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+             'minimums': {'n_obs': 0, 'n_slices': 0},
+             'output_error_status': 3,
+             'outputs': ['value'],
+             'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+             'status': 'status',
+             'symbol': 'scifort_descriptive_iqr_slices_f64'},
+     'kurtosis': {'allocatable_outputs': ['value'],
+                  'arguments': ['x', 'fisher', 'bias', 'nan_policy', 'value', 'status'],
+                  'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                  'n_slices': {'argument': 'x', 'axis': 2}},
+                  'dimensions': ['n_obs', 'n_slices'],
+                  'inputs': ['x', 'fisher', 'bias', 'nan_policy'],
+                  'logical_inputs': {},
+                  'metadata': {'bias': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'fisher': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                  'minimums': {'n_obs': 0, 'n_slices': 0},
+                  'output_error_status': 3,
+                  'outputs': ['value'],
+                  'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                  'status': 'status',
+                  'symbol': 'scifort_descriptive_kurtosis_slices_f64'},
+     'median_abs_deviation': {'allocatable_outputs': ['value'],
+                              'arguments': ['x',
+                                            'scale',
+                                            'normal_scale',
+                                            'nan_policy',
+                                            'value',
+                                            'status'],
+                              'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                              'n_slices': {'argument': 'x', 'axis': 2}},
+                              'dimensions': ['n_obs', 'n_slices'],
+                              'inputs': ['x', 'scale', 'normal_scale', 'nan_policy'],
+                              'logical_inputs': {},
+                              'metadata': {'nan_policy': {'category': 'integer',
+                                                          'intent': 'in',
+                                                          'rank': 0},
+                                           'normal_scale': {'category': 'integer',
+                                                            'intent': 'in',
+                                                            'rank': 0},
+                                           'scale': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                           'value': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                              'minimums': {'n_obs': 0, 'n_slices': 0},
+                              'output_error_status': 3,
+                              'outputs': ['value'],
+                              'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                              'status': 'status',
+                              'symbol': 'scifort_descriptive_median_abs_deviation_slices_f64'},
+     'moment': {'allocatable_outputs': ['value'],
+                'arguments': ['x',
+                              'order',
+                              'has_center',
+                              'center',
+                              'nan_policy',
+                              'value',
+                              'status'],
+                'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                'n_slices': {'argument': 'x', 'axis': 2}},
+                'dimensions': ['n_obs', 'n_slices'],
+                'inputs': ['x', 'order', 'has_center', 'center', 'nan_policy'],
+                'logical_inputs': {},
+                'metadata': {'center': {'category': 'real', 'intent': 'in', 'rank': 0},
+                             'has_center': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'order': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                             'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                             'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                'minimums': {'n_obs': 0, 'n_slices': 0},
+                'output_error_status': 3,
+                'outputs': ['value'],
+                'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                'status': 'status',
+                'symbol': 'scifort_descriptive_moment_slices_f64'},
+     'sem': {'allocatable_outputs': ['value'],
+             'arguments': ['x', 'ddof', 'nan_policy', 'value', 'status'],
+             'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                             'n_slices': {'argument': 'x', 'axis': 2}},
+             'dimensions': ['n_obs', 'n_slices'],
+             'inputs': ['x', 'ddof', 'nan_policy'],
+             'logical_inputs': {},
+             'metadata': {'ddof': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                          'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                          'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+             'minimums': {'n_obs': 0, 'n_slices': 0},
+             'output_error_status': 3,
+             'outputs': ['value'],
+             'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+             'status': 'status',
+             'symbol': 'scifort_descriptive_sem_slices_f64'},
+     'skew': {'allocatable_outputs': ['value'],
+              'arguments': ['x', 'bias', 'nan_policy', 'value', 'status'],
+              'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                              'n_slices': {'argument': 'x', 'axis': 2}},
+              'dimensions': ['n_obs', 'n_slices'],
+              'inputs': ['x', 'bias', 'nan_policy'],
+              'logical_inputs': {},
+              'metadata': {'bias': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                           'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                           'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                           'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+              'minimums': {'n_obs': 0, 'n_slices': 0},
+              'output_error_status': 3,
+              'outputs': ['value'],
+              'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+              'status': 'status',
+              'symbol': 'scifort_descriptive_skew_slices_f64'},
+     'variation': {'allocatable_outputs': ['value'],
+                   'arguments': ['x', 'ddof', 'nan_policy', 'value', 'status'],
+                   'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                   'n_slices': {'argument': 'x', 'axis': 2}},
+                   'dimensions': ['n_obs', 'n_slices'],
+                   'inputs': ['x', 'ddof', 'nan_policy'],
+                   'logical_inputs': {},
+                   'metadata': {'ddof': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                   'minimums': {'n_obs': 0, 'n_slices': 0},
+                   'output_error_status': 3,
+                   'outputs': ['value'],
+                   'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                   'status': 'status',
+                   'symbol': 'scifort_descriptive_variation_slices_f64'}}
+
+    def iqr(self, x, lower, upper, scale, normal_scale, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('iqr', {'x': x, 'lower': lower, 'upper': upper, 'scale': scale, 'normal_scale': normal_scale, 'nan_policy': nan_policy}, out)
+
+    def kurtosis(self, x, fisher, bias, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('kurtosis', {'x': x, 'fisher': fisher, 'bias': bias, 'nan_policy': nan_policy}, out)
+
+    def median_abs_deviation(self, x, scale, normal_scale, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('median_abs_deviation', {'x': x, 'scale': scale, 'normal_scale': normal_scale, 'nan_policy': nan_policy}, out)
+
+    def moment(self, x, order, has_center, center, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('moment', {'x': x, 'order': order, 'has_center': has_center, 'center': center, 'nan_policy': nan_policy}, out)
+
+    def sem(self, x, ddof, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('sem', {'x': x, 'ddof': ddof, 'nan_policy': nan_policy}, out)
+
+    def skew(self, x, bias, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('skew', {'x': x, 'bias': bias, 'nan_policy': nan_policy}, out)
+
+    def variation(self, x, ddof, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('variation', {'x': x, 'ddof': ddof, 'nan_policy': nan_policy}, out)
+
 class Dirichlet(ArrayGroup):
     _specs = {'cov': {'arguments': ['alpha', 'value', 'status'],
              'definitions': {'k': {'argument': 'alpha', 'axis': None}},
@@ -146507,6 +146687,7 @@ class API(Library):
         self.complex_zeros = Complex_zeros(self._library)
         self.complex_zeta_values = Complex_zeta_values(self._library)
         self.density_batch = Density_batch(self._library)
+        self.descriptive_slices = Descriptive_slices(self._library)
         self.dirichlet = Dirichlet(self._library)
         self.dirichlet_multinomial = Dirichlet_multinomial(self._library)
         self.distribution_batch = Distribution_batch(self._library)

@@ -55,6 +55,7 @@
 #include "scifort_generated_cosine.h"
 #include "scifort_generated_crystalball.h"
 #include "scifort_generated_density_batch.h"
+#include "scifort_generated_descriptive_slices.h"
 #include "scifort_generated_dgamma.h"
 #include "scifort_generated_dirichlet.h"
 #include "scifort_generated_dirichlet_multinomial.h"

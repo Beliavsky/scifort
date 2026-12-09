@@ -1,3 +1,14 @@
+## 2026-12-09 - Descriptive-statistics C and Python interfaces
+
+- Add seven C slice adapters and a Python descriptive-statistics facade for
+  ranks one through fifteen: SEM, variation, IQR, MAD, moment, skew and kurtosis.
+  Reuse the existing native kernels with axis packing, kept shapes, estimator
+  options, normal-reference scales and caller-owned results.
+- Return status for NaN rejection at the C boundary; preserve output buffers
+  on call errors. Document native shape constraints and compatibility limits.
+- Record a pre-existing checked weighted-geometric-mean NaN regression discovered
+  during validation; no native numerical statements change in this batch.
+
 ## 2026-12-09 - Rank-seven through rank-ten reduction interfaces
 
 - Extend real/complex reduction C and Python adapters through rank fifteen (40

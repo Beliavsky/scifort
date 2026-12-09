@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""SciFort distributions and matrix procedures through its binary64 C interface."""
+"""SciFort distributions and statistical procedures through its binary64 C interface."""
 from ._generated import API
 from .censored import CensoredLikelihoods
 from .fitting import BoundedFits, FitResult, BatchFitResult
@@ -24,6 +24,7 @@ from .parabolic_sequences import ParabolicCylinderSequences
 from .spheroidal_sequences import SpheroidalSequences
 from .lambda_sequences import LambdaSequences
 from .reductions import Reductions
+from .descriptive import Descriptive
 
 from ._runtime import ArrayResult
 
@@ -50,6 +51,7 @@ class Scifort(API):
         self.spheroidal_sequences = SpheroidalSequences(self.spheroidal_values)
         self.lambda_sequences = LambdaSequences(self.bessel_misc_values)
         self.reductions = Reductions(self.real_reductions, self.complex_reductions)
+        self.descriptive = Descriptive(self.descriptive_slices)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

@@ -14146,3 +14146,25 @@ scalar formulas or branch conventions change. Additional temporary-array costs
 have not been benchmarked, and the underlying compiler/runtime cause of the
 previous checked-build abort remains unresolved. Tests and limitations are
 recorded in `docs/reduction_high_rank_c_api.md`.
+
+
+## Descriptive-statistics slice interfaces
+
+`src/c_api/descriptive_slices_bridge.f90`, its consuming manifests and Python
+facade are original SciFort MIT integration code. Seven matrix-column adapters
+call the existing `scifort_descriptive_lowrank` vector kernels; IQR/MAD normal
+scales use the existing `scifort_descriptive_named_scale_engine`. No numerical
+implementation, coefficient or approximation is imported or added. Existing
+descriptive-statistics provenance and notices remain authoritative.
+
+Python only packs/reorders axes, converts input storage and reshapes outputs.
+The C bridge converts enum/flag options, rejects NaNs through status rather than
+calling the terminating native raise policy, and stages native result arrays.
+Generator implementation and project-independent runtime code are unchanged.
+The source review documents directly used native vectors and constrained private
+quantile/sort helpers; normalized native numerical tokens are unchanged.
+
+Installed SciPy 1.15.3 is used only for independent numerical test references;
+no SciPy implementation code is copied or adapted. Compatibility limits,
+validation scope and the separately reproduced pre-existing checked weighted
+geometric-mean NaN failure are recorded in `docs/descriptive_c_api.md`.

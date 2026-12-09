@@ -319,6 +319,7 @@ module scifort_descriptive_lowrank
 contains
 
     pure function mean(x) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; NaN propagates
         real(dp) :: value
 
@@ -383,6 +384,7 @@ contains
     end function mean
 
     pure function standard_deviation(x, ddof) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         real(dp) :: value
@@ -452,6 +454,7 @@ contains
     end function variance
 
     pure function central_moment(x, order) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         integer, intent(in) :: order !! nonnegative central-moment order
         real(dp) :: value
@@ -805,6 +808,7 @@ contains
     end function pmean_vector
 
     pure function sem_vector(x, ddof) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         real(dp) :: value
@@ -823,6 +827,7 @@ contains
     end function sem_vector
 
     pure function variation_vector(x, ddof) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         real(dp) :: value
@@ -849,6 +854,7 @@ contains
     end function variation_vector
 
     pure function iqr_vector(x, rng, scale) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; NaN propagates
         real(dp), intent(in), optional :: rng(2) !! percentile endpoints, default [25,75]
         real(dp), intent(in), optional :: scale !! divisor applied to the percentile range, default 1
@@ -877,6 +883,7 @@ contains
     end function iqr_vector
 
     pure function median_abs_deviation_vector(x, scale) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; NaN propagates
         real(dp), intent(in), optional :: scale !! divisor applied to the MAD, default 1
         real(dp) :: value
@@ -902,6 +909,7 @@ contains
     end function median_abs_deviation_vector
 
     pure function moment_vector(x, order, center) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         integer, intent(in), optional :: order !! nonnegative moment order, default 1
         real(dp), intent(in), optional :: center !! finite center; default sample mean
@@ -926,6 +934,7 @@ contains
     end function moment_vector
 
     pure function skew_vector(x, bias) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         logical, intent(in), optional :: bias !! use biased sample moments, default true
         real(dp) :: value
@@ -964,6 +973,7 @@ contains
     end function skew_vector
 
     pure function kurtosis_vector(x, fisher, bias) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         logical, intent(in), optional :: fisher !! subtract 3 for Fisher kurtosis, default true
         logical, intent(in), optional :: bias !! use biased sample moments, default true
@@ -1779,6 +1789,7 @@ contains
     end function pmean_vector_nan_policy
 
     pure function sem_vector_nan_policy(x, ddof, nan_policy) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1800,6 +1811,7 @@ contains
     end function sem_vector_nan_policy
 
     pure function variation_vector_nan_policy(x, ddof, nan_policy) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations
         integer, intent(in), optional :: ddof !! divisor adjustment, default 0
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1821,6 +1833,7 @@ contains
     end function variation_vector_nan_policy
 
     pure function iqr_vector_nan_policy(x, rng, scale, nan_policy) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations
         real(dp), intent(in), optional :: rng(2) !! percentile endpoints, default [25,75]
         real(dp), intent(in), optional :: scale !! divisor applied to the percentile range, default 1
@@ -1843,6 +1856,7 @@ contains
     end function iqr_vector_nan_policy
 
     pure function median_abs_deviation_vector_nan_policy(x, scale, nan_policy) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations
         real(dp), intent(in), optional :: scale !! divisor applied to MAD, default 1
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1864,6 +1878,7 @@ contains
     end function median_abs_deviation_vector_nan_policy
 
     pure function moment_vector_nan_policy(x, order, center, nan_policy) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations
         integer, intent(in), optional :: order !! nonnegative moment order, default 1
         real(dp), intent(in), optional :: center !! finite center; default sample mean
@@ -1886,6 +1901,7 @@ contains
     end function moment_vector_nan_policy
 
     pure function skew_vector_nan_policy(x, bias, nan_policy) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations
         logical, intent(in), optional :: bias !! use biased sample moments, default true
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1907,6 +1923,7 @@ contains
     end function skew_vector_nan_policy
 
     pure function kurtosis_vector_nan_policy(x, fisher, bias, nan_policy) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations
         logical, intent(in), optional :: fisher !! subtract 3 for Fisher kurtosis, default true
         logical, intent(in), optional :: bias !! use biased sample moments, default true
@@ -6048,6 +6065,7 @@ contains
     end function pearson_correlation
 
     pure function quantile_scalar(x, q) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; NaN propagates
         real(dp), intent(in) :: q !! probability in [0, 1]
         real(dp) :: value
@@ -6107,6 +6125,7 @@ contains
     end function quantile_array
 
     pure function median(x) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; NaN propagates
         real(dp) :: value
 
@@ -6191,7 +6210,9 @@ contains
     end function rankdata
 
     pure function sorted_quantile(sorted, q) result(value)
-        real(dp), intent(in) :: sorted(:) !! sorted observations, nonempty and without NaN
+        !! n=size(sorted)>=1; input is sorted ascending and contains no NaNs.
+        !! The caller validates q in [0,1] before interpolation.
+        real(dp), intent(in) :: sorted(:) !! shape (n); sorted observations without NaN
         real(dp), intent(in) :: q !! probability in [0, 1]
         real(dp) :: value
 
@@ -6232,6 +6253,8 @@ contains
     end function sorted_quantile
 
     pure subroutine sort_values(values)
+        !! n=size(values); see the trailing argument constraints.
+        !! Empty values is permitted; sorting preserves the vector length.
         real(dp), intent(inout) :: values(:) !! values sorted ascending in place
 
         real(dp), allocatable :: temporary(:)
@@ -6242,8 +6265,11 @@ contains
     end subroutine sort_values
 
     recursive pure subroutine merge_sort_values(values, temporary, left, right)
-        real(dp), intent(inout) :: values(:) !! values being sorted
-        real(dp), intent(inout) :: temporary(:) !! merge workspace, same size as values
+        !! n=size(values)>=0; size(temporary)=n; empty vectors are permitted.
+        !! If left<right, require 1<=left<right<=n; only left:right is accessed.
+        !! If left>=right, return without accessing either array.
+        real(dp), intent(inout) :: values(:) !! shape (n); values being sorted
+        real(dp), intent(inout) :: temporary(:) !! shape (n); merge workspace
         integer, intent(in) :: left !! first index of the inclusive range
         integer, intent(in) :: right !! last index of the inclusive range
 
@@ -6412,6 +6438,7 @@ contains
     end subroutine weight_total
 
     pure function centered_moment(x, order, center) result(value)
+        !! n=size(x)>=0; observation length is unrestricted, including empty input.
         real(dp), intent(in) :: x(:) !! observations; all values must be finite
         integer, intent(in) :: order !! nonnegative moment order
         real(dp), intent(in) :: center !! finite center of the moment

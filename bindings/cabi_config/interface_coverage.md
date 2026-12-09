@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3890 |
+| exports | 3897 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2599 |
+| array_adapters | 2606 |
 | elementwise | 1192 |
-| python | 3797 |
+| python | 3804 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1316,6 +1316,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_density_batch_bridge | density_multivariate_t_pdf |  |  | scifort_multivariate_t_pdf_batch_f64 |  | density_batch.multivariate_t_pdf |
 | scifort_density_batch_bridge | density_wishart_logpdf |  |  | scifort_wishart_logpdf_batch_f64 |  | density_batch.wishart_logpdf |
 | scifort_density_batch_bridge | density_wishart_pdf |  |  | scifort_wishart_pdf_batch_f64 |  | density_batch.wishart_pdf |
+| scifort_descriptive_slices_bridge | slices_iqr |  |  | scifort_descriptive_iqr_slices_f64 |  | descriptive_slices.iqr |
+| scifort_descriptive_slices_bridge | slices_kurtosis |  |  | scifort_descriptive_kurtosis_slices_f64 |  | descriptive_slices.kurtosis |
+| scifort_descriptive_slices_bridge | slices_median_abs_deviation |  |  | scifort_descriptive_median_abs_deviation_slices_f64 |  | descriptive_slices.median_abs_deviation |
+| scifort_descriptive_slices_bridge | slices_moment |  |  | scifort_descriptive_moment_slices_f64 |  | descriptive_slices.moment |
+| scifort_descriptive_slices_bridge | slices_sem |  |  | scifort_descriptive_sem_slices_f64 |  | descriptive_slices.sem |
+| scifort_descriptive_slices_bridge | slices_skew |  |  | scifort_descriptive_skew_slices_f64 |  | descriptive_slices.skew |
+| scifort_descriptive_slices_bridge | slices_variation |  |  | scifort_descriptive_variation_slices_f64 |  | descriptive_slices.variation |
 | scifort_dgamma_probability_bridge | dgamma_cdf | scifort_dgamma_cdf_f64 | scifort_dgamma_cdf_vec_f64 |  | scifort_dgamma_cdf_elementwise_f64 | dgamma.cdf |
 | scifort_dgamma_probability_bridge | dgamma_isf | scifort_dgamma_isf_f64 | scifort_dgamma_isf_vec_f64 |  | scifort_dgamma_isf_elementwise_f64 | dgamma.isf |
 | scifort_dgamma_probability_bridge | dgamma_logcdf | scifort_dgamma_logcdf_f64 | scifort_dgamma_logcdf_vec_f64 |  | scifort_dgamma_logcdf_elementwise_f64 | dgamma.logcdf |

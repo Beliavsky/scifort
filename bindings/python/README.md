@@ -5576,3 +5576,17 @@ for method names, shapes, weights, signs/phases, axis mapping and validation.
 
 Rank-seven through rank-fifteen reductions, including weighted sums and kept
 dimensions, are described in the [high-rank interface contract](../../docs/reduction_high_rank_c_api.md).
+
+## Descriptive statistics over array axes
+
+`api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,
+`moment`, `skew` and `kurtosis` for real arrays of ranks one through fifteen.
+The facade packs observation slices for seven generated column-major C calls;
+the existing native vector kernels perform all numerical work. Integer/tuple/
+negative/all axes, kept dimensions, NaN propagation/omission/rejection, estimator
+options and caller-owned float64 results are supported. IQR/MAD accept numeric
+or normal-reference scales. `api.descriptive_slices` exposes the raw methods.
+
+Empty-axis tuples and MAD kept dimensions are SciFort extensions. Other native
+compatibility limits, C status/buffer contracts, examples and focused validation
+commands are in the [descriptive-statistics contract](../../docs/descriptive_c_api.md).
