@@ -5580,8 +5580,10 @@ dimensions, are described in the [high-rank interface contract](../../docs/reduc
 ## Descriptive statistics over array axes
 
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,
-`moment`, `skew` and `kurtosis` for real arrays of ranks one through fifteen.
-The facade packs observation slices for seven generated column-major C calls;
+`moment`, `skew`, `kurtosis`, `gmean`, `hmean` and `pmean` for real arrays of
+ranks one through fifteen. The three mean methods accept jointly broadcast
+weights; NaN omission removes observation/weight pairs.
+The facade packs observation slices for ten generated column-major C calls;
 the existing native vector kernels perform all numerical work. Integer/tuple/
 negative/all axes, kept dimensions, NaN propagation/omission/rejection, estimator
 options and caller-owned float64 results are supported. IQR/MAD accept numeric

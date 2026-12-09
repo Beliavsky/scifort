@@ -4,23 +4,123 @@ module scifort_c_api_generated_descriptive_slices
     use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite
     use scifort_kinds, only : cg_kind => dp
-    use scifort_descriptive_slices_bridge, only : cg_native_0 => slices_iqr
-    use scifort_descriptive_slices_bridge, only : cg_native_1 => slices_kurtosis
-    use scifort_descriptive_slices_bridge, only : cg_native_2 => slices_median_abs_deviation
-    use scifort_descriptive_slices_bridge, only : cg_native_3 => slices_moment
-    use scifort_descriptive_slices_bridge, only : cg_native_4 => slices_sem
-    use scifort_descriptive_slices_bridge, only : cg_native_5 => slices_skew
-    use scifort_descriptive_slices_bridge, only : cg_native_6 => slices_variation
+    use scifort_descriptive_slices_bridge, only : cg_native_0 => slices_gmean
+    use scifort_descriptive_slices_bridge, only : cg_native_1 => slices_hmean
+    use scifort_descriptive_slices_bridge, only : cg_native_2 => slices_iqr
+    use scifort_descriptive_slices_bridge, only : cg_native_3 => slices_kurtosis
+    use scifort_descriptive_slices_bridge, only : cg_native_4 => slices_median_abs_deviation
+    use scifort_descriptive_slices_bridge, only : cg_native_5 => slices_moment
+    use scifort_descriptive_slices_bridge, only : cg_native_6 => slices_pmean
+    use scifort_descriptive_slices_bridge, only : cg_native_7 => slices_sem
+    use scifort_descriptive_slices_bridge, only : cg_native_8 => slices_skew
+    use scifort_descriptive_slices_bridge, only : cg_native_9 => slices_variation
     implicit none
     private
+    public :: scifort_descriptive_gmean_slices_f64
+    public :: scifort_descriptive_hmean_slices_f64
     public :: scifort_descriptive_iqr_slices_f64
     public :: scifort_descriptive_kurtosis_slices_f64
     public :: scifort_descriptive_median_abs_deviation_slices_f64
     public :: scifort_descriptive_moment_slices_f64
+    public :: scifort_descriptive_pmean_slices_f64
     public :: scifort_descriptive_sem_slices_f64
     public :: scifort_descriptive_skew_slices_f64
     public :: scifort_descriptive_variation_slices_f64
 contains
+
+    subroutine scifort_descriptive_gmean_slices_f64( &
+        n_obs, n_slices, x, weights, has_weights, nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_gmean_slices_f64")
+        !! Evaluate native weighted/unweighted gmean for independent columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        real(c_double), intent(in) :: weights(n_obs,n_slices) !! observation weights by column; ignored when has_weights=0
+        integer(c_int), value, intent(in) :: has_weights !! 0 omit weights; 1 apply weights
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! one native statistic per slice
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_0( &
+            x=x, &
+            weights=weights, &
+            has_weights=has_weights, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_gmean_slices_f64
+
+    subroutine scifort_descriptive_hmean_slices_f64( &
+        n_obs, n_slices, x, weights, has_weights, nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_hmean_slices_f64")
+        !! Evaluate native weighted/unweighted hmean for independent columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        real(c_double), intent(in) :: weights(n_obs,n_slices) !! observation weights by column; ignored when has_weights=0
+        integer(c_int), value, intent(in) :: has_weights !! 0 omit weights; 1 apply weights
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! one native statistic per slice
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_1( &
+            x=x, &
+            weights=weights, &
+            has_weights=has_weights, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_hmean_slices_f64
 
     subroutine scifort_descriptive_iqr_slices_f64( &
         n_obs, n_slices, x, lower, upper, scale, normal_scale, nan_policy, value, status) &
@@ -51,7 +151,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_0( &
+        call cg_native_2( &
             x=x, &
             lower=lower, &
             upper=upper, &
@@ -100,7 +200,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_1( &
+        call cg_native_3( &
             x=x, &
             fisher=fisher, &
             bias=bias, &
@@ -147,7 +247,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_2( &
+        call cg_native_4( &
             x=x, &
             scale=scale, &
             normal_scale=normal_scale, &
@@ -195,7 +295,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_5( &
             x=x, &
             order=order, &
             has_center=has_center, &
@@ -215,6 +315,55 @@ contains
         end if
         value=cg_allocated_value
     end subroutine scifort_descriptive_moment_slices_f64
+
+    subroutine scifort_descriptive_pmean_slices_f64( &
+        n_obs, n_slices, x, weights, has_weights, p, nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_pmean_slices_f64")
+        !! Evaluate native weighted/unweighted pmean for independent columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        real(c_double), intent(in) :: weights(n_obs,n_slices) !! observation weights by column; ignored when has_weights=0
+        integer(c_int), value, intent(in) :: has_weights !! 0 omit weights; 1 apply weights
+        real(c_double), value, intent(in) :: p !! finite power; zero selects geometric mean
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! one native statistic per slice
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_6( &
+            x=x, &
+            weights=weights, &
+            has_weights=has_weights, &
+            p=p, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_pmean_slices_f64
 
     subroutine scifort_descriptive_sem_slices_f64( &
         n_obs, n_slices, x, ddof, nan_policy, value, status) &
@@ -242,7 +391,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_7( &
             x=x, &
             ddof=ddof, &
             nan_policy=nan_policy, &
@@ -287,7 +436,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_8( &
             x=x, &
             bias=bias, &
             nan_policy=nan_policy, &
@@ -332,7 +481,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_9( &
             x=x, &
             ddof=ddof, &
             nan_policy=nan_policy, &

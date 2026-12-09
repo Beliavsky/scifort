@@ -510,8 +510,10 @@ contains
     end function central_moment
 
     pure function gmean_vector(x, weights) result(value)
-        real(dp), intent(in) :: x(:) !! nonnegative observations
-        real(dp), intent(in), optional :: weights(:) !! finite observation weights
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         real(dp) :: value
 
         integer :: i
@@ -599,8 +601,10 @@ contains
     end function gmean_vector
 
     pure function hmean_vector(x, weights) result(value)
-        real(dp), intent(in) :: x(:) !! nonnegative observations
-        real(dp), intent(in), optional :: weights(:) !! finite observation weights
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         real(dp) :: value
 
         integer :: i
@@ -677,9 +681,11 @@ contains
     end function hmean_vector
 
     pure function pmean_vector(x, p, weights) result(value)
-        real(dp), intent(in) :: x(:) !! nonnegative observations
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
         real(dp), intent(in) :: p !! finite power; zero selects the geometric mean
-        real(dp), intent(in), optional :: weights(:) !! finite observation weights
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         real(dp) :: value
 
         integer :: i
@@ -1024,15 +1030,20 @@ contains
 
 
     pure function gmean_matrix(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
         logical :: valid
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = 1
         if (present(axis)) axis_value = axis
@@ -1070,14 +1081,19 @@ contains
     end function gmean_matrix
 
     pure function gmean_matrix_weights2(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = 1
         if (present(axis)) axis_value = axis
@@ -1101,14 +1117,19 @@ contains
     end function gmean_matrix_weights2
 
     pure function hmean_matrix(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = 1
         if (present(axis)) axis_value = axis
@@ -1140,14 +1161,19 @@ contains
     end function hmean_matrix
 
     pure function hmean_matrix_weights2(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = 1
         if (present(axis)) axis_value = axis
@@ -1171,15 +1197,20 @@ contains
     end function hmean_matrix_weights2
 
     pure function pmean_matrix(x, p, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power; zero selects the geometric mean
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = 1
         if (present(axis)) axis_value = axis
@@ -1211,15 +1242,20 @@ contains
     end function pmean_matrix
 
     pure function pmean_matrix_weights2(x, p, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power; zero selects the geometric mean
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = 1
         if (present(axis)) axis_value = axis
@@ -1429,25 +1465,31 @@ contains
     end function kurtosis_matrix
 
     pure function gmean_vector_keepdims(x, weights) result(values)
-        real(dp), intent(in) :: x(:) !! observations reduced to one retained dimension
-        real(dp), intent(in), optional :: weights(:) !! observation weights
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         real(dp) :: values(1)
 
         values(1) = gmean_vector(x, weights)
     end function gmean_vector_keepdims
 
     pure function hmean_vector_keepdims(x, weights) result(values)
-        real(dp), intent(in) :: x(:) !! observations reduced to one retained dimension
-        real(dp), intent(in), optional :: weights(:) !! observation weights
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         real(dp) :: values(1)
 
         values(1) = hmean_vector(x, weights)
     end function hmean_vector_keepdims
 
     pure function pmean_vector_keepdims(x, p, weights) result(values)
-        real(dp), intent(in) :: x(:) !! observations reduced to one retained dimension
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
         real(dp), intent(in) :: p !! finite power
-        real(dp), intent(in), optional :: weights(:) !! observation weights
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         real(dp) :: values(1)
 
         values(1) = pmean_vector(x, p, weights)
@@ -1513,20 +1555,35 @@ contains
     end function kurtosis_vector_keepdims
 
     pure function gmean_matrix_keepdims(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
-        reduced = gmean_matrix(x, axis, weights)
+        ! Omit an absent array argument explicitly at this forwarding boundary.
+        if (present(weights)) then
+            reduced = gmean_matrix(x, axis, weights)
+        else
+            reduced = gmean_matrix(x, axis)
+        end if
         values = retain_matrix_axis(x, default_matrix_axis(axis), reduced)
     end function gmean_matrix_keepdims
 
     pure function gmean_matrix_keepdims_weights2(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
@@ -1535,20 +1592,35 @@ contains
     end function gmean_matrix_keepdims_weights2
 
     pure function hmean_matrix_keepdims(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
-        reduced = hmean_matrix(x, axis, weights)
+        ! Omit an absent array argument explicitly at this forwarding boundary.
+        if (present(weights)) then
+            reduced = hmean_matrix(x, axis, weights)
+        else
+            reduced = hmean_matrix(x, axis)
+        end if
         values = retain_matrix_axis(x, default_matrix_axis(axis), reduced)
     end function hmean_matrix_keepdims
 
     pure function hmean_matrix_keepdims_weights2(x, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
@@ -1557,22 +1629,37 @@ contains
     end function hmean_matrix_keepdims_weights2
 
     pure function pmean_matrix_keepdims(x, p, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
-        reduced = pmean_matrix(x, p, axis, weights)
+        ! Omit an absent array argument explicitly at this forwarding boundary.
+        if (present(weights)) then
+            reduced = pmean_matrix(x, p, axis, weights)
+        else
+            reduced = pmean_matrix(x, p, axis)
+        end if
         values = retain_matrix_axis(x, default_matrix_axis(axis), reduced)
     end function pmean_matrix_keepdims
 
     pure function pmean_matrix_keepdims_weights2(x, p, axis, weights) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
@@ -1668,8 +1755,10 @@ contains
     end function kurtosis_matrix_keepdims
 
     pure function gmean_vector_nan_policy(x, weights, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! nonnegative observations
-        real(dp), intent(in), optional :: weights(:) !! observation weights; NaN pairs may be omitted
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
 
@@ -1708,8 +1797,10 @@ contains
     end function gmean_vector_nan_policy
 
     pure function hmean_vector_nan_policy(x, weights, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! nonnegative observations
-        real(dp), intent(in), optional :: weights(:) !! observation weights; NaN pairs may be omitted
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
 
@@ -1748,9 +1839,11 @@ contains
     end function hmean_vector_nan_policy
 
     pure function pmean_vector_nan_policy(x, p, weights, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! nonnegative observations
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
         real(dp), intent(in) :: p !! finite power; zero selects the geometric mean
-        real(dp), intent(in), optional :: weights(:) !! observation weights; NaN pairs may be omitted
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
 
@@ -1946,15 +2039,20 @@ contains
     end function kurtosis_vector_nan_policy
 
     pure function gmean_matrix_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = default_matrix_axis(axis)
         if (axis_value /= 1 .and. axis_value /= 2) then
@@ -1967,7 +2065,11 @@ contains
             return
         end if
         if (.not. nan_policy_omits(nan_policy) .and. .not. nan_policy_raises(nan_policy)) then
-            values = gmean_matrix(x, axis, weights)
+            if (present(weights)) then
+                values = gmean_matrix(x, axis, weights)
+            else
+                values = gmean_matrix(x, axis)
+            end if
             return
         end if
         allocate(values(merge(size(x, 2), size(x, 1), axis_value == 1)))
@@ -1994,15 +2096,20 @@ contains
     end function gmean_matrix_nan_policy
 
     pure function gmean_matrix_weights2_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = default_matrix_axis(axis)
         if (axis_value /= 1 .and. axis_value /= 2) then
@@ -2033,15 +2140,20 @@ contains
     end function gmean_matrix_weights2_nan_policy
 
     pure function hmean_matrix_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = default_matrix_axis(axis)
         if (axis_value /= 1 .and. axis_value /= 2) then
@@ -2054,7 +2166,11 @@ contains
             return
         end if
         if (.not. nan_policy_omits(nan_policy) .and. .not. nan_policy_raises(nan_policy)) then
-            values = hmean_matrix(x, axis, weights)
+            if (present(weights)) then
+                values = hmean_matrix(x, axis, weights)
+            else
+                values = hmean_matrix(x, axis)
+            end if
             return
         end if
         if (present(weights)) then
@@ -2080,15 +2196,20 @@ contains
     end function hmean_matrix_nan_policy
 
     pure function hmean_matrix_weights2_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = default_matrix_axis(axis)
         if (axis_value /= 1 .and. axis_value /= 2) then
@@ -2119,16 +2240,21 @@ contains
     end function hmean_matrix_weights2_nan_policy
 
     pure function pmean_matrix_nan_policy(x, p, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power; zero selects the geometric mean
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = default_matrix_axis(axis)
         if (axis_value /= 1 .and. axis_value /= 2) then
@@ -2141,7 +2267,11 @@ contains
             return
         end if
         if (.not. nan_policy_omits(nan_policy) .and. .not. nan_policy_raises(nan_policy)) then
-            values = pmean_matrix(x, p, axis, weights)
+            if (present(weights)) then
+                values = pmean_matrix(x, p, axis, weights)
+            else
+                values = pmean_matrix(x, p, axis)
+            end if
             return
         end if
         if (present(weights)) then
@@ -2167,16 +2297,21 @@ contains
     end function pmean_matrix_nan_policy
 
     pure function pmean_matrix_weights2_nan_policy(x, p, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced along axis
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Result shape is (m); zero input reduction length gives numerical NaNs.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power; zero selects the geometric mean
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:)
 
         integer :: axis_value
         integer :: j
-        real(dp), allocatable :: work_weights(:)
+        real(dp), allocatable :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         axis_value = default_matrix_axis(axis)
         if (axis_value /= 1 .and. axis_value /= 2) then
@@ -2395,8 +2530,10 @@ contains
     end function kurtosis_matrix_nan_policy
 
     pure function gmean_vector_keepdims_nan_policy(x, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! observations reduced to one retained dimension
-        real(dp), intent(in), optional :: weights(:) !! observation weights
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: values(1)
 
@@ -2404,8 +2541,10 @@ contains
     end function gmean_vector_keepdims_nan_policy
 
     pure function hmean_vector_keepdims_nan_policy(x, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! observations reduced to one retained dimension
-        real(dp), intent(in), optional :: weights(:) !! observation weights
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: values(1)
 
@@ -2413,9 +2552,11 @@ contains
     end function hmean_vector_keepdims_nan_policy
 
     pure function pmean_vector_keepdims_nan_policy(x, p, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! observations reduced to one retained dimension
+        !! n=size(x)>=0; empty observations give numerical NaN.
+        !! When weights is present, size(weights)=n; omission uses unit weights.
+        real(dp), intent(in) :: x(:) !! shape (n); nonnegative observations
         real(dp), intent(in) :: p !! finite power
-        real(dp), intent(in), optional :: weights(:) !! observation weights
+        real(dp), intent(in), optional :: weights(:) !! shape (n); observation weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: values(1)
 
@@ -2489,21 +2630,36 @@ contains
     end function kurtosis_vector_keepdims_nan_policy
 
     pure function gmean_matrix_keepdims_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced with dimension retained
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
-        reduced = gmean_matrix_nan_policy(x, axis, weights, nan_policy)
+        ! Omit an absent array argument explicitly at this forwarding boundary.
+        if (present(weights)) then
+            reduced = gmean_matrix_nan_policy(x, axis, weights, nan_policy)
+        else
+            reduced = gmean_matrix_nan_policy(x, axis, nan_policy=nan_policy)
+        end if
         values = retain_matrix_axis(x, default_matrix_axis(axis), reduced)
     end function gmean_matrix_keepdims_nan_policy
 
     pure function gmean_matrix_keepdims_weights2_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced with dimension retained
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
@@ -2513,21 +2669,36 @@ contains
     end function gmean_matrix_keepdims_weights2_nan_policy
 
     pure function hmean_matrix_keepdims_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced with dimension retained
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
-        reduced = hmean_matrix_nan_policy(x, axis, weights, nan_policy)
+        ! Omit an absent array argument explicitly at this forwarding boundary.
+        if (present(weights)) then
+            reduced = hmean_matrix_nan_policy(x, axis, weights, nan_policy)
+        else
+            reduced = hmean_matrix_nan_policy(x, axis, nan_policy=nan_policy)
+        end if
         values = retain_matrix_axis(x, default_matrix_axis(axis), reduced)
     end function hmean_matrix_keepdims_nan_policy
 
     pure function hmean_matrix_keepdims_weights2_nan_policy(x, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced with dimension retained
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
@@ -2537,23 +2708,38 @@ contains
     end function hmean_matrix_keepdims_weights2_nan_policy
 
     pure function pmean_matrix_keepdims_nan_policy(x, p, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced with dimension retained
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in), optional :: weights(:) !! trailing-broadcast weights
+        real(dp), intent(in), optional :: weights(:) !! shape (nw); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
 
-        reduced = pmean_matrix_nan_policy(x, p, axis, weights, nan_policy)
+        ! Omit an absent array argument explicitly at this forwarding boundary.
+        if (present(weights)) then
+            reduced = pmean_matrix_nan_policy(x, p, axis, weights, nan_policy)
+        else
+            reduced = pmean_matrix_nan_policy(x, p, axis, nan_policy=nan_policy)
+        end if
         values = retain_matrix_axis(x, default_matrix_axis(axis), reduced)
     end function pmean_matrix_keepdims_nan_policy
 
     pure function pmean_matrix_keepdims_weights2_nan_policy(x, p, axis, weights, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations; reduced with dimension retained
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! Valid axis is 1 or 2 (default 1); m is the unreduced extent.
+        !! Invalid axes give a zero-length result (or shape (0,0) when kept).
+        !! Kept result shape is (1,n2) for axis=1 or (n1,1) for axis=2.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         real(dp), intent(in) :: p !! finite power
         integer, intent(in), optional :: axis !! Fortran axis, 1 or 2; default 1
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         character(len=*), intent(in) :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp), allocatable :: values(:, :)
         real(dp), allocatable :: reduced(:)
@@ -6569,16 +6755,20 @@ contains
     end function retain_matrix_axis
 
     pure function matrix_weight_vector_valid(x, weights) result(valid)
-        real(dp), intent(in) :: x(:, :) !! observations defining target shape
-        real(dp), intent(in) :: weights(:) !! trailing one-dimensional weights
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
+        real(dp), intent(in) :: weights(:) !! shape (nw); trailing broadcast weights
         logical :: valid
 
         valid = size(weights) == 1 .or. size(weights) == size(x, 2)
     end function matrix_weight_vector_valid
 
     pure function matrix_weight_matrix_valid(x, weights) result(valid)
-        real(dp), intent(in) :: x(:, :) !! observations defining target shape
-        real(dp), intent(in) :: weights(:, :) !! two-dimensional broadcast weights
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
         logical :: valid
 
         valid = (size(weights, 1) == 1 .or. size(weights, 1) == size(x, 1)) .and. &
@@ -6586,11 +6776,16 @@ contains
     end function matrix_weight_matrix_valid
 
     pure subroutine matrix_weight_vector_slice(x, axis, slice_index, weights, work_weights)
-        real(dp), intent(in) :: x(:, :) !! observations defining broadcast shape
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! nw=size(weights) when present; valid trailing weights have nw=1 or nw=n2.
+        !! Require axis=1 or 2 and 1<=slice_index<=the unreduced extent.
+        !! work_weights has length n1 for axis=1 or n2 for axis=2.
+        !! n_axis=size(x,axis); input weights must satisfy the broadcast rule above.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in) :: axis !! reduced Fortran axis, 1 or 2
         integer, intent(in) :: slice_index !! index along the retained axis
-        real(dp), intent(in) :: weights(:) !! valid trailing one-dimensional weights
-        real(dp), allocatable, intent(out) :: work_weights(:) !! expanded slice weights
+        real(dp), intent(in) :: weights(:) !! shape (nw); trailing broadcast weights
+        real(dp), allocatable, intent(out) :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         if (axis == 1) then
             allocate(work_weights(size(x, 1)))
@@ -6610,11 +6805,16 @@ contains
     end subroutine matrix_weight_vector_slice
 
     pure subroutine matrix_weight_matrix_slice(x, axis, slice_index, weights, work_weights)
-        real(dp), intent(in) :: x(:, :) !! observations defining broadcast shape
+        !! n1=size(x,1), n2=size(x,2); both may be zero.
+        !! w1=size(weights,1), w2=size(weights,2); broadcast validity requires wi=1 or wi=ni.
+        !! Require axis=1 or 2 and 1<=slice_index<=the unreduced extent.
+        !! work_weights has length n1 for axis=1 or n2 for axis=2.
+        !! n_axis=size(x,axis); input weights must satisfy the broadcast rule above.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); observation matrix
         integer, intent(in) :: axis !! reduced Fortran axis, 1 or 2
         integer, intent(in) :: slice_index !! index along the retained axis
-        real(dp), intent(in) :: weights(:, :) !! valid two-dimensional broadcast weights
-        real(dp), allocatable, intent(out) :: work_weights(:) !! expanded slice weights
+        real(dp), intent(in) :: weights(:, :) !! shape (w1,w2); trailing broadcast weights
+        real(dp), allocatable, intent(out) :: work_weights(:) !! shape (n_axis); expanded slice weights
 
         integer :: i
         integer :: row

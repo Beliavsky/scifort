@@ -5,7 +5,7 @@ module scifort_descriptive_slices_bridge
     use, intrinsic :: ieee_arithmetic, only : ieee_is_nan
     use scifort_kinds, only : dp
     use scifort_descriptive_lowrank, only : sem, variation, iqr, &
-        median_abs_deviation, moment, skew, kurtosis
+        median_abs_deviation, moment, skew, kurtosis, gmean, hmean, pmean
     use scifort_descriptive_named_scale_engine, only : named_iqr_scale, named_mad_scale
     implicit none
     private
@@ -17,6 +17,8 @@ module scifort_descriptive_slices_bridge
     public :: slices_moment
     public :: slices_skew
     public :: slices_kurtosis
+
+    public :: slices_gmean, slices_hmean, slices_pmean
 
 contains
 
@@ -242,6 +244,127 @@ contains
                 fisher=(fisher==1),bias=(bias==1),nan_policy=policy)
         end do
     end subroutine slices_kurtosis
+
+    pure subroutine slices_gmean( &
+        x, weights, has_weights, nan_policy, value, status)
+        !! Evaluate native gmean for each observation column.
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! Active weights match x exactly; ignored weights still require matching shape.
+        !! NaN rejection checks both active inputs before allocation; native raise is never called.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); nonnegative observations
+        real(dp), intent(in) :: weights(:, :) !! shape (n_obs,n_slices); weights by column
+        integer, intent(in) :: has_weights !! 0 omit weights; 1 apply weights
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit NaN pairs; 2 reject NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); mean per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option/shape; 2 NaN rejected
+        character(len=9) :: policy
+        integer :: i
+
+        status = 1
+        if (any(shape(weights) /= shape(x))) return
+        if (has_weights /= 0 .and. has_weights /= 1) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        if (has_weights == 1 .and. nan_policy == 2) then
+            if (any(ieee_is_nan(weights))) then
+                status = 2
+                return
+            end if
+        end if
+        allocate(value(size(x,2)))
+        do i=1,size(x,2)
+            if (has_weights == 1) then
+                value(i) = gmean(x(:,i),weights=weights(:,i),nan_policy=policy)
+            else
+                value(i) = gmean(x(:,i),nan_policy=policy)
+            end if
+        end do
+    end subroutine slices_gmean
+
+    pure subroutine slices_hmean( &
+        x, weights, has_weights, nan_policy, value, status)
+        !! Evaluate native hmean for each observation column.
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! Active weights match x exactly; ignored weights still require matching shape.
+        !! NaN rejection checks both active inputs before allocation; native raise is never called.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); nonnegative observations
+        real(dp), intent(in) :: weights(:, :) !! shape (n_obs,n_slices); weights by column
+        integer, intent(in) :: has_weights !! 0 omit weights; 1 apply weights
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit NaN pairs; 2 reject NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); mean per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option/shape; 2 NaN rejected
+        character(len=9) :: policy
+        integer :: i
+
+        status = 1
+        if (any(shape(weights) /= shape(x))) return
+        if (has_weights /= 0 .and. has_weights /= 1) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        if (has_weights == 1 .and. nan_policy == 2) then
+            if (any(ieee_is_nan(weights))) then
+                status = 2
+                return
+            end if
+        end if
+        allocate(value(size(x,2)))
+        do i=1,size(x,2)
+            if (has_weights == 1) then
+                value(i) = hmean(x(:,i),weights=weights(:,i),nan_policy=policy)
+            else
+                value(i) = hmean(x(:,i),nan_policy=policy)
+            end if
+        end do
+    end subroutine slices_hmean
+
+    pure subroutine slices_pmean( &
+        x, weights, has_weights, p, nan_policy, value, status)
+        !! Evaluate native pmean for each observation column.
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! Active weights match x exactly; ignored weights still require matching shape.
+        !! NaN rejection checks both active inputs before allocation; native raise is never called.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); nonnegative observations
+        real(dp), intent(in) :: weights(:, :) !! shape (n_obs,n_slices); weights by column
+        integer, intent(in) :: has_weights !! 0 omit weights; 1 apply weights
+        real(dp), intent(in) :: p !! finite power; zero selects geometric mean
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit NaN pairs; 2 reject NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); mean per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option/shape; 2 NaN rejected
+        character(len=9) :: policy
+        integer :: i
+
+        status = 1
+        if (any(shape(weights) /= shape(x))) return
+        if (has_weights /= 0 .and. has_weights /= 1) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        if (has_weights == 1 .and. nan_policy == 2) then
+            if (any(ieee_is_nan(weights))) then
+                status = 2
+                return
+            end if
+        end if
+        allocate(value(size(x,2)))
+        do i=1,size(x,2)
+            if (has_weights == 1) then
+                value(i) = pmean(x(:,i),p,weights=weights(:,i),nan_policy=policy)
+            else
+                value(i) = pmean(x(:,i),p,nan_policy=policy)
+            end if
+        end do
+    end subroutine slices_pmean
 
     pure subroutine prepare_slices(x,nan_policy,policy,status)
         !! n_obs=size(x,1), n_slices=size(x,2); both may be zero.

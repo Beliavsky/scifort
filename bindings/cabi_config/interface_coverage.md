@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3897 |
+| exports | 3900 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2606 |
+| array_adapters | 2609 |
 | elementwise | 1192 |
-| python | 3804 |
+| python | 3807 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1316,10 +1316,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_density_batch_bridge | density_multivariate_t_pdf |  |  | scifort_multivariate_t_pdf_batch_f64 |  | density_batch.multivariate_t_pdf |
 | scifort_density_batch_bridge | density_wishart_logpdf |  |  | scifort_wishart_logpdf_batch_f64 |  | density_batch.wishart_logpdf |
 | scifort_density_batch_bridge | density_wishart_pdf |  |  | scifort_wishart_pdf_batch_f64 |  | density_batch.wishart_pdf |
+| scifort_descriptive_slices_bridge | slices_gmean |  |  | scifort_descriptive_gmean_slices_f64 |  | descriptive_slices.gmean |
+| scifort_descriptive_slices_bridge | slices_hmean |  |  | scifort_descriptive_hmean_slices_f64 |  | descriptive_slices.hmean |
 | scifort_descriptive_slices_bridge | slices_iqr |  |  | scifort_descriptive_iqr_slices_f64 |  | descriptive_slices.iqr |
 | scifort_descriptive_slices_bridge | slices_kurtosis |  |  | scifort_descriptive_kurtosis_slices_f64 |  | descriptive_slices.kurtosis |
 | scifort_descriptive_slices_bridge | slices_median_abs_deviation |  |  | scifort_descriptive_median_abs_deviation_slices_f64 |  | descriptive_slices.median_abs_deviation |
 | scifort_descriptive_slices_bridge | slices_moment |  |  | scifort_descriptive_moment_slices_f64 |  | descriptive_slices.moment |
+| scifort_descriptive_slices_bridge | slices_pmean |  |  | scifort_descriptive_pmean_slices_f64 |  | descriptive_slices.pmean |
 | scifort_descriptive_slices_bridge | slices_sem |  |  | scifort_descriptive_sem_slices_f64 |  | descriptive_slices.sem |
 | scifort_descriptive_slices_bridge | slices_skew |  |  | scifort_descriptive_skew_slices_f64 |  | descriptive_slices.skew |
 | scifort_descriptive_slices_bridge | slices_variation |  |  | scifort_descriptive_variation_slices_f64 |  | descriptive_slices.variation |

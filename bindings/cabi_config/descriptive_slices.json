@@ -217,6 +217,108 @@
       "output_error_status": 3,
       "shape_contract": true,
       "description": "Evaluate native kurtosis for independent observation columns."
+    },
+    "slices_gmean": {
+      "symbol": "scifort_descriptive_gmean_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "weights": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native weighted/unweighted gmean for independent columns."
+    },
+    "slices_hmean": {
+      "symbol": "scifort_descriptive_hmean_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "weights": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native weighted/unweighted hmean for independent columns."
+    },
+    "slices_pmean": {
+      "symbol": "scifort_descriptive_pmean_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "weights": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native weighted/unweighted pmean for independent columns."
     }
   },
   "excluded": {},
@@ -236,7 +338,10 @@
     "has_center": "0 uses sample mean; 1 uses center",
     "center": "fixed center; ignored when has_center=0",
     "bias": "0 bias corrected; 1 biased estimator",
-    "fisher": "0 Pearson kurtosis; 1 Fisher excess"
+    "fisher": "0 Pearson kurtosis; 1 Fisher excess",
+    "weights": "observation weights by column; ignored when has_weights=0",
+    "has_weights": "0 omit weights; 1 apply weights",
+    "p": "finite power; zero selects geometric mean"
   },
   "outputs": {
     "fortran": "src/c_api/generated/descriptive_slices_generated.f90",

@@ -1,7 +1,131 @@
 {
-  "generated_symbol_count": 7,
+  "generated_symbol_count": 10,
   "generator_version": "0.3.0",
   "procedures": [
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "weights",
+        "has_weights",
+        "nan_policy",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_gmean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_slices"
+        ],
+        "weights": [
+          "n_obs",
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_descriptive_gmean_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "weights",
+        "has_weights",
+        "nan_policy",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_hmean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_slices"
+        ],
+        "weights": [
+          "n_obs",
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_descriptive_hmean_slices_f64"
+      ]
+    },
     {
       "allocatable_outputs": [
         "value"
@@ -243,6 +367,69 @@
       ],
       "arguments": [
         "x",
+        "weights",
+        "has_weights",
+        "p",
+        "nan_policy",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_pmean",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_slices"
+        ],
+        "weights": [
+          "n_obs",
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_descriptive_pmean_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
         "ddof",
         "nan_policy",
         "value",
@@ -409,7 +596,7 @@
       ]
     }
   ],
-  "public_api_count": 7,
+  "public_api_count": 10,
   "source": "src/c_api/descriptive_slices_bridge.f90",
-  "source_sha256": "8147b84cd0aad14436c6d693464d2c380ef23fbee8809d98abe0224293aae80d"
+  "source_sha256": "374acde60a609475083e4ff4231cfed3e15fbe85bb53af8a3f31085b008946cc"
 }

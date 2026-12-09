@@ -1,3 +1,14 @@
+## 2026-12-09 - Weighted mean interfaces and optional-weight forwarding
+
+- Add geometric, harmonic and power mean C/Python interfaces with broadcast
+  weights, ranks one through fifteen, axis tuples, kept dimensions and outputs.
+- Preserve native formulas and paired NaN omission; reject NaNs through status.
+- Fix nine matrix-mean forwarding paths by explicitly omitting absent weights.
+  Correct the earlier crash diagnosis and restore the full checked native
+  NaN-policy regression. Document constrained native array shapes.
+- Validate eighteen focused tests in checked and optimized Windows builds,
+  including native/C equality, SciPy references and C/C++ callers.
+
 ## 2026-12-09 - Descriptive-statistics C and Python interfaces
 
 - Add seven C slice adapters and a Python descriptive-statistics facade for
@@ -6,7 +17,7 @@
   options, normal-reference scales and caller-owned results.
 - Return status for NaN rejection at the C boundary; preserve output buffers
   on call errors. Document native shape constraints and compatibility limits.
-- Record a pre-existing checked weighted-geometric-mean NaN regression discovered
+- Record a pre-existing checked optional-weights forwarding regression discovered
   during validation; no native numerical statements change in this batch.
 
 ## 2026-12-09 - Rank-seven through rank-ten reduction interfaces

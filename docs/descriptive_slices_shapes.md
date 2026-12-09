@@ -7,6 +7,44 @@ Source: `src/c_api/descriptive_slices_bridge.f90`; module: `scifort_descriptive_
 These declared contracts are checked against reviewed C adapter policies.
 They do not prove that the numerical implementation obeys the contract.
 
+## slices_gmean
+
+Evaluate native weighted/unweighted gmean for independent columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `weights` | `(:,:)` | `(n_obs,n_slices)` | observation weights by column; ignored when has_weights=0 |
+| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_hmean
+
+Evaluate native weighted/unweighted hmean for independent columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `weights` | `(:,:)` | `(n_obs,n_slices)` | observation weights by column; ignored when has_weights=0 |
+| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## slices_iqr
 
 Evaluate native iqr for independent observation columns.
@@ -73,6 +111,25 @@ Evaluate native moment for independent observation columns.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | one native statistic per slice |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_pmean
+
+Evaluate native weighted/unweighted pmean for independent columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `weights` | `(:,:)` | `(n_obs,n_slices)` | observation weights by column; ignored when has_weights=0 |
 | `value` | `(:)` | `(n_slices)` | one native statistic per slice |
 
 Native allocatable results remain inside Fortran. Caller buffers are published

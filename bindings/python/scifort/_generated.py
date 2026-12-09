@@ -54108,7 +54108,47 @@ class Density_batch(ArrayGroup):
         return self._invoke('vonmises_fisher_pdf', {'x': x, 'mu': mu, 'kappa': kappa}, out)
 
 class Descriptive_slices(ArrayGroup):
-    _specs = {'iqr': {'allocatable_outputs': ['value'],
+    _specs = {'gmean': {'allocatable_outputs': ['value'],
+               'arguments': ['x', 'weights', 'has_weights', 'nan_policy', 'value', 'status'],
+               'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                               'n_slices': {'argument': 'x', 'axis': 2}},
+               'dimensions': ['n_obs', 'n_slices'],
+               'inputs': ['x', 'weights', 'has_weights', 'nan_policy'],
+               'logical_inputs': {},
+               'metadata': {'has_weights': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                            'weights': {'category': 'real', 'intent': 'in', 'rank': 2},
+                            'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+               'minimums': {'n_obs': 0, 'n_slices': 0},
+               'output_error_status': 3,
+               'outputs': ['value'],
+               'shapes': {'value': ['n_slices'],
+                          'weights': ['n_obs', 'n_slices'],
+                          'x': ['n_obs', 'n_slices']},
+               'status': 'status',
+               'symbol': 'scifort_descriptive_gmean_slices_f64'},
+     'hmean': {'allocatable_outputs': ['value'],
+               'arguments': ['x', 'weights', 'has_weights', 'nan_policy', 'value', 'status'],
+               'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                               'n_slices': {'argument': 'x', 'axis': 2}},
+               'dimensions': ['n_obs', 'n_slices'],
+               'inputs': ['x', 'weights', 'has_weights', 'nan_policy'],
+               'logical_inputs': {},
+               'metadata': {'has_weights': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                            'weights': {'category': 'real', 'intent': 'in', 'rank': 2},
+                            'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+               'minimums': {'n_obs': 0, 'n_slices': 0},
+               'output_error_status': 3,
+               'outputs': ['value'],
+               'shapes': {'value': ['n_slices'],
+                          'weights': ['n_obs', 'n_slices'],
+                          'x': ['n_obs', 'n_slices']},
+               'status': 'status',
+               'symbol': 'scifort_descriptive_hmean_slices_f64'},
+     'iqr': {'allocatable_outputs': ['value'],
              'arguments': ['x',
                            'lower',
                            'upper',
@@ -54207,6 +54247,27 @@ class Descriptive_slices(ArrayGroup):
                 'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
                 'status': 'status',
                 'symbol': 'scifort_descriptive_moment_slices_f64'},
+     'pmean': {'allocatable_outputs': ['value'],
+               'arguments': ['x', 'weights', 'has_weights', 'p', 'nan_policy', 'value', 'status'],
+               'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                               'n_slices': {'argument': 'x', 'axis': 2}},
+               'dimensions': ['n_obs', 'n_slices'],
+               'inputs': ['x', 'weights', 'has_weights', 'p', 'nan_policy'],
+               'logical_inputs': {},
+               'metadata': {'has_weights': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'p': {'category': 'real', 'intent': 'in', 'rank': 0},
+                            'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                            'weights': {'category': 'real', 'intent': 'in', 'rank': 2},
+                            'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+               'minimums': {'n_obs': 0, 'n_slices': 0},
+               'output_error_status': 3,
+               'outputs': ['value'],
+               'shapes': {'value': ['n_slices'],
+                          'weights': ['n_obs', 'n_slices'],
+                          'x': ['n_obs', 'n_slices']},
+               'status': 'status',
+               'symbol': 'scifort_descriptive_pmean_slices_f64'},
      'sem': {'allocatable_outputs': ['value'],
              'arguments': ['x', 'ddof', 'nan_policy', 'value', 'status'],
              'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
@@ -54259,6 +54320,14 @@ class Descriptive_slices(ArrayGroup):
                    'status': 'status',
                    'symbol': 'scifort_descriptive_variation_slices_f64'}}
 
+    def gmean(self, x, weights, has_weights, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('gmean', {'x': x, 'weights': weights, 'has_weights': has_weights, 'nan_policy': nan_policy}, out)
+
+    def hmean(self, x, weights, has_weights, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('hmean', {'x': x, 'weights': weights, 'has_weights': has_weights, 'nan_policy': nan_policy}, out)
+
     def iqr(self, x, lower, upper, scale, normal_scale, nan_policy, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('iqr', {'x': x, 'lower': lower, 'upper': upper, 'scale': scale, 'normal_scale': normal_scale, 'nan_policy': nan_policy}, out)
@@ -54274,6 +54343,10 @@ class Descriptive_slices(ArrayGroup):
     def moment(self, x, order, has_center, center, nan_policy, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('moment', {'x': x, 'order': order, 'has_center': has_center, 'center': center, 'nan_policy': nan_policy}, out)
+
+    def pmean(self, x, weights, has_weights, p, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('pmean', {'x': x, 'weights': weights, 'has_weights': has_weights, 'p': p, 'nan_policy': nan_policy}, out)
 
     def sem(self, x, ddof, nan_policy, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""

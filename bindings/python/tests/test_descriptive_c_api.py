@@ -238,13 +238,6 @@ class DescriptiveTests(unittest.TestCase):
     def test_existing_native_vector_regressions(self):
         for name in ('scipy_compat', 'nan_policy'):
             source = (ROOT/f'test/test_descriptive_{name}.f90').read_text()
-            if name == 'nan_policy':
-                # This batch calls vector kernels. Preserve every existing
-                # vector assertion; matrix/weighted mean tests are a separate
-                # native integration path, outside these seven slice adapters.
-                source = (source[:source.index('    values = gmean(matrix')] +
-                          "    print *, 'descriptive vector nan_policy tests passed'\n" +
-                          source[source.index('\ncontains'):])
             source = source.replace('use scifort_stats,', 'use scifort_descriptive_lowrank,')
             source = source.replace('only : dp,', 'only :')
             source = source.replace('    implicit none', '    use scifort_kinds, only : dp\n    implicit none', 1)

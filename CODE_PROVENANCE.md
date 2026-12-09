@@ -14166,5 +14166,20 @@ quantile/sort helpers; normalized native numerical tokens are unchanged.
 
 Installed SciPy 1.15.3 is used only for independent numerical test references;
 no SciPy implementation code is copied or adapted. Compatibility limits,
-validation scope and the separately reproduced pre-existing checked weighted
-geometric-mean NaN failure are recorded in `docs/descriptive_c_api.md`.
+validation scope and the corrected diagnosis of the pre-existing checked
+optional-weights forwarding failure are recorded in `docs/descriptive_c_api.md`.
+
+## Weighted geometric, harmonic and power mean interfaces
+
+Three additional descriptive slice adapters and their Python integration are
+original SciFort MIT code calling existing native mean kernels. No upstream
+implementation, coefficient, approximation or dependency is imported. Installed
+SciPy 1.15.3 supplies independent test references only; existing numerical
+provenance and notices remain authoritative. Generator/runtime code is unchanged.
+
+Nine native matrix-mean forwarding paths explicitly omit absent optional weights
+instead of forwarding them. This is a verified workaround for a reproduced
+checked-build failure; compiler/runtime internals have not been established.
+Scalar formulas, constants and public signatures are unchanged. Readable shape
+contracts cover forty reviewed mean/weight-helper procedures. Tests and the
+corrected earlier crash diagnosis are in `docs/descriptive_c_api.md`.

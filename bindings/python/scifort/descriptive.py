@@ -49,36 +49,52 @@ class Descriptive:
     def __init__(self, slices):
         self._slices = slices
 
-    def _reduce(self, method, x, axis, nan_policy, keepdims, out, **options):
+    def _reduce(self, method, x, axis, nan_policy, keepdims, out, *, weights=None, **options):
         original = np.asarray(x)
         if original.dtype.kind not in 'buif':
             raise TypeError('observations must be real numeric arrays')
         if not 1 <= original.ndim <= 15:
             raise ValueError('observations must have rank one through fifteen')
-        axes = _axes(axis, original.ndim)
+        inputs = (original,)
+        data = original
+        weight_array = None
+        if weights is not None:
+            weight_array = np.asarray(weights)
+            if weight_array.dtype.kind not in 'buif':
+                raise TypeError('weights must be real numeric arrays or scalars')
+            inputs += (weight_array,)
+            data, weight_array = np.broadcast_arrays(original, weight_array)
+        if data.ndim > 15:
+            raise ValueError('the joint broadcast rank must not exceed fifteen')
+        axes = _axes(axis, data.ndim)
         if not isinstance(keepdims, (bool, np.bool_)):
             raise TypeError('keepdims must be boolean')
         policies = {'propagate': 0, 'omit': 1, 'raise': 2}
         if not isinstance(nan_policy, str) or nan_policy not in policies:
             raise ValueError('nan_policy must be propagate, omit or raise')
-        retained = tuple(i for i in range(original.ndim) if i not in axes)
-        reduced = tuple(i for i in range(original.ndim) if i in axes)
-        result_shape = (tuple(1 if i in axes else n for i, n in enumerate(original.shape))
-                        if keepdims else tuple(original.shape[i] for i in retained))
-        buffers = _buffers(out, result_shape, {'value': np.float64}, (original,))
-        n_obs = math.prod(original.shape[i] for i in reduced)
-        n_slices = math.prod(original.shape[i] for i in retained)
-        if max(n_obs, n_slices, original.size) > np.iinfo(np.intc).max:
+        retained = tuple(i for i in range(data.ndim) if i not in axes)
+        reduced = tuple(i for i in range(data.ndim) if i in axes)
+        result_shape = (tuple(1 if i in axes else n for i, n in enumerate(data.shape))
+                        if keepdims else tuple(data.shape[i] for i in retained))
+        buffers = _buffers(out, result_shape, {'value': np.float64}, inputs)
+        n_obs = math.prod(data.shape[i] for i in reduced)
+        n_slices = math.prod(data.shape[i] for i in retained)
+        if max(n_obs, n_slices, data.size) > np.iinfo(np.intc).max:
             raise ValueError('packed extents and element count must fit a C int')
         # Reduced coordinates vary first, then retained coordinates, all in
         # Fortran order. Each packed column is one complete native vector call.
-        packed = np.asfortranarray(np.transpose(original, reduced + retained).reshape(
+        packed = np.asfortranarray(np.transpose(data, reduced + retained).reshape(
             (n_obs, n_slices), order='F'), dtype=np.float64)
+        if method in ('gmean', 'hmean', 'pmean'):
+            options['has_weights'] = int(weight_array is not None)
+            options['weights'] = (np.empty_like(packed, order='F') if weight_array is None else np.array(
+                np.transpose(weight_array, reduced + retained).reshape((n_obs, n_slices), order='F'),
+                dtype=np.float64, order='F', copy=True))
         raw_out = {'value': buffers['value'].reshape(n_slices, order='F')} if buffers else None
         result = getattr(self._slices, method)(packed, nan_policy=policies[nan_policy],
                                               out=raw_out, **options)
         if nan_policy == 'raise' and result.status == 2:
-            raise ValueError('observations contain NaN')
+            raise ValueError('observations or active weights contain NaN')
         values = buffers if buffers else {'value': result.outputs['value'].reshape(result_shape, order='F')}
         return ArrayResult(result.status, values)
 
@@ -127,3 +143,16 @@ class Descriptive:
         """Fisher excess or Pearson kurtosis, optionally bias corrected."""
         return self._reduce('kurtosis', x, axis, nan_policy, keepdims, out,
                             fisher=_flag(fisher, 'fisher'), bias=_flag(bias, 'bias'))
+
+    def gmean(self, x, axis=0, weights=None, nan_policy='propagate', keepdims=False, out=None):
+        """Geometric mean of nonnegative data, with trailing broadcast weights."""
+        return self._reduce('gmean', x, axis, nan_policy, keepdims, out, weights=weights)
+
+    def hmean(self, x, axis=0, weights=None, nan_policy='propagate', keepdims=False, out=None):
+        """Harmonic mean of nonnegative data, with trailing broadcast weights."""
+        return self._reduce('hmean', x, axis, nan_policy, keepdims, out, weights=weights)
+
+    def pmean(self, x, p, axis=0, weights=None, nan_policy='propagate', keepdims=False, out=None):
+        """Power mean; p=0 selects geometric and p=-1 selects harmonic mean."""
+        return self._reduce('pmean', x, axis, nan_policy, keepdims, out,
+                            weights=weights, p=_scalar(p, 'p'))

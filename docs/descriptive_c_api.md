@@ -1,7 +1,7 @@
 # Descriptive-statistics C and Python interfaces
 
-Seven column-slice adapters expose existing native SEM, variation, IQR, median
-absolute deviation (MAD), moment, skewness and kurtosis kernels. Python's
+Ten column-slice adapters expose existing native SEM, variation, IQR, median
+absolute deviation (MAD), moment, skewness and kurtosis kernels, plus geometric, harmonic and power means. Python's
 `api.descriptive` facade supports real numeric arrays of ranks one through
 fifteen. This batch adds no numerical formulas and changes no existing C symbols.
 The generator implementation is unchanged; SciFort policies stay in its bridge,
@@ -9,6 +9,9 @@ manifest and Python facade.
 
 | Method | Default axes | Options |
 | --- | --- | --- |
+| `gmean` | `axis=0` | Optional broadcast `weights` |
+| `hmean` | `axis=0` | Optional broadcast `weights` |
+| `pmean` | `axis=0` | Required scalar power `p`, optional broadcast `weights` |
 | `sem` | `axis=0` | Nonnegative integer `ddof=1` |
 | `variation` | `axis=0` | Nonnegative integer `ddof=0` |
 | `iqr` | `axis=None` | `rng=(25,75)`, scalar numeric or `"normal"` scale |
@@ -58,9 +61,33 @@ also **SciFort extensions** relative to the tested SciPy 1.15.3 API.
 
 Caller-owned results must have the exact result shape, native float64 dtype,
 alignment, writable Fortran-contiguous storage and no overlap with the original
-input. Supplied buffer identity is preserved. Inputs may be C/Fortran ordered,
+observations or weights. Supplied buffer identity is preserved. Inputs may be C/Fortran ordered,
 strided, integer/boolean or non-native-endian real arrays; they are converted to
 binary64. Complex/object/string observations and scalar inputs are rejected.
+
+## Weighted means
+
+`gmean`, `hmean` and `pmean` accept real scalar or array weights. Python jointly
+broadcasts observations and weights using NumPy trailing-axis rules before
+interpreting axes; the resulting rank must be between one and fifteen. For a
+matrix reduced along axis zero, use column weights shaped `(n,1)` rather than
+assuming a vector is automatically aligned with that axis. Broadcasting can
+expand the observations. Output shapes follow the jointly broadcast shape.
+
+```python
+x = np.array([[1., 2.], [3., 4.], [5., 6.]])
+w = np.array([[1.], [2.], [3.]])
+r = api.descriptive.gmean(x, weights=w, axis=0)
+r = api.descriptive.hmean(x, weights=w, axis=None)
+r = api.descriptive.pmean(x, p=2., weights=w, keepdims=True)
+```
+
+Omission removes observation/weight pairs when either member is NaN; rejection
+checks both observations and active weights before publishing results. Native
+numerical behavior, including NaNs for invalid inputs or zero total weight, is
+preserved. The power must be a real scalar; nonfinite powers follow the native
+numerical-NaN contract. Power zero agrees with `gmean`, and power minus one with
+`hmean`. No new mean approximation is introduced.
 
 ## Raw C contract
 
@@ -90,6 +117,15 @@ All call-level errors preserve caller outputs. Raw `nan_policy` codes are
 allocating results. It never invokes the native string policy `"raise"`, which
 can terminate a native program. The Python facade converts status 2 into
 `ValueError` for `nan_policy="raise"` and preserves supplied output buffers.
+
+Mean adapters additionally accept `weights(n_obs,n_slices)` and a 0/1
+`has_weights` flag; `pmean` also accepts scalar `p`. With flag zero, weights
+are ignored, including their NaNs, but their buffer remains required and must
+not overlap another buffer. Python packs observations and weights separately,
+even when their original arrays overlap, and supplies separate unused storage
+when weights are absent. With flag one, weights must match the packed shape;
+broadcasting belongs to Python. Native vector-weight matrix overloads retain
+their existing trailing-dimension convention.
 
 Raw flags `bias`, `fisher`, `has_center` and `normal_scale` accept only 0/1.
 `has_center=0` omits the fixed center; `center` is then ignored.
@@ -127,20 +163,21 @@ group. They compare every family with SciPy over ranks one through fifteen,
 ordinary/tuple/negative/all axes, kept shapes, options, NaN omission/rejection,
 empty/nonfinite/constant samples, memory layouts and caller-owned buffers.
 SciPy references for MAD and empty axes are evaluated per vector where the
-tested SciPy version lacks those array options. C11/C++11 clients call all seven
+tested SciPy version lacks those array options. C11/C++11 clients call all ten
 symbols, check ordinary values, invalid extents/options and unchanged buffers.
-A native Fortran caller checks exact native/C agreement. Existing native vector
-reference tests run too. No full library build or unrelated numerical suite is
-required for these additions and documentation-only native changes; full
-`fpm test` remains required before release or merge.
+A native Fortran caller checks exact native/C agreement. The complete original
+NaN-policy and matrix-keepdims regressions run with their assertions intact.
+Focused tests cover the three changed matrix mean families and the shared
+Python packing path; scalar formulas and unrelated modules are unchanged.
+Full `fpm test` remains required before release or merge.
 
 From CMD:
 
 ```bat
 set SCIFORT_DESCRIPTIVE_CHECKED=1
-python -m unittest discover -s bindings/python/tests -p test_descriptive_c_api.py -v
+python -m unittest discover -s bindings/python/tests -p test_weighted_means_c_api.py -v
 set SCIFORT_DESCRIPTIVE_CHECKED=0
-python -m unittest discover -s bindings/python/tests -p test_descriptive_c_api.py -v
+python -m unittest discover -s bindings/python/tests -p test_weighted_means_c_api.py -v
 set SCIFORT_DESCRIPTIVE_CHECKED=
 build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check --timing
 ```
@@ -157,21 +194,20 @@ Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3:
 
 | Check | Result |
 | --- | --- |
-| Checked integration | 10 tests passed; added default-axis test passed separately |
-| Optimized integration | 10 tests passed; added default-axis test passed separately |
+| Checked integration | 17 tests passed; added matrix-keepdims regression passed separately |
+| Optimized integration | 17 tests passed; added matrix-keepdims regression passed separately |
 | Generated pipeline | 1,195 artifacts consistent |
-| C11/C++11/native Fortran import tables | Each imports all seven new C symbols |
-| Native numerical source comparison | Numerical tokens unchanged |
+| C11/C++11/native Fortran import tables | Each imports all ten C symbols |
+| Native numerical source comparison | Only nine optional-forwarding branches change executable tokens |
 
-The new default-axis test was run with the following focused commands after
-the ten-test suite passed; the other test bodies were unchanged:
+The eighteenth test was added after the seventeen-test runs; its commands were:
 
 ```bat
 set PYTHONPATH=bindings\python\tests
 set SCIFORT_DESCRIPTIVE_CHECKED=1
-python -m unittest test_descriptive_c_api.DescriptiveTests.test_default_axes -v
+python -m unittest test_weighted_means_c_api.WeightedMeanTests.test_existing_native_matrix_keepdims -v
 set SCIFORT_DESCRIPTIVE_CHECKED=0
-python -m unittest test_descriptive_c_api.DescriptiveTests.test_default_axes -v
+python -m unittest test_weighted_means_c_api.WeightedMeanTests.test_existing_native_matrix_keepdims -v
 set SCIFORT_DESCRIPTIVE_CHECKED=
 set PYTHONPATH=
 ```
@@ -183,20 +219,20 @@ links and whitespace. The documented calculation examples were exercised
 through the focused facade. A full shared-library construction through all
 `Scifort` groups, full `fpm test`, Linux and macOS were not run.
 
-### Pre-existing checked weighted-mean failure
+### Resolved checked optional-weights failure
 
-An exploratory run of the full existing `test_descriptive_nan_policy.f90`
-crashed with SIGSEGV at the weighted matrix `gmean` call using NaN weights
-(`gmean(matrix, axis=1, weights=weights31_nan, nan_policy='omit')`). It
-reproduced with the pre-change `HEAD` low-rank implementation, compiled into
-a standalone executable with the checked flags above, and with the checked
-native DLL. The original full regression passed in the optimized profile.
-The underlying cause has not been established.
+The earlier report identifying a weighted NaN `gmean` call as the crash site
+was incorrect. Isolation reproduced the checked failure at an unweighted call:
+`gmean_keepdims(matrix, axis=1, nan_policy='omit')`. Forwarding an absent optional
+weights array through an allocatable-result wrapper triggered the observed
+failure with Equation GNU Fortran 17. The underlying compiler/runtime cause has
+not been established.
 
-This weighted matrix mean path is outside the seven new slice adapters. The
-maintained focused tests run all original vector NaN-policy assertions in a
-local copy, stopping before its matrix/weighted section, plus the existing
-vector SciPy-reference program. The original repository test and its assertions
-are unchanged. New native/C agreement, NaN-policy and Python checks retain the
-checked flags and their assertions. Weighted geometric/harmonic/power means
-should begin their next ABI batch by resolving this existing checked failure.
+Nine forwarding paths across geometric, harmonic and power means now test
+`present(weights)` and omit the argument explicitly when absent. This covers
+ordinary keepdims, NaN-policy keepdims and propagation forwarding. Numerical
+formulas, constants and public signatures are unchanged. The new regression
+checks absent/vector/matrix weights, both axes, ordinary/omit/propagate paths,
+empty inputs and invalid axes. The full original NaN-policy regression now
+passes at both checked `-O0` and optimized `-O3`, without removing assertions
+or disabling runtime checks.
