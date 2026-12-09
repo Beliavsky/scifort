@@ -5546,6 +5546,17 @@ signed zero and zero-multiplier rules are retained.
 See [elementary and Spence contracts](../../docs/elementary_spence_c_api.md)
 for shapes, output buffers, native limits and reference validation.
 
+## Kept dimensions and NumPy-style reduction axes
+
+`api = Scifort(library_path)` exposes `api.reductions.logsumexp`, `softmax`
+and `log_softmax` for rank-one/two inputs. Log-sum-exp accepts optional
+broadcast weights, NumPy axes (including negative indices and empty tuples),
+`keepdims` and `return_sign`. Results retain the usual status and named-output
+dictionary; whole reductions without kept dimensions have scalar array shape.
+Optional output dictionaries preserve supplied buffer identities and reject
+overlap with original inputs before conversion or broadcasting. See the
+[complete contract and examples](../../docs/reduction_keepdims_c_api.md).
+
 ## Lambert/Wright functions and vector/matrix reductions
 
 `api.lambert_values` exposes complex Lambert W and Wright omega single-point

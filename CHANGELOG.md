@@ -1,3 +1,13 @@
+## 2026-12-09 - Kept dimensions and ergonomic Python reductions
+
+- Add eight real/complex reduction interfaces for kept dimensions and explicit
+  axis lists, including no reduction and both axis orders.
+- Add a SciFort-owned Python facade for broadcast weights, negative/tuple
+  axes, kept/scalar result shapes and validated caller-owned output arrays.
+- Preserve native numerical kernels, existing C symbols, axis codes and
+  reusable generator implementation; document reviewed bridge constraints.
+- Extend native/C, C/C++ and Python checks for the added transport paths.
+
 ## 2026-12-07 - Lambert/Wright and vector/matrix reduction interfaces
 
 - Add 30 C/Python interfaces for Lambert W/Wright omega and rank-one/rank-two

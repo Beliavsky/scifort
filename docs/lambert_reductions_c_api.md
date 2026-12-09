@@ -1,6 +1,6 @@
 # Lambert/Wright and rank-one/rank-two reduction interfaces
 
-Thirty C/Python interfaces expose existing Lambert W/Wright omega routines and
+Thirty-eight C/Python interfaces expose existing Lambert W/Wright omega routines and
 real/complex softmax, log-softmax and log-sum-exp reductions. Native numerical
 statements and the reusable generator are unchanged. Native reduction edits
 document reviewed vector/matrix argument shapes and private helper contracts.
@@ -8,8 +8,11 @@ document reviewed vector/matrix argument shapes and private helper contracts.
 | Python group | Coverage | Interfaces |
 | --- | --- | ---: |
 | `lambert_values` | Single-point/array complex Lambert W, complex Wright omega, real Wright omega | 6 |
-| `real_reductions` | Vector/matrix normalization and ordinary/signed log-sum-exp | 12 |
-| `complex_reductions` | Vector/matrix normalization and ordinary/phased log-sum-exp | 12 |
+| `real_reductions` | Vector/matrix normalization, explicit axes and ordinary/signed kept reductions | 16 |
+| `complex_reductions` | Vector/matrix normalization, explicit axes and ordinary/phased kept reductions | 16 |
+
+The [kept-dimension and Python facade contract](reduction_keepdims_c_api.md)
+describes broadcast weights, NumPy axes and scalar/kept result shapes.
 
 ## Lambert W and Wright omega
 
@@ -167,7 +170,7 @@ log-softmax branch convention. The source notice and full license in
 No new third-party implementation or dependency is added; MIT transport does
 not relicense its numerical dependencies.
 
-Eight focused tests pass with checked and optimized builds. They cover all 30
+Eleven focused tests cover all 38
 native/C paths, C11/C++11 clients, selected branches, defining residuals,
 reference values, scalar/array agreement, real/complex weights, cancellation,
 signs/phases, normalization, both matrix axes, empty extents, zero-weight NaN
@@ -184,7 +187,7 @@ Both use `-std=f2018 -fimplicit-none -Werror=implicit-interface`.
 Exact local CMD commands:
 
 ```bat
-set SCIFORT_LAMBERT_REDUCTIONS_PYTHON=%CD%\build\lambert-reductions-work\python\_generated.py
+set SCIFORT_LAMBERT_REDUCTIONS_PYTHON=%CD%\build\keepdims-work\python\_generated.py
 set SCIFORT_LAMBERT_REDUCTIONS_BASELINE=%CD%\build\python-bindings\8560a7a140252687
 python -m unittest discover -s bindings/python/tests -p test_lambert_reductions_c_api.py -v
 set SCIFORT_LAMBERT_REDUCTIONS_BASELINE=%CD%\build\python-bindings\a29a106d8c8cf97e
@@ -210,10 +213,10 @@ build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bi
 ```
 
 The consistency check covers 1176 pipeline artifacts. The scoped audit finds
-30 configured interfaces, six reachable native exports, two candidates and
-zero unresolved exports or source-inspection errors. The candidates are
-`logsumexp_keepdims` and `logsumexp_signed_keepdims`, planned for the next
-batch. Audit counts describe module/generic reachability rather than coverage
+32 configured reduction bridge interfaces, six reachable native exports, zero
+candidates and zero unresolved exports or source-inspection errors. The
+Lambert group is outside this reduction-only audit scope. Audit counts
+describe module/generic reachability rather than coverage
 of every overload; C transport in this batch is limited to ranks one and two.
 Audit-only assumed-rank/SELECT RANK projections do not feed wrapper generation.
 Source ASCII, Fortran column limits, local links, notices and the final diff

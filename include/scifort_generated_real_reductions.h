@@ -36,6 +36,16 @@ void scifort_log_softmax_1d_f64(int arg_n, const double * arg_x, double * arg_va
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_log_softmax_2d_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, int arg_axis, double * arg_value, int *arg_status);
 
+/* Evaluate native log_softmax_axes_2d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_log_softmax_axes_2d_f64(int arg_n_rows, int arg_n_cols, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
+
 /* Evaluate native real logsumexp_1d with reviewed output shapes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -75,6 +85,16 @@ void scifort_logsumexp_2d_columns_f64(int arg_n_rows, int arg_n_cols, const doub
  * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_logsumexp_2d_rows_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, const double * arg_b, int arg_has_b, double * arg_value, int *arg_status);
+
+/* Evaluate native logsumexp_keepdims_2d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_logsumexp_keepdims_2d_f64(int arg_n_rows, int arg_n_cols, int arg_n_dims, int arg_out_rows, int arg_out_cols, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_value, int *arg_status);
 
 /* Evaluate native real logsumexp_signed_1d with reviewed output shapes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
@@ -116,6 +136,16 @@ void scifort_logsumexp_signed_2d_columns_f64(int arg_n_rows, int arg_n_cols, con
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_logsumexp_signed_2d_rows_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, const double * arg_b, int arg_has_b, double * arg_logabs, double * arg_sign_value, int *arg_status);
 
+/* Evaluate native logsumexp_signed_keepdims_2d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_logsumexp_signed_keepdims_2d_f64(int arg_n_rows, int arg_n_cols, int arg_n_dims, int arg_out_rows, int arg_out_cols, const double * arg_x, const double * arg_b, int arg_has_b, const int * arg_dims, double * arg_logabs, double * arg_sign_value, int *arg_status);
+
 /* Evaluate native real softmax_1d with reviewed output shapes.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.
@@ -135,6 +165,16 @@ void scifort_softmax_1d_f64(int arg_n, const double * arg_x, double * arg_value,
  * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_softmax_2d_f64(int arg_n_rows, int arg_n_cols, const double * arg_x, int arg_axis, double * arg_value, int *arg_status);
+
+/* Evaluate native softmax_axes_2d with explicit reduced axes.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_softmax_axes_2d_f64(int arg_n_rows, int arg_n_cols, int arg_n_dims, const double * arg_x, const int * arg_dims, double * arg_value, int *arg_status);
 
 #ifdef __cplusplus
 }

@@ -21544,6 +21544,14 @@
         },
         "values_logsumexp_signed_2d_all": {
           "one": 1
+        },
+        "values_logsumexp_keepdims_2d": {
+          "out_rows": 1,
+          "out_cols": 1
+        },
+        "values_logsumexp_signed_keepdims_2d": {
+          "out_rows": 1,
+          "out_cols": 1
         }
       }
     },
@@ -21596,6 +21604,14 @@
         },
         "values_logsumexp_signed_2d_all": {
           "one": 1
+        },
+        "values_logsumexp_keepdims_2d": {
+          "out_rows": 1,
+          "out_cols": 1
+        },
+        "values_logsumexp_signed_keepdims_2d": {
+          "out_rows": 1,
+          "out_cols": 1
         }
       }
     }

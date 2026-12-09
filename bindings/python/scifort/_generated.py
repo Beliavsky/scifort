@@ -47641,6 +47641,29 @@ class Complex_reductions(ArrayGroup):
                         'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
                         'status': 'status',
                         'symbol': 'scifort_complex_log_softmax_2d_f64'},
+     'log_softmax_axes_2d': {'allocatable_outputs': ['value'],
+                             'arguments': ['x', 'dims', 'value', 'status'],
+                             'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                             'n_dims': {'argument': 'dims', 'axis': None},
+                                             'n_rows': {'argument': 'x', 'axis': 1}},
+                             'dimensions': ['n_rows', 'n_cols', 'n_dims'],
+                             'inputs': ['x', 'dims'],
+                             'logical_inputs': {},
+                             'metadata': {'dims': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 1},
+                                          'value': {'category': 'complex',
+                                                    'intent': 'out',
+                                                    'rank': 2},
+                                          'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                             'minimums': {'n_cols': 0, 'n_dims': 0, 'n_rows': 0},
+                             'output_error_status': 3,
+                             'outputs': ['value'],
+                             'shapes': {'dims': ['n_dims'],
+                                        'value': ['n_rows', 'n_cols'],
+                                        'x': ['n_rows', 'n_cols']},
+                             'status': 'status',
+                             'symbol': 'scifort_complex_log_softmax_axes_2d_f64'},
      'logsumexp_1d': {'allocatable_outputs': ['value'],
                       'arguments': ['x', 'b', 'has_b', 'value', 'status'],
                       'definitions': {'n': {'argument': 'x', 'axis': None},
@@ -47724,6 +47747,43 @@ class Complex_reductions(ArrayGroup):
                                       'x': ['n_rows', 'n_cols']},
                            'status': 'status',
                            'symbol': 'scifort_complex_logsumexp_2d_rows_f64'},
+     'logsumexp_keepdims_2d': {'allocatable_outputs': ['value'],
+                               'arguments': ['x', 'b', 'has_b', 'dims', 'value', 'status'],
+                               'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                               'n_dims': {'argument': 'dims', 'axis': None},
+                                               'n_rows': {'argument': 'x', 'axis': 1},
+                                               'out_cols': {'argument': 'value', 'axis': 2},
+                                               'out_rows': {'argument': 'value', 'axis': 1}},
+                               'dimensions': ['n_rows', 'n_cols', 'n_dims', 'out_rows', 'out_cols'],
+                               'inputs': ['x', 'b', 'has_b', 'dims'],
+                               'logical_inputs': {},
+                               'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                            'dims': {'category': 'integer',
+                                                     'intent': 'in',
+                                                     'rank': 1},
+                                            'has_b': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                            'value': {'category': 'complex',
+                                                      'intent': 'out',
+                                                      'rank': 2},
+                                            'x': {'category': 'complex',
+                                                  'intent': 'in',
+                                                  'rank': 2}},
+                               'minimums': {'n_cols': 0,
+                                            'n_dims': 0,
+                                            'n_rows': 0,
+                                            'out_cols': 0,
+                                            'out_rows': 0},
+                               'output_dimensions': {'out_cols': 1, 'out_rows': 1},
+                               'output_error_status': 3,
+                               'outputs': ['value'],
+                               'shapes': {'b': ['n_rows', 'n_cols'],
+                                          'dims': ['n_dims'],
+                                          'value': ['out_rows', 'out_cols'],
+                                          'x': ['n_rows', 'n_cols']},
+                               'status': 'status',
+                               'symbol': 'scifort_complex_logsumexp_keepdims_2d_f64'},
      'logsumexp_signed_1d': {'allocatable_outputs': ['logabs', 'sign_value'],
                              'arguments': ['x', 'b', 'has_b', 'logabs', 'sign_value', 'status'],
                              'definitions': {'n': {'argument': 'x', 'axis': None},
@@ -47857,6 +47917,60 @@ class Complex_reductions(ArrayGroup):
                                              'x': ['n_rows', 'n_cols']},
                                   'status': 'status',
                                   'symbol': 'scifort_complex_logsumexp_signed_2d_rows_f64'},
+     'logsumexp_signed_keepdims_2d': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                      'arguments': ['x',
+                                                    'b',
+                                                    'has_b',
+                                                    'dims',
+                                                    'logabs',
+                                                    'sign_value',
+                                                    'status'],
+                                      'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                      'n_dims': {'argument': 'dims', 'axis': None},
+                                                      'n_rows': {'argument': 'x', 'axis': 1},
+                                                      'out_cols': {'argument': 'logabs', 'axis': 2},
+                                                      'out_rows': {'argument': 'logabs',
+                                                                   'axis': 1}},
+                                      'dimensions': ['n_rows',
+                                                     'n_cols',
+                                                     'n_dims',
+                                                     'out_rows',
+                                                     'out_cols'],
+                                      'inputs': ['x', 'b', 'has_b', 'dims'],
+                                      'logical_inputs': {},
+                                      'metadata': {'b': {'category': 'complex',
+                                                         'intent': 'in',
+                                                         'rank': 2},
+                                                   'dims': {'category': 'integer',
+                                                            'intent': 'in',
+                                                            'rank': 1},
+                                                   'has_b': {'category': 'integer',
+                                                             'intent': 'in',
+                                                             'rank': 0},
+                                                   'logabs': {'category': 'real',
+                                                              'intent': 'out',
+                                                              'rank': 2},
+                                                   'sign_value': {'category': 'complex',
+                                                                  'intent': 'out',
+                                                                  'rank': 2},
+                                                   'x': {'category': 'complex',
+                                                         'intent': 'in',
+                                                         'rank': 2}},
+                                      'minimums': {'n_cols': 0,
+                                                   'n_dims': 0,
+                                                   'n_rows': 0,
+                                                   'out_cols': 0,
+                                                   'out_rows': 0},
+                                      'output_dimensions': {'out_cols': 1, 'out_rows': 1},
+                                      'output_error_status': 3,
+                                      'outputs': ['logabs', 'sign_value'],
+                                      'shapes': {'b': ['n_rows', 'n_cols'],
+                                                 'dims': ['n_dims'],
+                                                 'logabs': ['out_rows', 'out_cols'],
+                                                 'sign_value': ['out_rows', 'out_cols'],
+                                                 'x': ['n_rows', 'n_cols']},
+                                      'status': 'status',
+                                      'symbol': 'scifort_complex_logsumexp_signed_keepdims_2d_f64'},
      'softmax_1d': {'allocatable_outputs': ['value'],
                     'arguments': ['x', 'value', 'status'],
                     'definitions': {'n': {'argument': 'x', 'axis': None}},
@@ -47886,7 +48000,26 @@ class Complex_reductions(ArrayGroup):
                     'outputs': ['value'],
                     'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
                     'status': 'status',
-                    'symbol': 'scifort_complex_softmax_2d_f64'}}
+                    'symbol': 'scifort_complex_softmax_2d_f64'},
+     'softmax_axes_2d': {'allocatable_outputs': ['value'],
+                         'arguments': ['x', 'dims', 'value', 'status'],
+                         'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                         'n_dims': {'argument': 'dims', 'axis': None},
+                                         'n_rows': {'argument': 'x', 'axis': 1}},
+                         'dimensions': ['n_rows', 'n_cols', 'n_dims'],
+                         'inputs': ['x', 'dims'],
+                         'logical_inputs': {},
+                         'metadata': {'dims': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                      'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                         'minimums': {'n_cols': 0, 'n_dims': 0, 'n_rows': 0},
+                         'output_error_status': 3,
+                         'outputs': ['value'],
+                         'shapes': {'dims': ['n_dims'],
+                                    'value': ['n_rows', 'n_cols'],
+                                    'x': ['n_rows', 'n_cols']},
+                         'status': 'status',
+                         'symbol': 'scifort_complex_softmax_axes_2d_f64'}}
 
     def log_softmax_1d(self, x, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
@@ -47895,6 +48028,10 @@ class Complex_reductions(ArrayGroup):
     def log_softmax_2d(self, x, axis=0, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('log_softmax_2d', {'x': x, 'axis': axis}, out)
+
+    def log_softmax_axes_2d(self, x, dims, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('log_softmax_axes_2d', {'x': x, 'dims': dims}, out)
 
     def logsumexp_1d(self, x, b, has_b=0, *, one=1, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
@@ -47912,6 +48049,10 @@ class Complex_reductions(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('logsumexp_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
 
+    def logsumexp_keepdims_2d(self, x, b, has_b, dims, *, out_rows=1, out_cols=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_keepdims_2d', {'x': x, 'b': b, 'has_b': has_b, 'dims': dims, 'out_rows': out_rows, 'out_cols': out_cols}, out)
+
     def logsumexp_signed_1d(self, x, b, has_b=0, *, one=1, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('logsumexp_signed_1d', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
@@ -47928,6 +48069,10 @@ class Complex_reductions(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('logsumexp_signed_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
 
+    def logsumexp_signed_keepdims_2d(self, x, b, has_b, dims, *, out_rows=1, out_cols=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_keepdims_2d', {'x': x, 'b': b, 'has_b': has_b, 'dims': dims, 'out_rows': out_rows, 'out_cols': out_cols}, out)
+
     def softmax_1d(self, x, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('softmax_1d', {'x': x}, out)
@@ -47935,6 +48080,10 @@ class Complex_reductions(ArrayGroup):
     def softmax_2d(self, x, axis=0, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('softmax_2d', {'x': x, 'axis': axis}, out)
+
+    def softmax_axes_2d(self, x, dims, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('softmax_axes_2d', {'x': x, 'dims': dims}, out)
 
 class Complex_sine_values(ArrayGroup):
     _specs = {'shichi': {'arguments': ['z', 'shi', 'chi', 'status'],
@@ -125378,6 +125527,27 @@ class Real_reductions(ArrayGroup):
                         'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
                         'status': 'status',
                         'symbol': 'scifort_log_softmax_2d_f64'},
+     'log_softmax_axes_2d': {'allocatable_outputs': ['value'],
+                             'arguments': ['x', 'dims', 'value', 'status'],
+                             'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                             'n_dims': {'argument': 'dims', 'axis': None},
+                                             'n_rows': {'argument': 'x', 'axis': 1}},
+                             'dimensions': ['n_rows', 'n_cols', 'n_dims'],
+                             'inputs': ['x', 'dims'],
+                             'logical_inputs': {},
+                             'metadata': {'dims': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 1},
+                                          'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                             'minimums': {'n_cols': 0, 'n_dims': 0, 'n_rows': 0},
+                             'output_error_status': 3,
+                             'outputs': ['value'],
+                             'shapes': {'dims': ['n_dims'],
+                                        'value': ['n_rows', 'n_cols'],
+                                        'x': ['n_rows', 'n_cols']},
+                             'status': 'status',
+                             'symbol': 'scifort_log_softmax_axes_2d_f64'},
      'logsumexp_1d': {'allocatable_outputs': ['value'],
                       'arguments': ['x', 'b', 'has_b', 'value', 'status'],
                       'definitions': {'n': {'argument': 'x', 'axis': None},
@@ -125459,6 +125629,41 @@ class Real_reductions(ArrayGroup):
                                       'x': ['n_rows', 'n_cols']},
                            'status': 'status',
                            'symbol': 'scifort_logsumexp_2d_rows_f64'},
+     'logsumexp_keepdims_2d': {'allocatable_outputs': ['value'],
+                               'arguments': ['x', 'b', 'has_b', 'dims', 'value', 'status'],
+                               'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                               'n_dims': {'argument': 'dims', 'axis': None},
+                                               'n_rows': {'argument': 'x', 'axis': 1},
+                                               'out_cols': {'argument': 'value', 'axis': 2},
+                                               'out_rows': {'argument': 'value', 'axis': 1}},
+                               'dimensions': ['n_rows', 'n_cols', 'n_dims', 'out_rows', 'out_cols'],
+                               'inputs': ['x', 'b', 'has_b', 'dims'],
+                               'logical_inputs': {},
+                               'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                            'dims': {'category': 'integer',
+                                                     'intent': 'in',
+                                                     'rank': 1},
+                                            'has_b': {'category': 'integer',
+                                                      'intent': 'in',
+                                                      'rank': 0},
+                                            'value': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 2},
+                                            'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                               'minimums': {'n_cols': 0,
+                                            'n_dims': 0,
+                                            'n_rows': 0,
+                                            'out_cols': 0,
+                                            'out_rows': 0},
+                               'output_dimensions': {'out_cols': 1, 'out_rows': 1},
+                               'output_error_status': 3,
+                               'outputs': ['value'],
+                               'shapes': {'b': ['n_rows', 'n_cols'],
+                                          'dims': ['n_dims'],
+                                          'value': ['out_rows', 'out_cols'],
+                                          'x': ['n_rows', 'n_cols']},
+                               'status': 'status',
+                               'symbol': 'scifort_logsumexp_keepdims_2d_f64'},
      'logsumexp_signed_1d': {'allocatable_outputs': ['logabs', 'sign_value'],
                              'arguments': ['x', 'b', 'has_b', 'logabs', 'sign_value', 'status'],
                              'definitions': {'n': {'argument': 'x', 'axis': None},
@@ -125586,6 +125791,60 @@ class Real_reductions(ArrayGroup):
                                              'x': ['n_rows', 'n_cols']},
                                   'status': 'status',
                                   'symbol': 'scifort_logsumexp_signed_2d_rows_f64'},
+     'logsumexp_signed_keepdims_2d': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                      'arguments': ['x',
+                                                    'b',
+                                                    'has_b',
+                                                    'dims',
+                                                    'logabs',
+                                                    'sign_value',
+                                                    'status'],
+                                      'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                      'n_dims': {'argument': 'dims', 'axis': None},
+                                                      'n_rows': {'argument': 'x', 'axis': 1},
+                                                      'out_cols': {'argument': 'logabs', 'axis': 2},
+                                                      'out_rows': {'argument': 'logabs',
+                                                                   'axis': 1}},
+                                      'dimensions': ['n_rows',
+                                                     'n_cols',
+                                                     'n_dims',
+                                                     'out_rows',
+                                                     'out_cols'],
+                                      'inputs': ['x', 'b', 'has_b', 'dims'],
+                                      'logical_inputs': {},
+                                      'metadata': {'b': {'category': 'real',
+                                                         'intent': 'in',
+                                                         'rank': 2},
+                                                   'dims': {'category': 'integer',
+                                                            'intent': 'in',
+                                                            'rank': 1},
+                                                   'has_b': {'category': 'integer',
+                                                             'intent': 'in',
+                                                             'rank': 0},
+                                                   'logabs': {'category': 'real',
+                                                              'intent': 'out',
+                                                              'rank': 2},
+                                                   'sign_value': {'category': 'real',
+                                                                  'intent': 'out',
+                                                                  'rank': 2},
+                                                   'x': {'category': 'real',
+                                                         'intent': 'in',
+                                                         'rank': 2}},
+                                      'minimums': {'n_cols': 0,
+                                                   'n_dims': 0,
+                                                   'n_rows': 0,
+                                                   'out_cols': 0,
+                                                   'out_rows': 0},
+                                      'output_dimensions': {'out_cols': 1, 'out_rows': 1},
+                                      'output_error_status': 3,
+                                      'outputs': ['logabs', 'sign_value'],
+                                      'shapes': {'b': ['n_rows', 'n_cols'],
+                                                 'dims': ['n_dims'],
+                                                 'logabs': ['out_rows', 'out_cols'],
+                                                 'sign_value': ['out_rows', 'out_cols'],
+                                                 'x': ['n_rows', 'n_cols']},
+                                      'status': 'status',
+                                      'symbol': 'scifort_logsumexp_signed_keepdims_2d_f64'},
      'softmax_1d': {'allocatable_outputs': ['value'],
                     'arguments': ['x', 'value', 'status'],
                     'definitions': {'n': {'argument': 'x', 'axis': None}},
@@ -125615,7 +125874,26 @@ class Real_reductions(ArrayGroup):
                     'outputs': ['value'],
                     'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
                     'status': 'status',
-                    'symbol': 'scifort_softmax_2d_f64'}}
+                    'symbol': 'scifort_softmax_2d_f64'},
+     'softmax_axes_2d': {'allocatable_outputs': ['value'],
+                         'arguments': ['x', 'dims', 'value', 'status'],
+                         'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                         'n_dims': {'argument': 'dims', 'axis': None},
+                                         'n_rows': {'argument': 'x', 'axis': 1}},
+                         'dimensions': ['n_rows', 'n_cols', 'n_dims'],
+                         'inputs': ['x', 'dims'],
+                         'logical_inputs': {},
+                         'metadata': {'dims': {'category': 'integer', 'intent': 'in', 'rank': 1},
+                                      'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                      'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                         'minimums': {'n_cols': 0, 'n_dims': 0, 'n_rows': 0},
+                         'output_error_status': 3,
+                         'outputs': ['value'],
+                         'shapes': {'dims': ['n_dims'],
+                                    'value': ['n_rows', 'n_cols'],
+                                    'x': ['n_rows', 'n_cols']},
+                         'status': 'status',
+                         'symbol': 'scifort_softmax_axes_2d_f64'}}
 
     def log_softmax_1d(self, x, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
@@ -125624,6 +125902,10 @@ class Real_reductions(ArrayGroup):
     def log_softmax_2d(self, x, axis=0, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('log_softmax_2d', {'x': x, 'axis': axis}, out)
+
+    def log_softmax_axes_2d(self, x, dims, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('log_softmax_axes_2d', {'x': x, 'dims': dims}, out)
 
     def logsumexp_1d(self, x, b, has_b=0, *, one=1, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
@@ -125641,6 +125923,10 @@ class Real_reductions(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('logsumexp_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
 
+    def logsumexp_keepdims_2d(self, x, b, has_b, dims, *, out_rows=1, out_cols=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_keepdims_2d', {'x': x, 'b': b, 'has_b': has_b, 'dims': dims, 'out_rows': out_rows, 'out_cols': out_cols}, out)
+
     def logsumexp_signed_1d(self, x, b, has_b=0, *, one=1, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('logsumexp_signed_1d', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
@@ -125657,6 +125943,10 @@ class Real_reductions(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('logsumexp_signed_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
 
+    def logsumexp_signed_keepdims_2d(self, x, b, has_b, dims, *, out_rows=1, out_cols=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_keepdims_2d', {'x': x, 'b': b, 'has_b': has_b, 'dims': dims, 'out_rows': out_rows, 'out_cols': out_cols}, out)
+
     def softmax_1d(self, x, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('softmax_1d', {'x': x}, out)
@@ -125664,6 +125954,10 @@ class Real_reductions(ArrayGroup):
     def softmax_2d(self, x, axis=0, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('softmax_2d', {'x': x, 'axis': axis}, out)
+
+    def softmax_axes_2d(self, x, dims, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('softmax_axes_2d', {'x': x, 'dims': dims}, out)
 
 class Riccati_bessel(ArrayGroup):
     _specs = {'riccati_jn': {'allocatable_outputs': ['values', 'derivatives'],

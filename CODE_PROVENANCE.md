@@ -14004,6 +14004,20 @@ The test stores the rounded reference, without adding a runtime mpmath
 dependency or copying its implementation. No SciPy, mpmath or other upstream
 implementation source is copied, translated or imported.
 
+## Kept-dimension reduction transport and facade (2026-12-09)
+
+Original MIT additions to the real/complex reduction bridges expose native
+kept-dimension reductions and explicit axis lists. The SciFort-owned Python
+`reductions.py` facade validates shapes and buffers, broadcasts inputs, maps
+NumPy axes and reshapes results; numerical work remains in the native kernels.
+The reusable generator and native numerical source are unchanged. Existing
+SciPy BSD-3-Clause complex log-softmax attribution and full license remain
+applicable to the kernels; MIT transport does not relicense them.
+
+Tests use installed SciPy 1.15.3 public numerical outputs and native/C
+agreement. No upstream implementation source, coefficient or algorithm is
+copied, translated or imported for this batch; no new dependency is added.
+
 ## Lambert/Wright and vector/matrix reduction ABI transport (2026-12-07)
 
 Original MIT bridges `src/c_api/lambert_values_bridge.f90`,

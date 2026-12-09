@@ -74,5 +74,35 @@ int main(void) {
     if (status!=1 || out[0]!=91 || out[1]!=92) return 2;
     scifort_softmax_2d_f64(2,3,x,3,out,&status);
     if (status!=1 || out[0]!=91 || out[1]!=92) return 3;
+    {
+        int dims[2]={1,2};
+        scifort_logsumexp_keepdims_2d_f64(2, 3, 2, 1, 1, x, b, 1, dims, out, &status);
+        if (status != 0) return 4;
+        scifort_logsumexp_signed_keepdims_2d_f64(2, 3, 2, 1, 1, x, b, 1, dims, logs, signs, &status);
+        if (status != 0) return 4;
+        scifort_softmax_axes_2d_f64(2, 3, 2, x, dims, out, &status);
+        if (status != 0) return 4;
+        scifort_log_softmax_axes_2d_f64(2, 3, 2, x, dims, out, &status);
+        if (status != 0) return 4;
+        logs[0]=91; signs[0]=92;
+        scifort_logsumexp_signed_keepdims_2d_f64(2,3,2,2,3,x,b,1,dims,logs,signs,&status);
+        if (status!=3 || logs[0]!=91 || signs[0]!=92) return 5;
+        scifort_complex_logsumexp_keepdims_2d_f64(2, 3, 2, 1, 1, z, cb, 1, dims, out, &status);
+        if (status != 0) return 4;
+        scifort_complex_logsumexp_signed_keepdims_2d_f64(2, 3, 2, 1, 1, z, cb, 1, dims, logs, signs, &status);
+        if (status != 0) return 4;
+        scifort_complex_softmax_axes_2d_f64(2, 3, 2, z, dims, out, &status);
+        if (status != 0) return 4;
+        scifort_complex_log_softmax_axes_2d_f64(2, 3, 2, z, dims, out, &status);
+        if (status != 0) return 4;
+        logs[0]=91; signs[0]=92;
+        scifort_complex_logsumexp_signed_keepdims_2d_f64(2,3,2,2,3,z,cb,1,dims,logs,signs,&status);
+        if (status!=3 || logs[0]!=91 || signs[0]!=92) return 5;
+        dims[0]=0; out[0]=91;
+        scifort_softmax_axes_2d_f64(2,3,1,x,dims,out,&status);
+        if (status!=1 || out[0]!=91) return 6;
+        scifort_softmax_axes_2d_f64(-1,3,0,x,dims,out,&status);
+        if (status!=1 || out[0]!=91) return 7;
+    }
     puts("Lambert/reductions C/C++ client: PASS"); return 0;
 }

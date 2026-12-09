@@ -42,6 +42,26 @@ Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
 Missing/wrong-sized results return status 3.
 
+## values_log_softmax_axes_2d
+
+Evaluate native log_softmax_axes_2d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_rows` | `size(x,1)` | 0 |
+| `n_cols` | `size(x,2)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique Fortran axes from 1 and 2; empty means no reduction |
+| `value` | `(:,:)` | `(n_rows,n_cols)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## values_logsumexp_1d
 
 Evaluate native real logsumexp_1d with reviewed output shapes.
@@ -114,6 +134,29 @@ Evaluate native real logsumexp_2d_rows with reviewed output shapes.
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
 | `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
 | `value` | `(:)` | `(n_rows)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_2d
+
+Evaluate native logsumexp_keepdims_2d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_rows` | `size(x,1)` | 0 |
+| `n_cols` | `size(x,2)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `out_rows` | `size(value,1)` | 0 |
+| `out_cols` | `size(value,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `dims` | `(:)` | `(n_dims)` | unique Fortran axes from 1 and 2; empty means no reduction |
+| `value` | `(:,:)` | `(out_rows,out_cols)` | native reduction or normalization result |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -200,6 +243,30 @@ Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
 Missing/wrong-sized results return status 3.
 
+## values_logsumexp_signed_keepdims_2d
+
+Evaluate native logsumexp_signed_keepdims_2d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_rows` | `size(x,1)` | 0 |
+| `n_cols` | `size(x,2)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `out_rows` | `size(logabs,1)` | 0 |
+| `out_cols` | `size(logabs,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:)` | `(n_rows,n_cols)` | weights with exactly the input shape; ignored when has_b is zero |
+| `dims` | `(:)` | `(n_dims)` | unique Fortran axes from 1 and 2; empty means no reduction |
+| `logabs` | `(:,:)` | `(out_rows,out_cols)` | log absolute exponential sum |
+| `sign_value` | `(:,:)` | `(out_rows,out_cols)` | real sign or complex unit phase; zero for zero sum |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## values_softmax_1d
 
 Evaluate native real softmax_1d with reviewed output shapes.
@@ -229,6 +296,26 @@ Evaluate native real softmax_2d with reviewed output shapes.
 | Argument | Declared shape | Required shape | Meaning |
 | --- | --- | --- | --- |
 | `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
+| `value` | `(:,:)` | `(n_rows,n_cols)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_2d
+
+Evaluate native softmax_axes_2d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_rows` | `size(x,1)` | 0 |
+| `n_cols` | `size(x,2)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_rows,n_cols)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique Fortran axes from 1 and 2; empty means no reduction |
 | `value` | `(:,:)` | `(n_rows,n_cols)` | native reduction or normalization result |
 
 Native allocatable results remain inside Fortran. Caller buffers are published

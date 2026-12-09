@@ -23,6 +23,7 @@ from .ecdf import ecdf, EmpiricalDistributionFunction, ECDFResult, ECDFConfidenc
 from .parabolic_sequences import ParabolicCylinderSequences
 from .spheroidal_sequences import SpheroidalSequences
 from .lambda_sequences import LambdaSequences
+from .reductions import Reductions
 
 from ._runtime import ArrayResult
 
@@ -48,6 +49,7 @@ class Scifort(API):
         self.parabolic_cylinder_sequences = ParabolicCylinderSequences(self.parabolic_cylinder_values)
         self.spheroidal_sequences = SpheroidalSequences(self.spheroidal_values)
         self.lambda_sequences = LambdaSequences(self.bessel_misc_values)
+        self.reductions = Reductions(self.real_reductions, self.complex_reductions)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

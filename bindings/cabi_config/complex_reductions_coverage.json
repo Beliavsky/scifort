@@ -1,5 +1,5 @@
 {
-  "generated_symbol_count": 12,
+  "generated_symbol_count": 16,
   "generator_version": "0.3.0",
   "procedures": [
     {
@@ -112,6 +112,77 @@
       "status_argument": "status",
       "symbols": [
         "scifort_complex_log_softmax_2d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "dims",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_rows",
+        "n_cols",
+        "n_dims"
+      ],
+      "dimensions": {
+        "n_cols": 0,
+        "n_dims": 0,
+        "n_rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_log_softmax_axes_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cols": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "n_rows": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cols": 0,
+          "n_dims": 0,
+          "n_rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols"
+        ],
+        "x": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_log_softmax_axes_2d_f64"
       ]
     },
     {
@@ -381,6 +452,98 @@
       "status_argument": "status",
       "symbols": [
         "scifort_complex_logsumexp_2d_rows_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "b",
+        "has_b",
+        "dims",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_rows",
+        "n_cols",
+        "n_dims",
+        "out_rows",
+        "out_cols"
+      ],
+      "dimensions": {
+        "n_cols": 0,
+        "n_dims": 0,
+        "n_rows": 0,
+        "out_cols": 0,
+        "out_rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_logsumexp_keepdims_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cols": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "n_rows": {
+            "argument": "x",
+            "axis": 1
+          },
+          "out_cols": {
+            "argument": "value",
+            "axis": 2
+          },
+          "out_rows": {
+            "argument": "value",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cols": 0,
+          "n_dims": 0,
+          "n_rows": 0,
+          "out_cols": 0,
+          "out_rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "out_rows",
+          "out_cols"
+        ],
+        "x": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_logsumexp_keepdims_2d_f64"
       ]
     },
     {
@@ -674,6 +837,104 @@
     },
     {
       "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "arguments": [
+        "x",
+        "b",
+        "has_b",
+        "dims",
+        "logabs",
+        "sign_value",
+        "status"
+      ],
+      "complex_arrays": {
+        "b": "interleaved_f64",
+        "sign_value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_rows",
+        "n_cols",
+        "n_dims",
+        "out_rows",
+        "out_cols"
+      ],
+      "dimensions": {
+        "n_cols": 0,
+        "n_dims": 0,
+        "n_rows": 0,
+        "out_cols": 0,
+        "out_rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_logsumexp_signed_keepdims_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cols": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "n_rows": {
+            "argument": "x",
+            "axis": 1
+          },
+          "out_cols": {
+            "argument": "logabs",
+            "axis": 2
+          },
+          "out_rows": {
+            "argument": "logabs",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cols": 0,
+          "n_dims": 0,
+          "n_rows": 0,
+          "out_cols": 0,
+          "out_rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "logabs": [
+          "out_rows",
+          "out_cols"
+        ],
+        "sign_value": [
+          "out_rows",
+          "out_cols"
+        ],
+        "x": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_logsumexp_signed_keepdims_2d_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
         "value"
       ],
       "arguments": [
@@ -783,9 +1044,80 @@
       "symbols": [
         "scifort_complex_softmax_2d_f64"
       ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "dims",
+        "value",
+        "status"
+      ],
+      "complex_arrays": {
+        "value": "interleaved_f64",
+        "x": "interleaved_f64"
+      },
+      "dimension_order": [
+        "n_rows",
+        "n_cols",
+        "n_dims"
+      ],
+      "dimensions": {
+        "n_cols": 0,
+        "n_dims": 0,
+        "n_rows": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "values_softmax_axes_2d",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_cols": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_dims": {
+            "argument": "dims",
+            "axis": null
+          },
+          "n_rows": {
+            "argument": "x",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_cols": 0,
+          "n_dims": 0,
+          "n_rows": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols"
+        ],
+        "x": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_complex_softmax_axes_2d_f64"
+      ]
     }
   ],
-  "public_api_count": 12,
+  "public_api_count": 16,
   "source": "src/c_api/complex_reductions_bridge.f90",
-  "source_sha256": "a423c3f1bd626ba9cbb12b46883407a693ffa64927754b0fc02f4f656ae63730"
+  "source_sha256": "dcec8cb06ac667acc0102ed271088e9b5aeb149759df043b6087887c0ef36497"
 }

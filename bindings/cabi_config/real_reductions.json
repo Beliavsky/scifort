@@ -411,6 +411,187 @@
       ],
       "output_error_status": 3,
       "description": "Evaluate native real log_softmax_2d with reviewed output shapes."
+    },
+    "values_logsumexp_keepdims_2d": {
+      "symbol": "scifort_logsumexp_keepdims_2d_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "out_rows",
+          "minimum": 0
+        },
+        {
+          "name": "out_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "value": [
+          "out_rows",
+          "out_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_2d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_2d": {
+      "symbol": "scifort_logsumexp_signed_keepdims_2d_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "out_rows",
+          "minimum": 0
+        },
+        {
+          "name": "out_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "logabs": [
+          "out_rows",
+          "out_cols"
+        ],
+        "sign_value": [
+          "out_rows",
+          "out_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_2d with explicit reduced axes."
+    },
+    "values_softmax_axes_2d": {
+      "symbol": "scifort_softmax_axes_2d_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_2d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_2d": {
+      "symbol": "scifort_log_softmax_axes_2d_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_2d with explicit reduced axes."
     }
   },
   "excluded": {},
@@ -426,7 +607,11 @@
     "value": "native reduction or normalization result",
     "logabs": "log absolute exponential sum",
     "sign_value": "real sign or complex unit phase; zero for zero sum",
-    "status": "0 valid call; 1 invalid shape/option; 3 unexpected native result shape"
+    "status": "0 valid call; 1 invalid shape/option; 3 unexpected native result shape",
+    "n_dims": "number of reduced axes, from zero through two",
+    "dims": "unique Fortran axes from 1 and 2; empty means no reduction",
+    "out_rows": "result rows; reduced first axis has extent one",
+    "out_cols": "result columns; reduced second axis has extent one"
   },
   "outputs": {
     "fortran": "src/c_api/generated/real_reductions_generated.f90",

@@ -3,7 +3,9 @@
 module scifort_complex_reductions_bridge
     use scifort_kinds, only : dp
     use scifort_special_reductions_low, only : native_lse=>logsumexp, &
-        native_signed=>logsumexp_signed, native_softmax=>softmax, native_log_softmax=>log_softmax
+        native_signed=>logsumexp_signed, &
+        native_keep=>logsumexp_keepdims, native_signed_keep=>logsumexp_signed_keepdims, &
+        native_softmax=>softmax, native_log_softmax=>log_softmax
     implicit none
     private
     public :: values_logsumexp_1d
@@ -18,6 +20,10 @@ module scifort_complex_reductions_bridge
     public :: values_softmax_2d
     public :: values_log_softmax_1d
     public :: values_log_softmax_2d
+    public :: values_logsumexp_keepdims_2d
+    public :: values_logsumexp_signed_keepdims_2d
+    public :: values_softmax_axes_2d
+    public :: values_log_softmax_axes_2d
 contains
 
     pure subroutine values_logsumexp_1d(x, b, has_b, value, status)
@@ -287,5 +293,134 @@ contains
         end if
         status = 0
     end subroutine values_log_softmax_2d
+
+    pure subroutine values_logsumexp_keepdims_2d(x, b, has_b, dims, value, status)
+        !! Retain native reduction behavior; empty input extents are permitted.
+        !! Reduced axes have extent one; other extents equal the corresponding x extent.
+        !! Invalid calls leave results unallocated; adapters preserve caller buffers.
+        !! @dimension n_rows = size(x,1)
+        !! @dimension n_cols = size(x,2)
+        !! @dimension n_dims = size(dims)
+        !! n_dims <= 2; axes must be unique; these options are checked by the bridge.
+        !! @dimension out_rows = size(value,1)
+        !! @dimension out_cols = size(value,2)
+        !! @require n_rows >= 0
+        !! @require n_cols >= 0
+        !! @require n_dims >= 0
+        !! @require out_rows >= 0
+        !! @require out_cols >= 0
+        complex(dp), intent(in) :: x(:,:) !! shape (n_rows,n_cols); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:) !! shape (n_rows,n_cols); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from {1,2}; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:) !! shape (out_rows,out_cols); native reduction or normalization result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+
+        status = 1
+        if (size(dims) > 2) return
+        if (any(dims < 1) .or. any(dims > 2)) return
+        if (size(dims) == 2) then
+            if (dims(1) == dims(2)) return
+        end if
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            value = native_keep(x,dims,b=b)
+        else
+            value = native_keep(x,dims)
+        end if
+        status = 0
+    end subroutine values_logsumexp_keepdims_2d
+
+    pure subroutine values_logsumexp_signed_keepdims_2d(x, b, has_b, dims, logabs, sign_value, status)
+        !! Retain native reduction behavior; empty input extents are permitted.
+        !! Reduced axes have extent one; other extents equal the corresponding x extent.
+        !! Invalid calls leave results unallocated; adapters preserve caller buffers.
+        !! @dimension n_rows = size(x,1)
+        !! @dimension n_cols = size(x,2)
+        !! @dimension n_dims = size(dims)
+        !! n_dims <= 2; axes must be unique; these options are checked by the bridge.
+        !! @dimension out_rows = size(logabs,1)
+        !! @dimension out_cols = size(logabs,2)
+        !! @require n_rows >= 0
+        !! @require n_cols >= 0
+        !! @require n_dims >= 0
+        !! @require out_rows >= 0
+        !! @require out_cols >= 0
+        complex(dp), intent(in) :: x(:,:) !! shape (n_rows,n_cols); logarithmic inputs
+        complex(dp), intent(in) :: b(:,:) !! shape (n_rows,n_cols); weights; ignored if has_b=0
+        integer, intent(in) :: has_b !! zero omits weights; one applies b
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from {1,2}; empty permitted
+        real(dp), allocatable, intent(out) :: logabs(:,:) !! shape (out_rows,out_cols); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: sign_value(:,:) !! shape (out_rows,out_cols); sign or unit phase; zero for zero sum
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+
+        status = 1
+        if (size(dims) > 2) return
+        if (any(dims < 1) .or. any(dims > 2)) return
+        if (size(dims) == 2) then
+            if (dims(1) == dims(2)) return
+        end if
+        if (any(shape(b) /= shape(x))) return
+        if (has_b /= 0 .and. has_b /= 1) return
+        if (has_b == 1) then
+            call native_signed_keep(x,dims,logabs,sign_value,b=b)
+        else
+            call native_signed_keep(x,dims,logabs,sign_value)
+        end if
+        status = 0
+    end subroutine values_logsumexp_signed_keepdims_2d
+
+    pure subroutine values_softmax_axes_2d(x, dims, value, status)
+        !! Normalize selected axes; empty input extents are permitted.
+        !! The result retains the input shape, including normalized axes.
+        !! Invalid calls leave results unallocated; adapters preserve caller buffers.
+        !! @dimension n_rows = size(x,1)
+        !! @dimension n_cols = size(x,2)
+        !! @dimension n_dims = size(dims)
+        !! n_dims <= 2; axes must be unique; these options are checked by the bridge.
+        !! @require n_rows >= 0
+        !! @require n_cols >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:) !! shape (n_rows,n_cols); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from {1,2}; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:) !! shape (n_rows,n_cols); native reduction or normalization result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+
+        status = 1
+        if (size(dims) > 2) return
+        if (any(dims < 1) .or. any(dims > 2)) return
+        if (size(dims) == 2) then
+            if (dims(1) == dims(2)) return
+        end if
+        value = native_softmax(x,dims)
+        status = 0
+    end subroutine values_softmax_axes_2d
+
+    pure subroutine values_log_softmax_axes_2d(x, dims, value, status)
+        !! Normalize selected axes in the log domain; empty extents are permitted.
+        !! The result retains the input shape, including normalized axes.
+        !! Invalid calls leave results unallocated; adapters preserve caller buffers.
+        !! @dimension n_rows = size(x,1)
+        !! @dimension n_cols = size(x,2)
+        !! @dimension n_dims = size(dims)
+        !! n_dims <= 2; axes must be unique; these options are checked by the bridge.
+        !! @require n_rows >= 0
+        !! @require n_cols >= 0
+        !! @require n_dims >= 0
+        complex(dp), intent(in) :: x(:,:) !! shape (n_rows,n_cols); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (n_dims); unique axes from {1,2}; empty permitted
+        complex(dp), allocatable, intent(out) :: value(:,:) !! shape (n_rows,n_cols); native reduction or normalization result
+        integer, intent(out) :: status !! 0 success; 1 invalid shape/axes; adapter uses 3 for result mismatch
+
+        status = 1
+        if (size(dims) > 2) return
+        if (any(dims < 1) .or. any(dims > 2)) return
+        if (size(dims) == 2) then
+            if (dims(1) == dims(2)) return
+        end if
+        value = native_log_softmax(x,dims)
+        status = 0
+    end subroutine values_log_softmax_axes_2d
 
 end module scifort_complex_reductions_bridge

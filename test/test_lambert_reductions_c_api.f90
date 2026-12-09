@@ -348,6 +348,147 @@ program test_lambert_reductions_c_api
         status)
     call check(status == 0)
     call check(all(decode(out(1:2*size(ce))) == ce))
+    block
+        integer :: mode, dims(2), nd, nr, nc
+        real(dp), allocatable :: expected(:,:), expected_sign(:,:)
+        complex(dp), allocatable :: complex_expected(:,:), complex_sign(:,:)
+        do mode=0,3
+            dims=0
+            nd=0
+            if (btest(mode,0)) then
+                nd=nd+1
+                dims(nd)=1
+            end if
+            if (btest(mode,1)) then
+                nd=nd+1
+                dims(nd)=2
+            end if
+            expected=logsumexp_keepdims(m,dims(:nd),b=bm)
+            nr=size(expected,1)
+            nc=size(expected,2)
+            call scifort_logsumexp_keepdims_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                nr, &
+                nc, &
+                m, &
+                bm, &
+                1, &
+                dims(:nd), &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(out(:nr*nc) == reshape(expected,[nr*nc])))
+            call logsumexp_signed_keepdims(m,dims(:nd),expected,expected_sign,b=bm)
+            nr=size(expected,1)
+            nc=size(expected,2)
+            call scifort_logsumexp_signed_keepdims_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                nr, &
+                nc, &
+                m, &
+                bm, &
+                1, &
+                dims(:nd), &
+                logs, &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(logs(:nr*nc) == reshape(expected,[nr*nc])))
+            call check(all(out(:nr*nc) == reshape(expected_sign,[nr*nc])))
+            expected=softmax(m,dims(:nd))
+            nr=size(expected,1)
+            nc=size(expected,2)
+            call scifort_softmax_axes_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                m, &
+                dims(:nd), &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(out(:nr*nc) == reshape(expected,[nr*nc])))
+            expected=log_softmax(m,dims(:nd))
+            nr=size(expected,1)
+            nc=size(expected,2)
+            call scifort_log_softmax_axes_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                m, &
+                dims(:nd), &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(out(:nr*nc) == reshape(expected,[nr*nc])))
+            complex_expected=logsumexp_keepdims(zm,dims(:nd),b=cbm)
+            nr=size(complex_expected,1)
+            nc=size(complex_expected,2)
+            call scifort_complex_logsumexp_keepdims_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                nr, &
+                nc, &
+                reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+                reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+                1, &
+                dims(:nd), &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(decode(out(:2*nr*nc)) == reshape(complex_expected,[nr*nc])))
+            call logsumexp_signed_keepdims(zm,dims(:nd),expected,complex_sign,b=cbm)
+            nr=size(expected,1)
+            nc=size(expected,2)
+            call scifort_complex_logsumexp_signed_keepdims_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                nr, &
+                nc, &
+                reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+                reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+                1, &
+                dims(:nd), &
+                logs, &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(logs(:nr*nc) == reshape(expected,[nr*nc])))
+            call check(all(decode(out(:2*nr*nc)) == reshape(complex_sign,[nr*nc])))
+            complex_expected=softmax(zm,dims(:nd))
+            nr=size(complex_expected,1)
+            nc=size(complex_expected,2)
+            call scifort_complex_softmax_axes_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+                dims(:nd), &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(decode(out(:2*nr*nc)) == reshape(complex_expected,[nr*nc])))
+            complex_expected=log_softmax(zm,dims(:nd))
+            nr=size(complex_expected,1)
+            nc=size(complex_expected,2)
+            call scifort_complex_log_softmax_axes_2d_f64( &
+                2, &
+                3, &
+                nd, &
+                reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+                dims(:nd), &
+                out, &
+                status)
+            call check(status == 0)
+            call check(all(decode(out(:2*nr*nc)) == reshape(complex_expected,[nr*nc])))
+        end do
+    end block
     print '(a)', 'test_lambert_reductions_c_api: PASS'
 contains
     subroutine check(condition)

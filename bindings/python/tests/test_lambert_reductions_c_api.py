@@ -19,6 +19,7 @@ ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT/'bindings/python'))
 from build_library import build
 from scifort import _generated
+from scifort.reductions import Reductions
 
 
 def run(command, **kwargs):
@@ -77,6 +78,7 @@ class LambertReductionTests(unittest.TestCase):
         cls.lambert=module.Lambert_values(cls.library)
         cls.real=module.Real_reductions(cls.library)
         cls.complex=module.Complex_reductions(cls.library)
+        cls.reductions=Reductions(cls.real,cls.complex)
         cls.environment=dict(os.environ,PATH=os.pathsep.join(map(str,cls.directories))+os.pathsep+os.environ.get('PATH',''))
 
     def test_lambert_branches_residuals_tolerance_and_scalar_bulk(self):
@@ -213,6 +215,104 @@ class LambertReductionTests(unittest.TestCase):
             self.assertEqual(bad.status,1)
         self.assertEqual(self.lambert.lambertw([1.,2.]).status,1)
         with self.assertRaises(ValueError):self.real.logsumexp_signed_1d([1.,2.],[1.,1.],out={'logabs':out[0,:]})
+
+    def test_keepdims_broadcast_axes_and_signs(self):
+        for x in (np.array([998.,999.,1000.]), np.array([[1.],[3.]]),
+                  np.array([[1.,2.,3.],[4.,5.,6.]]), np.array([[1+.2j,2-.3j,3+.1j]])):
+            for b in (None, 2., np.array([1.,-.25,2.]), np.array([[1.],[2.]]),
+                      np.array([1+.1j,-.25+.2j,2-.1j])):
+                shape=np.broadcast_shapes(x.shape, () if b is None else np.shape(b))
+                rank=len(shape)
+                axes=[None, (), 0, -1, tuple(range(rank)), tuple(reversed(range(rank)))]
+                for axis in axes:
+                    for keepdims in (False, True):
+                        for signed in (False, True):
+                            result=self.reductions.logsumexp(x,axis,b,keepdims,signed)
+                            self.assertEqual(result.status,0)
+                            reference=special.logsumexp(x,axis=axis,b=b,keepdims=keepdims,return_sign=signed)
+                            keys=('logabs','sign_value') if signed else ('value',)
+                            values=reference if signed else (reference,)
+                            for key,value in zip(keys,values):
+                                self.assertEqual(result.outputs[key].shape,np.shape(value))
+                                np.testing.assert_allclose(result.outputs[key],value,rtol=5e-14,atol=5e-14)
+        for method in ('softmax','log_softmax'):
+            for x in (np.array([1.,2.,3.]), np.array([[1.,2.,3.],[4.,5.,6.]])):
+                for axis in (None, (), 0, -1, tuple(range(x.ndim))):
+                    result=getattr(self.reductions,method)(x,axis)
+                    np.testing.assert_allclose(result.outputs['value'],getattr(special,method)(x,axis=axis),rtol=4e-14,atol=4e-14)
+        x=np.array([[1+.2j,2-.3j],[3+.1j,4-.1j]])
+        for method in ('softmax','log_softmax'):
+            for axis in (None, (), 0, 1, (1,0)):
+                dims=np.array([] if axis==() else [1,2] if axis in (None,(1,0)) else [axis+1],dtype=np.int32)
+                raw=getattr(self.complex,method+'_axes_2d')(x,dims)
+                result=getattr(self.reductions,method)(x,axis)
+                np.testing.assert_array_equal(result.outputs['value'],raw.outputs['value'])
+
+    def test_keepdims_empty_nonfinite_and_no_reduction(self):
+        for shape in ((0,), (0,3), (2,0), (0,0)):
+            x=np.empty(shape)
+            for axis in (None, (), 0, -1):
+                result=self.reductions.logsumexp(x,axis,return_sign=True,keepdims=True)
+                axes=tuple(range(len(shape))) if axis is None else () if axis==() else (axis % len(shape),)
+                kept=tuple(1 if i in axes else n for i,n in enumerate(shape))
+                # The empty sum is zero. SciPy 1.15.3 has inconsistent empty
+                # shapes/signs, so use this identity rather than that reference.
+                self.assertEqual(result.status,0)
+                self.assertEqual(result.outputs['logabs'].shape,kept)
+                np.testing.assert_array_equal(result.outputs['logabs'],np.full(kept,-np.inf))
+                np.testing.assert_array_equal(result.outputs['sign_value'],np.zeros(kept))
+                for method in ('softmax','log_softmax'):
+                    result=getattr(self.reductions,method)(x,axis)
+                    self.assertEqual(result.status,0);self.assertEqual(result.outputs['value'].shape,shape)
+        result=self.reductions.logsumexp([np.nan,2.],b=[0.,1.])
+        self.assertEqual(result.outputs['value'],2.)
+        result=self.reductions.logsumexp([np.nan,2.],b=[0.,-1.],axis=(),return_sign=True)
+        np.testing.assert_equal(result.outputs['logabs'],[-np.inf,2.])
+        np.testing.assert_equal(result.outputs['sign_value'],[0.,-1.])
+        for method in ('softmax','log_softmax'):
+            result=getattr(self.reductions,method)([np.inf,np.nan,-np.inf],axis=())
+            self.assertTrue(np.isnan(result.outputs['value']).all())
+
+    def test_facade_output_buffers_and_validation(self):
+        x=np.array([[1.,2.,3.],[4.,5.,6.]])
+        for axis in (None, (), 0, -1):
+            for keep in (False,True):
+                expected=special.logsumexp(x,axis=axis,keepdims=keep)
+                out=np.empty(np.shape(expected),dtype=float,order='F')
+                result=self.reductions.logsumexp(x,axis,keepdims=keep,out={'value':out})
+                self.assertIs(result.outputs['value'],out)
+                np.testing.assert_allclose(out,expected,rtol=3e-14)
+        logs=np.empty(3);signs=np.empty(3,dtype=complex)
+        result=self.reductions.logsumexp(x,0,b=1j,return_sign=True,out={'logabs':logs,'sign_value':signs})
+        self.assertIs(result.outputs['logabs'],logs);self.assertIs(result.outputs['sign_value'],signs)
+        for axis in (True,1.5,[0],(0,-2),2,-3):
+            with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(x,axis)
+        for kwargs in ({'keepdims':1},{'return_sign':1},{'b':np.ones((4,))}):
+            with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(x,**kwargs)
+        for data in (1.,np.zeros((1,1,1)),['bad']):
+            with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(data)
+        for value in (np.empty((),dtype=np.float32),np.empty((),dtype='>f8'),np.empty((1,))):
+            with self.assertRaises((ValueError,TypeError)):self.reductions.logsumexp(x,out={'value':value})
+        out=np.empty((),dtype=float);out.flags.writeable=False
+        with self.assertRaises(ValueError):self.reductions.logsumexp(x,out={'value':out})
+        with self.assertRaises(ValueError):self.reductions.softmax(x,out={'value':x})
+        # Check aliases against original arrays even when dtype conversion would copy.
+        shared=np.ones(6,dtype=np.complex128)
+        with self.assertRaises(ValueError):
+            self.reductions.logsumexp(shared.real,b=1j,axis=(),out={'value':shared})
+        shared=np.ones(3)
+        with self.assertRaises(ValueError):
+            self.reductions.logsumexp(x,0,return_sign=True,out={'logabs':shared,'sign_value':shared})
+        for group,dtype in ((self.real,float),(self.complex,complex)):
+            for dims in ([0],[3],[1,1],[1,2,1]):
+                out=np.full((2,3),91.,dtype=dtype,order='F')
+                result=group.softmax_axes_2d(x,dims,out={'value':out})
+                self.assertEqual(result.status,1);np.testing.assert_array_equal(out,91.)
+            logs=np.full((2,3),91.,order='F');signs=np.full((2,3),92.,dtype=dtype,order='F')
+            result=group.logsumexp_signed_keepdims_2d(x,np.ones_like(x),1,[1,2],out_rows=2,out_cols=3,
+                out={'logabs':logs,'sign_value':signs})
+            self.assertEqual(result.status,3)
+            np.testing.assert_array_equal(logs,91.);np.testing.assert_array_equal(signs,92.)
 
     def test_fortran_c_cpp_clients_and_native_regressions(self):
         includes=[x for p in self.includes for x in ('-I',str(p))]
