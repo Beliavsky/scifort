@@ -1,5 +1,11 @@
 ## 2026-12-09 - Rank-seven through rank-ten reduction interfaces
 
+- Extend real/complex reduction C and Python adapters through rank fifteen (40
+  additional methods), including flat complex transport at Fortran's rank limit.
+  Document remaining high-rank native shape constraints and apply the existing
+  flattened complex phase-conversion evaluation to weighted ranks eleven through
+  fifteen; scalar formulas and earlier C symbols are preserved.
+
 - Extend reusable numeric input/output and staged allocation transport to rank
   ten, with independent real/integer/complex checked and optimized fixtures.
 - Add 32 real/complex reduction adapters and extend the NumPy facade to joint

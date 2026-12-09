@@ -70,6 +70,161 @@ Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
 Missing/wrong-sized results return status 3.
 
+## values_log_softmax_axes_11d
+
+Evaluate native log_softmax_axes_11d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_log_softmax_axes_12d
+
+Evaluate native log_softmax_axes_12d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_log_softmax_axes_13d
+
+Evaluate native log_softmax_axes_13d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_log_softmax_axes_14d
+
+Evaluate native log_softmax_axes_14d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_log_softmax_axes_15d
+
+Evaluate native log_softmax_axes_15d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n15` | `size(x,15)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## values_log_softmax_axes_2d
 
 Evaluate native log_softmax_axes_2d with explicit reduced axes.
@@ -369,6 +524,231 @@ Evaluate native logsumexp_keepdims_10d with explicit reduced axes.
 | `b` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | weights; ignored when has_b=0 |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `value` | `(:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_11d
+
+Evaluate native logsumexp_keepdims_11d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+| `o9` | `size(value,9)` | 0 |
+| `o10` | `size(value,10)` | 0 |
+| `o11` | `size(value,11)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_12d
+
+Evaluate native logsumexp_keepdims_12d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+| `o9` | `size(value,9)` | 0 |
+| `o10` | `size(value,10)` | 0 |
+| `o11` | `size(value,11)` | 0 |
+| `o12` | `size(value,12)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_13d
+
+Evaluate native logsumexp_keepdims_13d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+| `o9` | `size(value,9)` | 0 |
+| `o10` | `size(value,10)` | 0 |
+| `o11` | `size(value,11)` | 0 |
+| `o12` | `size(value,12)` | 0 |
+| `o13` | `size(value,13)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_14d
+
+Evaluate native logsumexp_keepdims_14d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+| `o9` | `size(value,9)` | 0 |
+| `o10` | `size(value,10)` | 0 |
+| `o11` | `size(value,11)` | 0 |
+| `o12` | `size(value,12)` | 0 |
+| `o13` | `size(value,13)` | 0 |
+| `o14` | `size(value,14)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_keepdims_15d
+
+Evaluate native logsumexp_keepdims_15d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n15` | `size(x,15)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(value,1)` | 0 |
+| `o2` | `size(value,2)` | 0 |
+| `o3` | `size(value,3)` | 0 |
+| `o4` | `size(value,4)` | 0 |
+| `o5` | `size(value,5)` | 0 |
+| `o6` | `size(value,6)` | 0 |
+| `o7` | `size(value,7)` | 0 |
+| `o8` | `size(value,8)` | 0 |
+| `o9` | `size(value,9)` | 0 |
+| `o10` | `size(value,10)` | 0 |
+| `o11` | `size(value,11)` | 0 |
+| `o12` | `size(value,12)` | 0 |
+| `o13` | `size(value,13)` | 0 |
+| `o14` | `size(value,14)` | 0 |
+| `o15` | `size(value,15)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15)` | native reduction or normalization result |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
@@ -735,6 +1115,236 @@ Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
 Missing/wrong-sized results return status 3.
 
+## values_logsumexp_signed_keepdims_11d
+
+Evaluate native logsumexp_signed_keepdims_11d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+| `o9` | `size(logabs,9)` | 0 |
+| `o10` | `size(logabs,10)` | 0 |
+| `o11` | `size(logabs,11)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11)` | sign or unit phase; zero for zero sum |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_12d
+
+Evaluate native logsumexp_signed_keepdims_12d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+| `o9` | `size(logabs,9)` | 0 |
+| `o10` | `size(logabs,10)` | 0 |
+| `o11` | `size(logabs,11)` | 0 |
+| `o12` | `size(logabs,12)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12)` | sign or unit phase; zero for zero sum |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_13d
+
+Evaluate native logsumexp_signed_keepdims_13d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+| `o9` | `size(logabs,9)` | 0 |
+| `o10` | `size(logabs,10)` | 0 |
+| `o11` | `size(logabs,11)` | 0 |
+| `o12` | `size(logabs,12)` | 0 |
+| `o13` | `size(logabs,13)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13)` | sign or unit phase; zero for zero sum |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_14d
+
+Evaluate native logsumexp_signed_keepdims_14d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+| `o9` | `size(logabs,9)` | 0 |
+| `o10` | `size(logabs,10)` | 0 |
+| `o11` | `size(logabs,11)` | 0 |
+| `o12` | `size(logabs,12)` | 0 |
+| `o13` | `size(logabs,13)` | 0 |
+| `o14` | `size(logabs,14)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14)` | sign or unit phase; zero for zero sum |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_logsumexp_signed_keepdims_15d
+
+Evaluate native logsumexp_signed_keepdims_15d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n15` | `size(x,15)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+| `o1` | `size(logabs,1)` | 0 |
+| `o2` | `size(logabs,2)` | 0 |
+| `o3` | `size(logabs,3)` | 0 |
+| `o4` | `size(logabs,4)` | 0 |
+| `o5` | `size(logabs,5)` | 0 |
+| `o6` | `size(logabs,6)` | 0 |
+| `o7` | `size(logabs,7)` | 0 |
+| `o8` | `size(logabs,8)` | 0 |
+| `o9` | `size(logabs,9)` | 0 |
+| `o10` | `size(logabs,10)` | 0 |
+| `o11` | `size(logabs,11)` | 0 |
+| `o12` | `size(logabs,12)` | 0 |
+| `o13` | `size(logabs,13)` | 0 |
+| `o14` | `size(logabs,14)` | 0 |
+| `o15` | `size(logabs,15)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | logarithmic inputs or values to normalize |
+| `b` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | weights; ignored when has_b=0 |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `logabs` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15)` | log absolute exponential sum |
+| `sign_value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15)` | sign or unit phase; zero for zero sum |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## values_logsumexp_signed_keepdims_2d
 
 Evaluate native logsumexp_signed_keepdims_2d with explicit reduced axes.
@@ -1041,6 +1651,161 @@ Evaluate native softmax_axes_10d with explicit reduced axes.
 | `x` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | logarithmic inputs or values to normalize |
 | `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
 | `value` | `(:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_11d
+
+Evaluate native softmax_axes_11d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_12d
+
+Evaluate native softmax_axes_12d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_13d
+
+Evaluate native softmax_axes_13d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_14d
+
+Evaluate native softmax_axes_14d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14)` | native reduction or normalization result |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## values_softmax_axes_15d
+
+Evaluate native softmax_axes_15d with explicit reduced axes.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n1` | `size(x,1)` | 0 |
+| `n2` | `size(x,2)` | 0 |
+| `n3` | `size(x,3)` | 0 |
+| `n4` | `size(x,4)` | 0 |
+| `n5` | `size(x,5)` | 0 |
+| `n6` | `size(x,6)` | 0 |
+| `n7` | `size(x,7)` | 0 |
+| `n8` | `size(x,8)` | 0 |
+| `n9` | `size(x,9)` | 0 |
+| `n10` | `size(x,10)` | 0 |
+| `n11` | `size(x,11)` | 0 |
+| `n12` | `size(x,12)` | 0 |
+| `n13` | `size(x,13)` | 0 |
+| `n14` | `size(x,14)` | 0 |
+| `n15` | `size(x,15)` | 0 |
+| `n_dims` | `size(dims)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | logarithmic inputs or values to normalize |
+| `dims` | `(:)` | `(n_dims)` | unique one-based Fortran axes; empty means no reduction |
+| `value` | `(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)` | `(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15)` | native reduction or normalization result |
 
 Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.

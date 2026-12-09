@@ -47,7 +47,7 @@ def prepare(node, source_lines, entry):
         if not text.startswith('!! @'):
             continue
         text = text[3:].strip()
-        match = re.fullmatch(r'@dimension\s+(\w+)\s*=\s*size\(\s*(\w+)\s*(?:,\s*([1-9]|10))?\s*\)',
+        match = re.fullmatch(r'@dimension\s+(\w+)\s*=\s*size\(\s*(\w+)\s*(?:,\s*([1-9]|1[0-5]))?\s*\)',
                              text, re.I)
         if match:
             dim, arg = match[1].lower(), match[2].lower()

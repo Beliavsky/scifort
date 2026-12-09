@@ -87,7 +87,7 @@ argument/result declarations, and `intent(in)` inputs. Elemental functions can
 also receive a bulk wrapper with one varying input and uniform scalar parameters.
 The native real kind and its module are configured; conversion to/from
 `c_double` is explicit. SciFort's initial integration uses binary64 throughout.
-Rank-one/rank-two arrays and rank-three through rank-ten numeric input/output arrays can receive explicit-shape
+Rank-one/rank-two arrays and rank-three through rank-fifteen numeric input/output arrays can receive explicit-shape
 `bind(c)` adapters, with a native integer status output or an explicitly
 configured synthetic call status. Their native
 implementations are unchanged; no C implementation or pointer conversion is needed.
@@ -161,7 +161,7 @@ and copy them to explicit-shape caller buffers after successful validation:
 
 The ordinary `shapes` policy still declares the C buffer shapes, for example
 `roots: ["nz"]` and `values: ["nz"]`. The native declarations must be
-nonoptional `allocatable, intent(out)` numeric arrays of rank one through ten.
+nonoptional `allocatable, intent(out)` numeric arrays of rank one through fifteen.
 Real, default/fixed-width integer and complex arrays use their existing type
 policies. Allocatable inputs, inout arrays and allocatable function results are
 not supported by this policy. Every selected native allocation must be listed;
@@ -212,7 +212,7 @@ The multiplier defaults to one; zero, negative, Boolean and noninteger values
 are rejected. No expression strings are executed.
 
 Numeric subroutine input/output arrays and staged allocatable outputs now
-support ranks through ten. Complex rank-six arrays use physical Fortran shape
+support ranks through fifteen. Complex rank-six arrays use physical Fortran shape
 `(2,d1,d2,d3,d4,d5,d6)`, preserving the same component-first interleaving used at lower
 ranks. Optional arrays remain limited to real rank one through three, and
 higher-rank function results remain unsupported. The independent
@@ -716,7 +716,7 @@ before allocating outputs. Exact array shapes and minimum sizes come from those
 checked contracts. All selected subroutines in the supplied manifests are exposed;
 names/defaults and group collisions are validated. Native scalar real inputs,
 scalar logical inputs with explicit C mappings, and real/integer scalar and
-rank-one/two array outputs are supported, plus rank-three through rank-ten numeric subroutine arrays. Native `intent(inout)` arguments need
+rank-one/two array outputs are supported, plus rank-three through rank-fifteen numeric subroutine arrays. Native `intent(inout)` arguments need
 a reviewed state codec; optional real input arrays need a presence policy.
 Methods return `ArrayResult(status, outputs)`;
 numerical statuses and partial outputs are retained.
@@ -1083,8 +1083,8 @@ shape/dtype/alignment/writeability through the existing out mapping. The first
 axis varies fastest in C storage; a matrix batch `(p,p,n_samples)` stores each
 matrix contiguously. Empty extents use valid nonnull scratch buffers.
 
-Rank-three through rank-ten intent(inout) tensors, ranks above ten and
-rank-three through rank-ten function results remain unsupported. Optional real inputs remain
+Rank-three through rank-fifteen intent(inout) tensors, ranks above fifteen and
+rank-three through rank-fifteen function results remain unsupported. Optional real inputs remain
 rank one/two/three. Shape annotations still validate the referenced axis against the
 actual rank and configured extent. The independent cube-input fixture runs C11,
 C++17 and Python clients for all three numeric categories in checked and optimized
@@ -1151,13 +1151,13 @@ component count.
 Explicit-array adapters now accept default-integer `intent(out)` arrays with
 rank three, alongside real rank-three outputs. C uses `int *`; Python allocates
 or validates Fortran-contiguous `np.intc` output cubes. Dimension and state
-policies are unchanged. Rank-three through rank-ten intent(inout) arrays and ranks
-above ten remain unsupported. The independent rank-three fixture compiles real and integer C and
+policies are unchanged. Rank-three through rank-fifteen intent(inout) arrays and ranks
+above fifteen remain unsupported. The independent rank-three fixture compiles real and integer C and
 Python clients; the random_table manifest exercises this pattern in SciFort.
 
 ## Complex explicit-array transport
 
-Complex arguments of the configured native kind are supported for ranks one through ten
+Complex arguments of the configured native kind are supported for ranks one through fifteen
 intent(in/out) arrays. Native complex scalars,
 intent(inout), higher ranks and complex function results are rejected. Existing
 real/integer interfaces keep their transport and error behavior.
@@ -1875,7 +1875,7 @@ assumed-shape contracts.
 Numeric `intent(in/out)` arrays and staged nonoptional allocatable outputs now
 support ranks seven through ten. Reviewed shape annotations accept dimension
 axes through ten and still validate each axis against the argument rank and
-configured extent. Ranks above ten, high-rank `intent(inout)` arrays and
+configured extent. Ranks above fifteen, high-rank `intent(inout)` arrays and
 high-rank function-result transport remain unsupported. Optional-array and
 state policies are unchanged.
 
@@ -1886,3 +1886,27 @@ missing/wrong output allocations, preserved buffers, negative extents, empty
 axes and rejected ranks/intents/annotation axes. SciFort's integration and
 numerical contracts remain in its own manifests, bridges and Python facade;
 see the [focused integration contract](../../docs/reduction_high_rank_c_api.md).
+
+
+## Numeric transport through Fortran's rank limit
+
+Numeric `intent(in/out)` arrays and staged nonoptional allocatable results now
+support ranks one through fifteen. Shape annotations accept axes through fifteen
+and validate them against the declared rank. Higher ranks, high-rank `intent(inout)`,
+function-result transport and optional-array policies retain their restrictions.
+
+Rank-fifteen complex tensors keep the existing interleaved column-major C byte
+layout, but use flat assumed-size real component buffers in generated Fortran.
+An additional component axis would exceed Fortran's maximum rank. Checked element
+counts precede any allocation or component-buffer access: twice each nonempty
+complex element count must fit the default integer; otherwise invalid status is
+returned with outputs unchanged. Each supplied pointer must remain valid and
+non-NULL, including empty buffers. The flat path preserves staged-result checks
+and publishes outputs only on success. Ranks below fifteen retain their layouts.
+
+`tests/test_rank_eleven_fifteen.py` is project-independent. It compiles real,
+integer and complex transports at every new rank in checked and optimized builds,
+with C11/C++11/Python clients, nondefault lower bounds, missing/wrong allocations,
+empty axes, negative extents and unchanged buffers on error. A separate compiled
+rank-fifteen complex fixture covers nonallocatable outputs and oversized counts.
+SciFort's consuming policies remain in its manifests, bridges and Python facade.

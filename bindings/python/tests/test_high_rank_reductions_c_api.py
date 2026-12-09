@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Rank-seven through rank-ten reductions and dependent rank-one/six regressions."""
+"""Rank-seven through rank-fifteen reductions and dependent rank-one/six regressions."""
 import ctypes as C
 import hashlib
 import json
@@ -60,7 +60,8 @@ class HighRankReductionTests(base.LambertReductionTests):
                     or prior['version'] != compiler_version):
                 raise ValueError('baseline compiler and flags must match this profile')
             changed = {'src/special/reductions_high_rank.f90',
-                       'src/special/reductions_high_rank_weighted_6_10.f90'}
+                       'src/special/reductions_high_rank_weighted_6_10.f90',
+                       'src/special/reductions_high_rank_weighted_11_15.f90'}
             changed.update(f'src/c_api/{g}_bridge.f90' for g in
                            ('lambert_values', 'real_reductions', 'complex_reductions'))
             changed.update(f'src/c_api/generated/{g}_generated.f90' for g in
@@ -126,8 +127,8 @@ class HighRankReductionTests(base.LambertReductionTests):
         cls.complex = _generated.Complex_reductions(cls.library)
         cls.reductions = Reductions(cls.real, cls.complex)
 
-    def test_rank_seven_ten_axes_weights_broadcast_and_layouts(self):
-        for rank in range(7, 11):
+    def test_rank_seven_fifteen_axes_weights_broadcast_and_layouts(self):
+        for rank in range(7, 16):
             shape = (2, 1, 3) + (1,) * (rank - 4) + (2,)
             x = np.arange(np.prod(shape)).reshape(shape) * .1 + 1000.
             axes = [None, (), *range(rank), (rank-1, 0), tuple(range(0, rank, 2))]
@@ -175,8 +176,8 @@ class HighRankReductionTests(base.LambertReductionTests):
             np.testing.assert_allclose(result.outputs['value'],
                 special.logsumexp([1., 2., 3.], b=b, axis=(0, -1)), rtol=4e-15)
 
-    def test_rank_seven_ten_empty_nonfinite_cancellation_and_buffers(self):
-        for rank in range(7, 11):
+    def test_rank_seven_fifteen_empty_nonfinite_cancellation_and_buffers(self):
+        for rank in range(7, 16):
             shape = (2,) + (1,) * (rank - 2) + (3,)
             data = np.arange(6.).reshape(shape)
             for empty_axis in range(rank):
@@ -219,8 +220,8 @@ class HighRankReductionTests(base.LambertReductionTests):
             self.assertIs(result.outputs['logabs'], logs)
             self.assertIs(result.outputs['sign_value'], phase)
 
-    def test_rank_seven_ten_invalid_calls_preserve_outputs(self):
-        for rank in range(7, 11):
+    def test_rank_seven_fifteen_invalid_calls_preserve_outputs(self):
+        for rank in range(7, 16):
             shape = (2,) + (1,) * (rank - 2) + (3,)
             x = np.arange(6.).reshape(shape)
             for group, dtype in ((self.real, float), (self.complex, complex)):
@@ -258,3 +259,19 @@ class HighRankReductionTests(base.LambertReductionTests):
                   path, *self.links, '-o', exe], cwd=self.folder)
         self.assertIn('passed', base.run([exe], env=self.environment))
 
+
+    def test_existing_native_high_rank_weighted_regression(self):
+        source = (ROOT / 'test/test_special_reductions_rank15_weighted.f90').read_text()
+        names = 'logsumexp, logsumexp_keepdims, &\n        logsumexp_signed, logsumexp_signed_keepdims'
+        source = source.replace('use scifort_special_reductions, only : ' + names,
+            'use scifort_special_reductions_high_rank_weighted_6_10, only : ' + names +
+            '\n    use scifort_special_reductions_high_rank_weighted_11_15, only : ' + names +
+            '\n    use scifort_special_reductions_low, only : logsumexp' +
+            '\n    use scifort_special_reductions_high_rank, only : logsumexp')
+        path = self.folder / 'native-high-rank-weighted-regression.f90'
+        path.write_text(source)
+        exe = self.folder / 'native-high-rank-weighted-regression.exe'
+        includes = [a for p in self.includes for a in ('-I', p)]
+        base.run([self.compiler, *self.flags, *includes, '-J', self.folder,
+                  path, *self.links, '-o', exe], cwd=self.folder)
+        self.assertIn('passed', base.run([exe], env=self.environment))

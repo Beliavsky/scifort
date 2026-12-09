@@ -267,14 +267,14 @@ def prepare(config, api, identifier, source_lines):
                                                   or any(str(item) != ":" for item in shape.items))):
                 raise ValueError(f"{name}: {arg} must be scalar or assumed-shape with ':' bounds")
             rank = len(shape.items) if shape else 0
-            if rank > 2 and not (3 <= rank <= 10 and category in ('real', 'integer', 'complex')
+            if rank > 2 and not (3 <= rank <= 15 and category in ('real', 'integer', 'complex')
                                  and intent in ('in', 'out')):
-                raise ValueError(f"{name}: ranks three through ten require numeric intent(in/out); higher ranks are unsupported")
+                raise ValueError(f"{name}: ranks three through fifteen require numeric intent(in/out); higher ranks are unsupported")
             if category == 'complex' and (not rank or intent == 'inout'):
                 raise ValueError(f'{name}: complex arrays require intent(in/out); scalars are unsupported')
-            if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 10
+            if arg in allocated_outputs and (intent != 'out' or not 1 <= rank <= 15
                                              or 'optional' in attrs):
-                raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one through rank-ten intent(out)')
+                raise ValueError(f'{name}: allocatable outputs require nonoptional rank-one through rank-fifteen intent(out)')
             if category == 'integer' and intent == 'inout':
                 raise ValueError(f'{name}: integer intent(inout) arguments are unsupported')
             if arg in promoted and (rank or intent != 'in' or 'optional' not in attrs):
@@ -537,7 +537,8 @@ def emit(entry, index, config):
             cargs.append(f"{ctype} arg_{arg}")
         shape = "(" + ",".join(shapes[arg]) + ")" if arg in shapes else ""
         if metadata.get(arg, {}).get('category') == 'complex':
-            shape = '(2,' + ','.join(shapes[arg]) + ')'
+            shape = ('(*)' if metadata[arg]['rank'] == 15 else
+                     '(2,' + ','.join(shapes[arg]) + ')')
         if arg in entry.get('state_codecs', {}):
             shape = f"({entry['state_codecs'][arg]['length']})"
         doc = config['argument_docs'][arg]
@@ -545,7 +546,11 @@ def emit(entry, index, config):
         match = re.match(r"(?:shape\s*)?(\([^()]+\))\s*;\s*(.+)", doc, re.I) if shape else None
         if match and re.sub(r"\s+", "", match[1]).lower() == shape.lower():
             doc = match[2]
-        lines.append(f"        {declaration} :: {arg}{shape} !! {doc}")
+        line = f"        {declaration} :: {arg}{shape} !! {doc}"
+        if len(line) > 132:
+            lines += [f"        {declaration} :: &", f"            {arg}{shape} !! {doc}"]
+        else:
+            lines.append(line)
     allocated_outputs = entry.get('allocatable_outputs', [])
     for arg in allocated_outputs:
         info = metadata[arg]
@@ -558,6 +563,8 @@ def emit(entry, index, config):
         lines.append(f'        {declaration}, allocatable :: cg_allocated_{arg}({shape})')
     complex_args = [a for a in args if metadata.get(a, {}).get('category') == 'complex']
     for arg in complex_args:
+        if metadata[arg]['rank'] == 15:
+            lines.append(f'        integer :: cg_count_{arg}')
         if arg in allocated_outputs:
             continue
         rank = ','.join([':']*metadata[arg]['rank'])
@@ -625,6 +632,22 @@ def emit(entry, index, config):
         lines += [f"        call {state_aliases[arg]['load']}({arg},cg_state_{arg},cg_state_status)",
                   '        if (cg_state_status /= 0) then',
                   f"            {status}={codec['invalid_status']}_c_int", '            return', '        end if']
+    # Rank fifteen cannot acquire a sixteenth component axis. Keep the same
+    # interleaved C bytes, using assumed-size transport and checked flat indexing.
+    for arg in complex_args:
+        if metadata[arg]['rank'] != 15:
+            continue
+        count = f'cg_count_{arg}'
+        extents = shapes[arg]
+        lines += [f'        {count}=0',
+                  '        if (all([' + ','.join(extents) + '] > 0)) then',
+                  f'            {count}=1']
+        for extent in extents:
+            lines += [f'            if ({count} > huge(0)/2/{extent}) then',
+                      f"                {status}={policy['invalid_status']}_c_int",
+                      '                return', '            end if',
+                      f'            {count}={count}*{extent}']
+        lines.append('        end if')
     for arg in complex_args:
         if arg in allocated_outputs:
             continue
@@ -632,7 +655,12 @@ def emit(entry, index, config):
         section = ','.join([':']*metadata[arg]['rank'])
         lines.append(f'        allocate(cg_complex_{arg}({extents}))')
         if metadata[arg]['intent'] == 'in':
-            lines.append(f'        cg_complex_{arg}=cmplx({arg}(1,{section}), {arg}(2,{section}), kind=cg_kind)')
+            if metadata[arg]['rank'] == 15:
+                lines += [f'        cg_complex_{arg}=reshape(cmplx( &',
+                          f'            {arg}(1:2*cg_count_{arg}:2), {arg}(2:2*cg_count_{arg}:2), &',
+                          f'            kind=cg_kind), shape(cg_complex_{arg}))']
+            else:
+                lines.append(f'        cg_complex_{arg}=cmplx({arg}(1,{section}), {arg}(2,{section}), kind=cg_kind)')
     if entry.get('optional_arrays'):
         lines += ['        ! An unallocated allocatable actual makes an optional array dummy absent.']
     for arg, flag in entry.get('optional_arrays', {}).items():
@@ -672,8 +700,14 @@ def emit(entry, index, config):
         for arg in allocated_outputs:
             if metadata[arg]['category'] == 'complex':
                 section = ','.join([':']*metadata[arg]['rank'])
-                lines += [f'        {arg}(1,{section})=real(cg_allocated_{arg},c_double)',
-                          f'        {arg}(2,{section})=aimag(cg_allocated_{arg})']
+                if metadata[arg]['rank'] == 15:
+                    lines += [f'        {arg}(1:2*cg_count_{arg}:2)= &',
+                              f'            reshape(real(cg_allocated_{arg},c_double),[cg_count_{arg}])',
+                              f'        {arg}(2:2*cg_count_{arg}:2)= &',
+                              f'            reshape(aimag(cg_allocated_{arg}),[cg_count_{arg}])']
+                else:
+                    lines += [f'        {arg}(1,{section})=real(cg_allocated_{arg},c_double)',
+                              f'        {arg}(2,{section})=aimag(cg_allocated_{arg})']
             else:
                 lines.append(f'        {arg}=cg_allocated_{arg}')
     complex_outputs = [a for a in complex_args if metadata[a]['intent'] == 'out'
@@ -683,8 +717,14 @@ def emit(entry, index, config):
         lines.append(f'        if ({status} == 0_c_int) then')
         for arg in complex_outputs:
             section = ','.join([':']*metadata[arg]['rank'])
-            lines += [f'            {arg}(1,{section})=real(cg_complex_{arg},c_double)',
-                      f'            {arg}(2,{section})=aimag(cg_complex_{arg})']
+            if metadata[arg]['rank'] == 15:
+                lines += [f'            {arg}(1:2*cg_count_{arg}:2)= &',
+                          f'                reshape(real(cg_complex_{arg},c_double),[cg_count_{arg}])',
+                          f'            {arg}(2:2*cg_count_{arg}:2)= &',
+                          f'                reshape(aimag(cg_complex_{arg}),[cg_count_{arg}])']
+            else:
+                lines += [f'            {arg}(1,{section})=real(cg_complex_{arg},c_double)',
+                          f'            {arg}(2,{section})=aimag(cg_complex_{arg})']
         lines.append('        end if')
     lines += [f"    end subroutine {symbol}", ""]
     header = [f"/* {policy['description']}",
@@ -706,6 +746,11 @@ def emit(entry, index, config):
         record_complex = {a: 'interleaved_f64' for a in complex_args}
         header[-3:-3] = [' * Complex arrays use pairs of doubles: real first, imaginary second.',
                          ' * Complex outputs are published only on status 0; otherwise their buffers are unchanged.']
+        if any(metadata[a]['rank'] == 15 for a in complex_args):
+            header[-3:-3] = [
+                ' * Rank-fifteen complex arrays use flat assumed-size component buffers.',
+                ' * Twice each nonempty complex element count must fit the default Fortran integer.',
+                ' * Oversized complex element counts return invalid status before complex-buffer access.']
     if policy.get('logical_inputs'):
         header[-3:-3] = [f" * {arg}: false={mapping['false']}, true={mapping['true']}; required, no default."
                          for arg, mapping in policy['logical_inputs'].items()]

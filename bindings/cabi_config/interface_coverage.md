@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3850 |
+| exports | 3890 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2559 |
+| array_adapters | 2599 |
 | elementwise | 1192 |
-| python | 3757 |
+| python | 3797 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -771,6 +771,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_reductions_bridge | values_log_softmax_1d |  |  | scifort_complex_log_softmax_1d_f64 |  | complex_reductions.log_softmax_1d |
 | scifort_complex_reductions_bridge | values_log_softmax_2d |  |  | scifort_complex_log_softmax_2d_f64 |  | complex_reductions.log_softmax_2d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_10d |  |  | scifort_complex_log_softmax_axes_10d_f64 |  | complex_reductions.log_softmax_axes_10d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_11d |  |  | scifort_complex_log_softmax_axes_11d_f64 |  | complex_reductions.log_softmax_axes_11d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_12d |  |  | scifort_complex_log_softmax_axes_12d_f64 |  | complex_reductions.log_softmax_axes_12d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_13d |  |  | scifort_complex_log_softmax_axes_13d_f64 |  | complex_reductions.log_softmax_axes_13d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_14d |  |  | scifort_complex_log_softmax_axes_14d_f64 |  | complex_reductions.log_softmax_axes_14d |
+| scifort_complex_reductions_bridge | values_log_softmax_axes_15d |  |  | scifort_complex_log_softmax_axes_15d_f64 |  | complex_reductions.log_softmax_axes_15d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_2d |  |  | scifort_complex_log_softmax_axes_2d_f64 |  | complex_reductions.log_softmax_axes_2d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_3d |  |  | scifort_complex_log_softmax_axes_3d_f64 |  | complex_reductions.log_softmax_axes_3d |
 | scifort_complex_reductions_bridge | values_log_softmax_axes_4d |  |  | scifort_complex_log_softmax_axes_4d_f64 |  | complex_reductions.log_softmax_axes_4d |
@@ -784,6 +789,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_reductions_bridge | values_logsumexp_2d_columns |  |  | scifort_complex_logsumexp_2d_columns_f64 |  | complex_reductions.logsumexp_2d_columns |
 | scifort_complex_reductions_bridge | values_logsumexp_2d_rows |  |  | scifort_complex_logsumexp_2d_rows_f64 |  | complex_reductions.logsumexp_2d_rows |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_10d |  |  | scifort_complex_logsumexp_keepdims_10d_f64 |  | complex_reductions.logsumexp_keepdims_10d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_11d |  |  | scifort_complex_logsumexp_keepdims_11d_f64 |  | complex_reductions.logsumexp_keepdims_11d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_12d |  |  | scifort_complex_logsumexp_keepdims_12d_f64 |  | complex_reductions.logsumexp_keepdims_12d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_13d |  |  | scifort_complex_logsumexp_keepdims_13d_f64 |  | complex_reductions.logsumexp_keepdims_13d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_14d |  |  | scifort_complex_logsumexp_keepdims_14d_f64 |  | complex_reductions.logsumexp_keepdims_14d |
+| scifort_complex_reductions_bridge | values_logsumexp_keepdims_15d |  |  | scifort_complex_logsumexp_keepdims_15d_f64 |  | complex_reductions.logsumexp_keepdims_15d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_2d |  |  | scifort_complex_logsumexp_keepdims_2d_f64 |  | complex_reductions.logsumexp_keepdims_2d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_3d |  |  | scifort_complex_logsumexp_keepdims_3d_f64 |  | complex_reductions.logsumexp_keepdims_3d |
 | scifort_complex_reductions_bridge | values_logsumexp_keepdims_4d |  |  | scifort_complex_logsumexp_keepdims_4d_f64 |  | complex_reductions.logsumexp_keepdims_4d |
@@ -797,6 +807,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_reductions_bridge | values_logsumexp_signed_2d_columns |  |  | scifort_complex_logsumexp_signed_2d_columns_f64 |  | complex_reductions.logsumexp_signed_2d_columns |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_2d_rows |  |  | scifort_complex_logsumexp_signed_2d_rows_f64 |  | complex_reductions.logsumexp_signed_2d_rows |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_10d |  |  | scifort_complex_logsumexp_signed_keepdims_10d_f64 |  | complex_reductions.logsumexp_signed_keepdims_10d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_11d |  |  | scifort_complex_logsumexp_signed_keepdims_11d_f64 |  | complex_reductions.logsumexp_signed_keepdims_11d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_12d |  |  | scifort_complex_logsumexp_signed_keepdims_12d_f64 |  | complex_reductions.logsumexp_signed_keepdims_12d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_13d |  |  | scifort_complex_logsumexp_signed_keepdims_13d_f64 |  | complex_reductions.logsumexp_signed_keepdims_13d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_14d |  |  | scifort_complex_logsumexp_signed_keepdims_14d_f64 |  | complex_reductions.logsumexp_signed_keepdims_14d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_15d |  |  | scifort_complex_logsumexp_signed_keepdims_15d_f64 |  | complex_reductions.logsumexp_signed_keepdims_15d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_2d |  |  | scifort_complex_logsumexp_signed_keepdims_2d_f64 |  | complex_reductions.logsumexp_signed_keepdims_2d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_3d |  |  | scifort_complex_logsumexp_signed_keepdims_3d_f64 |  | complex_reductions.logsumexp_signed_keepdims_3d |
 | scifort_complex_reductions_bridge | values_logsumexp_signed_keepdims_4d |  |  | scifort_complex_logsumexp_signed_keepdims_4d_f64 |  | complex_reductions.logsumexp_signed_keepdims_4d |
@@ -808,6 +823,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_reductions_bridge | values_softmax_1d |  |  | scifort_complex_softmax_1d_f64 |  | complex_reductions.softmax_1d |
 | scifort_complex_reductions_bridge | values_softmax_2d |  |  | scifort_complex_softmax_2d_f64 |  | complex_reductions.softmax_2d |
 | scifort_complex_reductions_bridge | values_softmax_axes_10d |  |  | scifort_complex_softmax_axes_10d_f64 |  | complex_reductions.softmax_axes_10d |
+| scifort_complex_reductions_bridge | values_softmax_axes_11d |  |  | scifort_complex_softmax_axes_11d_f64 |  | complex_reductions.softmax_axes_11d |
+| scifort_complex_reductions_bridge | values_softmax_axes_12d |  |  | scifort_complex_softmax_axes_12d_f64 |  | complex_reductions.softmax_axes_12d |
+| scifort_complex_reductions_bridge | values_softmax_axes_13d |  |  | scifort_complex_softmax_axes_13d_f64 |  | complex_reductions.softmax_axes_13d |
+| scifort_complex_reductions_bridge | values_softmax_axes_14d |  |  | scifort_complex_softmax_axes_14d_f64 |  | complex_reductions.softmax_axes_14d |
+| scifort_complex_reductions_bridge | values_softmax_axes_15d |  |  | scifort_complex_softmax_axes_15d_f64 |  | complex_reductions.softmax_axes_15d |
 | scifort_complex_reductions_bridge | values_softmax_axes_2d |  |  | scifort_complex_softmax_axes_2d_f64 |  | complex_reductions.softmax_axes_2d |
 | scifort_complex_reductions_bridge | values_softmax_axes_3d |  |  | scifort_complex_softmax_axes_3d_f64 |  | complex_reductions.softmax_axes_3d |
 | scifort_complex_reductions_bridge | values_softmax_axes_4d |  |  | scifort_complex_softmax_axes_4d_f64 |  | complex_reductions.softmax_axes_4d |
@@ -3214,6 +3234,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_real_reductions_bridge | values_log_softmax_1d |  |  | scifort_log_softmax_1d_f64 |  | real_reductions.log_softmax_1d |
 | scifort_real_reductions_bridge | values_log_softmax_2d |  |  | scifort_log_softmax_2d_f64 |  | real_reductions.log_softmax_2d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_10d |  |  | scifort_log_softmax_axes_10d_f64 |  | real_reductions.log_softmax_axes_10d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_11d |  |  | scifort_log_softmax_axes_11d_f64 |  | real_reductions.log_softmax_axes_11d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_12d |  |  | scifort_log_softmax_axes_12d_f64 |  | real_reductions.log_softmax_axes_12d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_13d |  |  | scifort_log_softmax_axes_13d_f64 |  | real_reductions.log_softmax_axes_13d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_14d |  |  | scifort_log_softmax_axes_14d_f64 |  | real_reductions.log_softmax_axes_14d |
+| scifort_real_reductions_bridge | values_log_softmax_axes_15d |  |  | scifort_log_softmax_axes_15d_f64 |  | real_reductions.log_softmax_axes_15d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_2d |  |  | scifort_log_softmax_axes_2d_f64 |  | real_reductions.log_softmax_axes_2d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_3d |  |  | scifort_log_softmax_axes_3d_f64 |  | real_reductions.log_softmax_axes_3d |
 | scifort_real_reductions_bridge | values_log_softmax_axes_4d |  |  | scifort_log_softmax_axes_4d_f64 |  | real_reductions.log_softmax_axes_4d |
@@ -3227,6 +3252,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_real_reductions_bridge | values_logsumexp_2d_columns |  |  | scifort_logsumexp_2d_columns_f64 |  | real_reductions.logsumexp_2d_columns |
 | scifort_real_reductions_bridge | values_logsumexp_2d_rows |  |  | scifort_logsumexp_2d_rows_f64 |  | real_reductions.logsumexp_2d_rows |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_10d |  |  | scifort_logsumexp_keepdims_10d_f64 |  | real_reductions.logsumexp_keepdims_10d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_11d |  |  | scifort_logsumexp_keepdims_11d_f64 |  | real_reductions.logsumexp_keepdims_11d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_12d |  |  | scifort_logsumexp_keepdims_12d_f64 |  | real_reductions.logsumexp_keepdims_12d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_13d |  |  | scifort_logsumexp_keepdims_13d_f64 |  | real_reductions.logsumexp_keepdims_13d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_14d |  |  | scifort_logsumexp_keepdims_14d_f64 |  | real_reductions.logsumexp_keepdims_14d |
+| scifort_real_reductions_bridge | values_logsumexp_keepdims_15d |  |  | scifort_logsumexp_keepdims_15d_f64 |  | real_reductions.logsumexp_keepdims_15d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_2d |  |  | scifort_logsumexp_keepdims_2d_f64 |  | real_reductions.logsumexp_keepdims_2d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_3d |  |  | scifort_logsumexp_keepdims_3d_f64 |  | real_reductions.logsumexp_keepdims_3d |
 | scifort_real_reductions_bridge | values_logsumexp_keepdims_4d |  |  | scifort_logsumexp_keepdims_4d_f64 |  | real_reductions.logsumexp_keepdims_4d |
@@ -3240,6 +3270,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_real_reductions_bridge | values_logsumexp_signed_2d_columns |  |  | scifort_logsumexp_signed_2d_columns_f64 |  | real_reductions.logsumexp_signed_2d_columns |
 | scifort_real_reductions_bridge | values_logsumexp_signed_2d_rows |  |  | scifort_logsumexp_signed_2d_rows_f64 |  | real_reductions.logsumexp_signed_2d_rows |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_10d |  |  | scifort_logsumexp_signed_keepdims_10d_f64 |  | real_reductions.logsumexp_signed_keepdims_10d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_11d |  |  | scifort_logsumexp_signed_keepdims_11d_f64 |  | real_reductions.logsumexp_signed_keepdims_11d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_12d |  |  | scifort_logsumexp_signed_keepdims_12d_f64 |  | real_reductions.logsumexp_signed_keepdims_12d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_13d |  |  | scifort_logsumexp_signed_keepdims_13d_f64 |  | real_reductions.logsumexp_signed_keepdims_13d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_14d |  |  | scifort_logsumexp_signed_keepdims_14d_f64 |  | real_reductions.logsumexp_signed_keepdims_14d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_15d |  |  | scifort_logsumexp_signed_keepdims_15d_f64 |  | real_reductions.logsumexp_signed_keepdims_15d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_2d |  |  | scifort_logsumexp_signed_keepdims_2d_f64 |  | real_reductions.logsumexp_signed_keepdims_2d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_3d |  |  | scifort_logsumexp_signed_keepdims_3d_f64 |  | real_reductions.logsumexp_signed_keepdims_3d |
 | scifort_real_reductions_bridge | values_logsumexp_signed_keepdims_4d |  |  | scifort_logsumexp_signed_keepdims_4d_f64 |  | real_reductions.logsumexp_signed_keepdims_4d |
@@ -3251,6 +3286,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_real_reductions_bridge | values_softmax_1d |  |  | scifort_softmax_1d_f64 |  | real_reductions.softmax_1d |
 | scifort_real_reductions_bridge | values_softmax_2d |  |  | scifort_softmax_2d_f64 |  | real_reductions.softmax_2d |
 | scifort_real_reductions_bridge | values_softmax_axes_10d |  |  | scifort_softmax_axes_10d_f64 |  | real_reductions.softmax_axes_10d |
+| scifort_real_reductions_bridge | values_softmax_axes_11d |  |  | scifort_softmax_axes_11d_f64 |  | real_reductions.softmax_axes_11d |
+| scifort_real_reductions_bridge | values_softmax_axes_12d |  |  | scifort_softmax_axes_12d_f64 |  | real_reductions.softmax_axes_12d |
+| scifort_real_reductions_bridge | values_softmax_axes_13d |  |  | scifort_softmax_axes_13d_f64 |  | real_reductions.softmax_axes_13d |
+| scifort_real_reductions_bridge | values_softmax_axes_14d |  |  | scifort_softmax_axes_14d_f64 |  | real_reductions.softmax_axes_14d |
+| scifort_real_reductions_bridge | values_softmax_axes_15d |  |  | scifort_softmax_axes_15d_f64 |  | real_reductions.softmax_axes_15d |
 | scifort_real_reductions_bridge | values_softmax_axes_2d |  |  | scifort_softmax_axes_2d_f64 |  | real_reductions.softmax_axes_2d |
 | scifort_real_reductions_bridge | values_softmax_axes_3d |  |  | scifort_softmax_axes_3d_f64 |  | real_reductions.softmax_axes_3d |
 | scifort_real_reductions_bridge | values_softmax_axes_4d |  |  | scifort_softmax_axes_4d_f64 |  | real_reductions.softmax_axes_4d |

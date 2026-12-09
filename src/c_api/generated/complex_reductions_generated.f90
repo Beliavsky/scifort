@@ -7,56 +7,81 @@ module scifort_c_api_generated_complex_reductions
     use scifort_complex_reductions_bridge, only : cg_native_0 => values_log_softmax_1d
     use scifort_complex_reductions_bridge, only : cg_native_1 => values_log_softmax_2d
     use scifort_complex_reductions_bridge, only : cg_native_2 => values_log_softmax_axes_10d
-    use scifort_complex_reductions_bridge, only : cg_native_3 => values_log_softmax_axes_2d
-    use scifort_complex_reductions_bridge, only : cg_native_4 => values_log_softmax_axes_3d
-    use scifort_complex_reductions_bridge, only : cg_native_5 => values_log_softmax_axes_4d
-    use scifort_complex_reductions_bridge, only : cg_native_6 => values_log_softmax_axes_5d
-    use scifort_complex_reductions_bridge, only : cg_native_7 => values_log_softmax_axes_6d
-    use scifort_complex_reductions_bridge, only : cg_native_8 => values_log_softmax_axes_7d
-    use scifort_complex_reductions_bridge, only : cg_native_9 => values_log_softmax_axes_8d
-    use scifort_complex_reductions_bridge, only : cg_native_10 => values_log_softmax_axes_9d
-    use scifort_complex_reductions_bridge, only : cg_native_11 => values_logsumexp_1d
-    use scifort_complex_reductions_bridge, only : cg_native_12 => values_logsumexp_2d_all
-    use scifort_complex_reductions_bridge, only : cg_native_13 => values_logsumexp_2d_columns
-    use scifort_complex_reductions_bridge, only : cg_native_14 => values_logsumexp_2d_rows
-    use scifort_complex_reductions_bridge, only : cg_native_15 => values_logsumexp_keepdims_10d
-    use scifort_complex_reductions_bridge, only : cg_native_16 => values_logsumexp_keepdims_2d
-    use scifort_complex_reductions_bridge, only : cg_native_17 => values_logsumexp_keepdims_3d
-    use scifort_complex_reductions_bridge, only : cg_native_18 => values_logsumexp_keepdims_4d
-    use scifort_complex_reductions_bridge, only : cg_native_19 => values_logsumexp_keepdims_5d
-    use scifort_complex_reductions_bridge, only : cg_native_20 => values_logsumexp_keepdims_6d
-    use scifort_complex_reductions_bridge, only : cg_native_21 => values_logsumexp_keepdims_7d
-    use scifort_complex_reductions_bridge, only : cg_native_22 => values_logsumexp_keepdims_8d
-    use scifort_complex_reductions_bridge, only : cg_native_23 => values_logsumexp_keepdims_9d
-    use scifort_complex_reductions_bridge, only : cg_native_24 => values_logsumexp_signed_1d
-    use scifort_complex_reductions_bridge, only : cg_native_25 => values_logsumexp_signed_2d_all
-    use scifort_complex_reductions_bridge, only : cg_native_26 => values_logsumexp_signed_2d_columns
-    use scifort_complex_reductions_bridge, only : cg_native_27 => values_logsumexp_signed_2d_rows
-    use scifort_complex_reductions_bridge, only : cg_native_28 => values_logsumexp_signed_keepdims_10d
-    use scifort_complex_reductions_bridge, only : cg_native_29 => values_logsumexp_signed_keepdims_2d
-    use scifort_complex_reductions_bridge, only : cg_native_30 => values_logsumexp_signed_keepdims_3d
-    use scifort_complex_reductions_bridge, only : cg_native_31 => values_logsumexp_signed_keepdims_4d
-    use scifort_complex_reductions_bridge, only : cg_native_32 => values_logsumexp_signed_keepdims_5d
-    use scifort_complex_reductions_bridge, only : cg_native_33 => values_logsumexp_signed_keepdims_6d
-    use scifort_complex_reductions_bridge, only : cg_native_34 => values_logsumexp_signed_keepdims_7d
-    use scifort_complex_reductions_bridge, only : cg_native_35 => values_logsumexp_signed_keepdims_8d
-    use scifort_complex_reductions_bridge, only : cg_native_36 => values_logsumexp_signed_keepdims_9d
-    use scifort_complex_reductions_bridge, only : cg_native_37 => values_softmax_1d
-    use scifort_complex_reductions_bridge, only : cg_native_38 => values_softmax_2d
-    use scifort_complex_reductions_bridge, only : cg_native_39 => values_softmax_axes_10d
-    use scifort_complex_reductions_bridge, only : cg_native_40 => values_softmax_axes_2d
-    use scifort_complex_reductions_bridge, only : cg_native_41 => values_softmax_axes_3d
-    use scifort_complex_reductions_bridge, only : cg_native_42 => values_softmax_axes_4d
-    use scifort_complex_reductions_bridge, only : cg_native_43 => values_softmax_axes_5d
-    use scifort_complex_reductions_bridge, only : cg_native_44 => values_softmax_axes_6d
-    use scifort_complex_reductions_bridge, only : cg_native_45 => values_softmax_axes_7d
-    use scifort_complex_reductions_bridge, only : cg_native_46 => values_softmax_axes_8d
-    use scifort_complex_reductions_bridge, only : cg_native_47 => values_softmax_axes_9d
+    use scifort_complex_reductions_bridge, only : cg_native_3 => values_log_softmax_axes_11d
+    use scifort_complex_reductions_bridge, only : cg_native_4 => values_log_softmax_axes_12d
+    use scifort_complex_reductions_bridge, only : cg_native_5 => values_log_softmax_axes_13d
+    use scifort_complex_reductions_bridge, only : cg_native_6 => values_log_softmax_axes_14d
+    use scifort_complex_reductions_bridge, only : cg_native_7 => values_log_softmax_axes_15d
+    use scifort_complex_reductions_bridge, only : cg_native_8 => values_log_softmax_axes_2d
+    use scifort_complex_reductions_bridge, only : cg_native_9 => values_log_softmax_axes_3d
+    use scifort_complex_reductions_bridge, only : cg_native_10 => values_log_softmax_axes_4d
+    use scifort_complex_reductions_bridge, only : cg_native_11 => values_log_softmax_axes_5d
+    use scifort_complex_reductions_bridge, only : cg_native_12 => values_log_softmax_axes_6d
+    use scifort_complex_reductions_bridge, only : cg_native_13 => values_log_softmax_axes_7d
+    use scifort_complex_reductions_bridge, only : cg_native_14 => values_log_softmax_axes_8d
+    use scifort_complex_reductions_bridge, only : cg_native_15 => values_log_softmax_axes_9d
+    use scifort_complex_reductions_bridge, only : cg_native_16 => values_logsumexp_1d
+    use scifort_complex_reductions_bridge, only : cg_native_17 => values_logsumexp_2d_all
+    use scifort_complex_reductions_bridge, only : cg_native_18 => values_logsumexp_2d_columns
+    use scifort_complex_reductions_bridge, only : cg_native_19 => values_logsumexp_2d_rows
+    use scifort_complex_reductions_bridge, only : cg_native_20 => values_logsumexp_keepdims_10d
+    use scifort_complex_reductions_bridge, only : cg_native_21 => values_logsumexp_keepdims_11d
+    use scifort_complex_reductions_bridge, only : cg_native_22 => values_logsumexp_keepdims_12d
+    use scifort_complex_reductions_bridge, only : cg_native_23 => values_logsumexp_keepdims_13d
+    use scifort_complex_reductions_bridge, only : cg_native_24 => values_logsumexp_keepdims_14d
+    use scifort_complex_reductions_bridge, only : cg_native_25 => values_logsumexp_keepdims_15d
+    use scifort_complex_reductions_bridge, only : cg_native_26 => values_logsumexp_keepdims_2d
+    use scifort_complex_reductions_bridge, only : cg_native_27 => values_logsumexp_keepdims_3d
+    use scifort_complex_reductions_bridge, only : cg_native_28 => values_logsumexp_keepdims_4d
+    use scifort_complex_reductions_bridge, only : cg_native_29 => values_logsumexp_keepdims_5d
+    use scifort_complex_reductions_bridge, only : cg_native_30 => values_logsumexp_keepdims_6d
+    use scifort_complex_reductions_bridge, only : cg_native_31 => values_logsumexp_keepdims_7d
+    use scifort_complex_reductions_bridge, only : cg_native_32 => values_logsumexp_keepdims_8d
+    use scifort_complex_reductions_bridge, only : cg_native_33 => values_logsumexp_keepdims_9d
+    use scifort_complex_reductions_bridge, only : cg_native_34 => values_logsumexp_signed_1d
+    use scifort_complex_reductions_bridge, only : cg_native_35 => values_logsumexp_signed_2d_all
+    use scifort_complex_reductions_bridge, only : cg_native_36 => values_logsumexp_signed_2d_columns
+    use scifort_complex_reductions_bridge, only : cg_native_37 => values_logsumexp_signed_2d_rows
+    use scifort_complex_reductions_bridge, only : cg_native_38 => values_logsumexp_signed_keepdims_10d
+    use scifort_complex_reductions_bridge, only : cg_native_39 => values_logsumexp_signed_keepdims_11d
+    use scifort_complex_reductions_bridge, only : cg_native_40 => values_logsumexp_signed_keepdims_12d
+    use scifort_complex_reductions_bridge, only : cg_native_41 => values_logsumexp_signed_keepdims_13d
+    use scifort_complex_reductions_bridge, only : cg_native_42 => values_logsumexp_signed_keepdims_14d
+    use scifort_complex_reductions_bridge, only : cg_native_43 => values_logsumexp_signed_keepdims_15d
+    use scifort_complex_reductions_bridge, only : cg_native_44 => values_logsumexp_signed_keepdims_2d
+    use scifort_complex_reductions_bridge, only : cg_native_45 => values_logsumexp_signed_keepdims_3d
+    use scifort_complex_reductions_bridge, only : cg_native_46 => values_logsumexp_signed_keepdims_4d
+    use scifort_complex_reductions_bridge, only : cg_native_47 => values_logsumexp_signed_keepdims_5d
+    use scifort_complex_reductions_bridge, only : cg_native_48 => values_logsumexp_signed_keepdims_6d
+    use scifort_complex_reductions_bridge, only : cg_native_49 => values_logsumexp_signed_keepdims_7d
+    use scifort_complex_reductions_bridge, only : cg_native_50 => values_logsumexp_signed_keepdims_8d
+    use scifort_complex_reductions_bridge, only : cg_native_51 => values_logsumexp_signed_keepdims_9d
+    use scifort_complex_reductions_bridge, only : cg_native_52 => values_softmax_1d
+    use scifort_complex_reductions_bridge, only : cg_native_53 => values_softmax_2d
+    use scifort_complex_reductions_bridge, only : cg_native_54 => values_softmax_axes_10d
+    use scifort_complex_reductions_bridge, only : cg_native_55 => values_softmax_axes_11d
+    use scifort_complex_reductions_bridge, only : cg_native_56 => values_softmax_axes_12d
+    use scifort_complex_reductions_bridge, only : cg_native_57 => values_softmax_axes_13d
+    use scifort_complex_reductions_bridge, only : cg_native_58 => values_softmax_axes_14d
+    use scifort_complex_reductions_bridge, only : cg_native_59 => values_softmax_axes_15d
+    use scifort_complex_reductions_bridge, only : cg_native_60 => values_softmax_axes_2d
+    use scifort_complex_reductions_bridge, only : cg_native_61 => values_softmax_axes_3d
+    use scifort_complex_reductions_bridge, only : cg_native_62 => values_softmax_axes_4d
+    use scifort_complex_reductions_bridge, only : cg_native_63 => values_softmax_axes_5d
+    use scifort_complex_reductions_bridge, only : cg_native_64 => values_softmax_axes_6d
+    use scifort_complex_reductions_bridge, only : cg_native_65 => values_softmax_axes_7d
+    use scifort_complex_reductions_bridge, only : cg_native_66 => values_softmax_axes_8d
+    use scifort_complex_reductions_bridge, only : cg_native_67 => values_softmax_axes_9d
     implicit none
     private
     public :: scifort_complex_log_softmax_1d_f64
     public :: scifort_complex_log_softmax_2d_f64
     public :: scifort_complex_log_softmax_axes_10d_f64
+    public :: scifort_complex_log_softmax_axes_11d_f64
+    public :: scifort_complex_log_softmax_axes_12d_f64
+    public :: scifort_complex_log_softmax_axes_13d_f64
+    public :: scifort_complex_log_softmax_axes_14d_f64
+    public :: scifort_complex_log_softmax_axes_15d_f64
     public :: scifort_complex_log_softmax_axes_2d_f64
     public :: scifort_complex_log_softmax_axes_3d_f64
     public :: scifort_complex_log_softmax_axes_4d_f64
@@ -70,6 +95,11 @@ module scifort_c_api_generated_complex_reductions
     public :: scifort_complex_logsumexp_2d_columns_f64
     public :: scifort_complex_logsumexp_2d_rows_f64
     public :: scifort_complex_logsumexp_keepdims_10d_f64
+    public :: scifort_complex_logsumexp_keepdims_11d_f64
+    public :: scifort_complex_logsumexp_keepdims_12d_f64
+    public :: scifort_complex_logsumexp_keepdims_13d_f64
+    public :: scifort_complex_logsumexp_keepdims_14d_f64
+    public :: scifort_complex_logsumexp_keepdims_15d_f64
     public :: scifort_complex_logsumexp_keepdims_2d_f64
     public :: scifort_complex_logsumexp_keepdims_3d_f64
     public :: scifort_complex_logsumexp_keepdims_4d_f64
@@ -83,6 +113,11 @@ module scifort_c_api_generated_complex_reductions
     public :: scifort_complex_logsumexp_signed_2d_columns_f64
     public :: scifort_complex_logsumexp_signed_2d_rows_f64
     public :: scifort_complex_logsumexp_signed_keepdims_10d_f64
+    public :: scifort_complex_logsumexp_signed_keepdims_11d_f64
+    public :: scifort_complex_logsumexp_signed_keepdims_12d_f64
+    public :: scifort_complex_logsumexp_signed_keepdims_13d_f64
+    public :: scifort_complex_logsumexp_signed_keepdims_14d_f64
+    public :: scifort_complex_logsumexp_signed_keepdims_15d_f64
     public :: scifort_complex_logsumexp_signed_keepdims_2d_f64
     public :: scifort_complex_logsumexp_signed_keepdims_3d_f64
     public :: scifort_complex_logsumexp_signed_keepdims_4d_f64
@@ -94,6 +129,11 @@ module scifort_c_api_generated_complex_reductions
     public :: scifort_complex_softmax_1d_f64
     public :: scifort_complex_softmax_2d_f64
     public :: scifort_complex_softmax_axes_10d_f64
+    public :: scifort_complex_softmax_axes_11d_f64
+    public :: scifort_complex_softmax_axes_12d_f64
+    public :: scifort_complex_softmax_axes_13d_f64
+    public :: scifort_complex_softmax_axes_14d_f64
+    public :: scifort_complex_softmax_axes_15d_f64
     public :: scifort_complex_softmax_axes_2d_f64
     public :: scifort_complex_softmax_axes_3d_f64
     public :: scifort_complex_softmax_axes_4d_f64
@@ -283,6 +323,708 @@ contains
         value(2,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
     end subroutine scifort_complex_log_softmax_axes_10d_f64
 
+    subroutine scifort_complex_log_softmax_axes_11d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_log_softmax_axes_11d_f64")
+        !! Evaluate native log_softmax_axes_11d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_3( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_log_softmax_axes_11d_f64
+
+    subroutine scifort_complex_log_softmax_axes_12d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_log_softmax_axes_12d_f64")
+        !! Evaluate native log_softmax_axes_12d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_4( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_log_softmax_axes_12d_f64
+
+    subroutine scifort_complex_log_softmax_axes_13d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_log_softmax_axes_13d_f64")
+        !! Evaluate native log_softmax_axes_13d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: &
+            value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_5( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_log_softmax_axes_13d_f64
+
+    subroutine scifort_complex_log_softmax_axes_14d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_log_softmax_axes_14d_f64")
+        !! Evaluate native log_softmax_axes_14d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: &
+            x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: &
+            value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_6( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_log_softmax_axes_14d_f64
+
+    subroutine scifort_complex_log_softmax_axes_15d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_log_softmax_axes_15d_f64")
+        !! Evaluate native log_softmax_axes_15d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n15 !! input extent along Fortran dimension 15; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(*) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(*) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_x
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_value
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n15 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        cg_count_x=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_x=1
+            if (cg_count_x > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n1
+            if (cg_count_x > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n2
+            if (cg_count_x > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n3
+            if (cg_count_x > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n4
+            if (cg_count_x > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n5
+            if (cg_count_x > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n6
+            if (cg_count_x > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n7
+            if (cg_count_x > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n8
+            if (cg_count_x > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n9
+            if (cg_count_x > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n10
+            if (cg_count_x > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n11
+            if (cg_count_x > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n12
+            if (cg_count_x > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n13
+            if (cg_count_x > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n14
+            if (cg_count_x > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n15
+        end if
+        cg_count_value=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_value=1
+            if (cg_count_value > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n1
+            if (cg_count_value > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n2
+            if (cg_count_value > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n3
+            if (cg_count_value > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n4
+            if (cg_count_value > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n5
+            if (cg_count_value > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n6
+            if (cg_count_value > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n7
+            if (cg_count_value > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n8
+            if (cg_count_value > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n9
+            if (cg_count_value > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n10
+            if (cg_count_value > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n11
+            if (cg_count_value > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n12
+            if (cg_count_value > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n13
+            if (cg_count_value > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n14
+            if (cg_count_value > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n15
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15))
+        cg_complex_x=reshape(cmplx( &
+            x(1:2*cg_count_x:2), x(2:2*cg_count_x:2), &
+            kind=cg_kind), shape(cg_complex_x))
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_7( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15])) then
+            status=3_c_int
+            return
+        end if
+        value(1:2*cg_count_value:2)= &
+            reshape(real(cg_allocated_value,c_double),[cg_count_value])
+        value(2:2*cg_count_value:2)= &
+            reshape(aimag(cg_allocated_value),[cg_count_value])
+    end subroutine scifort_complex_log_softmax_axes_15d_f64
+
     subroutine scifort_complex_log_softmax_axes_2d_f64( &
         n_rows, n_cols, n_dims, x, dims, value, status) &
         bind(c, name="scifort_complex_log_softmax_axes_2d_f64")
@@ -316,7 +1058,7 @@ contains
         allocate(cg_complex_x(n_rows,n_cols))
         cg_complex_x=cmplx(x(1,:,:), x(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_3( &
+        call cg_native_8( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -373,7 +1115,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3))
         cg_complex_x=cmplx(x(1,:,:,:), x(2,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_4( &
+        call cg_native_9( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -435,7 +1177,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4))
         cg_complex_x=cmplx(x(1,:,:,:,:), x(2,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_5( &
+        call cg_native_10( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -502,7 +1244,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5))
         cg_complex_x=cmplx(x(1,:,:,:,:,:), x(2,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_6( &
+        call cg_native_11( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -574,7 +1316,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:), x(2,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_7( &
+        call cg_native_12( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -651,7 +1393,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_8( &
+        call cg_native_13( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -733,7 +1475,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_9( &
+        call cg_native_14( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -820,7 +1562,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_10( &
+        call cg_native_15( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -871,7 +1613,7 @@ contains
         allocate(cg_complex_b(n))
         cg_complex_b=cmplx(b(1,:), b(2,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_11( &
+        call cg_native_16( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -928,7 +1670,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_12( &
+        call cg_native_17( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -980,7 +1722,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_13( &
+        call cg_native_18( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1032,7 +1774,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_14( &
+        call cg_native_19( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1181,7 +1923,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_15( &
+        call cg_native_20( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1201,6 +1943,1155 @@ contains
         value(1,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
         value(2,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
     end subroutine scifort_complex_logsumexp_keepdims_10d_f64
+
+    subroutine scifort_complex_logsumexp_keepdims_11d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, x, b, &
+        has_b, dims, value, status) &
+        bind(c, name="scifort_complex_logsumexp_keepdims_11d_f64")
+        !! Evaluate native logsumexp_keepdims_11d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_21( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_logsumexp_keepdims_11d_f64
+
+    subroutine scifort_complex_logsumexp_keepdims_12d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, &
+        x, b, has_b, dims, value, status) &
+        bind(c, name="scifort_complex_logsumexp_keepdims_12d_f64")
+        !! Evaluate native logsumexp_keepdims_12d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_22( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_logsumexp_keepdims_12d_f64
+
+    subroutine scifort_complex_logsumexp_keepdims_13d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, &
+        o12, o13, x, b, has_b, dims, value, status) &
+        bind(c, name="scifort_complex_logsumexp_keepdims_13d_f64")
+        !! Evaluate native logsumexp_keepdims_13d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o13 !! result extent along dimension 13; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: &
+            value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_23( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_logsumexp_keepdims_13d_f64
+
+    subroutine scifort_complex_logsumexp_keepdims_14d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, &
+        o11, o12, o13, o14, x, b, has_b, dims, value, status) &
+        bind(c, name="scifort_complex_logsumexp_keepdims_14d_f64")
+        !! Evaluate native logsumexp_keepdims_14d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o13 !! result extent along dimension 13; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o14 !! result extent along dimension 14; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: &
+            x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: &
+            value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_24( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_logsumexp_keepdims_14d_f64
+
+    subroutine scifort_complex_logsumexp_keepdims_15d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, &
+        o10, o11, o12, o13, o14, o15, x, b, has_b, dims, value, status) &
+        bind(c, name="scifort_complex_logsumexp_keepdims_15d_f64")
+        !! Evaluate native logsumexp_keepdims_15d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n15 !! input extent along Fortran dimension 15; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o13 !! result extent along dimension 13; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o14 !! result extent along dimension 14; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o15 !! result extent along dimension 15; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(*) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(*) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(*) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_x
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_b
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_value
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n15 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o15 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        cg_count_x=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_x=1
+            if (cg_count_x > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n1
+            if (cg_count_x > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n2
+            if (cg_count_x > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n3
+            if (cg_count_x > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n4
+            if (cg_count_x > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n5
+            if (cg_count_x > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n6
+            if (cg_count_x > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n7
+            if (cg_count_x > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n8
+            if (cg_count_x > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n9
+            if (cg_count_x > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n10
+            if (cg_count_x > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n11
+            if (cg_count_x > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n12
+            if (cg_count_x > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n13
+            if (cg_count_x > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n14
+            if (cg_count_x > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n15
+        end if
+        cg_count_b=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_b=1
+            if (cg_count_b > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n1
+            if (cg_count_b > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n2
+            if (cg_count_b > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n3
+            if (cg_count_b > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n4
+            if (cg_count_b > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n5
+            if (cg_count_b > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n6
+            if (cg_count_b > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n7
+            if (cg_count_b > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n8
+            if (cg_count_b > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n9
+            if (cg_count_b > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n10
+            if (cg_count_b > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n11
+            if (cg_count_b > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n12
+            if (cg_count_b > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n13
+            if (cg_count_b > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n14
+            if (cg_count_b > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n15
+        end if
+        cg_count_value=0
+        if (all([o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15] > 0)) then
+            cg_count_value=1
+            if (cg_count_value > huge(0)/2/o1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o1
+            if (cg_count_value > huge(0)/2/o2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o2
+            if (cg_count_value > huge(0)/2/o3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o3
+            if (cg_count_value > huge(0)/2/o4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o4
+            if (cg_count_value > huge(0)/2/o5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o5
+            if (cg_count_value > huge(0)/2/o6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o6
+            if (cg_count_value > huge(0)/2/o7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o7
+            if (cg_count_value > huge(0)/2/o8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o8
+            if (cg_count_value > huge(0)/2/o9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o9
+            if (cg_count_value > huge(0)/2/o10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o10
+            if (cg_count_value > huge(0)/2/o11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o11
+            if (cg_count_value > huge(0)/2/o12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o12
+            if (cg_count_value > huge(0)/2/o13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o13
+            if (cg_count_value > huge(0)/2/o14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o14
+            if (cg_count_value > huge(0)/2/o15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*o15
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15))
+        cg_complex_x=reshape(cmplx( &
+            x(1:2*cg_count_x:2), x(2:2*cg_count_x:2), &
+            kind=cg_kind), shape(cg_complex_x))
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15))
+        cg_complex_b=reshape(cmplx( &
+            b(1:2*cg_count_b:2), b(2:2*cg_count_b:2), &
+            kind=cg_kind), shape(cg_complex_b))
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_25( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15])) then
+            status=3_c_int
+            return
+        end if
+        value(1:2*cg_count_value:2)= &
+            reshape(real(cg_allocated_value,c_double),[cg_count_value])
+        value(2:2*cg_count_value:2)= &
+            reshape(aimag(cg_allocated_value),[cg_count_value])
+    end subroutine scifort_complex_logsumexp_keepdims_15d_f64
 
     subroutine scifort_complex_logsumexp_keepdims_2d_f64( &
         n_rows, n_cols, n_dims, out_rows, out_cols, x, b, has_b, dims, value, status) &
@@ -1250,7 +3141,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_16( &
+        call cg_native_26( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1329,7 +3220,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3))
         cg_complex_b=cmplx(b(1,:,:,:), b(2,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_17( &
+        call cg_native_27( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1418,7 +3309,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4))
         cg_complex_b=cmplx(b(1,:,:,:,:), b(2,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_18( &
+        call cg_native_28( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1517,7 +3408,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5))
         cg_complex_b=cmplx(b(1,:,:,:,:,:), b(2,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_19( &
+        call cg_native_29( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1626,7 +3517,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:), b(2,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_20( &
+        call cg_native_30( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1745,7 +3636,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_21( &
+        call cg_native_31( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -1874,7 +3765,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_22( &
+        call cg_native_32( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2013,7 +3904,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_23( &
+        call cg_native_33( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2068,7 +3959,7 @@ contains
         allocate(cg_complex_b(n))
         cg_complex_b=cmplx(b(1,:), b(2,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_24( &
+        call cg_native_34( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2137,7 +4028,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_25( &
+        call cg_native_35( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2201,7 +4092,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_26( &
+        call cg_native_36( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2265,7 +4156,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_27( &
+        call cg_native_37( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2426,7 +4317,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_28( &
+        call cg_native_38( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2456,6 +4347,1216 @@ contains
         sign_value(1,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_sign_value,c_double)
         sign_value(2,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_sign_value)
     end subroutine scifort_complex_logsumexp_signed_keepdims_10d_f64
+
+    subroutine scifort_complex_logsumexp_signed_keepdims_11d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, x, b, &
+        has_b, dims, logabs, sign_value, status) &
+        bind(c, name="scifort_complex_logsumexp_signed_keepdims_11d_f64")
+        !! Evaluate native logsumexp_signed_keepdims_11d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: logabs(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11) !! log absolute exponential sum
+        real(c_double), intent(inout) :: sign_value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11) !! sign or unit phase; zero for zero sum
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        real(cg_kind), allocatable :: cg_allocated_logabs(:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_allocated_sign_value(:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_39( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            logabs=cg_allocated_logabs, &
+            sign_value=cg_allocated_sign_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_logabs)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_logabs) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11])) then
+            status=3_c_int
+            return
+        end if
+        if (.not. allocated(cg_allocated_sign_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_sign_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11])) then
+            status=3_c_int
+            return
+        end if
+        logabs=cg_allocated_logabs
+        sign_value(1,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_sign_value,c_double)
+        sign_value(2,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_sign_value)
+    end subroutine scifort_complex_logsumexp_signed_keepdims_11d_f64
+
+    subroutine scifort_complex_logsumexp_signed_keepdims_12d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, &
+        x, b, has_b, dims, logabs, sign_value, status) &
+        bind(c, name="scifort_complex_logsumexp_signed_keepdims_12d_f64")
+        !! Evaluate native logsumexp_signed_keepdims_12d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: logabs(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12) !! log absolute exponential sum
+        real(c_double), intent(inout) :: &
+            sign_value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12) !! sign or unit phase; zero for zero sum
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        real(cg_kind), allocatable :: cg_allocated_logabs(:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_allocated_sign_value(:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_40( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            logabs=cg_allocated_logabs, &
+            sign_value=cg_allocated_sign_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_logabs)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_logabs) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12])) then
+            status=3_c_int
+            return
+        end if
+        if (.not. allocated(cg_allocated_sign_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_sign_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12])) then
+            status=3_c_int
+            return
+        end if
+        logabs=cg_allocated_logabs
+        sign_value(1,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_sign_value,c_double)
+        sign_value(2,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_sign_value)
+    end subroutine scifort_complex_logsumexp_signed_keepdims_12d_f64
+
+    subroutine scifort_complex_logsumexp_signed_keepdims_13d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, &
+        o12, o13, x, b, has_b, dims, logabs, sign_value, status) &
+        bind(c, name="scifort_complex_logsumexp_signed_keepdims_13d_f64")
+        !! Evaluate native logsumexp_signed_keepdims_13d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o13 !! result extent along dimension 13; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: logabs(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13) !! log absolute exponential sum
+        real(c_double), intent(inout) :: &
+            sign_value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13) !! sign or unit phase; zero for zero sum
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        real(cg_kind), allocatable :: cg_allocated_logabs(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_allocated_sign_value(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_41( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            logabs=cg_allocated_logabs, &
+            sign_value=cg_allocated_sign_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_logabs)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_logabs) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13])) then
+            status=3_c_int
+            return
+        end if
+        if (.not. allocated(cg_allocated_sign_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_sign_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13])) then
+            status=3_c_int
+            return
+        end if
+        logabs=cg_allocated_logabs
+        sign_value(1,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_sign_value,c_double)
+        sign_value(2,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_sign_value)
+    end subroutine scifort_complex_logsumexp_signed_keepdims_13d_f64
+
+    subroutine scifort_complex_logsumexp_signed_keepdims_14d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, &
+        o11, o12, o13, o14, x, b, has_b, dims, logabs, sign_value, status) &
+        bind(c, name="scifort_complex_logsumexp_signed_keepdims_14d_f64")
+        !! Evaluate native logsumexp_signed_keepdims_14d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o13 !! result extent along dimension 13; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o14 !! result extent along dimension 14; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: &
+            x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: logabs(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14) !! log absolute exponential sum
+        real(c_double), intent(inout) :: &
+            sign_value(2,o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14) !! sign or unit phase; zero for zero sum
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        real(cg_kind), allocatable :: cg_allocated_logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_allocated_sign_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14))
+        cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_42( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            logabs=cg_allocated_logabs, &
+            sign_value=cg_allocated_sign_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_logabs)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_logabs) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14])) then
+            status=3_c_int
+            return
+        end if
+        if (.not. allocated(cg_allocated_sign_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_sign_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14])) then
+            status=3_c_int
+            return
+        end if
+        logabs=cg_allocated_logabs
+        sign_value(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_sign_value,c_double)
+        sign_value(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_sign_value)
+    end subroutine scifort_complex_logsumexp_signed_keepdims_14d_f64
+
+    subroutine scifort_complex_logsumexp_signed_keepdims_15d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n_dims, o1, o2, o3, o4, o5, o6, o7, o8, o9, &
+        o10, o11, o12, o13, o14, o15, x, b, has_b, dims, logabs, sign_value, status) &
+        bind(c, name="scifort_complex_logsumexp_signed_keepdims_15d_f64")
+        !! Evaluate native logsumexp_signed_keepdims_15d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n15 !! input extent along Fortran dimension 15; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        integer(c_int), value, intent(in) :: o1 !! result extent along dimension 1; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o2 !! result extent along dimension 2; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o3 !! result extent along dimension 3; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o4 !! result extent along dimension 4; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o5 !! result extent along dimension 5; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o6 !! result extent along dimension 6; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o7 !! result extent along dimension 7; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o8 !! result extent along dimension 8; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o9 !! result extent along dimension 9; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o10 !! result extent along dimension 10; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o11 !! result extent along dimension 11; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o12 !! result extent along dimension 12; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o13 !! result extent along dimension 13; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o14 !! result extent along dimension 14; one when reduced, input extent otherwise
+        integer(c_int), value, intent(in) :: o15 !! result extent along dimension 15; one when reduced, input extent otherwise
+        real(c_double), intent(in) :: x(*) !! logarithmic inputs or values to normalize
+        real(c_double), intent(in) :: b(*) !! weights; ignored when has_b=0
+        integer(c_int), value, intent(in) :: has_b !! zero omits weights; one applies b
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: logabs(o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15) !! log absolute exponential sum
+        real(c_double), intent(inout) :: sign_value(*) !! sign or unit phase; zero for zero sum
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        real(cg_kind), allocatable :: cg_allocated_logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_allocated_sign_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_x
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_b
+        complex(cg_kind), allocatable :: cg_complex_b(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_sign_value
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n15 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (o15 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        cg_count_x=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_x=1
+            if (cg_count_x > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n1
+            if (cg_count_x > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n2
+            if (cg_count_x > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n3
+            if (cg_count_x > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n4
+            if (cg_count_x > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n5
+            if (cg_count_x > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n6
+            if (cg_count_x > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n7
+            if (cg_count_x > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n8
+            if (cg_count_x > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n9
+            if (cg_count_x > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n10
+            if (cg_count_x > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n11
+            if (cg_count_x > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n12
+            if (cg_count_x > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n13
+            if (cg_count_x > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n14
+            if (cg_count_x > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n15
+        end if
+        cg_count_b=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_b=1
+            if (cg_count_b > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n1
+            if (cg_count_b > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n2
+            if (cg_count_b > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n3
+            if (cg_count_b > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n4
+            if (cg_count_b > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n5
+            if (cg_count_b > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n6
+            if (cg_count_b > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n7
+            if (cg_count_b > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n8
+            if (cg_count_b > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n9
+            if (cg_count_b > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n10
+            if (cg_count_b > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n11
+            if (cg_count_b > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n12
+            if (cg_count_b > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n13
+            if (cg_count_b > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n14
+            if (cg_count_b > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_b=cg_count_b*n15
+        end if
+        cg_count_sign_value=0
+        if (all([o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15] > 0)) then
+            cg_count_sign_value=1
+            if (cg_count_sign_value > huge(0)/2/o1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o1
+            if (cg_count_sign_value > huge(0)/2/o2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o2
+            if (cg_count_sign_value > huge(0)/2/o3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o3
+            if (cg_count_sign_value > huge(0)/2/o4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o4
+            if (cg_count_sign_value > huge(0)/2/o5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o5
+            if (cg_count_sign_value > huge(0)/2/o6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o6
+            if (cg_count_sign_value > huge(0)/2/o7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o7
+            if (cg_count_sign_value > huge(0)/2/o8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o8
+            if (cg_count_sign_value > huge(0)/2/o9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o9
+            if (cg_count_sign_value > huge(0)/2/o10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o10
+            if (cg_count_sign_value > huge(0)/2/o11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o11
+            if (cg_count_sign_value > huge(0)/2/o12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o12
+            if (cg_count_sign_value > huge(0)/2/o13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o13
+            if (cg_count_sign_value > huge(0)/2/o14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o14
+            if (cg_count_sign_value > huge(0)/2/o15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_sign_value=cg_count_sign_value*o15
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15))
+        cg_complex_x=reshape(cmplx( &
+            x(1:2*cg_count_x:2), x(2:2*cg_count_x:2), &
+            kind=cg_kind), shape(cg_complex_x))
+        allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15))
+        cg_complex_b=reshape(cmplx( &
+            b(1:2*cg_count_b:2), b(2:2*cg_count_b:2), &
+            kind=cg_kind), shape(cg_complex_b))
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_43( &
+            x=cg_complex_x, &
+            b=cg_complex_b, &
+            has_b=has_b, &
+            dims=dims, &
+            logabs=cg_allocated_logabs, &
+            sign_value=cg_allocated_sign_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_logabs)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_logabs) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15])) then
+            status=3_c_int
+            return
+        end if
+        if (.not. allocated(cg_allocated_sign_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_sign_value) /= [o1,o2,o3,o4,o5,o6,o7,o8,o9,o10,o11,o12,o13,o14,o15])) then
+            status=3_c_int
+            return
+        end if
+        logabs=cg_allocated_logabs
+        sign_value(1:2*cg_count_sign_value:2)= &
+            reshape(real(cg_allocated_sign_value,c_double),[cg_count_sign_value])
+        sign_value(2:2*cg_count_sign_value:2)= &
+            reshape(aimag(cg_allocated_sign_value),[cg_count_sign_value])
+    end subroutine scifort_complex_logsumexp_signed_keepdims_15d_f64
 
     subroutine scifort_complex_logsumexp_signed_keepdims_2d_f64( &
         n_rows, n_cols, n_dims, out_rows, out_cols, x, b, has_b, dims, logabs, sign_value, status) &
@@ -2507,7 +5608,7 @@ contains
         allocate(cg_complex_b(n_rows,n_cols))
         cg_complex_b=cmplx(b(1,:,:), b(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_29( &
+        call cg_native_44( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2598,7 +5699,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3))
         cg_complex_b=cmplx(b(1,:,:,:), b(2,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_30( &
+        call cg_native_45( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2699,7 +5800,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4))
         cg_complex_b=cmplx(b(1,:,:,:,:), b(2,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_31( &
+        call cg_native_46( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2810,7 +5911,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5))
         cg_complex_b=cmplx(b(1,:,:,:,:,:), b(2,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_32( &
+        call cg_native_47( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -2931,7 +6032,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:), b(2,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_33( &
+        call cg_native_48( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -3062,7 +6163,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_34( &
+        call cg_native_49( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -3203,7 +6304,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_35( &
+        call cg_native_50( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -3355,7 +6456,7 @@ contains
         allocate(cg_complex_b(n1,n2,n3,n4,n5,n6,n7,n8,n9))
         cg_complex_b=cmplx(b(1,:,:,:,:,:,:,:,:,:), b(2,:,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_36( &
+        call cg_native_51( &
             x=cg_complex_x, &
             b=cg_complex_b, &
             has_b=has_b, &
@@ -3408,7 +6509,7 @@ contains
         allocate(cg_complex_x(n))
         cg_complex_x=cmplx(x(1,:), x(2,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_37( &
+        call cg_native_52( &
             x=cg_complex_x, &
             value=cg_allocated_value, &
             status=status)
@@ -3454,7 +6555,7 @@ contains
         allocate(cg_complex_x(n_rows,n_cols))
         cg_complex_x=cmplx(x(1,:,:), x(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_38( &
+        call cg_native_53( &
             x=cg_complex_x, &
             axis=axis, &
             value=cg_allocated_value, &
@@ -3546,7 +6647,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_39( &
+        call cg_native_54( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -3564,6 +6665,708 @@ contains
         value(1,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
         value(2,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
     end subroutine scifort_complex_softmax_axes_10d_f64
+
+    subroutine scifort_complex_softmax_axes_11d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_softmax_axes_11d_f64")
+        !! Evaluate native softmax_axes_11d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_55( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_softmax_axes_11d_f64
+
+    subroutine scifort_complex_softmax_axes_12d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_softmax_axes_12d_f64")
+        !! Evaluate native softmax_axes_12d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_56( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_softmax_axes_12d_f64
+
+    subroutine scifort_complex_softmax_axes_13d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_softmax_axes_13d_f64")
+        !! Evaluate native softmax_axes_13d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: &
+            value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_57( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_softmax_axes_13d_f64
+
+    subroutine scifort_complex_softmax_axes_14d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_softmax_axes_14d_f64")
+        !! Evaluate native softmax_axes_14d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: &
+            x(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: &
+            value(2,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14))
+        cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:), kind=cg_kind)
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_58( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14])) then
+            status=3_c_int
+            return
+        end if
+        value(1,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=real(cg_allocated_value,c_double)
+        value(2,:,:,:,:,:,:,:,:,:,:,:,:,:,:)=aimag(cg_allocated_value)
+    end subroutine scifort_complex_softmax_axes_14d_f64
+
+    subroutine scifort_complex_softmax_axes_15d_f64( &
+        n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n_dims, x, dims, value, status) &
+        bind(c, name="scifort_complex_softmax_axes_15d_f64")
+        !! Evaluate native softmax_axes_15d with explicit reduced axes.
+        integer(c_int), value, intent(in) :: n1 !! input extent along Fortran dimension 1; zero permitted
+        integer(c_int), value, intent(in) :: n2 !! input extent along Fortran dimension 2; zero permitted
+        integer(c_int), value, intent(in) :: n3 !! input extent along Fortran dimension 3; zero permitted
+        integer(c_int), value, intent(in) :: n4 !! input extent along Fortran dimension 4; zero permitted
+        integer(c_int), value, intent(in) :: n5 !! input extent along Fortran dimension 5; zero permitted
+        integer(c_int), value, intent(in) :: n6 !! input extent along Fortran dimension 6; zero permitted
+        integer(c_int), value, intent(in) :: n7 !! input extent along Fortran dimension 7; zero permitted
+        integer(c_int), value, intent(in) :: n8 !! input extent along Fortran dimension 8; zero permitted
+        integer(c_int), value, intent(in) :: n9 !! input extent along Fortran dimension 9; zero permitted
+        integer(c_int), value, intent(in) :: n10 !! input extent along Fortran dimension 10; zero permitted
+        integer(c_int), value, intent(in) :: n11 !! input extent along Fortran dimension 11; zero permitted
+        integer(c_int), value, intent(in) :: n12 !! input extent along Fortran dimension 12; zero permitted
+        integer(c_int), value, intent(in) :: n13 !! input extent along Fortran dimension 13; zero permitted
+        integer(c_int), value, intent(in) :: n14 !! input extent along Fortran dimension 14; zero permitted
+        integer(c_int), value, intent(in) :: n15 !! input extent along Fortran dimension 15; zero permitted
+        integer(c_int), value, intent(in) :: n_dims !! reduced-axis count; zero through input rank
+        real(c_double), intent(in) :: x(*) !! logarithmic inputs or values to normalize
+        integer(c_int), intent(in) :: dims(n_dims) !! unique one-based Fortran axes; empty means no reduction
+        real(c_double), intent(inout) :: value(*) !! native reduction or normalization result
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid shape/option; 3 unexpected native result shape
+        complex(cg_kind), allocatable :: cg_allocated_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_x
+        complex(cg_kind), allocatable :: cg_complex_x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:)
+        integer :: cg_count_value
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n1 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n2 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n3 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n4 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n5 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n6 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n7 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n8 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n9 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n10 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n11 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n12 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n13 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n14 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n15 < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_dims < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        cg_count_x=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_x=1
+            if (cg_count_x > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n1
+            if (cg_count_x > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n2
+            if (cg_count_x > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n3
+            if (cg_count_x > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n4
+            if (cg_count_x > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n5
+            if (cg_count_x > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n6
+            if (cg_count_x > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n7
+            if (cg_count_x > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n8
+            if (cg_count_x > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n9
+            if (cg_count_x > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n10
+            if (cg_count_x > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n11
+            if (cg_count_x > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n12
+            if (cg_count_x > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n13
+            if (cg_count_x > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n14
+            if (cg_count_x > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_x=cg_count_x*n15
+        end if
+        cg_count_value=0
+        if (all([n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15] > 0)) then
+            cg_count_value=1
+            if (cg_count_value > huge(0)/2/n1) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n1
+            if (cg_count_value > huge(0)/2/n2) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n2
+            if (cg_count_value > huge(0)/2/n3) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n3
+            if (cg_count_value > huge(0)/2/n4) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n4
+            if (cg_count_value > huge(0)/2/n5) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n5
+            if (cg_count_value > huge(0)/2/n6) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n6
+            if (cg_count_value > huge(0)/2/n7) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n7
+            if (cg_count_value > huge(0)/2/n8) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n8
+            if (cg_count_value > huge(0)/2/n9) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n9
+            if (cg_count_value > huge(0)/2/n10) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n10
+            if (cg_count_value > huge(0)/2/n11) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n11
+            if (cg_count_value > huge(0)/2/n12) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n12
+            if (cg_count_value > huge(0)/2/n13) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n13
+            if (cg_count_value > huge(0)/2/n14) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n14
+            if (cg_count_value > huge(0)/2/n15) then
+                status=1_c_int
+                return
+            end if
+            cg_count_value=cg_count_value*n15
+        end if
+        allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15))
+        cg_complex_x=reshape(cmplx( &
+            x(1:2*cg_count_x:2), x(2:2*cg_count_x:2), &
+            kind=cg_kind), shape(cg_complex_x))
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_59( &
+            x=cg_complex_x, &
+            dims=dims, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15])) then
+            status=3_c_int
+            return
+        end if
+        value(1:2*cg_count_value:2)= &
+            reshape(real(cg_allocated_value,c_double),[cg_count_value])
+        value(2:2*cg_count_value:2)= &
+            reshape(aimag(cg_allocated_value),[cg_count_value])
+    end subroutine scifort_complex_softmax_axes_15d_f64
 
     subroutine scifort_complex_softmax_axes_2d_f64( &
         n_rows, n_cols, n_dims, x, dims, value, status) &
@@ -3598,7 +7401,7 @@ contains
         allocate(cg_complex_x(n_rows,n_cols))
         cg_complex_x=cmplx(x(1,:,:), x(2,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_40( &
+        call cg_native_60( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -3655,7 +7458,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3))
         cg_complex_x=cmplx(x(1,:,:,:), x(2,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_41( &
+        call cg_native_61( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -3717,7 +7520,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4))
         cg_complex_x=cmplx(x(1,:,:,:,:), x(2,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_42( &
+        call cg_native_62( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -3784,7 +7587,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5))
         cg_complex_x=cmplx(x(1,:,:,:,:,:), x(2,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_43( &
+        call cg_native_63( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -3856,7 +7659,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:), x(2,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_44( &
+        call cg_native_64( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -3933,7 +7736,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_45( &
+        call cg_native_65( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -4015,7 +7818,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_46( &
+        call cg_native_66( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &
@@ -4102,7 +7905,7 @@ contains
         allocate(cg_complex_x(n1,n2,n3,n4,n5,n6,n7,n8,n9))
         cg_complex_x=cmplx(x(1,:,:,:,:,:,:,:,:,:), x(2,:,:,:,:,:,:,:,:,:), kind=cg_kind)
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_47( &
+        call cg_native_67( &
             x=cg_complex_x, &
             dims=dims, &
             value=cg_allocated_value, &

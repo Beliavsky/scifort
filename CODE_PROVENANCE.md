@@ -14127,3 +14127,22 @@ regression assertions, defining Lambert residuals, normalization identities,
 signed cancellation and phase checks. No upstream numerical implementation,
 coefficients, algorithm or stopping rule is copied, translated or added for
 this transport batch. No new dependency is introduced.
+
+
+## Rank-eleven through rank-fifteen reduction interfaces
+
+Original SciFort MIT integration code exposes the existing native high-rank
+reductions through 40 additional adapters. No upstream implementation is imported.
+The project-independent generator extends numeric subroutine transport and shape
+annotations through rank fifteen, with checked flat interleaved complex transport
+at that rank. Numerical kernels retain their existing notices and provenance.
+
+Remaining high-rank overloads receive readable argument-shape and dimension
+documentation. Thirty complex phase conversions in
+`src/special/reductions_high_rank_weighted_11_15.f90` flatten the existing
+`logabs` and `phase` arrays, apply the unchanged elemental function, and reshape
+the result. This follows the preceding checked-build repair; no constants,
+scalar formulas or branch conventions change. Additional temporary-array costs
+have not been benchmarked, and the underlying compiler/runtime cause of the
+previous checked-build abort remains unresolved. Tests and limitations are
+recorded in `docs/reduction_high_rank_c_api.md`.

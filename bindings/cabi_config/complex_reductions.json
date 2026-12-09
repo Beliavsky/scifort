@@ -3300,6 +3300,2836 @@
       ],
       "output_error_status": 3,
       "description": "Evaluate native log_softmax_axes_10d with explicit reduced axes."
+    },
+    "values_logsumexp_keepdims_11d": {
+      "symbol": "scifort_complex_logsumexp_keepdims_11d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_11d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_11d": {
+      "symbol": "scifort_complex_logsumexp_signed_keepdims_11d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_11d with explicit reduced axes."
+    },
+    "values_softmax_axes_11d": {
+      "symbol": "scifort_complex_softmax_axes_11d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_11d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_11d": {
+      "symbol": "scifort_complex_log_softmax_axes_11d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_11d with explicit reduced axes."
+    },
+    "values_logsumexp_keepdims_12d": {
+      "symbol": "scifort_complex_logsumexp_keepdims_12d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_12d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_12d": {
+      "symbol": "scifort_complex_logsumexp_signed_keepdims_12d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_12d with explicit reduced axes."
+    },
+    "values_softmax_axes_12d": {
+      "symbol": "scifort_complex_softmax_axes_12d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_12d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_12d": {
+      "symbol": "scifort_complex_log_softmax_axes_12d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_12d with explicit reduced axes."
+    },
+    "values_logsumexp_keepdims_13d": {
+      "symbol": "scifort_complex_logsumexp_keepdims_13d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        },
+        {
+          "name": "o13",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_13d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_13d": {
+      "symbol": "scifort_complex_logsumexp_signed_keepdims_13d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        },
+        {
+          "name": "o13",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_13d with explicit reduced axes."
+    },
+    "values_softmax_axes_13d": {
+      "symbol": "scifort_complex_softmax_axes_13d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_13d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_13d": {
+      "symbol": "scifort_complex_log_softmax_axes_13d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_13d with explicit reduced axes."
+    },
+    "values_logsumexp_keepdims_14d": {
+      "symbol": "scifort_complex_logsumexp_keepdims_14d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        },
+        {
+          "name": "o13",
+          "minimum": 0
+        },
+        {
+          "name": "o14",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13",
+          "o14"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_14d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_14d": {
+      "symbol": "scifort_complex_logsumexp_signed_keepdims_14d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        },
+        {
+          "name": "o13",
+          "minimum": 0
+        },
+        {
+          "name": "o14",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13",
+          "o14"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13",
+          "o14"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_14d with explicit reduced axes."
+    },
+    "values_softmax_axes_14d": {
+      "symbol": "scifort_complex_softmax_axes_14d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_14d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_14d": {
+      "symbol": "scifort_complex_log_softmax_axes_14d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_14d with explicit reduced axes."
+    },
+    "values_logsumexp_keepdims_15d": {
+      "symbol": "scifort_complex_logsumexp_keepdims_15d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n15",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        },
+        {
+          "name": "o13",
+          "minimum": 0
+        },
+        {
+          "name": "o14",
+          "minimum": 0
+        },
+        {
+          "name": "o15",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ],
+        "value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13",
+          "o14",
+          "o15"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_keepdims_15d with explicit reduced axes."
+    },
+    "values_logsumexp_signed_keepdims_15d": {
+      "symbol": "scifort_complex_logsumexp_signed_keepdims_15d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n15",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        },
+        {
+          "name": "o1",
+          "minimum": 0
+        },
+        {
+          "name": "o2",
+          "minimum": 0
+        },
+        {
+          "name": "o3",
+          "minimum": 0
+        },
+        {
+          "name": "o4",
+          "minimum": 0
+        },
+        {
+          "name": "o5",
+          "minimum": 0
+        },
+        {
+          "name": "o6",
+          "minimum": 0
+        },
+        {
+          "name": "o7",
+          "minimum": 0
+        },
+        {
+          "name": "o8",
+          "minimum": 0
+        },
+        {
+          "name": "o9",
+          "minimum": 0
+        },
+        {
+          "name": "o10",
+          "minimum": 0
+        },
+        {
+          "name": "o11",
+          "minimum": 0
+        },
+        {
+          "name": "o12",
+          "minimum": 0
+        },
+        {
+          "name": "o13",
+          "minimum": 0
+        },
+        {
+          "name": "o14",
+          "minimum": 0
+        },
+        {
+          "name": "o15",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "b": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ],
+        "logabs": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13",
+          "o14",
+          "o15"
+        ],
+        "sign_value": [
+          "o1",
+          "o2",
+          "o3",
+          "o4",
+          "o5",
+          "o6",
+          "o7",
+          "o8",
+          "o9",
+          "o10",
+          "o11",
+          "o12",
+          "o13",
+          "o14",
+          "o15"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native logsumexp_signed_keepdims_15d with explicit reduced axes."
+    },
+    "values_softmax_axes_15d": {
+      "symbol": "scifort_complex_softmax_axes_15d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n15",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native softmax_axes_15d with explicit reduced axes."
+    },
+    "values_log_softmax_axes_15d": {
+      "symbol": "scifort_complex_log_softmax_axes_15d_f64",
+      "dimensions": [
+        {
+          "name": "n1",
+          "minimum": 0
+        },
+        {
+          "name": "n2",
+          "minimum": 0
+        },
+        {
+          "name": "n3",
+          "minimum": 0
+        },
+        {
+          "name": "n4",
+          "minimum": 0
+        },
+        {
+          "name": "n5",
+          "minimum": 0
+        },
+        {
+          "name": "n6",
+          "minimum": 0
+        },
+        {
+          "name": "n7",
+          "minimum": 0
+        },
+        {
+          "name": "n8",
+          "minimum": 0
+        },
+        {
+          "name": "n9",
+          "minimum": 0
+        },
+        {
+          "name": "n10",
+          "minimum": 0
+        },
+        {
+          "name": "n11",
+          "minimum": 0
+        },
+        {
+          "name": "n12",
+          "minimum": 0
+        },
+        {
+          "name": "n13",
+          "minimum": 0
+        },
+        {
+          "name": "n14",
+          "minimum": 0
+        },
+        {
+          "name": "n15",
+          "minimum": 0
+        },
+        {
+          "name": "n_dims",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ],
+        "dims": [
+          "n_dims"
+        ],
+        "value": [
+          "n1",
+          "n2",
+          "n3",
+          "n4",
+          "n5",
+          "n6",
+          "n7",
+          "n8",
+          "n9",
+          "n10",
+          "n11",
+          "n12",
+          "n13",
+          "n14",
+          "n15"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native log_softmax_axes_15d with explicit reduced axes."
     }
   },
   "excluded": {},
@@ -3339,7 +6169,17 @@
     "n9": "input extent along Fortran dimension 9; zero permitted",
     "o9": "result extent along dimension 9; one when reduced, input extent otherwise",
     "n10": "input extent along Fortran dimension 10; zero permitted",
-    "o10": "result extent along dimension 10; one when reduced, input extent otherwise"
+    "o10": "result extent along dimension 10; one when reduced, input extent otherwise",
+    "n11": "input extent along Fortran dimension 11; zero permitted",
+    "o11": "result extent along dimension 11; one when reduced, input extent otherwise",
+    "n12": "input extent along Fortran dimension 12; zero permitted",
+    "o12": "result extent along dimension 12; one when reduced, input extent otherwise",
+    "n13": "input extent along Fortran dimension 13; zero permitted",
+    "o13": "result extent along dimension 13; one when reduced, input extent otherwise",
+    "n14": "input extent along Fortran dimension 14; zero permitted",
+    "o14": "result extent along dimension 14; one when reduced, input extent otherwise",
+    "n15": "input extent along Fortran dimension 15; zero permitted",
+    "o15": "result extent along dimension 15; one when reduced, input extent otherwise"
   },
   "outputs": {
     "fortran": "src/c_api/generated/complex_reductions_generated.f90",

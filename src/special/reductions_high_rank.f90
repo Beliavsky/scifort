@@ -2244,10 +2244,18 @@ contains
     end function log_softmax_complex_10d_dims
 
     pure subroutine logsumexp_signed_keepdims_11d(x, dims, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 11 unique axes from 1 through 11.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -2266,9 +2274,15 @@ contains
     end subroutine logsumexp_signed_keepdims_11d
 
     pure function logsumexp_keepdims_11d(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :)
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 11 unique axes from 1 through 11.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); result
 
         real(dp), allocatable :: signs(:, :, :, :, :, :, :, :, :, :, :)
 
@@ -2280,7 +2294,10 @@ contains
     end function logsumexp_keepdims_11d
 
     pure function logsumexp_11d_all(x) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -2290,9 +2307,13 @@ contains
     end function logsumexp_11d_all
 
     pure function logsumexp_11d_dim(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to reduce
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 11
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :)
+        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); result
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -2321,7 +2342,10 @@ contains
     end function logsumexp_11d_dim
 
     pure subroutine logsumexp_signed_11d_all(x, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the absolute exponential sum
         real(dp), intent(out) :: sign_value !! sign of the exponential sum
 
@@ -2329,10 +2353,16 @@ contains
     end subroutine logsumexp_signed_11d_all
 
     pure subroutine logsumexp_signed_11d_dim(x, dim, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to reduce
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 11
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -2358,10 +2388,13 @@ contains
     end subroutine logsumexp_signed_11d_dim
 
     pure function softmax_11d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to normalize
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         if (present(dim)) then
             values = softmax_11d_dims(x, [dim])
@@ -2371,10 +2404,15 @@ contains
     end function softmax_11d
 
     pure function softmax_11d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 11 unique axes from 1 through 11.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2385,10 +2423,13 @@ contains
     end function softmax_11d_dims
 
     pure function log_softmax_11d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to log-normalize
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         if (present(dim)) then
             values = log_softmax_11d_dims(x, [dim])
@@ -2398,10 +2439,15 @@ contains
     end function log_softmax_11d
 
     pure function log_softmax_11d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 11 unique axes from 1 through 11.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2412,10 +2458,19 @@ contains
     end function log_softmax_11d_dims
 
     pure subroutine logsumexp_signed_keepdims_complex_11d(x, dims, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 11 unique axes from 1 through 11.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -2462,7 +2517,11 @@ contains
     end function logsumexp_keepdims_complex_11d
 
     pure function logsumexp_complex_11d_all(x) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2499,7 +2558,11 @@ contains
     end function logsumexp_complex_11d_dim
 
     pure subroutine logsumexp_signed_complex_11d_all(x, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the result magnitude
         complex(dp), intent(out) :: phase !! complex unit phase of the exponential sum
 
@@ -2507,10 +2570,17 @@ contains
     end subroutine logsumexp_signed_complex_11d_all
 
     pure subroutine logsumexp_signed_complex_11d_dim(x, dim, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values to reduce
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 11
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -2536,10 +2606,14 @@ contains
     end subroutine logsumexp_signed_complex_11d_dim
 
     pure function softmax_complex_11d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values to normalize
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         if (present(dim)) then
             values = softmax_complex_11d_dims(x, [dim])
@@ -2549,10 +2623,16 @@ contains
     end function softmax_complex_11d
 
     pure function softmax_complex_11d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 11 unique axes from 1 through 11.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2563,10 +2643,14 @@ contains
     end function softmax_complex_11d_dims
 
     pure function log_softmax_complex_11d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values to log-normalize
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         if (present(dim)) then
             values = log_softmax_complex_11d_dims(x, [dim])
@@ -2576,10 +2660,16 @@ contains
     end function log_softmax_complex_11d
 
     pure function log_softmax_complex_11d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! rank-11 complex values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..11; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 11 unique axes from 1 through 11.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2590,10 +2680,19 @@ contains
     end function log_softmax_complex_11d_dims
 
     pure subroutine logsumexp_signed_keepdims_12d(x, dims, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 12 unique axes from 1 through 12.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -2612,9 +2711,17 @@ contains
     end subroutine logsumexp_signed_keepdims_12d
 
     pure function logsumexp_keepdims_12d(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :)
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 12 unique axes from 1 through 12.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable :: &
+            values(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); result
 
         real(dp), allocatable :: signs(:, :, :, :, :, :, :, :, :, :, :, :)
 
@@ -2626,7 +2733,11 @@ contains
     end function logsumexp_keepdims_12d
 
     pure function logsumexp_12d_all(x) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -2636,9 +2747,14 @@ contains
     end function logsumexp_12d_all
 
     pure function logsumexp_12d_dim(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to reduce
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 12
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :)
+        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); result
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -2667,7 +2783,11 @@ contains
     end function logsumexp_12d_dim
 
     pure subroutine logsumexp_signed_12d_all(x, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the absolute exponential sum
         real(dp), intent(out) :: sign_value !! sign of the exponential sum
 
@@ -2675,10 +2795,17 @@ contains
     end subroutine logsumexp_signed_12d_all
 
     pure subroutine logsumexp_signed_12d_dim(x, dim, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to reduce
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 12
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -2704,10 +2831,14 @@ contains
     end subroutine logsumexp_signed_12d_dim
 
     pure function softmax_12d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to normalize
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         if (present(dim)) then
             values = softmax_12d_dims(x, [dim])
@@ -2717,10 +2848,16 @@ contains
     end function softmax_12d
 
     pure function softmax_12d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 12 unique axes from 1 through 12.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2731,10 +2868,14 @@ contains
     end function softmax_12d_dims
 
     pure function log_softmax_12d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to log-normalize
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         if (present(dim)) then
             values = log_softmax_12d_dims(x, [dim])
@@ -2744,10 +2885,16 @@ contains
     end function log_softmax_12d
 
     pure function log_softmax_12d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 12 unique axes from 1 through 12.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2758,10 +2905,19 @@ contains
     end function log_softmax_12d_dims
 
     pure subroutine logsumexp_signed_keepdims_complex_12d(x, dims, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 12 unique axes from 1 through 12.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -2809,7 +2965,11 @@ contains
     end function logsumexp_keepdims_complex_12d
 
     pure function logsumexp_complex_12d_all(x) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -2846,7 +3006,11 @@ contains
     end function logsumexp_complex_12d_dim
 
     pure subroutine logsumexp_signed_complex_12d_all(x, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the result magnitude
         complex(dp), intent(out) :: phase !! complex unit phase of the exponential sum
 
@@ -2854,10 +3018,17 @@ contains
     end subroutine logsumexp_signed_complex_12d_all
 
     pure subroutine logsumexp_signed_complex_12d_dim(x, dim, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values to reduce
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 12
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -2883,10 +3054,14 @@ contains
     end subroutine logsumexp_signed_complex_12d_dim
 
     pure function softmax_complex_12d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values to normalize
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         if (present(dim)) then
             values = softmax_complex_12d_dims(x, [dim])
@@ -2896,10 +3071,16 @@ contains
     end function softmax_complex_12d
 
     pure function softmax_complex_12d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 12 unique axes from 1 through 12.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2910,10 +3091,14 @@ contains
     end function softmax_complex_12d_dims
 
     pure function log_softmax_complex_12d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values to log-normalize
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         if (present(dim)) then
             values = log_softmax_complex_12d_dims(x, [dim])
@@ -2923,10 +3108,16 @@ contains
     end function log_softmax_complex_12d
 
     pure function log_softmax_complex_12d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! rank-12 complex values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..12; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 12 unique axes from 1 through 12.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -2937,10 +3128,19 @@ contains
     end function log_softmax_complex_12d_dims
 
     pure subroutine logsumexp_signed_keepdims_13d(x, dims, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 13 unique axes from 1 through 13.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -2961,9 +3161,17 @@ contains
     end subroutine logsumexp_signed_keepdims_13d
 
     pure function logsumexp_keepdims_13d(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :)
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 13 unique axes from 1 through 13.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable :: &
+            values(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); result
 
         real(dp), allocatable :: signs(:, :, :, :, :, :, :, :, :, :, :, :, :)
 
@@ -2975,7 +3183,11 @@ contains
     end function logsumexp_keepdims_13d
 
     pure function logsumexp_13d_all(x) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -2985,9 +3197,15 @@ contains
     end function logsumexp_13d_all
 
     pure function logsumexp_13d_dim(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to reduce
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 13
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :)
+        real(dp), allocatable :: &
+            values(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); result
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3017,7 +3235,11 @@ contains
     end function logsumexp_13d_dim
 
     pure subroutine logsumexp_signed_13d_all(x, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the absolute exponential sum
         real(dp), intent(out) :: sign_value !! sign of the exponential sum
 
@@ -3025,10 +3247,17 @@ contains
     end subroutine logsumexp_signed_13d_all
 
     pure subroutine logsumexp_signed_13d_dim(x, dim, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to reduce
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 13
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3054,10 +3283,14 @@ contains
     end subroutine logsumexp_signed_13d_dim
 
     pure function softmax_13d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to normalize
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         if (present(dim)) then
             values = softmax_13d_dims(x, [dim])
@@ -3067,10 +3300,16 @@ contains
     end function softmax_13d
 
     pure function softmax_13d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 13 unique axes from 1 through 13.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3081,10 +3320,14 @@ contains
     end function softmax_13d_dims
 
     pure function log_softmax_13d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to log-normalize
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         if (present(dim)) then
             values = log_softmax_13d_dims(x, [dim])
@@ -3094,10 +3337,16 @@ contains
     end function log_softmax_13d
 
     pure function log_softmax_13d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 13 unique axes from 1 through 13.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3108,10 +3357,19 @@ contains
     end function log_softmax_13d_dims
 
     pure subroutine logsumexp_signed_keepdims_complex_13d(x, dims, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 13 unique axes from 1 through 13.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -3161,7 +3419,11 @@ contains
     end function logsumexp_keepdims_complex_13d
 
     pure function logsumexp_complex_13d_all(x) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -3199,7 +3461,11 @@ contains
     end function logsumexp_complex_13d_dim
 
     pure subroutine logsumexp_signed_complex_13d_all(x, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the result magnitude
         complex(dp), intent(out) :: phase !! complex unit phase of the exponential sum
 
@@ -3207,10 +3473,17 @@ contains
     end subroutine logsumexp_signed_complex_13d_all
 
     pure subroutine logsumexp_signed_complex_13d_dim(x, dim, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values to reduce
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 13
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -3236,10 +3509,14 @@ contains
     end subroutine logsumexp_signed_complex_13d_dim
 
     pure function softmax_complex_13d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values to normalize
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         if (present(dim)) then
             values = softmax_complex_13d_dims(x, [dim])
@@ -3249,10 +3526,16 @@ contains
     end function softmax_complex_13d
 
     pure function softmax_complex_13d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 13 unique axes from 1 through 13.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3263,10 +3546,14 @@ contains
     end function softmax_complex_13d_dims
 
     pure function log_softmax_complex_13d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values to log-normalize
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         if (present(dim)) then
             values = log_softmax_complex_13d_dims(x, [dim])
@@ -3276,10 +3563,16 @@ contains
     end function log_softmax_complex_13d
 
     pure function log_softmax_complex_13d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-13 complex values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..13; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 13 unique axes from 1 through 13.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
-            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13))
+            & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3290,10 +3583,19 @@ contains
     end function log_softmax_complex_13d_dims
 
     pure subroutine logsumexp_signed_keepdims_14d(x, dims, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 14 unique axes from 1 through 14.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (r_1,...,r_14); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3314,9 +3616,17 @@ contains
     end subroutine logsumexp_signed_keepdims_14d
 
     pure function logsumexp_keepdims_14d(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :, :)
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 14 unique axes from 1 through 14.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable :: &
+            values(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14); result
 
         real(dp), allocatable :: signs(:, :, :, :, :, :, :, :, :, :, :, :, :, :)
 
@@ -3328,7 +3638,11 @@ contains
     end function logsumexp_keepdims_14d
 
     pure function logsumexp_14d_all(x) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -3338,9 +3652,15 @@ contains
     end function logsumexp_14d_all
 
     pure function logsumexp_14d_dim(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to reduce
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 14
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :)
+        real(dp), allocatable :: &
+            values(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); result
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3371,7 +3691,11 @@ contains
     end function logsumexp_14d_dim
 
     pure subroutine logsumexp_signed_14d_all(x, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the absolute exponential sum
         real(dp), intent(out) :: sign_value !! sign of the exponential sum
 
@@ -3379,10 +3703,17 @@ contains
     end subroutine logsumexp_signed_14d_all
 
     pure subroutine logsumexp_signed_14d_dim(x, dim, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to reduce
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 14
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3410,11 +3741,15 @@ contains
     end subroutine logsumexp_signed_14d_dim
 
     pure function softmax_14d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to normalize
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         if (present(dim)) then
             values = softmax_14d_dims(x, [dim])
@@ -3424,11 +3759,17 @@ contains
     end function softmax_14d
 
     pure function softmax_14d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 14 unique axes from 1 through 14.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3439,11 +3780,15 @@ contains
     end function softmax_14d_dims
 
     pure function log_softmax_14d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to log-normalize
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         if (present(dim)) then
             values = log_softmax_14d_dims(x, [dim])
@@ -3453,11 +3798,17 @@ contains
     end function log_softmax_14d
 
     pure function log_softmax_14d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 14 unique axes from 1 through 14.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3468,10 +3819,19 @@ contains
     end function log_softmax_14d_dims
 
     pure subroutine logsumexp_signed_keepdims_complex_14d(x, dims, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 14 unique axes from 1 through 14.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (r_1,...,r_14); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -3521,7 +3881,11 @@ contains
     end function logsumexp_keepdims_complex_14d
 
     pure function logsumexp_complex_14d_all(x) result(value)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -3559,7 +3923,11 @@ contains
     end function logsumexp_complex_14d_dim
 
     pure subroutine logsumexp_signed_complex_14d_all(x, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the result magnitude
         complex(dp), intent(out) :: phase !! complex unit phase of the exponential sum
 
@@ -3567,10 +3935,17 @@ contains
     end subroutine logsumexp_signed_complex_14d_all
 
     pure subroutine logsumexp_signed_complex_14d_dim(x, dim, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values to reduce
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 14
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -3598,11 +3973,15 @@ contains
     end subroutine logsumexp_signed_complex_14d_dim
 
     pure function softmax_complex_14d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values to normalize
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         if (present(dim)) then
             values = softmax_complex_14d_dims(x, [dim])
@@ -3612,11 +3991,17 @@ contains
     end function softmax_complex_14d
 
     pure function softmax_complex_14d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 14 unique axes from 1 through 14.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3627,11 +4012,15 @@ contains
     end function softmax_complex_14d_dims
 
     pure function log_softmax_complex_14d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values to log-normalize
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         if (present(dim)) then
             values = log_softmax_complex_14d_dims(x, [dim])
@@ -3641,11 +4030,17 @@ contains
     end function log_softmax_complex_14d
 
     pure function log_softmax_complex_14d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-14 complex values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..14; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 14 unique axes from 1 through 14.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_14); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14))
+            & size(x, 14)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3656,10 +4051,19 @@ contains
     end function log_softmax_complex_14d_dims
 
     pure subroutine logsumexp_signed_keepdims_15d(x, dims, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 15 unique axes from 1 through 15.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (r_1,...,r_15); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (r_1,...,r_15); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3680,9 +4084,17 @@ contains
     end subroutine logsumexp_signed_keepdims_15d
 
     pure function logsumexp_keepdims_15d(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :)
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 15 unique axes from 1 through 15.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15); invalid dims gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable :: &
+            values(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (r_1,...,r_15); result
 
         real(dp), allocatable :: signs(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :)
 
@@ -3694,7 +4106,11 @@ contains
     end function logsumexp_keepdims_15d
 
     pure function logsumexp_15d_all(x) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         real(dp) :: value
 
         real(dp) :: sign_value
@@ -3704,9 +4120,15 @@ contains
     end function logsumexp_15d_all
 
     pure function logsumexp_15d_dim(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to reduce
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 15
-        real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :, :)
+        real(dp), allocatable :: &
+            values(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14); result
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3737,7 +4159,11 @@ contains
     end function logsumexp_15d_dim
 
     pure subroutine logsumexp_signed_15d_all(x, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values reduced over all dimensions
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the absolute exponential sum
         real(dp), intent(out) :: sign_value !! sign of the exponential sum
 
@@ -3745,10 +4171,17 @@ contains
     end subroutine logsumexp_signed_15d_all
 
     pure subroutine logsumexp_signed_15d_dim(x, dim, logabs, sign_value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to reduce
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14); invalid dim gives zero in every result extent.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 15
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! signs of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (u_1,...,u_14); log magnitude
+        real(dp), allocatable, intent(out) :: &
+            sign_value(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14); sum sign
 
         real(dp), allocatable :: flat_logabs(:)
         real(dp), allocatable :: flat_sign(:)
@@ -3776,11 +4209,15 @@ contains
     end subroutine logsumexp_signed_15d_dim
 
     pure function softmax_15d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to normalize
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         if (present(dim)) then
             values = softmax_15d_dims(x, [dim])
@@ -3790,11 +4227,17 @@ contains
     end function softmax_15d
 
     pure function softmax_15d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 15 unique axes from 1 through 15.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3805,11 +4248,15 @@ contains
     end function softmax_15d_dims
 
     pure function log_softmax_15d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to log-normalize
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         if (present(dim)) then
             values = log_softmax_15d_dims(x, [dim])
@@ -3819,11 +4266,17 @@ contains
     end function log_softmax_15d
 
     pure function log_softmax_15d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 15 unique axes from 1 through 15.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        real(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         real(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         real(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3834,10 +4287,19 @@ contains
     end function log_softmax_15d_dims
 
     pure subroutine logsumexp_signed_keepdims_complex_15d(x, dims, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 15 unique axes from 1 through 15.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! r_i=1 on reduced axes and j_i otherwise; even empty reduced axes become one.
+        !! Result shape is (r1,r2,r3,r4,r5,r6,r7,r8,r9,r10,r11,r12,r13,r14,r15); invalid dims gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
+        real(dp), allocatable, intent(out) :: &
+            logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (r_1,...,r_15); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (r_1,...,r_15); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -3888,8 +4350,11 @@ contains
     end function logsumexp_keepdims_complex_15d
 
     pure function logsumexp_complex_15d_all(x) result(value)
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, &
-            & :, :, :) !! rank-15 complex values reduced over all dimensions
+            & :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); logarithmic inputs
         complex(dp) :: value
 
         real(dp) :: logabs
@@ -3927,8 +4392,11 @@ contains
     end function logsumexp_complex_15d_dim
 
     pure subroutine logsumexp_signed_complex_15d_all(x, logabs, phase)
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! All axes are reduced to a scalar; zero exponential sum has log magnitude -infinity.
         complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, &
-            & :, :, :) !! rank-15 complex values reduced over all dimensions
+            & :, :, :) !! shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); logarithmic inputs
         real(dp), intent(out) :: logabs !! logarithm of the result magnitude
         complex(dp), intent(out) :: phase !! complex unit phase of the exponential sum
 
@@ -3936,10 +4404,17 @@ contains
     end subroutine logsumexp_signed_complex_15d_all
 
     pure subroutine logsumexp_signed_complex_15d_dim(x, dim, logabs, phase)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 complex values to reduce
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! u_i are joint extents after removing dim, in original axis order.
+        !! Result shape is (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14); invalid dim gives zero in every result extent.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         integer, intent(in) :: dim !! Fortran dimension to reduce, from 1 through 15
-        real(dp), allocatable, intent(out) :: logabs(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! log-magnitudes of reduced sums
-        complex(dp), allocatable, intent(out) :: phase(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! unit phases of reduced sums
+        real(dp), allocatable, intent(out) :: &
+            logabs(:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (u_1,...,u_14); log magnitude
+        complex(dp), allocatable, intent(out) :: &
+            phase(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (u1,u2,u3,u4,u5,u6,u7,u8,u9,u10,u11,u12,u13,u14); unit phase
 
         real(dp), allocatable :: flat_logabs(:)
         complex(dp), allocatable :: flat_phase(:)
@@ -3967,11 +4442,15 @@ contains
     end subroutine logsumexp_signed_complex_15d_dim
 
     pure function softmax_complex_15d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 complex values to normalize
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         if (present(dim)) then
             values = softmax_complex_15d_dims(x, [dim])
@@ -3981,11 +4460,17 @@ contains
     end function softmax_complex_15d
 
     pure function softmax_complex_15d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 complex values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 15 unique axes from 1 through 15.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid
@@ -3996,11 +4481,15 @@ contains
     end function softmax_complex_15d_dims
 
     pure function log_softmax_complex_15d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 complex values to log-normalize
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
         integer, intent(in), optional :: dim !! optional Fortran dimension to normalize
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         if (present(dim)) then
             values = log_softmax_complex_15d_dims(x, [dim])
@@ -4010,11 +4499,17 @@ contains
     end function log_softmax_complex_15d
 
     pure function log_softmax_complex_15d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! rank-15 complex values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n_i=size(x,i) for i=1..15; all input extents may be zero.
+        !! j_i=n_i (no weight expansion).
+        !! nd=size(dims)>=0; valid dims has at most 15 unique axes from 1 through 15.
+        !! Empty dims selects no axes; axis order is immaterial.
+        !! The result has shape (n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15); invalid axes give NaNs at that shape.
+        complex(dp), intent(in) :: &
+            x(:,:,:,:,:,:,:,:,:,:,:,:,:,:,:) !! shape (n_1,...,n_15); logarithmic inputs
+        integer, intent(in) :: dims(:) !! shape (nd); selected axes
         complex(dp) :: values(size(x, 1), size(x, 2), size(x, 3), size(x, 4), size(x, 5), size(x, 6), &
             & size(x, 7), size(x, 8), size(x, 9), size(x, 10), size(x, 11), size(x, 12), size(x, 13), &
-            & size(x, 14), size(x, 15))
+            & size(x, 14), size(x, 15)) !! result
 
         complex(dp), allocatable :: flat_values(:)
         logical :: valid

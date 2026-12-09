@@ -72,7 +72,7 @@ end module
                         source.replace(f'size(x,{rank})',f'size(x,{rank+1})')):
                 self.source.write_text(bad,encoding='ascii')
                 with self.assertRaises(ValueError):generate.generate(self.config,self.root)
-        self.prepare(11)
+        self.prepare(16)
         with self.assertRaises(ValueError):generate.generate(self.config,self.root)
 
     @unittest.skipUnless(shutil.which('gfortran') and shutil.which('gcc') and shutil.which('g++'),

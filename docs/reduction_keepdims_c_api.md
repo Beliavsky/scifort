@@ -1,10 +1,10 @@
 # Kept dimensions and Python reduction axes
 
-The [rank-seven through rank-ten extension](reduction_high_rank_c_api.md) adds
+The [rank-seven through rank-fifteen extension](reduction_high_rank_c_api.md) adds
 native weighted high-rank transport and its focused validation record.
 
-Seventy-two C interfaces provide kept dimensions and explicit axis lists in
-the reviewed real/complex rank-two through rank-ten reduction bridges.
+One hundred and twelve C interfaces provide kept dimensions and explicit axis lists in
+the reviewed real/complex rank-two through rank-fifteen reduction bridges.
 Native scalar formulas and existing symbols are preserved; the linked
 high-rank extension documents the complex array-evaluation repair.
 Rank-one Python inputs use a singleton leading dimension internally.
@@ -67,7 +67,7 @@ logs, signs = signed.outputs["logabs"], signed.outputs["sign_value"]
 probabilities = api.reductions.softmax(x, axis=-1).outputs["value"]
 ```
 
-- Inputs must have rank one through ten. Weights may be scalar or broadcastable;
+- Inputs must have rank one through fifteen. Weights may be scalar or broadcastable;
   singleton expansion of `x` is allowed, and the joint rank must remain one
   through ten. Integer/real inputs use float64; any complex input uses complex128.
 - `axis=None` selects every axis of the joint broadcast shape. An integer or
@@ -88,7 +88,7 @@ probabilities = api.reductions.softmax(x, axis=-1).outputs["value"]
 
 ## Original rank-one through rank-six validation
 
-The record below predates the rank-seven through rank-ten extension. Current
+The record below predates the rank-seven through rank-fifteen extension. Current
 extension checks and commands are in the [high-rank contract](reduction_high_rank_c_api.md).
 
 All seventeen focused tests pass in checked and optimized Windows builds with
@@ -136,9 +136,8 @@ set SCIFORT_LAMBERT_REDUCTIONS_PYTHON=
 set SCIFORT_LAMBERT_REDUCTIONS_BASELINE=
 ```
 
-This interface is limited to joint ranks one through ten. Native higher-rank
-overloads remain outside this reviewed ABI. No Linux/macOS validation or
-full `fpm test` is implied by the focused Windows checks.
+This interface supports joint ranks one through fifteen, the Fortran rank limit.
+A full `fpm test` is still required before release or merge.
 
 Native numerical statements are unchanged, so numerical validation is limited
 to affected transport, facade and dependent integration paths. Generator

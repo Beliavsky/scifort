@@ -5554,7 +5554,7 @@ for shapes, output buffers, native limits and reference validation.
 ## Kept dimensions and NumPy-style reduction axes
 
 `api = Scifort(library_path)` exposes `api.reductions.logsumexp`, `softmax`
-and `log_softmax` for rank-one through rank-ten inputs. Log-sum-exp accepts optional
+and `log_softmax` for rank-one through rank-fifteen inputs. Log-sum-exp accepts optional
 broadcast weights, NumPy axes (including negative indices and empty tuples),
 `keepdims` and `return_sign`. Results retain the usual status and named-output
 dictionary; whole reductions without kept dimensions have scalar array shape.
@@ -5574,5 +5574,5 @@ numbering. Native allocations are checked before output buffers are published.
 See [Lambert and reduction contracts](../../docs/lambert_reductions_c_api.md)
 for method names, shapes, weights, signs/phases, axis mapping and validation.
 
-Rank-seven through rank-ten reductions, including weighted sums and kept
+Rank-seven through rank-fifteen reductions, including weighted sums and kept
 dimensions, are described in the [high-rank interface contract](../../docs/reduction_high_rank_c_api.md).
