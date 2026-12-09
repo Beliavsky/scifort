@@ -489,6 +489,368 @@ program test_lambert_reductions_c_api
             call check(all(decode(out(:2*nr*nc)) == reshape(complex_expected,[nr*nc])))
         end do
     end block
+    block
+        real(dp) :: data(2,2,3), weights(2,2,3)
+        complex(dp) :: zdata(2,2,3), zweights(2,2,3)
+        real(dp) :: result(24), log_result(12)
+        real(dp), allocatable :: expected(:,:,:), expected_sign(:,:,:)
+        complex(dp), allocatable :: zexpected(:,:,:), zsign(:,:,:)
+        integer :: dims(3), extents(3), mode, nd, i, weighted, total
+        data=reshape([(0.1_dp*i,i=1,12)],[2,2,3])
+        weights=1.0_dp+0.1_dp*data
+        zdata=cmplx(data,0.2_dp*data,kind=dp)
+        zweights=cmplx(weights,0.1_dp*weights,kind=dp)
+        do mode=0,7
+            nd=0
+            do i=1,3
+                if (btest(mode,i-1)) then
+                    nd=nd+1
+                    dims(nd)=i
+                end if
+            end do
+            do weighted=0,1
+                if (weighted==1) then
+                    expected=logsumexp_keepdims(data,dims(:nd),b=weights)
+                else
+                    expected=logsumexp_keepdims(data,dims(:nd))
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_keepdims_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                if (weighted==1) then
+                    call logsumexp_signed_keepdims(data,dims(:nd),expected,expected_sign,b=weights)
+                else
+                    call logsumexp_signed_keepdims(data,dims(:nd),expected,expected_sign)
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_signed_keepdims_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                call check(all(result(:total)==reshape(expected_sign,[total])))
+                expected=softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_softmax_axes_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                expected=log_softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_log_softmax_axes_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                if (weighted==1) then
+                    zexpected=logsumexp_keepdims(zdata,dims(:nd),b=zweights)
+                else
+                    zexpected=logsumexp_keepdims(zdata,dims(:nd))
+                end if
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_logsumexp_keepdims_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    reshape(pairs(reshape(zdata,[12])),[2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[12])),[2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                if (weighted==1) then
+                    call logsumexp_signed_keepdims(zdata,dims(:nd),expected,zsign,b=zweights)
+                else
+                    call logsumexp_signed_keepdims(zdata,dims(:nd),expected,zsign)
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_complex_logsumexp_signed_keepdims_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    reshape(pairs(reshape(zdata,[12])),[2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[12])),[2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                call check(all(decode(result(:2*total))==reshape(zsign,[total])))
+                zexpected=softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_softmax_axes_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[12])),[2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                zexpected=log_softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_log_softmax_axes_3d_f64( &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[12])),[2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+            end do
+        end do
+    end block
+    block
+        real(dp) :: data(2,2,2,3), weights(2,2,2,3)
+        complex(dp) :: zdata(2,2,2,3), zweights(2,2,2,3)
+        real(dp) :: result(48), log_result(24)
+        real(dp), allocatable :: expected(:,:,:,:), expected_sign(:,:,:,:)
+        complex(dp), allocatable :: zexpected(:,:,:,:), zsign(:,:,:,:)
+        integer :: dims(4), extents(4), mode, nd, i, weighted, total
+        data=reshape([(0.1_dp*i,i=1,24)],[2,2,2,3])
+        weights=1.0_dp+0.1_dp*data
+        zdata=cmplx(data,0.2_dp*data,kind=dp)
+        zweights=cmplx(weights,0.1_dp*weights,kind=dp)
+        do mode=0,15
+            nd=0
+            do i=1,4
+                if (btest(mode,i-1)) then
+                    nd=nd+1
+                    dims(nd)=i
+                end if
+            end do
+            do weighted=0,1
+                if (weighted==1) then
+                    expected=logsumexp_keepdims(data,dims(:nd),b=weights)
+                else
+                    expected=logsumexp_keepdims(data,dims(:nd))
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_keepdims_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                if (weighted==1) then
+                    call logsumexp_signed_keepdims(data,dims(:nd),expected,expected_sign,b=weights)
+                else
+                    call logsumexp_signed_keepdims(data,dims(:nd),expected,expected_sign)
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_logsumexp_signed_keepdims_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    data, &
+                    weights, &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                call check(all(result(:total)==reshape(expected_sign,[total])))
+                expected=softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_softmax_axes_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                expected=log_softmax(data,dims(:nd))
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_log_softmax_axes_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    data, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(result(:total)==reshape(expected,[total])))
+                if (weighted==1) then
+                    zexpected=logsumexp_keepdims(zdata,dims(:nd),b=zweights)
+                else
+                    zexpected=logsumexp_keepdims(zdata,dims(:nd))
+                end if
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_logsumexp_keepdims_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    reshape(pairs(reshape(zdata,[24])),[2,2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[24])),[2,2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                if (weighted==1) then
+                    call logsumexp_signed_keepdims(zdata,dims(:nd),expected,zsign,b=zweights)
+                else
+                    call logsumexp_signed_keepdims(zdata,dims(:nd),expected,zsign)
+                end if
+                extents=shape(expected)
+                total=size(expected)
+                call scifort_complex_logsumexp_signed_keepdims_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    extents(1), &
+                    extents(2), &
+                    extents(3), &
+                    extents(4), &
+                    reshape(pairs(reshape(zdata,[24])),[2,2,2,2,3]), &
+                    reshape(pairs(reshape(zweights,[24])),[2,2,2,2,3]), &
+                    weighted, &
+                    dims(:nd), &
+                    log_result, &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(log_result(:total)==reshape(expected,[total])))
+                call check(all(decode(result(:2*total))==reshape(zsign,[total])))
+                zexpected=softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_softmax_axes_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[24])),[2,2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+                zexpected=log_softmax(zdata,dims(:nd))
+                extents=shape(zexpected)
+                total=size(zexpected)
+                call scifort_complex_log_softmax_axes_4d_f64( &
+                    2, &
+                    2, &
+                    2, &
+                    3, &
+                    nd, &
+                    reshape(pairs(reshape(zdata,[24])),[2,2,2,2,3]), &
+                    dims(:nd), &
+                    result, &
+                    status)
+                call check(status==0)
+                call check(all(decode(result(:2*total))==reshape(zexpected,[total])))
+            end do
+        end do
+    end block
     print '(a)', 'test_lambert_reductions_c_api: PASS'
 contains
     subroutine check(condition)

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2491,
+    "array_adapters": 2507,
     "bulk": 1172,
     "elementwise": 1172,
-    "exports": 3762,
-    "python": 3669,
+    "exports": 3778,
+    "python": 3685,
     "scalar": 1172
   },
   "procedures": [
@@ -5098,6 +5098,18 @@
       "python": "complex_reductions.log_softmax_axes_2d"
     },
     {
+      "array_adapter": "scifort_complex_log_softmax_axes_3d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_log_softmax_axes_3d",
+      "python": "complex_reductions.log_softmax_axes_3d"
+    },
+    {
+      "array_adapter": "scifort_complex_log_softmax_axes_4d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_log_softmax_axes_4d",
+      "python": "complex_reductions.log_softmax_axes_4d"
+    },
+    {
       "array_adapter": "scifort_complex_logsumexp_1d_f64",
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_logsumexp_1d",
@@ -5126,6 +5138,18 @@
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_logsumexp_keepdims_2d",
       "python": "complex_reductions.logsumexp_keepdims_2d"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_keepdims_3d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_3d",
+      "python": "complex_reductions.logsumexp_keepdims_3d"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_keepdims_4d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_4d",
+      "python": "complex_reductions.logsumexp_keepdims_4d"
     },
     {
       "array_adapter": "scifort_complex_logsumexp_signed_1d_f64",
@@ -5158,6 +5182,18 @@
       "python": "complex_reductions.logsumexp_signed_keepdims_2d"
     },
     {
+      "array_adapter": "scifort_complex_logsumexp_signed_keepdims_3d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_3d",
+      "python": "complex_reductions.logsumexp_signed_keepdims_3d"
+    },
+    {
+      "array_adapter": "scifort_complex_logsumexp_signed_keepdims_4d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_4d",
+      "python": "complex_reductions.logsumexp_signed_keepdims_4d"
+    },
+    {
       "array_adapter": "scifort_complex_softmax_1d_f64",
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_softmax_1d",
@@ -5174,6 +5210,18 @@
       "module": "scifort_complex_reductions_bridge",
       "procedure": "values_softmax_axes_2d",
       "python": "complex_reductions.softmax_axes_2d"
+    },
+    {
+      "array_adapter": "scifort_complex_softmax_axes_3d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_softmax_axes_3d",
+      "python": "complex_reductions.softmax_axes_3d"
+    },
+    {
+      "array_adapter": "scifort_complex_softmax_axes_4d_f64",
+      "module": "scifort_complex_reductions_bridge",
+      "procedure": "values_softmax_axes_4d",
+      "python": "complex_reductions.softmax_axes_4d"
     },
     {
       "array_adapter": "scifort_complex_shichi_f64",
@@ -22846,6 +22894,18 @@
       "python": "real_reductions.log_softmax_axes_2d"
     },
     {
+      "array_adapter": "scifort_log_softmax_axes_3d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_log_softmax_axes_3d",
+      "python": "real_reductions.log_softmax_axes_3d"
+    },
+    {
+      "array_adapter": "scifort_log_softmax_axes_4d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_log_softmax_axes_4d",
+      "python": "real_reductions.log_softmax_axes_4d"
+    },
+    {
       "array_adapter": "scifort_logsumexp_1d_f64",
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_logsumexp_1d",
@@ -22874,6 +22934,18 @@
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_logsumexp_keepdims_2d",
       "python": "real_reductions.logsumexp_keepdims_2d"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_keepdims_3d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_3d",
+      "python": "real_reductions.logsumexp_keepdims_3d"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_keepdims_4d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_keepdims_4d",
+      "python": "real_reductions.logsumexp_keepdims_4d"
     },
     {
       "array_adapter": "scifort_logsumexp_signed_1d_f64",
@@ -22906,6 +22978,18 @@
       "python": "real_reductions.logsumexp_signed_keepdims_2d"
     },
     {
+      "array_adapter": "scifort_logsumexp_signed_keepdims_3d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_3d",
+      "python": "real_reductions.logsumexp_signed_keepdims_3d"
+    },
+    {
+      "array_adapter": "scifort_logsumexp_signed_keepdims_4d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_logsumexp_signed_keepdims_4d",
+      "python": "real_reductions.logsumexp_signed_keepdims_4d"
+    },
+    {
       "array_adapter": "scifort_softmax_1d_f64",
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_softmax_1d",
@@ -22922,6 +23006,18 @@
       "module": "scifort_real_reductions_bridge",
       "procedure": "values_softmax_axes_2d",
       "python": "real_reductions.softmax_axes_2d"
+    },
+    {
+      "array_adapter": "scifort_softmax_axes_3d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_softmax_axes_3d",
+      "python": "real_reductions.softmax_axes_3d"
+    },
+    {
+      "array_adapter": "scifort_softmax_axes_4d_f64",
+      "module": "scifort_real_reductions_bridge",
+      "procedure": "values_softmax_axes_4d",
+      "python": "real_reductions.softmax_axes_4d"
     },
     {
       "bulk": "scifort_recipinvgauss_cdf_vec_f64",

@@ -14004,6 +14004,23 @@ The test stores the rounded reference, without adding a runtime mpmath
 dependency or copying its implementation. No SciPy, mpmath or other upstream
 implementation source is copied, translated or imported.
 
+## Rank-three/rank-four reduction transport (2026-12-09)
+
+Original MIT extensions to the real/complex reduction bridges add sixteen
+rank-three/rank-four kept-dimension and normalization interfaces. The SciFort
+Python facade extends axis conversion, broadcasting and output reshaping to
+joint ranks one through four. Ninety native procedures receive readable shape
+documentation, including private broadcast and allocation helpers; all native
+declarations and numerical statements are preserved. The reusable generator
+is unchanged. Existing reduction provenance and the BSD-3-Clause notice and
+full license for adapted complex log-softmax behavior are retained.
+
+Tests use installed SciPy 1.15.3 public numerical outputs, mathematical empty
+sum/cancellation identities, native/C agreement and existing native regression
+assertions. No upstream implementation, coefficient or stopping rule is
+imported, translated or added. No dependency is added, and MIT transport does
+not relicense its numerical dependencies.
+
 ## Kept-dimension reduction transport and facade (2026-12-09)
 
 Original MIT additions to the real/complex reduction bridges expose native

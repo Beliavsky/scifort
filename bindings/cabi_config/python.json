@@ -21552,6 +21552,28 @@
         "values_logsumexp_signed_keepdims_2d": {
           "out_rows": 1,
           "out_cols": 1
+        },
+        "values_logsumexp_keepdims_3d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1
+        },
+        "values_logsumexp_signed_keepdims_3d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1
+        },
+        "values_logsumexp_keepdims_4d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1
+        },
+        "values_logsumexp_signed_keepdims_4d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1
         }
       }
     },
@@ -21612,6 +21634,28 @@
         "values_logsumexp_signed_keepdims_2d": {
           "out_rows": 1,
           "out_cols": 1
+        },
+        "values_logsumexp_keepdims_3d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1
+        },
+        "values_logsumexp_signed_keepdims_3d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1
+        },
+        "values_logsumexp_keepdims_4d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1
+        },
+        "values_logsumexp_signed_keepdims_4d": {
+          "o1": 1,
+          "o2": 1,
+          "o3": 1,
+          "o4": 1
         }
       }
     }

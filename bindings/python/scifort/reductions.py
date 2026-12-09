@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""SciFort vector/matrix reductions with NumPy axes and broadcast weights."""
+"""SciFort rank-one through rank-four reductions with NumPy axes and weights."""
 import operator
 
 import numpy as np
@@ -51,12 +51,12 @@ def _buffers(out, shape, dtypes, inputs):
 
 
 class Reductions:
-    """Rank-one/two binary64 reductions returning status and named array results.
+    """Rank-one through rank-four reductions with status and named array results.
 
     Axes refer to the joint broadcast shape, following NumPy: None means all,
     an integer selects one axis, and a tuple selects unique axes (including ()).
     Scalar weights and singleton expansion are supported; the joint rank must
-    be one or two. Numerical NaNs retain native behavior and have status zero.
+    be between one and four. Numerical NaNs retain native behavior and have status zero.
     """
 
     def __init__(self, real, complex_values):
@@ -86,14 +86,14 @@ class Reductions:
 
     def _call(self, method, x, axis, b, keepdims, signed, out):
         original = [_array(x)]
-        if original[0].ndim not in (1, 2):
-            raise ValueError('x must have rank one or two')
+        if not 1 <= original[0].ndim <= 4:
+            raise ValueError('x must have rank one through four')
         if b is not None:
             original.append(_array(b))
         arrays = np.broadcast_arrays(*original)
         shape = arrays[0].shape
-        if len(shape) not in (1, 2):
-            raise ValueError('the joint broadcast rank must be one or two')
+        if not 1 <= len(shape) <= 4:
+            raise ValueError('the joint broadcast rank must be one through four')
         axes = _axes(axis, len(shape))
         dtype = np.complex128 if any(np.iscomplexobj(a) for a in original) else np.float64
         group = self._complex if dtype == np.complex128 else self._real
@@ -105,22 +105,25 @@ class Reductions:
                 extent for i, extent in enumerate(shape) if i not in axes)
         dtypes = {'logabs': np.float64, 'sign_value': dtype} if signed else {'value': dtype}
         buffers = _buffers(out, result_shape, dtypes, original)
-        matrix_shape = shape if len(shape) == 2 else (1, shape[0])
+        native_shape = shape if len(shape) >= 2 else (1, shape[0])
+        rank = len(native_shape)
         # Prepending a singleton dimension maps a vector axis to Fortran dim 2.
-        dims = np.array([a + (1 if len(shape) == 2 else 2) for a in axes], dtype=np.int32)
-        data = np.asfortranarray(arrays[0], dtype=dtype).reshape(matrix_shape, order='F')
-        matrix_result = matrix_shape
+        dims = np.array([a + (1 if len(shape) >= 2 else 2) for a in axes], dtype=np.int32)
+        data = np.asfortranarray(arrays[0], dtype=dtype).reshape(native_shape, order='F')
+        native_result = native_shape
         if reduction:
-            matrix_result = kept if len(shape) == 2 else (1, kept[0])
-        raw_out = {key: value.reshape(matrix_result, order='F') for key, value in buffers.items()}
+            native_result = kept if len(shape) >= 2 else (1, kept[0])
+        raw_out = {key: value.reshape(native_result, order='F') for key, value in buffers.items()}
         if reduction:
-            weights = (np.asfortranarray(arrays[1], dtype=dtype).reshape(matrix_shape, order='F')
-                       if b is not None else np.ones(matrix_shape, dtype=dtype, order='F'))
-            name = 'logsumexp_signed_keepdims_2d' if signed else 'logsumexp_keepdims_2d'
+            weights = (np.asfortranarray(arrays[1], dtype=dtype).reshape(native_shape, order='F')
+                       if b is not None else np.ones(native_shape, dtype=dtype, order='F'))
+            name = ('logsumexp_signed_keepdims' if signed else 'logsumexp_keepdims') + f'_{rank}d'
+            extents = (dict(out_rows=native_result[0], out_cols=native_result[1]) if rank == 2 else
+                       {f'o{i}': extent for i, extent in enumerate(native_result, 1)})
             result = getattr(group, name)(data, weights, int(b is not None), dims,
-                out_rows=matrix_result[0], out_cols=matrix_result[1], out=raw_out or None)
+                                         **extents, out=raw_out or None)
         else:
-            result = getattr(group, method + '_axes_2d')(data, dims, out=raw_out or None)
+            result = getattr(group, method + f'_axes_{rank}d')(data, dims, out=raw_out or None)
         outputs = {key: buffers[key] if key in buffers else value.reshape(result_shape, order='F')
                    for key, value in result.outputs.items()}
         return ArrayResult(result.status, outputs)

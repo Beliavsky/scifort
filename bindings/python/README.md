@@ -5549,7 +5549,7 @@ for shapes, output buffers, native limits and reference validation.
 ## Kept dimensions and NumPy-style reduction axes
 
 `api = Scifort(library_path)` exposes `api.reductions.logsumexp`, `softmax`
-and `log_softmax` for rank-one/two inputs. Log-sum-exp accepts optional
+and `log_softmax` for rank-one through rank-four inputs. Log-sum-exp accepts optional
 broadcast weights, NumPy axes (including negative indices and empty tuples),
 `keepdims` and `return_sign`. Results retain the usual status and named-output
 dictionary; whole reductions without kept dimensions have scalar array shape.

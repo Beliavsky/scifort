@@ -1,3 +1,13 @@
+## 2026-12-09 - Rank-three and rank-four reduction interfaces
+
+- Add sixteen real/complex reduction adapters for every axis subset in ranks
+  three and four, with signed sums, kept dimensions and normalizers.
+- Extend the Python reduction facade to joint broadcast ranks one through four.
+- Document constrained arrays, empty/error shapes and private helpers across
+  ninety native rank-three/rank-four procedures; preserve numerical statements.
+- Extend native/C agreement, C/C++ clients, buffer validation and focused native
+  regressions without changing the reusable generator or existing symbols.
+
 ## 2026-12-09 - Kept dimensions and ergonomic Python reductions
 
 - Add eight real/complex reduction interfaces for kept dimensions and explicit
