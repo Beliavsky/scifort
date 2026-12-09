@@ -14003,3 +14003,27 @@ differs from the high-precision reference by about 2.3e-13 relatively.
 The test stores the rounded reference, without adding a runtime mpmath
 dependency or copying its implementation. No SciPy, mpmath or other upstream
 implementation source is copied, translated or imported.
+
+## Lambert/Wright and vector/matrix reduction ABI transport (2026-12-07)
+
+Original MIT bridges `src/c_api/lambert_values_bridge.f90`,
+`src/c_api/real_reductions_bridge.f90` and
+`src/c_api/complex_reductions_bridge.f90` transport existing native values and
+rank-one/rank-two reductions. They retain native branch/tolerance and numerical
+conventions, provide reviewed shape/option contracts and keep native allocations
+inside Fortran. Generated adapters validate all allocated result shapes before
+publishing caller-owned outputs. The reusable generator is unchanged.
+
+Lambert/Wright retains its independent NIST DLMF 4.13 provenance. The original
+max-shift and compensated real/complex reduction kernels retain their existing
+provenance, including the SciPy 1.17 BSD-3-Clause complex log-softmax branch
+convention. The adapted source notice and full terms in
+`THIRD_PARTY_LICENSES.md` remain unchanged. MIT transport does not relicense
+those implementations. Native edits add vector/matrix shape and broadcast
+documentation only; declarations and executable statements are unchanged.
+
+Tests use installed SciPy 1.15.3 public numerical APIs, existing native
+regression assertions, defining Lambert residuals, normalization identities,
+signed cancellation and phase checks. No upstream numerical implementation,
+coefficients, algorithm or stopping rule is copied, translated or added for
+this transport batch. No new dependency is introduced.

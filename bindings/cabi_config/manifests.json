@@ -221,5 +221,8 @@
   "complex_zeta_values.json",
   "complex_elementary_values.json",
   "complex_spence_values.json",
-  "spence_values.json"
+  "spence_values.json",
+  "lambert_values.json",
+  "real_reductions.json",
+  "complex_reductions.json"
 ]

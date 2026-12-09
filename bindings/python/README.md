@@ -5545,3 +5545,15 @@ Spence uses the convention `Li_2(1-z)`. Native stable tails, logarithm cuts,
 signed zero and zero-multiplier rules are retained.
 See [elementary and Spence contracts](../../docs/elementary_spence_c_api.md)
 for shapes, output buffers, native limits and reference validation.
+
+## Lambert/Wright functions and vector/matrix reductions
+
+`api.lambert_values` exposes complex Lambert W and Wright omega single-point
+and array calls, plus dedicated real Wright omega calls. Lambert arrays use
+uniform integer branch and tolerance parameters.
+`api.real_reductions` and `api.complex_reductions` provide vector/matrix
+softmax, log-softmax and ordinary/signed log-sum-exp. Raw weighted methods
+require full matching weight arrays; matrix axes use the documented Fortran
+numbering. Native allocations are checked before output buffers are published.
+See [Lambert and reduction contracts](../../docs/lambert_reductions_c_api.md)
+for method names, shapes, weights, signs/phases, axis mapping and validation.

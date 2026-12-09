@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3724 |
+| exports | 3754 |
 | scalar | 1172 |
 | bulk | 1172 |
-| array_adapters | 2453 |
+| array_adapters | 2483 |
 | elementwise | 1172 |
-| python | 3631 |
+| python | 3661 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -764,6 +764,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_complex_polynomial_values_bridge | values_eval_sh_chebyu_array |  |  | scifort_complex_eval_sh_chebyu_array_f64 |  | complex_polynomial_values.eval_sh_chebyu_array |
 | scifort_complex_polynomial_values_bridge | values_eval_sh_jacobi_array |  |  | scifort_complex_eval_sh_jacobi_array_f64 |  | complex_polynomial_values.eval_sh_jacobi_array |
 | scifort_complex_polynomial_values_bridge | values_eval_sh_legendre_array |  |  | scifort_complex_eval_sh_legendre_array_f64 |  | complex_polynomial_values.eval_sh_legendre_array |
+| scifort_complex_reductions_bridge | values_log_softmax_1d |  |  | scifort_complex_log_softmax_1d_f64 |  | complex_reductions.log_softmax_1d |
+| scifort_complex_reductions_bridge | values_log_softmax_2d |  |  | scifort_complex_log_softmax_2d_f64 |  | complex_reductions.log_softmax_2d |
+| scifort_complex_reductions_bridge | values_logsumexp_1d |  |  | scifort_complex_logsumexp_1d_f64 |  | complex_reductions.logsumexp_1d |
+| scifort_complex_reductions_bridge | values_logsumexp_2d_all |  |  | scifort_complex_logsumexp_2d_all_f64 |  | complex_reductions.logsumexp_2d_all |
+| scifort_complex_reductions_bridge | values_logsumexp_2d_columns |  |  | scifort_complex_logsumexp_2d_columns_f64 |  | complex_reductions.logsumexp_2d_columns |
+| scifort_complex_reductions_bridge | values_logsumexp_2d_rows |  |  | scifort_complex_logsumexp_2d_rows_f64 |  | complex_reductions.logsumexp_2d_rows |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_1d |  |  | scifort_complex_logsumexp_signed_1d_f64 |  | complex_reductions.logsumexp_signed_1d |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_2d_all |  |  | scifort_complex_logsumexp_signed_2d_all_f64 |  | complex_reductions.logsumexp_signed_2d_all |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_2d_columns |  |  | scifort_complex_logsumexp_signed_2d_columns_f64 |  | complex_reductions.logsumexp_signed_2d_columns |
+| scifort_complex_reductions_bridge | values_logsumexp_signed_2d_rows |  |  | scifort_complex_logsumexp_signed_2d_rows_f64 |  | complex_reductions.logsumexp_signed_2d_rows |
+| scifort_complex_reductions_bridge | values_softmax_1d |  |  | scifort_complex_softmax_1d_f64 |  | complex_reductions.softmax_1d |
+| scifort_complex_reductions_bridge | values_softmax_2d |  |  | scifort_complex_softmax_2d_f64 |  | complex_reductions.softmax_2d |
 | scifort_complex_sine_values_bridge | values_shichi |  |  | scifort_complex_shichi_f64 |  | complex_sine_values.shichi |
 | scifort_complex_sine_values_bridge | values_shichi_array |  |  | scifort_complex_shichi_array_f64 |  | complex_sine_values.shichi_array |
 | scifort_complex_sine_values_bridge | values_sici |  |  | scifort_complex_sici_f64 |  | complex_sine_values.sici |
@@ -2565,6 +2577,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_kstwobign_probability_bridge | kstwobign_pdf | scifort_kstwobign_pdf_f64 | scifort_kstwobign_pdf_vec_f64 |  | scifort_kstwobign_pdf_elementwise_f64 | kstwobign.pdf |
 | scifort_kstwobign_probability_bridge | kstwobign_ppf | scifort_kstwobign_ppf_f64 | scifort_kstwobign_ppf_vec_f64 |  | scifort_kstwobign_ppf_elementwise_f64 | kstwobign.ppf |
 | scifort_kstwobign_probability_bridge | kstwobign_sf | scifort_kstwobign_sf_f64 | scifort_kstwobign_sf_vec_f64 |  | scifort_kstwobign_sf_elementwise_f64 | kstwobign.sf |
+| scifort_lambert_values_bridge | values_lambertw |  |  | scifort_complex_lambertw_f64 |  | lambert_values.lambertw |
+| scifort_lambert_values_bridge | values_lambertw_array |  |  | scifort_complex_lambertw_array_f64 |  | lambert_values.lambertw_array |
+| scifort_lambert_values_bridge | values_wrightomega |  |  | scifort_complex_wrightomega_f64 |  | lambert_values.wrightomega |
+| scifort_lambert_values_bridge | values_wrightomega_array |  |  | scifort_complex_wrightomega_array_f64 |  | lambert_values.wrightomega_array |
+| scifort_lambert_values_bridge | values_wrightomega_real |  |  | scifort_wrightomega_f64 |  | lambert_values.wrightomega_real |
+| scifort_lambert_values_bridge | values_wrightomega_real_array |  |  | scifort_wrightomega_array_f64 |  | lambert_values.wrightomega_real_array |
 | scifort_landau_probability_bridge | landau_cdf | scifort_landau_cdf_f64 | scifort_landau_cdf_vec_f64 |  | scifort_landau_cdf_elementwise_f64 | landau.cdf |
 | scifort_landau_probability_bridge | landau_isf | scifort_landau_isf_f64 | scifort_landau_isf_vec_f64 |  | scifort_landau_isf_elementwise_f64 | landau.isf |
 | scifort_landau_probability_bridge | landau_logcdf | scifort_landau_logcdf_f64 | scifort_landau_logcdf_vec_f64 |  | scifort_landau_logcdf_elementwise_f64 | landau.logcdf |
@@ -3138,6 +3156,18 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_rdist_probability_bridge | rdist_pdf | scifort_rdist_pdf_f64 | scifort_rdist_pdf_vec_f64 |  | scifort_rdist_pdf_elementwise_f64 | rdist.pdf |
 | scifort_rdist_probability_bridge | rdist_ppf | scifort_rdist_ppf_f64 | scifort_rdist_ppf_vec_f64 |  | scifort_rdist_ppf_elementwise_f64 | rdist.ppf |
 | scifort_rdist_probability_bridge | rdist_sf | scifort_rdist_sf_f64 | scifort_rdist_sf_vec_f64 |  | scifort_rdist_sf_elementwise_f64 | rdist.sf |
+| scifort_real_reductions_bridge | values_log_softmax_1d |  |  | scifort_log_softmax_1d_f64 |  | real_reductions.log_softmax_1d |
+| scifort_real_reductions_bridge | values_log_softmax_2d |  |  | scifort_log_softmax_2d_f64 |  | real_reductions.log_softmax_2d |
+| scifort_real_reductions_bridge | values_logsumexp_1d |  |  | scifort_logsumexp_1d_f64 |  | real_reductions.logsumexp_1d |
+| scifort_real_reductions_bridge | values_logsumexp_2d_all |  |  | scifort_logsumexp_2d_all_f64 |  | real_reductions.logsumexp_2d_all |
+| scifort_real_reductions_bridge | values_logsumexp_2d_columns |  |  | scifort_logsumexp_2d_columns_f64 |  | real_reductions.logsumexp_2d_columns |
+| scifort_real_reductions_bridge | values_logsumexp_2d_rows |  |  | scifort_logsumexp_2d_rows_f64 |  | real_reductions.logsumexp_2d_rows |
+| scifort_real_reductions_bridge | values_logsumexp_signed_1d |  |  | scifort_logsumexp_signed_1d_f64 |  | real_reductions.logsumexp_signed_1d |
+| scifort_real_reductions_bridge | values_logsumexp_signed_2d_all |  |  | scifort_logsumexp_signed_2d_all_f64 |  | real_reductions.logsumexp_signed_2d_all |
+| scifort_real_reductions_bridge | values_logsumexp_signed_2d_columns |  |  | scifort_logsumexp_signed_2d_columns_f64 |  | real_reductions.logsumexp_signed_2d_columns |
+| scifort_real_reductions_bridge | values_logsumexp_signed_2d_rows |  |  | scifort_logsumexp_signed_2d_rows_f64 |  | real_reductions.logsumexp_signed_2d_rows |
+| scifort_real_reductions_bridge | values_softmax_1d |  |  | scifort_softmax_1d_f64 |  | real_reductions.softmax_1d |
+| scifort_real_reductions_bridge | values_softmax_2d |  |  | scifort_softmax_2d_f64 |  | real_reductions.softmax_2d |
 | scifort_recipinvgauss_probability_bridge | recipinvgauss_cdf | scifort_recipinvgauss_cdf_f64 | scifort_recipinvgauss_cdf_vec_f64 |  | scifort_recipinvgauss_cdf_elementwise_f64 | recipinvgauss.cdf |
 | scifort_recipinvgauss_probability_bridge | recipinvgauss_isf | scifort_recipinvgauss_isf_f64 | scifort_recipinvgauss_isf_vec_f64 |  | scifort_recipinvgauss_isf_elementwise_f64 | recipinvgauss.isf |
 | scifort_recipinvgauss_probability_bridge | recipinvgauss_logcdf | scifort_recipinvgauss_logcdf_f64 | scifort_recipinvgauss_logcdf_vec_f64 |  | scifort_recipinvgauss_logcdf_elementwise_f64 | recipinvgauss.logcdf |

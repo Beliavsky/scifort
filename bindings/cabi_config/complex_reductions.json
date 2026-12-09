@@ -1,0 +1,437 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/complex_reductions_bridge.f90",
+  "module": "scifort_complex_reductions_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_complex_reductions",
+  "header_guard": "SCIFORT_GENERATED_COMPLEX_REDUCTIONS_H",
+  "functions": {},
+  "subroutines": {
+    "values_logsumexp_1d": {
+      "symbol": "scifort_complex_logsumexp_1d_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_1d with reviewed output shapes."
+    },
+    "values_logsumexp_2d_all": {
+      "symbol": "scifort_complex_logsumexp_2d_all_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_2d_all with reviewed output shapes."
+    },
+    "values_logsumexp_2d_columns": {
+      "symbol": "scifort_complex_logsumexp_2d_columns_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "value": [
+          "n_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_2d_columns with reviewed output shapes."
+    },
+    "values_logsumexp_2d_rows": {
+      "symbol": "scifort_complex_logsumexp_2d_rows_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "value": [
+          "n_rows"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_2d_rows with reviewed output shapes."
+    },
+    "values_logsumexp_signed_1d": {
+      "symbol": "scifort_complex_logsumexp_signed_1d_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "b": [
+          "n"
+        ],
+        "logabs": [
+          "one"
+        ],
+        "sign_value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_signed_1d with reviewed output shapes."
+    },
+    "values_logsumexp_signed_2d_all": {
+      "symbol": "scifort_complex_logsumexp_signed_2d_all_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        },
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "logabs": [
+          "one"
+        ],
+        "sign_value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_signed_2d_all with reviewed output shapes."
+    },
+    "values_logsumexp_signed_2d_columns": {
+      "symbol": "scifort_complex_logsumexp_signed_2d_columns_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "logabs": [
+          "n_cols"
+        ],
+        "sign_value": [
+          "n_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_signed_2d_columns with reviewed output shapes."
+    },
+    "values_logsumexp_signed_2d_rows": {
+      "symbol": "scifort_complex_logsumexp_signed_2d_rows_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "b": [
+          "n_rows",
+          "n_cols"
+        ],
+        "logabs": [
+          "n_rows"
+        ],
+        "sign_value": [
+          "n_rows"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "logabs",
+        "sign_value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex logsumexp_signed_2d_rows with reviewed output shapes."
+    },
+    "values_softmax_1d": {
+      "symbol": "scifort_complex_softmax_1d_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "value": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex softmax_1d with reviewed output shapes."
+    },
+    "values_softmax_2d": {
+      "symbol": "scifort_complex_softmax_2d_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex softmax_2d with reviewed output shapes."
+    },
+    "values_log_softmax_1d": {
+      "symbol": "scifort_complex_log_softmax_1d_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n"
+        ],
+        "value": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex log_softmax_1d with reviewed output shapes."
+    },
+    "values_log_softmax_2d": {
+      "symbol": "scifort_complex_log_softmax_2d_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 0
+        },
+        {
+          "name": "n_cols",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_rows",
+          "n_cols"
+        ],
+        "value": [
+          "n_rows",
+          "n_cols"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "description": "Evaluate native complex log_softmax_2d with reviewed output shapes."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "n": "vector length; zero is permitted",
+    "n_rows": "matrix row count; zero is permitted",
+    "n_cols": "matrix column count; zero is permitted",
+    "one": "whole-reduction output extent; must equal one",
+    "x": "logarithmic inputs or values to normalize",
+    "b": "weights with exactly the input shape; ignored when has_b is zero",
+    "has_b": "zero omits weights; one applies b",
+    "axis": "zero normalizes all entries; one reduces rows; two reduces columns",
+    "value": "native reduction or normalization result",
+    "logabs": "log absolute exponential sum",
+    "sign_value": "real sign or complex unit phase; zero for zero sum",
+    "status": "0 valid call; 1 invalid shape/option; 3 unexpected native result shape"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/complex_reductions_generated.f90",
+    "header": "include/scifort_generated_complex_reductions.h",
+    "coverage": "bindings/cabi_config/complex_reductions_coverage.json",
+    "shape_documentation": "docs/complex_reductions_shapes.md"
+  }
+}

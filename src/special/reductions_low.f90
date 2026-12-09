@@ -220,8 +220,11 @@ module scifort_special_reductions_low
 contains
 
     pure function logsumexp_1d(x, b) result(value)
-        real(dp), intent(in) :: x(:) !! one-dimensional values to reduce
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional values to reduce
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         real(dp) :: value
 
         real(dp), allocatable :: terms(:)
@@ -249,8 +252,12 @@ contains
     end function logsumexp_1d
 
     pure function logsumexp_2d_all(x, b) result(value)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values reduced over both dimensions
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values reduced over both dimensions
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         real(dp) :: value
 
         real(dp), allocatable :: terms(:, :)
@@ -279,9 +286,16 @@ contains
     end function logsumexp_2d_all
 
     pure function logsumexp_2d_dim(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         real(dp), allocatable :: values(:)
 
         integer :: i
@@ -344,10 +358,13 @@ contains
     end function logsumexp_2d_dim
 
     pure subroutine logsumexp_signed_1d(x, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:) !! one-dimensional values to reduce
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional values to reduce
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of the weighted exponential sum: -1, 0, or +1
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         logical :: ok
         real(dp), allocatable :: terms(:)
@@ -367,10 +384,14 @@ contains
     end subroutine logsumexp_signed_1d
 
     pure subroutine logsumexp_signed_2d_all(x, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values reduced over both dimensions
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values reduced over both dimensions
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of the weighted exponential sum: -1, 0, or +1
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         logical :: ok
         real(dp), allocatable :: terms(:, :)
@@ -391,11 +412,18 @@ contains
     end subroutine logsumexp_signed_2d_all
 
     pure subroutine logsumexp_signed_2d_dim(x, dim, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        real(dp), allocatable, intent(out) :: logabs(:) !! log-absolute reduced sums
-        real(dp), allocatable, intent(out) :: sign_value(:) !! signs along the reduced dimension
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        real(dp), allocatable, intent(out) :: logabs(:) !! shape (r); log absolute exponential sum
+        real(dp), allocatable, intent(out) :: sign_value(:) !! shape (r); sign of exponential sum
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         integer :: i
         logical :: ok
@@ -446,9 +474,18 @@ contains
     end subroutine logsumexp_signed_2d_dim
 
     pure function logsumexp_keepdims_2d(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         real(dp), allocatable :: values(:, :)
 
         integer :: i
@@ -520,11 +557,20 @@ contains
     end function logsumexp_keepdims_2d
 
     pure subroutine logsumexp_signed_keepdims_2d(x, dims, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :) !! log-absolute sums with reduced dimensions retained
-        real(dp), allocatable, intent(out) :: sign_value(:, :) !! signs with reduced dimensions retained
-        real(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable weights multiplying exp(x)
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :) !! shape (r1,r2); log absolute exponential sum
+        real(dp), allocatable, intent(out) :: sign_value(:, :) !! shape (r1,r2); sign of exponential sum
+        real(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         integer :: i
         integer :: j
@@ -598,10 +644,14 @@ contains
     end subroutine logsumexp_signed_keepdims_2d
 
     pure subroutine broadcast_real_terms_1d(x, b, terms, weights, ok)
-        real(dp), intent(in) :: x(:) !! one-dimensional logarithmic terms to broadcast
-        real(dp), intent(in) :: b(..) !! scalar or rank-1 weights broadcast jointly with x
-        real(dp), allocatable, intent(out) :: terms(:) !! input terms broadcast to the joint shape
-        real(dp), allocatable, intent(out) :: weights(:) !! weights broadcast to the joint shape
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        !! Success uses the joint extents j (or j1,j2); failure sets those extents to zero.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional logarithmic terms to broadcast
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
+        real(dp), allocatable, intent(out) :: terms(:) !! shape (j); broadcast logarithmic terms
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (j); broadcast exponential weights
         logical, intent(out) :: ok !! true when x and b have a NumPy-compatible joint shape
 
         integer :: i
@@ -638,10 +688,15 @@ contains
     end subroutine broadcast_real_terms_1d
 
     pure subroutine broadcast_real_terms_2d(x, b, terms, weights, ok)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional logarithmic terms to broadcast
-        real(dp), intent(in) :: b(..) !! scalar, trailing-vector, or rank-2 weights
-        real(dp), allocatable, intent(out) :: terms(:, :) !! input terms broadcast to the joint shape
-        real(dp), allocatable, intent(out) :: weights(:, :) !! weights broadcast to the joint shape
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! Success uses the joint extents j (or j1,j2); failure sets those extents to zero.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional logarithmic terms to broadcast
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
+        real(dp), allocatable, intent(out) :: terms(:, :) !! shape (j1,j2); broadcast logarithmic terms
+        real(dp), allocatable, intent(out) :: weights(:, :) !! shape (j1,j2); broadcast exponential weights
         logical, intent(out) :: ok !! true when x and b have a NumPy-compatible joint shape
 
         integer :: b1
@@ -712,7 +767,9 @@ contains
     end subroutine broadcast_real_terms_2d
 
     pure function reduction_dims_mode(dims) result(mode)
-        integer, intent(in) :: dims(:) !! Fortran dimensions to reduce
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions to reduce
         integer :: mode
 
         if (size(dims) == 0) then
@@ -738,7 +795,9 @@ contains
     end function reduction_dims_mode
 
     pure subroutine allocate_keepdims_real(values, n1, n2, mode)
-        real(dp), allocatable, intent(out) :: values(:, :) !! allocated keepdims result
+        !! n1,n2>=0. (r1,r2)=(n1,n2) for mode 0, (1,n2) for mode 1, (n1,1) for mode 2.
+        !! (r1,r2)=(1,1) for mode>=3, (0,0) for mode<0.
+        real(dp), allocatable, intent(out) :: values(:, :) !! shape (r1,r2); allocated keepdims result
         integer, intent(in) :: n1 !! unreduced first-dimension extent
         integer, intent(in) :: n2 !! unreduced second-dimension extent
         integer, intent(in) :: mode !! reduction mode from reduction_dims_mode
@@ -757,10 +816,12 @@ contains
     end subroutine allocate_keepdims_real
 
     pure subroutine logsumexp_core(x, logabs, sign_value, b)
-        real(dp), intent(in) :: x(:) !! one-dimensional logarithmic terms
+        !! n=size(x); n>=0; empty input is permitted.
+        !! When b is present, size(b)=n; this private kernel does not broadcast.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional logarithmic terms
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         real(dp), intent(out) :: sign_value !! sign of the weighted exponential sum
-        real(dp), intent(in), optional :: b(:) !! optional weights multiplying exp(x)
+        real(dp), intent(in), optional :: b(:) !! shape (n); optional weights multiplying exp(x)
 
         integer :: i
         logical :: active
@@ -910,7 +971,8 @@ contains
     end subroutine compensated_add
 
     pure function softmax_1d(x) result(values)
-        real(dp), intent(in) :: x(:) !! one-dimensional values to normalize
+        !! n=size(x); n>=0; empty input is permitted.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional values to normalize
         real(dp), allocatable :: values(:)
 
         real(dp) :: maximum_value
@@ -935,7 +997,8 @@ contains
     end function softmax_1d
 
     pure function softmax_2d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to normalize
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to normalize
         integer, intent(in), optional :: dim !! reduced dimension; absent normalizes all values
         real(dp), allocatable :: values(:, :)
 
@@ -973,8 +1036,11 @@ contains
     end function softmax_2d
 
     pure function softmax_2d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         real(dp), allocatable :: values(:, :)
 
         integer :: mode
@@ -1000,7 +1066,8 @@ contains
     end function softmax_2d_dims
 
     pure function log_softmax_1d(x) result(values)
-        real(dp), intent(in) :: x(:) !! one-dimensional values to log-normalize
+        !! n=size(x); n>=0; empty input is permitted.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional values to log-normalize
         real(dp), allocatable :: values(:)
 
         integer :: i
@@ -1036,7 +1103,8 @@ contains
     end function log_softmax_1d
 
     pure function log_softmax_2d(x, dim) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to log-normalize
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to log-normalize
         integer, intent(in), optional :: dim !! reduced dimension; absent normalizes all values
         real(dp), allocatable :: values(:, :)
 
@@ -1088,8 +1156,11 @@ contains
 
 
     pure function log_softmax_2d_dims(x, dims) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional values to log-normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         real(dp), allocatable :: values(:, :)
 
         integer :: mode
@@ -1116,80 +1187,129 @@ contains
 
 
     pure function logsumexp_real_1d_complex_b(x, b) result(value)
-        real(dp), intent(in) :: x(:) !! one-dimensional real values to reduce
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional real values to reduce
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp) :: value
 
         value = logsumexp_complex_1d(cmplx(x, 0.0_dp, kind=dp), b)
     end function logsumexp_real_1d_complex_b
 
     pure function logsumexp_real_2d_all_complex_b(x, b) result(value)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional real values reduced over both dimensions
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional real values reduced over both dimensions
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp) :: value
 
         value = logsumexp_complex_2d_all(cmplx(x, 0.0_dp, kind=dp), b)
     end function logsumexp_real_2d_all_complex_b
 
     pure function logsumexp_real_2d_dim_complex_b(x, dim, b) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional real values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional real values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: values(:)
 
         values = logsumexp_complex_2d_dim(cmplx(x, 0.0_dp, kind=dp), dim, b)
     end function logsumexp_real_2d_dim_complex_b
 
     pure subroutine logsumexp_signed_real_1d_complex_b(x, logabs, phase, b)
-        real(dp), intent(in) :: x(:) !! one-dimensional real values to reduce
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:) !! shape (n); one-dimensional real values to reduce
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! complex unit phase of the weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         call logsumexp_signed_complex_1d(cmplx(x, 0.0_dp, kind=dp), logabs, phase, b)
     end subroutine logsumexp_signed_real_1d_complex_b
 
     pure subroutine logsumexp_signed_real_2d_all_complex_b(x, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional real values reduced over both dimensions
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional real values reduced over both dimensions
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! complex unit phase of the weighted exponential sum
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         call logsumexp_signed_complex_2d_all(cmplx(x, 0.0_dp, kind=dp), logabs, phase, b)
     end subroutine logsumexp_signed_real_2d_all_complex_b
 
     pure subroutine logsumexp_signed_real_2d_dim_complex_b(x, dim, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional real values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional real values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        real(dp), allocatable, intent(out) :: logabs(:) !! log-magnitudes along the reduced dimension
-        complex(dp), allocatable, intent(out) :: phase(:) !! unit phases along the reduced dimension
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        real(dp), allocatable, intent(out) :: logabs(:) !! shape (r); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: phase(:) !! shape (r); unit phase of exponential sum
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         call logsumexp_signed_complex_2d_dim(cmplx(x, 0.0_dp, kind=dp), dim, logabs, phase, b)
     end subroutine logsumexp_signed_real_2d_dim_complex_b
 
     pure function logsumexp_keepdims_real_2d_complex_b(x, dims, b) result(values)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional real values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional real values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: values(:, :)
 
         values = logsumexp_keepdims_complex_2d(cmplx(x, 0.0_dp, kind=dp), dims, b)
     end function logsumexp_keepdims_real_2d_complex_b
 
     pure subroutine logsumexp_signed_keepdims_real_2d_complex_b(x, dims, logabs, phase, b)
-        real(dp), intent(in) :: x(:, :) !! two-dimensional real values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :) !! log-magnitudes with reduced dimensions retained
-        complex(dp), allocatable, intent(out) :: phase(:, :) !! unit phases with reduced dimensions retained
-        complex(dp), intent(in) :: b(..) !! scalar or broadcastable complex exponential weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        real(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional real values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :) !! shape (r1,r2); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: phase(:, :) !! shape (r1,r2); unit phase of exponential sum
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         call logsumexp_signed_keepdims_complex_2d(cmplx(x, 0.0_dp, kind=dp), dims, logabs, phase, b)
     end subroutine logsumexp_signed_keepdims_real_2d_complex_b
 
     pure function logsumexp_complex_1d(x, b) result(value)
-        complex(dp), intent(in) :: x(:) !! one-dimensional complex values to reduce
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional complex values to reduce
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp) :: value
 
         complex(dp), allocatable :: terms(:)
@@ -1212,8 +1332,11 @@ contains
     end function logsumexp_complex_1d
 
     pure function logsumexp_complex_1d_real_b(x, b) result(value)
-        complex(dp), intent(in) :: x(:) !! one-dimensional complex values to reduce
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional complex values to reduce
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: complex_b(:)
         complex(dp) :: value
 
@@ -1230,8 +1353,12 @@ contains
     end function logsumexp_complex_1d_real_b
 
     pure function logsumexp_complex_2d_all(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values reduced over both dimensions
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values reduced over both dimensions
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp) :: value
 
         complex(dp), allocatable :: terms(:, :)
@@ -1255,8 +1382,12 @@ contains
     end function logsumexp_complex_2d_all
 
     pure function logsumexp_complex_2d_all_real_b(x, b) result(value)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values reduced over both dimensions
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values reduced over both dimensions
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: complex_b1(:)
         complex(dp), allocatable :: complex_b2(:, :)
         complex(dp) :: value
@@ -1278,9 +1409,16 @@ contains
     end function logsumexp_complex_2d_all_real_b
 
     pure function logsumexp_complex_2d_dim(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: values(:)
 
         complex(dp), allocatable :: terms(:, :)
@@ -1335,9 +1473,16 @@ contains
     end function logsumexp_complex_2d_dim
 
     pure function logsumexp_complex_2d_dim_real_b(x, dim, b) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: complex_b1(:)
         complex(dp), allocatable :: complex_b2(:, :)
         complex(dp), allocatable :: values(:)
@@ -1368,10 +1513,13 @@ contains
     end function logsumexp_complex_2d_dim_real_b
 
     pure subroutine logsumexp_signed_complex_1d(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:) !! one-dimensional complex values to reduce
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional complex values to reduce
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! complex unit phase of the weighted exponential sum
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: terms(:)
         complex(dp), allocatable :: weights(:)
@@ -1391,10 +1539,13 @@ contains
     end subroutine logsumexp_signed_complex_1d
 
     pure subroutine logsumexp_signed_complex_1d_real_b(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:) !! one-dimensional complex values to reduce
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional complex values to reduce
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! complex unit phase of the weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: complex_b1(:)
 
@@ -1412,10 +1563,14 @@ contains
     end subroutine logsumexp_signed_complex_1d_real_b
 
     pure subroutine logsumexp_signed_complex_2d_all(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values reduced over both dimensions
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values reduced over both dimensions
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! complex unit phase of the weighted exponential sum
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: terms(:, :)
         complex(dp), allocatable :: weights(:, :)
@@ -1436,10 +1591,14 @@ contains
     end subroutine logsumexp_signed_complex_2d_all
 
     pure subroutine logsumexp_signed_complex_2d_all_real_b(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values reduced over both dimensions
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values reduced over both dimensions
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! complex unit phase of the weighted exponential sum
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: complex_b1(:)
         complex(dp), allocatable :: complex_b2(:, :)
@@ -1462,11 +1621,18 @@ contains
     end subroutine logsumexp_signed_complex_2d_all_real_b
 
     pure subroutine logsumexp_signed_complex_2d_dim(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        real(dp), allocatable, intent(out) :: logabs(:) !! log-magnitudes along the reduced dimension
-        complex(dp), allocatable, intent(out) :: phase(:) !! unit phases along the reduced dimension
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        real(dp), allocatable, intent(out) :: logabs(:) !! shape (r); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: phase(:) !! shape (r); unit phase of exponential sum
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: terms(:, :)
         complex(dp), allocatable :: weights(:, :)
@@ -1516,11 +1682,18 @@ contains
     end subroutine logsumexp_signed_complex_2d_dim
 
     pure subroutine logsumexp_signed_complex_2d_dim_real_b(x, dim, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! r=j2 for dim=1, r=j1 for dim=2; absent b uses j1=n1, j2=n2.
+        !! Invalid weights use the corresponding original input extent for error outputs.
+        !! Invalid dim gives r=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
         integer, intent(in) :: dim !! Fortran dimension to reduce, either 1 or 2
-        real(dp), allocatable, intent(out) :: logabs(:) !! log-magnitudes along the reduced dimension
-        complex(dp), allocatable, intent(out) :: phase(:) !! unit phases along the reduced dimension
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        real(dp), allocatable, intent(out) :: logabs(:) !! shape (r); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: phase(:) !! shape (r); unit phase of exponential sum
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: complex_b1(:)
         complex(dp), allocatable :: complex_b2(:, :)
@@ -1552,9 +1725,18 @@ contains
     end subroutine logsumexp_signed_complex_2d_dim_real_b
 
     pure function logsumexp_keepdims_complex_2d(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: values(:, :)
 
         complex(dp), allocatable :: terms(:, :)
@@ -1580,9 +1762,18 @@ contains
     end function logsumexp_keepdims_complex_2d
 
     pure function logsumexp_keepdims_complex_2d_real_b(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
         complex(dp), allocatable :: complex_b1(:)
         complex(dp), allocatable :: complex_b2(:, :)
         complex(dp), allocatable :: values(:, :)
@@ -1606,8 +1797,14 @@ contains
     end function logsumexp_keepdims_complex_2d_real_b
 
     pure function logsumexp_keepdims_complex_2d_full(x, dims, b) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
         complex(dp), intent(in), optional :: b(:, :) !! optional fully broadcast complex weights
         complex(dp), allocatable :: values(:, :)
 
@@ -1661,11 +1858,20 @@ contains
     end function logsumexp_keepdims_complex_2d_full
 
     pure subroutine logsumexp_signed_keepdims_complex_2d(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :) !! log-magnitudes with reduced dimensions retained
-        complex(dp), allocatable, intent(out) :: phase(:, :) !! unit phases with reduced dimensions retained
-        complex(dp), intent(in), optional :: b(..) !! optional scalar or broadcastable complex weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :) !! shape (r1,r2); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: phase(:, :) !! shape (r1,r2); unit phase of exponential sum
+        complex(dp), intent(in), optional :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: terms(:, :)
         complex(dp), allocatable :: weights(:, :)
@@ -1691,11 +1897,20 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_2d
 
     pure subroutine logsumexp_signed_keepdims_complex_2d_real_b(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :) !! log-magnitudes with reduced dimensions retained
-        complex(dp), allocatable, intent(out) :: phase(:, :) !! unit phases with reduced dimensions retained
-        real(dp), intent(in) :: b(..) !! scalar or broadcastable real exponential weights
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :) !! shape (r1,r2); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: phase(:, :) !! shape (r1,r2); unit phase of exponential sum
+        real(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
 
         complex(dp), allocatable :: complex_b1(:)
         complex(dp), allocatable :: complex_b2(:, :)
@@ -1721,10 +1936,16 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_2d_real_b
 
     pure subroutine logsumexp_signed_keepdims_complex_2d_full(x, dims, logabs, phase, b)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to reduce
-        integer, intent(in) :: dims(:) !! reduced dimensions retained with extent one
-        real(dp), allocatable, intent(out) :: logabs(:, :) !! log-magnitudes with reduced dimensions retained
-        complex(dp), allocatable, intent(out) :: phase(:, :) !! unit phases with reduced dimensions retained
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        !! r1,r2 are the joint extents with each reduced axis replaced by one.
+        !! Incompatible weights use the original n1,n2 before replacing reduced axes.
+        !! Invalid dimension sets give r1=r2=0.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to reduce
+        integer, intent(in) :: dims(:) !! shape (nd); reduced dimensions retained with extent one
+        real(dp), allocatable, intent(out) :: logabs(:, :) !! shape (r1,r2); log absolute exponential sum
+        complex(dp), allocatable, intent(out) :: phase(:, :) !! shape (r1,r2); unit phase of exponential sum
         complex(dp), intent(in), optional :: b(:, :) !! optional fully broadcast complex weights
 
         complex(dp), allocatable :: reduced_phase(:)
@@ -1781,10 +2002,14 @@ contains
     end subroutine logsumexp_signed_keepdims_complex_2d_full
 
     pure subroutine broadcast_complex_terms_1d(x, b, terms, weights, ok)
-        complex(dp), intent(in) :: x(:) !! one-dimensional logarithmic terms to broadcast
-        complex(dp), intent(in) :: b(..) !! scalar or rank-1 weights broadcast jointly with x
-        complex(dp), allocatable, intent(out) :: terms(:) !! input terms broadcast to the joint shape
-        complex(dp), allocatable, intent(out) :: weights(:) !! weights broadcast to the joint shape
+        !! n=size(x); n>=0; empty input is permitted.
+        !! Weights may be scalar or rank one; lengths must agree or one must be one.
+        !! j is the joint broadcast length; incompatible weights follow the error path.
+        !! Success uses the joint extents j (or j1,j2); failure sets those extents to zero.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional logarithmic terms to broadcast
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
+        complex(dp), allocatable, intent(out) :: terms(:) !! shape (j); broadcast logarithmic terms
+        complex(dp), allocatable, intent(out) :: weights(:) !! shape (j); broadcast exponential weights
         logical, intent(out) :: ok !! true when x and b have a NumPy-compatible joint shape
 
         integer :: i
@@ -1821,10 +2046,15 @@ contains
     end subroutine broadcast_complex_terms_1d
 
     pure subroutine broadcast_complex_terms_2d(x, b, terms, weights, ok)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional logarithmic terms to broadcast
-        complex(dp), intent(in) :: b(..) !! scalar, trailing-vector, or rank-2 weights
-        complex(dp), allocatable, intent(out) :: terms(:, :) !! input terms broadcast to the joint shape
-        complex(dp), allocatable, intent(out) :: weights(:, :) !! weights broadcast to the joint shape
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! Weights may be scalar, rank one (trailing axis), or rank two.
+        !! Aligned extents must match, or either must be one; x may expand.
+        !! j1,j2 are the joint broadcast extents; incompatible weights follow the error path.
+        !! Success uses the joint extents j (or j1,j2); failure sets those extents to zero.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional logarithmic terms to broadcast
+        complex(dp), intent(in) :: b(..) !! weights multiplying exp(x); scalar or broadcastable
+        complex(dp), allocatable, intent(out) :: terms(:, :) !! shape (j1,j2); broadcast logarithmic terms
+        complex(dp), allocatable, intent(out) :: weights(:, :) !! shape (j1,j2); broadcast exponential weights
         logical, intent(out) :: ok !! true when x and b have a NumPy-compatible joint shape
 
         integer :: b1
@@ -1895,7 +2125,9 @@ contains
     end subroutine broadcast_complex_terms_2d
 
     pure subroutine allocate_keepdims_complex(values, n1, n2, mode)
-        complex(dp), allocatable, intent(out) :: values(:, :) !! allocated keepdims result
+        !! n1,n2>=0. (r1,r2)=(n1,n2) for mode 0, (1,n2) for mode 1, (n1,1) for mode 2.
+        !! (r1,r2)=(1,1) for mode>=3, (0,0) for mode<0.
+        complex(dp), allocatable, intent(out) :: values(:, :) !! shape (r1,r2); allocated keepdims result
         integer, intent(in) :: n1 !! unreduced first-dimension extent
         integer, intent(in) :: n2 !! unreduced second-dimension extent
         integer, intent(in) :: mode !! reduction mode from reduction_dims_mode
@@ -1914,10 +2146,12 @@ contains
     end subroutine allocate_keepdims_complex
 
     pure subroutine logsumexp_complex_core(x, logabs, phase, b)
-        complex(dp), intent(in) :: x(:) !! one-dimensional complex logarithmic terms
+        !! n=size(x); n>=0; empty input is permitted.
+        !! When b is present, size(b)=n; this private kernel does not broadcast.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional complex logarithmic terms
         real(dp), intent(out) :: logabs !! logarithm of the absolute weighted exponential sum
         complex(dp), intent(out) :: phase !! complex unit phase of the weighted exponential sum
-        complex(dp), intent(in), optional :: b(:) !! optional complex weights multiplying exp(x)
+        complex(dp), intent(in), optional :: b(:) !! shape (n); optional complex weights multiplying exp(x)
 
         integer :: i
         logical :: active
@@ -2052,7 +2286,8 @@ contains
     end function complex_has_nan
 
     pure function softmax_complex_1d(x) result(values)
-        complex(dp), intent(in) :: x(:) !! one-dimensional complex values to normalize
+        !! n=size(x); n>=0; empty input is permitted.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional complex values to normalize
         complex(dp), allocatable :: values(:)
 
         complex(dp) :: normalizer
@@ -2068,7 +2303,8 @@ contains
     end function softmax_complex_1d
 
     pure function softmax_complex_2d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to normalize
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to normalize
         integer, intent(in), optional :: dim !! reduced dimension; absent normalizes all values
         complex(dp), allocatable :: values(:, :)
 
@@ -2099,8 +2335,11 @@ contains
     end function softmax_complex_2d
 
     pure function softmax_complex_2d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         complex(dp), allocatable :: values(:, :)
 
         integer :: mode
@@ -2128,7 +2367,8 @@ contains
     ! Complex max-shift branch semantics follow SciPy 1.17.0 _logsumexp.py.
     ! SciPy's BSD-3-Clause notice is reproduced in THIRD_PARTY_LICENSES.md.
     pure function log_softmax_complex_1d(x) result(values)
-        complex(dp), intent(in) :: x(:) !! one-dimensional complex values to log-normalize
+        !! n=size(x); n>=0; empty input is permitted.
+        complex(dp), intent(in) :: x(:) !! shape (n); one-dimensional complex values to log-normalize
         complex(dp), allocatable :: values(:)
 
         integer :: i
@@ -2169,7 +2409,8 @@ contains
     end function log_softmax_complex_1d
 
     pure function log_softmax_complex_2d(x, dim) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to log-normalize
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to log-normalize
         integer, intent(in), optional :: dim !! reduced dimension; absent normalizes all values
         complex(dp), allocatable :: values(:, :)
 
@@ -2201,8 +2442,11 @@ contains
 
 
     pure function log_softmax_complex_2d_dims(x, dims) result(values)
-        complex(dp), intent(in) :: x(:, :) !! two-dimensional complex values to log-normalize
-        integer, intent(in) :: dims(:) !! Fortran dimensions normalized jointly
+        !! n1=size(x,1), n2=size(x,2); both extents may be zero.
+        !! nd=size(dims)>=0; valid dimensions are unique entries from {1,2}.
+        !! Empty dims means no reduction; invalid sets use the documented error path.
+        complex(dp), intent(in) :: x(:, :) !! shape (n1,n2); two-dimensional complex values to log-normalize
+        integer, intent(in) :: dims(:) !! shape (nd); Fortran dimensions normalized jointly
         complex(dp), allocatable :: values(:, :)
 
         integer :: mode

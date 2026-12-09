@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/lambert_values_bridge.f90",
+  "module": "scifort_lambert_values_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_lambert_values",
+  "header_guard": "SCIFORT_GENERATED_LAMBERT_VALUES_H",
+  "functions": {},
+  "subroutines": {
+    "values_lambertw": {
+      "symbol": "scifort_complex_lambertw_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native lambertw at one point."
+    },
+    "values_lambertw_array": {
+      "symbol": "scifort_complex_lambertw_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native lambertw in arrays."
+    },
+    "values_wrightomega": {
+      "symbol": "scifort_complex_wrightomega_f64",
+      "dimensions": [
+        {
+          "name": "one",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "z": [
+          "one"
+        ],
+        "value": [
+          "one"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wrightomega at one point."
+    },
+    "values_wrightomega_array": {
+      "symbol": "scifort_complex_wrightomega_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "z": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wrightomega in arrays."
+    },
+    "values_wrightomega_real": {
+      "symbol": "scifort_wrightomega_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wrightomega_real at one point.",
+      "scalar_only": true
+    },
+    "values_wrightomega_real_array": {
+      "symbol": "scifort_wrightomega_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "count"
+        ],
+        "value": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "shape_contract": true,
+      "description": "Evaluate native wrightomega_real in arrays."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "one": "single-point extent; must equal one",
+    "count": "paired array length; zero is permitted",
+    "z": "complex Lambert or Wright evaluation argument",
+    "x": "real Wright omega argument",
+    "k": "integer Lambert W branch index; default zero in Python",
+    "tol": "positive finite requested tolerance; native minimum is eight times epsilon",
+    "value": "native function value; numerical NaNs and infinities are retained",
+    "status": "0 valid call including numerical NaNs; 1 invalid transport shape"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/lambert_values_generated.f90",
+    "header": "include/scifort_generated_lambert_values.h",
+    "coverage": "bindings/cabi_config/lambert_values_coverage.json",
+    "shape_documentation": "docs/lambert_values_shapes.md"
+  }
+}

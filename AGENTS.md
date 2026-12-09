@@ -154,7 +154,8 @@ Never trade away correctness or provenance merely to add more functions.
   Struve/Wright-Bessel/Bessel-misc value and Lambda-sequence bridges, and reviewed
   complex error/Fresnel and complex exponential/sine-integral value bridges,
   plus reviewed complex gamma/digamma/zeta value bridges and complex elementary
-  and real/complex Spence value bridges.
+  and real/complex Spence value bridges, Lambert/Wright value bridges and
+  reviewed rank-one/rank-two real/complex reduction bridges.
   Keep readable shape comments
   and follow `tools/cabi_generator/README.md`. Do not apply the prototype broadly or treat
   conditional prose as verified assertions.

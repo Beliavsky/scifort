@@ -1,3 +1,15 @@
+## 2026-12-07 - Lambert/Wright and vector/matrix reduction interfaces
+
+- Add 30 C/Python interfaces for Lambert W/Wright omega and rank-one/rank-two
+  real/complex softmax, log-softmax and ordinary/signed log-sum-exp reductions.
+- Preserve branch/tolerance conventions, compensated weighted sums and phases;
+  validate native allocations before publishing caller-owned result arrays.
+- Document native vector/matrix shapes, broadcasting, empty/error results and
+  private helpers, with reviewed structured contracts on the new bridges.
+- Check native/C agreement, C/C++ clients, reference values, cancellation,
+  axes, buffers and four native regressions in checked and optimized builds.
+- Preserve numerical statements, BSD attribution and reusable generator code.
+
 ## 2026-12-07 - Complex elementary and Spence interfaces
 
 - Add 16 C/Python interfaces for complex normal CDF/log-CDF, expm1/log1p,

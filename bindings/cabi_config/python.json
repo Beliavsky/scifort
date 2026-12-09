@@ -21478,6 +21478,126 @@
       ],
       "prefix": "values_",
       "defaults": {}
+    },
+    "lambert_values": {
+      "manifests": [
+        "bindings/cabi_config/lambert_values.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_lambertw": {
+          "k": 0,
+          "tol": 1.7763568394002505e-15
+        },
+        "values_lambertw_array": {
+          "k": 0,
+          "tol": 1.7763568394002505e-15
+        }
+      }
+    },
+    "real_reductions": {
+      "manifests": [
+        "bindings/cabi_config/real_reductions.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_logsumexp_1d": {
+          "has_b": 0
+        },
+        "values_logsumexp_2d_all": {
+          "has_b": 0
+        },
+        "values_logsumexp_2d_columns": {
+          "has_b": 0
+        },
+        "values_logsumexp_2d_rows": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_1d": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_2d_all": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_2d_columns": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_2d_rows": {
+          "has_b": 0
+        },
+        "values_softmax_2d": {
+          "axis": 0
+        },
+        "values_log_softmax_2d": {
+          "axis": 0
+        }
+      },
+      "output_dimensions": {
+        "values_logsumexp_1d": {
+          "one": 1
+        },
+        "values_logsumexp_2d_all": {
+          "one": 1
+        },
+        "values_logsumexp_signed_1d": {
+          "one": 1
+        },
+        "values_logsumexp_signed_2d_all": {
+          "one": 1
+        }
+      }
+    },
+    "complex_reductions": {
+      "manifests": [
+        "bindings/cabi_config/complex_reductions.json"
+      ],
+      "prefix": "values_",
+      "defaults": {
+        "values_logsumexp_1d": {
+          "has_b": 0
+        },
+        "values_logsumexp_2d_all": {
+          "has_b": 0
+        },
+        "values_logsumexp_2d_columns": {
+          "has_b": 0
+        },
+        "values_logsumexp_2d_rows": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_1d": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_2d_all": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_2d_columns": {
+          "has_b": 0
+        },
+        "values_logsumexp_signed_2d_rows": {
+          "has_b": 0
+        },
+        "values_softmax_2d": {
+          "axis": 0
+        },
+        "values_log_softmax_2d": {
+          "axis": 0
+        }
+      },
+      "output_dimensions": {
+        "values_logsumexp_1d": {
+          "one": 1
+        },
+        "values_logsumexp_2d_all": {
+          "one": 1
+        },
+        "values_logsumexp_signed_1d": {
+          "one": 1
+        },
+        "values_logsumexp_signed_2d_all": {
+          "one": 1
+        }
+      }
     }
   },
   "reduction_facades": {

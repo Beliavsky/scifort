@@ -1,0 +1,369 @@
+! SPDX-License-Identifier: MIT
+program test_lambert_reductions_c_api
+    use scifort_kinds, only : dp
+    use scifort_lambert_w
+    use scifort_special_reductions_low
+    use scifort_c_api_generated_lambert_values
+    use scifort_c_api_generated_real_reductions
+    use scifort_c_api_generated_complex_reductions
+    implicit none
+    real(dp) :: x(2), m(2,3), b(2), bm(2,3), out(12), logs(12), signs(12)
+    complex(dp) :: z(2), zm(2,3), cb(2), cbm(2,3), c0
+    real(dp) :: r0, s0
+    real(dp), allocatable :: re(:), se(:), rm(:,:)
+    complex(dp), allocatable :: ce(:), cse(:), cm(:,:)
+    integer :: status
+    x=[1.0_dp,2.0_dp]
+    m=reshape([1.0_dp,2.0_dp,3.0_dp,4.0_dp,5.0_dp,6.0_dp],[2,3])
+    b=1.0_dp
+    bm=1.0_dp
+    z=cmplx(x,0.1_dp*x,kind=dp)
+    zm=cmplx(m,0.1_dp*m,kind=dp)
+    cb=cmplx(b,0.0_dp,kind=dp)
+    cbm=cmplx(bm,0.0_dp,kind=dp)
+    call scifort_complex_lambertw_f64( &
+        1, &
+        pairs(z(1:1)), &
+        0, &
+        8.0_dp*epsilon(1.0_dp), &
+        out, &
+        status)
+    call check(status == 0)
+    c0=lambertw(z(1),0,8.0_dp*epsilon(1.0_dp))
+    call check(cmplx(out(1),out(2),kind=dp) == c0)
+    call scifort_complex_lambertw_array_f64( &
+        2, &
+        pairs(z), &
+        0, &
+        8.0_dp*epsilon(1.0_dp), &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:4)) == lambertw(z,0,8.0_dp*epsilon(1.0_dp))))
+    call scifort_complex_wrightomega_f64( &
+        1, &
+        pairs(z(1:1)), &
+        out, &
+        status)
+    call check(status == 0)
+    c0=wrightomega(z(1))
+    call check(cmplx(out(1),out(2),kind=dp) == c0)
+    call scifort_complex_wrightomega_array_f64( &
+        2, &
+        pairs(z), &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:4)) == wrightomega(z)))
+    call scifort_wrightomega_f64( &
+        x(1), &
+        out(1), &
+        status)
+    call check(status == 0)
+    call check(out(1) == wrightomega(x(1)))
+    call scifort_wrightomega_array_f64( &
+        2, &
+        x, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:2) == wrightomega(x)))
+    re=[logsumexp(x,b=b)]
+    call scifort_logsumexp_1d_f64( &
+        2, &
+        1, &
+        x, &
+        b, &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    re=[logsumexp(m,b=bm)]
+    call scifort_logsumexp_2d_all_f64( &
+        2, &
+        3, &
+        1, &
+        m, &
+        bm, &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    re=logsumexp(m,dim=1,b=bm)
+    call scifort_logsumexp_2d_columns_f64( &
+        2, &
+        3, &
+        m, &
+        bm, &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    re=logsumexp(m,dim=2,b=bm)
+    call scifort_logsumexp_2d_rows_f64( &
+        2, &
+        3, &
+        m, &
+        bm, &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    call logsumexp_signed(x,r0,s0,b=b)
+    re=[r0]
+    se=[s0]
+    call scifort_logsumexp_signed_1d_f64( &
+        2, &
+        1, &
+        x, &
+        b, &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(signs(1:size(se)) == se))
+    call logsumexp_signed(m,r0,s0,b=bm)
+    re=[r0]
+    se=[s0]
+    call scifort_logsumexp_signed_2d_all_f64( &
+        2, &
+        3, &
+        1, &
+        m, &
+        bm, &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(signs(1:size(se)) == se))
+    call logsumexp_signed(m,1,re,se,b=bm)
+    call scifort_logsumexp_signed_2d_columns_f64( &
+        2, &
+        3, &
+        m, &
+        bm, &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(signs(1:size(se)) == se))
+    call logsumexp_signed(m,2,re,se,b=bm)
+    call scifort_logsumexp_signed_2d_rows_f64( &
+        2, &
+        3, &
+        m, &
+        bm, &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(signs(1:size(se)) == se))
+    re=softmax(x)
+    call scifort_softmax_1d_f64( &
+        2, &
+        x, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    rm=softmax(m,1)
+    re=reshape(rm,[6])
+    call scifort_softmax_2d_f64( &
+        2, &
+        3, &
+        m, &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    re=log_softmax(x)
+    call scifort_log_softmax_1d_f64( &
+        2, &
+        x, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    rm=log_softmax(m,1)
+    re=reshape(rm,[6])
+    call scifort_log_softmax_2d_f64( &
+        2, &
+        3, &
+        m, &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(out(1:size(re)) == re))
+    ce=[logsumexp(z,b=cb)]
+    call scifort_complex_logsumexp_1d_f64( &
+        2, &
+        1, &
+        pairs(z), &
+        pairs(cb), &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    ce=[logsumexp(zm,b=cbm)]
+    call scifort_complex_logsumexp_2d_all_f64( &
+        2, &
+        3, &
+        1, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    ce=logsumexp(zm,dim=1,b=cbm)
+    call scifort_complex_logsumexp_2d_columns_f64( &
+        2, &
+        3, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    ce=logsumexp(zm,dim=2,b=cbm)
+    call scifort_complex_logsumexp_2d_rows_f64( &
+        2, &
+        3, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    call logsumexp_signed(z,r0,c0,b=cb)
+    re=[r0]
+    cse=[c0]
+    call scifort_complex_logsumexp_signed_1d_f64( &
+        2, &
+        1, &
+        pairs(z), &
+        pairs(cb), &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(decode(signs(1:2*size(cse))) == cse))
+    call logsumexp_signed(zm,r0,c0,b=cbm)
+    re=[r0]
+    cse=[c0]
+    call scifort_complex_logsumexp_signed_2d_all_f64( &
+        2, &
+        3, &
+        1, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(decode(signs(1:2*size(cse))) == cse))
+    call logsumexp_signed(zm,1,re,cse,b=cbm)
+    call scifort_complex_logsumexp_signed_2d_columns_f64( &
+        2, &
+        3, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(decode(signs(1:2*size(cse))) == cse))
+    call logsumexp_signed(zm,2,re,cse,b=cbm)
+    call scifort_complex_logsumexp_signed_2d_rows_f64( &
+        2, &
+        3, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        reshape(pairs(reshape(cbm,[6])),[2,2,3]), &
+        1, &
+        logs, &
+        signs, &
+        status)
+    call check(status == 0)
+    call check(all(logs(1:size(re)) == re))
+    call check(all(decode(signs(1:2*size(cse))) == cse))
+    ce=softmax(z)
+    call scifort_complex_softmax_1d_f64( &
+        2, &
+        pairs(z), &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    cm=softmax(zm,1)
+    ce=reshape(cm,[6])
+    call scifort_complex_softmax_2d_f64( &
+        2, &
+        3, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    ce=log_softmax(z)
+    call scifort_complex_log_softmax_1d_f64( &
+        2, &
+        pairs(z), &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    cm=log_softmax(zm,1)
+    ce=reshape(cm,[6])
+    call scifort_complex_log_softmax_2d_f64( &
+        2, &
+        3, &
+        reshape(pairs(reshape(zm,[6])),[2,2,3]), &
+        1, &
+        out, &
+        status)
+    call check(status == 0)
+    call check(all(decode(out(1:2*size(ce))) == ce))
+    print '(a)', 'test_lambert_reductions_c_api: PASS'
+contains
+    subroutine check(condition)
+        logical, intent(in) :: condition !! required assertion
+        if (.not. condition) error stop 'native/C Lambert or reduction disagreement'
+    end subroutine check
+    pure function pairs(v) result(a)
+        complex(dp), intent(in) :: v(:) !! complex inputs; any length
+        real(dp) :: a(2,size(v))
+        a(1,:)=real(v,dp)
+        a(2,:)=aimag(v)
+    end function pairs
+    pure function decode(a) result(v)
+        !! n=size(a)/2; the component array must have even length.
+        real(dp), intent(in) :: a(:) !! shape (2*n); interleaved components
+        complex(dp) :: v(size(a)/2)
+        v=cmplx(a(1::2),a(2::2),kind=dp)
+    end function decode
+end program test_lambert_reductions_c_api

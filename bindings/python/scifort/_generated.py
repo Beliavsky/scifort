@@ -47610,6 +47610,332 @@ class Complex_polynomial_values(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('eval_sh_legendre_array', {'n': n, 'x': x}, out)
 
+class Complex_reductions(ArrayGroup):
+    _specs = {'log_softmax_1d': {'allocatable_outputs': ['value'],
+                        'arguments': ['x', 'value', 'status'],
+                        'definitions': {'n': {'argument': 'x', 'axis': None}},
+                        'dimensions': ['n'],
+                        'inputs': ['x'],
+                        'logical_inputs': {},
+                        'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'n': 0},
+                        'output_error_status': 3,
+                        'outputs': ['value'],
+                        'shapes': {'value': ['n'], 'x': ['n']},
+                        'status': 'status',
+                        'symbol': 'scifort_complex_log_softmax_1d_f64'},
+     'log_softmax_2d': {'allocatable_outputs': ['value'],
+                        'arguments': ['x', 'axis', 'value', 'status'],
+                        'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                        'n_rows': {'argument': 'x', 'axis': 1}},
+                        'dimensions': ['n_rows', 'n_cols'],
+                        'inputs': ['x', 'axis'],
+                        'logical_inputs': {},
+                        'metadata': {'axis': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'value': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                     'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                        'minimums': {'n_cols': 0, 'n_rows': 0},
+                        'output_error_status': 3,
+                        'outputs': ['value'],
+                        'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
+                        'status': 'status',
+                        'symbol': 'scifort_complex_log_softmax_2d_f64'},
+     'logsumexp_1d': {'allocatable_outputs': ['value'],
+                      'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                      'definitions': {'n': {'argument': 'x', 'axis': None},
+                                      'one': {'argument': 'value', 'axis': None}},
+                      'dimensions': ['n', 'one'],
+                      'inputs': ['x', 'b', 'has_b'],
+                      'logical_inputs': {},
+                      'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                   'has_b': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'n': 0, 'one': 1},
+                      'output_dimensions': {'one': 1},
+                      'output_error_status': 3,
+                      'outputs': ['value'],
+                      'shapes': {'b': ['n'], 'value': ['one'], 'x': ['n']},
+                      'status': 'status',
+                      'symbol': 'scifort_complex_logsumexp_1d_f64'},
+     'logsumexp_2d_all': {'allocatable_outputs': ['value'],
+                          'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                          'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                          'n_rows': {'argument': 'x', 'axis': 1},
+                                          'one': {'argument': 'value', 'axis': None}},
+                          'dimensions': ['n_rows', 'n_cols', 'one'],
+                          'inputs': ['x', 'b', 'has_b'],
+                          'logical_inputs': {},
+                          'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                       'has_b': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                       'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                          'minimums': {'n_cols': 0, 'n_rows': 0, 'one': 1},
+                          'output_dimensions': {'one': 1},
+                          'output_error_status': 3,
+                          'outputs': ['value'],
+                          'shapes': {'b': ['n_rows', 'n_cols'],
+                                     'value': ['one'],
+                                     'x': ['n_rows', 'n_cols']},
+                          'status': 'status',
+                          'symbol': 'scifort_complex_logsumexp_2d_all_f64'},
+     'logsumexp_2d_columns': {'allocatable_outputs': ['value'],
+                              'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                              'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                              'n_rows': {'argument': 'x', 'axis': 1}},
+                              'dimensions': ['n_rows', 'n_cols'],
+                              'inputs': ['x', 'b', 'has_b'],
+                              'logical_inputs': {},
+                              'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                           'has_b': {'category': 'integer',
+                                                     'intent': 'in',
+                                                     'rank': 0},
+                                           'value': {'category': 'complex',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                              'minimums': {'n_cols': 0, 'n_rows': 0},
+                              'output_error_status': 3,
+                              'outputs': ['value'],
+                              'shapes': {'b': ['n_rows', 'n_cols'],
+                                         'value': ['n_cols'],
+                                         'x': ['n_rows', 'n_cols']},
+                              'status': 'status',
+                              'symbol': 'scifort_complex_logsumexp_2d_columns_f64'},
+     'logsumexp_2d_rows': {'allocatable_outputs': ['value'],
+                           'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                           'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                           'n_rows': {'argument': 'x', 'axis': 1}},
+                           'dimensions': ['n_rows', 'n_cols'],
+                           'inputs': ['x', 'b', 'has_b'],
+                           'logical_inputs': {},
+                           'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 2},
+                                        'has_b': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                        'value': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                        'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                           'minimums': {'n_cols': 0, 'n_rows': 0},
+                           'output_error_status': 3,
+                           'outputs': ['value'],
+                           'shapes': {'b': ['n_rows', 'n_cols'],
+                                      'value': ['n_rows'],
+                                      'x': ['n_rows', 'n_cols']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_logsumexp_2d_rows_f64'},
+     'logsumexp_signed_1d': {'allocatable_outputs': ['logabs', 'sign_value'],
+                             'arguments': ['x', 'b', 'has_b', 'logabs', 'sign_value', 'status'],
+                             'definitions': {'n': {'argument': 'x', 'axis': None},
+                                             'one': {'argument': 'logabs', 'axis': None}},
+                             'dimensions': ['n', 'one'],
+                             'inputs': ['x', 'b', 'has_b'],
+                             'logical_inputs': {},
+                             'metadata': {'b': {'category': 'complex', 'intent': 'in', 'rank': 1},
+                                          'has_b': {'category': 'integer',
+                                                    'intent': 'in',
+                                                    'rank': 0},
+                                          'logabs': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                          'sign_value': {'category': 'complex',
+                                                         'intent': 'out',
+                                                         'rank': 1},
+                                          'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'n': 0, 'one': 1},
+                             'output_dimensions': {'one': 1},
+                             'output_error_status': 3,
+                             'outputs': ['logabs', 'sign_value'],
+                             'shapes': {'b': ['n'],
+                                        'logabs': ['one'],
+                                        'sign_value': ['one'],
+                                        'x': ['n']},
+                             'status': 'status',
+                             'symbol': 'scifort_complex_logsumexp_signed_1d_f64'},
+     'logsumexp_signed_2d_all': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                 'arguments': ['x', 'b', 'has_b', 'logabs', 'sign_value', 'status'],
+                                 'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                 'n_rows': {'argument': 'x', 'axis': 1},
+                                                 'one': {'argument': 'logabs', 'axis': None}},
+                                 'dimensions': ['n_rows', 'n_cols', 'one'],
+                                 'inputs': ['x', 'b', 'has_b'],
+                                 'logical_inputs': {},
+                                 'metadata': {'b': {'category': 'complex',
+                                                    'intent': 'in',
+                                                    'rank': 2},
+                                              'has_b': {'category': 'integer',
+                                                        'intent': 'in',
+                                                        'rank': 0},
+                                              'logabs': {'category': 'real',
+                                                         'intent': 'out',
+                                                         'rank': 1},
+                                              'sign_value': {'category': 'complex',
+                                                             'intent': 'out',
+                                                             'rank': 1},
+                                              'x': {'category': 'complex',
+                                                    'intent': 'in',
+                                                    'rank': 2}},
+                                 'minimums': {'n_cols': 0, 'n_rows': 0, 'one': 1},
+                                 'output_dimensions': {'one': 1},
+                                 'output_error_status': 3,
+                                 'outputs': ['logabs', 'sign_value'],
+                                 'shapes': {'b': ['n_rows', 'n_cols'],
+                                            'logabs': ['one'],
+                                            'sign_value': ['one'],
+                                            'x': ['n_rows', 'n_cols']},
+                                 'status': 'status',
+                                 'symbol': 'scifort_complex_logsumexp_signed_2d_all_f64'},
+     'logsumexp_signed_2d_columns': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                     'arguments': ['x',
+                                                   'b',
+                                                   'has_b',
+                                                   'logabs',
+                                                   'sign_value',
+                                                   'status'],
+                                     'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                     'n_rows': {'argument': 'x', 'axis': 1}},
+                                     'dimensions': ['n_rows', 'n_cols'],
+                                     'inputs': ['x', 'b', 'has_b'],
+                                     'logical_inputs': {},
+                                     'metadata': {'b': {'category': 'complex',
+                                                        'intent': 'in',
+                                                        'rank': 2},
+                                                  'has_b': {'category': 'integer',
+                                                            'intent': 'in',
+                                                            'rank': 0},
+                                                  'logabs': {'category': 'real',
+                                                             'intent': 'out',
+                                                             'rank': 1},
+                                                  'sign_value': {'category': 'complex',
+                                                                 'intent': 'out',
+                                                                 'rank': 1},
+                                                  'x': {'category': 'complex',
+                                                        'intent': 'in',
+                                                        'rank': 2}},
+                                     'minimums': {'n_cols': 0, 'n_rows': 0},
+                                     'output_error_status': 3,
+                                     'outputs': ['logabs', 'sign_value'],
+                                     'shapes': {'b': ['n_rows', 'n_cols'],
+                                                'logabs': ['n_cols'],
+                                                'sign_value': ['n_cols'],
+                                                'x': ['n_rows', 'n_cols']},
+                                     'status': 'status',
+                                     'symbol': 'scifort_complex_logsumexp_signed_2d_columns_f64'},
+     'logsumexp_signed_2d_rows': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                  'arguments': ['x',
+                                                'b',
+                                                'has_b',
+                                                'logabs',
+                                                'sign_value',
+                                                'status'],
+                                  'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                  'n_rows': {'argument': 'x', 'axis': 1}},
+                                  'dimensions': ['n_rows', 'n_cols'],
+                                  'inputs': ['x', 'b', 'has_b'],
+                                  'logical_inputs': {},
+                                  'metadata': {'b': {'category': 'complex',
+                                                     'intent': 'in',
+                                                     'rank': 2},
+                                               'has_b': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'rank': 0},
+                                               'logabs': {'category': 'real',
+                                                          'intent': 'out',
+                                                          'rank': 1},
+                                               'sign_value': {'category': 'complex',
+                                                              'intent': 'out',
+                                                              'rank': 1},
+                                               'x': {'category': 'complex',
+                                                     'intent': 'in',
+                                                     'rank': 2}},
+                                  'minimums': {'n_cols': 0, 'n_rows': 0},
+                                  'output_error_status': 3,
+                                  'outputs': ['logabs', 'sign_value'],
+                                  'shapes': {'b': ['n_rows', 'n_cols'],
+                                             'logabs': ['n_rows'],
+                                             'sign_value': ['n_rows'],
+                                             'x': ['n_rows', 'n_cols']},
+                                  'status': 'status',
+                                  'symbol': 'scifort_complex_logsumexp_signed_2d_rows_f64'},
+     'softmax_1d': {'allocatable_outputs': ['value'],
+                    'arguments': ['x', 'value', 'status'],
+                    'definitions': {'n': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['n'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'n': 0},
+                    'output_error_status': 3,
+                    'outputs': ['value'],
+                    'shapes': {'value': ['n'], 'x': ['n']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_softmax_1d_f64'},
+     'softmax_2d': {'allocatable_outputs': ['value'],
+                    'arguments': ['x', 'axis', 'value', 'status'],
+                    'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                    'n_rows': {'argument': 'x', 'axis': 1}},
+                    'dimensions': ['n_rows', 'n_cols'],
+                    'inputs': ['x', 'axis'],
+                    'logical_inputs': {},
+                    'metadata': {'axis': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'complex', 'intent': 'out', 'rank': 2},
+                                 'x': {'category': 'complex', 'intent': 'in', 'rank': 2}},
+                    'minimums': {'n_cols': 0, 'n_rows': 0},
+                    'output_error_status': 3,
+                    'outputs': ['value'],
+                    'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
+                    'status': 'status',
+                    'symbol': 'scifort_complex_softmax_2d_f64'}}
+
+    def log_softmax_1d(self, x, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('log_softmax_1d', {'x': x}, out)
+
+    def log_softmax_2d(self, x, axis=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('log_softmax_2d', {'x': x, 'axis': axis}, out)
+
+    def logsumexp_1d(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_1d', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_2d_all(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_2d_all', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_2d_columns(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_2d_columns', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def logsumexp_2d_rows(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def logsumexp_signed_1d(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_1d', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_signed_2d_all(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_2d_all', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_signed_2d_columns(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_2d_columns', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def logsumexp_signed_2d_rows(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def softmax_1d(self, x, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('softmax_1d', {'x': x}, out)
+
+    def softmax_2d(self, x, axis=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('softmax_2d', {'x': x, 'axis': axis}, out)
+
 class Complex_sine_values(ArrayGroup):
     _specs = {'shichi': {'arguments': ['z', 'shi', 'chi', 'status'],
                 'definitions': {'one': {'argument': 'z', 'axis': None}},
@@ -91529,6 +91855,112 @@ class Kelvin_values(ArrayGroup):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('kerp_zeros', {'nt': nt}, out)
 
+class Lambert_values(ArrayGroup):
+    _specs = {'lambertw': {'arguments': ['z', 'k', 'tol', 'value', 'status'],
+                  'definitions': {'one': {'argument': 'z', 'axis': None}},
+                  'dimensions': ['one'],
+                  'inputs': ['z', 'k', 'tol'],
+                  'logical_inputs': {},
+                  'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'tol': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                               'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                  'minimums': {'one': 1},
+                  'outputs': ['value'],
+                  'shapes': {'value': ['one'], 'z': ['one']},
+                  'status': 'status',
+                  'symbol': 'scifort_complex_lambertw_f64'},
+     'lambertw_array': {'arguments': ['z', 'k', 'tol', 'value', 'status'],
+                        'definitions': {'count': {'argument': 'z', 'axis': None}},
+                        'dimensions': ['count'],
+                        'inputs': ['z', 'k', 'tol'],
+                        'logical_inputs': {},
+                        'metadata': {'k': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'tol': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                     'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                     'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'count': 0},
+                        'outputs': ['value'],
+                        'shapes': {'value': ['count'], 'z': ['count']},
+                        'status': 'status',
+                        'symbol': 'scifort_complex_lambertw_array_f64'},
+     'wrightomega': {'arguments': ['z', 'value', 'status'],
+                     'definitions': {'one': {'argument': 'z', 'axis': None}},
+                     'dimensions': ['one'],
+                     'inputs': ['z'],
+                     'logical_inputs': {},
+                     'metadata': {'value': {'category': 'complex', 'intent': 'out', 'rank': 1},
+                                  'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                     'minimums': {'one': 1},
+                     'outputs': ['value'],
+                     'shapes': {'value': ['one'], 'z': ['one']},
+                     'status': 'status',
+                     'symbol': 'scifort_complex_wrightomega_f64'},
+     'wrightomega_array': {'arguments': ['z', 'value', 'status'],
+                           'definitions': {'count': {'argument': 'z', 'axis': None}},
+                           'dimensions': ['count'],
+                           'inputs': ['z'],
+                           'logical_inputs': {},
+                           'metadata': {'value': {'category': 'complex',
+                                                  'intent': 'out',
+                                                  'rank': 1},
+                                        'z': {'category': 'complex', 'intent': 'in', 'rank': 1}},
+                           'minimums': {'count': 0},
+                           'outputs': ['value'],
+                           'shapes': {'value': ['count'], 'z': ['count']},
+                           'status': 'status',
+                           'symbol': 'scifort_complex_wrightomega_array_f64'},
+     'wrightomega_real': {'arguments': ['x', 'value', 'status'],
+                          'definitions': {},
+                          'dimensions': [],
+                          'inputs': ['x'],
+                          'logical_inputs': {},
+                          'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                       'x': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                          'minimums': {},
+                          'outputs': ['value'],
+                          'shapes': {},
+                          'status': 'status',
+                          'symbol': 'scifort_wrightomega_f64'},
+     'wrightomega_real_array': {'arguments': ['x', 'value', 'status'],
+                                'definitions': {'count': {'argument': 'x', 'axis': None}},
+                                'dimensions': ['count'],
+                                'inputs': ['x'],
+                                'logical_inputs': {},
+                                'metadata': {'value': {'category': 'real',
+                                                       'intent': 'out',
+                                                       'rank': 1},
+                                             'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                                'minimums': {'count': 0},
+                                'outputs': ['value'],
+                                'shapes': {'value': ['count'], 'x': ['count']},
+                                'status': 'status',
+                                'symbol': 'scifort_wrightomega_array_f64'}}
+
+    def lambertw(self, z, k=0, tol=1.7763568394002505e-15, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lambertw', {'z': z, 'k': k, 'tol': tol}, out)
+
+    def lambertw_array(self, z, k=0, tol=1.7763568394002505e-15, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('lambertw_array', {'z': z, 'k': k, 'tol': tol}, out)
+
+    def wrightomega(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wrightomega', {'z': z}, out)
+
+    def wrightomega_array(self, z, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wrightomega_array', {'z': z}, out)
+
+    def wrightomega_real(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wrightomega_real', {'x': x}, out)
+
+    def wrightomega_real_array(self, x, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('wrightomega_real_array', {'x': x}, out)
+
 class Legendre_elliptic_values(ArrayGroup):
     _specs = {'ellipe': {'arguments': ['m', 'value', 'status'],
                 'definitions': {},
@@ -124915,6 +125347,324 @@ class Random_table(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('rvs_array', {'state': state, 'row': row, 'col': col, 'n_samples': n_samples}, out)
 
+class Real_reductions(ArrayGroup):
+    _specs = {'log_softmax_1d': {'allocatable_outputs': ['value'],
+                        'arguments': ['x', 'value', 'status'],
+                        'definitions': {'n': {'argument': 'x', 'axis': None}},
+                        'dimensions': ['n'],
+                        'inputs': ['x'],
+                        'logical_inputs': {},
+                        'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                        'minimums': {'n': 0},
+                        'output_error_status': 3,
+                        'outputs': ['value'],
+                        'shapes': {'value': ['n'], 'x': ['n']},
+                        'status': 'status',
+                        'symbol': 'scifort_log_softmax_1d_f64'},
+     'log_softmax_2d': {'allocatable_outputs': ['value'],
+                        'arguments': ['x', 'axis', 'value', 'status'],
+                        'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                        'n_rows': {'argument': 'x', 'axis': 1}},
+                        'dimensions': ['n_rows', 'n_cols'],
+                        'inputs': ['x', 'axis'],
+                        'logical_inputs': {},
+                        'metadata': {'axis': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                     'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                     'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                        'minimums': {'n_cols': 0, 'n_rows': 0},
+                        'output_error_status': 3,
+                        'outputs': ['value'],
+                        'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
+                        'status': 'status',
+                        'symbol': 'scifort_log_softmax_2d_f64'},
+     'logsumexp_1d': {'allocatable_outputs': ['value'],
+                      'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                      'definitions': {'n': {'argument': 'x', 'axis': None},
+                                      'one': {'argument': 'value', 'axis': None}},
+                      'dimensions': ['n', 'one'],
+                      'inputs': ['x', 'b', 'has_b'],
+                      'logical_inputs': {},
+                      'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                   'has_b': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                   'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                   'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                      'minimums': {'n': 0, 'one': 1},
+                      'output_dimensions': {'one': 1},
+                      'output_error_status': 3,
+                      'outputs': ['value'],
+                      'shapes': {'b': ['n'], 'value': ['one'], 'x': ['n']},
+                      'status': 'status',
+                      'symbol': 'scifort_logsumexp_1d_f64'},
+     'logsumexp_2d_all': {'allocatable_outputs': ['value'],
+                          'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                          'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                          'n_rows': {'argument': 'x', 'axis': 1},
+                                          'one': {'argument': 'value', 'axis': None}},
+                          'dimensions': ['n_rows', 'n_cols', 'one'],
+                          'inputs': ['x', 'b', 'has_b'],
+                          'logical_inputs': {},
+                          'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                       'has_b': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                       'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                       'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                          'minimums': {'n_cols': 0, 'n_rows': 0, 'one': 1},
+                          'output_dimensions': {'one': 1},
+                          'output_error_status': 3,
+                          'outputs': ['value'],
+                          'shapes': {'b': ['n_rows', 'n_cols'],
+                                     'value': ['one'],
+                                     'x': ['n_rows', 'n_cols']},
+                          'status': 'status',
+                          'symbol': 'scifort_logsumexp_2d_all_f64'},
+     'logsumexp_2d_columns': {'allocatable_outputs': ['value'],
+                              'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                              'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                              'n_rows': {'argument': 'x', 'axis': 1}},
+                              'dimensions': ['n_rows', 'n_cols'],
+                              'inputs': ['x', 'b', 'has_b'],
+                              'logical_inputs': {},
+                              'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                           'has_b': {'category': 'integer',
+                                                     'intent': 'in',
+                                                     'rank': 0},
+                                           'value': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                           'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                              'minimums': {'n_cols': 0, 'n_rows': 0},
+                              'output_error_status': 3,
+                              'outputs': ['value'],
+                              'shapes': {'b': ['n_rows', 'n_cols'],
+                                         'value': ['n_cols'],
+                                         'x': ['n_rows', 'n_cols']},
+                              'status': 'status',
+                              'symbol': 'scifort_logsumexp_2d_columns_f64'},
+     'logsumexp_2d_rows': {'allocatable_outputs': ['value'],
+                           'arguments': ['x', 'b', 'has_b', 'value', 'status'],
+                           'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                           'n_rows': {'argument': 'x', 'axis': 1}},
+                           'dimensions': ['n_rows', 'n_cols'],
+                           'inputs': ['x', 'b', 'has_b'],
+                           'logical_inputs': {},
+                           'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                        'has_b': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                        'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                        'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                           'minimums': {'n_cols': 0, 'n_rows': 0},
+                           'output_error_status': 3,
+                           'outputs': ['value'],
+                           'shapes': {'b': ['n_rows', 'n_cols'],
+                                      'value': ['n_rows'],
+                                      'x': ['n_rows', 'n_cols']},
+                           'status': 'status',
+                           'symbol': 'scifort_logsumexp_2d_rows_f64'},
+     'logsumexp_signed_1d': {'allocatable_outputs': ['logabs', 'sign_value'],
+                             'arguments': ['x', 'b', 'has_b', 'logabs', 'sign_value', 'status'],
+                             'definitions': {'n': {'argument': 'x', 'axis': None},
+                                             'one': {'argument': 'logabs', 'axis': None}},
+                             'dimensions': ['n', 'one'],
+                             'inputs': ['x', 'b', 'has_b'],
+                             'logical_inputs': {},
+                             'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                          'has_b': {'category': 'integer',
+                                                    'intent': 'in',
+                                                    'rank': 0},
+                                          'logabs': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                          'sign_value': {'category': 'real',
+                                                         'intent': 'out',
+                                                         'rank': 1},
+                                          'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                             'minimums': {'n': 0, 'one': 1},
+                             'output_dimensions': {'one': 1},
+                             'output_error_status': 3,
+                             'outputs': ['logabs', 'sign_value'],
+                             'shapes': {'b': ['n'],
+                                        'logabs': ['one'],
+                                        'sign_value': ['one'],
+                                        'x': ['n']},
+                             'status': 'status',
+                             'symbol': 'scifort_logsumexp_signed_1d_f64'},
+     'logsumexp_signed_2d_all': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                 'arguments': ['x', 'b', 'has_b', 'logabs', 'sign_value', 'status'],
+                                 'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                 'n_rows': {'argument': 'x', 'axis': 1},
+                                                 'one': {'argument': 'logabs', 'axis': None}},
+                                 'dimensions': ['n_rows', 'n_cols', 'one'],
+                                 'inputs': ['x', 'b', 'has_b'],
+                                 'logical_inputs': {},
+                                 'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                              'has_b': {'category': 'integer',
+                                                        'intent': 'in',
+                                                        'rank': 0},
+                                              'logabs': {'category': 'real',
+                                                         'intent': 'out',
+                                                         'rank': 1},
+                                              'sign_value': {'category': 'real',
+                                                             'intent': 'out',
+                                                             'rank': 1},
+                                              'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                                 'minimums': {'n_cols': 0, 'n_rows': 0, 'one': 1},
+                                 'output_dimensions': {'one': 1},
+                                 'output_error_status': 3,
+                                 'outputs': ['logabs', 'sign_value'],
+                                 'shapes': {'b': ['n_rows', 'n_cols'],
+                                            'logabs': ['one'],
+                                            'sign_value': ['one'],
+                                            'x': ['n_rows', 'n_cols']},
+                                 'status': 'status',
+                                 'symbol': 'scifort_logsumexp_signed_2d_all_f64'},
+     'logsumexp_signed_2d_columns': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                     'arguments': ['x',
+                                                   'b',
+                                                   'has_b',
+                                                   'logabs',
+                                                   'sign_value',
+                                                   'status'],
+                                     'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                     'n_rows': {'argument': 'x', 'axis': 1}},
+                                     'dimensions': ['n_rows', 'n_cols'],
+                                     'inputs': ['x', 'b', 'has_b'],
+                                     'logical_inputs': {},
+                                     'metadata': {'b': {'category': 'real',
+                                                        'intent': 'in',
+                                                        'rank': 2},
+                                                  'has_b': {'category': 'integer',
+                                                            'intent': 'in',
+                                                            'rank': 0},
+                                                  'logabs': {'category': 'real',
+                                                             'intent': 'out',
+                                                             'rank': 1},
+                                                  'sign_value': {'category': 'real',
+                                                                 'intent': 'out',
+                                                                 'rank': 1},
+                                                  'x': {'category': 'real',
+                                                        'intent': 'in',
+                                                        'rank': 2}},
+                                     'minimums': {'n_cols': 0, 'n_rows': 0},
+                                     'output_error_status': 3,
+                                     'outputs': ['logabs', 'sign_value'],
+                                     'shapes': {'b': ['n_rows', 'n_cols'],
+                                                'logabs': ['n_cols'],
+                                                'sign_value': ['n_cols'],
+                                                'x': ['n_rows', 'n_cols']},
+                                     'status': 'status',
+                                     'symbol': 'scifort_logsumexp_signed_2d_columns_f64'},
+     'logsumexp_signed_2d_rows': {'allocatable_outputs': ['logabs', 'sign_value'],
+                                  'arguments': ['x',
+                                                'b',
+                                                'has_b',
+                                                'logabs',
+                                                'sign_value',
+                                                'status'],
+                                  'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                                  'n_rows': {'argument': 'x', 'axis': 1}},
+                                  'dimensions': ['n_rows', 'n_cols'],
+                                  'inputs': ['x', 'b', 'has_b'],
+                                  'logical_inputs': {},
+                                  'metadata': {'b': {'category': 'real', 'intent': 'in', 'rank': 2},
+                                               'has_b': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'rank': 0},
+                                               'logabs': {'category': 'real',
+                                                          'intent': 'out',
+                                                          'rank': 1},
+                                               'sign_value': {'category': 'real',
+                                                              'intent': 'out',
+                                                              'rank': 1},
+                                               'x': {'category': 'real',
+                                                     'intent': 'in',
+                                                     'rank': 2}},
+                                  'minimums': {'n_cols': 0, 'n_rows': 0},
+                                  'output_error_status': 3,
+                                  'outputs': ['logabs', 'sign_value'],
+                                  'shapes': {'b': ['n_rows', 'n_cols'],
+                                             'logabs': ['n_rows'],
+                                             'sign_value': ['n_rows'],
+                                             'x': ['n_rows', 'n_cols']},
+                                  'status': 'status',
+                                  'symbol': 'scifort_logsumexp_signed_2d_rows_f64'},
+     'softmax_1d': {'allocatable_outputs': ['value'],
+                    'arguments': ['x', 'value', 'status'],
+                    'definitions': {'n': {'argument': 'x', 'axis': None}},
+                    'dimensions': ['n'],
+                    'inputs': ['x'],
+                    'logical_inputs': {},
+                    'metadata': {'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                    'minimums': {'n': 0},
+                    'output_error_status': 3,
+                    'outputs': ['value'],
+                    'shapes': {'value': ['n'], 'x': ['n']},
+                    'status': 'status',
+                    'symbol': 'scifort_softmax_1d_f64'},
+     'softmax_2d': {'allocatable_outputs': ['value'],
+                    'arguments': ['x', 'axis', 'value', 'status'],
+                    'definitions': {'n_cols': {'argument': 'x', 'axis': 2},
+                                    'n_rows': {'argument': 'x', 'axis': 1}},
+                    'dimensions': ['n_rows', 'n_cols'],
+                    'inputs': ['x', 'axis'],
+                    'logical_inputs': {},
+                    'metadata': {'axis': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                    'minimums': {'n_cols': 0, 'n_rows': 0},
+                    'output_error_status': 3,
+                    'outputs': ['value'],
+                    'shapes': {'value': ['n_rows', 'n_cols'], 'x': ['n_rows', 'n_cols']},
+                    'status': 'status',
+                    'symbol': 'scifort_softmax_2d_f64'}}
+
+    def log_softmax_1d(self, x, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('log_softmax_1d', {'x': x}, out)
+
+    def log_softmax_2d(self, x, axis=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('log_softmax_2d', {'x': x, 'axis': axis}, out)
+
+    def logsumexp_1d(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_1d', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_2d_all(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_2d_all', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_2d_columns(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_2d_columns', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def logsumexp_2d_rows(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def logsumexp_signed_1d(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_1d', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_signed_2d_all(self, x, b, has_b=0, *, one=1, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_2d_all', {'x': x, 'b': b, 'has_b': has_b, 'one': one}, out)
+
+    def logsumexp_signed_2d_columns(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_2d_columns', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def logsumexp_signed_2d_rows(self, x, b, has_b=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('logsumexp_signed_2d_rows', {'x': x, 'b': b, 'has_b': has_b}, out)
+
+    def softmax_1d(self, x, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('softmax_1d', {'x': x}, out)
+
+    def softmax_2d(self, x, axis=0, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('softmax_2d', {'x': x, 'axis': axis}, out)
+
 class Riccati_bessel(ArrayGroup):
     _specs = {'riccati_jn': {'allocatable_outputs': ['values', 'derivatives'],
                     'arguments': ['n', 'x', 'values', 'derivatives', 'status'],
@@ -135759,6 +136509,7 @@ class API(Library):
         self.complex_hankel_values = Complex_hankel_values(self._library)
         self.complex_hypergeometric_values = Complex_hypergeometric_values(self._library)
         self.complex_polynomial_values = Complex_polynomial_values(self._library)
+        self.complex_reductions = Complex_reductions(self._library)
         self.complex_sine_values = Complex_sine_values(self._library)
         self.complex_spence_values = Complex_spence_values(self._library)
         self.complex_spherical_bessel_values = Complex_spherical_bessel_values(self._library)
@@ -135779,6 +136530,7 @@ class API(Library):
         self.jacobi_elliptic_values = Jacobi_elliptic_values(self._library)
         self.kde_bridge = Kde_bridge(self._library)
         self.kelvin_values = Kelvin_values(self._library)
+        self.lambert_values = Lambert_values(self._library)
         self.legendre_elliptic_values = Legendre_elliptic_values(self._library)
         self.likelihood_bridge = Likelihood_bridge(self._library)
         self.likelihood_nd = Likelihood_nd(self._library)
@@ -135807,6 +136559,7 @@ class API(Library):
         self.qmc_sampler = Qmc_sampler(self._library)
         self.random_correlation = Random_correlation(self._library)
         self.random_table = Random_table(self._library)
+        self.real_reductions = Real_reductions(self._library)
         self.riccati_bessel = Riccati_bessel(self._library)
         self.sampling_bridge = Sampling_bridge(self._library)
         self.sampling_nd = Sampling_nd(self._library)
