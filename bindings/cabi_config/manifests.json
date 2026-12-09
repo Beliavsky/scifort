@@ -224,5 +224,8 @@
   "spence_values.json",
   "lambert_values.json",
   "real_reductions.json",
-  "complex_reductions.json"
+  "complex_reductions.json",
+  "elementary.json",
+  "statistical_legacy.json",
+  "beta_pairs.json"
 ]

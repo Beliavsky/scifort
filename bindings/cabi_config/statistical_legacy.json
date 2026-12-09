@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/statistical_legacy_bridge.f90",
+  "module": "scifort_statistical_legacy_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_statistical_legacy",
+  "header_guard": "SCIFORT_GENERATED_STATISTICAL_LEGACY_H",
+  "functions": {
+    "extra_kolmogi": {
+      "symbol": "scifort_kolmogi_f64",
+      "vector_symbol": "scifort_kolmogi_vec_f64",
+      "elementwise_symbol": "scifort_kolmogi_elementwise_f64",
+      "array_argument": "p",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "extra_kolmogorov": {
+      "symbol": "scifort_kolmogorov_f64",
+      "vector_symbol": "scifort_kolmogorov_vec_f64",
+      "elementwise_symbol": "scifort_kolmogorov_elementwise_f64",
+      "array_argument": "y",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "extra_smirnov": {
+      "symbol": "scifort_smirnov_f64",
+      "vector_symbol": "scifort_smirnov_vec_f64",
+      "elementwise_symbol": "scifort_smirnov_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "extra_smirnovi": {
+      "symbol": "scifort_smirnovi_f64",
+      "vector_symbol": "scifort_smirnovi_vec_f64",
+      "elementwise_symbol": "scifort_smirnovi_elementwise_f64",
+      "array_argument": "n",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    },
+    "extra_tklmbda": {
+      "symbol": "scifort_tklmbda_f64",
+      "vector_symbol": "scifort_tklmbda_vec_f64",
+      "elementwise_symbol": "scifort_tklmbda_elementwise_f64",
+      "array_argument": "x",
+      "array_style": "pointer",
+      "finite": [],
+      "positive": []
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/statistical_legacy_generated.f90",
+    "header": "include/scifort_generated_statistical_legacy.h",
+    "coverage": "bindings/cabi_config/statistical_legacy_coverage.json"
+  },
+  "argument_docs": {
+    "p": "upper-tail probability in [0,1]",
+    "y": "nonnegative limiting two-sided KS statistic",
+    "n": "positive integer-valued order/sample size",
+    "d": "one-sided KS deviation in [0,1]",
+    "x": "standardized Tukey-lambda variate",
+    "lmbda": "finite Tukey-lambda shape"
+  }
+}

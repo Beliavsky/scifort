@@ -1,0 +1,77 @@
+{
+  "generated_symbol_count": 15,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_kolmogi",
+      "state": "generated",
+      "symbols": [
+        "scifort_kolmogi_f64",
+        "scifort_kolmogi_vec_f64",
+        "scifort_kolmogi_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_kolmogorov",
+      "state": "generated",
+      "symbols": [
+        "scifort_kolmogorov_f64",
+        "scifort_kolmogorov_vec_f64",
+        "scifort_kolmogorov_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "d"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_smirnov",
+      "state": "generated",
+      "symbols": [
+        "scifort_smirnov_f64",
+        "scifort_smirnov_vec_f64",
+        "scifort_smirnov_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "n",
+        "p"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_smirnovi",
+      "state": "generated",
+      "symbols": [
+        "scifort_smirnovi_f64",
+        "scifort_smirnovi_vec_f64",
+        "scifort_smirnovi_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "lmbda"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_tklmbda",
+      "state": "generated",
+      "symbols": [
+        "scifort_tklmbda_f64",
+        "scifort_tklmbda_vec_f64",
+        "scifort_tklmbda_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/statistical_legacy_bridge.f90",
+  "source_sha256": "3d50d17ad72e95bd465e4b2fc1089f04e6e79ea7d6800f83e47525a93cb295cc"
+}

@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+Additional reviewed groups expose elementary functions and historical statistical
+helpers (`api.elementary`, `api.statistical_legacy`) and paired incomplete-beta
+values/inverses (`api.beta_pairs`). See the
+[method, shape and buffer contracts](../../docs/elementary_statistical_c_api.md).
+
 This development interface exposes PDF, log-PDF, CDF, SF, log-CDF, log-SF, PPF,
 and ISF for `normal`, `exponential`, `logistic`, `laplace`, `cauchy`, `weibull`,
 `lognormal`, `gamma`, `beta`, Student `t`, and `chi2`. It uses NumPy arrays and the stable

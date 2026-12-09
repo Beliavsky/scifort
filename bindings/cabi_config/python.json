@@ -4545,6 +4545,18 @@
       "prefix": "special_",
       "defaults": {},
       "existing_functions": {}
+    },
+    "elementary": {
+      "manifest": "bindings/cabi_config/elementary.json",
+      "prefix": "extra_",
+      "defaults": {},
+      "existing_functions": {}
+    },
+    "statistical_legacy": {
+      "manifest": "bindings/cabi_config/statistical_legacy.json",
+      "prefix": "extra_",
+      "defaults": {},
+      "existing_functions": {}
     }
   },
   "censored_reductions": {
@@ -21718,6 +21730,13 @@
           "o6": 1
         }
       }
+    },
+    "beta_pairs": {
+      "manifests": [
+        "bindings/cabi_config/beta_pairs.json"
+      ],
+      "prefix": "pairs_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

@@ -14030,6 +14030,24 @@ transport clients. No upstream implementation is imported, translated or
 adapted for this batch; no dependency is added. MIT transport does not relicense
 the numerical dependencies it calls.
 
+## Elementary/statistical and paired-beta transport (2026-12-09)
+
+Original MIT bridges `src/c_api/elementary_bridge.f90`,
+`src/c_api/statistical_legacy_bridge.f90` and `src/c_api/beta_pairs_bridge.f90`
+forward to existing SciFort elementary, KS/Tukey-lambda and incomplete-beta
+implementations. Validation precedes integer conversion and interior paired
+beta calls; explicit endpoint transport preserves the existing mathematical
+limits. No numerical approximation, coefficient, stopping rule or upstream
+implementation is imported or translated. Existing native provenance and
+applicable third-party notices remain unchanged. MIT transport does not
+relicense its dependencies. The reusable generator is unchanged.
+
+Tests use installed SciPy 1.15.3 public numerical outputs, native/C agreement,
+probability complement and inverse identities, and an existing native
+statistical-legacy regression. Twenty native scalar procedures receive
+descriptions only; their declarations and executable statements are unchanged.
+No new dependency is introduced.
+
 ## Rank-three/rank-four reduction transport (2026-12-09)
 
 Original MIT extensions to the real/complex reduction bridges add sixteen

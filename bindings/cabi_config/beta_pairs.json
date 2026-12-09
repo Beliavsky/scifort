@@ -1,0 +1,124 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/beta_pairs_bridge.f90",
+  "module": "scifort_beta_pairs_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_beta_pairs",
+  "header_guard": "SCIFORT_GENERATED_BETA_PAIRS_H",
+  "functions": {},
+  "subroutines": {
+    "pairs_incomplete_beta_xy": {
+      "symbol": "scifort_incomplete_beta_xy_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired incomplete_beta_xy.",
+      "scalar_only": true,
+      "shape_contract": true
+    },
+    "pairs_incomplete_beta_xy_array": {
+      "symbol": "scifort_incomplete_beta_xy_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "logp": [
+          "count"
+        ],
+        "logq": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired incomplete_beta_xy.",
+      "shape_contract": true
+    },
+    "pairs_beta_inverse_xy": {
+      "symbol": "scifort_beta_inverse_xy_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired beta_inverse_xy.",
+      "scalar_only": true,
+      "shape_contract": true
+    },
+    "pairs_beta_inverse_xy_array": {
+      "symbol": "scifort_beta_inverse_xy_array_f64",
+      "dimensions": [
+        {
+          "name": "count",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate paired beta_inverse_xy.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/beta_pairs_generated.f90",
+    "header": "include/scifort_generated_beta_pairs.h",
+    "coverage": "bindings/cabi_config/beta_pairs_coverage.json"
+  },
+  "argument_docs": {
+    "a": "first finite positive shape",
+    "b": "second finite positive shape",
+    "u": "first coordinate in [0,1]",
+    "v": "complementary coordinate in [0,1]",
+    "x": "lower coordinate in [0,1]",
+    "y": "complementary coordinate in [0,1]",
+    "p": "lower probability in [0,1]",
+    "q": "upper probability in [0,1]",
+    "logp": "logarithm of lower probability",
+    "logq": "logarithm of upper probability",
+    "status": "0 valid call",
+    "count": "number of paired evaluations, >= 0"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "generated_symbol_count": 45,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_agm",
+      "state": "generated",
+      "symbols": [
+        "scifort_agm_f64",
+        "scifort_agm_vec_f64",
+        "scifort_agm_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_cbrt",
+      "state": "generated",
+      "symbols": [
+        "scifort_cbrt_f64",
+        "scifort_cbrt_vec_f64",
+        "scifort_cbrt_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_cosdg",
+      "state": "generated",
+      "symbols": [
+        "scifort_cosdg_f64",
+        "scifort_cosdg_vec_f64",
+        "scifort_cosdg_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_cosm1",
+      "state": "generated",
+      "symbols": [
+        "scifort_cosm1_f64",
+        "scifort_cosm1_vec_f64",
+        "scifort_cosm1_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_cotdg",
+      "state": "generated",
+      "symbols": [
+        "scifort_cotdg_f64",
+        "scifort_cotdg_vec_f64",
+        "scifort_cotdg_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x",
+        "n"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_diric",
+      "state": "generated",
+      "symbols": [
+        "scifort_diric_f64",
+        "scifort_diric_vec_f64",
+        "scifort_diric_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_exp10",
+      "state": "generated",
+      "symbols": [
+        "scifort_exp10_f64",
+        "scifort_exp10_vec_f64",
+        "scifort_exp10_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_exp2",
+      "state": "generated",
+      "symbols": [
+        "scifort_exp2_f64",
+        "scifort_exp2_vec_f64",
+        "scifort_exp2_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "delta",
+        "r"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_huber",
+      "state": "generated",
+      "symbols": [
+        "scifort_huber_f64",
+        "scifort_huber_vec_f64",
+        "scifort_huber_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "delta",
+        "r"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_pseudo_huber",
+      "state": "generated",
+      "symbols": [
+        "scifort_pseudo_huber_f64",
+        "scifort_pseudo_huber_vec_f64",
+        "scifort_pseudo_huber_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "d",
+        "m",
+        "s"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_radian",
+      "state": "generated",
+      "symbols": [
+        "scifort_radian_f64",
+        "scifort_radian_vec_f64",
+        "scifort_radian_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_round",
+      "state": "generated",
+      "symbols": [
+        "scifort_round_f64",
+        "scifort_round_vec_f64",
+        "scifort_round_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_sinc",
+      "state": "generated",
+      "symbols": [
+        "scifort_sinc_f64",
+        "scifort_sinc_vec_f64",
+        "scifort_sinc_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_sindg",
+      "state": "generated",
+      "symbols": [
+        "scifort_sindg_f64",
+        "scifort_sindg_vec_f64",
+        "scifort_sindg_elementwise_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "x"
+      ],
+      "optional_promoted_to_required": [],
+      "procedure": "extra_tandg",
+      "state": "generated",
+      "symbols": [
+        "scifort_tandg_f64",
+        "scifort_tandg_vec_f64",
+        "scifort_tandg_elementwise_f64"
+      ]
+    }
+  ],
+  "public_api_count": 15,
+  "source": "src/c_api/elementary_bridge.f90",
+  "source_sha256": "4efb70b4ec5ba0463db99903e6482f47f0a2cccab64a6303a3bf2e43ee994dec"
+}

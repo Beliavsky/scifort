@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3794 |
-| scalar | 1172 |
-| bulk | 1172 |
-| array_adapters | 2523 |
-| elementwise | 1172 |
-| python | 3701 |
+| exports | 3818 |
+| scalar | 1192 |
+| bulk | 1192 |
+| array_adapters | 2527 |
+| elementwise | 1192 |
+| python | 3725 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -120,6 +120,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_beta | beta_pdf | scifort_beta_pdf_f64 | scifort_beta_pdf_vec_f64 |  | scifort_beta_pdf_elementwise_f64 | beta.pdf |
 | scifort_beta | beta_ppf | scifort_beta_ppf_f64 | scifort_beta_ppf_vec_f64 |  | scifort_beta_ppf_elementwise_f64 | beta.ppf |
 | scifort_beta | beta_sf | scifort_beta_sf_f64 | scifort_beta_sf_vec_f64 |  | scifort_beta_sf_elementwise_f64 | beta.sf |
+| scifort_beta_pairs_bridge | pairs_beta_inverse_xy |  |  | scifort_beta_inverse_xy_f64 |  | beta_pairs.beta_inverse_xy |
+| scifort_beta_pairs_bridge | pairs_beta_inverse_xy_array |  |  | scifort_beta_inverse_xy_array_f64 |  | beta_pairs.beta_inverse_xy_array |
+| scifort_beta_pairs_bridge | pairs_incomplete_beta_xy |  |  | scifort_incomplete_beta_xy_f64 |  | beta_pairs.incomplete_beta_xy |
+| scifort_beta_pairs_bridge | pairs_incomplete_beta_xy_array |  |  | scifort_incomplete_beta_xy_array_f64 |  | beta_pairs.incomplete_beta_xy_array |
 | scifort_betabinom_probability_bridge | betabinom_cdf | scifort_betabinom_cdf_f64 | scifort_betabinom_cdf_vec_f64 |  | scifort_betabinom_cdf_elementwise_f64 | betabinom.cdf |
 | scifort_betabinom_probability_bridge | betabinom_isf | scifort_betabinom_isf_f64 | scifort_betabinom_isf_vec_f64 |  | scifort_betabinom_isf_elementwise_f64 | betabinom.isf |
 | scifort_betabinom_probability_bridge | betabinom_logcdf | scifort_betabinom_logcdf_f64 | scifort_betabinom_logcdf_vec_f64 |  | scifort_betabinom_logcdf_elementwise_f64 | betabinom.logcdf |
@@ -1650,6 +1654,21 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_ecdf_bridge | ecdf_info |  |  | scifort_ecdf_info_f64 |  | ecdf_bridge.info |
 | scifort_ecdf_bridge | ecdf_interval |  |  | scifort_ecdf_interval_f64 |  | ecdf_bridge.interval |
 | scifort_ecdf_bridge | ecdf_values |  |  | scifort_ecdf_values_f64 |  | ecdf_bridge.values |
+| scifort_elementary_bridge | extra_agm | scifort_agm_f64 | scifort_agm_vec_f64 |  | scifort_agm_elementwise_f64 | elementary.agm |
+| scifort_elementary_bridge | extra_cbrt | scifort_cbrt_f64 | scifort_cbrt_vec_f64 |  | scifort_cbrt_elementwise_f64 | elementary.cbrt |
+| scifort_elementary_bridge | extra_cosdg | scifort_cosdg_f64 | scifort_cosdg_vec_f64 |  | scifort_cosdg_elementwise_f64 | elementary.cosdg |
+| scifort_elementary_bridge | extra_cosm1 | scifort_cosm1_f64 | scifort_cosm1_vec_f64 |  | scifort_cosm1_elementwise_f64 | elementary.cosm1 |
+| scifort_elementary_bridge | extra_cotdg | scifort_cotdg_f64 | scifort_cotdg_vec_f64 |  | scifort_cotdg_elementwise_f64 | elementary.cotdg |
+| scifort_elementary_bridge | extra_diric | scifort_diric_f64 | scifort_diric_vec_f64 |  | scifort_diric_elementwise_f64 | elementary.diric |
+| scifort_elementary_bridge | extra_exp10 | scifort_exp10_f64 | scifort_exp10_vec_f64 |  | scifort_exp10_elementwise_f64 | elementary.exp10 |
+| scifort_elementary_bridge | extra_exp2 | scifort_exp2_f64 | scifort_exp2_vec_f64 |  | scifort_exp2_elementwise_f64 | elementary.exp2 |
+| scifort_elementary_bridge | extra_huber | scifort_huber_f64 | scifort_huber_vec_f64 |  | scifort_huber_elementwise_f64 | elementary.huber |
+| scifort_elementary_bridge | extra_pseudo_huber | scifort_pseudo_huber_f64 | scifort_pseudo_huber_vec_f64 |  | scifort_pseudo_huber_elementwise_f64 | elementary.pseudo_huber |
+| scifort_elementary_bridge | extra_radian | scifort_radian_f64 | scifort_radian_vec_f64 |  | scifort_radian_elementwise_f64 | elementary.radian |
+| scifort_elementary_bridge | extra_round | scifort_round_f64 | scifort_round_vec_f64 |  | scifort_round_elementwise_f64 | elementary.round |
+| scifort_elementary_bridge | extra_sinc | scifort_sinc_f64 | scifort_sinc_vec_f64 |  | scifort_sinc_elementwise_f64 | elementary.sinc |
+| scifort_elementary_bridge | extra_sindg | scifort_sindg_f64 | scifort_sindg_vec_f64 |  | scifort_sindg_elementwise_f64 | elementary.sindg |
+| scifort_elementary_bridge | extra_tandg | scifort_tandg_f64 | scifort_tandg_vec_f64 |  | scifort_tandg_elementwise_f64 | elementary.tandg |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm |  |  | scifort_ellip_harm_f64 |  | ellipsoidal_values.ellip_harm |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm_2 |  |  | scifort_ellip_harm_2_f64 |  | ellipsoidal_values.ellip_harm_2 |
 | scifort_ellipsoidal_values_bridge | values_ellip_harm_2_array |  |  | scifort_ellip_harm_2_array_f64 |  | ellipsoidal_values.ellip_harm_2_array |
@@ -3592,6 +3611,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_spheroidal_values_bridge | values_pro_rad2_array |  |  | scifort_pro_rad2_array_f64 |  | spheroidal_values.pro_rad2_array |
 | scifort_spheroidal_values_bridge | values_pro_rad2_cv |  |  | scifort_pro_rad2_cv_f64 |  | spheroidal_values.pro_rad2_cv |
 | scifort_spheroidal_values_bridge | values_pro_rad2_cv_array |  |  | scifort_pro_rad2_cv_array_f64 |  | spheroidal_values.pro_rad2_cv_array |
+| scifort_statistical_legacy_bridge | extra_kolmogi | scifort_kolmogi_f64 | scifort_kolmogi_vec_f64 |  | scifort_kolmogi_elementwise_f64 | statistical_legacy.kolmogi |
+| scifort_statistical_legacy_bridge | extra_kolmogorov | scifort_kolmogorov_f64 | scifort_kolmogorov_vec_f64 |  | scifort_kolmogorov_elementwise_f64 | statistical_legacy.kolmogorov |
+| scifort_statistical_legacy_bridge | extra_smirnov | scifort_smirnov_f64 | scifort_smirnov_vec_f64 |  | scifort_smirnov_elementwise_f64 | statistical_legacy.smirnov |
+| scifort_statistical_legacy_bridge | extra_smirnovi | scifort_smirnovi_f64 | scifort_smirnovi_vec_f64 |  | scifort_smirnovi_elementwise_f64 | statistical_legacy.smirnovi |
+| scifort_statistical_legacy_bridge | extra_tklmbda | scifort_tklmbda_f64 | scifort_tklmbda_vec_f64 |  | scifort_tklmbda_elementwise_f64 | statistical_legacy.tklmbda |
 | scifort_struve_values_bridge | values_it2struve0 |  |  | scifort_it2struve0_f64 |  | struve_values.it2struve0 |
 | scifort_struve_values_bridge | values_it2struve0_array |  |  | scifort_it2struve0_array_f64 |  | struve_values.it2struve0_array |
 | scifort_struve_values_bridge | values_itmodstruve0 |  |  | scifort_itmodstruve0_f64 |  | struve_values.itmodstruve0 |

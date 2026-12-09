@@ -1,3 +1,14 @@
+## 2026-12-09 - Elementary, statistical and paired-beta interfaces
+
+- Add twenty elementary/statistical scalar methods with bulk and elementwise
+  transport, plus four paired incomplete-beta value/inverse adapters.
+- Preserve small caller-supplied complementary coordinates and probabilities;
+  validate integer-valued inputs before conversion and beta kernel preconditions.
+- Document reviewed assumed-shape bridge contracts and twenty native procedures;
+  preserve native numerical statements and the reusable generator.
+- Add focused native/C, C11/C++11 and Python coverage for references, tails,
+  endpoints, broadcasting, empty arrays, invalid inputs and caller buffers.
+
 ## 2026-12-09 - Rank-five and rank-six reduction interfaces
 
 - Extend project-independent numeric array transport and shape annotations to

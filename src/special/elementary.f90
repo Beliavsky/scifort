@@ -440,6 +440,7 @@ contains
     end function ndtri_exp
 
     pure elemental function agm(a, b) result(value)
+        !! Compute the arithmetic-geometric mean of two real arguments.
         real(dp), intent(in) :: a !! first real arithmetic-geometric mean argument
         real(dp), intent(in) :: b !! second real arithmetic-geometric mean argument
         real(dp) :: value
@@ -496,6 +497,7 @@ contains
     end function agm
 
     pure elemental function huber(delta, r) result(value)
+        !! Evaluate the quadratic-to-linear Huber loss.
         real(dp), intent(in) :: delta !! nonnegative transition between quadratic and linear loss
         real(dp), intent(in) :: r !! residual
         real(dp) :: value
@@ -538,6 +540,7 @@ contains
     end function huber
 
     pure elemental function pseudo_huber(delta, r) result(value)
+        !! Evaluate the smooth pseudo-Huber loss.
         real(dp), intent(in) :: delta !! nonnegative soft transition scale
         real(dp), intent(in) :: r !! residual
         real(dp) :: value
@@ -599,6 +602,7 @@ contains
     end function pseudo_huber
 
     pure elemental function cbrt(x) result(y)
+        !! Compute the real cube root, including negative inputs.
         real(dp), intent(in) :: x !! real value whose real cube root is required
         real(dp) :: y
 
@@ -619,6 +623,7 @@ contains
     end function cbrt
 
     pure elemental function exp10(x) result(y)
+        !! Raise ten to a real exponent.
         real(dp), intent(in) :: x !! real exponent in 10**x
         real(dp) :: y
 
@@ -641,6 +646,7 @@ contains
     end function exp10
 
     pure elemental function exp2(x) result(y)
+        !! Raise two to a real exponent.
         real(dp), intent(in) :: x !! real exponent in 2**x
         real(dp) :: y
 
@@ -803,6 +809,7 @@ contains
     end function powm1
 
     pure elemental function radian(d, m, s) result(value)
+        !! Convert degrees, arc-minutes and arc-seconds to radians.
         real(dp), intent(in) :: d !! degrees component
         real(dp), intent(in) :: m !! arc-minutes component
         real(dp), intent(in) :: s !! arc-seconds component
@@ -837,6 +844,7 @@ contains
     end function radian
 
     pure elemental function round(x) result(y)
+        !! Round to the nearest integer-valued real, choosing even ties.
         real(dp), intent(in) :: x !! real value rounded to the nearest even integer-valued real
         real(dp) :: y
 
@@ -876,6 +884,7 @@ contains
     end function round
 
     pure elemental function sinc(x) result(y)
+        !! Evaluate normalized sin(pi*x)/(pi*x), with value one at zero.
         real(dp), intent(in) :: x !! argument of normalized sin(pi*x)/(pi*x)
         real(dp) :: y
 
@@ -891,6 +900,7 @@ contains
     end function sinc
 
     pure elemental function sindg(x) result(y)
+        !! Compute sine of an angle in degrees.
         real(dp), intent(in) :: x !! angle in degrees
         real(dp) :: y
 
@@ -913,6 +923,7 @@ contains
     end function sindg
 
     pure elemental function cosdg(x) result(y)
+        !! Compute cosine of an angle in degrees.
         real(dp), intent(in) :: x !! angle in degrees
         real(dp) :: y
 
@@ -935,6 +946,7 @@ contains
     end function cosdg
 
     pure elemental function tandg(x) result(y)
+        !! Compute tangent of an angle in degrees.
         real(dp), intent(in) :: x !! angle in degrees
         real(dp) :: y
 
@@ -955,6 +967,7 @@ contains
     end function tandg
 
     pure elemental function cotdg(x) result(y)
+        !! Compute cotangent of an angle in degrees.
         real(dp), intent(in) :: x !! angle in degrees
         real(dp) :: y
 
@@ -987,6 +1000,7 @@ contains
     end function softplus
 
     pure elemental function diric(x, n) result(y)
+        !! Evaluate the normalized periodic Dirichlet kernel.
         real(dp), intent(in) :: x !! real phase argument in radians
         integer, intent(in) :: n !! positive integer Dirichlet-kernel order
         real(dp) :: y
@@ -1198,6 +1212,7 @@ contains
     end function exprel
 
     pure elemental function cosm1(x) result(y)
+        !! Compute cos(x)-1 accurately near zero.
         real(dp), intent(in) :: x !! argument of cos(x) - 1
         real(dp) :: y
 

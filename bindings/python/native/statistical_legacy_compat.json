@@ -1,0 +1,34 @@
+{
+  "generated_symbol_count": 0,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "procedure": "extra_kolmogi",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "extra_kolmogorov",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "extra_smirnov",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "extra_smirnovi",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    },
+    {
+      "procedure": "extra_tklmbda",
+      "reason": "Provided by the primary C ABI build, not the standalone supplement.",
+      "state": "excluded"
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/statistical_legacy_bridge.f90",
+  "source_sha256": "3d50d17ad72e95bd465e4b2fc1089f04e6e79ea7d6800f83e47525a93cb295cc"
+}

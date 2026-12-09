@@ -26,6 +26,7 @@ module scifort_special_statistical_legacy
 contains
 
     pure elemental function smirnov(n, d) result(p)
+        !! Evaluate the finite-sample one-sided Kolmogorov-Smirnov survival law.
         integer, intent(in) :: n !! positive sample size
         real(dp), intent(in) :: d !! one-sided KS deviation in [0,1]
         real(dp) :: p
@@ -38,6 +39,7 @@ contains
     end function smirnov
 
     pure elemental function smirnovi(n, p) result(d)
+        !! Invert the finite-sample one-sided Kolmogorov-Smirnov survival law.
         integer, intent(in) :: n !! positive sample size
         real(dp), intent(in) :: p !! upper-tail probability in [0,1]
         real(dp) :: d
@@ -46,6 +48,7 @@ contains
     end function smirnovi
 
     pure elemental function kolmogorov(y) result(p)
+        !! Evaluate the limiting two-sided Kolmogorov survival probability.
         real(dp), intent(in) :: y !! nonnegative limiting two-sided KS statistic
         real(dp) :: p
 
@@ -53,6 +56,7 @@ contains
     end function kolmogorov
 
     pure elemental function kolmogi(p) result(y)
+        !! Invert the limiting two-sided Kolmogorov survival probability.
         real(dp), intent(in) :: p !! upper-tail probability in [0,1]
         real(dp) :: y
 
@@ -60,6 +64,7 @@ contains
     end function kolmogi
 
     pure elemental function tklmbda(x, lmbda) result(p)
+        !! Evaluate the standardized Tukey-lambda cumulative distribution.
         real(dp), intent(in) :: x !! standardized Tukey-lambda variate
         real(dp), intent(in) :: lmbda !! finite Tukey-lambda shape parameter
         real(dp) :: p

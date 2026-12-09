@@ -1889,6 +1889,158 @@ class Dweibull(Distribution):
         """Evaluate dweibull_sf; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('sf', x, (c, loc, scale), out)
 
+class Elementary(Distribution):
+    _specs = {'agm': {'arguments': ['a', 'b'],
+             'array': 'a',
+             'bulk': 'scifort_agm_vec_f64',
+             'elementwise': 'scifort_agm_elementwise_f64',
+             'parameters': ['b'],
+             'scalar': 'scifort_agm_f64'},
+     'cbrt': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_cbrt_vec_f64',
+              'elementwise': 'scifort_cbrt_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_cbrt_f64'},
+     'cosdg': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_cosdg_vec_f64',
+               'elementwise': 'scifort_cosdg_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_cosdg_f64'},
+     'cosm1': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_cosm1_vec_f64',
+               'elementwise': 'scifort_cosm1_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_cosm1_f64'},
+     'cotdg': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_cotdg_vec_f64',
+               'elementwise': 'scifort_cotdg_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_cotdg_f64'},
+     'diric': {'arguments': ['x', 'n'],
+               'array': 'x',
+               'bulk': 'scifort_diric_vec_f64',
+               'elementwise': 'scifort_diric_elementwise_f64',
+               'parameters': ['n'],
+               'scalar': 'scifort_diric_f64'},
+     'exp10': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_exp10_vec_f64',
+               'elementwise': 'scifort_exp10_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_exp10_f64'},
+     'exp2': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_exp2_vec_f64',
+              'elementwise': 'scifort_exp2_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_exp2_f64'},
+     'huber': {'arguments': ['delta', 'r'],
+               'array': 'delta',
+               'bulk': 'scifort_huber_vec_f64',
+               'elementwise': 'scifort_huber_elementwise_f64',
+               'parameters': ['r'],
+               'scalar': 'scifort_huber_f64'},
+     'pseudo_huber': {'arguments': ['delta', 'r'],
+                      'array': 'delta',
+                      'bulk': 'scifort_pseudo_huber_vec_f64',
+                      'elementwise': 'scifort_pseudo_huber_elementwise_f64',
+                      'parameters': ['r'],
+                      'scalar': 'scifort_pseudo_huber_f64'},
+     'radian': {'arguments': ['d', 'm', 's'],
+                'array': 'd',
+                'bulk': 'scifort_radian_vec_f64',
+                'elementwise': 'scifort_radian_elementwise_f64',
+                'parameters': ['m', 's'],
+                'scalar': 'scifort_radian_f64'},
+     'round': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_round_vec_f64',
+               'elementwise': 'scifort_round_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_round_f64'},
+     'sinc': {'arguments': ['x'],
+              'array': 'x',
+              'bulk': 'scifort_sinc_vec_f64',
+              'elementwise': 'scifort_sinc_elementwise_f64',
+              'parameters': [],
+              'scalar': 'scifort_sinc_f64'},
+     'sindg': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_sindg_vec_f64',
+               'elementwise': 'scifort_sindg_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_sindg_f64'},
+     'tandg': {'arguments': ['x'],
+               'array': 'x',
+               'bulk': 'scifort_tandg_vec_f64',
+               'elementwise': 'scifort_tandg_elementwise_f64',
+               'parameters': [],
+               'scalar': 'scifort_tandg_f64'}}
+
+    def agm(self, a, b, *, out=None):
+        """Evaluate extra_agm; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('agm', a, (b,), out)
+
+    def cbrt(self, x, *, out=None):
+        """Evaluate extra_cbrt; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cbrt', x, (), out)
+
+    def cosdg(self, x, *, out=None):
+        """Evaluate extra_cosdg; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cosdg', x, (), out)
+
+    def cosm1(self, x, *, out=None):
+        """Evaluate extra_cosm1; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cosm1', x, (), out)
+
+    def cotdg(self, x, *, out=None):
+        """Evaluate extra_cotdg; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('cotdg', x, (), out)
+
+    def diric(self, x, n, *, out=None):
+        """Evaluate extra_diric; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('diric', x, (n,), out)
+
+    def exp10(self, x, *, out=None):
+        """Evaluate extra_exp10; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('exp10', x, (), out)
+
+    def exp2(self, x, *, out=None):
+        """Evaluate extra_exp2; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('exp2', x, (), out)
+
+    def huber(self, delta, r, *, out=None):
+        """Evaluate extra_huber; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('huber', delta, (r,), out)
+
+    def pseudo_huber(self, delta, r, *, out=None):
+        """Evaluate extra_pseudo_huber; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('pseudo_huber', delta, (r,), out)
+
+    def radian(self, d, m, s, *, out=None):
+        """Evaluate extra_radian; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('radian', d, (m, s), out)
+
+    def round(self, x, *, out=None):
+        """Evaluate extra_round; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('round', x, (), out)
+
+    def sinc(self, x, *, out=None):
+        """Evaluate extra_sinc; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sinc', x, (), out)
+
+    def sindg(self, x, *, out=None):
+        """Evaluate extra_sindg; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('sindg', x, (), out)
+
+    def tandg(self, x, *, out=None):
+        """Evaluate extra_tandg; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('tandg', x, (), out)
+
 class Erlang(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'a', 'loc', 'scale'],
              'array': 'x',
@@ -10425,6 +10577,58 @@ class Special(Distribution):
         """Evaluate special_zetac; broadcastable real inputs, optional array output buffer."""
         return self._evaluate('zetac', s, (), out)
 
+class Statistical_legacy(Distribution):
+    _specs = {'kolmogi': {'arguments': ['p'],
+                 'array': 'p',
+                 'bulk': 'scifort_kolmogi_vec_f64',
+                 'elementwise': 'scifort_kolmogi_elementwise_f64',
+                 'parameters': [],
+                 'scalar': 'scifort_kolmogi_f64'},
+     'kolmogorov': {'arguments': ['y'],
+                    'array': 'y',
+                    'bulk': 'scifort_kolmogorov_vec_f64',
+                    'elementwise': 'scifort_kolmogorov_elementwise_f64',
+                    'parameters': [],
+                    'scalar': 'scifort_kolmogorov_f64'},
+     'smirnov': {'arguments': ['n', 'd'],
+                 'array': 'n',
+                 'bulk': 'scifort_smirnov_vec_f64',
+                 'elementwise': 'scifort_smirnov_elementwise_f64',
+                 'parameters': ['d'],
+                 'scalar': 'scifort_smirnov_f64'},
+     'smirnovi': {'arguments': ['n', 'p'],
+                  'array': 'n',
+                  'bulk': 'scifort_smirnovi_vec_f64',
+                  'elementwise': 'scifort_smirnovi_elementwise_f64',
+                  'parameters': ['p'],
+                  'scalar': 'scifort_smirnovi_f64'},
+     'tklmbda': {'arguments': ['x', 'lmbda'],
+                 'array': 'x',
+                 'bulk': 'scifort_tklmbda_vec_f64',
+                 'elementwise': 'scifort_tklmbda_elementwise_f64',
+                 'parameters': ['lmbda'],
+                 'scalar': 'scifort_tklmbda_f64'}}
+
+    def kolmogi(self, p, *, out=None):
+        """Evaluate extra_kolmogi; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('kolmogi', p, (), out)
+
+    def kolmogorov(self, y, *, out=None):
+        """Evaluate extra_kolmogorov; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('kolmogorov', y, (), out)
+
+    def smirnov(self, n, d, *, out=None):
+        """Evaluate extra_smirnov; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('smirnov', n, (d,), out)
+
+    def smirnovi(self, n, p, *, out=None):
+        """Evaluate extra_smirnovi; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('smirnovi', n, (p,), out)
+
+    def tklmbda(self, x, lmbda, *, out=None):
+        """Evaluate extra_tklmbda; broadcastable real inputs, optional array output buffer."""
+        return self._evaluate('tklmbda', x, (lmbda,), out)
+
 class Studentized_range(Distribution):
     _specs = {'cdf': {'arguments': ['x', 'k', 'df', 'loc', 'scale'],
              'array': 'x',
@@ -13194,6 +13398,122 @@ class Bessel_zeros(ArrayGroup):
     def ynp_zeros(self, n, nt, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('ynp_zeros', {'n': n, 'nt': nt}, out)
+
+class Beta_pairs(ArrayGroup):
+    _specs = {'beta_inverse_xy': {'arguments': ['a', 'b', 'p', 'q', 'x', 'y', 'status'],
+                         'definitions': {},
+                         'dimensions': [],
+                         'inputs': ['a', 'b', 'p', 'q'],
+                         'logical_inputs': {},
+                         'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'b': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'p': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'q': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                      'x': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                      'y': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                         'minimums': {},
+                         'outputs': ['x', 'y'],
+                         'shapes': {},
+                         'status': 'status',
+                         'symbol': 'scifort_beta_inverse_xy_f64'},
+     'beta_inverse_xy_array': {'arguments': ['a', 'b', 'p', 'q', 'x', 'y', 'status'],
+                               'definitions': {'count': {'argument': 'a', 'axis': None}},
+                               'dimensions': ['count'],
+                               'inputs': ['a', 'b', 'p', 'q'],
+                               'logical_inputs': {},
+                               'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'p': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'q': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                            'x': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                            'y': {'category': 'real', 'intent': 'out', 'rank': 1}},
+                               'minimums': {'count': 0},
+                               'outputs': ['x', 'y'],
+                               'shapes': {'a': ['count'],
+                                          'b': ['count'],
+                                          'p': ['count'],
+                                          'q': ['count'],
+                                          'x': ['count'],
+                                          'y': ['count']},
+                               'status': 'status',
+                               'symbol': 'scifort_beta_inverse_xy_array_f64'},
+     'incomplete_beta_xy': {'arguments': ['a', 'b', 'x', 'y', 'p', 'q', 'logp', 'logq', 'status'],
+                            'definitions': {},
+                            'dimensions': [],
+                            'inputs': ['a', 'b', 'x', 'y'],
+                            'logical_inputs': {},
+                            'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                         'b': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                         'logp': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                         'logq': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                         'p': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                         'q': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                         'y': {'category': 'real', 'intent': 'in', 'rank': 0}},
+                            'minimums': {},
+                            'outputs': ['p', 'q', 'logp', 'logq'],
+                            'shapes': {},
+                            'status': 'status',
+                            'symbol': 'scifort_incomplete_beta_xy_f64'},
+     'incomplete_beta_xy_array': {'arguments': ['a',
+                                                'b',
+                                                'x',
+                                                'y',
+                                                'p',
+                                                'q',
+                                                'logp',
+                                                'logq',
+                                                'status'],
+                                  'definitions': {'count': {'argument': 'a', 'axis': None}},
+                                  'dimensions': ['count'],
+                                  'inputs': ['a', 'b', 'x', 'y'],
+                                  'logical_inputs': {},
+                                  'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                               'b': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                               'logp': {'category': 'real',
+                                                        'intent': 'out',
+                                                        'rank': 1},
+                                               'logq': {'category': 'real',
+                                                        'intent': 'out',
+                                                        'rank': 1},
+                                               'p': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                               'q': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1},
+                                               'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                               'y': {'category': 'real',
+                                                     'intent': 'in',
+                                                     'rank': 1}},
+                                  'minimums': {'count': 0},
+                                  'outputs': ['p', 'q', 'logp', 'logq'],
+                                  'shapes': {'a': ['count'],
+                                             'b': ['count'],
+                                             'logp': ['count'],
+                                             'logq': ['count'],
+                                             'p': ['count'],
+                                             'q': ['count'],
+                                             'x': ['count'],
+                                             'y': ['count']},
+                                  'status': 'status',
+                                  'symbol': 'scifort_incomplete_beta_xy_array_f64'}}
+
+    def beta_inverse_xy(self, a, b, p, q, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('beta_inverse_xy', {'a': a, 'b': b, 'p': p, 'q': q}, out)
+
+    def beta_inverse_xy_array(self, a, b, p, q, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('beta_inverse_xy_array', {'a': a, 'b': b, 'p': p, 'q': q}, out)
+
+    def incomplete_beta_xy(self, a, b, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('incomplete_beta_xy', {'a': a, 'b': b, 'x': x, 'y': y}, out)
+
+    def incomplete_beta_xy_array(self, a, b, x, y, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('incomplete_beta_xy_array', {'a': a, 'b': b, 'x': x, 'y': y}, out)
 
 class Carlson_elliptic_values(ArrayGroup):
     _specs = {'elliprc': {'arguments': ['x', 'y', 'value', 'status'],
@@ -138181,6 +138501,7 @@ class API(Library):
         self.dlaplace = Dlaplace(self._library)
         self.dpareto_lognorm = Dpareto_lognorm(self._library)
         self.dweibull = Dweibull(self._library)
+        self.elementary = Elementary(self._library)
         self.erlang = Erlang(self._library)
         self.exponential = Exponential(self._library)
         self.exponnorm = Exponnorm(self._library)
@@ -138269,6 +138590,7 @@ class API(Library):
         self.skewcauchy = Skewcauchy(self._library)
         self.skewnorm = Skewnorm(self._library)
         self.special = Special(self._library)
+        self.statistical_legacy = Statistical_legacy(self._library)
         self.studentized_range = Studentized_range(self._library)
         self.t = T(self._library)
         self.trapezoid = Trapezoid(self._library)
@@ -138295,6 +138617,7 @@ class API(Library):
         self.bessel_integrals = Bessel_integrals(self._library)
         self.bessel_misc_values = Bessel_misc_values(self._library)
         self.bessel_zeros = Bessel_zeros(self._library)
+        self.beta_pairs = Beta_pairs(self._library)
         self.carlson_elliptic_values = Carlson_elliptic_values(self._library)
         self.censored_bridge = Censored_bridge(self._library)
         self.censored_nd = Censored_nd(self._library)

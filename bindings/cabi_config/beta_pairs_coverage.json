@@ -1,0 +1,195 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "a",
+        "b",
+        "p",
+        "q",
+        "x",
+        "y",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "pairs_beta_inverse_xy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_beta_inverse_xy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "p",
+        "q",
+        "x",
+        "y",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "pairs_beta_inverse_xy_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_beta_inverse_xy_array_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "y",
+        "p",
+        "q",
+        "logp",
+        "logq",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "pairs_incomplete_beta_xy",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_incomplete_beta_xy_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "a",
+        "b",
+        "x",
+        "y",
+        "p",
+        "q",
+        "logp",
+        "logq",
+        "status"
+      ],
+      "dimension_order": [
+        "count"
+      ],
+      "dimensions": {
+        "count": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "pairs_incomplete_beta_xy_array",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "count": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "count": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "count"
+        ],
+        "b": [
+          "count"
+        ],
+        "logp": [
+          "count"
+        ],
+        "logq": [
+          "count"
+        ],
+        "p": [
+          "count"
+        ],
+        "q": [
+          "count"
+        ],
+        "x": [
+          "count"
+        ],
+        "y": [
+          "count"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_incomplete_beta_xy_array_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/beta_pairs_bridge.f90",
+  "source_sha256": "8cf139bdb8464f7947299a5d9d2d5efa370cc153e646b446b06376d0f30c92d7"
+}
