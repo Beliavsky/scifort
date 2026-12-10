@@ -39,6 +39,22 @@ def _scalar(value, name):
     return float(array)
 
 
+def _limits(limits, inclusive):
+    if limits is None:
+        limits = (None, None)
+    try:
+        lower, upper = limits
+        include_lower, include_upper = inclusive
+    except (TypeError, ValueError):
+        raise ValueError('limits and inclusive must each contain two entries') from None
+    return dict(has_lower=int(lower is not None),
+                lower_limit=0. if lower is None else _scalar(lower, 'lower limit'),
+                has_upper=int(upper is not None),
+                upper_limit=0. if upper is None else _scalar(upper, 'upper limit'),
+                include_lower=_flag(include_lower, 'lower inclusive'),
+                include_upper=_flag(include_upper, 'upper inclusive'))
+
+
 class Descriptive:
     """Real descriptive statistics for ranks 1..15, with status and named results.
 
@@ -48,6 +64,55 @@ class Descriptive:
     """
     def __init__(self, slices):
         self._slices = slices
+
+    def trim_mean(self, x, proportiontocut, axis=0, nan_policy='propagate',
+                  keepdims=False, out=None):
+        """Remove floor(proportiontocut*n) values per tail, then take the native mean."""
+        proportiontocut = _scalar(proportiontocut, 'proportiontocut')
+        if not 0. <= proportiontocut <= .5:
+            raise ValueError('proportiontocut must be finite and in [0,0.5]')
+        return self._reduce('trim_mean', x, axis, nan_policy, keepdims, out,
+                            proportiontocut=proportiontocut)
+
+    def tmean(self, x, limits=None, inclusive=(True, True), axis=None,
+              nan_policy='propagate', keepdims=False, out=None):
+        """Mean of values within optional lower and upper limits."""
+        return self._reduce('tmean', x, axis, nan_policy, keepdims, out,
+                            **_limits(limits, inclusive))
+
+    def tvar(self, x, limits=None, inclusive=(True, True), axis=0, ddof=1,
+             nan_policy='propagate', keepdims=False, out=None):
+        """Variance of values within optional limits, with a divisor adjustment."""
+        return self._reduce('tvar', x, axis, nan_policy, keepdims, out,
+                            ddof=_integer(ddof, 'ddof'), **_limits(limits, inclusive))
+
+    def tstd(self, x, limits=None, inclusive=(True, True), axis=0, ddof=1,
+             nan_policy='propagate', keepdims=False, out=None):
+        """Standard deviation of values within optional limits."""
+        return self._reduce('tstd', x, axis, nan_policy, keepdims, out,
+                            ddof=_integer(ddof, 'ddof'), **_limits(limits, inclusive))
+
+    def tsem(self, x, limits=None, inclusive=(True, True), axis=0, ddof=1,
+             nan_policy='propagate', keepdims=False, out=None):
+        """Standard error of the mean of values within optional limits."""
+        return self._reduce('tsem', x, axis, nan_policy, keepdims, out,
+                            ddof=_integer(ddof, 'ddof'), **_limits(limits, inclusive))
+
+    def tmin(self, x, lowerlimit=None, axis=0, inclusive=True, nan_policy='propagate',
+             keepdims=False, out=None):
+        """Minimum after applying an optional lower value limit."""
+        return self._reduce('tmin', x, axis, nan_policy, keepdims, out,
+                            has_lower=int(lowerlimit is not None),
+                            lower_limit=0. if lowerlimit is None else _scalar(lowerlimit, 'lowerlimit'),
+                            include_lower=_flag(inclusive, 'inclusive'))
+
+    def tmax(self, x, upperlimit=None, axis=0, inclusive=True, nan_policy='propagate',
+             keepdims=False, out=None):
+        """Maximum after applying an optional upper value limit."""
+        return self._reduce('tmax', x, axis, nan_policy, keepdims, out,
+                            has_upper=int(upperlimit is not None),
+                            upper_limit=0. if upperlimit is None else _scalar(upperlimit, 'upperlimit'),
+                            include_upper=_flag(inclusive, 'inclusive'))
 
     def gstd(self, x, axis=0, ddof=1, nan_policy='propagate', keepdims=False, out=None):
         """Geometric standard deviation, reducing the selected axes."""

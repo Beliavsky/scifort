@@ -1,3 +1,15 @@
+## 2026-12-09 - Trimmed-statistics C and Python interfaces
+
+- Add trim_mean, tmean, tvar, tstd, tsem, tmin and tmax interfaces for ranks
+  one through fifteen, axis tuples, kept dimensions and caller-owned results.
+- Guard proportion fractions, flags and NaN rejection before native calls;
+  preserve native endpoint selection, empty-selection NaNs and numerical kernels.
+- Document shape constraints in 326 native procedures and reviewed bridges.
+- Extend SciPy/native/C/C++ checks and retain the original trimming regressions.
+  Record compatibility limits and exact focused commands in the API contract.
+  All 29 focused tests pass in checked and optimized Windows gfortran 17 builds;
+  all 1,195 generated artifacts pass their consistency check.
+
 ## 2026-12-09 - Standardization C and Python interfaces
 
 - Add zscore, gzscore, zmap and geometric standard deviation slice adapters;

@@ -126,6 +126,76 @@ void scifort_descriptive_sem_slices_f64(int arg_n_obs, int arg_n_slices, const d
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_descriptive_skew_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_bias, int arg_nan_policy, double * arg_value, int *arg_status);
 
+/* Evaluate native tmax for independent observation columns.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_tmax_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_has_upper, double arg_upper_limit, int arg_include_upper, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native tmean for independent observation columns.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_tmean_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_has_lower, double arg_lower_limit, int arg_has_upper, double arg_upper_limit, int arg_include_lower, int arg_include_upper, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native tmin for independent observation columns.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_tmin_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_has_lower, double arg_lower_limit, int arg_include_lower, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native trim_mean for independent observation columns.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_trim_mean_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, double arg_proportiontocut, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native tsem for independent observation columns.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_tsem_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_has_lower, double arg_lower_limit, int arg_has_upper, double arg_upper_limit, int arg_include_lower, int arg_include_upper, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native tstd for independent observation columns.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_tstd_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_has_lower, double arg_lower_limit, int arg_has_upper, double arg_upper_limit, int arg_include_lower, int arg_include_upper, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
+
+/* Evaluate native tvar for independent observation columns.
+ * Explicit-shape arrays: contiguous column-major storage; no overlap.
+ * All array pointers must be valid and non-NULL, including empty arrays.
+ * All scalar output pointers must also be valid and non-NULL.
+ * Invalid extents return status 1 without changing output.
+ * Native allocations remain inside Fortran; caller buffers are copied only after success.
+ * Missing/wrong-size native results return status 3 and preserve allocated-result buffers.
+ * Other status/output behavior is inherited from the native procedure. */
+void scifort_descriptive_tvar_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, int arg_has_lower, double arg_lower_limit, int arg_has_upper, double arg_upper_limit, int arg_include_lower, int arg_include_upper, int arg_ddof, int arg_nan_policy, double * arg_value, int *arg_status);
+
 /* Evaluate native variation for independent observation columns.
  * Explicit-shape arrays: contiguous column-major storage; no overlap.
  * All array pointers must be valid and non-NULL, including empty arrays.

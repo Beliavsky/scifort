@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2613,
+    "array_adapters": 2620,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3904,
-    "python": 3811,
+    "exports": 3911,
+    "python": 3818,
     "scalar": 1192
   },
   "procedures": [
@@ -8520,6 +8520,48 @@
       "module": "scifort_descriptive_slices_bridge",
       "procedure": "slices_skew",
       "python": "descriptive_slices.skew"
+    },
+    {
+      "array_adapter": "scifort_descriptive_tmax_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_tmax",
+      "python": "descriptive_slices.tmax"
+    },
+    {
+      "array_adapter": "scifort_descriptive_tmean_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_tmean",
+      "python": "descriptive_slices.tmean"
+    },
+    {
+      "array_adapter": "scifort_descriptive_tmin_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_tmin",
+      "python": "descriptive_slices.tmin"
+    },
+    {
+      "array_adapter": "scifort_descriptive_trim_mean_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_trim_mean",
+      "python": "descriptive_slices.trim_mean"
+    },
+    {
+      "array_adapter": "scifort_descriptive_tsem_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_tsem",
+      "python": "descriptive_slices.tsem"
+    },
+    {
+      "array_adapter": "scifort_descriptive_tstd_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_tstd",
+      "python": "descriptive_slices.tstd"
+    },
+    {
+      "array_adapter": "scifort_descriptive_tvar_slices_f64",
+      "module": "scifort_descriptive_slices_bridge",
+      "procedure": "slices_tvar",
+      "python": "descriptive_slices.tvar"
     },
     {
       "array_adapter": "scifort_descriptive_variation_slices_f64",

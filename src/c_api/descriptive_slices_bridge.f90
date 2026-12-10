@@ -2,13 +2,17 @@
 ! Copyright (c) 2026 SciFort contributors
 
 module scifort_descriptive_slices_bridge
-    use, intrinsic :: ieee_arithmetic, only : ieee_is_nan
+    use, intrinsic :: ieee_arithmetic, only : ieee_is_nan, ieee_is_finite
     use scifort_kinds, only : dp
     use scifort_descriptive_lowrank, only : sem, variation, iqr, &
         median_abs_deviation, moment, skew, kurtosis, gmean, hmean, pmean
     use scifort_descriptive_named_scale_engine, only : named_iqr_scale, named_mad_scale
     use scifort_descriptive_standardize_engine, only : zscore_all_assumed_rank, &
         gzscore_all_assumed_rank, zmap_all_assumed_rank, gstd_vector_core
+    use scifort_descriptive_trimmed_engine, only : trimmed_stat_vector, &
+        trimmed_kind_mean, trimmed_kind_var, trimmed_kind_std, trimmed_kind_sem, &
+        trimmed_kind_min, trimmed_kind_max
+    use scifort_descriptive_proportion_trim_engine, only : trim_mean_vector
     implicit none
     private
 
@@ -23,6 +27,9 @@ module scifort_descriptive_slices_bridge
     public :: slices_gmean, slices_hmean, slices_pmean
 
     public :: slices_zscore, slices_gzscore, slices_zmap, slices_gstd
+
+    public :: slices_trim_mean, slices_tmean, slices_tvar, slices_tstd, slices_tsem
+    public :: slices_tmin, slices_tmax
 
 contains
 
@@ -512,6 +519,231 @@ contains
             value(i) = gstd_vector_core(x(:,i),ddof,policy)
         end do
     end subroutine slices_gstd
+
+    pure subroutine slices_trim_mean( &
+        x, proportiontocut, nan_policy, value, status)
+        !! Evaluate native trim_mean independently by column.
+        !! n_obs=size(x,1), n_slices=size(x,2); both extents may be zero.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        real(dp), intent(in) :: proportiontocut !! fraction per tail in [0,0.5]
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistic per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+        integer :: i
+        character(len=9) :: policy
+
+        status = 1
+        if (.not. ieee_is_finite(proportiontocut)) return
+        if (proportiontocut < 0.0_dp .or. proportiontocut > 0.5_dp) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        allocate(value(size(x,2)))
+        do i=1,size(x,2)
+            value(i) = trim_mean_vector(x(:,i),proportiontocut,policy)
+        end do
+    end subroutine slices_trim_mean
+
+    pure subroutine slices_tmean( &
+        x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, nan_policy, value, status)
+        !! Evaluate native tmean independently by column.
+        !! n_obs=size(x,1), n_slices=size(x,2); both extents may be zero.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        integer, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower_limit
+        real(dp), intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper_limit
+        real(dp), intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistic per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+
+        call bounded_slices(x,trimmed_kind_mean, &
+            has_lower,lower_limit,has_upper,upper_limit,include_lower,include_upper,0,nan_policy,value,status)
+    end subroutine slices_tmean
+
+    pure subroutine slices_tvar( &
+        x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, ddof, nan_policy, value, status)
+        !! Evaluate native tvar independently by column.
+        !! n_obs=size(x,1), n_slices=size(x,2); both extents may be zero.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        integer, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower_limit
+        real(dp), intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper_limit
+        real(dp), intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistic per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+
+        call bounded_slices(x,trimmed_kind_var, &
+            has_lower,lower_limit,has_upper,upper_limit,include_lower,include_upper,ddof,nan_policy,value,status)
+    end subroutine slices_tvar
+
+    pure subroutine slices_tstd( &
+        x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, ddof, nan_policy, value, status)
+        !! Evaluate native tstd independently by column.
+        !! n_obs=size(x,1), n_slices=size(x,2); both extents may be zero.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        integer, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower_limit
+        real(dp), intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper_limit
+        real(dp), intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistic per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+
+        call bounded_slices(x,trimmed_kind_std, &
+            has_lower,lower_limit,has_upper,upper_limit,include_lower,include_upper,ddof,nan_policy,value,status)
+    end subroutine slices_tstd
+
+    pure subroutine slices_tsem( &
+        x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, ddof, nan_policy, value, status)
+        !! Evaluate native tsem independently by column.
+        !! n_obs=size(x,1), n_slices=size(x,2); both extents may be zero.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        integer, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower_limit
+        real(dp), intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper_limit
+        real(dp), intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistic per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+
+        call bounded_slices(x,trimmed_kind_sem, &
+            has_lower,lower_limit,has_upper,upper_limit,include_lower,include_upper,ddof,nan_policy,value,status)
+    end subroutine slices_tsem
+
+    pure subroutine slices_tmin( &
+        x, has_lower, lower_limit, include_lower, nan_policy, value, status)
+        !! Evaluate native tmin independently by column.
+        !! n_obs=size(x,1), n_slices=size(x,2); both extents may be zero.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        integer, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower_limit
+        real(dp), intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistic per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+
+        call bounded_slices(x,trimmed_kind_min, &
+            has_lower,lower_limit,0,0.0_dp,include_lower,1,0,nan_policy,value,status)
+    end subroutine slices_tmin
+
+    pure subroutine slices_tmax( &
+        x, has_upper, upper_limit, include_upper, nan_policy, value, status)
+        !! Evaluate native tmax independently by column.
+        !! n_obs=size(x,1), n_slices=size(x,2); both extents may be zero.
+        !! @dimension n_obs = size(x,1)
+        !! @dimension n_slices = size(x,2)
+        !! @require n_obs >= 0
+        !! @require n_slices >= 0
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        integer, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper_limit
+        real(dp), intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistic per column
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+
+        call bounded_slices(x,trimmed_kind_max, &
+            0,0.0_dp,has_upper,upper_limit,1,include_upper,0,nan_policy,value,status)
+    end subroutine slices_tmax
+
+    pure subroutine bounded_slices(x,stat_kind,has_lower,lower_limit,has_upper,upper_limit, &
+            include_lower,include_upper,ddof,nan_policy,value,status)
+        !! n_obs=size(x,1), n_slices=size(x,2); zero extents are permitted.
+        !! Validate the complete call before allocating any result slice.
+        real(dp), intent(in) :: x(:, :) !! shape (n_obs,n_slices); observation columns
+        integer, intent(in) :: stat_kind !! native selector from trimmed_kind_mean to trimmed_kind_max
+        integer, intent(in) :: has_lower !! 0 omit lower bound; 1 apply lower_limit
+        real(dp), intent(in) :: lower_limit !! lower value bound when active
+        integer, intent(in) :: has_upper !! 0 omit upper bound; 1 apply upper_limit
+        real(dp), intent(in) :: upper_limit !! upper value bound when active
+        integer, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer, intent(in) :: ddof !! nonnegative divisor adjustment
+        integer, intent(in) :: nan_policy !! 0 propagate; 1 omit; 2 reject input NaNs
+        real(dp), allocatable, intent(out) :: value(:) !! shape (n_slices); native statistics
+        integer, intent(out) :: status !! 0 valid; 1 invalid option; 2 NaN rejected
+        character(len=9) :: policy
+        logical :: inclusive(2)
+        integer :: i
+
+        status = 1
+        if (stat_kind < trimmed_kind_mean .or. stat_kind > trimmed_kind_max) return
+        if (ddof < 0) return
+        if (has_lower < 0 .or. has_lower > 1 .or. has_upper < 0 .or. has_upper > 1) return
+        if (include_lower < 0 .or. include_lower > 1) return
+        if (include_upper < 0 .or. include_upper > 1) return
+        call prepare_slices(x,nan_policy,policy,status)
+        if (status /= 0) return
+        inclusive = [include_lower == 1,include_upper == 1]
+        allocate(value(size(x,2)))
+        do i=1,size(x,2)
+            value(i) = bounded_slice(x(:,i),stat_kind,has_lower,lower_limit,has_upper,upper_limit, &
+                inclusive,ddof,policy)
+        end do
+    end subroutine bounded_slices
+
+    pure function bounded_slice(x,stat_kind,has_lower,lower_limit,has_upper,upper_limit, &
+            inclusive,ddof,policy) result(value)
+        !! n=size(x); n=0 is permitted and gives a numerical NaN.
+        real(dp), intent(in) :: x(:) !! shape (n); one observation slice
+        integer, intent(in) :: stat_kind !! validated native statistic selector
+        integer, intent(in) :: has_lower !! validated flag for lower bound
+        real(dp), intent(in) :: lower_limit !! lower value bound when active
+        integer, intent(in) :: has_upper !! validated flag for upper bound
+        real(dp), intent(in) :: upper_limit !! upper value bound when active
+        logical, intent(in) :: inclusive(2) !! include lower_limit and upper endpoints, respectively
+        integer, intent(in) :: ddof !! validated nonnegative divisor adjustment
+        character(len=*), intent(in) :: policy !! safe native propagation or omission policy
+        real(dp) :: value
+
+        if (has_lower == 1 .and. has_upper == 1) then
+            value = trimmed_stat_vector(x,stat_kind,lower_limit,upper_limit,inclusive,ddof,policy)
+        else if (has_lower == 1) then
+            value = trimmed_stat_vector(x,stat_kind,lower_limit=lower_limit,inclusive=inclusive, &
+                ddof=ddof,nan_policy=policy)
+        else if (has_upper == 1) then
+            value = trimmed_stat_vector(x,stat_kind,upper_limit=upper_limit,inclusive=inclusive, &
+                ddof=ddof,nan_policy=policy)
+        else
+            value = trimmed_stat_vector(x,stat_kind,inclusive=inclusive,ddof=ddof,nan_policy=policy)
+        end if
+    end function bounded_slice
 
     pure subroutine prepare_slices(x,nan_policy,policy,status)
         !! n_obs=size(x,1), n_slices=size(x,2); both may be zero.

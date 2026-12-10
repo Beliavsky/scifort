@@ -1,15 +1,21 @@
 # Descriptive-statistics C and Python interfaces
 
-Fourteen column-slice adapters expose existing native SEM, variation, IQR, median
-absolute deviation (MAD), moment, skewness and kurtosis kernels, geometric/harmonic/power means, standard scores and geometric standard
-deviation. Python's
-`api.descriptive` facade supports real numeric arrays of ranks one through
-fifteen. This batch adds no numerical formulas and changes no existing C symbols.
+Twenty-one column-slice adapters expose existing native descriptive statistics:
+means, dispersion, quantiles, moments, standard scores and trimmed statistics.
+Python's `api.descriptive` facade supports real numeric arrays of ranks one
+through fifteen. Native numerical formulas and existing C symbols are preserved.
 The generator implementation is unchanged; SciFort policies stay in its bridge,
 manifest and Python facade.
 
 | Method | Default axes | Options |
 | --- | --- | --- |
+| `trim_mean` | `axis=0` | Fraction per tail in [0,0.5] |
+| `tmean` | `axis=None` | Optional value limits and endpoint inclusion |
+| `tvar` | `axis=0` | Optional limits, endpoint inclusion, `ddof=1` |
+| `tstd` | `axis=0` | Same options as `tvar` |
+| `tsem` | `axis=0` | Same options as `tvar` |
+| `tmin` | `axis=0` | Optional lower limit and endpoint inclusion |
+| `tmax` | `axis=0` | Optional upper limit and endpoint inclusion |
 | `zscore` | `axis=0` | Nonnegative integer `ddof=0`; preserves shape |
 | `gzscore` | `axis=0` | Nonnegative integer `ddof=0`; preserves shape |
 | `zmap` | `axis=0` | Reference samples `compare`, `ddof=0`; retains score reduction extents |
@@ -25,7 +31,7 @@ manifest and Python facade.
 | `skew` | `axis=0` | Boolean `bias=True` |
 | `kurtosis` | `axis=0` | Boolean `fisher=True`, `bias=True` |
 
-Every method accepts `nan_policy="propagate"`, `"omit"` or `"raise"`,
+Every method accepts `nan_policy="propagate"`, `"omit"` or `"raise"`
 and an optional `out={"value": buffer}`. Reductions also accept
 `keepdims=False`; the three score methods preserve score dimensions. Results are
 `ArrayResult(status, outputs)` objects, with the statistic in `outputs["value"]`.
@@ -72,6 +78,14 @@ observations or weights. Supplied buffer identity is preserved. Inputs may be C/
 strided, integer/boolean or non-native-endian real arrays; they are converted to
 binary64. Complex/object/string observations and scalar inputs are rejected.
 
+## Trimmed statistics
+
+Seven methods provide proportion-trimmed means and value-limited mean, variance,
+standard deviation, standard error, minimum and maximum. The
+[trimmed-statistics contract](trimmed_statistics_c_api.md) lists signatures,
+fraction guards, endpoint inclusion, native empty-selection behavior, C flag
+ordering, examples and focused validation commands.
+
 ## Weighted means
 
 `gmean`, `hmean` and `pmean` accept real scalar or array weights. Python jointly
@@ -116,7 +130,7 @@ checked before publication to caller memory.
 | Status | Meaning |
 | --- | --- |
 | 0 | Valid call; numerical NaNs/infinities follow native behavior |
-| 1 | Invalid extents, enum/flag, negative ddof/order or IQR percentile endpoints |
+| 1 | Invalid extents, enum/flag, negative ddof/order, IQR endpoints or invalid trimming fraction |
 | 2 | NaN found with rejection policy; all outputs preserved |
 | 3 | Adapter detected a missing/wrong-shaped native allocation; outputs preserved |
 
@@ -218,12 +232,12 @@ group. They compare every family with SciPy over ranks one through fifteen,
 ordinary/tuple/negative/all axes, kept shapes, options, NaN omission/rejection,
 empty/nonfinite/constant samples, memory layouts and caller-owned buffers.
 SciPy references for MAD and empty axes are evaluated per vector where the
-tested SciPy version lacks those array options. C11/C++11 clients call all fourteen
+tested SciPy version lacks those array options. C11/C++11 clients call all twenty-one
 symbols, check ordinary values, invalid extents/options and unchanged buffers.
 A native Fortran caller checks exact native/C agreement. The complete original
 NaN-policy and matrix-keepdims regressions run with their assertions intact.
-Focused tests cover the four standardization families, previous matrix mean
-families and the shared Python packing path; scalar formulas and unrelated
+Focused tests cover trimming, standardization, previous matrix mean families
+and the shared Python packing path; scalar formulas and unrelated
 modules are unchanged.
 Full `fpm test` remains required before release or merge.
 
@@ -231,9 +245,9 @@ From CMD:
 
 ```bat
 set SCIFORT_DESCRIPTIVE_CHECKED=1
-python -m unittest discover -s bindings/python/tests -p test_standardize_c_api.py -v
+python -m unittest discover -s bindings/python/tests -p test_trimmed_c_api.py -v
 set SCIFORT_DESCRIPTIVE_CHECKED=0
-python -m unittest discover -s bindings/python/tests -p test_standardize_c_api.py -v
+python -m unittest discover -s bindings/python/tests -p test_trimmed_c_api.py -v
 set SCIFORT_DESCRIPTIVE_CHECKED=
 build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check --timing
 ```
@@ -250,19 +264,20 @@ Python 3.13.3, NumPy 2.2.6 and SciPy 1.15.3:
 
 | Check | Result |
 | --- | --- |
-| Checked integration | 23 tests passed |
-| Optimized integration | 23 tests passed |
+| Checked integration | 29 tests passed |
+| Optimized integration | 29 tests passed |
 | Generated pipeline | 1,195 artifacts consistent |
-| C11/C++11/native Fortran import tables | Each imports all fourteen C symbols |
-| Native numerical source comparison | All three native standardization files retain identical executable tokens |
+| C11/C++11/native Fortran import tables | Each imports all twenty-one C symbols |
+| Native numerical source comparison | All six native trimming files retain identical executable tokens |
 
-Each focused library contains seven source files: kinds, math, native low-rank
-statistics, named-scale constants, the standardization engine, the bridge and
-generated adapters. The original native standardization regression is compiled
-with its two rank-wrapper modules and all assertions intact. The other original
+Each focused library contains nine source files: kinds, math, native low-rank
+statistics, named-scale constants, standardization, the two trimming engines,
+the bridge and generated adapters. The original native standardization regression
+is compiled with its two rank-wrapper modules and all assertions intact. Both
+original trimming regressions also run with their rank wrappers. Original
 NaN-policy and keepdims regressions remain enabled. Focused scope covers these
-new adapters and the changed common Python facade; unrelated modules and
-numerical kernels are unchanged.
+new adapters and the Python facade; unrelated modules and numerical kernels
+are unchanged.
 
 Static checks cover Python syntax, JSON, source ASCII, Fortran columns, local
 links and whitespace. The documented calculation examples were exercised

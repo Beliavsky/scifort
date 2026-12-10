@@ -5581,10 +5581,10 @@ dimensions, are described in the [high-rank interface contract](../../docs/reduc
 
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,
 `moment`, `skew`, `kurtosis`, `gmean`, `hmean`, `pmean`, `gstd`, `zscore`,
-`gzscore` and `zmap` for real arrays of
-ranks one through fifteen. The three mean methods accept jointly broadcast
+`gzscore`, `zmap`, `trim_mean`, `tmean`, `tvar`, `tstd`, `tsem`, `tmin` and
+`tmax` for real arrays of ranks one through fifteen. The three mean methods accept jointly broadcast
 weights; NaN omission removes observation/weight pairs.
-The facade packs observation slices for fourteen generated column-major C calls;
+The facade packs observation slices for twenty-one generated column-major C calls;
 the existing native vector kernels perform all numerical work. Integer/tuple/
 negative/all axes, kept dimensions, NaN propagation/omission/rejection, estimator
 options and caller-owned float64 results are supported. IQR/MAD accept numeric
@@ -5598,3 +5598,8 @@ Standard scores preserve observation dimensions; `zmap` accepts independent
 reference-sample lengths along reduced axes and broadcasts retained extents.
 Geometric standard deviation defaults to `ddof=1`. Native arithmetic and
 compatibility differences are documented in the contract linked above.
+
+The [trimmed-statistics contract](../../docs/trimmed_statistics_c_api.md) describes
+proportion trimming, value limits, endpoint inclusion and empty-selection NaNs.
+`trim_mean` accepts a finite fraction in [0,0.5] per tail; `tmean` defaults to
+all-element reduction, while the other trimming methods default to axis zero.

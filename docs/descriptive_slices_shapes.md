@@ -208,6 +208,132 @@ Native allocatable results remain inside Fortran. Caller buffers are published
 only after native success and validation of every allocated result shape.
 Missing/wrong-sized results return status 3.
 
+## slices_tmax
+
+Evaluate native tmax for independent observation columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_tmean
+
+Evaluate native tmean for independent observation columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_tmin
+
+Evaluate native tmin for independent observation columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_trim_mean
+
+Evaluate native trim_mean for independent observation columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_tsem
+
+Evaluate native tsem for independent observation columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_tstd
+
+Evaluate native tstd for independent observation columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
+## slices_tvar
+
+Evaluate native tvar for independent observation columns.
+
+| Dimension | Definition | Minimum |
+| --- | --- | ---: |
+| `n_obs` | `size(x,1)` | 0 |
+| `n_slices` | `size(x,2)` | 0 |
+
+| Argument | Declared shape | Required shape | Meaning |
+| --- | --- | --- | --- |
+| `x` | `(:,:)` | `(n_obs,n_slices)` | column-major observations, one slice per column |
+| `value` | `(:)` | `(n_slices)` | native result; see declared dimensions |
+
+Native allocatable results remain inside Fortran. Caller buffers are published
+only after native success and validation of every allocated result shape.
+Missing/wrong-sized results return status 3.
+
 ## slices_variation
 
 Evaluate native variation for independent observation columns.

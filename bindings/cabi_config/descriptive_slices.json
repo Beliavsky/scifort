@@ -450,6 +450,216 @@
       "output_error_status": 3,
       "shape_contract": true,
       "description": "Evaluate native gstd independently by column."
+    },
+    "slices_trim_mean": {
+      "symbol": "scifort_descriptive_trim_mean_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native trim_mean for independent observation columns."
+    },
+    "slices_tmean": {
+      "symbol": "scifort_descriptive_tmean_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native tmean for independent observation columns."
+    },
+    "slices_tvar": {
+      "symbol": "scifort_descriptive_tvar_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native tvar for independent observation columns."
+    },
+    "slices_tstd": {
+      "symbol": "scifort_descriptive_tstd_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native tstd for independent observation columns."
+    },
+    "slices_tsem": {
+      "symbol": "scifort_descriptive_tsem_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native tsem for independent observation columns."
+    },
+    "slices_tmin": {
+      "symbol": "scifort_descriptive_tmin_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native tmin for independent observation columns."
+    },
+    "slices_tmax": {
+      "symbol": "scifort_descriptive_tmax_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native tmax for independent observation columns."
     }
   },
   "excluded": {},
@@ -474,7 +684,14 @@
     "has_weights": "0 omit weights; 1 apply weights",
     "p": "finite power; zero selects geometric mean",
     "n_compare": "reference observations per column; zero permitted",
-    "compare": "column-major reference samples"
+    "compare": "column-major reference samples",
+    "has_lower": "0 omit lower limit; 1 apply lower",
+    "has_upper": "0 omit upper limit; 1 apply upper",
+    "include_lower": "0 exclude lower endpoint; 1 include",
+    "include_upper": "0 exclude upper endpoint; 1 include",
+    "proportiontocut": "fraction per tail in [0,0.5]",
+    "lower_limit": "lower value bound; ignored when has_lower=0",
+    "upper_limit": "upper value bound; ignored when has_upper=0"
   },
   "outputs": {
     "fortran": "src/c_api/generated/descriptive_slices_generated.f90",

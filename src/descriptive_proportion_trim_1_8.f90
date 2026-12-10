@@ -99,7 +99,9 @@ module scifort_descriptive_proportion_trim_1_8
 contains
 
     pure function trim_mean_all_rank1(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! observations
+        !! r=1, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -108,7 +110,9 @@ contains
     end function trim_mean_all_rank1
 
     pure function trim_mean_rank1(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! observations
+        !! r=1, n=shape(x); zero extents are permitted.
+        !! Result is scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -126,7 +130,9 @@ contains
     end function trim_mean_rank1
 
     pure function trim_mean_keepdims_rank1(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! observations
+        !! r=1, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -217,7 +223,9 @@ contains
     end function trim1_rank1
 
     pure function trim_mean_all_rank2(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :) !! observations
+        !! r=2, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -226,7 +234,9 @@ contains
     end function trim_mean_all_rank2
 
     pure function trim_mean_rank2(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :) !! observations
+        !! r=2, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -249,7 +259,9 @@ contains
     end function trim_mean_rank2
 
     pure function trim_mean_keepdims_rank2(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! observations
+        !! r=2, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -344,7 +356,9 @@ contains
     end function trim1_rank2
 
     pure function trim_mean_all_rank3(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :) !! observations
+        !! r=3, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -353,7 +367,9 @@ contains
     end function trim_mean_all_rank3
 
     pure function trim_mean_rank3(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :) !! observations
+        !! r=3, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -376,7 +392,9 @@ contains
     end function trim_mean_rank3
 
     pure function trim_mean_keepdims_rank3(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :) !! observations
+        !! r=3, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -471,7 +489,9 @@ contains
     end function trim1_rank3
 
     pure function trim_mean_all_rank4(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :) !! observations
+        !! r=4, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -480,7 +500,9 @@ contains
     end function trim_mean_all_rank4
 
     pure function trim_mean_rank4(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :) !! observations
+        !! r=4, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -503,7 +525,9 @@ contains
     end function trim_mean_rank4
 
     pure function trim_mean_keepdims_rank4(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :) !! observations
+        !! r=4, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -598,7 +622,9 @@ contains
     end function trim1_rank4
 
     pure function trim_mean_all_rank5(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! observations
+        !! r=5, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -607,7 +633,9 @@ contains
     end function trim_mean_all_rank5
 
     pure function trim_mean_rank5(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! observations
+        !! r=5, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -630,7 +658,9 @@ contains
     end function trim_mean_rank5
 
     pure function trim_mean_keepdims_rank5(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! observations
+        !! r=5, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -725,7 +755,9 @@ contains
     end function trim1_rank5
 
     pure function trim_mean_all_rank6(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! observations
+        !! r=6, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -734,7 +766,9 @@ contains
     end function trim_mean_all_rank6
 
     pure function trim_mean_rank6(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! observations
+        !! r=6, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -757,7 +791,9 @@ contains
     end function trim_mean_rank6
 
     pure function trim_mean_keepdims_rank6(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! observations
+        !! r=6, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -852,7 +888,9 @@ contains
     end function trim1_rank6
 
     pure function trim_mean_all_rank7(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! observations
+        !! r=7, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -861,7 +899,9 @@ contains
     end function trim_mean_all_rank7
 
     pure function trim_mean_rank7(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! observations
+        !! r=7, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -884,7 +924,9 @@ contains
     end function trim_mean_rank7
 
     pure function trim_mean_keepdims_rank7(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! observations
+        !! r=7, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -979,7 +1021,9 @@ contains
     end function trim1_rank7
 
     pure function trim_mean_all_rank8(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! observations
+        !! r=8, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
         real(dp) :: value
@@ -988,7 +1032,9 @@ contains
     end function trim_mean_all_rank8
 
     pure function trim_mean_rank8(x, proportiontocut, axis, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! observations
+        !! r=8, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1011,7 +1057,9 @@ contains
     end function trim_mean_rank8
 
     pure function trim_mean_keepdims_rank8(x, proportiontocut, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! observations
+        !! r=8, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'

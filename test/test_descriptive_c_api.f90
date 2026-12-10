@@ -7,6 +7,10 @@ program test_descriptive_c_api
     use scifort_c_api_generated_descriptive_slices
     use scifort_descriptive_standardize_engine, only : zscore_all_assumed_rank, &
         gzscore_all_assumed_rank, zmap_all_assumed_rank, gstd_vector_core
+    use scifort_descriptive_trimmed_engine, only : trimmed_stat_vector, &
+        trimmed_kind_mean, trimmed_kind_var, trimmed_kind_std, trimmed_kind_sem, &
+        trimmed_kind_min, trimmed_kind_max
+    use scifort_descriptive_proportion_trim_engine, only : trim_mean_vector
     implicit none
     real(dp) :: x(4,2), value(2), expected(2), nan, weights(4,2)
     integer :: i, status
@@ -69,6 +73,33 @@ program test_descriptive_c_api
     end do
     expected = [(gstd_vector_core(x(:,i),1,'propagate'),i=1,2)]
     call scifort_descriptive_gstd_slices_f64(4,2,x,1,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(trim_mean_vector(x(:,i),0.25_dp,'propagate'),i=1,2)]
+    call scifort_descriptive_trim_mean_slices_f64(4,2,x,0.25_dp,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(trimmed_stat_vector(x(:,i),trimmed_kind_mean, &
+        2.0_dp,8.0_dp,[.true.,.false.],0,'propagate'),i=1,2)]
+    call scifort_descriptive_tmean_slices_f64(4,2,x,1,2.0_dp,1,8.0_dp,1,0,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(trimmed_stat_vector(x(:,i),trimmed_kind_var, &
+        2.0_dp,8.0_dp,[.true.,.true.],1,'propagate'),i=1,2)]
+    call scifort_descriptive_tvar_slices_f64(4,2,x,1,2.0_dp,1,8.0_dp,1,1,1,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(trimmed_stat_vector(x(:,i),trimmed_kind_std, &
+        2.0_dp,8.0_dp,[.true.,.true.],0,'propagate'),i=1,2)]
+    call scifort_descriptive_tstd_slices_f64(4,2,x,1,2.0_dp,1,8.0_dp,1,1,0,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(trimmed_stat_vector(x(:,i),trimmed_kind_sem, &
+        2.0_dp,8.0_dp,[.true.,.true.],1,'propagate'),i=1,2)]
+    call scifort_descriptive_tsem_slices_f64(4,2,x,1,2.0_dp,1,8.0_dp,1,1,1,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(trimmed_stat_vector(x(:,i),trimmed_kind_min, &
+        lower_limit=2.0_dp,inclusive=[.true.,.true.]),i=1,2)]
+    call scifort_descriptive_tmin_slices_f64(4,2,x,1,2.0_dp,1,0,value,status)
+    call check(status == 0 .and. all(value == expected))
+    expected = [(trimmed_stat_vector(x(:,i),trimmed_kind_max, &
+        upper_limit=8.0_dp,inclusive=[.true.,.true.]),i=1,2)]
+    call scifort_descriptive_tmax_slices_f64(4,2,x,1,8.0_dp,1,0,value,status)
     call check(status == 0 .and. all(value == expected))
     x(1,2) = nan
     value = 91.0_dp

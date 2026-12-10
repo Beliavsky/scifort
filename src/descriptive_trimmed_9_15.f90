@@ -219,7 +219,9 @@ module scifort_descriptive_trimmed_9_15
 contains
 
     pure function tmean_all_rank9(x, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -231,7 +233,9 @@ contains
     end function tmean_all_rank9
 
     pure function tmean_axis_rank9(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -257,7 +261,9 @@ contains
     end function tmean_axis_rank9
 
     pure function tmean_keepdims_rank9(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -294,7 +300,9 @@ contains
     end function tmean_keepdims_rank9
 
     pure function tvar_all_rank9(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -308,7 +316,9 @@ contains
     end function tvar_all_rank9
 
     pure function tvar_rank9(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -336,7 +346,9 @@ contains
     end function tvar_rank9
 
     pure function tvar_keepdims_rank9(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -367,7 +379,9 @@ contains
     end function tvar_keepdims_rank9
 
     pure function tstd_all_rank9(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -381,7 +395,9 @@ contains
     end function tstd_all_rank9
 
     pure function tstd_rank9(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -409,7 +425,9 @@ contains
     end function tstd_rank9
 
     pure function tstd_keepdims_rank9(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -440,7 +458,9 @@ contains
     end function tstd_keepdims_rank9
 
     pure function tsem_all_rank9(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -454,7 +474,9 @@ contains
     end function tsem_all_rank9
 
     pure function tsem_rank9(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -482,7 +504,9 @@ contains
     end function tsem_rank9
 
     pure function tsem_keepdims_rank9(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -513,7 +537,9 @@ contains
     end function tsem_keepdims_rank9
 
     pure function tmin_all_rank9(x, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -527,7 +553,9 @@ contains
     end function tmin_all_rank9
 
     pure function tmin_rank9(x, axis, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -555,7 +583,9 @@ contains
     end function tmin_rank9
 
     pure function tmin_keepdims_rank9(x, axis, lower_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -586,7 +616,9 @@ contains
     end function tmin_keepdims_rank9
 
     pure function tmax_all_rank9(x, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -600,7 +632,9 @@ contains
     end function tmax_all_rank9
 
     pure function tmax_rank9(x, axis, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -628,7 +662,9 @@ contains
     end function tmax_rank9
 
     pure function tmax_keepdims_rank9(x, axis, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -659,7 +695,9 @@ contains
     end function tmax_keepdims_rank9
 
     pure function tmean_all_rank10(x, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -671,7 +709,9 @@ contains
     end function tmean_all_rank10
 
     pure function tmean_axis_rank10(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -697,7 +737,9 @@ contains
     end function tmean_axis_rank10
 
     pure function tmean_keepdims_rank10(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -734,7 +776,9 @@ contains
     end function tmean_keepdims_rank10
 
     pure function tvar_all_rank10(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -748,7 +792,9 @@ contains
     end function tvar_all_rank10
 
     pure function tvar_rank10(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -776,7 +822,9 @@ contains
     end function tvar_rank10
 
     pure function tvar_keepdims_rank10(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -807,7 +855,9 @@ contains
     end function tvar_keepdims_rank10
 
     pure function tstd_all_rank10(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -821,7 +871,9 @@ contains
     end function tstd_all_rank10
 
     pure function tstd_rank10(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -849,7 +901,9 @@ contains
     end function tstd_rank10
 
     pure function tstd_keepdims_rank10(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -880,7 +934,9 @@ contains
     end function tstd_keepdims_rank10
 
     pure function tsem_all_rank10(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -894,7 +950,9 @@ contains
     end function tsem_all_rank10
 
     pure function tsem_rank10(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -922,7 +980,9 @@ contains
     end function tsem_rank10
 
     pure function tsem_keepdims_rank10(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -953,7 +1013,9 @@ contains
     end function tsem_keepdims_rank10
 
     pure function tmin_all_rank10(x, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -967,7 +1029,9 @@ contains
     end function tmin_all_rank10
 
     pure function tmin_rank10(x, axis, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -995,7 +1059,9 @@ contains
     end function tmin_rank10
 
     pure function tmin_keepdims_rank10(x, axis, lower_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1026,7 +1092,9 @@ contains
     end function tmin_keepdims_rank10
 
     pure function tmax_all_rank10(x, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1040,7 +1108,9 @@ contains
     end function tmax_all_rank10
 
     pure function tmax_rank10(x, axis, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1068,7 +1138,9 @@ contains
     end function tmax_rank10
 
     pure function tmax_keepdims_rank10(x, axis, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1099,7 +1171,9 @@ contains
     end function tmax_keepdims_rank10
 
     pure function tmean_all_rank11(x, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1111,7 +1185,9 @@ contains
     end function tmean_all_rank11
 
     pure function tmean_axis_rank11(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1137,7 +1213,9 @@ contains
     end function tmean_axis_rank11
 
     pure function tmean_keepdims_rank11(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1174,7 +1252,9 @@ contains
     end function tmean_keepdims_rank11
 
     pure function tvar_all_rank11(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1188,7 +1268,9 @@ contains
     end function tvar_all_rank11
 
     pure function tvar_rank11(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1216,7 +1298,9 @@ contains
     end function tvar_rank11
 
     pure function tvar_keepdims_rank11(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1247,7 +1331,9 @@ contains
     end function tvar_keepdims_rank11
 
     pure function tstd_all_rank11(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1261,7 +1347,9 @@ contains
     end function tstd_all_rank11
 
     pure function tstd_rank11(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1289,7 +1377,9 @@ contains
     end function tstd_rank11
 
     pure function tstd_keepdims_rank11(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1320,7 +1410,9 @@ contains
     end function tstd_keepdims_rank11
 
     pure function tsem_all_rank11(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1334,7 +1426,9 @@ contains
     end function tsem_all_rank11
 
     pure function tsem_rank11(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1362,7 +1456,9 @@ contains
     end function tsem_rank11
 
     pure function tsem_keepdims_rank11(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1393,7 +1489,9 @@ contains
     end function tsem_keepdims_rank11
 
     pure function tmin_all_rank11(x, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1407,7 +1505,9 @@ contains
     end function tmin_all_rank11
 
     pure function tmin_rank11(x, axis, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1435,7 +1535,9 @@ contains
     end function tmin_rank11
 
     pure function tmin_keepdims_rank11(x, axis, lower_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1466,7 +1568,9 @@ contains
     end function tmin_keepdims_rank11
 
     pure function tmax_all_rank11(x, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1480,7 +1584,9 @@ contains
     end function tmax_all_rank11
 
     pure function tmax_rank11(x, axis, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1508,7 +1614,9 @@ contains
     end function tmax_rank11
 
     pure function tmax_keepdims_rank11(x, axis, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1539,7 +1647,9 @@ contains
     end function tmax_keepdims_rank11
 
     pure function tmean_all_rank12(x, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1551,7 +1661,9 @@ contains
     end function tmean_all_rank12
 
     pure function tmean_axis_rank12(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1577,7 +1689,9 @@ contains
     end function tmean_axis_rank12
 
     pure function tmean_keepdims_rank12(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1614,7 +1728,9 @@ contains
     end function tmean_keepdims_rank12
 
     pure function tvar_all_rank12(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1628,7 +1744,9 @@ contains
     end function tvar_all_rank12
 
     pure function tvar_rank12(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1656,7 +1774,9 @@ contains
     end function tvar_rank12
 
     pure function tvar_keepdims_rank12(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1687,7 +1807,9 @@ contains
     end function tvar_keepdims_rank12
 
     pure function tstd_all_rank12(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1701,7 +1823,9 @@ contains
     end function tstd_all_rank12
 
     pure function tstd_rank12(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1729,7 +1853,9 @@ contains
     end function tstd_rank12
 
     pure function tstd_keepdims_rank12(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1760,7 +1886,9 @@ contains
     end function tstd_keepdims_rank12
 
     pure function tsem_all_rank12(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1774,7 +1902,9 @@ contains
     end function tsem_all_rank12
 
     pure function tsem_rank12(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1802,7 +1932,9 @@ contains
     end function tsem_rank12
 
     pure function tsem_keepdims_rank12(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -1833,7 +1965,9 @@ contains
     end function tsem_keepdims_rank12
 
     pure function tmin_all_rank12(x, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1847,7 +1981,9 @@ contains
     end function tmin_all_rank12
 
     pure function tmin_rank12(x, axis, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1875,7 +2011,9 @@ contains
     end function tmin_rank12
 
     pure function tmin_keepdims_rank12(x, axis, lower_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1906,7 +2044,9 @@ contains
     end function tmin_keepdims_rank12
 
     pure function tmax_all_rank12(x, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -1920,7 +2060,9 @@ contains
     end function tmax_all_rank12
 
     pure function tmax_rank12(x, axis, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1948,7 +2090,9 @@ contains
     end function tmax_rank12
 
     pure function tmax_keepdims_rank12(x, axis, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -1979,7 +2123,9 @@ contains
     end function tmax_keepdims_rank12
 
     pure function tmean_all_rank13(x, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -1991,7 +2137,9 @@ contains
     end function tmean_all_rank13
 
     pure function tmean_axis_rank13(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2017,7 +2165,9 @@ contains
     end function tmean_axis_rank13
 
     pure function tmean_keepdims_rank13(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2054,7 +2204,9 @@ contains
     end function tmean_keepdims_rank13
 
     pure function tvar_all_rank13(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2068,7 +2220,9 @@ contains
     end function tvar_all_rank13
 
     pure function tvar_rank13(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2096,7 +2250,9 @@ contains
     end function tvar_rank13
 
     pure function tvar_keepdims_rank13(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2127,7 +2283,9 @@ contains
     end function tvar_keepdims_rank13
 
     pure function tstd_all_rank13(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2141,7 +2299,9 @@ contains
     end function tstd_all_rank13
 
     pure function tstd_rank13(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2169,7 +2329,9 @@ contains
     end function tstd_rank13
 
     pure function tstd_keepdims_rank13(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2200,7 +2362,9 @@ contains
     end function tstd_keepdims_rank13
 
     pure function tsem_all_rank13(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2214,7 +2378,9 @@ contains
     end function tsem_all_rank13
 
     pure function tsem_rank13(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2242,7 +2408,9 @@ contains
     end function tsem_rank13
 
     pure function tsem_keepdims_rank13(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2273,7 +2441,9 @@ contains
     end function tsem_keepdims_rank13
 
     pure function tmin_all_rank13(x, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -2287,7 +2457,9 @@ contains
     end function tmin_all_rank13
 
     pure function tmin_rank13(x, axis, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2315,7 +2487,9 @@ contains
     end function tmin_rank13
 
     pure function tmin_keepdims_rank13(x, axis, lower_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2346,7 +2520,9 @@ contains
     end function tmin_keepdims_rank13
 
     pure function tmax_all_rank13(x, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -2360,7 +2536,9 @@ contains
     end function tmax_all_rank13
 
     pure function tmax_rank13(x, axis, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2388,7 +2566,9 @@ contains
     end function tmax_rank13
 
     pure function tmax_keepdims_rank13(x, axis, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2419,7 +2599,9 @@ contains
     end function tmax_keepdims_rank13
 
     pure function tmean_all_rank14(x, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2431,7 +2613,9 @@ contains
     end function tmean_all_rank14
 
     pure function tmean_axis_rank14(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2457,7 +2641,9 @@ contains
     end function tmean_axis_rank14
 
     pure function tmean_keepdims_rank14(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2494,7 +2680,9 @@ contains
     end function tmean_keepdims_rank14
 
     pure function tvar_all_rank14(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2508,7 +2696,9 @@ contains
     end function tvar_all_rank14
 
     pure function tvar_rank14(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2536,7 +2726,9 @@ contains
     end function tvar_rank14
 
     pure function tvar_keepdims_rank14(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2567,7 +2759,9 @@ contains
     end function tvar_keepdims_rank14
 
     pure function tstd_all_rank14(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2581,7 +2775,9 @@ contains
     end function tstd_all_rank14
 
     pure function tstd_rank14(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2609,7 +2805,9 @@ contains
     end function tstd_rank14
 
     pure function tstd_keepdims_rank14(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2640,7 +2838,9 @@ contains
     end function tstd_keepdims_rank14
 
     pure function tsem_all_rank14(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2654,7 +2854,9 @@ contains
     end function tsem_all_rank14
 
     pure function tsem_rank14(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2682,7 +2884,9 @@ contains
     end function tsem_rank14
 
     pure function tsem_keepdims_rank14(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2713,7 +2917,9 @@ contains
     end function tsem_keepdims_rank14
 
     pure function tmin_all_rank14(x, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -2727,7 +2933,9 @@ contains
     end function tmin_all_rank14
 
     pure function tmin_rank14(x, axis, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2755,7 +2963,9 @@ contains
     end function tmin_rank14
 
     pure function tmin_keepdims_rank14(x, axis, lower_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2786,7 +2996,9 @@ contains
     end function tmin_keepdims_rank14
 
     pure function tmax_all_rank14(x, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -2800,7 +3012,9 @@ contains
     end function tmax_all_rank14
 
     pure function tmax_rank14(x, axis, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2828,7 +3042,9 @@ contains
     end function tmax_rank14
 
     pure function tmax_keepdims_rank14(x, axis, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -2859,7 +3075,9 @@ contains
     end function tmax_keepdims_rank14
 
     pure function tmean_all_rank15(x, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2871,7 +3089,9 @@ contains
     end function tmean_all_rank15
 
     pure function tmean_axis_rank15(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2897,7 +3117,9 @@ contains
     end function tmean_axis_rank15
 
     pure function tmean_keepdims_rank15(x, axis, lower_limit, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2934,7 +3156,9 @@ contains
     end function tmean_keepdims_rank15
 
     pure function tvar_all_rank15(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -2948,7 +3172,9 @@ contains
     end function tvar_all_rank15
 
     pure function tvar_rank15(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -2976,7 +3202,9 @@ contains
     end function tvar_rank15
 
     pure function tvar_keepdims_rank15(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -3007,7 +3235,9 @@ contains
     end function tvar_keepdims_rank15
 
     pure function tstd_all_rank15(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -3021,7 +3251,9 @@ contains
     end function tstd_all_rank15
 
     pure function tstd_rank15(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -3049,7 +3281,9 @@ contains
     end function tstd_rank15
 
     pure function tstd_keepdims_rank15(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -3080,7 +3314,9 @@ contains
     end function tstd_keepdims_rank15
 
     pure function tsem_all_rank15(x, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive(2) !! include exact lower/upper bounds
@@ -3094,7 +3330,9 @@ contains
     end function tsem_all_rank15
 
     pure function tsem_rank15(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -3122,7 +3360,9 @@ contains
     end function tsem_rank15
 
     pure function tsem_keepdims_rank15(x, axis, lower_limit, upper_limit, inclusive, ddof, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -3153,7 +3393,9 @@ contains
     end function tsem_keepdims_rank15
 
     pure function tmin_all_rank15(x, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -3167,7 +3409,9 @@ contains
     end function tmin_all_rank15
 
     pure function tmin_rank15(x, axis, lower_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -3195,7 +3439,9 @@ contains
     end function tmin_rank15
 
     pure function tmin_keepdims_rank15(x, axis, lower_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -3226,7 +3472,9 @@ contains
     end function tmin_keepdims_rank15
 
     pure function tmax_all_rank15(x, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
         character(len=*), intent(in), optional :: nan_policy !! 'propagate', 'omit', or 'raise'
@@ -3240,7 +3488,9 @@ contains
     end function tmax_all_rank15
 
     pure function tmax_rank15(x, axis, upper_limit, inclusive, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Result omits the selected axis; an empty selected sample gives NaN.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value
@@ -3268,7 +3518,9 @@ contains
     end function tmax_rank15
 
     pure function tmax_keepdims_rank15(x, axis, upper_limit, inclusive, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, n=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set the selected extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (n(1),...,n(r)); observations
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
         logical, intent(in), optional :: inclusive !! include exact limit value

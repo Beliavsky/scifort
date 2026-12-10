@@ -15,9 +15,16 @@ module scifort_c_api_generated_descriptive_slices
     use scifort_descriptive_slices_bridge, only : cg_native_8 => slices_pmean
     use scifort_descriptive_slices_bridge, only : cg_native_9 => slices_sem
     use scifort_descriptive_slices_bridge, only : cg_native_10 => slices_skew
-    use scifort_descriptive_slices_bridge, only : cg_native_11 => slices_variation
-    use scifort_descriptive_slices_bridge, only : cg_native_12 => slices_zmap
-    use scifort_descriptive_slices_bridge, only : cg_native_13 => slices_zscore
+    use scifort_descriptive_slices_bridge, only : cg_native_11 => slices_tmax
+    use scifort_descriptive_slices_bridge, only : cg_native_12 => slices_tmean
+    use scifort_descriptive_slices_bridge, only : cg_native_13 => slices_tmin
+    use scifort_descriptive_slices_bridge, only : cg_native_14 => slices_trim_mean
+    use scifort_descriptive_slices_bridge, only : cg_native_15 => slices_tsem
+    use scifort_descriptive_slices_bridge, only : cg_native_16 => slices_tstd
+    use scifort_descriptive_slices_bridge, only : cg_native_17 => slices_tvar
+    use scifort_descriptive_slices_bridge, only : cg_native_18 => slices_variation
+    use scifort_descriptive_slices_bridge, only : cg_native_19 => slices_zmap
+    use scifort_descriptive_slices_bridge, only : cg_native_20 => slices_zscore
     implicit none
     private
     public :: scifort_descriptive_gmean_slices_f64
@@ -31,6 +38,13 @@ module scifort_c_api_generated_descriptive_slices
     public :: scifort_descriptive_pmean_slices_f64
     public :: scifort_descriptive_sem_slices_f64
     public :: scifort_descriptive_skew_slices_f64
+    public :: scifort_descriptive_tmax_slices_f64
+    public :: scifort_descriptive_tmean_slices_f64
+    public :: scifort_descriptive_tmin_slices_f64
+    public :: scifort_descriptive_trim_mean_slices_f64
+    public :: scifort_descriptive_tsem_slices_f64
+    public :: scifort_descriptive_tstd_slices_f64
+    public :: scifort_descriptive_tvar_slices_f64
     public :: scifort_descriptive_variation_slices_f64
     public :: scifort_descriptive_zmap_slices_f64
     public :: scifort_descriptive_zscore_slices_f64
@@ -553,6 +567,379 @@ contains
         value=cg_allocated_value
     end subroutine scifort_descriptive_skew_slices_f64
 
+    subroutine scifort_descriptive_tmax_slices_f64( &
+        n_obs, n_slices, x, has_upper, upper_limit, include_upper, nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_tmax_slices_f64")
+        !! Evaluate native tmax for independent observation columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        integer(c_int), value, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper
+        real(c_double), value, intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer(c_int), value, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! native result; see declared dimensions
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_11( &
+            x=x, &
+            has_upper=has_upper, &
+            upper_limit=upper_limit, &
+            include_upper=include_upper, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_tmax_slices_f64
+
+    subroutine scifort_descriptive_tmean_slices_f64( &
+        n_obs, n_slices, x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, nan_policy, &
+        value, status) &
+        bind(c, name="scifort_descriptive_tmean_slices_f64")
+        !! Evaluate native tmean for independent observation columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        integer(c_int), value, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower
+        real(c_double), value, intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer(c_int), value, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper
+        real(c_double), value, intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer(c_int), value, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer(c_int), value, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! native result; see declared dimensions
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_12( &
+            x=x, &
+            has_lower=has_lower, &
+            lower_limit=lower_limit, &
+            has_upper=has_upper, &
+            upper_limit=upper_limit, &
+            include_lower=include_lower, &
+            include_upper=include_upper, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_tmean_slices_f64
+
+    subroutine scifort_descriptive_tmin_slices_f64( &
+        n_obs, n_slices, x, has_lower, lower_limit, include_lower, nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_tmin_slices_f64")
+        !! Evaluate native tmin for independent observation columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        integer(c_int), value, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower
+        real(c_double), value, intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer(c_int), value, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! native result; see declared dimensions
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_13( &
+            x=x, &
+            has_lower=has_lower, &
+            lower_limit=lower_limit, &
+            include_lower=include_lower, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_tmin_slices_f64
+
+    subroutine scifort_descriptive_trim_mean_slices_f64( &
+        n_obs, n_slices, x, proportiontocut, nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_trim_mean_slices_f64")
+        !! Evaluate native trim_mean for independent observation columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        real(c_double), value, intent(in) :: proportiontocut !! fraction per tail in [0,0.5]
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! native result; see declared dimensions
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_14( &
+            x=x, &
+            proportiontocut=proportiontocut, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_trim_mean_slices_f64
+
+    subroutine scifort_descriptive_tsem_slices_f64( &
+        n_obs, n_slices, x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, ddof, &
+        nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_tsem_slices_f64")
+        !! Evaluate native tsem for independent observation columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        integer(c_int), value, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower
+        real(c_double), value, intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer(c_int), value, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper
+        real(c_double), value, intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer(c_int), value, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer(c_int), value, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer(c_int), value, intent(in) :: ddof !! divisor adjustment; nonnegative; default 0
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! native result; see declared dimensions
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_15( &
+            x=x, &
+            has_lower=has_lower, &
+            lower_limit=lower_limit, &
+            has_upper=has_upper, &
+            upper_limit=upper_limit, &
+            include_lower=include_lower, &
+            include_upper=include_upper, &
+            ddof=ddof, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_tsem_slices_f64
+
+    subroutine scifort_descriptive_tstd_slices_f64( &
+        n_obs, n_slices, x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, ddof, &
+        nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_tstd_slices_f64")
+        !! Evaluate native tstd for independent observation columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        integer(c_int), value, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower
+        real(c_double), value, intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer(c_int), value, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper
+        real(c_double), value, intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer(c_int), value, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer(c_int), value, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer(c_int), value, intent(in) :: ddof !! divisor adjustment; nonnegative; default 0
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! native result; see declared dimensions
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_16( &
+            x=x, &
+            has_lower=has_lower, &
+            lower_limit=lower_limit, &
+            has_upper=has_upper, &
+            upper_limit=upper_limit, &
+            include_lower=include_lower, &
+            include_upper=include_upper, &
+            ddof=ddof, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_tstd_slices_f64
+
+    subroutine scifort_descriptive_tvar_slices_f64( &
+        n_obs, n_slices, x, has_lower, lower_limit, has_upper, upper_limit, include_lower, include_upper, ddof, &
+        nan_policy, value, status) &
+        bind(c, name="scifort_descriptive_tvar_slices_f64")
+        !! Evaluate native tvar for independent observation columns.
+        integer(c_int), value, intent(in) :: n_obs !! observations per slice; zero permitted
+        integer(c_int), value, intent(in) :: n_slices !! slice count; zero permitted
+        real(c_double), intent(in) :: x(n_obs,n_slices) !! column-major observations, one slice per column
+        integer(c_int), value, intent(in) :: has_lower !! 0 omit lower limit; 1 apply lower
+        real(c_double), value, intent(in) :: lower_limit !! lower value bound; ignored when has_lower=0
+        integer(c_int), value, intent(in) :: has_upper !! 0 omit upper limit; 1 apply upper
+        real(c_double), value, intent(in) :: upper_limit !! upper value bound; ignored when has_upper=0
+        integer(c_int), value, intent(in) :: include_lower !! 0 exclude lower endpoint; 1 include
+        integer(c_int), value, intent(in) :: include_upper !! 0 exclude upper endpoint; 1 include
+        integer(c_int), value, intent(in) :: ddof !! divisor adjustment; nonnegative; default 0
+        integer(c_int), value, intent(in) :: nan_policy !! 0 propagate; 1 omit NaNs; 2 reject NaNs
+        real(c_double), intent(inout) :: value(n_slices) !! native result; see declared dimensions
+        integer(c_int), intent(out) :: status !! 0 valid call; 1 invalid option; 2 NaN rejected; 3 result mismatch
+        real(cg_kind), allocatable :: cg_allocated_value(:)
+        ! Direct array association requires matching native and C kinds.
+        integer, parameter :: cg_real_kind_check=1/merge(1,0,cg_kind == c_double)
+        integer, parameter :: cg_int_kind_check=1/merge(1,0,kind(0) == c_int)
+
+        ! Reject invalid extents before calling the native procedure.
+        if (n_obs < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        if (n_slices < 0_c_int) then
+            status=1_c_int
+            return
+        end if
+        ! The compiler supplies assumed-shape descriptors inside Fortran.
+        call cg_native_17( &
+            x=x, &
+            has_lower=has_lower, &
+            lower_limit=lower_limit, &
+            has_upper=has_upper, &
+            upper_limit=upper_limit, &
+            include_lower=include_lower, &
+            include_upper=include_upper, &
+            ddof=ddof, &
+            nan_policy=nan_policy, &
+            value=cg_allocated_value, &
+            status=status)
+        if (status /= 0_c_int) return
+        ! Validate every allocated result before publishing any result buffer.
+        if (.not. allocated(cg_allocated_value)) then
+            status=3_c_int
+            return
+        end if
+        if (any(shape(cg_allocated_value) /= [n_slices])) then
+            status=3_c_int
+            return
+        end if
+        value=cg_allocated_value
+    end subroutine scifort_descriptive_tvar_slices_f64
+
     subroutine scifort_descriptive_variation_slices_f64( &
         n_obs, n_slices, x, ddof, nan_policy, value, status) &
         bind(c, name="scifort_descriptive_variation_slices_f64")
@@ -579,7 +966,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_11( &
+        call cg_native_18( &
             x=x, &
             ddof=ddof, &
             nan_policy=nan_policy, &
@@ -630,7 +1017,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_12( &
+        call cg_native_19( &
             x=x, &
             compare=compare, &
             ddof=ddof, &
@@ -676,7 +1063,7 @@ contains
             return
         end if
         ! The compiler supplies assumed-shape descriptors inside Fortran.
-        call cg_native_13( &
+        call cg_native_20( &
             x=x, &
             ddof=ddof, &
             nan_policy=nan_policy, &

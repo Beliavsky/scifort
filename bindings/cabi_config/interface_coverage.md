@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3904 |
+| exports | 3911 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2613 |
+| array_adapters | 2620 |
 | elementwise | 1192 |
-| python | 3811 |
+| python | 3818 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1327,6 +1327,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_descriptive_slices_bridge | slices_pmean |  |  | scifort_descriptive_pmean_slices_f64 |  | descriptive_slices.pmean |
 | scifort_descriptive_slices_bridge | slices_sem |  |  | scifort_descriptive_sem_slices_f64 |  | descriptive_slices.sem |
 | scifort_descriptive_slices_bridge | slices_skew |  |  | scifort_descriptive_skew_slices_f64 |  | descriptive_slices.skew |
+| scifort_descriptive_slices_bridge | slices_tmax |  |  | scifort_descriptive_tmax_slices_f64 |  | descriptive_slices.tmax |
+| scifort_descriptive_slices_bridge | slices_tmean |  |  | scifort_descriptive_tmean_slices_f64 |  | descriptive_slices.tmean |
+| scifort_descriptive_slices_bridge | slices_tmin |  |  | scifort_descriptive_tmin_slices_f64 |  | descriptive_slices.tmin |
+| scifort_descriptive_slices_bridge | slices_trim_mean |  |  | scifort_descriptive_trim_mean_slices_f64 |  | descriptive_slices.trim_mean |
+| scifort_descriptive_slices_bridge | slices_tsem |  |  | scifort_descriptive_tsem_slices_f64 |  | descriptive_slices.tsem |
+| scifort_descriptive_slices_bridge | slices_tstd |  |  | scifort_descriptive_tstd_slices_f64 |  | descriptive_slices.tstd |
+| scifort_descriptive_slices_bridge | slices_tvar |  |  | scifort_descriptive_tvar_slices_f64 |  | descriptive_slices.tvar |
 | scifort_descriptive_slices_bridge | slices_variation |  |  | scifort_descriptive_variation_slices_f64 |  | descriptive_slices.variation |
 | scifort_descriptive_slices_bridge | slices_zmap |  |  | scifort_descriptive_zmap_slices_f64 |  | descriptive_slices.zmap |
 | scifort_descriptive_slices_bridge | slices_zscore |  |  | scifort_descriptive_zscore_slices_f64 |  | descriptive_slices.zscore |

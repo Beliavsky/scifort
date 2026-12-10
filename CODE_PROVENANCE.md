@@ -14198,3 +14198,19 @@ procedures, including private vector/statistics helpers. Native executable
 tokens are unchanged. The reusable generator/runtime is unchanged; SciFort
 shape, status and NaN policies remain in its consuming integration layer.
 Validation and compatibility limits are recorded in `docs/descriptive_c_api.md`.
+
+## Trimmed-statistics slice interfaces
+
+The seven trimmed-statistics slice adapters, consuming manifests and Python
+integration are original SciFort MIT code calling existing native trimming
+kernels. No external implementation, numerical formula, approximation,
+coefficient or dependency is imported or adapted. Existing numerical notices
+and provenance remain authoritative. Installed SciPy 1.15.3 supplies independent
+public-function test references only.
+
+The integration maps interoperable flags to native optional bounds, uses status
+instead of terminating NaN rejection, and validates proportion fractions before
+calling the native error-stop paths. Native executable tokens in six trimming
+files are unchanged. Readable shape contracts cover 326 native procedures;
+structured contracts remain confined to reviewed bridges. Generator/runtime code
+is unchanged. See `docs/trimmed_statistics_c_api.md` for validation and limits.

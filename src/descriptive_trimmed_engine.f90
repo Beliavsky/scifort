@@ -23,7 +23,8 @@ contains
 
     pure function trimmed_stat_vector(x, stat_kind, lower_limit, upper_limit, &
             inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! observations in one reduction slice
+        !! n=size(x); n=0 is permitted and gives a numerical NaN.
+        real(dp), intent(in) :: x(:) !! shape (n); observations in one reduction slice
         integer, intent(in) :: stat_kind !! internal trimmed-statistic selector
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -132,11 +133,14 @@ contains
 
     pure subroutine trimmed_reduce_assumed_rank(x, axis, stat_kind, reduced, out_shape, &
             ok, lower_limit, upper_limit, inclusive, ddof, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations with rank 2 to 15
+        !! r=rank(x), n=shape(x); supported r is 2..15; zero extents are permitted.
+        !! out_shape has r-1 entries, omitting axis; reduced uses Fortran element order.
+        !! On failure ok=false, out_shape is zeroed and reduced has length zero.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 2 to 15
         integer, intent(in) :: axis !! one-based Fortran axis to reduce
         integer, intent(in) :: stat_kind !! internal trimmed-statistic selector
-        real(dp), allocatable, intent(out) :: reduced(:) !! flattened reduction result
-        integer, intent(out) :: out_shape(:) !! shape with reduced axis removed
+        real(dp), allocatable, intent(out) :: reduced(:) !! shape (product(out_shape)) on success; flattened reduction result
+        integer, intent(out) :: out_shape(:) !! shape (r-1); shape with reduced axis removed
         logical, intent(out) :: ok !! true when rank and axis are valid
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -214,7 +218,9 @@ contains
 
     pure function trimmed_stat_all_assumed_rank(x, stat_kind, lower_limit, upper_limit, &
             inclusive, ddof, nan_policy) result(value)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Reduce all elements to a scalar; unsupported ranks return a numerical NaN.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 1 to 15
         integer, intent(in) :: stat_kind !! internal trimmed-statistic selector
         real(dp), intent(in), optional :: lower_limit !! optional lower value bound
         real(dp), intent(in), optional :: upper_limit !! optional upper value bound
@@ -236,7 +242,8 @@ contains
     end function trimmed_stat_all_assumed_rank
 
     pure function arithmetic_mean(x) result(value)
-        real(dp), intent(in) :: x(:) !! nonempty observations
+        !! n=size(x); n >= 1 is required.
+        real(dp), intent(in) :: x(:) !! shape (n); nonempty observations
         real(dp) :: value
 
         real(dp) :: correction
@@ -268,9 +275,12 @@ contains
     end function valid_nan_policy
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..) !! array to flatten in Fortran element order
-        real(dp), allocatable, intent(out) :: flat(:) !! flattened observations
-        integer, allocatable, intent(out) :: dims(:) !! source extents
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! For supported ranks dims=shape(x), flat has product(n) elements in Fortran order.
+        !! Unsupported ranks give zero-length dims and flat.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); array to flatten in Fortran element order
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (product(n)) on success; flattened observations
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; source extents
 
         select rank (a => x)
         rank (1)

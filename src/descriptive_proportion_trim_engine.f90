@@ -22,7 +22,8 @@ module scifort_descriptive_proportion_trim_engine
 contains
 
     pure function trim_mean_vector(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! observations in one reduction slice
+        !! n=size(x); n=0 is permitted and gives a numerical NaN.
+        real(dp), intent(in) :: x(:) !! shape (n); observations in one reduction slice
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -81,11 +82,14 @@ contains
 
     pure subroutine trim_mean_reduce_assumed_rank(x, axis, proportiontocut, reduced, &
             out_shape, ok, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations with rank 2 to 15
+        !! r=rank(x), n=shape(x); supported r is 2..15; zero extents are permitted.
+        !! out_shape has r-1 entries, omitting axis; reduced uses Fortran element order.
+        !! On failure ok=false, out_shape is zeroed and reduced has length zero.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 2 to 15
         integer, intent(in) :: axis !! one-based Fortran axis to reduce
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
-        real(dp), allocatable, intent(out) :: reduced(:) !! flattened reduction result
-        integer, intent(out) :: out_shape(:) !! shape with reduced axis removed
+        real(dp), allocatable, intent(out) :: reduced(:) !! shape (product(out_shape)) on success; flattened reduction result
+        integer, intent(out) :: out_shape(:) !! shape (r-1); shape with reduced axis removed
         logical, intent(out) :: ok !! true when rank and axis are valid
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
 
@@ -157,7 +161,9 @@ contains
     end subroutine trim_mean_reduce_assumed_rank
 
     pure function trim_mean_all_assumed_rank(x, proportiontocut, nan_policy) result(value)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Reduce all elements to a scalar; unsupported ranks return a numerical NaN.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); observations with rank 1 to 15
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -384,7 +390,8 @@ contains
     end function trim_mode_from_tail
 
     pure function arithmetic_mean(x) result(value)
-        real(dp), intent(in) :: x(:) !! nonempty observations
+        !! n=size(x); n >= 1 is required.
+        real(dp), intent(in) :: x(:) !! shape (n); nonempty observations
         real(dp) :: value
 
         real(dp) :: correction
@@ -416,7 +423,8 @@ contains
     end function valid_nan_policy
 
     pure subroutine sort_values_nan_last(values)
-        real(dp), intent(inout) :: values(:) !! ascending values with NaNs last
+        !! n=size(values); n=0 is permitted.
+        real(dp), intent(inout) :: values(:) !! shape (n); ascending values with NaNs last
 
         real(dp), allocatable :: temporary(:)
 
@@ -474,9 +482,12 @@ contains
     end function comes_before
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..) !! array to flatten in Fortran element order
-        real(dp), allocatable, intent(out) :: flat(:) !! flattened observations
-        integer, allocatable, intent(out) :: dims(:) !! source extents
+        !! r=rank(x), n=shape(x); supported r is 1..15; zero extents are permitted.
+        !! For supported ranks dims=shape(x), flat has product(n) elements in Fortran order.
+        !! Unsupported ranks give zero-length dims and flat.
+        real(dp), intent(in) :: x(..) !! shape (n(1),...,n(r)); array to flatten in Fortran element order
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (product(n)) on success; flattened observations
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; source extents
 
         select rank (a => x)
         rank (1)

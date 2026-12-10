@@ -49,6 +49,25 @@ int main(void) {
         if (status!=1 || y[0]!=94) return 22;
     }
     y[0]=91; y[1]=92;
+    scifort_descriptive_trim_mean_slices_f64(4,2,x,.25,0,y,&status);
+    if (status || y[0]!=2.5) return 23;
+    scifort_descriptive_tmean_slices_f64(4,2,x,1,2,1,3,1,1,0,y,&status);
+    if (status || y[0]!=2.5) return 24;
+    scifort_descriptive_tvar_slices_f64(4,2,x,1,2,1,3,1,1,1,0,y,&status);
+    if (status || fabs(y[0]-.5)>1e-14) return 25;
+    scifort_descriptive_tstd_slices_f64(4,2,x,1,2,1,3,1,1,1,0,y,&status);
+    if (status || fabs(y[0]-sqrt(.5))>1e-14) return 26;
+    scifort_descriptive_tsem_slices_f64(4,2,x,1,2,1,3,1,1,1,0,y,&status);
+    if (status || fabs(y[0]-.5)>1e-14) return 27;
+    scifort_descriptive_tmin_slices_f64(4,2,x,1,2,1,0,y,&status);
+    if (status || y[0]!=2) return 28;
+    scifort_descriptive_tmax_slices_f64(4,2,x,1,3,1,0,y,&status);
+    if (status || y[0]!=3) return 29;
+    y[0]=91; y[1]=92;
+    scifort_descriptive_trim_mean_slices_f64(4,2,x,.6,0,y,&status);
+    if (status!=1 || y[0]!=91 || y[1]!=92) return 30;
+    scifort_descriptive_tmean_slices_f64(-1,2,x,0,0,0,0,1,1,0,y,&status);
+    if (status!=1 || y[0]!=91 || y[1]!=92) return 31;
     scifort_descriptive_sem_slices_f64(-1,2,x,1,0,y,&status);
     if (status!=1 || y[0]!=91 || y[1]!=92) return 8;
     x[5]=NAN;
