@@ -34,6 +34,7 @@ module scifort_goodness_of_fit
     abstract interface
         function cdf_callback(x) result(p)
             import :: dp
+            implicit none
             real(dp), intent(in) :: x !! point at which the reference CDF is evaluated
             real(dp) :: p
         end function cdf_callback
@@ -608,7 +609,7 @@ contains
         res%pvalue = chi2_sf(res%statistic, 2.0_dp)
     end function jarque_bera
 
-    function ks_1samp(x, cdf, alternative, method) result(res)
+    recursive function ks_1samp(x, cdf, alternative, method) result(res)
         !! Compare one empirical CDF with a supplied continuous reference CDF.
         !! n=size(x)>=1; finite observations; sorting indices must fit.
         real(dp), intent(in) :: x(:) !! shape (n); observations from a continuous distribution
@@ -818,7 +819,7 @@ contains
         res%pvalue = min(1.0_dp, max(0.0_dp, res%pvalue))
     end function ks_2samp
 
-    function kstest_one_sample(x, cdf, alternative, method) result(res)
+    recursive function kstest_one_sample(x, cdf, alternative, method) result(res)
         !! Dispatch the one-sample form of the native KS generic.
         !! n=size(x)>=1; same contract as ks_1samp.
         real(dp), intent(in) :: x(:) !! shape (n); one sample
@@ -842,7 +843,7 @@ contains
         res = ks_2samp(x, y, alternative, method)
     end function kstest_two_sample
 
-    function cramervonmises(rvs, cdf) result(res)
+    recursive function cramervonmises(rvs, cdf) result(res)
         !! Compare an empirical CDF with a continuous reference using squared CDF deviations.
         !! n=size(rvs)>=2; 2*n and sorting indices must fit.
         real(dp), intent(in) :: rvs(:) !! shape (n); observations, at least two

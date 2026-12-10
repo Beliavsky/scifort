@@ -1,0 +1,243 @@
+{
+  "generated_symbol_count": 3,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "arguments": [
+        "x",
+        "cdf_func",
+        "cdf_context",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "status"
+      ],
+      "callbacks": {
+        "cdf_func": {
+          "context": "cdf_context",
+          "interface": "scalar_cdf",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "callbacks_cramervonmises",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cramervonmises_cdf_callback_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "arguments": [
+        "x",
+        "cdf_func",
+        "cdf_context",
+        "alternative_code",
+        "method_code",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign",
+        "status"
+      ],
+      "callbacks": {
+        "cdf_func": {
+          "context": "cdf_context",
+          "interface": "scalar_cdf",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "callbacks_ks_1samp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ks_1samp_cdf_callback_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "arguments": [
+        "x",
+        "cdf_func",
+        "cdf_context",
+        "alternative_code",
+        "method_code",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign",
+        "status"
+      ],
+      "callbacks": {
+        "cdf_func": {
+          "context": "cdf_context",
+          "interface": "scalar_cdf",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "callbacks_kstest",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_kstest_cdf_callback_slices_f64"
+      ]
+    }
+  ],
+  "public_api_count": 3,
+  "source": "src/c_api/hypothesis_cdf_bridge.f90",
+  "source_sha256": "d63e5ad8821c167eb3ce7729bdc810c6869c1d13ad2fc9e811c67c0f364ba3c0"
+}

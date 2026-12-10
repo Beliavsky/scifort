@@ -58,7 +58,7 @@ class Scifort(API):
         self.lambda_sequences = LambdaSequences(self.bessel_misc_values)
         self.reductions = Reductions(self.real_reductions, self.complex_reductions)
         self.descriptive = Descriptive(self.descriptive_slices)
-        self.hypothesis = Hypothesis(self.hypothesis_slices)
+        self.hypothesis = Hypothesis(self.hypothesis_slices, self.hypothesis_cdf_callbacks)
         self.resampling = Resampling(self.resampling_slices, self.resampling_callbacks,
                                      self.resampling_simulation_callbacks, self.resampling_helpers)
         self.association = Association(self.association_slices)

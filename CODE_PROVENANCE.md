@@ -1,3 +1,23 @@
+## Scalar CDF callback generation and EDF transport
+
+The scalar callback generator/runtime, independent arithmetic fixture, consuming
+CDF bridge, manifests and integration tests are original MIT SciFort code. No
+third-party implementation, coefficients, dependency or license text is imported.
+The bridge calls existing native KS, KS-generic and Cramer-von Mises routines.
+Existing source BSD-3-Clause notices, Enthought/SciPy copyright and full license
+text remain unchanged. Native numerical bodies are preserved; three entry points
+gain recursion attributes and one abstract interface gains `implicit none`.
+
+All C adapters, headers and low-level Python transport are generated. Scalar
+function/context conversion contains no CDF range or EDF numerical policy.
+The consuming layer retains native clipping, finite-sample checks, option codes,
+NaN selection and result layouts. An explicit `cdf=` argument disambiguates the
+native generic when forwarding a dummy procedure; it does not replace a native
+algorithm. Direct native/C calls compare every result field. Installed SciPy
+1.15.3 supplies logistic/Cauchy/beta references; analytic squared-uniform CDFs
+and deliberately invalid values check native callback boundaries. See
+`docs/hypothesis_cdf_c_api.md` for contracts and validation scope.
+
 ## Mixed simulation facade and native helper transport
 
 The Python facade, four helper bridges, generation manifest and integration

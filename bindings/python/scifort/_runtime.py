@@ -211,6 +211,7 @@ class CallbackFrame:
                                 C.c_int, C.POINTER(C.c_double), C.c_void_p)
     _fill_signature = C.CFUNCTYPE(C.c_int, C.c_int, C.POINTER(C.c_int64),
                                  C.POINTER(C.c_double), C.c_void_p)
+    _scalar_signature = C.CFUNCTYPE(C.c_double, C.c_double, C.c_void_p)
 
     def __init__(self):
         self.functions = []
@@ -221,6 +222,8 @@ class CallbackFrame:
             raise TypeError(f'{name} must be callable')
         if signature == 'state_to_real_vector':
             return self._wrap_fill(function, name, state_length)
+        if signature == 'real_to_real':
+            return self._wrap_scalar(function, name)
 
         vector_count = 1 if signature == 'real_vector_to_real' else 2
 
@@ -247,6 +250,22 @@ class CallbackFrame:
                 return float('nan')
 
         callback = (self._signature if vector_count == 1 else self._two_signature)(invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_scalar(self, function, name):
+        def invoke(value, context):
+            if self.error is not None:
+                return float('nan')
+            try:
+                result = np.asarray(function(float(value)))
+                if result.ndim or result.dtype.kind not in 'biuf':
+                    raise TypeError(f'{name} must return one real scalar')
+                return float(result)
+            except BaseException as error:
+                self.error = error
+                return float('nan')
+        callback = self._scalar_signature(invoke)
         self.functions.append(callback)
         return callback
 

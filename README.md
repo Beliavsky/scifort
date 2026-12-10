@@ -140,6 +140,10 @@ paired scalar/array `sici` and `shichi` results through `api.integrals`.
 [Named probability plots, PPCC searches/grids and normality plots](docs/probability_plot_c_api.md)
 are available through `api.plots` with integer status returns.
 
+[Custom-reference KS and Cramer-von Mises tests](docs/hypothesis_cdf_c_api.md)
+accept scalar Python CDFs through `api.hypothesis`, including native `kstest`
+dispatch. Their C adapters and callback transport are generated.
+
 [Box-Cox/Yeo-Johnson fitting, likelihood reductions and normality optimization](docs/power_transform_c_api.md)
 are available through `api.power_transform`, including
 [rank-1 through rank-15 likelihood reductions](docs/power_transform_nd_c_api.md)

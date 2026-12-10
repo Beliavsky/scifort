@@ -429,7 +429,7 @@ modules are rejected because complete reexport discovery needs more analysis.
 Python scalar/elemental and selected explicit-array binding generation are
 described below. Other interface patterns remain unsupported.
 
-### Synchronous vector callbacks
+### Synchronous callbacks
 
 A subroutine can opt into a reviewed callback signature:
 
@@ -515,6 +515,55 @@ This policy supports subroutines without owning handles or non-codec native
 retained callbacks, callback presence flags, gradients or
 arbitrary callback signatures. The independent compiled regression is
 `tests/test_callbacks.py`; SciFort's numerical bridge integrations are separate.
+
+#### Scalar real callbacks
+
+The reviewed `real_to_real` signature supports a non-pure scalar function:
+
+```json
+"callbacks": {
+  "func": {
+    "interface": "scalar_callback",
+    "signature": "real_to_real",
+    "context": "callback_context"
+  }
+}
+```
+
+Its local abstract interface must have no prefix, exactly one scalar
+`real(kind), intent(in)` argument and one explicitly declared scalar real result
+named by `result(...)`. The kind must match the manifest's configured real kind.
+Arrays, implicit results, extra attributes, initializers and bindings are
+rejected. This signature intentionally differs from the pure vector-function
+contracts above; a pure scalar interface needs a separately reviewed signature.
+
+The generated C callback is `double callback(double x, void *context)`; the
+input is passed by value. It is synchronous and never retained. Context may be
+null and otherwise must remain valid throughout the call. Explicit context
+mutation follows the native non-pure interface; do not unwind exceptions through
+Fortran. Context and other callback side effects cannot be rolled back.
+The generator does not prescribe numerical range, finiteness or mathematical
+meaning for scalar inputs/results; those policies belong to the consumer.
+
+Generated Python methods accept `func(x)` with a Python float. One real numeric
+scalar must be returned. NaNs and infinities are transported without substituting
+numerical policy. Exceptions, including `BaseException`, are caught inside the
+callback; subsequent callbacks in the invocation skip user code and return NaN.
+The original exception is re-raised after native return, preserving supplied
+output arrays. Existing state-codec staging also applies when configured.
+Scalar and vector signatures may coexist in a module; their internal binding
+names remain distinct. Reentry additionally requires recursive/reentrant native
+implementations and independent caller resources.
+
+`tests/test_scalar_callbacks.py` compiles independent C11/C++11/Python clients
+with checked and optimized Fortran builds. It covers local contexts, scalar and
+vector signatures in one module, empty calls, nonfinite inputs, deferred failure,
+output canaries, reentry and independent concurrency. Focused CMD commands:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_scalar_callbacks.py -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p "test*callbacks.py" -v
+```
 
 #### Explicit-state vector-output callbacks
 

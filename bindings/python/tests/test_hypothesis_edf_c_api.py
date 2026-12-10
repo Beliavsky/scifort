@@ -157,7 +157,7 @@ class EDFTests(_NormalityTests):
             for kw in (dict(axis=3),dict(axis=(0,0)),dict(nan_policy='bad')):
                 with self.assertRaises(ValueError):getattr(self.api,method)(*args,**kw)
         for method in ('ks_1samp','cramervonmises'):
-            for kw in (dict(cdf=lambda x:x),dict(cdf='bad'),dict(args=(0.,0.)),dict(args=(np.nan,1.))):
+            for kw in (dict(cdf=object()),dict(cdf='bad'),dict(args=(0.,0.)),dict(args=(np.nan,1.))):
                 with self.assertRaises((ValueError,TypeError)):getattr(self.api,method)([1.,2.],**kw)
         with self.assertRaises(ValueError):self.api.ks_2samp([1,2],[3,4],method='approx')
         for method in ('ks_1samp','cramervonmises'):

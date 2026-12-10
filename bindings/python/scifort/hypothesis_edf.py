@@ -98,7 +98,7 @@ class HypothesisEDF:
     """Project-owned extension of the hypothesis facade; transport stays generated."""
     def ks_1samp(self, x, cdf='norm', args=(), alternative='two-sided', method='auto',
                  axis=0, nan_policy='propagate', keepdims=False, out=None):
-        """One-sample KS against a fixed normal/exponential/uniform reference."""
+        """One-sample KS against a named family or scalar cdf(x, *args) callable."""
         return self._edf('ks_1samp', (x,), axis, nan_policy, keepdims, out,
                          cdf=cdf, args=args, alternative=alternative, method=method)
 
@@ -106,11 +106,27 @@ class HypothesisEDF:
                  nan_policy='propagate', keepdims=False, out=None):
         """Independent KS tests with statistic location/sign and native method limits."""
         return self._edf('ks_2samp', (data1, data2), axis, nan_policy, keepdims, out,
-                         alternative=alternative, method=method)
+                             alternative=alternative, method=method)
+
+    def kstest(self, rvs, cdf='norm', args=(), alternative='two-sided', method='auto',
+               axis=0, nan_policy='propagate', keepdims=False, out=None):
+        """Native KS generic: one sample against a CDF, or two observed samples.
+
+        rvs must contain observations; this method does not generate random data.
+        A callable CDF receives one float at a time, followed by args.
+        """
+        if callable(cdf):
+            return self._edf('kstest',(rvs,),axis,nan_policy,keepdims,out,
+                             cdf=cdf,args=args,alternative=alternative,method=method)
+        if isinstance(cdf,str):
+            return self.ks_1samp(rvs,cdf,args,alternative,method,axis,nan_policy,keepdims,out)
+        if not isinstance(args,(tuple,list)) or args:
+            raise ValueError('two-sample KS does not accept CDF arguments')
+        return self.ks_2samp(rvs,cdf,alternative,method,axis,nan_policy,keepdims,out)
 
     def cramervonmises(self, rvs, cdf='norm', args=(), axis=0, nan_policy='propagate',
                        keepdims=False, out=None):
-        """One-sample squared-CDF-deviation tests against fixed reference parameters."""
+        """One-sample squared-CDF deviations against a family or scalar CDF callable."""
         return self._edf('cramervonmises', (rvs,), axis, nan_policy, keepdims, out,
                          cdf=cdf, args=args)
 
@@ -127,29 +143,43 @@ class HypothesisEDF:
             if 4*product*total > maximum or 3*(nx*nx+ny*ny)+2*product > maximum:
                 raise ValueError('native Cramer-von Mises integer products exceed the C-int range')
         kwargs = dict(nan_policy=_choice(nan_policy, {'propagate':0,'omit':1,'raise':2}, 'nan_policy'))
+        custom_cdf = callable(options.get('cdf'))
         if 'cdf' in options:
-            kwargs['dist_code'] = _family(options['cdf'])
             args = options['args']
-            if not isinstance(args, (tuple,list)) or len(args)>2:
-                raise ValueError('args must contain at most the reference loc and scale')
-            kwargs['loc'] = _scalar(args[0], 'loc') if args else 0.
-            kwargs['scale'] = _scalar(args[1], 'scale') if len(args)>1 else 1.
-            if not math.isfinite(kwargs['loc']) or not math.isfinite(kwargs['scale']) or kwargs['scale']<=0:
-                raise ValueError('reference loc must be finite and scale finite and positive')
-            originals.extend(np.asarray(a) for a in args)
-        if operation.startswith('ks_'):
+            if custom_cdf:
+                if not isinstance(args,(tuple,list)):
+                    raise ValueError('custom CDF args must be a tuple or list')
+                function = options['cdf']
+                kwargs['cdf_func'] = lambda value: function(value,*args)
+                originals.extend(a for a in args if isinstance(a,np.ndarray))
+            else:
+                kwargs['dist_code'] = _family(options['cdf'])
+                if not isinstance(args, (tuple,list)) or len(args)>2:
+                    raise ValueError('args must contain at most the reference loc and scale')
+                kwargs['loc'] = _scalar(args[0], 'loc') if args else 0.
+                kwargs['scale'] = _scalar(args[1], 'scale') if len(args)>1 else 1.
+                if not math.isfinite(kwargs['loc']) or not math.isfinite(kwargs['scale']) or kwargs['scale']<=0:
+                    raise ValueError('reference loc must be finite and scale finite and positive')
+                originals.extend(np.asarray(a) for a in args)
+        ks = operation.startswith('ks_') or operation=='kstest'
+        if ks:
             kwargs['alternative_code'] = _choice(options['alternative'],
                 {'two-sided':0,'less':1,'greater':2}, 'alternative')
         if 'method' in options:
             choices = {'auto':0,'exact':1,'asymp':3,'asymptotic':3}
-            if operation=='ks_1samp': choices['approx'] = 2
+            if operation in ('ks_1samp','kstest'): choices['approx'] = 2
             kwargs['method_code'] = _choice(options['method'], choices, 'method')
         if len(samples)==2: kwargs['y'] = packed[1]
         fields = dict(statistic=np.float64,pvalue=np.float64)
-        if operation.startswith('ks_'): fields.update(statistic_location=np.float64,statistic_sign=np.intc)
+        if ks: fields.update(statistic_location=np.float64,statistic_sign=np.intc)
         target = _target(shape,axes,rank,keepdims)
         buffers = _result_buffers(out,target,fields,{},originals)
-        result = getattr(self._slices,operation)(packed[0],**kwargs)
+        group = self._slices
+        if custom_cdf:
+            group = getattr(self,'_cdf_callbacks',None)
+            if group is None:
+                raise RuntimeError('scalar CDF callback group is not configured')
+        result = getattr(group,operation)(packed[0],**kwargs)
         return _publish(result,shape,target,{},buffers)
 
     def obrientransform(self, *samples, axis=0, nan_policy='propagate', out=None):

@@ -53,8 +53,9 @@ class Hypothesis(HypothesisEDF):
     Results carry status and named statistic/pvalue arrays, plus df for t-tests.
     See docs/hypothesis_c_api.md for native numerical compatibility limits.
     """
-    def __init__(self, slices):
+    def __init__(self, slices, cdf_callbacks=None):
         self._slices = slices
+        self._cdf_callbacks = cdf_callbacks
 
     def skewtest(self, a, axis=0, nan_policy='propagate', alternative='two-sided',
                   keepdims=False, out=None):

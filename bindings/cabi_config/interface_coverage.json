@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2713,
+    "array_adapters": 2716,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4011,
-    "python": 3918,
+    "exports": 4014,
+    "python": 3921,
     "scalar": 1192
   },
   "procedures": [
@@ -17686,6 +17686,24 @@
       "module": "scifort_hypothesis_bridge",
       "procedure": "slices_ttest_rel",
       "python": "hypothesis_slices.ttest_rel"
+    },
+    {
+      "array_adapter": "scifort_cramervonmises_cdf_callback_slices_f64",
+      "module": "scifort_hypothesis_cdf_bridge",
+      "procedure": "callbacks_cramervonmises",
+      "python": "hypothesis_cdf_callbacks.cramervonmises"
+    },
+    {
+      "array_adapter": "scifort_ks_1samp_cdf_callback_slices_f64",
+      "module": "scifort_hypothesis_cdf_bridge",
+      "procedure": "callbacks_ks_1samp",
+      "python": "hypothesis_cdf_callbacks.ks_1samp"
+    },
+    {
+      "array_adapter": "scifort_kstest_cdf_callback_slices_f64",
+      "module": "scifort_hypothesis_cdf_bridge",
+      "procedure": "callbacks_kstest",
+      "python": "hypothesis_cdf_callbacks.kstest"
     },
     {
       "array_adapter": "scifort_cramervonmises_slices_f64",

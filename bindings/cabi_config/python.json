@@ -22304,6 +22304,13 @@
           "n_samples": 0
         }
       }
+    },
+    "hypothesis_cdf_callbacks": {
+      "manifests": [
+        "bindings/cabi_config/hypothesis_cdf.json"
+      ],
+      "prefix": "callbacks_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

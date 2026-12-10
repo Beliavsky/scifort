@@ -109,6 +109,7 @@
 #include "scifort_generated_hankel_values.h"
 #include "scifort_generated_hypergeom.h"
 #include "scifort_generated_hypothesis.h"
+#include "scifort_generated_hypothesis_cdf.h"
 #include "scifort_generated_hypothesis_edf.h"
 #include "scifort_generated_hypothesis_extended.h"
 #include "scifort_generated_hypothesis_groups.h"

@@ -243,5 +243,6 @@
   "binned_statistic.json",
   "resampling_callbacks.json",
   "resampling_simulation.json",
-  "resampling_helpers.json"
+  "resampling_helpers.json",
+  "hypothesis_cdf.json"
 ]

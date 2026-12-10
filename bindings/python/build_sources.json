@@ -43,6 +43,7 @@
     "fit_batch",
     "fit_bridge",
     "hankel_values",
+    "hypothesis_cdf_callbacks",
     "hypothesis_slices",
     "integer_sequences",
     "integrals",
@@ -1429,6 +1430,10 @@
       "src/c_api/hypergeom_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/hypothesis_cdf_generated.f90": [
+      "src/c_api/hypothesis_cdf_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/hypothesis_edf_generated.f90": [
       "src/c_api/hypothesis_edf_bridge.f90",
       "src/c_api/rng_bridge.f90",
@@ -2124,6 +2129,11 @@
     "src/c_api/hypothesis_bridge.f90": [
       "src/hypothesis.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/hypothesis_cdf_bridge.f90": [
+      "src/goodness_of_fit.f90",
+      "src/kinds.f90",
+      "src/math.f90"
     ],
     "src/c_api/hypothesis_edf_bridge.f90": [
       "src/goodness_of_fit.f90",
@@ -4900,6 +4910,7 @@
     "scifort_c_api_generated_hankel_values": "src/c_api/generated/hankel_values_generated.f90",
     "scifort_c_api_generated_hypergeom": "src/c_api/generated/hypergeom_generated.f90",
     "scifort_c_api_generated_hypothesis": "src/c_api/generated/hypothesis_generated.f90",
+    "scifort_c_api_generated_hypothesis_cdf": "src/c_api/generated/hypothesis_cdf_generated.f90",
     "scifort_c_api_generated_hypothesis_edf": "src/c_api/generated/hypothesis_edf_generated.f90",
     "scifort_c_api_generated_hypothesis_extended": "src/c_api/generated/hypothesis_extended_generated.f90",
     "scifort_c_api_generated_hypothesis_groups": "src/c_api/generated/hypothesis_groups_generated.f90",
@@ -5224,6 +5235,7 @@
     "scifort_hypergeometric": "src/special/hypergeometric.f90",
     "scifort_hypothesis": "src/hypothesis.f90",
     "scifort_hypothesis_bridge": "src/c_api/hypothesis_bridge.f90",
+    "scifort_hypothesis_cdf_bridge": "src/c_api/hypothesis_cdf_bridge.f90",
     "scifort_hypothesis_edf_bridge": "src/c_api/hypothesis_edf_bridge.f90",
     "scifort_hypothesis_extended": "src/hypothesis_extended.f90",
     "scifort_hypothesis_extended_bridge": "src/c_api/hypothesis_extended_bridge.f90",
@@ -5798,6 +5810,7 @@
     "src/c_api/generated/halfnorm_generated.f90": "6f3502afc872b74e744ad2bc8d96bfaed9c41b656e85e7a02339956545d07fdf",
     "src/c_api/generated/hankel_values_generated.f90": "724bb22a14e865d3a3ef6a8e587fdeb253f300c16822b31542458d261e742d87",
     "src/c_api/generated/hypergeom_generated.f90": "b78806d449d49b0a7ea186d21bcb84a9a3ecfdd287a10598ce3cf1aca065c2af",
+    "src/c_api/generated/hypothesis_cdf_generated.f90": "9aba1dfadc20235e918ddb403c1595e93a9fa9e9718e75c78059aa6461493cda",
     "src/c_api/generated/hypothesis_edf_generated.f90": "23a28af46f448b3341061b9060741f6eb3ac6913bd84c73b81b67bb16b869c29",
     "src/c_api/generated/hypothesis_extended_generated.f90": "35f2f1a6859282e626f908afb96fe862c6ee1bd9f7e4df5a8356ac7620910c55",
     "src/c_api/generated/hypothesis_generated.f90": "77beb4057be58048e67824caceab6515c50b78163db34057a5a459040e7cf7a7",
@@ -5958,6 +5971,7 @@
     "src/c_api/hankel_values_bridge.f90": "ae504e28957200e1b336275f38d7db3a0a5d67116c53edd69a2cecd2979a85d3",
     "src/c_api/hypergeom_probability_bridge.f90": "27b3c3b7b08f265c669a0cd01362af271e8eecd83e87487caa31a661a7ccf266",
     "src/c_api/hypothesis_bridge.f90": "79f9f4262dc8cb453a5806b8ddcdc709d5332e15785efe55546f2f3b5eed3f34",
+    "src/c_api/hypothesis_cdf_bridge.f90": "d63e5ad8821c167eb3ce7729bdc810c6869c1d13ad2fc9e811c67c0f364ba3c0",
     "src/c_api/hypothesis_edf_bridge.f90": "7cd61c3dd1da422bac8fae643e51ded72da766f8e3add1b1c4b226593a79ddc7",
     "src/c_api/hypothesis_extended_bridge.f90": "ff83c76b496c17f2b81db3943d581470fef2fd7d894f497916e65da7e32f3ec1",
     "src/c_api/hypothesis_groups_bridge.f90": "74d6dcf279c711d14d48ba8ea38a0099f7799d8d6217fe297c1a2c4dc639f0f3",
@@ -6117,7 +6131,7 @@
     "src/descriptive_weighted_engine.f90": "a366cc5ea3ad550c692ef40fc9a05fdded138d16a3da68fbc03d4552c047857c",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
     "src/fit.f90": "f379ac6b7416a426f316db4245fe25841d89cc8e10054753e640eacd12d1bd14",
-    "src/goodness_of_fit.f90": "56c24d08157524ce4b43074fc2f2cfd28e33268b5dcfe51f581b15986c25111a",
+    "src/goodness_of_fit.f90": "259e645e21fede45f5501fb19bbfc70467ee19ef44ce228f59c2818b350a8dbc",
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/hypothesis_extended.f90": "2b97bae1cdafaca5b680f3433331c6107452ae1f6f4210abd2c82a5bcabfcc85",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
@@ -7005,6 +7019,8 @@
     "src/c_api/generated/hankel_values_generated.f90",
     "src/c_api/generated/hypergeom_generated.f90",
     "src/goodness_of_fit.f90",
+    "src/c_api/hypothesis_cdf_bridge.f90",
+    "src/c_api/generated/hypothesis_cdf_generated.f90",
     "src/c_api/hypothesis_edf_bridge.f90",
     "src/c_api/generated/hypothesis_edf_generated.f90",
     "src/c_api/hypothesis_extended_bridge.f90",

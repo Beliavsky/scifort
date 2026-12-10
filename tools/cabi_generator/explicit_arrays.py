@@ -848,6 +848,15 @@ def emit(entry, index, config):
         header[-3:-3] = [
             ' * State/output callbacks may update serialized state and generated values; return 0 on success.',
             ' * Nonzero callback status or invalid returned state preserves caller state and all outputs.']
+    if any(callback_support.scalar_callbacks.is_scalar(r) for r in entry.get('callbacks', {}).values()):
+        header = [h.replace('Values are borrowed/read-only', 'Vector inputs are borrowed/read-only')
+                  .replace('Pure callback contract:', 'Pure vector callback contract:') for h in header]
+        if not any(callback_support.vector_count(r) for r in entry['callbacks'].values()):
+            header = [h for h in header if 'Vector inputs are borrowed/read-only' not in h
+                      and 'Pure vector callback contract:' not in h]
+        header[-3:-3] = [
+            ' * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.',
+            ' * Callback side effects outside result buffers are not rolled back.']
     if complex_args:
         record['complex_arrays'] = record_complex
     if entry.get('opaque_handles'):

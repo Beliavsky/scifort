@@ -1,0 +1,196 @@
+{
+  "schema_version": 2,
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "argument_docs": {
+    "x": "first observation columns",
+    "y": "second independent observation columns",
+    "dist_code": "0 norm; 1 expon; 2 uniform",
+    "loc": "finite reference location",
+    "scale": "finite positive reference scale",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "method_code": "0 auto; 1 exact; 2 approximate KS1 only; 3 asymptotic",
+    "nan_policy": "0 propagate; 1 omit independently; 2 reject NaNs",
+    "statistic": "native test statistic",
+    "pvalue": "native p-value",
+    "statistic_location": "observation at the KS extremum",
+    "statistic_sign": "1 D-plus; -1 D-minus; 0 invalid",
+    "n_obs": "observations per column; zero permitted",
+    "n_x": "first sample length; zero permitted",
+    "n_y": "second sample length; zero permitted",
+    "n_slices": "independent batch columns; zero permitted",
+    "status": "0 success; 1 invalid call; 2 observed NaN rejection; 3 staged mismatch",
+    "values": "concatenated independent groups by column",
+    "lengths": "nonnegative group lengths summing to packed length",
+    "transformed": "OBrien transformed values; omitted NaNs retain their positions",
+    "n_values": "packed group length",
+    "n_groups": "group count",
+    "state": "caller-owned int64 RNG components",
+    "statistic_code": "0 AD; 1 KS; 2 Cramer-von Mises; 3 Filliben",
+    "parameter_flags": "0 absent; 1 present; known loc/scale, fitted loc/scale, guessed loc/scale",
+    "parameters": "parameter values in the same order; absent values ignored",
+    "n_options": "parameter-slot count; must be 6",
+    "n_mc_samples": "Monte Carlo sample count, 1 through INT_MAX-1",
+    "fit_count": "fitted-parameter count; must be 2",
+    "n_fit": "fitted-parameter count",
+    "n_null": "null-distribution draw count",
+    "native_status": "per-column native numerical status",
+    "fit_params": "null draw location followed by scale",
+    "null_distribution": "native Monte Carlo test statistics by column",
+    "cdf_func": "caller scalar reference CDF",
+    "cdf_context": "borrowed CDF context; may be null"
+  },
+  "source": "src/c_api/hypothesis_cdf_bridge.f90",
+  "module": "scifort_hypothesis_cdf_bridge",
+  "wrapper_module": "scifort_c_api_generated_hypothesis_cdf",
+  "header_guard": "SCIFORT_GENERATED_HYPOTHESIS_CDF_H",
+  "functions": {},
+  "subroutines": {
+    "callbacks_ks_1samp": {
+      "symbol": "scifort_ks_1samp_cdf_callback_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native ks_1samp against a caller scalar CDF.",
+      "callbacks": {
+        "cdf_func": {
+          "interface": "scalar_cdf",
+          "signature": "real_to_real",
+          "context": "cdf_context"
+        }
+      }
+    },
+    "callbacks_kstest": {
+      "symbol": "scifort_kstest_cdf_callback_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native kstest against a caller scalar CDF.",
+      "callbacks": {
+        "cdf_func": {
+          "interface": "scalar_cdf",
+          "signature": "real_to_real",
+          "context": "cdf_context"
+        }
+      }
+    },
+    "callbacks_cramervonmises": {
+      "symbol": "scifort_cramervonmises_cdf_callback_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native cramervonmises against a caller scalar CDF.",
+      "callbacks": {
+        "cdf_func": {
+          "interface": "scalar_cdf",
+          "signature": "real_to_real",
+          "context": "cdf_context"
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/hypothesis_cdf_generated.f90",
+    "header": "include/scifort_generated_hypothesis_cdf.h",
+    "coverage": "bindings/cabi_config/hypothesis_cdf_coverage.json",
+    "shape_documentation": "docs/hypothesis_cdf_shapes.md"
+  }
+}

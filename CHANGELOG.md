@@ -1,3 +1,15 @@
+## 2026-12-10 - Generated scalar CDF callbacks
+
+- Add a project-independent scalar-real callback signature with native-interface
+  validation, generated C function/context arguments and deferred Python errors.
+- Add three generated custom-CDF KS/Cramer-von Mises interfaces, callable Python
+  references and native `kstest` dispatch, with array axes and result staging.
+- Select the forwarded one-sample generic through `cdf=` to avoid positional
+  generic misresolution under the tested compiler. Preserve native numerical
+  bodies and BSD notices; explicitly permit recursion on three callback paths.
+- Add independent and consuming checked/optimized C/C++/Python tests, native
+  agreement and SciPy references. See `docs/hypothesis_cdf_c_api.md`.
+
 ## 2026-12-10 - Mixed simulation callbacks and sample-size grids
 
 - Extend `api.resampling.monte_carlo_test` and `power` with explicit-state Python
