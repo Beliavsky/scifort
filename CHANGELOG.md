@@ -1,3 +1,14 @@
+## 2026-12-10 - Nested integration and Lebedev interfaces
+
+- Generate C/Python interfaces for dblquad, tplquad, nquad and Lebedev size/fill
+  operations, using reusable scalar-arity and paired-output callback transport.
+- Add Python constant/callable bounds and per-axis range conventions; preserve
+  native coordinate order, error estimates, statuses and sphere-rule layouts.
+- Document constrained native/bridge arrays and permit nested callback reentry.
+  Preserve numerical statements, tables, upstream notices and existing symbols.
+- Add exact native/C checks for all entry points and all 32 Lebedev orders,
+  SciPy/analytic references, failure canaries, concurrency and retained native tests.
+
 ## 2026-12-10 - Reusable nested-callback transport
 
 - Extend the project-independent generator with two/three-scalar callbacks and

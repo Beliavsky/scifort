@@ -2,18 +2,71 @@
 """Python conventions above generated native quadrature transport."""
 import operator
 import numpy as np
+from ._runtime import ArrayResult
 
 
 class Integration:
-    """One-dimensional sampled integration and fixed scalar-callback quadrature.
+    """Sampled, adaptive and multidimensional integration with sphere rules.
 
     Methods return ArrayResult, preserving native integer status codes. Sample
     axes and broadcasting are not implemented by this initial facade.
     """
-    def __init__(self, raw, adaptive=None, multidimensional=None):
+    def __init__(self, raw, adaptive=None, multidimensional=None, nested=None):
         self._raw = raw
         self._adaptive = adaptive
         self._multidimensional = multidimensional
+        self._nested = nested
+
+    @staticmethod
+    def _bound(value):
+        if callable(value):
+            return value
+        scalar = np.asarray(value)
+        if scalar.ndim or scalar.dtype.kind not in 'biuf':
+            raise TypeError('bound must be a real scalar or callable')
+        constant = float(scalar)
+        return lambda *coordinates: constant
+
+    def dblquad(self, func, a, b, gfun, hfun, *, epsabs=1.49e-8,
+                epsrel=1.49e-8, limit=50, out=None):
+        """Integrate func(y,x); inner bounds accept constants or functions of x."""
+        return self._nested.dblquad(func,a,b,self._bound(gfun),self._bound(hfun),
+            epsabs=epsabs,epsrel=epsrel,limit=limit,out=out)
+
+    def tplquad(self, func, a, b, gfun, hfun, qfun, rfun, *, epsabs=1.49e-8,
+                epsrel=1.49e-8, limit=50, out=None):
+        """Integrate func(z,y,x); z bounds take (x,y), y bounds take x."""
+        return self._nested.tplquad(func,a,b,self._bound(gfun),self._bound(hfun),
+            self._bound(qfun),self._bound(rfun),epsabs=epsabs,epsrel=epsrel,
+            limit=limit,out=out)
+
+    def nquad(self, func, ranges, *, epsabs=1.49e-8, epsrel=1.49e-8,
+              limit=50, out=None):
+        """Integrate func(*coordinates), innermost first.
+
+        ranges is a sequence of bound pairs or callables. Each callable receives
+        only the outer coordinates in innermost-to-outermost order, as in SciPy.
+        Tolerances and limit are shared across levels. Per-axis opts and args
+        are not exposed; closures may capture parameters.
+        """
+        if not callable(func):
+            raise TypeError('func must be callable')
+        ranges = tuple(ranges)
+        def bounds(axis, point):
+            selected = ranges[axis-1]
+            return selected(*(float(x) for x in point[axis:])) if callable(selected) else selected
+        def integrand(point):
+            return func(*(float(x) for x in point))
+        return self._nested.nquad(integrand,len(ranges),bounds,epsabs=epsabs,
+            epsrel=epsrel,limit=limit,out=out)
+
+    def lebedev_rule(self, order, *, out=None):
+        """Return points (3,m), weights (m,) and n_used for a native sphere rule."""
+        query = self._nested.lebedev_size(order)
+        if query.status:
+            return ArrayResult(query.status,dict(points=np.empty((3,0),order='F'),
+                weights=np.empty(0),n_used=0))
+        return self._nested.lebedev_rule(order,r=3,m=query.outputs['count'],out=out)
 
     @staticmethod
     def _coordinates(x):

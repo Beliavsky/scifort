@@ -248,5 +248,6 @@
   "probability_plot_callbacks.json",
   "quadrature.json",
   "adaptive_quadrature.json",
-  "multidimensional_integration.json"
+  "multidimensional_integration.json",
+  "nested_integration.json"
 ]

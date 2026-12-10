@@ -174,6 +174,7 @@
 #include "scifort_generated_nct.h"
 #include "scifort_generated_ncx2.h"
 #include "scifort_generated_negative_binomial.h"
+#include "scifort_generated_nested_integration.h"
 #include "scifort_generated_nhypergeom.h"
 #include "scifort_generated_normal.h"
 #include "scifort_generated_normal_inverse_gamma.h"

@@ -1383,10 +1383,10 @@ module scifort_integrate_lebedev
 
 contains
     pure subroutine lebedev_rule(n,x,w,status)
-        implicit none
+        !! Return m native nodes for supported order n; outputs are unallocated on failure.
         integer, intent(in) :: n !! algebraic order; one of the 32 orders from 3 to 131
-        real(dp), allocatable, intent(out) :: x(:,:) !! Cartesian unit-sphere points, shape (3,m)
-        real(dp), allocatable, intent(out) :: w(:) !! surface weights, length m, summing to 4*pi
+        real(dp), allocatable, intent(out) :: x(:,:) !! shape (3,m); Cartesian unit-sphere points
+        real(dp), allocatable, intent(out) :: w(:) !! shape (m); surface weights summing to 4*pi
         integer, intent(out), optional :: status !! 0 success, 2 invalid order, 3 allocation failure
         integer :: i,which,info
         if (present(status)) status=integrate_status_invalid_argument
@@ -1475,9 +1475,10 @@ contains
     end subroutine lebedev_rule
 
     pure subroutine expand(table,x,w)
-        implicit none
+        !! m = size(w) equals the sum of orbit sizes implied by table; size(x) = 3*m.
         type(orbit), intent(in) :: table(:) !! immutable symmetry orbit coefficients
-        real(dp), intent(out) :: x(:,:),w(:) !! complete node and surface-weight arrays
+        real(dp), intent(out) :: x(:,:) !! shape (3,m); complete Cartesian node columns
+        real(dp), intent(out) :: w(:) !! shape (m); complete surface weights
         integer :: i,start
         start=1
         do i=1,size(table)
@@ -1486,9 +1487,11 @@ contains
     end subroutine expand
 
     pure subroutine emit(record,x,w,start)
-        implicit none
+        !! m = size(w); 1 <= start <= m+1. Capacity m-start+1 must hold this orbit.
+        !! Orbit sizes for codes 1..6 are respectively 6,12,8,24,24,48.
         type(orbit), intent(in) :: record !! one symmetry orbit and its normalized weight
-        real(dp), intent(inout) :: x(:,:),w(:) !! arrays filled at the current orbit positions
+        real(dp), intent(inout) :: x(:,:) !! shape (3,m); node columns filled at current orbit
+        real(dp), intent(inout) :: w(:) !! shape (m); weights filled at current orbit
         integer, intent(inout) :: start !! next free node column, incremented by orbit size
         real(dp) :: a,b,c,v
         a=record%a

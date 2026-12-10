@@ -1,3 +1,24 @@
+## Nested integration and Lebedev interfaces
+
+The reusable multi-scalar and paired-output callback protocols, independent
+arithmetic fixture, nested integration bridge, configuration, Python facade and
+tests are original MIT code. They import no numerical implementation, constants,
+dependency or license text. The bridge calls the existing `dblquad`, `tplquad`,
+`nquad` and `lebedev_rule` procedures. The Lebedev size query calls the native
+routine rather than duplicating its private order/count table. Existing nested
+quadrature/QUADPACK and Lebedev provenance remains authoritative, including the
+Robert Parrish/SciPy BSD-2-Clause notices and license retained in
+`LICENSES/scipy-lebedev-BSD-2-Clause.txt`.
+
+Native edits add readable public/private shape documentation, explicit recursion
+on active nested-callback paths, and inherited module typing rules in contained
+Lebedev procedures. Numerical statements, tables and upstream notices are
+preserved. SciPy 1.15.3 public integration outputs and independent analytic
+identities provide comparisons; original native programs retain their numerical
+assertions. The new native/C fixture compares all scalar results/error estimates
+exactly and all 32 sphere rules element for element. See
+`docs/nested_integration_c_api.md` for contracts and verification scope.
+
 ## Multidimensional integration callback transport and interfaces
 
 The reusable non-pure point-vector callback extensions, independent arithmetic

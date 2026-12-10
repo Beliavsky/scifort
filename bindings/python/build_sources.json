@@ -69,6 +69,7 @@
     "multivariate_probability_batch",
     "multivariate_sampling_batch",
     "multivariate_t",
+    "nested_integration",
     "normal_inverse_gamma",
     "ortho_group",
     "parabolic_cylinder_values",
@@ -1734,6 +1735,10 @@
       "src/c_api/negative_binomial_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/nested_integration_generated.f90": [
+      "src/c_api/nested_integration_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/nhypergeom_generated.f90": [
       "src/c_api/nhypergeom_probability_bridge.f90",
       "src/kinds.f90"
@@ -2410,6 +2415,12 @@
       "src/kinds.f90",
       "src/stats/negative_binomial.f90"
     ],
+    "src/c_api/nested_integration_bridge.f90": [
+      "src/integrate/lebedev.f90",
+      "src/integrate/nested.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/c_api/nhypergeom_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/nhypergeom.f90"
@@ -3029,6 +3040,15 @@
       "src/kinds.f90",
       "src/math.f90",
       "src/special/orthogonal_roots.f90"
+    ],
+    "src/integrate/lebedev.f90": [
+      "src/integrate/quadrature.f90",
+      "src/kinds.f90"
+    ],
+    "src/integrate/nested.f90": [
+      "src/integrate/quadpack_wrapper.f90",
+      "src/kinds.f90",
+      "src/math.f90"
     ],
     "src/integrate/qmc_quad.f90": [
       "src/integrate/quadrature.f90",
@@ -5152,6 +5172,7 @@
     "scifort_c_api_generated_nct": "src/c_api/generated/nct_generated.f90",
     "scifort_c_api_generated_ncx2": "src/c_api/generated/ncx2_generated.f90",
     "scifort_c_api_generated_negative_binomial": "src/c_api/generated/negative_binomial_generated.f90",
+    "scifort_c_api_generated_nested_integration": "src/c_api/generated/nested_integration_generated.f90",
     "scifort_c_api_generated_nhypergeom": "src/c_api/generated/nhypergeom_generated.f90",
     "scifort_c_api_generated_normal": "src/c_api/generated/normal_generated.f90",
     "scifort_c_api_generated_normal_inverse_gamma": "src/c_api/generated/normal_inverse_gamma_generated.f90",
@@ -5430,6 +5451,8 @@
     "scifort_integer_sequences_bridge": "src/c_api/integer_sequences_bridge.f90",
     "scifort_integrals_bridge": "src/c_api/integrals_bridge.f90",
     "scifort_integrate_cubature": "src/integrate/cubature.f90",
+    "scifort_integrate_lebedev": "src/integrate/lebedev.f90",
+    "scifort_integrate_nested": "src/integrate/nested.f90",
     "scifort_integrate_qmc_quad": "src/integrate/qmc_quad.f90",
     "scifort_integrate_quad_vec": "src/integrate/quad_vec.f90",
     "scifort_integrate_quadpack": "src/integrate/quadpack_wrapper.f90",
@@ -5534,6 +5557,7 @@
     "scifort_ncx2_probability_bridge": "src/c_api/ncx2_probability_bridge.f90",
     "scifort_negative_binomial": "src/stats/negative_binomial.f90",
     "scifort_negative_binomial_probability_bridge": "src/c_api/negative_binomial_probability_bridge.f90",
+    "scifort_nested_integration_bridge": "src/c_api/nested_integration_bridge.f90",
     "scifort_nhypergeom": "src/stats/nhypergeom.f90",
     "scifort_nhypergeom_probability_bridge": "src/c_api/nhypergeom_probability_bridge.f90",
     "scifort_normal": "src/stats/normal.f90",
@@ -6089,6 +6113,7 @@
     "src/c_api/generated/nct_generated.f90": "091c84b4fa14c4b640df527cf51b29fcdfef7f33515371b163ecfa9d26b60b0c",
     "src/c_api/generated/ncx2_generated.f90": "6b0f00e28518ccd01daf9d50bab42011ef4799f4c40f3ecf845e03721e50c32d",
     "src/c_api/generated/negative_binomial_generated.f90": "2062f5e90c27cb720313f8ee880e6e1ed83f0b256e5ebbe97987b94edc94e9ba",
+    "src/c_api/generated/nested_integration_generated.f90": "fbe271db6dd60432c4182e8f4facac04a313e348da940ea26f81513a01b1fee3",
     "src/c_api/generated/nhypergeom_generated.f90": "45f47a181ee2a5abf494337443fad37f8a2d66381296dc804463641c6c0e203c",
     "src/c_api/generated/normal_generated.f90": "0590847d782eef96c0f11770f4efea43e551ae4070a8a19dc40a357794beb7c9",
     "src/c_api/generated/normal_inverse_gamma_generated.f90": "ecf75f8c2d17994e62213e306ffc5a33b37710a87a0cf5035fde65fb2829544e",
@@ -6240,6 +6265,7 @@
     "src/c_api/nct_probability_bridge.f90": "14d09ab07336bcf2e0ab59019ce9c8a96cd418fb1c41d59d1ff0ac0526a05b57",
     "src/c_api/ncx2_probability_bridge.f90": "f738acfee714f617f4c04affc81c2c7d369b0307413e50e64b2c7c3a76a709bc",
     "src/c_api/negative_binomial_probability_bridge.f90": "84896ed6378707659a2ad78ff31c8ac8b4bf25fe0e3ff332d396b73ff2dfff19",
+    "src/c_api/nested_integration_bridge.f90": "f3380f00893b6a1253dd175a2c26842bb2ef6efcde348b96b534b6c986d48c3c",
     "src/c_api/nhypergeom_probability_bridge.f90": "7b072c72f4a28c8358ec6bc8ee10e8a5c7061a2994c684f6016b19b0be4e2373",
     "src/c_api/norminvgauss_probability_bridge.f90": "3f7b1df2af507f6c245a3a446eec931cdc34165b695f1d930bf9f17a5ff46a9b",
     "src/c_api/parabolic_cylinder_values_bridge.f90": "6846f4be1dabcf93d28b853c95357398ac3043d4e4ddf20ad728b300d120c464",
@@ -6355,6 +6381,8 @@
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/hypothesis_extended.f90": "2b97bae1cdafaca5b680f3433331c6107452ae1f6f4210abd2c82a5bcabfcc85",
     "src/integrate/cubature.f90": "2c133d8483fc9503b1cc6b020f2db31650052b16411060faf01b93fc06fa4f27",
+    "src/integrate/lebedev.f90": "1a7eb58c9f2bfed39d4d6e35ab4f914176872ada0cb1972f7ad24eb720282818",
+    "src/integrate/nested.f90": "1f65eeedccc6de2f4743872d6c696c8fc6ea052fa08288cb6d0d410b64737caa",
     "src/integrate/qmc_quad.f90": "94cbab096ee5ce0642d87aa3f0e9a2650c500dac5fb15bb99c676fbe795a7682",
     "src/integrate/quad_vec.f90": "6f512aa8dda3803c8c9048d870cca950706122ae03f2d2378cae0d81e5773b1b",
     "src/integrate/quadpack_wrapper.f90": "1d7e2d7fe87dd5bf7762a747e1f2cff099a441f1b293acecdc120edb0a70ea9d",
@@ -7354,6 +7382,10 @@
     "src/c_api/generated/nct_generated.f90",
     "src/c_api/generated/ncx2_generated.f90",
     "src/c_api/generated/negative_binomial_generated.f90",
+    "src/integrate/lebedev.f90",
+    "src/integrate/nested.f90",
+    "src/c_api/nested_integration_bridge.f90",
+    "src/c_api/generated/nested_integration_generated.f90",
     "src/c_api/generated/nhypergeom_generated.f90",
     "src/c_api/generated/normal_generated.f90",
     "src/c_api/generated/normal_inverse_gamma_generated.f90",

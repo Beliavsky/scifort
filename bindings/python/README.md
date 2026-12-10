@@ -5732,3 +5732,7 @@ Generation never downloads dependencies automatically.
 [Tanh-sinh, QMC and scalar/vector cubature](../../docs/multidimensional_integration_c_api.md)
 are available through `api.integrate`. QMC takes an explicit `api.rng()` owner;
 Python cubature avoidance points are rows, while the C/native layout uses columns.
+
+[Nested integration and Lebedev sphere rules](../../docs/nested_integration_c_api.md)
+add `dblquad`, `tplquad`, `nquad` and `lebedev_rule` to `api.integrate`, with
+callable bounds, explicit error/status outputs and native sphere-node layouts.

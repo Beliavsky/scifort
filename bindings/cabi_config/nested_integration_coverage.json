@@ -1,0 +1,257 @@
+{
+  "generated_symbol_count": 5,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "gfun",
+        "g_context",
+        "hfun",
+        "h_context",
+        "epsabs",
+        "epsrel",
+        "limit",
+        "value",
+        "abserr",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "arity": 2,
+          "context": "context",
+          "interface": "integrand_2d",
+          "signature": "reals_to_real"
+        },
+        "gfun": {
+          "context": "g_context",
+          "interface": "bound_1d",
+          "signature": "real_to_real"
+        },
+        "hfun": {
+          "context": "h_context",
+          "interface": "bound_1d",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "nested_dblquad",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dblquad_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "points",
+        "weights",
+        "n_used",
+        "status"
+      ],
+      "dimension_order": [
+        "r",
+        "m"
+      ],
+      "dimensions": {
+        "m": 0,
+        "r": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "nested_lebedev_rule",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "weights",
+            "axis": null
+          },
+          "r": {
+            "argument": "points",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "r": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "points": [
+          "r",
+          "m"
+        ],
+        "weights": [
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lebedev_rule_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "order",
+        "count",
+        "status"
+      ],
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "nested_lebedev_size",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_lebedev_size"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "context",
+        "ndim",
+        "ranges",
+        "ranges_context",
+        "epsabs",
+        "epsrel",
+        "limit",
+        "value",
+        "abserr",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "interface": "integrand_nd",
+          "signature": "real_vector_to_real_impure"
+        },
+        "ranges": {
+          "context": "ranges_context",
+          "error_status": 8,
+          "interface": "bounds_nd",
+          "signature": "integer_and_vector_to_real_pair"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "nested_nquad",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_nquad_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "gfun",
+        "g_context",
+        "hfun",
+        "h_context",
+        "qfun",
+        "q_context",
+        "rfun",
+        "r_context",
+        "epsabs",
+        "epsrel",
+        "limit",
+        "value",
+        "abserr",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "arity": 3,
+          "context": "context",
+          "interface": "integrand_3d",
+          "signature": "reals_to_real"
+        },
+        "gfun": {
+          "context": "g_context",
+          "interface": "bound_1d",
+          "signature": "real_to_real"
+        },
+        "hfun": {
+          "context": "h_context",
+          "interface": "bound_1d",
+          "signature": "real_to_real"
+        },
+        "qfun": {
+          "arity": 2,
+          "context": "q_context",
+          "interface": "bound_2d",
+          "signature": "reals_to_real"
+        },
+        "rfun": {
+          "arity": 2,
+          "context": "r_context",
+          "interface": "bound_2d",
+          "signature": "reals_to_real"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "nested_tplquad",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_tplquad_f64"
+      ]
+    }
+  ],
+  "public_api_count": 5,
+  "source": "src/c_api/nested_integration_bridge.f90",
+  "source_sha256": "f3380f00893b6a1253dd175a2c26842bb2ef6efcde348b96b534b6c986d48c3c"
+}

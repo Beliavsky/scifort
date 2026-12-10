@@ -47,17 +47,19 @@ module scifort_integrate_nested
         end function bound_2d
 
         function integrand_nd(x) result(value)
+            !! d = size(x) >= 1, fixed by the integration caller.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! coordinates, with x(1) integrated innermost
+            real(dp), intent(in) :: x(:) !! shape (d); coordinates, with x(1) integrated innermost
             real(dp) :: value
         end function integrand_nd
 
         subroutine bounds_nd(axis, x, lower, upper)
+            !! d = size(x) >= 1; 1 <= axis <= d; only x(axis+1:d) is defined.
             import :: dp
             implicit none
             integer, intent(in) :: axis !! integration axis, 1 innermost and size(x) outermost
-            real(dp), intent(in) :: x(:) !! coordinate workspace; x(axis+1:) contains outer coordinates
+            real(dp), intent(in) :: x(:) !! shape (d); workspace; only outer coordinates may be read
             real(dp), intent(out) :: lower !! lower bound for this axis; may be infinite
             real(dp), intent(out) :: upper !! upper bound for this axis; may be infinite
         end subroutine bounds_nd
@@ -65,7 +67,7 @@ module scifort_integrate_nested
 
 contains
 
-    subroutine dblquad(f, a, b, gfun, hfun, result, abserr, epsabs, epsrel, limit, status)
+    recursive subroutine dblquad(f, a, b, gfun, hfun, result, abserr, epsabs, epsrel, limit, status)
         procedure(integrand_2d) :: f !! integrand evaluated as f(y, x)
         real(dp), intent(in) :: a !! lower outer x limit; may be infinite
         real(dp), intent(in) :: b !! upper outer x limit; may be infinite
@@ -109,7 +111,7 @@ contains
 
     contains
 
-        function outer_integrand(x) result(value)
+        recursive function outer_integrand(x) result(value)
             real(dp), intent(in) :: x !! current outer integration coordinate
             real(dp) :: value
             real(dp) :: inner_error
@@ -123,7 +125,7 @@ contains
                     inner_status /= quad_status_success) nested_status = inner_status
         end function outer_integrand
 
-        function inner_integrand(y) result(value)
+        recursive function inner_integrand(y) result(value)
             real(dp), intent(in) :: y !! current inner integration coordinate
             real(dp) :: value
 
@@ -132,7 +134,7 @@ contains
 
     end subroutine dblquad
 
-    subroutine nquad(f, ndim, ranges, result, abserr, epsabs, epsrel, limit, status)
+    recursive subroutine nquad(f, ndim, ranges, result, abserr, epsabs, epsrel, limit, status)
         procedure(integrand_nd) :: f !! integrand evaluated at x(1:ndim), x(1) innermost
         integer, intent(in) :: ndim !! number of integration dimensions, at least one
         procedure(bounds_nd) :: ranges !! callback returning bounds for each axis
@@ -175,9 +177,10 @@ contains
 
     recursive subroutine nquad_level(f, ranges, x, axis, epsabs, epsrel, limit, &
             result, maximum_error, nested_status)
+        !! d = size(x) >= 1; 1 <= axis <= d.
         procedure(integrand_nd) :: f !! n-dimensional integrand callback
         procedure(bounds_nd) :: ranges !! axis-bound callback
-        real(dp), intent(inout) :: x(:) !! coordinate workspace shared across integration levels
+        real(dp), intent(inout) :: x(:) !! shape (d); coordinate workspace shared across integration levels
         integer, intent(in) :: axis !! current integration axis, decreasing toward one
         real(dp), intent(in) :: epsabs !! absolute tolerance for this and inner levels
         real(dp), intent(in) :: epsrel !! relative tolerance for this and inner levels
@@ -215,7 +218,7 @@ contains
 
     end subroutine nquad_level
 
-    subroutine tplquad(f, a, b, gfun, hfun, qfun, rfun, result, abserr, &
+    recursive subroutine tplquad(f, a, b, gfun, hfun, qfun, rfun, result, abserr, &
             epsabs, epsrel, limit, status)
         procedure(integrand_3d) :: f !! integrand evaluated as f(z, y, x)
         real(dp), intent(in) :: a !! lower outer x limit; may be infinite
@@ -265,7 +268,7 @@ contains
 
     contains
 
-        function outer_integrand(x) result(value)
+        recursive function outer_integrand(x) result(value)
             real(dp), intent(in) :: x !! current outer integration coordinate
             real(dp) :: value
             real(dp) :: middle_error
@@ -279,7 +282,7 @@ contains
                     middle_status /= quad_status_success) nested_status = middle_status
         end function outer_integrand
 
-        function middle_integrand(y) result(value)
+        recursive function middle_integrand(y) result(value)
             real(dp), intent(in) :: y !! current middle integration coordinate
             real(dp) :: value
             real(dp) :: inner_error
@@ -293,7 +296,7 @@ contains
                     inner_status /= quad_status_success) nested_status = inner_status
         end function middle_integrand
 
-        function inner_integrand(z) result(value)
+        recursive function inner_integrand(z) result(value)
             real(dp), intent(in) :: z !! current innermost integration coordinate
             real(dp) :: value
 

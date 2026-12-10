@@ -22439,6 +22439,35 @@
           "m": 1
         }
       }
+    },
+    "nested_integration": {
+      "manifests": [
+        "bindings/cabi_config/nested_integration.json"
+      ],
+      "prefix": "nested_",
+      "defaults": {
+        "nested_dblquad": {
+          "epsabs": 1.49e-08,
+          "epsrel": 1.49e-08,
+          "limit": 50
+        },
+        "nested_tplquad": {
+          "epsabs": 1.49e-08,
+          "epsrel": 1.49e-08,
+          "limit": 50
+        },
+        "nested_nquad": {
+          "epsabs": 1.49e-08,
+          "epsrel": 1.49e-08,
+          "limit": 50
+        }
+      },
+      "output_dimensions": {
+        "nested_lebedev_rule": {
+          "r": 3,
+          "m": 0
+        }
+      }
     }
   },
   "reduction_facades": {

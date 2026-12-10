@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2733,
+    "array_adapters": 2738,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4031,
-    "python": 3938,
+    "exports": 4036,
+    "python": 3943,
     "scalar": 1192
   },
   "procedures": [
@@ -22015,6 +22015,36 @@
       "python": "negative_binomial.sf",
       "scalar": "scifort_negative_binomial_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_dblquad_f64",
+      "module": "scifort_nested_integration_bridge",
+      "procedure": "nested_dblquad",
+      "python": "nested_integration.dblquad"
+    },
+    {
+      "array_adapter": "scifort_lebedev_rule_f64",
+      "module": "scifort_nested_integration_bridge",
+      "procedure": "nested_lebedev_rule",
+      "python": "nested_integration.lebedev_rule"
+    },
+    {
+      "array_adapter": "scifort_lebedev_size",
+      "module": "scifort_nested_integration_bridge",
+      "procedure": "nested_lebedev_size",
+      "python": "nested_integration.lebedev_size"
+    },
+    {
+      "array_adapter": "scifort_nquad_f64",
+      "module": "scifort_nested_integration_bridge",
+      "procedure": "nested_nquad",
+      "python": "nested_integration.nquad"
+    },
+    {
+      "array_adapter": "scifort_tplquad_f64",
+      "module": "scifort_nested_integration_bridge",
+      "procedure": "nested_tplquad",
+      "python": "nested_integration.tplquad"
     },
     {
       "bulk": "scifort_nhypergeom_cdf_vec_f64",

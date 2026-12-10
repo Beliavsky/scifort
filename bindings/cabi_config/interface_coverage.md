@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4031 |
+| exports | 4036 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2733 |
+| array_adapters | 2738 |
 | elementwise | 1192 |
-| python | 3938 |
+| python | 3943 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3086,6 +3086,11 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_negative_binomial_probability_bridge | negative_binomial_pmf | scifort_negative_binomial_pmf_f64 | scifort_negative_binomial_pmf_vec_f64 |  | scifort_negative_binomial_pmf_elementwise_f64 | negative_binomial.pmf |
 | scifort_negative_binomial_probability_bridge | negative_binomial_ppf | scifort_negative_binomial_ppf_f64 | scifort_negative_binomial_ppf_vec_f64 |  | scifort_negative_binomial_ppf_elementwise_f64 | negative_binomial.ppf |
 | scifort_negative_binomial_probability_bridge | negative_binomial_sf | scifort_negative_binomial_sf_f64 | scifort_negative_binomial_sf_vec_f64 |  | scifort_negative_binomial_sf_elementwise_f64 | negative_binomial.sf |
+| scifort_nested_integration_bridge | nested_dblquad |  |  | scifort_dblquad_f64 |  | nested_integration.dblquad |
+| scifort_nested_integration_bridge | nested_lebedev_rule |  |  | scifort_lebedev_rule_f64 |  | nested_integration.lebedev_rule |
+| scifort_nested_integration_bridge | nested_lebedev_size |  |  | scifort_lebedev_size |  | nested_integration.lebedev_size |
+| scifort_nested_integration_bridge | nested_nquad |  |  | scifort_nquad_f64 |  | nested_integration.nquad |
+| scifort_nested_integration_bridge | nested_tplquad |  |  | scifort_tplquad_f64 |  | nested_integration.tplquad |
 | scifort_nhypergeom_probability_bridge | nhypergeom_cdf | scifort_nhypergeom_cdf_f64 | scifort_nhypergeom_cdf_vec_f64 |  | scifort_nhypergeom_cdf_elementwise_f64 | nhypergeom.cdf |
 | scifort_nhypergeom_probability_bridge | nhypergeom_isf | scifort_nhypergeom_isf_f64 | scifort_nhypergeom_isf_vec_f64 |  | scifort_nhypergeom_isf_elementwise_f64 | nhypergeom.isf |
 | scifort_nhypergeom_probability_bridge | nhypergeom_logcdf | scifort_nhypergeom_logcdf_f64 | scifort_nhypergeom_logcdf_vec_f64 |  | scifort_nhypergeom_logcdf_elementwise_f64 | nhypergeom.logcdf |

@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/nested_integration_bridge.f90",
+  "module": "scifort_nested_integration_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_nested_integration",
+  "header_guard": "SCIFORT_GENERATED_NESTED_INTEGRATION_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "f": "caller integrand, innermost coordinate first",
+    "a": "outer lower bound, possibly infinite",
+    "b": "outer upper bound, possibly infinite",
+    "ndim": "number of integration dimensions, positive",
+    "gfun": "lower middle bound as a function of x",
+    "hfun": "upper middle bound as a function of x",
+    "qfun": "lower innermost bound as a function of x and y",
+    "rfun": "upper innermost bound as a function of x and y",
+    "ranges": "axis bounds; axis is one-based and only outer point entries are defined",
+    "context": "borrowed integrand context; may be null",
+    "g_context": "borrowed lower bound context; may be null",
+    "h_context": "borrowed upper bound context; may be null",
+    "q_context": "borrowed lower innermost bound context; may be null",
+    "r_context": "borrowed upper innermost bound context; may be null",
+    "ranges_context": "borrowed axis-bound context; may be null",
+    "epsabs": "native absolute tolerance per level",
+    "epsrel": "native relative tolerance per level",
+    "limit": "maximum adaptive subintervals per level; workspace must fit native integer",
+    "value": "integral estimate",
+    "abserr": "maximum error estimate across levels",
+    "status": "native status; 8 paired callback failure; 9 invalid transport",
+    "order": "supported Lebedev algebraic order",
+    "count": "required node count, zero on failure",
+    "r": "point row count; must be 3 for success",
+    "m": "node count; must equal native count for order",
+    "points": "unit-sphere Cartesian node columns",
+    "weights": "surface weights summing to 4*pi",
+    "n_used": "node count copied, zero on failure"
+  },
+  "subroutines": {
+    "nested_dblquad": {
+      "symbol": "scifort_dblquad_f64",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native dblquad with synchronous callbacks.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "integrand_2d",
+          "signature": "reals_to_real",
+          "context": "context",
+          "arity": 2
+        },
+        "gfun": {
+          "interface": "bound_1d",
+          "signature": "real_to_real",
+          "context": "g_context"
+        },
+        "hfun": {
+          "interface": "bound_1d",
+          "signature": "real_to_real",
+          "context": "h_context"
+        }
+      }
+    },
+    "nested_tplquad": {
+      "symbol": "scifort_tplquad_f64",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native tplquad with synchronous callbacks.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "integrand_3d",
+          "signature": "reals_to_real",
+          "context": "context",
+          "arity": 3
+        },
+        "gfun": {
+          "interface": "bound_1d",
+          "signature": "real_to_real",
+          "context": "g_context"
+        },
+        "hfun": {
+          "interface": "bound_1d",
+          "signature": "real_to_real",
+          "context": "h_context"
+        },
+        "qfun": {
+          "interface": "bound_2d",
+          "signature": "reals_to_real",
+          "context": "q_context",
+          "arity": 2
+        },
+        "rfun": {
+          "interface": "bound_2d",
+          "signature": "reals_to_real",
+          "context": "r_context",
+          "arity": 2
+        }
+      }
+    },
+    "nested_nquad": {
+      "symbol": "scifort_nquad_f64",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native nquad with synchronous callbacks.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "integrand_nd",
+          "signature": "real_vector_to_real_impure",
+          "context": "context"
+        },
+        "ranges": {
+          "interface": "bounds_nd",
+          "signature": "integer_and_vector_to_real_pair",
+          "context": "ranges_context",
+          "error_status": 8
+        }
+      }
+    },
+    "nested_lebedev_size": {
+      "symbol": "scifort_lebedev_size",
+      "dimensions": [],
+      "shapes": {},
+      "scalar_only": true,
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Query native Lebedev node count.",
+      "shape_contract": true
+    },
+    "nested_lebedev_rule": {
+      "symbol": "scifort_lebedev_rule_f64",
+      "dimensions": [
+        {
+          "name": "r",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "r",
+          "m"
+        ],
+        "weights": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Copy native Lebedev nodes and surface weights.",
+      "shape_contract": true
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/nested_integration_generated.f90",
+    "header": "include/scifort_generated_nested_integration.h",
+    "coverage": "bindings/cabi_config/nested_integration_coverage.json",
+    "shape_documentation": "docs/nested_integration_shapes.md"
+  }
+}
