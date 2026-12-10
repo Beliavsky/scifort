@@ -22208,7 +22208,8 @@
     },
     "descriptive_slices": {
       "manifests": [
-        "bindings/cabi_config/descriptive_slices.json"
+        "bindings/cabi_config/descriptive_slices.json",
+        "bindings/cabi_config/rank_circular_kstat.json"
       ],
       "prefix": "slices_",
       "defaults": {},

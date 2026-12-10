@@ -1,3 +1,15 @@
+## 2026-12-09 - Ranking, circular and k-statistic interfaces
+
+- Add rankdata, tiecorrect, circmean, circvar, circstd, kstat and kstatvar
+  C/Python interfaces; extend the descriptive facade to 28 methods.
+- Preserve stable ordinal ranks and Python C-order flattening. Validate rank
+  methods, k-statistic orders and safe circular bounds before native calls;
+  return numerical NaNs for unsafe nonfinite angular transforms.
+- Document shapes in 273 native procedures without changing executable tokens.
+- All 19 focused tests pass in checked and optimized Windows gfortran 17 builds,
+  including original native regressions and native/C/C++ agreement. All 1,199
+  generated artifacts pass their consistency check.
+
 ## 2026-12-09 - Trimmed-statistics C and Python interfaces
 
 - Add trim_mean, tmean, tvar, tstd, tsem, tmin and tmax interfaces for ranks

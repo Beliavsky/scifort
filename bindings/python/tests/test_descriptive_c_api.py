@@ -51,6 +51,7 @@ class DescriptiveTests(unittest.TestCase):
                 visit(dependency)
 
         visit('src/c_api/generated/descriptive_slices_generated.f90')
+        visit('src/c_api/generated/rank_circular_kstat_generated.f90')
         sources = [ROOT/p for p in PLAN['sources'] if p in needed]
         cls.path = cls.folder/('descriptive.dll' if os.name == 'nt' else 'libdescriptive.so')
         metadata = dict(compiler=cls.compiler, version=run([cls.compiler, '--version']), flags=cls.flags,

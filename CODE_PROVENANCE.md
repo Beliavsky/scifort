@@ -14214,3 +14214,22 @@ calling the native error-stop paths. Native executable tokens in six trimming
 files are unchanged. Readable shape contracts cover 326 native procedures;
 structured contracts remain confined to reviewed bridges. Generator/runtime code
 is unchanged. See `docs/trimmed_statistics_c_api.md` for validation and limits.
+
+## Ranking, circular and k-statistic slice interfaces
+
+`src/c_api/rank_circular_kstat_bridge.f90`, consuming manifests, Python packing
+and test integration are original SciFort MIT code. They call the existing
+ranking, circular and k-statistic engines; no external implementation,
+coefficient, approximation or dependency is imported or adapted. Existing
+native notices and numerical provenance remain authoritative. Public installed
+SciPy 1.15.3 functions supply independent numerical references only.
+
+The integration validates enum/order/period options before native error-stop
+paths, maps NaN rejection to status and preserves Python ordinal occurrence
+ordering through C-order packing. Circular nonfinite/unsafe-scaling guards are
+explicit C/Python policies rather than native algorithm changes. Native
+executable tokens in nine files are unchanged; readable shape documentation
+covers 273 native procedures, including private sort and index helpers.
+Structured contracts remain confined to reviewed bridges. Generator/runtime
+implementation is unchanged; the two manifests share the existing Python raw
+group. See `docs/rank_circular_kstat_c_api.md` for validation and limitations.

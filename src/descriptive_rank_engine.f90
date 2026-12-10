@@ -16,7 +16,8 @@ module scifort_descriptive_rank_engine
 contains
 
     pure function rankdata_vector_core(x, method, nan_policy) result(ranks)
-        real(dp), intent(in) :: x(:) !! observations to rank
+        !! count=size(x); zero length is permitted.
+        real(dp), intent(in) :: x(:) !! shape (count); observations to rank
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: ranks(:)
@@ -72,7 +73,9 @@ contains
     end function rankdata_vector_core
 
     pure function rankdata_all_assumed_rank(x, method, nan_policy) result(ranks)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15, flattened before ranking
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Result has product(extent) ranks in Fortran order, or length zero for unsupported ranks.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations with rank 1 to 15, flattened before ranking
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: ranks(:)
@@ -89,12 +92,15 @@ contains
     end function rankdata_all_assumed_rank
 
     pure subroutine rankdata_axis_assumed_rank(x, axis, method, nan_policy, ranked, dims, ok)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! On success dims=shape(x) and ranked has product(extent) elements in Fortran order.
+        !! Invalid rank/axis gives ok=false and a zero-length ranked result.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations with rank 1 to 15
         integer, intent(in) :: axis !! one-based Fortran axis to rank independently
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
-        real(dp), allocatable, intent(out) :: ranked(:) !! flattened ranked result
-        integer, allocatable, intent(out) :: dims(:) !! input extents
+        real(dp), allocatable, intent(out) :: ranked(:) !! shape (product(extent)) on success; flattened ranked result
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) for supported ranks; input extents
         logical, intent(out) :: ok !! true when rank and axis are valid
 
         integer :: base_index
@@ -159,7 +165,8 @@ contains
     end subroutine rankdata_axis_assumed_rank
 
     pure function tiecorrect(rankvals) result(factor)
-        real(dp), intent(in) :: rankvals(:) !! one-dimensional rank values
+        !! count=size(rankvals); zero length is permitted.
+        real(dp), intent(in) :: rankvals(:) !! shape (count); one-dimensional rank values
         real(dp) :: factor
 
         integer :: group_end
@@ -196,7 +203,8 @@ contains
     end function tiecorrect
 
     pure function rank_no_nan(x, method) result(ranks)
-        real(dp), intent(in) :: x(:) !! NaN-free observations
+        !! count=size(x); zero length is permitted.
+        real(dp), intent(in) :: x(:) !! shape (count); NaN-free observations
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         real(dp), allocatable :: ranks(:)
 
@@ -255,8 +263,10 @@ contains
     end function rank_no_nan
 
     pure subroutine stable_sort_indices(x, order)
-        real(dp), intent(in) :: x(:) !! values used as sort keys
-        integer, intent(inout) :: order(:) !! permutation sorted by ascending x
+        !! count=size(x); zero length is permitted.
+        !! m=size(order); every index is in [1,count]; count=0 requires m=0.
+        real(dp), intent(in) :: x(:) !! shape (count); values used as sort keys
+        integer, intent(inout) :: order(:) !! shape (m); valid indices sorted by ascending x
 
         integer :: i
         integer :: j
@@ -275,7 +285,8 @@ contains
     end subroutine stable_sort_indices
 
     pure subroutine sort_nan_last(x)
-        real(dp), intent(inout) :: x(:) !! values sorted ascending with NaNs last
+        !! count=size(x); zero length is permitted.
+        real(dp), intent(inout) :: x(:) !! shape (count); values sorted ascending with NaNs last
 
         integer :: i
         integer :: j
@@ -313,9 +324,12 @@ contains
     end function valid_nan_policy
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..) !! rank-1 through rank-15 real array
-        real(dp), allocatable, intent(out) :: flat(:) !! Fortran-order flattened values
-        integer, allocatable, intent(out) :: dims(:) !! input shape
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Supported ranks give dims=shape(x) and product(extent) flat elements in Fortran order.
+        !! Unsupported ranks give zero-length dims and flat.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); rank-1 through rank-15 real array
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (product(extent)) on success; Fortran-order flattened values
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input shape
 
         select rank (x)
         rank (1)

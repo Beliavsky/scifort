@@ -31,7 +31,9 @@ module scifort_descriptive_rank_9_15
 contains
 
     pure function rankdata_all_rank9(x, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations flattened before ranking
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Whole-array ranking flattens in Fortran element order; ordinal ties preserve that order.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: values(:)
@@ -40,7 +42,9 @@ contains
     end function rankdata_all_rank9
 
     pure function rankdata_axis_rank9(x, axis, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations ranked independently by slice
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Axis ranking preserves shape(x); an invalid axis gives numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in) :: axis !! one-based Fortran ranking axis
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -60,7 +64,9 @@ contains
     end function rankdata_axis_rank9
 
     pure function rankdata_all_rank10(x, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations flattened before ranking
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Whole-array ranking flattens in Fortran element order; ordinal ties preserve that order.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: values(:)
@@ -69,7 +75,9 @@ contains
     end function rankdata_all_rank10
 
     pure function rankdata_axis_rank10(x, axis, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations ranked independently by slice
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Axis ranking preserves shape(x); an invalid axis gives numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in) :: axis !! one-based Fortran ranking axis
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -89,7 +97,9 @@ contains
     end function rankdata_axis_rank10
 
     pure function rankdata_all_rank11(x, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations flattened before ranking
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Whole-array ranking flattens in Fortran element order; ordinal ties preserve that order.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: values(:)
@@ -98,7 +108,9 @@ contains
     end function rankdata_all_rank11
 
     pure function rankdata_axis_rank11(x, axis, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations ranked independently by slice
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Axis ranking preserves shape(x); an invalid axis gives numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in) :: axis !! one-based Fortran ranking axis
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -118,7 +130,9 @@ contains
     end function rankdata_axis_rank11
 
     pure function rankdata_all_rank12(x, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations flattened before ranking
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Whole-array ranking flattens in Fortran element order; ordinal ties preserve that order.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: values(:)
@@ -127,7 +141,9 @@ contains
     end function rankdata_all_rank12
 
     pure function rankdata_axis_rank12(x, axis, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations ranked independently by slice
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Axis ranking preserves shape(x); an invalid axis gives numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in) :: axis !! one-based Fortran ranking axis
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -147,7 +163,9 @@ contains
     end function rankdata_axis_rank12
 
     pure function rankdata_all_rank13(x, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations flattened before ranking
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Whole-array ranking flattens in Fortran element order; ordinal ties preserve that order.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: values(:)
@@ -156,7 +174,9 @@ contains
     end function rankdata_all_rank13
 
     pure function rankdata_axis_rank13(x, axis, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations ranked independently by slice
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Axis ranking preserves shape(x); an invalid axis gives numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in) :: axis !! one-based Fortran ranking axis
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -176,7 +196,9 @@ contains
     end function rankdata_axis_rank13
 
     pure function rankdata_all_rank14(x, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations flattened before ranking
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Whole-array ranking flattens in Fortran element order; ordinal ties preserve that order.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: values(:)
@@ -185,7 +207,9 @@ contains
     end function rankdata_all_rank14
 
     pure function rankdata_axis_rank14(x, axis, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations ranked independently by slice
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Axis ranking preserves shape(x); an invalid axis gives numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in) :: axis !! one-based Fortran ranking axis
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -205,7 +229,9 @@ contains
     end function rankdata_axis_rank14
 
     pure function rankdata_all_rank15(x, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations flattened before ranking
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Whole-array ranking flattens in Fortran element order; ordinal ties preserve that order.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), allocatable :: values(:)
@@ -214,7 +240,9 @@ contains
     end function rankdata_all_rank15
 
     pure function rankdata_axis_rank15(x, axis, method, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations ranked independently by slice
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Axis ranking preserves shape(x); an invalid axis gives numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in) :: axis !! one-based Fortran ranking axis
         character(len=*), intent(in), optional :: method !! average/min/max/dense/ordinal
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise

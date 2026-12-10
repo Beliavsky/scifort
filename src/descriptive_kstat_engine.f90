@@ -19,7 +19,8 @@ module scifort_descriptive_kstat_engine
 contains
 
     pure function kstat_vector(x, order, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! observations in one reduction slice
+        !! count=size(x); zero length is permitted.
+        real(dp), intent(in) :: x(:) !! shape (count); observations in one reduction slice
         integer, intent(in) :: order !! k-statistic order in the range 1 to 4
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -92,7 +93,8 @@ contains
     end function kstat_vector
 
     pure function kstatvar_vector(x, order, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! observations in one reduction slice
+        !! count=size(x); zero length is permitted.
+        real(dp), intent(in) :: x(:) !! shape (count); observations in one reduction slice
         integer, intent(in) :: order !! variance order, either 1 or 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -154,12 +156,15 @@ contains
 
     pure subroutine kstat_reduce_assumed_rank(x, axis, order, stat_kind, reduced, &
             out_shape, ok, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations with rank 2 to 15
+        !! r=rank(x), extent=shape(x); supported r is 2..15; zero extents are permitted.
+        !! out_shape has r-1 entries, omitting axis; reduced is in Fortran order.
+        !! Invalid rank, axis or output shape gives ok=false and an empty reduced result.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations with rank 2 to 15
         integer, intent(in) :: axis !! one-based Fortran axis to reduce
         integer, intent(in) :: order !! requested k-statistic or variance order
         integer, intent(in) :: stat_kind !! internal selector for kstat or kstatvar
-        real(dp), allocatable, intent(out) :: reduced(:) !! flattened reduction result
-        integer, intent(out) :: out_shape(:) !! shape with the reduced axis removed
+        real(dp), allocatable, intent(out) :: reduced(:) !! shape (product(out_shape)) on success; flattened reduction result
+        integer, intent(out) :: out_shape(:) !! shape (r-1); shape with the reduced axis removed
         logical, intent(out) :: ok !! true when rank, axis, and selector are valid
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
 
@@ -240,7 +245,9 @@ contains
     end subroutine kstat_reduce_assumed_rank
 
     pure function kstat_all_assumed_rank(x, order, stat_kind, nan_policy) result(value)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Result is scalar; unsupported ranks return a numerical NaN.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations with rank 1 to 15
         integer, intent(in) :: order !! requested k-statistic or variance order
         integer, intent(in) :: stat_kind !! internal selector for kstat or kstatvar
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -264,7 +271,8 @@ contains
     end function kstat_all_assumed_rank
 
     pure function arithmetic_mean(x) result(value)
-        real(dp), intent(in) :: x(:) !! nonempty observations
+        !! count=size(x); count >= 1 is required.
+        real(dp), intent(in) :: x(:) !! shape (count); nonempty observations
         real(dp) :: value
 
         real(dp) :: correction
@@ -296,9 +304,12 @@ contains
     end function valid_nan_policy
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..) !! array to flatten in Fortran element order
-        real(dp), allocatable, intent(out) :: flat(:) !! flattened observations
-        integer, allocatable, intent(out) :: dims(:) !! source extents
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Supported ranks give dims=shape(x) and product(extent) flat elements in Fortran order.
+        !! Unsupported ranks give zero-length dims and flat.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); array to flatten in Fortran element order
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (product(extent)) on success; flattened observations
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; source extents
 
         select rank (a => x)
         rank (1)

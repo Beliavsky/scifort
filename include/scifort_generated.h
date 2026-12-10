@@ -187,6 +187,7 @@
 #include "scifort_generated_randint.h"
 #include "scifort_generated_random_correlation.h"
 #include "scifort_generated_random_table.h"
+#include "scifort_generated_rank_circular_kstat.h"
 #include "scifort_generated_rayleigh.h"
 #include "scifort_generated_rdist.h"
 #include "scifort_generated_real_reductions.h"

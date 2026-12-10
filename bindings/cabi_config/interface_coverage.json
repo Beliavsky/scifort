@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2620,
+    "array_adapters": 2627,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3911,
-    "python": 3818,
+    "exports": 3918,
+    "python": 3825,
     "scalar": 1192
   },
   "procedures": [
@@ -23278,6 +23278,48 @@
       "module": "scifort_random_table",
       "procedure": "random_table_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_descriptive_circmean_slices_f64",
+      "module": "scifort_rank_circular_kstat_bridge",
+      "procedure": "slices_circmean",
+      "python": "descriptive_slices.circmean"
+    },
+    {
+      "array_adapter": "scifort_descriptive_circstd_slices_f64",
+      "module": "scifort_rank_circular_kstat_bridge",
+      "procedure": "slices_circstd",
+      "python": "descriptive_slices.circstd"
+    },
+    {
+      "array_adapter": "scifort_descriptive_circvar_slices_f64",
+      "module": "scifort_rank_circular_kstat_bridge",
+      "procedure": "slices_circvar",
+      "python": "descriptive_slices.circvar"
+    },
+    {
+      "array_adapter": "scifort_descriptive_kstat_slices_f64",
+      "module": "scifort_rank_circular_kstat_bridge",
+      "procedure": "slices_kstat",
+      "python": "descriptive_slices.kstat"
+    },
+    {
+      "array_adapter": "scifort_descriptive_kstatvar_slices_f64",
+      "module": "scifort_rank_circular_kstat_bridge",
+      "procedure": "slices_kstatvar",
+      "python": "descriptive_slices.kstatvar"
+    },
+    {
+      "array_adapter": "scifort_descriptive_rankdata_slices_f64",
+      "module": "scifort_rank_circular_kstat_bridge",
+      "procedure": "slices_rankdata",
+      "python": "descriptive_slices.rankdata"
+    },
+    {
+      "array_adapter": "scifort_descriptive_tiecorrect_slices_f64",
+      "module": "scifort_rank_circular_kstat_bridge",
+      "procedure": "slices_tiecorrect",
+      "python": "descriptive_slices.tiecorrect"
     },
     {
       "bulk": "scifort_rayleigh_cdf_vec_f64",

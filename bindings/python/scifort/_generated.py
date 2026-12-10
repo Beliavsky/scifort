@@ -54108,7 +54108,62 @@ class Density_batch(ArrayGroup):
         return self._invoke('vonmises_fisher_pdf', {'x': x, 'mu': mu, 'kappa': kappa}, out)
 
 class Descriptive_slices(ArrayGroup):
-    _specs = {'gmean': {'allocatable_outputs': ['value'],
+    _specs = {'circmean': {'allocatable_outputs': ['value'],
+                  'arguments': ['x', 'high', 'low', 'nan_policy', 'value', 'status'],
+                  'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                  'n_slices': {'argument': 'x', 'axis': 2}},
+                  'dimensions': ['n_obs', 'n_slices'],
+                  'inputs': ['x', 'high', 'low', 'nan_policy'],
+                  'logical_inputs': {},
+                  'metadata': {'high': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'low': {'category': 'real', 'intent': 'in', 'rank': 0},
+                               'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                  'minimums': {'n_obs': 0, 'n_slices': 0},
+                  'output_error_status': 3,
+                  'outputs': ['value'],
+                  'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                  'status': 'status',
+                  'symbol': 'scifort_descriptive_circmean_slices_f64'},
+     'circstd': {'allocatable_outputs': ['value'],
+                 'arguments': ['x', 'high', 'low', 'normalize', 'nan_policy', 'value', 'status'],
+                 'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                 'n_slices': {'argument': 'x', 'axis': 2}},
+                 'dimensions': ['n_obs', 'n_slices'],
+                 'inputs': ['x', 'high', 'low', 'normalize', 'nan_policy'],
+                 'logical_inputs': {},
+                 'metadata': {'high': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'low': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'normalize': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                 'minimums': {'n_obs': 0, 'n_slices': 0},
+                 'output_error_status': 3,
+                 'outputs': ['value'],
+                 'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                 'status': 'status',
+                 'symbol': 'scifort_descriptive_circstd_slices_f64'},
+     'circvar': {'allocatable_outputs': ['value'],
+                 'arguments': ['x', 'high', 'low', 'nan_policy', 'value', 'status'],
+                 'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                 'n_slices': {'argument': 'x', 'axis': 2}},
+                 'dimensions': ['n_obs', 'n_slices'],
+                 'inputs': ['x', 'high', 'low', 'nan_policy'],
+                 'logical_inputs': {},
+                 'metadata': {'high': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'low': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                              'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                 'minimums': {'n_obs': 0, 'n_slices': 0},
+                 'output_error_status': 3,
+                 'outputs': ['value'],
+                 'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                 'status': 'status',
+                 'symbol': 'scifort_descriptive_circvar_slices_f64'},
+     'gmean': {'allocatable_outputs': ['value'],
                'arguments': ['x', 'weights', 'has_weights', 'nan_policy', 'value', 'status'],
                'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
                                'n_slices': {'argument': 'x', 'axis': 2}},
@@ -54209,6 +54264,40 @@ class Descriptive_slices(ArrayGroup):
              'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
              'status': 'status',
              'symbol': 'scifort_descriptive_iqr_slices_f64'},
+     'kstat': {'allocatable_outputs': ['value'],
+               'arguments': ['x', 'order', 'nan_policy', 'value', 'status'],
+               'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                               'n_slices': {'argument': 'x', 'axis': 2}},
+               'dimensions': ['n_obs', 'n_slices'],
+               'inputs': ['x', 'order', 'nan_policy'],
+               'logical_inputs': {},
+               'metadata': {'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'order': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                            'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                            'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+               'minimums': {'n_obs': 0, 'n_slices': 0},
+               'output_error_status': 3,
+               'outputs': ['value'],
+               'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+               'status': 'status',
+               'symbol': 'scifort_descriptive_kstat_slices_f64'},
+     'kstatvar': {'allocatable_outputs': ['value'],
+                  'arguments': ['x', 'order', 'nan_policy', 'value', 'status'],
+                  'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                  'n_slices': {'argument': 'x', 'axis': 2}},
+                  'dimensions': ['n_obs', 'n_slices'],
+                  'inputs': ['x', 'order', 'nan_policy'],
+                  'logical_inputs': {},
+                  'metadata': {'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'order': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                  'minimums': {'n_obs': 0, 'n_slices': 0},
+                  'output_error_status': 3,
+                  'outputs': ['value'],
+                  'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                  'status': 'status',
+                  'symbol': 'scifort_descriptive_kstatvar_slices_f64'},
      'kurtosis': {'allocatable_outputs': ['value'],
                   'arguments': ['x', 'fisher', 'bias', 'nan_policy', 'value', 'status'],
                   'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
@@ -54302,6 +54391,23 @@ class Descriptive_slices(ArrayGroup):
                           'x': ['n_obs', 'n_slices']},
                'status': 'status',
                'symbol': 'scifort_descriptive_pmean_slices_f64'},
+     'rankdata': {'allocatable_outputs': ['value'],
+                  'arguments': ['x', 'method_code', 'nan_policy', 'value', 'status'],
+                  'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                  'n_slices': {'argument': 'x', 'axis': 2}},
+                  'dimensions': ['n_obs', 'n_slices'],
+                  'inputs': ['x', 'method_code', 'nan_policy'],
+                  'logical_inputs': {},
+                  'metadata': {'method_code': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                               'value': {'category': 'real', 'intent': 'out', 'rank': 2},
+                               'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                  'minimums': {'n_obs': 0, 'n_slices': 0},
+                  'output_error_status': 3,
+                  'outputs': ['value'],
+                  'shapes': {'value': ['n_obs', 'n_slices'], 'x': ['n_obs', 'n_slices']},
+                  'status': 'status',
+                  'symbol': 'scifort_descriptive_rankdata_slices_f64'},
      'sem': {'allocatable_outputs': ['value'],
              'arguments': ['x', 'ddof', 'nan_policy', 'value', 'status'],
              'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
@@ -54336,6 +54442,22 @@ class Descriptive_slices(ArrayGroup):
               'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
               'status': 'status',
               'symbol': 'scifort_descriptive_skew_slices_f64'},
+     'tiecorrect': {'allocatable_outputs': ['value'],
+                    'arguments': ['x', 'nan_policy', 'value', 'status'],
+                    'definitions': {'n_obs': {'argument': 'x', 'axis': 1},
+                                    'n_slices': {'argument': 'x', 'axis': 2}},
+                    'dimensions': ['n_obs', 'n_slices'],
+                    'inputs': ['x', 'nan_policy'],
+                    'logical_inputs': {},
+                    'metadata': {'nan_policy': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                 'x': {'category': 'real', 'intent': 'in', 'rank': 2}},
+                    'minimums': {'n_obs': 0, 'n_slices': 0},
+                    'output_error_status': 3,
+                    'outputs': ['value'],
+                    'shapes': {'value': ['n_slices'], 'x': ['n_obs', 'n_slices']},
+                    'status': 'status',
+                    'symbol': 'scifort_descriptive_tiecorrect_slices_f64'},
      'tmax': {'allocatable_outputs': ['value'],
               'arguments': ['x',
                             'has_upper',
@@ -54703,6 +54825,34 @@ class Descriptive_slices(ArrayGroup):
     def zscore(self, x, ddof, nan_policy, *, out=None):
         """Return ArrayResult; allocated-result buffers are preserved on failure."""
         return self._invoke('zscore', {'x': x, 'ddof': ddof, 'nan_policy': nan_policy}, out)
+
+    def circmean(self, x, high, low, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('circmean', {'x': x, 'high': high, 'low': low, 'nan_policy': nan_policy}, out)
+
+    def circstd(self, x, high, low, normalize, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('circstd', {'x': x, 'high': high, 'low': low, 'normalize': normalize, 'nan_policy': nan_policy}, out)
+
+    def circvar(self, x, high, low, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('circvar', {'x': x, 'high': high, 'low': low, 'nan_policy': nan_policy}, out)
+
+    def kstat(self, x, order, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('kstat', {'x': x, 'order': order, 'nan_policy': nan_policy}, out)
+
+    def kstatvar(self, x, order, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('kstatvar', {'x': x, 'order': order, 'nan_policy': nan_policy}, out)
+
+    def rankdata(self, x, method_code, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('rankdata', {'x': x, 'method_code': method_code, 'nan_policy': nan_policy}, out)
+
+    def tiecorrect(self, x, nan_policy, *, out=None):
+        """Return ArrayResult; allocated-result buffers are preserved on failure."""
+        return self._invoke('tiecorrect', {'x': x, 'nan_policy': nan_policy}, out)
 
 class Dirichlet(ArrayGroup):
     _specs = {'cov': {'arguments': ['alpha', 'value', 'status'],

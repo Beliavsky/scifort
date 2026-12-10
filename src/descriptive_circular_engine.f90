@@ -20,7 +20,8 @@ module scifort_descriptive_circular_engine
 contains
 
     pure function circular_vector(x, stat_kind, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:) !! angle observations in one reduction slice
+        !! count=size(x); zero length is permitted.
+        real(dp), intent(in) :: x(:) !! shape (count); angle observations in one reduction slice
         integer, intent(in) :: stat_kind !! internal selector for mean, variance, or std
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
@@ -120,11 +121,14 @@ contains
 
     pure subroutine circular_reduce_assumed_rank(x, axis, stat_kind, reduced, &
             out_shape, ok, high, low, nan_policy, normalize)
-        real(dp), intent(in) :: x(..) !! angle observations with rank 2 to 15
+        !! r=rank(x), extent=shape(x); supported r is 2..15; zero extents are permitted.
+        !! out_shape has r-1 entries, omitting axis; reduced is in Fortran order.
+        !! Invalid rank, axis or output shape gives ok=false and an empty reduced result.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); angle observations with rank 2 to 15
         integer, intent(in) :: axis !! one-based Fortran axis to reduce
         integer, intent(in) :: stat_kind !! internal selector for mean, variance, or std
-        real(dp), allocatable, intent(out) :: reduced(:) !! flattened reduction result
-        integer, intent(out) :: out_shape(:) !! shape with reduced axis removed
+        real(dp), allocatable, intent(out) :: reduced(:) !! shape (product(out_shape)) on success; flattened reduction result
+        integer, intent(out) :: out_shape(:) !! shape (r-1); shape with reduced axis removed
         logical, intent(out) :: ok !! true when rank, axis, and selector are valid
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
@@ -206,7 +210,9 @@ contains
 
     pure function circular_all_assumed_rank(x, stat_kind, high, low, nan_policy, &
             normalize) result(value)
-        real(dp), intent(in) :: x(..) !! angle observations with rank 1 to 15
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Result is scalar; unsupported ranks return a numerical NaN.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); angle observations with rank 1 to 15
         integer, intent(in) :: stat_kind !! internal selector for mean, variance, or std
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
@@ -237,9 +243,12 @@ contains
     end function valid_nan_policy
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..) !! input array of rank 1 to 15
-        real(dp), allocatable, intent(out) :: flat(:) !! flattened values
-        integer, allocatable, intent(out) :: dims(:) !! input shape
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Supported ranks give dims=shape(x) and product(extent) flat elements in Fortran order.
+        !! Unsupported ranks give zero-length dims and flat.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); input array of rank 1 to 15
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (product(extent)) on success; flattened values
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input shape
 
         allocate(dims(rank(x)))
         dims = shape(x)

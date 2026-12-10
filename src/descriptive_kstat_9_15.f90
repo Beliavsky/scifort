@@ -94,7 +94,9 @@ module scifort_descriptive_kstat_9_15
 contains
 
     pure function kstat_all_rank9(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -107,7 +109,9 @@ contains
     end function kstat_all_rank9
 
     pure function kstat_axis_rank9(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -130,7 +134,9 @@ contains
     end function kstat_axis_rank9
 
     pure function kstat_keepdims_rank9(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -159,7 +165,9 @@ contains
     end function kstat_keepdims_rank9
 
     pure function kstatvar_all_rank9(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -172,7 +180,9 @@ contains
     end function kstatvar_all_rank9
 
     pure function kstatvar_axis_rank9(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -195,7 +205,9 @@ contains
     end function kstatvar_axis_rank9
 
     pure function kstatvar_keepdims_rank9(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -224,7 +236,9 @@ contains
     end function kstatvar_keepdims_rank9
 
     pure function kstat_all_rank10(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -237,7 +251,9 @@ contains
     end function kstat_all_rank10
 
     pure function kstat_axis_rank10(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -260,7 +276,9 @@ contains
     end function kstat_axis_rank10
 
     pure function kstat_keepdims_rank10(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -289,7 +307,9 @@ contains
     end function kstat_keepdims_rank10
 
     pure function kstatvar_all_rank10(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -302,7 +322,9 @@ contains
     end function kstatvar_all_rank10
 
     pure function kstatvar_axis_rank10(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -325,7 +347,9 @@ contains
     end function kstatvar_axis_rank10
 
     pure function kstatvar_keepdims_rank10(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -354,7 +378,9 @@ contains
     end function kstatvar_keepdims_rank10
 
     pure function kstat_all_rank11(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -367,7 +393,9 @@ contains
     end function kstat_all_rank11
 
     pure function kstat_axis_rank11(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -390,7 +418,9 @@ contains
     end function kstat_axis_rank11
 
     pure function kstat_keepdims_rank11(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -419,7 +449,9 @@ contains
     end function kstat_keepdims_rank11
 
     pure function kstatvar_all_rank11(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -432,7 +464,9 @@ contains
     end function kstatvar_all_rank11
 
     pure function kstatvar_axis_rank11(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -455,7 +489,9 @@ contains
     end function kstatvar_axis_rank11
 
     pure function kstatvar_keepdims_rank11(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -484,7 +520,9 @@ contains
     end function kstatvar_keepdims_rank11
 
     pure function kstat_all_rank12(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -497,7 +535,9 @@ contains
     end function kstat_all_rank12
 
     pure function kstat_axis_rank12(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -520,7 +560,9 @@ contains
     end function kstat_axis_rank12
 
     pure function kstat_keepdims_rank12(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -549,7 +591,9 @@ contains
     end function kstat_keepdims_rank12
 
     pure function kstatvar_all_rank12(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -562,7 +606,9 @@ contains
     end function kstatvar_all_rank12
 
     pure function kstatvar_axis_rank12(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -585,7 +631,9 @@ contains
     end function kstatvar_axis_rank12
 
     pure function kstatvar_keepdims_rank12(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -614,7 +662,9 @@ contains
     end function kstatvar_keepdims_rank12
 
     pure function kstat_all_rank13(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -627,7 +677,9 @@ contains
     end function kstat_all_rank13
 
     pure function kstat_axis_rank13(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -650,7 +702,9 @@ contains
     end function kstat_axis_rank13
 
     pure function kstat_keepdims_rank13(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -679,7 +733,9 @@ contains
     end function kstat_keepdims_rank13
 
     pure function kstatvar_all_rank13(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -692,7 +748,9 @@ contains
     end function kstatvar_all_rank13
 
     pure function kstatvar_axis_rank13(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -715,7 +773,9 @@ contains
     end function kstatvar_axis_rank13
 
     pure function kstatvar_keepdims_rank13(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -744,7 +804,9 @@ contains
     end function kstatvar_keepdims_rank13
 
     pure function kstat_all_rank14(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -757,7 +819,9 @@ contains
     end function kstat_all_rank14
 
     pure function kstat_axis_rank14(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -780,7 +844,9 @@ contains
     end function kstat_axis_rank14
 
     pure function kstat_keepdims_rank14(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -809,7 +875,9 @@ contains
     end function kstat_keepdims_rank14
 
     pure function kstatvar_all_rank14(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -822,7 +890,9 @@ contains
     end function kstatvar_all_rank14
 
     pure function kstatvar_axis_rank14(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -845,7 +915,9 @@ contains
     end function kstatvar_axis_rank14
 
     pure function kstatvar_keepdims_rank14(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -874,7 +946,9 @@ contains
     end function kstatvar_keepdims_rank14
 
     pure function kstat_all_rank15(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -887,7 +961,9 @@ contains
     end function kstat_all_rank15
 
     pure function kstat_axis_rank15(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -910,7 +986,9 @@ contains
     end function kstat_axis_rank15
 
     pure function kstat_keepdims_rank15(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -939,7 +1017,9 @@ contains
     end function kstat_keepdims_rank15
 
     pure function kstatvar_all_rank15(x, n, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp) :: value
@@ -952,7 +1032,9 @@ contains
     end function kstatvar_all_rank15
 
     pure function kstatvar_axis_rank15(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in) :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -975,7 +1057,9 @@ contains
     end function kstatvar_axis_rank15
 
     pure function kstatvar_keepdims_rank15(x, n, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         integer, intent(in), optional :: n !! k-statistic variance order, default 2
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise

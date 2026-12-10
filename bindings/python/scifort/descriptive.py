@@ -65,6 +65,96 @@ class Descriptive:
     def __init__(self, slices):
         self._slices = slices
 
+    def rankdata(self, x, method='average', axis=None, nan_policy='propagate', out=None):
+        """Stable ranks; axis=None returns a vector flattened in NumPy C order."""
+        methods = {'average': 1, 'min': 2, 'max': 3, 'dense': 4, 'ordinal': 5}
+        if not isinstance(method, str) or method not in methods:
+            raise ValueError('method must be average, min, max, dense or ordinal')
+        original = np.asarray(x)
+        if original.dtype.kind not in 'buif':
+            raise TypeError('observations must be real numeric arrays')
+        if not 1 <= original.ndim <= 15:
+            raise ValueError('observations must have rank one through fifteen')
+        policies = {'propagate': 0, 'omit': 1, 'raise': 2}
+        if not isinstance(nan_policy, str) or nan_policy not in policies:
+            raise ValueError('nan_policy must be propagate, omit or raise')
+        if axis is None:
+            shape = (original.size,)
+            moved = original.reshape(shape, order='C')
+            rows, columns = original.size, 1
+        else:
+            if isinstance(axis, (bool, np.bool_)):
+                raise TypeError('axis must be an integer or None')
+            selected = _axes(operator.index(axis), original.ndim)[0]
+            shape = original.shape
+            moved = np.moveaxis(original, selected, 0)
+            rows, columns = moved.shape[0], math.prod(moved.shape[1:])
+        if max(rows, columns, original.size) > np.iinfo(np.intc).max:
+            raise ValueError('packed extents and element count must fit a C int')
+        buffers = _buffers(out, shape, {'value': np.float64}, (original,))
+        packed = np.array(moved.reshape((rows, columns), order='C'),
+                          dtype=np.float64, order='F', copy=True)
+        result = self._slices.rankdata(packed, method_code=methods[method],
+                                      nan_policy=policies[nan_policy])
+        if nan_policy == 'raise' and result.status == 2:
+            raise ValueError('observations contain NaN')
+        values = result.outputs['value'].reshape(moved.shape, order='C')
+        if axis is not None:
+            values = np.moveaxis(values, 0, selected)
+        if buffers:
+            if result.status == 0:
+                buffers['value'][...] = values
+            return ArrayResult(result.status, buffers)
+        return ArrayResult(result.status, {'value': values})
+
+    def tiecorrect(self, rankvals, axis=None, keepdims=False, out=None):
+        """Native tie correction; array axes are a SciFort extension."""
+        return self._reduce('tiecorrect', rankvals, axis, 'propagate', keepdims, out)
+
+    def circmean(self, x, high=math.tau, low=0., axis=None, nan_policy='propagate',
+                 keepdims=False, out=None):
+        """Circular mean in [low, high), for a finite positive normal period."""
+        return self._reduce('circmean', x, axis, nan_policy, keepdims, out,
+                            **self._circular_bounds(high, low))
+
+    def circvar(self, x, high=math.tau, low=0., axis=None, nan_policy='propagate',
+                keepdims=False, out=None):
+        """Circular variance, independent of angle units."""
+        return self._reduce('circvar', x, axis, nan_policy, keepdims, out,
+                            **self._circular_bounds(high, low))
+
+    def circstd(self, x, high=math.tau, low=0., axis=None, nan_policy='propagate',
+                normalize=False, keepdims=False, out=None):
+        """Circular standard deviation in angle units, or normalized radians."""
+        return self._reduce('circstd', x, axis, nan_policy, keepdims, out,
+                            normalize=_flag(normalize, 'normalize'),
+                            **self._circular_bounds(high, low))
+
+    @staticmethod
+    def _circular_bounds(high, low):
+        high, low = _scalar(high, 'high'), _scalar(low, 'low')
+        period = high-low
+        if not (math.isfinite(high) and math.isfinite(low) and math.isfinite(period)
+                and period >= np.finfo(np.float64).tiny):
+            raise ValueError('high-low must be finite and at least the smallest positive normal float64')
+        if not math.isfinite(math.tau/period):
+            raise ValueError('the circular angle scaling factor must be finite')
+        return dict(high=high, low=low)
+
+    def kstat(self, x, n=2, axis=None, nan_policy='propagate', keepdims=False, out=None):
+        """Unbiased cumulant estimator of order n in 1..4."""
+        order = _integer(n, 'n')
+        if not 1 <= order <= 4:
+            raise ValueError('n must be in 1..4')
+        return self._reduce('kstat', x, axis, nan_policy, keepdims, out, order=order)
+
+    def kstatvar(self, x, n=2, axis=None, nan_policy='propagate', keepdims=False, out=None):
+        """Variance estimate for a k-statistic of order n in 1..2."""
+        order = _integer(n, 'n')
+        if not 1 <= order <= 2:
+            raise ValueError('n must be in 1..2')
+        return self._reduce('kstatvar', x, axis, nan_policy, keepdims, out, order=order)
+
     def trim_mean(self, x, proportiontocut, axis=0, nan_policy='propagate',
                   keepdims=False, out=None):
         """Remove floor(proportiontocut*n) values per tail, then take the native mean."""

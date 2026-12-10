@@ -1733,6 +1733,10 @@
       "src/random.f90",
       "src/stats/random_table.f90"
     ],
+    "src/c_api/generated/rank_circular_kstat_generated.f90": [
+      "src/c_api/rank_circular_kstat_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/rayleigh_generated.f90": [
       "src/c_api/rayleigh_probability_bridge.f90",
       "src/kinds.f90"
@@ -2296,6 +2300,14 @@
       "src/kinds.f90",
       "src/stats/randint.f90"
     ],
+    "src/c_api/rank_circular_kstat_bridge.f90": [
+      "src/constants.f90",
+      "src/descriptive_circular_engine.f90",
+      "src/descriptive_kstat_engine.f90",
+      "src/descriptive_rank_engine.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/c_api/rayleigh_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/rayleigh.f90"
@@ -2503,6 +2515,15 @@
     "src/constants.f90": [
       "src/kinds.f90"
     ],
+    "src/descriptive_circular_engine.f90": [
+      "src/constants.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_kstat_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/descriptive_lowrank.f90": [
       "src/kinds.f90",
       "src/math.f90"
@@ -2512,6 +2533,10 @@
       "src/math.f90"
     ],
     "src/descriptive_proportion_trim_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_rank_engine.f90": [
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -4532,6 +4557,7 @@
     "scifort_c_api_generated_randint": "src/c_api/generated/randint_generated.f90",
     "scifort_c_api_generated_random_correlation": "src/c_api/generated/random_correlation_generated.f90",
     "scifort_c_api_generated_random_table": "src/c_api/generated/random_table_generated.f90",
+    "scifort_c_api_generated_rank_circular_kstat": "src/c_api/generated/rank_circular_kstat_generated.f90",
     "scifort_c_api_generated_rayleigh": "src/c_api/generated/rayleigh_generated.f90",
     "scifort_c_api_generated_rdist": "src/c_api/generated/rdist_generated.f90",
     "scifort_c_api_generated_real_reductions": "src/c_api/generated/real_reductions_generated.f90",
@@ -4619,9 +4645,12 @@
     "scifort_crystalball": "src/stats/crystalball.f90",
     "scifort_crystalball_probability_bridge": "src/c_api/crystalball_probability_bridge.f90",
     "scifort_density_batch_bridge": "src/c_api/density_batch_bridge.f90",
+    "scifort_descriptive_circular_engine": "src/descriptive_circular_engine.f90",
+    "scifort_descriptive_kstat_engine": "src/descriptive_kstat_engine.f90",
     "scifort_descriptive_lowrank": "src/descriptive_lowrank.f90",
     "scifort_descriptive_named_scale_engine": "src/descriptive_named_scale_engine.f90",
     "scifort_descriptive_proportion_trim_engine": "src/descriptive_proportion_trim_engine.f90",
+    "scifort_descriptive_rank_engine": "src/descriptive_rank_engine.f90",
     "scifort_descriptive_slices_bridge": "src/c_api/descriptive_slices_bridge.f90",
     "scifort_descriptive_standardize_engine": "src/descriptive_standardize_engine.f90",
     "scifort_descriptive_trimmed_engine": "src/descriptive_trimmed_engine.f90",
@@ -4876,6 +4905,7 @@
     "scifort_random_matrix_helpers": "src/stats/random_matrix_helpers.f90",
     "scifort_random_table": "src/stats/random_table.f90",
     "scifort_random_variates": "src/random_variates.f90",
+    "scifort_rank_circular_kstat_bridge": "src/c_api/rank_circular_kstat_bridge.f90",
     "scifort_rayleigh": "src/stats/rayleigh.f90",
     "scifort_rayleigh_probability_bridge": "src/c_api/rayleigh_probability_bridge.f90",
     "scifort_rdist": "src/stats/rdist.f90",
@@ -5356,6 +5386,7 @@
     "src/c_api/generated/randint_generated.f90": "8f6898dcabd883bfd1531e6b5c1961c7735997265d3af35059c3e405c8d2ae71",
     "src/c_api/generated/random_correlation_generated.f90": "3d10bd133c36b38889e12d86a043425b93b2afc36a2968ffe9e968ca67333cc0",
     "src/c_api/generated/random_table_generated.f90": "3ab77e13925e16ac12a9893e6859112e6945b404c34ce7ebe3c2fcfdfd0851cf",
+    "src/c_api/generated/rank_circular_kstat_generated.f90": "4346186dc2dbc465f626f88897af2641e79b67303e0f52b12f3c36338130cc4c",
     "src/c_api/generated/rayleigh_generated.f90": "00bba1ea35cb9516778cef6c39f704565f782e19a55e745b4cfcb3ac9e3e7809",
     "src/c_api/generated/rdist_generated.f90": "6fda80ab503ef02c8e85be7815b17024607a77d9b0ccbb54433ba57c81468c7c",
     "src/c_api/generated/real_reductions_generated.f90": "2649ad015097504490ca4505f90b5e99debd67179daf3d2d585461f9694adee0",
@@ -5486,6 +5517,7 @@
     "src/c_api/qmc_engine_bridge.f90": "5f4d47d5274b64cc10b2d4f39034c18d5fc2f402b385e6251471700c374cbc17",
     "src/c_api/qmc_sampler_bridge.f90": "36575b06c63289e96688e67bb4b7031f7fcd7651aeaac00c5455ea978b442140",
     "src/c_api/randint_probability_bridge.f90": "23ad0ee4128851ab5b99ed6982df55c21845934c69f54f4b9719637845880b39",
+    "src/c_api/rank_circular_kstat_bridge.f90": "cd3dfe94448b8cda877518bb87097753d5eb10f1870cff76308692890e9348aa",
     "src/c_api/rayleigh_probability_bridge.f90": "c6edd121402a367e6a0173a944f2094d33cb0fc7ca76890042910998bbe29972",
     "src/c_api/rdist_probability_bridge.f90": "155d8327a5c69bc76133f9d3cb158fa8c2f4e48d140f24174316fcbf678b8c0a",
     "src/c_api/real_reductions_bridge.f90": "a2ac370cfadf5c9193c684994b392f3bf87de9293e8902ee41b458cac429e765",
@@ -5527,9 +5559,12 @@
     "src/censored.f90": "73f07f50af0ec16815b9eb71951b993cefa90c271eb743d2ca8dff9c3527ee15",
     "src/confidence_interval.f90": "35da7dfcdb59005317593108def91081c23e875ed35cd3e8f6a145bc8d2fa0f2",
     "src/constants.f90": "c49598c1f413384af26a4468b2ff442a68d5f015a983c404bd3150e6cdde874e",
+    "src/descriptive_circular_engine.f90": "cfe6ef58def20c588882ebcc60a17862199f5f639c12b985d9add1d1c2833f3c",
+    "src/descriptive_kstat_engine.f90": "c8d0028c5f7717e3c7cf09e2cbbd5bcbc7441175da8072b433c9cad85309eeea",
     "src/descriptive_lowrank.f90": "6c53bcee1938a9e9f1806e3b38d86e7c8ab8d2c6e9d72a90b430ce26a65da78b",
     "src/descriptive_named_scale_engine.f90": "1c7be7a0c37a774a51124cdcf2a18153a34df098703aecb25e23e6a1dc6bef88",
     "src/descriptive_proportion_trim_engine.f90": "62fb0cfe62adac95c481aae9e3b6ab8779bb0c8d12e35267170164e03d9c53b7",
+    "src/descriptive_rank_engine.f90": "dcbebfa13d4f6661e497a77105ca0726a5ab80dfd6daec46dd7f6884fe98b907",
     "src/descriptive_standardize_engine.f90": "21e56b4ee3b6e88d42a000e8a7be6890cecb4f5188e752f3dffb10c1b2bbe4c5",
     "src/descriptive_trimmed_engine.f90": "8f1f6b9526b8589eb125daf46c3eec899f911632fbf92c68ce9536b301824186",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
@@ -6493,6 +6528,11 @@
     "src/stats/random_correlation.f90",
     "src/c_api/generated/random_correlation_generated.f90",
     "src/c_api/generated/random_table_generated.f90",
+    "src/descriptive_circular_engine.f90",
+    "src/descriptive_kstat_engine.f90",
+    "src/descriptive_rank_engine.f90",
+    "src/c_api/rank_circular_kstat_bridge.f90",
+    "src/c_api/generated/rank_circular_kstat_generated.f90",
     "src/c_api/generated/rayleigh_generated.f90",
     "src/c_api/generated/rdist_generated.f90",
     "src/c_api/real_reductions_bridge.f90",

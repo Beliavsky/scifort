@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3911 |
+| exports | 3918 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2620 |
+| array_adapters | 2627 |
 | elementwise | 1192 |
-| python | 3818 |
+| python | 3825 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3236,6 +3236,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_random_table | random_table_status_invalid_shape |  |  |  |  |  |
 | scifort_random_table | random_table_status_numerical_failure |  |  |  |  |  |
 | scifort_random_table | random_table_status_success |  |  |  |  |  |
+| scifort_rank_circular_kstat_bridge | slices_circmean |  |  | scifort_descriptive_circmean_slices_f64 |  | descriptive_slices.circmean |
+| scifort_rank_circular_kstat_bridge | slices_circstd |  |  | scifort_descriptive_circstd_slices_f64 |  | descriptive_slices.circstd |
+| scifort_rank_circular_kstat_bridge | slices_circvar |  |  | scifort_descriptive_circvar_slices_f64 |  | descriptive_slices.circvar |
+| scifort_rank_circular_kstat_bridge | slices_kstat |  |  | scifort_descriptive_kstat_slices_f64 |  | descriptive_slices.kstat |
+| scifort_rank_circular_kstat_bridge | slices_kstatvar |  |  | scifort_descriptive_kstatvar_slices_f64 |  | descriptive_slices.kstatvar |
+| scifort_rank_circular_kstat_bridge | slices_rankdata |  |  | scifort_descriptive_rankdata_slices_f64 |  | descriptive_slices.rankdata |
+| scifort_rank_circular_kstat_bridge | slices_tiecorrect |  |  | scifort_descriptive_tiecorrect_slices_f64 |  | descriptive_slices.tiecorrect |
 | scifort_rayleigh_probability_bridge | rayleigh_cdf | scifort_rayleigh_cdf_f64 | scifort_rayleigh_cdf_vec_f64 |  | scifort_rayleigh_cdf_elementwise_f64 | rayleigh.cdf |
 | scifort_rayleigh_probability_bridge | rayleigh_isf | scifort_rayleigh_isf_f64 | scifort_rayleigh_isf_vec_f64 |  | scifort_rayleigh_isf_elementwise_f64 | rayleigh.isf |
 | scifort_rayleigh_probability_bridge | rayleigh_logcdf | scifort_rayleigh_logcdf_f64 | scifort_rayleigh_logcdf_vec_f64 |  | scifort_rayleigh_logcdf_elementwise_f64 | rayleigh.logcdf |

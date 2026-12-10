@@ -228,5 +228,6 @@
   "elementary.json",
   "statistical_legacy.json",
   "beta_pairs.json",
-  "descriptive_slices.json"
+  "descriptive_slices.json",
+  "rank_circular_kstat.json"
 ]

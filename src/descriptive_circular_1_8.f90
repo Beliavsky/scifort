@@ -146,7 +146,9 @@ module scifort_descriptive_circular_1_8
 contains
 
     pure function circmean_all_rank1(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -156,7 +158,9 @@ contains
     end function circmean_all_rank1
 
     pure function circmean_axis_rank1(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -171,7 +175,9 @@ contains
     end function circmean_axis_rank1
 
     pure function circmean_keepdims_rank1(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -191,7 +197,9 @@ contains
     end function circmean_keepdims_rank1
 
     pure function circvar_all_rank1(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -201,7 +209,9 @@ contains
     end function circvar_all_rank1
 
     pure function circvar_axis_rank1(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -216,7 +226,9 @@ contains
     end function circvar_axis_rank1
 
     pure function circvar_keepdims_rank1(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -236,7 +248,9 @@ contains
     end function circvar_keepdims_rank1
 
     pure function circstd_all_rank1(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -247,7 +261,9 @@ contains
     end function circstd_all_rank1
 
     pure function circstd_axis_rank1(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -263,7 +279,9 @@ contains
     end function circstd_axis_rank1
 
     pure function circstd_keepdims_rank1(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:) !! angle observations
+        !! r=1, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -284,7 +302,9 @@ contains
     end function circstd_keepdims_rank1
 
     pure function circmean_all_rank2(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -294,7 +314,9 @@ contains
     end function circmean_all_rank2
 
     pure function circmean_axis_rank2(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -315,7 +337,9 @@ contains
     end function circmean_axis_rank2
 
     pure function circmean_keepdims_rank2(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -346,7 +370,9 @@ contains
     end function circmean_keepdims_rank2
 
     pure function circvar_all_rank2(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -356,7 +382,9 @@ contains
     end function circvar_all_rank2
 
     pure function circvar_axis_rank2(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -377,7 +405,9 @@ contains
     end function circvar_axis_rank2
 
     pure function circvar_keepdims_rank2(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -408,7 +438,9 @@ contains
     end function circvar_keepdims_rank2
 
     pure function circstd_all_rank2(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -419,7 +451,9 @@ contains
     end function circstd_all_rank2
 
     pure function circstd_axis_rank2(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -441,7 +475,9 @@ contains
     end function circstd_axis_rank2
 
     pure function circstd_keepdims_rank2(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :) !! angle observations
+        !! r=2, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -473,7 +509,9 @@ contains
     end function circstd_keepdims_rank2
 
     pure function circmean_all_rank3(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -483,7 +521,9 @@ contains
     end function circmean_all_rank3
 
     pure function circmean_axis_rank3(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -504,7 +544,9 @@ contains
     end function circmean_axis_rank3
 
     pure function circmean_keepdims_rank3(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -535,7 +577,9 @@ contains
     end function circmean_keepdims_rank3
 
     pure function circvar_all_rank3(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -545,7 +589,9 @@ contains
     end function circvar_all_rank3
 
     pure function circvar_axis_rank3(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -566,7 +612,9 @@ contains
     end function circvar_axis_rank3
 
     pure function circvar_keepdims_rank3(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -597,7 +645,9 @@ contains
     end function circvar_keepdims_rank3
 
     pure function circstd_all_rank3(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -608,7 +658,9 @@ contains
     end function circstd_all_rank3
 
     pure function circstd_axis_rank3(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -630,7 +682,9 @@ contains
     end function circstd_axis_rank3
 
     pure function circstd_keepdims_rank3(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :) !! angle observations
+        !! r=3, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -662,7 +716,9 @@ contains
     end function circstd_keepdims_rank3
 
     pure function circmean_all_rank4(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -672,7 +728,9 @@ contains
     end function circmean_all_rank4
 
     pure function circmean_axis_rank4(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -693,7 +751,9 @@ contains
     end function circmean_axis_rank4
 
     pure function circmean_keepdims_rank4(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -724,7 +784,9 @@ contains
     end function circmean_keepdims_rank4
 
     pure function circvar_all_rank4(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -734,7 +796,9 @@ contains
     end function circvar_all_rank4
 
     pure function circvar_axis_rank4(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -755,7 +819,9 @@ contains
     end function circvar_axis_rank4
 
     pure function circvar_keepdims_rank4(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -786,7 +852,9 @@ contains
     end function circvar_keepdims_rank4
 
     pure function circstd_all_rank4(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -797,7 +865,9 @@ contains
     end function circstd_all_rank4
 
     pure function circstd_axis_rank4(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -819,7 +889,9 @@ contains
     end function circstd_axis_rank4
 
     pure function circstd_keepdims_rank4(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :) !! angle observations
+        !! r=4, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -851,7 +923,9 @@ contains
     end function circstd_keepdims_rank4
 
     pure function circmean_all_rank5(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -861,7 +935,9 @@ contains
     end function circmean_all_rank5
 
     pure function circmean_axis_rank5(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -882,7 +958,9 @@ contains
     end function circmean_axis_rank5
 
     pure function circmean_keepdims_rank5(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -913,7 +991,9 @@ contains
     end function circmean_keepdims_rank5
 
     pure function circvar_all_rank5(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -923,7 +1003,9 @@ contains
     end function circvar_all_rank5
 
     pure function circvar_axis_rank5(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -944,7 +1026,9 @@ contains
     end function circvar_axis_rank5
 
     pure function circvar_keepdims_rank5(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -975,7 +1059,9 @@ contains
     end function circvar_keepdims_rank5
 
     pure function circstd_all_rank5(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -986,7 +1072,9 @@ contains
     end function circstd_all_rank5
 
     pure function circstd_axis_rank5(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1008,7 +1096,9 @@ contains
     end function circstd_axis_rank5
 
     pure function circstd_keepdims_rank5(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :) !! angle observations
+        !! r=5, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1040,7 +1130,9 @@ contains
     end function circstd_keepdims_rank5
 
     pure function circmean_all_rank6(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1050,7 +1142,9 @@ contains
     end function circmean_all_rank6
 
     pure function circmean_axis_rank6(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1071,7 +1165,9 @@ contains
     end function circmean_axis_rank6
 
     pure function circmean_keepdims_rank6(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1102,7 +1198,9 @@ contains
     end function circmean_keepdims_rank6
 
     pure function circvar_all_rank6(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1112,7 +1210,9 @@ contains
     end function circvar_all_rank6
 
     pure function circvar_axis_rank6(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1133,7 +1233,9 @@ contains
     end function circvar_axis_rank6
 
     pure function circvar_keepdims_rank6(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1164,7 +1266,9 @@ contains
     end function circvar_keepdims_rank6
 
     pure function circstd_all_rank6(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1175,7 +1279,9 @@ contains
     end function circstd_all_rank6
 
     pure function circstd_axis_rank6(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1197,7 +1303,9 @@ contains
     end function circstd_axis_rank6
 
     pure function circstd_keepdims_rank6(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :) !! angle observations
+        !! r=6, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1229,7 +1337,9 @@ contains
     end function circstd_keepdims_rank6
 
     pure function circmean_all_rank7(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1239,7 +1349,9 @@ contains
     end function circmean_all_rank7
 
     pure function circmean_axis_rank7(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1260,7 +1372,9 @@ contains
     end function circmean_axis_rank7
 
     pure function circmean_keepdims_rank7(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1291,7 +1405,9 @@ contains
     end function circmean_keepdims_rank7
 
     pure function circvar_all_rank7(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1301,7 +1417,9 @@ contains
     end function circvar_all_rank7
 
     pure function circvar_axis_rank7(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1322,7 +1440,9 @@ contains
     end function circvar_axis_rank7
 
     pure function circvar_keepdims_rank7(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1353,7 +1473,9 @@ contains
     end function circvar_keepdims_rank7
 
     pure function circstd_all_rank7(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1364,7 +1486,9 @@ contains
     end function circstd_all_rank7
 
     pure function circstd_axis_rank7(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1386,7 +1510,9 @@ contains
     end function circstd_axis_rank7
 
     pure function circstd_keepdims_rank7(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! angle observations
+        !! r=7, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1418,7 +1544,9 @@ contains
     end function circstd_keepdims_rank7
 
     pure function circmean_all_rank8(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1428,7 +1556,9 @@ contains
     end function circmean_all_rank8
 
     pure function circmean_axis_rank8(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1449,7 +1579,9 @@ contains
     end function circmean_axis_rank8
 
     pure function circmean_keepdims_rank8(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1480,7 +1612,9 @@ contains
     end function circmean_keepdims_rank8
 
     pure function circvar_all_rank8(x, high, low, nan_policy) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1490,7 +1624,9 @@ contains
     end function circvar_all_rank8
 
     pure function circvar_axis_rank8(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1511,7 +1647,9 @@ contains
     end function circvar_axis_rank8
 
     pure function circvar_keepdims_rank8(x, high, low, axis, nan_policy) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis
@@ -1542,7 +1680,9 @@ contains
     end function circvar_keepdims_rank8
 
     pure function circstd_all_rank8(x, high, low, nan_policy, normalize) result(value)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Reduce all elements to a scalar; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -1553,7 +1693,9 @@ contains
     end function circstd_all_rank8
 
     pure function circstd_axis_rank8(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Reduce the selected axis; empty samples give numerical NaNs.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in) :: axis !! one-based Fortran reduction axis
@@ -1575,7 +1717,9 @@ contains
     end function circstd_axis_rank8
 
     pure function circstd_keepdims_rank8(x, high, low, axis, nan_policy, normalize) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! angle observations
+        !! r=8, extent=shape(x); zero extents are permitted.
+        !! Without axis, reduce all elements; otherwise set its extent to one.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); data
         real(dp), intent(in), optional :: high !! upper boundary of a full angle
         real(dp), intent(in), optional :: low !! lower boundary of a full angle
         integer, intent(in), optional :: axis !! one-based Fortran reduction axis

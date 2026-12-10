@@ -5582,9 +5582,10 @@ dimensions, are described in the [high-rank interface contract](../../docs/reduc
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,
 `moment`, `skew`, `kurtosis`, `gmean`, `hmean`, `pmean`, `gstd`, `zscore`,
 `gzscore`, `zmap`, `trim_mean`, `tmean`, `tvar`, `tstd`, `tsem`, `tmin` and
-`tmax` for real arrays of ranks one through fifteen. The three mean methods accept jointly broadcast
+`tmax`, `rankdata`, `tiecorrect`, `circmean`, `circvar`, `circstd`, `kstat` and
+`kstatvar` for real arrays of ranks one through fifteen. The three mean methods accept jointly broadcast
 weights; NaN omission removes observation/weight pairs.
-The facade packs observation slices for twenty-one generated column-major C calls;
+The facade packs observation slices for twenty-eight generated column-major C calls;
 the existing native vector kernels perform all numerical work. Integer/tuple/
 negative/all axes, kept dimensions, NaN propagation/omission/rejection, estimator
 options and caller-owned float64 results are supported. IQR/MAD accept numeric
@@ -5603,3 +5604,9 @@ The [trimmed-statistics contract](../../docs/trimmed_statistics_c_api.md) descri
 proportion trimming, value limits, endpoint inclusion and empty-selection NaNs.
 `trim_mean` accepts a finite fraction in [0,0.5] per tail; `tmean` defaults to
 all-element reduction, while the other trimming methods default to axis zero.
+
+The [ranking/circular/k-statistics contract](../../docs/rank_circular_kstat_c_api.md)
+describes ordinal tie ordering, circular units and bounds, nonfinite safeguards,
+and order limits. `rankdata(axis=None)` returns a C-order flattened vector;
+integer axes preserve shape. `tiecorrect` retains native NaN handling. The
+existing raw `descriptive_slices` group combines both generated manifests.
