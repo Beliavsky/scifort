@@ -1,3 +1,12 @@
+## 2026-12-10 - Full-tree interface inventory
+
+- Add a SciFort-owned audit driver outside the reusable generator boundary,
+  with cached full-tree inspection, reproducible saved reports and freshness
+  checks. See `docs/cabi_inventory.md` for scope and reproduction commands.
+- Explicitly report unresolved exports and 25 source-inspection limitations.
+  Observed C reachability does not establish a reviewed C/Python interface;
+  the inventory does not claim completion or a Python coverage percentage.
+
 ## 2026-12-10 - Contingency and meta-analysis interfaces
 
 - Add thirteen generated C entry points and twelve Python methods, including
