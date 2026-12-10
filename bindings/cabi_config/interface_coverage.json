@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2650,
+    "array_adapters": 2656,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3941,
-    "python": 3848,
+    "exports": 3947,
+    "python": 3854,
     "scalar": 1192
   },
   "procedures": [
@@ -17560,6 +17560,42 @@
       "module": "scifort_hypothesis_groups_bridge",
       "procedure": "slices_levene",
       "python": "hypothesis_slices.levene"
+    },
+    {
+      "array_adapter": "scifort_anderson_slices_f64",
+      "module": "scifort_hypothesis_normality_bridge",
+      "procedure": "slices_anderson",
+      "python": "hypothesis_slices.anderson"
+    },
+    {
+      "array_adapter": "scifort_jarque_bera_slices_f64",
+      "module": "scifort_hypothesis_normality_bridge",
+      "procedure": "slices_jarque_bera",
+      "python": "hypothesis_slices.jarque_bera"
+    },
+    {
+      "array_adapter": "scifort_kurtosistest_slices_f64",
+      "module": "scifort_hypothesis_normality_bridge",
+      "procedure": "slices_kurtosistest",
+      "python": "hypothesis_slices.kurtosistest"
+    },
+    {
+      "array_adapter": "scifort_normaltest_slices_f64",
+      "module": "scifort_hypothesis_normality_bridge",
+      "procedure": "slices_normaltest",
+      "python": "hypothesis_slices.normaltest"
+    },
+    {
+      "array_adapter": "scifort_shapiro_slices_f64",
+      "module": "scifort_hypothesis_normality_bridge",
+      "procedure": "slices_shapiro",
+      "python": "hypothesis_slices.shapiro"
+    },
+    {
+      "array_adapter": "scifort_skewtest_slices_f64",
+      "module": "scifort_hypothesis_normality_bridge",
+      "procedure": "slices_skewtest",
+      "python": "hypothesis_slices.skewtest"
     },
     {
       "bulk": "scifort_hypsecant_cdf_vec_f64",

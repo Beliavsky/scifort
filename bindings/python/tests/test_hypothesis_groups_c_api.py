@@ -12,7 +12,7 @@ import test_hypothesis_c_api as base
 
 
 class GroupTests(_ExtendedTests):
-    roots = (*_ExtendedTests.roots, 'src/c_api/generated/hypothesis_groups_generated.f90')
+    roots = _ExtendedTests.roots
     methods = ('f_oneway', 'bartlett', 'levene', 'fligner', 'kruskal', 'friedmanchisquare')
 
     def test_group_references_and_axes(self):

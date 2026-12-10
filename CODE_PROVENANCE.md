@@ -14308,3 +14308,22 @@ covers six native tests and four private group helpers; native executable
 statements and imports are unchanged. Structured annotations remain confined
 to the six reviewed bridge entry points. The adapters preserve and document
 the native trimmed-center and zero-variance behavior.
+
+## Normality and fitted-family hypothesis interfaces
+
+The normality bridge, consuming manifest, Python facade additions and integration
+tests are original SciFort MIT code. They call the existing six native functions
+in `src/goodness_of_fit.f90`; its BSD-3-Clause header, SciPy copyright and
+Shapiro-Wilk/Anderson provenance above remain unchanged. No upstream numerical
+implementation, constants, approximation or dependency is imported or adapted.
+Installed SciPy 1.15.3 public functions provide independent test outputs only.
+
+Per-column omission, integer bounds, enum mapping, native-result marshalling,
+table dimensions and staged caller-buffer publication are SciFort integration
+policies. The adapters retain native fits, native numerical/warning statuses
+and optional table interpolation without adding a numerical solver or claiming
+new p-value accuracy. Native code changes document shapes/capacities and sizes
+in 19 public/private procedures; executable statements/imports and all retained
+notices are unchanged. The reusable generator/runtime remains unchanged;
+structured annotations are confined to six reviewed hypothesis slice bridges.
+See `docs/hypothesis_normality_c_api.md` for contracts and validation scope.

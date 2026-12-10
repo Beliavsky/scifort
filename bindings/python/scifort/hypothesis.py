@@ -55,6 +55,102 @@ class Hypothesis:
     def __init__(self, slices):
         self._slices = slices
 
+    def skewtest(self, a, axis=0, nan_policy='propagate', alternative='two-sided',
+                  keepdims=False, out=None):
+        """Normal-population skewness tests; at least eight observations."""
+        return self._normality('skewtest', a, axis, nan_policy, keepdims, out,
+                               alternative_code=_alternative(alternative))
+
+    def kurtosistest(self, a, axis=0, nan_policy='propagate', alternative='two-sided',
+                      keepdims=False, out=None):
+        """Normal-population kurtosis tests; at least five observations."""
+        return self._normality('kurtosistest', a, axis, nan_policy, keepdims, out,
+                               alternative_code=_alternative(alternative))
+
+    def normaltest(self, a, axis=0, nan_policy='propagate', keepdims=False, out=None):
+        """Omnibus skewness/kurtosis normality tests."""
+        return self._normality('normaltest', a, axis, nan_policy, keepdims, out)
+
+    def jarque_bera(self, x, axis=None, nan_policy='propagate', keepdims=False, out=None):
+        """Jarque-Bera tests with native finite-sample behavior."""
+        return self._normality('jarque_bera', x, axis, nan_policy, keepdims, out)
+
+    def shapiro(self, x, axis=None, nan_policy='propagate', keepdims=False, out=None):
+        """Shapiro-Wilk tests; native_status retains invalid/range/warning codes."""
+        return self._normality('shapiro', x, axis, nan_policy, keepdims, out)
+
+    def anderson(self, x, dist='norm', *, interpolate_pvalue=False, axis=0,
+                  nan_policy='propagate', keepdims=False, out=None):
+        """Anderson-Darling tests with fitted parameters and critical-value tables.
+
+        Native table interpolation is a SciFort extension; it clamps at the
+        tabulated endpoints. Extra table/parameter axes trail the result shape.
+        """
+        families = {'norm': 0, 'expon': 1, 'logistic': 2, 'gumbel_l': 3, 'gumbel_r': 4,
+                    'gumbel': 3, 'extreme1': 3}
+        if not isinstance(dist, str) or dist.strip().lower() not in families:
+            raise ValueError('dist must be norm, expon, logistic, gumbel_l or gumbel_r')
+        return self._normality('anderson', x, axis, nan_policy, keepdims, out,
+                               dist_code=families[dist.strip().lower()],
+                               interpolate_pvalue=_flag(interpolate_pvalue, 'interpolate_pvalue'))
+
+    def _normality(self, method, x, axis, nan_policy, keepdims, out, **options):
+        original = _real(x)
+        if not 1 <= original.ndim <= 15:
+            raise ValueError('samples must have rank one through fifteen')
+        rank = original.ndim
+        axes = tuple(sorted(_axes(axis, rank)))
+        retained = tuple(i for i in range(rank) if i not in axes)
+        shape = tuple(original.shape[i] for i in retained)
+        rows = math.prod(original.shape[i] for i in axes)
+        columns = math.prod(shape)
+        maximum = np.iinfo(np.intc).max
+        limit = {'skewtest': 46300, 'kurtosistest': 1290, 'normaltest': 1290,
+                 'shapiro': maximum//2}.get(method, maximum)
+        if method == 'anderson':
+            limit = 46340 if options['dist_code'] == 0 else maximum//2
+        if rows > limit or max(rows, columns, original.size) > maximum:
+            raise ValueError('sample count exceeds the native integer-product or C-int limit')
+        if not isinstance(keepdims, (bool, np.bool_)):
+            raise TypeError('keepdims must be boolean')
+        policies = {'propagate': 0, 'omit': 1, 'raise': 2}
+        if not isinstance(nan_policy, str) or nan_policy not in policies:
+            raise ValueError('nan_policy must be propagate, omit or raise')
+        target = tuple(1 if i in axes else original.shape[i] for i in range(rank)) if keepdims else shape
+        fields = dict(statistic=np.float64, pvalue=np.float64)
+        widths = {}
+        if method in ('shapiro', 'anderson'): fields['native_status'] = np.intc
+        if method == 'anderson':
+            levels = 6 if options['dist_code'] == 2 else 5
+            widths = dict(critical_values=levels, significance_level=levels, fit_params=2)
+            fields.update(dict.fromkeys(widths, np.float64))
+            options.update(n_levels=levels, n_fit=2)
+        if out is not None and (not isinstance(out, dict) or set(out) != set(fields)):
+            raise ValueError('out must contain exactly the requested result keys')
+        buffers = {}
+        if out is not None:
+            for key, dtype in fields.items():
+                field_shape = target+((widths[key],) if key in widths else ())
+                buffers.update(_buffers({key: out[key]}, field_shape, {key: dtype},
+                                         (original, *buffers.values())))
+        packed = np.array(np.transpose(original, axes+retained).reshape((rows, columns), order='F'),
+                          dtype=np.float64, order='F', copy=True)
+        result = getattr(self._slices, method)(packed, nan_policy=policies[nan_policy], **options)
+        if result.status == 2:
+            raise ValueError('observations contain NaN')
+        values = {}
+        for key, value in result.outputs.items():
+            if key in widths:
+                value = np.moveaxis(value.reshape((widths[key],)+shape, order='F'), 0, -1)
+                value = value.reshape(target+(widths[key],), order='F')
+            else: value = value.reshape(target, order='F')
+            values[key] = value
+        if buffers:
+            if result.status == 0:
+                for key in fields: buffers[key][...] = values[key]
+            values = buffers
+        return ArrayResult(result.status, values)
+
     def f_oneway(self, *samples, axis=0, equal_var=True, nan_policy='propagate',
                  keepdims=False, out=None):
         """Classical or Welch ANOVA over independently sized sample axes."""

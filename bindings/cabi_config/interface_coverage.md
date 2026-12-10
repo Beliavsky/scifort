@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3941 |
+| exports | 3947 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2650 |
+| array_adapters | 2656 |
 | elementwise | 1192 |
-| python | 3848 |
+| python | 3854 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2543,6 +2543,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_hypothesis_groups_bridge | slices_friedmanchisquare |  |  | scifort_friedmanchisquare_slices_f64 |  | hypothesis_slices.friedmanchisquare |
 | scifort_hypothesis_groups_bridge | slices_kruskal |  |  | scifort_kruskal_slices_f64 |  | hypothesis_slices.kruskal |
 | scifort_hypothesis_groups_bridge | slices_levene |  |  | scifort_levene_slices_f64 |  | hypothesis_slices.levene |
+| scifort_hypothesis_normality_bridge | slices_anderson |  |  | scifort_anderson_slices_f64 |  | hypothesis_slices.anderson |
+| scifort_hypothesis_normality_bridge | slices_jarque_bera |  |  | scifort_jarque_bera_slices_f64 |  | hypothesis_slices.jarque_bera |
+| scifort_hypothesis_normality_bridge | slices_kurtosistest |  |  | scifort_kurtosistest_slices_f64 |  | hypothesis_slices.kurtosistest |
+| scifort_hypothesis_normality_bridge | slices_normaltest |  |  | scifort_normaltest_slices_f64 |  | hypothesis_slices.normaltest |
+| scifort_hypothesis_normality_bridge | slices_shapiro |  |  | scifort_shapiro_slices_f64 |  | hypothesis_slices.shapiro |
+| scifort_hypothesis_normality_bridge | slices_skewtest |  |  | scifort_skewtest_slices_f64 |  | hypothesis_slices.skewtest |
 | scifort_hypsecant_probability_bridge | hypsecant_cdf | scifort_hypsecant_cdf_f64 | scifort_hypsecant_cdf_vec_f64 |  | scifort_hypsecant_cdf_elementwise_f64 | hypsecant.cdf |
 | scifort_hypsecant_probability_bridge | hypsecant_isf | scifort_hypsecant_isf_f64 | scifort_hypsecant_isf_vec_f64 |  | scifort_hypsecant_isf_elementwise_f64 | hypsecant.isf |
 | scifort_hypsecant_probability_bridge | hypsecant_logcdf | scifort_hypsecant_logcdf_f64 | scifort_hypsecant_logcdf_vec_f64 |  | scifort_hypsecant_logcdf_elementwise_f64 | hypsecant.logcdf |

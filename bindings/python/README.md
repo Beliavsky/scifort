@@ -5612,6 +5612,14 @@ outputs. See the [multi-sample contract](../../docs/hypothesis_groups_c_api.md)
 for packed ragged C layouts, integer safety limits, trimmed-center differences
 and focused validation commands.
 
+Six normality/fitted-family tests bring the hypothesis facade to 25 methods:
+`skewtest`, `kurtosistest`, `normaltest`, `jarque_bera`, `shapiro` and `anderson`.
+Shapiro and Anderson retain per-slice native status codes. Anderson also returns
+critical values, significance percentages and fitted location/scale, with
+optional native table interpolation (a SciFort extension). See the
+[normality contract](../../docs/hypothesis_normality_c_api.md) for result layouts,
+sample-size limits, compatibility details and focused checks.
+
 ## Descriptive statistics over array axes
 
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,

@@ -54,7 +54,7 @@ module scifort_goodness_of_fit
     type, public :: shapiro_result
         real(dp) :: statistic !! Shapiro-Wilk W statistic
         real(dp) :: pvalue !! Royston approximation to the null p-value
-        integer :: status !! 0 success, 2 n > 5000 warning, 6 zero-range data
+        integer :: status !! 0 success; 1 invalid sample; 2 n > 5000 warning; 6 zero-range data
     end type shapiro_result
 
     type, public :: goodness_of_fit_result
@@ -463,7 +463,10 @@ contains
     end subroutine invalidate_goodness_of_fit
 
     function skewtest(a, alternative) result(res)
-        real(dp), intent(in) :: a(:) !! sample, at least eight finite observations
+        !! Test normal-population skewness using a transformed sample-skewness statistic.
+        !! n=size(a); n>=8 finite observations for valid numerical results.
+        !! Native integer products n*n+27*n-70 and (n+1)*(n+3) must fit.
+        real(dp), intent(in) :: a(:) !! shape (n); sample, at least eight finite observations
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(significance_result) :: res
 
@@ -501,7 +504,10 @@ contains
     end function skewtest
 
     function kurtosistest(a, alternative) result(res)
-        real(dp), intent(in) :: a(:) !! sample, at least five finite observations
+        !! Test normal-population kurtosis using a transformed Pearson kurtosis.
+        !! n=size(a); n>=5 finite observations for valid numerical results.
+        !! Native cubic/quadratic sample-count products must fit a default integer.
+        real(dp), intent(in) :: a(:) !! shape (n); sample, at least five finite observations
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(significance_result) :: res
 
@@ -552,7 +558,10 @@ contains
     end function kurtosistest
 
     function normaltest(a) result(res)
-        real(dp), intent(in) :: a(:) !! sample, at least eight finite observations
+        !! Combine skewness and kurtosis into an omnibus normality statistic.
+        !! n=size(a); n>=8 finite observations for valid numerical results.
+        !! Native cubic/quadratic sample-count products must fit a default integer.
+        real(dp), intent(in) :: a(:) !! shape (n); sample, at least eight finite observations
         type(significance_result) :: res
 
         type(significance_result) :: kr
@@ -569,7 +578,9 @@ contains
     end function normaltest
 
     function jarque_bera(x) result(res)
-        real(dp), intent(in) :: x(:) !! finite sample observations
+        !! Test normality using squared sample skewness and excess kurtosis.
+        !! n=size(x); n>=2 finite observations for valid numerical results.
+        real(dp), intent(in) :: x(:) !! shape (n); finite sample observations
         type(significance_result) :: res
 
         real(dp) :: k
@@ -921,7 +932,9 @@ contains
     end function cramervonmises_2samp
 
     function shapiro(x) result(res)
-        real(dp), intent(in) :: x(:) !! sample, at least three finite observations
+        !! Evaluate the Shapiro-Wilk statistic and Royston approximate p-value.
+        !! n=size(x); n>=3 finite observations for valid numerical results.
+        real(dp), intent(in) :: x(:) !! shape (n); sample, at least three finite observations
         type(shapiro_result) :: res
 
         integer :: n
@@ -943,7 +956,10 @@ contains
     end function shapiro
 
     function anderson(x, dist, interpolate_pvalue) result(res)
-        real(dp), intent(in) :: x(:) !! finite sample observations
+        !! Compare an empirical CDF with a fitted reference family using Anderson-Darling.
+        !! n=size(x); n>=2 finite observations for valid numerical results.
+        !! Normal-family n*n and sorting indices must fit a default integer.
+        real(dp), intent(in) :: x(:) !! shape (n); finite sample observations
         character(len=*), intent(in), optional :: dist !! norm, expon, logistic, gumbel_l, or gumbel_r
         logical, intent(in), optional :: interpolate_pvalue !! compute table-interpolated p-value
         type(anderson_result) :: res
@@ -1077,7 +1093,8 @@ contains
     end function anderson
 
     pure function sample_skew(x) result(value)
-        real(dp), intent(in) :: x(:) !! finite sample
+        !! n=size(x)>=0; an empty or degenerate sample returns NaN.
+        real(dp), intent(in) :: x(:) !! shape (n); finite sample
         real(dp) :: value
         real(dp) :: m2
         real(dp) :: m3
@@ -1092,7 +1109,8 @@ contains
     end function sample_skew
 
     pure function sample_kurtosis_pearson(x) result(value)
-        real(dp), intent(in) :: x(:) !! finite sample
+        !! n=size(x)>=0; an empty or degenerate sample returns NaN.
+        real(dp), intent(in) :: x(:) !! shape (n); finite sample
         real(dp) :: value
         real(dp) :: m2
         real(dp) :: m4
@@ -1401,8 +1419,10 @@ contains
     end function cvm_u_from_choice
 
     subroutine swilk(x, a, w, pw, ifault)
-        real(dp), intent(in) :: x(:) !! sorted and median-shifted sample
-        real(dp), intent(out) :: a(:) !! Shapiro-Wilk coefficients, length floor(n/2)
+        !! n=size(x), m=size(a); m>=floor(n/2), n>=3 for valid numerical results.
+        !! Coefficients occupy a(1:floor(n/2)); any extra capacity is not used.
+        real(dp), intent(in) :: x(:) !! shape (n); sorted and median-shifted sample
+        real(dp), intent(out) :: a(:) !! shape (m); coefficient capacity, at least floor(n/2)
         real(dp), intent(out) :: w !! Shapiro-Wilk statistic
         real(dp), intent(out) :: pw !! approximate p-value
         integer, intent(out) :: ifault !! AS R94 status code
@@ -1610,7 +1630,8 @@ contains
     end function shapiro_ppnd
 
     pure function shapiro_poly(c, x) result(value)
-        real(dp), intent(in) :: c(:) !! AS R94 polynomial coefficients
+        !! m=size(c)>=1; evaluate the AS R94 polynomial in its native coefficient order.
+        real(dp), intent(in) :: c(:) !! shape (m); AS R94 polynomial coefficients
         real(dp), intent(in) :: x !! polynomial argument
         real(dp) :: value
 
@@ -1631,7 +1652,8 @@ contains
     end function shapiro_poly
 
     subroutine logistic_mle(x, loc, scale)
-        real(dp), intent(in) :: x(:) !! finite observations
+        !! n=size(x)>=2 for a meaningful fitted scale.
+        real(dp), intent(in) :: x(:) !! shape (n); finite observations
         real(dp), intent(out) :: loc !! fitted logistic location
         real(dp), intent(out) :: scale !! fitted positive logistic scale
 
@@ -1675,7 +1697,8 @@ contains
     end subroutine logistic_mle
 
     subroutine logistic_score_equations(x, loc, scale, f1, f2)
-        real(dp), intent(in) :: x(:) !! finite observations
+        !! n=size(x)>=0; no fixed observation count is required.
+        real(dp), intent(in) :: x(:) !! shape (n); finite observations
         real(dp), intent(in) :: loc !! trial location
         real(dp), intent(in) :: scale !! trial positive scale
         real(dp), intent(out) :: f1 !! first likelihood equation
@@ -1704,7 +1727,8 @@ contains
     end subroutine logistic_score_equations
 
     subroutine gumbel_r_mle(x, loc, scale)
-        real(dp), intent(in) :: x(:) !! finite observations
+        !! n=size(x)>=2 with nonconstant observations for a meaningful fit.
+        real(dp), intent(in) :: x(:) !! shape (n); finite observations
         real(dp), intent(out) :: loc !! fitted Gumbel-right location
         real(dp), intent(out) :: scale !! fitted positive scale
 
@@ -1744,7 +1768,8 @@ contains
     end subroutine gumbel_r_mle
 
     subroutine gumbel_l_mle(x, loc, scale)
-        real(dp), intent(in) :: x(:) !! finite observations
+        !! n=size(x)>=2 with nonconstant observations for a meaningful fit.
+        real(dp), intent(in) :: x(:) !! shape (n); finite observations
         real(dp), intent(out) :: loc !! fitted Gumbel-left location
         real(dp), intent(out) :: scale !! fitted positive scale
 
@@ -1757,7 +1782,8 @@ contains
     end subroutine gumbel_l_mle
 
     subroutine gumbel_scale_equation(x, scale, value)
-        real(dp), intent(in) :: x(:) !! finite observations
+        !! n=size(x)>=1; a nonempty fitting sample supplies the exponential weights.
+        real(dp), intent(in) :: x(:) !! shape (n); finite observations
         real(dp), intent(in) :: scale !! positive trial scale
         real(dp), intent(out) :: value !! scale likelihood equation
 
@@ -1777,7 +1803,8 @@ contains
     end subroutine gumbel_scale_equation
 
     function gumbel_loc_from_scale(x, scale) result(loc)
-        real(dp), intent(in) :: x(:) !! finite observations
+        !! n=size(x)>=1; a nonempty fitting sample supplies the exponential weights.
+        real(dp), intent(in) :: x(:) !! shape (n); finite observations
         real(dp), intent(in) :: scale !! fitted positive scale
         real(dp) :: loc
 
@@ -1794,9 +1821,10 @@ contains
     end function gumbel_loc_from_scale
 
     function interpolate_table(x, grid_x, grid_y) result(value)
+        !! g=size(grid_x)=size(grid_y)>=1; interpolate linearly and clamp outside the grid.
         real(dp), intent(in) :: x !! statistic to interpolate
-        real(dp), intent(in) :: grid_x(:) !! increasing critical values
-        real(dp), intent(in) :: grid_y(:) !! corresponding p-values
+        real(dp), intent(in) :: grid_x(:) !! shape (g); increasing critical values
+        real(dp), intent(in) :: grid_y(:) !! shape (g); corresponding p-values
         real(dp) :: value
 
         integer :: i
@@ -1951,13 +1979,15 @@ contains
     end subroutine invalidate_anderson
 
     subroutine sort_real(values)
-        real(dp), intent(inout) :: values(:) !! values sorted into increasing order
+        !! n=size(values)>=0; an empty input is unchanged.
+        real(dp), intent(inout) :: values(:) !! shape (n); values sorted into increasing order
 
         if (size(values) > 1) call quicksort_real(values, 1, size(values))
     end subroutine sort_real
 
     recursive subroutine quicksort_real(values, left, right)
-        real(dp), intent(inout) :: values(:) !! array being sorted
+        !! n=size(values); 1<=left<=right<=n; left+right must fit a default integer.
+        real(dp), intent(inout) :: values(:) !! shape (n); array being sorted
         integer, intent(in) :: left !! first index of this partition
         integer, intent(in) :: right !! last index of this partition
 

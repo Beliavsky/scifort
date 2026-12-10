@@ -22227,10 +22227,17 @@
       "manifests": [
         "bindings/cabi_config/hypothesis.json",
         "bindings/cabi_config/hypothesis_extended.json",
-        "bindings/cabi_config/hypothesis_groups.json"
+        "bindings/cabi_config/hypothesis_groups.json",
+        "bindings/cabi_config/hypothesis_normality.json"
       ],
       "prefix": "slices_",
-      "defaults": {}
+      "defaults": {},
+      "output_dimensions": {
+        "slices_anderson": {
+          "n_levels": 5,
+          "n_fit": 2
+        }
+      }
     }
   },
   "reduction_facades": {

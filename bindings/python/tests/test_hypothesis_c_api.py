@@ -38,7 +38,10 @@ class HypothesisTests(unittest.TestCase):
             for dependency in PLAN['dependencies'][source]:
                 visit(dependency)
 
-        visit('src/c_api/generated/hypothesis_generated.f90')
+        # The generated raw group binds every reviewed hypothesis symbol.
+        for name in ('hypothesis', 'hypothesis_extended', 'hypothesis_groups',
+                     'hypothesis_normality'):
+            visit(f'src/c_api/generated/{name}_generated.f90')
         sources = [ROOT/p for p in PLAN['sources'] if p in needed]
         cls.path = cls.folder/('hypothesis.dll' if os.name == 'nt' else 'libhypothesis.so')
         metadata = dict(compiler=cls.compiler, version=run([cls.compiler, '--version']), flags=cls.flags,

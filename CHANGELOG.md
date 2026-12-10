@@ -1,3 +1,22 @@
+## 2026-12-10 - Normality and fitted-family hypothesis interfaces
+
+- Add skewness, kurtosis, omnibus normality, Jarque-Bera, Shapiro-Wilk and
+  Anderson-Darling C/Python interfaces, bringing the hypothesis facade to 25.
+- Preserve native per-slice statuses and Anderson critical values, significance
+  levels, fitted parameters and optional table-interpolated p-values.
+  Support axes, NaN omission and staged mixed real/integer caller buffers.
+- Guard existing native quadratic/cubic count and sorting-index limits.
+  Document shapes, capacities and sizes in 19 native public/private procedures;
+  preserve all numerical statements, BSD attribution and shared generator code.
+- Add focused independent SciPy/native/C/C++ checks and the original native
+  goodness-of-fit regression with all assertions retained. Extend hypothesis
+  fixtures to build every symbol required by their generated raw group.
+  Exact validation commands and limits are in `docs/hypothesis_normality_c_api.md`.
+- All 35 focused tests pass in checked and optimized Windows builds; final
+  sorting-count guard additions also pass in both profiles. All 1,219 generated
+  artifacts are consistent. Existing SciPy-version/table and logistic-fit
+  reference differences are documented rather than changing native algorithms.
+
 ## 2026-12-09 - Multi-sample hypothesis interfaces
 
 - Add classical/Welch ANOVA, Bartlett, Levene, Fligner, Kruskal-Wallis and

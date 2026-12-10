@@ -1391,6 +1391,10 @@
       "src/c_api/hypothesis_groups_bridge.f90",
       "src/kinds.f90"
     ],
+    "src/c_api/generated/hypothesis_normality_generated.f90": [
+      "src/c_api/hypothesis_normality_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/hypsecant_generated.f90": [
       "src/c_api/hypsecant_probability_bridge.f90",
       "src/kinds.f90"
@@ -2044,6 +2048,11 @@
     "src/c_api/hypothesis_groups_bridge.f90": [
       "src/hypothesis_extended.f90",
       "src/kinds.f90"
+    ],
+    "src/c_api/hypothesis_normality_bridge.f90": [
+      "src/goodness_of_fit.f90",
+      "src/kinds.f90",
+      "src/math.f90"
     ],
     "src/c_api/hypsecant_probability_bridge.f90": [
       "src/kinds.f90",
@@ -2779,6 +2788,25 @@
       "src/kinds.f90",
       "src/likelihood.f90",
       "src/math.f90"
+    ],
+    "src/goodness_of_fit.f90": [
+      "src/constants.f90",
+      "src/descriptive.f90",
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/random.f90",
+      "src/special/bessel_k.f90",
+      "src/stats/beta.f90",
+      "src/stats/chi2.f90",
+      "src/stats/exponential.f90",
+      "src/stats/gumbel_l.f90",
+      "src/stats/gumbel_r.f90",
+      "src/stats/ksone.f90",
+      "src/stats/kstwo.f90",
+      "src/stats/kstwobign.f90",
+      "src/stats/logistic.f90",
+      "src/stats/normal.f90",
+      "src/stats/uniform.f90"
     ],
     "src/hypothesis.f90": [
       "src/descriptive.f90",
@@ -4713,6 +4741,7 @@
     "scifort_c_api_generated_hypothesis": "src/c_api/generated/hypothesis_generated.f90",
     "scifort_c_api_generated_hypothesis_extended": "src/c_api/generated/hypothesis_extended_generated.f90",
     "scifort_c_api_generated_hypothesis_groups": "src/c_api/generated/hypothesis_groups_generated.f90",
+    "scifort_c_api_generated_hypothesis_normality": "src/c_api/generated/hypothesis_normality_generated.f90",
     "scifort_c_api_generated_hypsecant": "src/c_api/generated/hypsecant_generated.f90",
     "scifort_c_api_generated_integer_sequences": "src/c_api/generated/integer_sequences_generated.f90",
     "scifort_c_api_generated_integrals": "src/c_api/generated/integrals_generated.f90",
@@ -5006,6 +5035,7 @@
     "scifort_gibrat_probability_bridge": "src/c_api/gibrat_probability_bridge.f90",
     "scifort_gompertz": "src/stats/gompertz.f90",
     "scifort_gompertz_probability_bridge": "src/c_api/gompertz_probability_bridge.f90",
+    "scifort_goodness_of_fit": "src/goodness_of_fit.f90",
     "scifort_gumbel_l": "src/stats/gumbel_l.f90",
     "scifort_gumbel_l_probability_bridge": "src/c_api/gumbel_l_probability_bridge.f90",
     "scifort_gumbel_r": "src/stats/gumbel_r.f90",
@@ -5028,6 +5058,7 @@
     "scifort_hypothesis_extended": "src/hypothesis_extended.f90",
     "scifort_hypothesis_extended_bridge": "src/c_api/hypothesis_extended_bridge.f90",
     "scifort_hypothesis_groups_bridge": "src/c_api/hypothesis_groups_bridge.f90",
+    "scifort_hypothesis_normality_bridge": "src/c_api/hypothesis_normality_bridge.f90",
     "scifort_hypsecant": "src/stats/hypsecant.f90",
     "scifort_hypsecant_probability_bridge": "src/c_api/hypsecant_probability_bridge.f90",
     "scifort_incomplete_beta": "src/special/incomplete_beta.f90",
@@ -5586,6 +5617,7 @@
     "src/c_api/generated/hypothesis_extended_generated.f90": "35f2f1a6859282e626f908afb96fe862c6ee1bd9f7e4df5a8356ac7620910c55",
     "src/c_api/generated/hypothesis_generated.f90": "77beb4057be58048e67824caceab6515c50b78163db34057a5a459040e7cf7a7",
     "src/c_api/generated/hypothesis_groups_generated.f90": "684c696c591c137be9f1d45ae5dd9d3a1ec9ff554af25d75c911fa82c376f3ad",
+    "src/c_api/generated/hypothesis_normality_generated.f90": "fbdd6206c30c0b155e3ab623fa8275621ec33799c01700fbaaa5c3538913829c",
     "src/c_api/generated/hypsecant_generated.f90": "b761d446b577a240a994bb598db9357747825baecd49f4d32a4dbd4bbedd3d86",
     "src/c_api/generated/integer_sequences_generated.f90": "218bb9e745fa87ce32d1ee04667ac2e1a6803440ef064ec8cb3e55849264d401",
     "src/c_api/generated/integrals_generated.f90": "76542f76833633d8d73438296061c5d9b6c187c736fac77f644aa6595a75c8d4",
@@ -5738,6 +5770,7 @@
     "src/c_api/hypothesis_bridge.f90": "79f9f4262dc8cb453a5806b8ddcdc709d5332e15785efe55546f2f3b5eed3f34",
     "src/c_api/hypothesis_extended_bridge.f90": "ff83c76b496c17f2b81db3943d581470fef2fd7d894f497916e65da7e32f3ec1",
     "src/c_api/hypothesis_groups_bridge.f90": "74d6dcf279c711d14d48ba8ea38a0099f7799d8d6217fe297c1a2c4dc639f0f3",
+    "src/c_api/hypothesis_normality_bridge.f90": "1d19ff8e809c7faa111e1f66bccf387a50fb8cd30aa31e49570e6ec7ed7f475a",
     "src/c_api/hypsecant_probability_bridge.f90": "d41719928eb61ce3395bb5f07d0671a0980b868a50afbdeeee3c71355c1db34b",
     "src/c_api/integer_sequences_bridge.f90": "0c93e08892a98c0781ee543e2b0b2b6b0a022a9810c4fef73461d407bc5b50e5",
     "src/c_api/integrals_bridge.f90": "0891d82fa70b93ea3277927204e6f8482c1f6929af61cd592d814f04518e1e10",
@@ -5888,6 +5921,7 @@
     "src/descriptive_weighted_engine.f90": "a366cc5ea3ad550c692ef40fc9a05fdded138d16a3da68fbc03d4552c047857c",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
     "src/fit.f90": "f379ac6b7416a426f316db4245fe25841d89cc8e10054753e640eacd12d1bd14",
+    "src/goodness_of_fit.f90": "021bfd047104fd7ffc44befd2d2710a7fc3fa7dd7edd72da7ddba6bc733a640e",
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/hypothesis_extended.f90": "89764dd475d749ddc8a6ba7d9db8d083376eb368cbb31a4aa3f7f11e981e0d5c",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
@@ -6770,6 +6804,9 @@
     "src/c_api/generated/hypothesis_generated.f90",
     "src/c_api/hypothesis_groups_bridge.f90",
     "src/c_api/generated/hypothesis_groups_generated.f90",
+    "src/goodness_of_fit.f90",
+    "src/c_api/hypothesis_normality_bridge.f90",
+    "src/c_api/generated/hypothesis_normality_generated.f90",
     "src/c_api/generated/hypsecant_generated.f90",
     "src/special/integer_sequences.f90",
     "src/c_api/integer_sequences_bridge.f90",

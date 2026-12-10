@@ -19,7 +19,9 @@ from scifort.hypothesis import Hypothesis
 
 class ExtendedTests(base.HypothesisTests):
     roots = ('src/c_api/generated/hypothesis_generated.f90',
-             'src/c_api/generated/hypothesis_extended_generated.f90')
+             'src/c_api/generated/hypothesis_extended_generated.f90',
+             'src/c_api/generated/hypothesis_groups_generated.f90',
+             'src/c_api/generated/hypothesis_normality_generated.f90')
 
     @classmethod
     def setUpClass(cls):
