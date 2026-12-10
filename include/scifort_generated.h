@@ -199,6 +199,7 @@
 #include "scifort_generated_real_reductions.h"
 #include "scifort_generated_recipinvgauss.h"
 #include "scifort_generated_rel_breitwigner.h"
+#include "scifort_generated_resampling.h"
 #include "scifort_generated_riccati_bessel.h"
 #include "scifort_generated_rice.h"
 #include "scifort_generated_sampling.h"

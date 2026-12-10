@@ -22243,6 +22243,13 @@
           "n_fit": 2
         }
       }
+    },
+    "resampling_slices": {
+      "manifests": [
+        "bindings/cabi_config/resampling.json"
+      ],
+      "prefix": "slices_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

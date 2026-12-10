@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2662,
+    "array_adapters": 2669,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3953,
-    "python": 3860,
+    "exports": 3960,
+    "python": 3867,
     "scalar": 1192
   },
   "procedures": [
@@ -24258,6 +24258,48 @@
       "python": "rel_breitwigner.sf",
       "scalar": "scifort_rel_breitwigner_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_bootstrap_one_slices_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "slices_bootstrap_one",
+      "python": "resampling_slices.bootstrap_one"
+    },
+    {
+      "array_adapter": "scifort_bootstrap_two_slices_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "slices_bootstrap_two",
+      "python": "resampling_slices.bootstrap_two"
+    },
+    {
+      "array_adapter": "scifort_monte_carlo_one_slices_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "slices_monte_carlo_one",
+      "python": "resampling_slices.monte_carlo_one"
+    },
+    {
+      "array_adapter": "scifort_monte_carlo_two_slices_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "slices_monte_carlo_two",
+      "python": "resampling_slices.monte_carlo_two"
+    },
+    {
+      "array_adapter": "scifort_permutation_test_slices_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "slices_permutation_test",
+      "python": "resampling_slices.permutation_test"
+    },
+    {
+      "array_adapter": "scifort_power_one_slices_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "slices_power_one",
+      "python": "resampling_slices.power_one"
+    },
+    {
+      "array_adapter": "scifort_power_two_slices_f64",
+      "module": "scifort_resampling_bridge",
+      "procedure": "slices_power_two",
+      "python": "resampling_slices.power_two"
     },
     {
       "bulk": "scifort_rice_cdf_vec_f64",

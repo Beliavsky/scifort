@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3953 |
+| exports | 3960 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2662 |
+| array_adapters | 2669 |
 | elementwise | 1192 |
-| python | 3860 |
+| python | 3867 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3378,6 +3378,13 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_rel_breitwigner_probability_bridge | rel_breitwigner_pdf | scifort_rel_breitwigner_pdf_f64 | scifort_rel_breitwigner_pdf_vec_f64 |  | scifort_rel_breitwigner_pdf_elementwise_f64 | rel_breitwigner.pdf |
 | scifort_rel_breitwigner_probability_bridge | rel_breitwigner_ppf | scifort_rel_breitwigner_ppf_f64 | scifort_rel_breitwigner_ppf_vec_f64 |  | scifort_rel_breitwigner_ppf_elementwise_f64 | rel_breitwigner.ppf |
 | scifort_rel_breitwigner_probability_bridge | rel_breitwigner_sf | scifort_rel_breitwigner_sf_f64 | scifort_rel_breitwigner_sf_vec_f64 |  | scifort_rel_breitwigner_sf_elementwise_f64 | rel_breitwigner.sf |
+| scifort_resampling_bridge | slices_bootstrap_one |  |  | scifort_bootstrap_one_slices_f64 |  | resampling_slices.bootstrap_one |
+| scifort_resampling_bridge | slices_bootstrap_two |  |  | scifort_bootstrap_two_slices_f64 |  | resampling_slices.bootstrap_two |
+| scifort_resampling_bridge | slices_monte_carlo_one |  |  | scifort_monte_carlo_one_slices_f64 |  | resampling_slices.monte_carlo_one |
+| scifort_resampling_bridge | slices_monte_carlo_two |  |  | scifort_monte_carlo_two_slices_f64 |  | resampling_slices.monte_carlo_two |
+| scifort_resampling_bridge | slices_permutation_test |  |  | scifort_permutation_test_slices_f64 |  | resampling_slices.permutation_test |
+| scifort_resampling_bridge | slices_power_one |  |  | scifort_power_one_slices_f64 |  | resampling_slices.power_one |
+| scifort_resampling_bridge | slices_power_two |  |  | scifort_power_two_slices_f64 |  | resampling_slices.power_two |
 | scifort_rice_probability_bridge | rice_cdf | scifort_rice_cdf_f64 | scifort_rice_cdf_vec_f64 |  | scifort_rice_cdf_elementwise_f64 | rice.cdf |
 | scifort_rice_probability_bridge | rice_isf | scifort_rice_isf_f64 | scifort_rice_isf_vec_f64 |  | scifort_rice_isf_elementwise_f64 | rice.isf |
 | scifort_rice_probability_bridge | rice_logcdf | scifort_rice_logcdf_f64 | scifort_rice_logcdf_vec_f64 |  | scifort_rice_logcdf_elementwise_f64 | rice.logcdf |

@@ -145,6 +145,10 @@ are available through `api.power_transform`, including
 [rank-1 through rank-15 likelihood reductions](docs/power_transform_nd_c_api.md)
 with Python axes, keepdims and all-elements options.
 
+[Bootstrap, permutation tests, Monte Carlo tests and simulated t-test power](docs/resampling_c_api.md)
+are available through `api.resampling`, with built-in statistics/generators,
+explicit RNG state, array axes and caller-owned results.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

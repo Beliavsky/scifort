@@ -1,3 +1,17 @@
+## 2026-12-10 - Explicit-state resampling interfaces
+
+- Add seven generated C entry points and Python bootstrap, permutation-test,
+  Monte Carlo-test and power methods with built-in statistics and generators.
+- Support BCa/basic/percentile intervals, paired sampling, exact permutation
+  counts, NaN-padded replicate capacities, array axes and parameter grids.
+  Preserve explicit RNG state and atomically publish caller-owned outputs.
+- Document constrained shapes/capacities in 21 native public/private procedures;
+  native resampling numerical code and reusable generator/runtime are unchanged.
+  See `docs/resampling_c_api.md` for built-in limits and focused validation.
+- Cover 54 focused tests in checked and optimized builds, including native/C/C++
+  agreement, SciPy references, stream replay, error atomicity and original native
+  resampling assertions. Regenerate the 1,227-artifact pipeline.
+
 ## 2026-12-10 - EDF and Monte Carlo hypothesis interfaces
 
 - Add one-/two-sample KS and Cramer-von Mises C/Python methods, packed OBrien

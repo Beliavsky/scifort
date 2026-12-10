@@ -14356,3 +14356,23 @@ presence, serialized state, output staging and Python layouts. The existing
 state codec and scalar-defined dimension checks are reused; reusable generator
 and runtime implementation are unchanged. Native method fallbacks, fitters,
 CDF approximations and Monte Carlo calibration remain documented limits.
+
+## Explicit-state resampling interfaces
+
+The resampling bridge, consuming manifest, Python facade and integration tests
+are original SciFort MIT code. They call the existing `scifort_resampling`
+algorithms, descriptive statistics, t tests and normal/exponential/uniform
+inverse CDFs. Native numerical implementation tokens are unchanged; readable
+shape/capacity documentation is added to 21 public/private procedures.
+Existing resampling provenance above remains authoritative. No external source,
+coefficients, algorithm or dependency is imported for these adapters.
+
+SciPy 1.15.3 public functions supply independent numerical reference outputs:
+bootstrap intervals are recomputed from saved SciFort replicates, exact
+permutation distributions are compared, and explicit uniform-stream replays
+feed SciPy quantiles/t tests for Monte Carlo and power comparisons. These are
+reference calculations, not translated implementation code. The generic native
+callbacks are selected inside each invocation, with no hidden global RNG or
+callback state. The existing project-owned RNG codec and scalar-defined output
+dimensions are reused; reusable generator/runtime implementation is unchanged.
+Built-in limitations and validation scope are in `docs/resampling_c_api.md`.

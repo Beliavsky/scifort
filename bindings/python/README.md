@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [resampling interface](../../docs/resampling_c_api.md) provides
+`api.resampling.bootstrap`, `permutation_test`, `monte_carlo_test` and `power`.
+These use built-in statistics, fixed normal/exponential/uniform generators and
+explicit caller-owned RNG state; the native Fortran callback API remains available.
+
 Additional reviewed groups expose elementary functions and historical statistical
 helpers (`api.elementary`, `api.statistical_legacy`) and paired incomplete-beta
 values/inverses (`api.beta_pairs`). See the

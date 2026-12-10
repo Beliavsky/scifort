@@ -104,7 +104,8 @@ contains
 
     function bootstrap_percentile(x, statistic, state, n_resamples, confidence_level) &
             result(result_value)
-        real(dp), intent(in) :: x(:) !! original observations, nonempty
+        !! n=size(x)>=1; bootstrap_distribution has n_resamples>=2 elements on success.
+        real(dp), intent(in) :: x(:) !! shape (n); original observations, nonempty
         procedure(one_sample_statistic) :: statistic !! statistic applied to each sample
         type(rng_state), intent(inout) :: state !! explicit generator state advanced on valid calls
         integer, intent(in), optional :: n_resamples !! number of bootstrap draws, default 9999
@@ -124,7 +125,9 @@ contains
 
     function bootstrap_one_sample(x, statistic, state, n_resamples, confidence_level, &
             alternative, method, allow_singleton) result(result_value)
-        real(dp), intent(in) :: x(:) !! original observations
+        !! n=size(x); n>=2, or n>=1 when allow_singleton is true.
+        !! For valid calls, bootstrap_distribution has n_resamples elements (at least 2).
+        real(dp), intent(in) :: x(:) !! shape (n); original observations
         procedure(one_sample_statistic) :: statistic !! statistic applied to each resample
         type(rng_state), intent(inout) :: state !! explicit generator state advanced by resampling
         integer, intent(in), optional :: n_resamples !! number of bootstrap resamples, default 9999
@@ -193,8 +196,10 @@ contains
 
     function bootstrap_two_sample(x, y, statistic, state, n_resamples, confidence_level, &
             alternative, method, paired) result(result_value)
-        real(dp), intent(in) :: x(:) !! first original sample
-        real(dp), intent(in) :: y(:) !! second original sample
+        !! nx=size(x)>=2, ny=size(y)>=2; paired=true requires nx=ny.
+        !! For valid calls, bootstrap_distribution has n_resamples>=2 elements.
+        real(dp), intent(in) :: x(:) !! shape (nx); first original sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second original sample
         procedure(two_sample_statistic) :: statistic !! statistic applied to each resample pair
         type(rng_state), intent(inout) :: state !! explicit generator state advanced by resampling
         integer, intent(in), optional :: n_resamples !! number of bootstrap resamples, default 9999
@@ -276,9 +281,10 @@ contains
 
     subroutine bootstrap_interval_one(x, statistic, distribution, observed, level, &
             alternative, method, ci_low, ci_high)
-        real(dp), intent(in) :: x(:) !! original observations
+        !! n=size(x)>=1; m=size(distribution)>=2; BCa requires n>=2.
+        real(dp), intent(in) :: x(:) !! shape (n); original observations
         procedure(one_sample_statistic) :: statistic !! statistic used for the bootstrap
-        real(dp), intent(in) :: distribution(:) !! bootstrap statistic distribution
+        real(dp), intent(in) :: distribution(:) !! shape (m); bootstrap statistic distribution
         real(dp), intent(in) :: observed !! statistic of the original sample
         real(dp), intent(in) :: level !! requested confidence level
         character(len=*), intent(in) :: alternative !! requested confidence-interval alternative
@@ -306,10 +312,12 @@ contains
 
     subroutine bootstrap_interval_two(x, y, statistic, distribution, observed, level, &
             alternative, method, paired, ci_low, ci_high)
-        real(dp), intent(in) :: x(:) !! first original sample
-        real(dp), intent(in) :: y(:) !! second original sample
+        !! nx=size(x)>=2, ny=size(y)>=2, m=size(distribution)>=2.
+        !! Paired BCa requires nx=ny; other methods permit independent lengths.
+        real(dp), intent(in) :: x(:) !! shape (nx); first original sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second original sample
         procedure(two_sample_statistic) :: statistic !! statistic used for the bootstrap
-        real(dp), intent(in) :: distribution(:) !! bootstrap statistic distribution
+        real(dp), intent(in) :: distribution(:) !! shape (m); bootstrap statistic distribution
         real(dp), intent(in) :: observed !! statistic of the original samples
         real(dp), intent(in) :: level !! requested confidence level
         character(len=*), intent(in) :: alternative !! requested confidence-interval alternative
@@ -338,7 +346,8 @@ contains
 
     subroutine interval_from_probabilities(distribution, observed, alpha_low, alpha_high, &
             alternative, method, ci_low, ci_high)
-        real(dp), intent(in) :: distribution(:) !! bootstrap statistic distribution
+        !! m=size(distribution)>=2; quantiles are taken over these replicates.
+        real(dp), intent(in) :: distribution(:) !! shape (m); bootstrap statistic distribution
         real(dp), intent(in) :: observed !! statistic of the original data
         real(dp), intent(in) :: alpha_low !! lower quantile probability
         real(dp), intent(in) :: alpha_high !! upper quantile probability
@@ -370,7 +379,8 @@ contains
 
     subroutine bca_probabilities(distribution, observed, alpha, acceleration, &
             alpha_low, alpha_high)
-        real(dp), intent(in) :: distribution(:) !! bootstrap statistic distribution
+        !! m=size(distribution)>=2; both comparison counts lie in [0,m].
+        real(dp), intent(in) :: distribution(:) !! shape (m); bootstrap statistic distribution
         real(dp), intent(in) :: observed !! statistic of the original data
         real(dp), intent(in) :: alpha !! lower base tail probability
         real(dp), intent(in) :: acceleration !! BCa acceleration constant
@@ -419,7 +429,8 @@ contains
     end subroutine bca_probabilities
 
     function bca_acceleration_one(x, statistic) result(acceleration)
-        real(dp), intent(in) :: x(:) !! original observations
+        !! n=size(x)>=2; each leave-one-out sample has n-1 observations.
+        real(dp), intent(in) :: x(:) !! shape (n); original observations
         procedure(one_sample_statistic) :: statistic !! statistic used for the bootstrap
         real(dp) :: acceleration
 
@@ -461,8 +472,9 @@ contains
     end function bca_acceleration_one
 
     function bca_acceleration_two(x, y, statistic, paired) result(acceleration)
-        real(dp), intent(in) :: x(:) !! first original sample
-        real(dp), intent(in) :: y(:) !! second original sample
+        !! nx=size(x)>=2, ny=size(y)>=2; paired=true requires nx=ny.
+        real(dp), intent(in) :: x(:) !! shape (nx); first original sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second original sample
         procedure(two_sample_statistic) :: statistic !! statistic used for the bootstrap
         logical, intent(in) :: paired !! whether observations are paired
         real(dp) :: acceleration
@@ -484,8 +496,9 @@ contains
     end function bca_acceleration_two
 
     subroutine bca_terms_paired(x, y, statistic, numerator, denominator)
-        real(dp), intent(in) :: x(:) !! first paired sample
-        real(dp), intent(in) :: y(:) !! second paired sample
+        !! n=size(x)=size(y)>=2; deletions remove the same index from both samples.
+        real(dp), intent(in) :: x(:) !! shape (n); first paired sample
+        real(dp), intent(in) :: y(:) !! shape (n); second paired sample
         procedure(two_sample_statistic) :: statistic !! statistic used for the bootstrap
         real(dp), intent(out) :: numerator !! scaled third-moment numerator
         real(dp), intent(out) :: denominator !! scaled second-moment denominator
@@ -525,8 +538,9 @@ contains
     end subroutine bca_terms_paired
 
     subroutine bca_terms_unpaired(x, y, statistic, numerator, denominator)
-        real(dp), intent(in) :: x(:) !! first independent sample
-        real(dp), intent(in) :: y(:) !! second independent sample
+        !! nx=size(x)>=2, ny=size(y)>=2; deletions occur independently.
+        real(dp), intent(in) :: x(:) !! shape (nx); first independent sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second independent sample
         procedure(two_sample_statistic) :: statistic !! statistic used for the bootstrap
         real(dp), intent(out) :: numerator !! sum of sample-wise scaled third moments
         real(dp), intent(out) :: denominator !! sum of sample-wise scaled second moments
@@ -543,8 +557,9 @@ contains
     end subroutine bca_terms_unpaired
 
     subroutine jackknife_terms_first(x, y, statistic, numerator, denominator)
-        real(dp), intent(in) :: x(:) !! sample from which observations are deleted
-        real(dp), intent(in) :: y(:) !! sample held fixed
+        !! nx=size(x)>=2, ny=size(y)>=2; each first sample has nx-1 elements.
+        real(dp), intent(in) :: x(:) !! shape (nx); sample from which observations are deleted
+        real(dp), intent(in) :: y(:) !! shape (ny); sample held fixed
         procedure(two_sample_statistic) :: statistic !! statistic used for the bootstrap
         real(dp), intent(out) :: numerator !! scaled third moment of jackknife influence values
         real(dp), intent(out) :: denominator !! scaled second moment of jackknife influence values
@@ -581,8 +596,9 @@ contains
     end subroutine jackknife_terms_first
 
     subroutine jackknife_terms_second(x, y, statistic, numerator, denominator)
-        real(dp), intent(in) :: x(:) !! sample held fixed
-        real(dp), intent(in) :: y(:) !! sample from which observations are deleted
+        !! nx=size(x)>=2, ny=size(y)>=2; each second sample has ny-1 elements.
+        real(dp), intent(in) :: x(:) !! shape (nx); sample held fixed
+        real(dp), intent(in) :: y(:) !! shape (ny); sample from which observations are deleted
         procedure(two_sample_statistic) :: statistic !! statistic used for the bootstrap
         real(dp), intent(out) :: numerator !! scaled third moment of jackknife influence values
         real(dp), intent(out) :: denominator !! scaled second moment of jackknife influence values
@@ -620,8 +636,10 @@ contains
 
     function permutation_test(x, y, statistic, state, n_resamples, alternative, &
             permutation_type) result(result_value)
-        real(dp), intent(in) :: x(:) !! first original sample, nonempty
-        real(dp), intent(in) :: y(:) !! second original sample, nonempty
+        !! nx=size(x)>=1, ny=size(y)>=1; non-independent permutations require nx=ny.
+        !! null_distribution has actual n_resamples elements, possibly fewer than requested.
+        real(dp), intent(in) :: x(:) !! shape (nx); first original sample, nonempty
+        real(dp), intent(in) :: y(:) !! shape (ny); second original sample, nonempty
         procedure(two_sample_statistic) :: statistic !! statistic applied to each group pair
         type(rng_state), intent(inout) :: state !! explicit generator state advanced for random tests
         integer, intent(in), optional :: n_resamples !! requested resamples, default 9999
@@ -666,8 +684,9 @@ contains
     end function permutation_test
 
     subroutine permutation_independent(x, y, statistic, state, draws, result_value)
-        real(dp), intent(in) :: x(:) !! first sample
-        real(dp), intent(in) :: y(:) !! second sample
+        !! nx=size(x)>=1, ny=size(y)>=1; result null length is <=draws.
+        real(dp), intent(in) :: x(:) !! shape (nx); first sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second sample
         procedure(two_sample_statistic) :: statistic !! statistic applied to each partition
         type(rng_state), intent(inout) :: state !! explicit RNG state for randomized partitions
         integer, intent(in) :: draws !! requested number of permutation statistics
@@ -711,10 +730,11 @@ contains
     end subroutine permutation_independent
 
     subroutine enumerate_independent_exact(x, y, statistic, distribution)
-        real(dp), intent(in) :: x(:) !! first original sample
-        real(dp), intent(in) :: y(:) !! second original sample
+        !! nx=size(x)>=1, ny=size(y)>=1; m=size(distribution)=choose(nx+ny,nx).
+        real(dp), intent(in) :: x(:) !! shape (nx); first original sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second original sample
         procedure(two_sample_statistic) :: statistic !! statistic applied to each partition
-        real(dp), intent(out) :: distribution(:) !! complete exact null distribution
+        real(dp), intent(out) :: distribution(:) !! shape (m); complete exact null distribution
 
         integer :: b
         integer :: i
@@ -759,8 +779,9 @@ contains
     end subroutine enumerate_independent_exact
 
     subroutine permutation_samples(x, y, statistic, state, draws, result_value)
-        real(dp), intent(in) :: x(:) !! first paired sample
-        real(dp), intent(in) :: y(:) !! second paired sample
+        !! n=size(x)=size(y)>=1; result null length is <=draws.
+        real(dp), intent(in) :: x(:) !! shape (n); first paired sample
+        real(dp), intent(in) :: y(:) !! shape (n); second paired sample
         procedure(two_sample_statistic) :: statistic !! statistic applied after within-pair swaps
         type(rng_state), intent(inout) :: state !! explicit RNG state for randomized swaps
         integer, intent(in) :: draws !! requested number of permutation statistics
@@ -814,8 +835,9 @@ contains
     end subroutine permutation_samples
 
     subroutine permutation_pairings(x, y, statistic, state, draws, result_value)
-        real(dp), intent(in) :: x(:) !! first paired sample
-        real(dp), intent(in) :: y(:) !! second paired sample
+        !! n=size(x)=size(y)>=1; result null length is <=draws.
+        real(dp), intent(in) :: x(:) !! shape (n); first paired sample
+        real(dp), intent(in) :: y(:) !! shape (n); second paired sample
         procedure(two_sample_statistic) :: statistic !! association statistic after re-pairing
         type(rng_state), intent(inout) :: state !! explicit RNG state for randomized pairings
         integer, intent(in) :: draws !! requested number of permutation statistics
@@ -871,10 +893,11 @@ contains
     end subroutine permutation_pairings
 
     subroutine enumerate_pairings_exact(x, y, statistic, distribution)
-        real(dp), intent(in) :: x(:) !! first paired sample
-        real(dp), intent(in) :: y(:) !! second paired sample
+        !! n=size(x)=size(y)>=1; m=size(distribution)=(n!)**2.
+        real(dp), intent(in) :: x(:) !! shape (n); first paired sample
+        real(dp), intent(in) :: y(:) !! shape (n); second paired sample
         procedure(two_sample_statistic) :: statistic !! association statistic after re-pairing
-        real(dp), intent(out) :: distribution(:) !! complete exact null distribution
+        real(dp), intent(out) :: distribution(:) !! shape (m); complete exact null distribution
 
         integer :: b
         integer :: i
@@ -941,7 +964,8 @@ contains
 
     function monte_carlo_test_one_sample(x, rvs, statistic, state, n_resamples, &
             alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! observed sample
+        !! n=size(x)>=1; null_distribution has n_resamples>=1 elements on success.
+        real(dp), intent(in) :: x(:) !! shape (n); observed sample
         procedure(sample_generator) :: rvs !! null generator producing samples of size size(x)
         procedure(one_sample_statistic) :: statistic !! statistic applied to observed/generated samples
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by null simulation
@@ -979,8 +1003,10 @@ contains
 
     function monte_carlo_test_two_sample(x, y, rvs_x, rvs_y, statistic, state, &
             n_resamples, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! first observed sample
-        real(dp), intent(in) :: y(:) !! second observed sample
+        !! nx=size(x)>=1, ny=size(y)>=1; lengths are independent.
+        !! null_distribution has n_resamples>=1 elements on success.
+        real(dp), intent(in) :: x(:) !! shape (nx); first observed sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second observed sample
         procedure(sample_generator) :: rvs_x !! null generator for the first sample
         procedure(sample_generator) :: rvs_y !! null generator for the second sample
         procedure(two_sample_statistic) :: statistic !! statistic applied to observed/generated samples
@@ -1160,7 +1186,8 @@ contains
     end function unbiased_index
 
     logical function next_combination(combination, n) result(has_next)
-        integer, intent(inout) :: combination(:) !! increasing selected indices, modified to next combination
+        !! k=size(combination), 0<=k<=n; entries are strictly increasing in [1,n].
+        integer, intent(inout) :: combination(:) !! shape (k); increasing selected indices, modified to next combination
         integer, intent(in) :: n !! size of the full index set
 
         integer :: i
