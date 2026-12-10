@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3929 |
+| exports | 3935 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2638 |
+| array_adapters | 2644 |
 | elementwise | 1192 |
-| python | 3836 |
+| python | 3842 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2531,6 +2531,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_hypothesis_bridge | slices_ttest_ind |  |  | scifort_ttest_ind_slices_f64 |  | hypothesis_slices.ttest_ind |
 | scifort_hypothesis_bridge | slices_ttest_ind_from_stats |  |  | scifort_ttest_ind_from_stats_slices_f64 |  | hypothesis_slices.ttest_ind_from_stats |
 | scifort_hypothesis_bridge | slices_ttest_rel |  |  | scifort_ttest_rel_slices_f64 |  | hypothesis_slices.ttest_rel |
+| scifort_hypothesis_extended_bridge | slices_chi2_contingency |  |  | scifort_chi2_contingency_slices_f64 |  | hypothesis_slices.chi2_contingency |
+| scifort_hypothesis_extended_bridge | slices_chisquare |  |  | scifort_chisquare_slices_f64 |  | hypothesis_slices.chisquare |
+| scifort_hypothesis_extended_bridge | slices_fisher_exact |  |  | scifort_fisher_exact_slices_f64 |  | hypothesis_slices.fisher_exact |
+| scifort_hypothesis_extended_bridge | slices_power_divergence |  |  | scifort_power_divergence_slices_f64 |  | hypothesis_slices.power_divergence |
+| scifort_hypothesis_extended_bridge | slices_ranksums |  |  | scifort_ranksums_slices_f64 |  | hypothesis_slices.ranksums |
+| scifort_hypothesis_extended_bridge | slices_wilcoxon |  |  | scifort_wilcoxon_slices_f64 |  | hypothesis_slices.wilcoxon |
 | scifort_hypsecant_probability_bridge | hypsecant_cdf | scifort_hypsecant_cdf_f64 | scifort_hypsecant_cdf_vec_f64 |  | scifort_hypsecant_cdf_elementwise_f64 | hypsecant.cdf |
 | scifort_hypsecant_probability_bridge | hypsecant_isf | scifort_hypsecant_isf_f64 | scifort_hypsecant_isf_vec_f64 |  | scifort_hypsecant_isf_elementwise_f64 | hypsecant.isf |
 | scifort_hypsecant_probability_bridge | hypsecant_logcdf | scifort_hypsecant_logcdf_f64 | scifort_hypsecant_logcdf_vec_f64 |  | scifort_hypsecant_logcdf_elementwise_f64 | hypsecant.logcdf |

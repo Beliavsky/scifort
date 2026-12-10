@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2638,
+    "array_adapters": 2644,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3929,
-    "python": 3836,
+    "exports": 3935,
+    "python": 3842,
     "scalar": 1192
   },
   "procedures": [
@@ -17488,6 +17488,42 @@
       "module": "scifort_hypothesis_bridge",
       "procedure": "slices_ttest_rel",
       "python": "hypothesis_slices.ttest_rel"
+    },
+    {
+      "array_adapter": "scifort_chi2_contingency_slices_f64",
+      "module": "scifort_hypothesis_extended_bridge",
+      "procedure": "slices_chi2_contingency",
+      "python": "hypothesis_slices.chi2_contingency"
+    },
+    {
+      "array_adapter": "scifort_chisquare_slices_f64",
+      "module": "scifort_hypothesis_extended_bridge",
+      "procedure": "slices_chisquare",
+      "python": "hypothesis_slices.chisquare"
+    },
+    {
+      "array_adapter": "scifort_fisher_exact_slices_f64",
+      "module": "scifort_hypothesis_extended_bridge",
+      "procedure": "slices_fisher_exact",
+      "python": "hypothesis_slices.fisher_exact"
+    },
+    {
+      "array_adapter": "scifort_power_divergence_slices_f64",
+      "module": "scifort_hypothesis_extended_bridge",
+      "procedure": "slices_power_divergence",
+      "python": "hypothesis_slices.power_divergence"
+    },
+    {
+      "array_adapter": "scifort_ranksums_slices_f64",
+      "module": "scifort_hypothesis_extended_bridge",
+      "procedure": "slices_ranksums",
+      "python": "hypothesis_slices.ranksums"
+    },
+    {
+      "array_adapter": "scifort_wilcoxon_slices_f64",
+      "module": "scifort_hypothesis_extended_bridge",
+      "procedure": "slices_wilcoxon",
+      "python": "hypothesis_slices.wilcoxon"
     },
     {
       "bulk": "scifort_hypsecant_cdf_vec_f64",

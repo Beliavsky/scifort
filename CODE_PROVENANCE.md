@@ -14269,3 +14269,23 @@ Pearson helper; the native summary-count limit is also documented. Native
 executable tokens and import statements are unchanged. Structured contracts
 remain confined to seven reviewed bridge procedures. Generator/runtime code is
 unchanged. See `docs/hypothesis_c_api.md` for contracts and focused validation.
+
+## Rank and categorical hypothesis interfaces
+
+The extended hypothesis bridge, consuming manifest, Python facade additions and
+integration fixtures are original SciFort MIT code calling the existing native
+rank-sum, signed-rank, frequency-divergence and contingency routines. No external
+implementation, coefficient, approximation or dependency is imported or adapted.
+Existing numerical provenance and notices remain authoritative. Installed SciPy
+1.15.3 public functions and independent Python sign enumeration provide test
+references only. Lambda aliases are mapped from the existing inspected native
+`power_divergence_named` definitions.
+
+The bridges flatten native result types into staged caller buffers, preserve
+native Wilcoxon selection and deterministic exhaustive permutation, and guard
+integer variance products, degree-of-freedom arithmetic and marginal sums.
+Readable shape documentation covers nine native public/private procedures;
+native executable tokens and imports are unchanged. Structured contracts are
+confined to six reviewed bridge procedures. Generator/runtime implementation
+and production build scripts are unchanged. See
+`docs/hypothesis_extended_c_api.md` for contracts and validation.

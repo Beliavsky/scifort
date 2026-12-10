@@ -1,3 +1,17 @@
+## 2026-12-09 - Rank and categorical hypothesis interfaces
+
+- Add ranksums, Wilcoxon, chi-square, power-divergence, Fisher exact and
+  chi-square contingency C/Python methods; the hypothesis facade now has 13.
+- Preserve native method selection and numerical behavior, with explicit
+  integer-product/count guards, paired/independent omission, named lambda
+  values and staged mixed scalar/table outputs.
+- Document shape constraints in nine native public/private procedures.
+  Keep numerical statements and reusable generator/runtime code unchanged.
+- Add SciPy/sign-enumeration/native/C/C++ checks and cache individual objects
+  in the isolated integration fixture for focused adapter rebuilds.
+  All 19 focused tests pass in checked and optimized Windows builds; all 1,211
+  generated artifacts pass consistency checking.
+
 ## 2026-12-09 - Hypothesis-test C and Python interfaces
 
 - Add seven column-batch interfaces for one-sample, independent, summary and

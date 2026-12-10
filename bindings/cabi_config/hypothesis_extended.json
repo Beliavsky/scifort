@@ -1,0 +1,299 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/hypothesis_extended_bridge.f90",
+  "module": "scifort_hypothesis_extended_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_hypothesis_extended",
+  "header_guard": "SCIFORT_GENERATED_HYPOTHESIS_EXTENDED_H",
+  "functions": {},
+  "subroutines": {
+    "slices_ranksums": {
+      "symbol": "scifort_ranksums_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native ranksums over batches with staged caller outputs."
+    },
+    "slices_wilcoxon": {
+      "symbol": "scifort_wilcoxon_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "y": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "zstatistic": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "zstatistic"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native wilcoxon over batches with staged caller outputs."
+    },
+    "slices_chisquare": {
+      "symbol": "scifort_chisquare_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_categories",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "f_obs": [
+          "n_categories",
+          "n_slices"
+        ],
+        "f_exp": [
+          "n_categories",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native chisquare over batches with staged caller outputs."
+    },
+    "slices_power_divergence": {
+      "symbol": "scifort_power_divergence_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_categories",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "f_obs": [
+          "n_categories",
+          "n_slices"
+        ],
+        "f_exp": [
+          "n_categories",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native power_divergence over batches with staged caller outputs."
+    },
+    "slices_fisher_exact": {
+      "symbol": "scifort_fisher_exact_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "n_tables",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "table": [
+          "n_rows",
+          "n_cols",
+          "n_tables"
+        ],
+        "statistic": [
+          "n_tables"
+        ],
+        "pvalue": [
+          "n_tables"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native fisher_exact over batches with staged caller outputs."
+    },
+    "slices_chi2_contingency": {
+      "symbol": "scifort_chi2_contingency_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_rows",
+          "minimum": 1
+        },
+        {
+          "name": "n_cols",
+          "minimum": 1
+        },
+        {
+          "name": "n_tables",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "observed": [
+          "n_rows",
+          "n_cols",
+          "n_tables"
+        ],
+        "statistic": [
+          "n_tables"
+        ],
+        "pvalue": [
+          "n_tables"
+        ],
+        "dof": [
+          "n_tables"
+        ],
+        "expected_freq": [
+          "n_rows",
+          "n_cols",
+          "n_tables"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "dof",
+        "expected_freq"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native chi2_contingency over batches with staged caller outputs."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "x": "first observation columns",
+    "y": "second observation columns",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "nan_policy": "0 propagate; 1 omit independently; 2 reject NaNs",
+    "statistic": "normal rank-sum statistic",
+    "pvalue": "alternative p-value",
+    "status": "0 success; 1 invalid call; 2 rejected NaN; 3 staged result mismatch",
+    "has_y": "0 differences; 1 paired inputs",
+    "zero_code": "0 wilcox; 1 pratt; 2 zsplit",
+    "correction": "0 disabled; 1 enabled for asymptotic method",
+    "method_code": "0 auto; 1 exact; 2 asymptotic; 3 exhaustive permutation",
+    "zstatistic": "z statistic; NaN outside asymptotic mode",
+    "f_obs": "observed frequencies",
+    "f_exp": "expected frequencies; inactive when absent",
+    "has_exp": "0 uniform expectation; 1 supplied expectation",
+    "ddof": "signed degrees-of-freedom adjustment",
+    "lambda_": "finite Cressie-Read power",
+    "table": "integer tables, each 2 by 2",
+    "observed": "observed two-dimensional tables",
+    "dof": "degrees of freedom",
+    "expected_freq": "expectations",
+    "code": "validated alternative code",
+    "n_obs": "paired observations per column, at most 1023",
+    "n_x": "first independent sample length",
+    "n_y": "second independent sample length",
+    "n_slices": "independent column tests; zero permitted",
+    "n_categories": "categories per column",
+    "n_rows": "table row count",
+    "n_cols": "table column count",
+    "n_tables": "table count; zero permitted"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/hypothesis_extended_generated.f90",
+    "header": "include/scifort_generated_hypothesis_extended.h",
+    "coverage": "bindings/cabi_config/hypothesis_extended_coverage.json",
+    "shape_documentation": "docs/hypothesis_extended_shapes.md"
+  }
+}

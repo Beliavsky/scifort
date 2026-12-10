@@ -5593,6 +5593,16 @@ Spearman produces pairwise slice results rather than a correlation matrix.
 See the [hypothesis-test contract](../../docs/hypothesis_c_api.md) for examples,
 buffer rules, native numerical differences, shape contracts and validation.
 
+The same facade also provides `ranksums`, `wilcoxon`, `chisquare`,
+`power_divergence`, `fisher_exact` and `chi2_contingency`, for thirteen methods
+in total. Signed-rank calls expose native exact/asymptotic/auto and deterministic
+exhaustive-permutation methods; frequency tests accept optional expectations
+and named lambda values. Table methods use trailing row/column dimensions and
+leading batch dimensions, with integer degrees of freedom and expected tables
+returned for contingency tests. See the
+[rank and categorical contract](../../docs/hypothesis_extended_c_api.md) for
+native integer limits, method differences, layouts and focused checks.
+
 ## Descriptive statistics over array axes
 
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,

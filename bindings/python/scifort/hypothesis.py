@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: MIT
 """Batch native hypothesis tests using explicit column-slice C interfaces."""
 import math
+import operator
 
 import numpy as np
 
 from ._runtime import ArrayResult
-from .descriptive import _flag
+from .descriptive import _flag, _scalar
 from .reductions import _axes, _buffers
 
 
@@ -23,14 +24,139 @@ def _alternative(value):
     return names[value]
 
 
+def _signed_int(value, name):
+    if isinstance(value, (bool, np.bool_)):
+        raise TypeError(f'{name} must be an integer')
+    value = operator.index(value)
+    limits = np.iinfo(np.intc)
+    if not limits.min <= value <= limits.max:
+        raise ValueError(f'{name} must fit a C int')
+    return value
+
+
+def _lambda(value):
+    names = {'pearson': 1., 'log-likelihood': 0., 'freeman-tukey': -.5,
+             'mod-log-likelihood': -1., 'neyman': -2., 'cressie-read': 2./3.}
+    if value is None: return 1.
+    if isinstance(value, str):
+        if value not in names: raise ValueError('unknown power-divergence lambda alias')
+        return names[value]
+    value = _scalar(value, 'lambda_')
+    if not math.isfinite(value): raise ValueError('lambda_ must be finite')
+    return value
+
+
 class Hypothesis:
-    """Seven existing native tests with batched outputs and NumPy-style axes.
+    """Native hypothesis tests with batched outputs and NumPy-style axes.
 
     Results carry status and named statistic/pvalue arrays, plus df for t-tests.
     See docs/hypothesis_c_api.md for native numerical compatibility limits.
     """
     def __init__(self, slices):
         self._slices = slices
+
+    def ranksums(self, x, y, alternative='two-sided', axis=0, nan_policy='propagate',
+                  keepdims=False, out=None):
+        """Normal rank-sum approximation without tie correction."""
+        return self._samples('ranksums', x, y, axis, nan_policy, alternative, keepdims, out)
+
+    def wilcoxon(self, x, y=None, zero_method='wilcox', correction=False,
+                  alternative='two-sided', method='auto', axis=0, nan_policy='propagate',
+                  keepdims=False, out=None):
+        """Native signed-rank test; permutation means exhaustive sign enumeration."""
+        zero = {'wilcox': 0, 'pratt': 1, 'zsplit': 2}
+        methods = {'auto': 0, 'exact': 1, 'asymptotic': 2, 'permutation': 3}
+        if not isinstance(zero_method, str) or zero_method not in zero:
+            raise ValueError('zero_method must be wilcox, pratt or zsplit')
+        if not isinstance(method, str) or method not in methods:
+            raise ValueError('method must be auto, exact, asymptotic or permutation')
+        return self._samples('wilcoxon', x, y, axis, nan_policy, alternative, keepdims, out,
+                             has_y=int(y is not None), zero_code=zero[zero_method],
+                             correction=_flag(correction, 'correction'), method_code=methods[method])
+
+    def chisquare(self, f_obs, f_exp=None, ddof=0, axis=0, nan_policy='propagate',
+                   keepdims=False, out=None):
+        """Category-frequency tests with optional expected frequencies."""
+        return self._frequency('chisquare', f_obs, f_exp, ddof, axis, nan_policy, keepdims, out)
+
+    def power_divergence(self, f_obs, f_exp=None, ddof=0, axis=0, lambda_=None,
+                         nan_policy='propagate', keepdims=False, out=None):
+        """Cressie-Read tests; accepts the six native/SciPy lambda aliases."""
+        return self._frequency('power_divergence', f_obs, f_exp, ddof, axis, nan_policy,
+                               keepdims, out, lambda_=_lambda(lambda_))
+
+    def _frequency(self, method, f_obs, f_exp, ddof, axis, nan_policy, keepdims, out, **options):
+        a = _real(f_obs)
+        b = np.zeros_like(a) if f_exp is None else _real(f_exp)
+        a, b = np.broadcast_arrays(a, b)
+        return self._samples(method, a, b, axis, nan_policy, 'two-sided', keepdims, out,
+                             has_exp=int(f_exp is not None), ddof=_signed_int(ddof, 'ddof'), **options)
+
+    def fisher_exact(self, table, alternative='two-sided', out=None):
+        """Exact tests for integer tables with trailing shape (2,2)."""
+        return self._tables('fisher_exact', table, out, alternative_code=_alternative(alternative))
+
+    def chi2_contingency(self, observed, correction=True, lambda_=None, out=None):
+        """Tests of trailing two-dimensional tables, with integer dof and expected frequencies."""
+        return self._tables('chi2_contingency', observed, out,
+                             correction=_flag(correction, 'correction'), lambda_=_lambda(lambda_))
+
+    def _tables(self, method, observed, out, **options):
+        original = np.asarray(observed)
+        fisher = method == 'fisher_exact'
+        maximum = np.iinfo(np.intc).max
+        if not 2 <= original.ndim <= 15:
+            raise ValueError('tables require rank two through fifteen, with trailing row/column axes')
+        if fisher:
+            if original.dtype.kind not in 'iu':
+                raise TypeError('Fisher tables require integer counts')
+            if original.shape[-2:] != (2, 2):
+                raise ValueError('Fisher tables must have trailing shape (2,2)')
+            if np.any(original < np.iinfo(np.intc).min) or np.any(original > maximum):
+                raise ValueError('table counts must fit a C int')
+            positive = np.all(original >= 0, axis=(-2, -1))
+            totals = np.sum(original.astype(np.int64), axis=(-2, -1))
+            if np.any(positive & (totals > maximum//2)):
+                raise ValueError('twice each nonnegative table total must fit a C int')
+        else:
+            _real(original)
+        shape = original.shape[:-2]
+        nr, nc = original.shape[-2:]
+        nt = math.prod(shape)
+        if not nr or not nc or max(nr, nc, nt, nr*nc, original.size) > maximum:
+            raise ValueError('table extents must be positive and packed counts must fit a C int')
+        fields = {'statistic': np.float64, 'pvalue': np.float64}
+        shapes = {k: shape for k in fields}
+        if not fisher:
+            fields.update(dof=np.intc, expected_freq=np.float64)
+            shapes.update(dof=shape, expected_freq=original.shape)
+        # _buffers accepts one logical shape; validate each shape while retaining
+        # cross-output alias checks for the mixed scalar/table results.
+        if out is not None and (not isinstance(out, dict) or set(out) != set(fields)):
+            raise ValueError('out must contain every requested result field')
+        buffers = {}
+        if out is not None:
+            for key, dtype in fields.items():
+                checked = _buffers({key: out[key]}, shapes[key], {key: dtype},
+                                   (original, *buffers.values()))
+                buffers.update(checked)
+        packed = np.array(np.moveaxis(original, (-2, -1), (0, 1)).reshape((nr, nc, nt), order='C'),
+                          dtype=np.intc if fisher else np.float64, order='F', copy=True)
+        # Batch coordinates are packed in C order. Stage every result before
+        # copying to potentially Fortran-contiguous caller buffers.
+        result = getattr(self._slices, method)(packed, **options)
+        values = {}
+        for key, value in result.outputs.items():
+            if key == 'expected_freq':
+                value = np.moveaxis(value.reshape((nr, nc)+shape, order='C'), (0, 1), (-2, -1))
+            else:
+                value = value.reshape(shape, order='C')
+            values[key] = value
+        if buffers:
+            if result.status == 0:
+                for key in fields: buffers[key][...] = values[key]
+            values = buffers
+        return ArrayResult(result.status, values)
 
     def ttest_1samp(self, x, popmean, axis=0, nan_policy='propagate',
                     alternative='two-sided', keepdims=False, out=None):
@@ -77,7 +203,8 @@ class Hypothesis:
         axes = tuple(sorted(_axes(axis, rank)))
         retained = tuple(i for i in range(rank) if i not in axes)
         shape = np.broadcast_shapes(*(tuple(a.shape[i] for i in retained) for a in arrays))
-        if method in ('ttest_rel', 'pearsonr', 'spearmanr'):
+        if len(arrays) == 2 and method in ('ttest_rel', 'pearsonr', 'spearmanr', 'wilcoxon',
+                                          'chisquare', 'power_divergence'):
             if any(arrays[0].shape[i] != arrays[1].shape[i] for i in axes):
                 raise ValueError('paired samples require identical extents along reduced axes')
         if not isinstance(keepdims, (bool, np.bool_)):
@@ -96,6 +223,10 @@ class Hypothesis:
         if ((method == 'spearmanr' and rows[0] > maximum//2) or
                 (method == 'mannwhitneyu' and sum(rows) > maximum//2)):
             raise ValueError('twice the ranked observation count must fit a C int')
+        if method == 'ranksums' and (sum(rows) > maximum//2 or rows[0]*rows[1]*(sum(rows)+1) > maximum):
+            raise ValueError('native rank-sum integer variance product exceeds the C-int range')
+        if method == 'wilcoxon' and rows[0] > 1023:
+            raise ValueError('native Wilcoxon integer products require at most 1023 observations')
         if method == 'ttest_1samp':
             popmean = _real(options.pop('popmean'))
             originals.append(popmean)
@@ -108,6 +239,7 @@ class Hypothesis:
             sizes = iter(shape)
             target = tuple(1 if i in axes else next(sizes) for i in range(rank))
         fields = ('statistic', 'pvalue', 'df') if method.startswith('ttest') else ('statistic', 'pvalue')
+        if method == 'wilcoxon': fields = ('statistic', 'pvalue', 'zstatistic')
         buffers = _buffers(out, target, dict.fromkeys(fields, np.float64), originals)
         packed = []
         for a, n in zip(arrays, rows):
@@ -117,12 +249,18 @@ class Hypothesis:
             packed.append(np.array(np.transpose(np.broadcast_to(a, expanded), axes+retained).reshape(
                 (n, columns), order='F'), dtype=np.float64, order='F', copy=True))
         if y is not None:
-            options['y'] = packed[1]
+            options['f_exp' if method in ('chisquare', 'power_divergence') else 'y'] = packed[1]
+        elif method == 'wilcoxon':
+            options['y'] = np.zeros_like(packed[0], order='F')
         raw_out = {k: v.reshape(columns, order='F') for k, v in buffers.items()} if buffers else None
-        result = getattr(self._slices, method)(packed[0], alternative_code=alternative_code,
-                    nan_policy=policies[nan_policy], out=raw_out, **options)
+        if method not in ('chisquare', 'power_divergence'):
+            options['alternative_code'] = alternative_code
+        result = getattr(self._slices, method)(packed[0], nan_policy=policies[nan_policy],
+                                              out=raw_out, **options)
         if result.status == 2:
             raise ValueError('observations contain NaN')
+        if result.status == 1 and method in ('chisquare', 'power_divergence'):
+            raise ValueError('invalid native frequency-test degrees-of-freedom adjustment')
         values = buffers if buffers else {k: v.reshape(target, order='F') for k, v in result.outputs.items()}
         return ArrayResult(result.status, values)
 

@@ -1,6 +1,9 @@
 # Hypothesis-test C and Python interfaces
 
-`api.hypothesis` exposes seven existing native hypothesis tests. The bridge
+`api.hypothesis` exposes thirteen existing native hypothesis tests. This page
+describes the first seven; the six additional rank/categorical methods are in
+the [extended interface contract](hypothesis_extended_c_api.md). The validation
+results below record the initial seven-method batch. The bridge
 unpacks native derived-type results into named, caller-owned binary64 arrays;
 no derived-type layout crosses the C boundary. Numerical formulas, native
 public names and existing C symbols are unchanged. Generator implementation

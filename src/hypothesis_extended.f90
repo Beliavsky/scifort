@@ -169,8 +169,9 @@ contains
     end function make_sample_group
 
     function ranksums(x, y, alternative) result(result_value)
-        real(dp), intent(in) :: x(:) !! first independent sample
-        real(dp), intent(in) :: y(:) !! second independent sample
+        !! nx=size(x), ny=size(y); independent lengths, each >=1 for valid results.
+        real(dp), intent(in) :: x(:) !! shape (nx); first independent sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second independent sample
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         type(ranksums_result) :: result_value
 
@@ -311,8 +312,9 @@ contains
     end function friedmanchisquare
 
     function wilcoxon(x, y, zero_method, correction, alternative, method) result(result_value)
-        real(dp), intent(in) :: x(:) !! differences, or first paired sample when y is present
-        real(dp), intent(in), optional :: y(:) !! optional second paired sample
+        !! n=size(x); when present, size(y)=n; n>=1 for valid results.
+        real(dp), intent(in) :: x(:) !! shape (n); differences, or first paired sample when y is present
+        real(dp), intent(in), optional :: y(:) !! shape (n); optional second paired sample
         character(len=*), intent(in), optional :: zero_method !! wilcox, pratt, or zsplit
         logical, intent(in), optional :: correction !! apply asymptotic continuity correction
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
@@ -412,8 +414,9 @@ contains
     end function wilcoxon
 
     function power_divergence(f_obs, f_exp, ddof, lambda_) result(result_value)
-        real(dp), intent(in) :: f_obs(:) !! observed category frequencies
-        real(dp), intent(in), optional :: f_exp(:) !! expected frequencies; uniform when absent
+        !! n=size(f_obs); size(f_exp)=n when present; n>=1 for valid results.
+        real(dp), intent(in) :: f_obs(:) !! shape (n); observed category frequencies
+        real(dp), intent(in), optional :: f_exp(:) !! shape (n); expected frequencies; uniform when absent
         integer, intent(in), optional :: ddof !! delta degrees of freedom, default zero
         real(dp), intent(in), optional :: lambda_ !! Cressie-Read lambda, default one
         type(power_divergence_result) :: result_value
@@ -513,8 +516,9 @@ contains
     end function power_divergence
 
     function power_divergence_named(f_obs, f_exp, ddof, lambda_name) result(result_value)
-        real(dp), intent(in) :: f_obs(:) !! observed category frequencies
-        real(dp), intent(in), optional :: f_exp(:) !! expected frequencies; uniform when absent
+        !! n=size(f_obs); size(f_exp)=n when present; n>=1 for valid results.
+        real(dp), intent(in) :: f_obs(:) !! shape (n); observed category frequencies
+        real(dp), intent(in), optional :: f_exp(:) !! shape (n); expected frequencies; uniform when absent
         integer, intent(in), optional :: ddof !! delta degrees of freedom, default zero
         character(len=*), intent(in) :: lambda_name !! SciPy Cressie-Read alias
         type(power_divergence_result) :: result_value
@@ -555,8 +559,9 @@ contains
     end function power_divergence_named
 
     function chisquare(f_obs, f_exp, ddof) result(result_value)
-        real(dp), intent(in) :: f_obs(:) !! observed category frequencies
-        real(dp), intent(in), optional :: f_exp(:) !! expected frequencies; uniform when absent
+        !! n=size(f_obs); size(f_exp)=n when present; n>=1 for valid results.
+        real(dp), intent(in) :: f_obs(:) !! shape (n); observed category frequencies
+        real(dp), intent(in), optional :: f_exp(:) !! shape (n); expected frequencies; uniform when absent
         integer, intent(in), optional :: ddof !! delta degrees of freedom, default zero
         type(power_divergence_result) :: result_value
 
@@ -638,7 +643,8 @@ contains
     end function fisher_exact
 
     function contingency_expected_freq(observed) result(expected)
-        real(dp), intent(in) :: observed(:, :) !! nonnegative contingency-table frequencies
+        !! nr=size(observed,1), nc=size(observed,2); valid tables require nr>=1, nc>=1.
+        real(dp), intent(in) :: observed(:, :) !! shape (nr,nc); nonnegative contingency-table frequencies
         real(dp), allocatable :: expected(:, :)
 
         integer :: i
@@ -673,7 +679,8 @@ contains
     end function contingency_expected_freq
 
     function chi2_contingency(observed, correction, lambda_) result(result_value)
-        real(dp), intent(in) :: observed(:, :) !! nonnegative two-dimensional table
+        !! nr=size(observed,1), nc=size(observed,2); valid tables require nr>=1, nc>=1.
+        real(dp), intent(in) :: observed(:, :) !! shape (nr,nc); nonnegative two-dimensional table
         logical, intent(in), optional :: correction !! use Yates correction when dof is one
         real(dp), intent(in), optional :: lambda_ !! Cressie-Read lambda, default Pearson one
         type(chi2_contingency_result) :: result_value
@@ -1009,7 +1016,8 @@ contains
     end function fligner
 
     subroutine wilcoxon_components(d, zero_method, r_plus, r_minus, mn, se, rank_count, n_zero, has_ties)
-        real(dp), intent(in) :: d(:) !! paired differences
+        !! n=size(d); differences with n=0 are permitted; outputs describe the empty rank set.
+        real(dp), intent(in) :: d(:) !! shape (n); paired differences
         character(len=*), intent(in) :: zero_method !! validated zero method
         real(dp), intent(out) :: r_plus !! sum of positive ranks
         real(dp), intent(out) :: r_minus !! sum of negative ranks
@@ -1133,7 +1141,8 @@ contains
     end function wilcoxon_exact_pvalue
 
     function wilcoxon_permutation_pvalue(d, zero_method, observed_r_plus, alternative) result(pvalue)
-        real(dp), intent(in) :: d(:) !! paired differences, at most 22 entries
+        !! n=size(d), 0<=n<=22; each sign combination is enumerated deterministically.
+        real(dp), intent(in) :: d(:) !! shape (n); paired differences, at most 22 entries
         character(len=*), intent(in) :: zero_method !! validated zero treatment
         real(dp), intent(in) :: observed_r_plus !! observed positive rank sum
         character(len=*), intent(in) :: alternative !! validated alternative
