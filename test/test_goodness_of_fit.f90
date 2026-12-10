@@ -83,6 +83,12 @@ program test_goodness_of_fit
     call check_close('cvm2 exact pvalue', rr%pvalue, cvm_ref(4), 3.0e-15_dp, failures)
     rr = cramervonmises_2samp(cvm_x, cvm_y, method='asymptotic')
     call check_close('cvm2 asymptotic pvalue', rr%pvalue, cvm_ref(5), 3.0e-15_dp, failures)
+    rr = cramervonmises_2samp(cvm_x([7,2,5,1,6,3,4]), cvm_y([3,6,1,5,2,4]), method='exact')
+    call check_close('cvm2 permuted statistic', rr%statistic, cvm_ref(3), 3.0e-15_dp, failures)
+    call check_close('cvm2 permuted exact pvalue', rr%pvalue, cvm_ref(4), 3.0e-15_dp, failures)
+    rr = cramervonmises_2samp(cvm_x(7:1:-1), cvm_y(6:1:-1), method='asymptotic')
+    call check_close('cvm2 reversed statistic', rr%statistic, cvm_ref(3), 3.0e-15_dp, failures)
+    call check_close('cvm2 reversed asymptotic pvalue', rr%pvalue, cvm_ref(5), 3.0e-15_dp, failures)
 
     sr = shapiro(shap_x)
     call check_close('shapiro statistic', sr%statistic, shapiro_ref(1), 2.0e-15_dp, failures)

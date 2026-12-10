@@ -1,0 +1,342 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/hypothesis_edf_bridge.f90",
+  "module": "scifort_hypothesis_edf_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_hypothesis_edf",
+  "header_guard": "SCIFORT_GENERATED_HYPOTHESIS_EDF_H",
+  "functions": {},
+  "subroutines": {
+    "slices_ks_1samp": {
+      "symbol": "scifort_ks_1samp_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native ks_1samp with staged caller-owned results."
+    },
+    "slices_cramervonmises": {
+      "symbol": "scifort_cramervonmises_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native cramervonmises with staged caller-owned results."
+    },
+    "slices_ks_2samp": {
+      "symbol": "scifort_ks_2samp_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native ks_2samp with staged caller-owned results."
+    },
+    "slices_cramervonmises_2samp": {
+      "symbol": "scifort_cramervonmises_2samp_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native cramervonmises_2samp with staged caller-owned results."
+    },
+    "slices_obrientransform": {
+      "symbol": "scifort_obrientransform_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "transformed": [
+          "n_values",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "transformed"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native obrientransform with staged caller-owned results."
+    },
+    "slices_goodness_of_fit": {
+      "symbol": "scifort_goodness_of_fit_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_options",
+          "minimum": 0
+        },
+        {
+          "name": "n_fit",
+          "minimum": 0
+        },
+        {
+          "name": "n_null",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "parameter_flags": [
+          "n_options"
+        ],
+        "parameters": [
+          "n_options"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "fit_params": [
+          "n_fit",
+          "n_slices"
+        ],
+        "null_distribution": [
+          "n_null",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status",
+        "fit_params",
+        "null_distribution"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native goodness_of_fit with staged caller-owned results.",
+      "dimension_inputs": {
+        "n_fit": "fit_count",
+        "n_null": "n_mc_samples"
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "x": "first observation columns",
+    "y": "second independent observation columns",
+    "dist_code": "0 norm; 1 expon; 2 uniform",
+    "loc": "finite reference location",
+    "scale": "finite positive reference scale",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "method_code": "0 auto; 1 exact; 2 approximate KS1 only; 3 asymptotic",
+    "nan_policy": "0 propagate; 1 omit independently; 2 reject NaNs",
+    "statistic": "native test statistic",
+    "pvalue": "native p-value",
+    "statistic_location": "observation at the KS extremum",
+    "statistic_sign": "1 D-plus; -1 D-minus; 0 invalid",
+    "n_obs": "observations per column; zero permitted",
+    "n_x": "first sample length; zero permitted",
+    "n_y": "second sample length; zero permitted",
+    "n_slices": "independent batch columns; zero permitted",
+    "status": "0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch; 4 invalid RNG",
+    "values": "concatenated independent groups by column",
+    "lengths": "nonnegative group lengths summing to packed length",
+    "transformed": "OBrien transformed values; omitted NaNs retain their positions",
+    "n_values": "packed group length",
+    "n_groups": "group count",
+    "state": "caller-owned int64 RNG components",
+    "statistic_code": "0 AD; 1 KS; 2 Cramer-von Mises; 3 Filliben",
+    "parameter_flags": "0 absent; 1 present; known loc/scale, fitted loc/scale, guessed loc/scale",
+    "parameters": "parameter values in the same order; absent values ignored",
+    "n_options": "parameter-slot count; must be 6",
+    "n_mc_samples": "Monte Carlo sample count, 1 through INT_MAX-1",
+    "fit_count": "fitted-parameter count; must be 2",
+    "n_fit": "fitted-parameter count",
+    "n_null": "null-distribution draw count",
+    "native_status": "per-column native numerical status",
+    "fit_params": "null draw location followed by scale",
+    "null_distribution": "native Monte Carlo test statistics by column"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/hypothesis_edf_generated.f90",
+    "header": "include/scifort_generated_hypothesis_edf.h",
+    "coverage": "bindings/cabi_config/hypothesis_edf_coverage.json",
+    "shape_documentation": "docs/hypothesis_edf_shapes.md"
+  }
+}

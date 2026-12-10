@@ -5620,6 +5620,15 @@ optional native table interpolation (a SciFort extension). See the
 [normality contract](../../docs/hypothesis_normality_c_api.md) for result layouts,
 sample-size limits, compatibility details and focused checks.
 
+The hypothesis facade now also provides one-/two-sample KS and Cramer-von
+Mises tests, OBrien transformations and refitting Monte Carlo goodness-of-fit,
+bringing it to 31 methods. One-sample references initially cover fixed normal,
+exponential and uniform families. Monte Carlo calls require an explicit
+library-bound stream and return the null distribution and fitted parameters.
+See the [EDF/Monte Carlo contract](../../docs/hypothesis_edf_c_api.md) for
+supported families, exact-method limits, ragged transformed arrays, RNG/error
+semantics and the corrected native two-sample CvM ordering behavior.
+
 ## Descriptive statistics over array axes
 
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,

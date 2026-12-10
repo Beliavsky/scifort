@@ -22228,10 +22228,15 @@
         "bindings/cabi_config/hypothesis.json",
         "bindings/cabi_config/hypothesis_extended.json",
         "bindings/cabi_config/hypothesis_groups.json",
-        "bindings/cabi_config/hypothesis_normality.json"
+        "bindings/cabi_config/hypothesis_normality.json",
+        "bindings/cabi_config/hypothesis_edf.json"
       ],
       "prefix": "slices_",
-      "defaults": {},
+      "defaults": {
+        "slices_goodness_of_fit": {
+          "fit_count": 2
+        }
+      },
       "output_dimensions": {
         "slices_anderson": {
           "n_levels": 5,

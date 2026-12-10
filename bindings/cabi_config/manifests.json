@@ -234,5 +234,6 @@
   "hypothesis.json",
   "hypothesis_extended.json",
   "hypothesis_groups.json",
-  "hypothesis_normality.json"
+  "hypothesis_normality.json",
+  "hypothesis_edf.json"
 ]

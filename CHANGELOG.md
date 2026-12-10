@@ -1,3 +1,21 @@
+## 2026-12-10 - EDF and Monte Carlo hypothesis interfaces
+
+- Add one-/two-sample KS and Cramer-von Mises C/Python methods, packed OBrien
+  transformations and refitting Monte Carlo goodness-of-fit: 31 facade methods.
+- Support fixed normal/exponential/uniform references, array axes, independent
+  lengths, native method limits, NaN omission and staged caller-owned results.
+  Preserve explicit RNG state, fitting options, null distributions and native
+  numerical statuses; validate output sizes before stream advancement.
+- Correct native two-sample CvM ordering by sorting private within-group pooled
+  sections before ranking. Unsorted/permuted inputs now agree with sorted
+  references; add native/Python permutation, reversal and tied-data coverage.
+- Document dimensions/capacities in 14 native public/private procedures.
+  Preserve licenses and provenance; reusable generator/runtime code is unchanged.
+  Focused checks and numerical/ABI limits are in `docs/hypothesis_edf_c_api.md`.
+- All 44 focused tests pass in checked and optimized Windows builds; final
+  multidimensional layout/stream checks also pass in both profiles. All 1,223
+  generated artifacts are consistent; native/C/C++ stream and result checks pass.
+
 ## 2026-12-10 - Normality and fitted-family hypothesis interfaces
 
 - Add skewness, kurtosis, omnibus normality, Jarque-Bera, Shapiro-Wilk and

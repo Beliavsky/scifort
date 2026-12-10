@@ -8,6 +8,7 @@ import numpy as np
 from ._runtime import ArrayResult
 from .descriptive import _flag, _scalar
 from .reductions import _axes, _buffers
+from .hypothesis_edf import HypothesisEDF
 
 
 def _real(value):
@@ -46,7 +47,7 @@ def _lambda(value):
     return value
 
 
-class Hypothesis:
+class Hypothesis(HypothesisEDF):
     """Native hypothesis tests with batched outputs and NumPy-style axes.
 
     Results carry status and named statistic/pvalue arrays, plus df for t-tests.

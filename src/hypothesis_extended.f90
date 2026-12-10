@@ -104,7 +104,10 @@ module scifort_hypothesis_extended
 contains
 
     pure function obrientransform_sample(sample) result(transformed)
-        real(dp), intent(in) :: sample(:) !! observations in one factor level
+        !! Transform one factor level for the OBrien variance-homogeneity procedure.
+        !! n=size(sample)>=0; n>=3 finite observations for valid results.
+        !! Empty input returns empty output; (n-1)*(n-2) must fit a default integer.
+        real(dp), intent(in) :: sample(:) !! shape (n); observations in one factor level
         real(dp) :: transformed(size(sample))
 
         integer :: n
@@ -146,7 +149,10 @@ contains
     end function obrientransform_sample
 
     function obrientransform_groups(groups) result(transformed)
-        type(sample_group), intent(in) :: groups(:) !! factor levels, which may have different sizes
+        !! Apply OBrien transformations to ragged factor levels independently.
+        !! k=size(groups)>=0; component lengths may differ and may be zero.
+        !! Unallocated input components become allocated empty result components.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent factor levels
         type(sample_group), allocatable :: transformed(:)
 
         integer :: i

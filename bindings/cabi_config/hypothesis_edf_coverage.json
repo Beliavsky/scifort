@@ -1,0 +1,503 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "arguments": [
+        "x",
+        "dist_code",
+        "loc",
+        "scale",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_cramervonmises",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cramervonmises_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "arguments": [
+        "x",
+        "y",
+        "method_code",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "status"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_slices": 0,
+        "n_x": 0,
+        "n_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_cramervonmises_2samp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_slices": 0,
+          "n_x": 0,
+          "n_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cramervonmises_2samp_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status",
+        "fit_params",
+        "null_distribution"
+      ],
+      "arguments": [
+        "x",
+        "state",
+        "dist_code",
+        "statistic_code",
+        "n_mc_samples",
+        "parameter_flags",
+        "parameters",
+        "nan_policy",
+        "fit_count",
+        "statistic",
+        "pvalue",
+        "native_status",
+        "fit_params",
+        "null_distribution",
+        "status"
+      ],
+      "dimension_inputs": {
+        "n_fit": "fit_count",
+        "n_null": "n_mc_samples"
+      },
+      "dimension_order": [
+        "n_obs",
+        "n_slices",
+        "n_options",
+        "n_fit",
+        "n_null"
+      ],
+      "dimensions": {
+        "n_fit": 0,
+        "n_null": 1,
+        "n_obs": 0,
+        "n_options": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_goodness_of_fit",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_fit": {
+            "argument": "fit_params",
+            "axis": 1
+          },
+          "n_null": {
+            "argument": "null_distribution",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_options": {
+            "argument": "parameter_flags",
+            "axis": null
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_fit": 0,
+          "n_null": 1,
+          "n_obs": 0,
+          "n_options": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "fit_params": [
+          "n_fit",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "null_distribution": [
+          "n_null",
+          "n_slices"
+        ],
+        "parameter_flags": [
+          "n_options"
+        ],
+        "parameters": [
+          "n_options"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 4,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_goodness_of_fit_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "arguments": [
+        "x",
+        "dist_code",
+        "loc",
+        "scale",
+        "alternative_code",
+        "method_code",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_ks_1samp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ks_1samp_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign"
+      ],
+      "arguments": [
+        "x",
+        "y",
+        "alternative_code",
+        "method_code",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "statistic_location",
+        "statistic_sign",
+        "status"
+      ],
+      "dimension_order": [
+        "n_x",
+        "n_y",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_slices": 0,
+        "n_x": 0,
+        "n_y": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_ks_2samp",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          },
+          "n_x": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_y": {
+            "argument": "y",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_slices": 0,
+          "n_x": 0,
+          "n_y": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "statistic_location": [
+          "n_slices"
+        ],
+        "statistic_sign": [
+          "n_slices"
+        ],
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_ks_2samp_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "transformed"
+      ],
+      "arguments": [
+        "values",
+        "lengths",
+        "nan_policy",
+        "transformed",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values",
+        "n_groups",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_groups": 0,
+        "n_slices": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_obrientransform",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_groups": {
+            "argument": "lengths",
+            "axis": null
+          },
+          "n_slices": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_groups": 0,
+          "n_slices": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lengths": [
+          "n_groups"
+        ],
+        "transformed": [
+          "n_values",
+          "n_slices"
+        ],
+        "values": [
+          "n_values",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_obrientransform_slices_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/hypothesis_edf_bridge.f90",
+  "source_sha256": "7cd61c3dd1da422bac8fae643e51ded72da766f8e3add1b1c4b226593a79ddc7"
+}

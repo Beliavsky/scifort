@@ -96,7 +96,9 @@ contains
 
     function goodness_of_fit(data, distribution, state, statistic, n_mc_samples, &
         known_loc, known_scale, fit_loc, fit_scale, guess_loc, guess_scale) result(res)
-        real(dp), intent(in) :: data(:) !! finite observations to compare with a distribution family
+        !! Refit simulated samples from a fitted null family to calibrate an EDF statistic.
+        !! n=size(data)>=2; finite observations; 2*n and m+1 must fit, m=n_mc_samples.
+        real(dp), intent(in) :: data(:) !! shape (n); finite observations to compare with a distribution family
         character(len=*), intent(in) :: distribution !! norm, expon, or uniform
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by Monte Carlo draws
         character(len=*), intent(in), optional :: statistic !! ad, ks, cvm, or filliben (default ad)
@@ -218,7 +220,9 @@ contains
     end function goodness_of_fit
 
     subroutine fit_gof_family(data, distribution, fixed_loc, fixed_scale, params, status)
-        real(dp), intent(in) :: data(:) !! sample whose free parameters are fitted
+        !! Fit free null-family parameters while preserving specified fixed coordinates.
+        !! n=size(data)>=2; finite observations; params has location and scale.
+        real(dp), intent(in) :: data(:) !! shape (n); sample whose free parameters are fitted
         character(len=*), intent(in) :: distribution !! validated family name
         logical, intent(in) :: fixed_loc !! whether params(1) is held fixed
         logical, intent(in) :: fixed_scale !! whether params(2) is held fixed
@@ -275,7 +279,9 @@ contains
     end subroutine fit_gof_family
 
     function gof_statistic_value(data, distribution, params, statistic) result(value)
-        real(dp), intent(in) :: data(:) !! finite sample
+        !! Evaluate an EDF or Filliben statistic against specified reference parameters.
+        !! n=size(data)>=2; 2*n must fit; params has location and scale.
+        real(dp), intent(in) :: data(:) !! shape (n); finite sample
         character(len=*), intent(in) :: distribution !! validated family name
         real(dp), intent(in) :: params(2) !! fitted [loc, scale]
         character(len=*), intent(in) :: statistic !! validated statistic name
@@ -346,10 +352,12 @@ contains
     end function gof_statistic_value
 
     subroutine draw_gof_sample(state, distribution, params, sample)
+        !! Draw one null sample using inverse CDFs and the explicit uniform stream.
+        !! n=size(sample)>=0; empty output leaves the stream unchanged.
         type(rng_state), intent(inout) :: state !! RNG state advanced by the generated sample
         character(len=*), intent(in) :: distribution !! validated family name
         real(dp), intent(in) :: params(2) !! [loc, scale] of the null distribution
-        real(dp), intent(out) :: sample(:) !! generated observations
+        real(dp), intent(out) :: sample(:) !! shape (n); generated observations
 
         integer :: i
 
@@ -601,7 +609,9 @@ contains
     end function jarque_bera
 
     function ks_1samp(x, cdf, alternative, method) result(res)
-        real(dp), intent(in) :: x(:) !! observations from a continuous distribution
+        !! Compare one empirical CDF with a supplied continuous reference CDF.
+        !! n=size(x)>=1; finite observations; sorting indices must fit.
+        real(dp), intent(in) :: x(:) !! shape (n); observations from a continuous distribution
         procedure(cdf_callback) :: cdf !! reference cumulative distribution function
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         character(len=*), intent(in), optional :: method !! auto, exact, approx, or asymp
@@ -692,8 +702,10 @@ contains
     end function ks_1samp
 
     function ks_2samp(data1, data2, alternative, method) result(res)
-        real(dp), intent(in) :: data1(:) !! first independent sample
-        real(dp), intent(in) :: data2(:) !! second independent sample
+        !! Compare two independent empirical CDFs with exact or asymptotic probabilities.
+        !! nx=size(data1)>=1; ny=size(data2)>=1; nx+ny+1 must fit.
+        real(dp), intent(in) :: data1(:) !! shape (nx); first independent sample
+        real(dp), intent(in) :: data2(:) !! shape (ny); second independent sample
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         character(len=*), intent(in), optional :: method !! auto, exact, or asymp
         type(kstest_result) :: res
@@ -807,7 +819,9 @@ contains
     end function ks_2samp
 
     function kstest_one_sample(x, cdf, alternative, method) result(res)
-        real(dp), intent(in) :: x(:) !! one sample
+        !! Dispatch the one-sample form of the native KS generic.
+        !! n=size(x)>=1; same contract as ks_1samp.
+        real(dp), intent(in) :: x(:) !! shape (n); one sample
         procedure(cdf_callback) :: cdf !! reference cumulative distribution function
         character(len=*), intent(in), optional :: alternative !! alternative hypothesis
         character(len=*), intent(in), optional :: method !! p-value method
@@ -817,8 +831,10 @@ contains
     end function kstest_one_sample
 
     function kstest_two_sample(x, y, alternative, method) result(res)
-        real(dp), intent(in) :: x(:) !! first sample
-        real(dp), intent(in) :: y(:) !! second sample
+        !! Dispatch the two-sample form of the native KS generic.
+        !! nx=size(x)>=1; ny=size(y)>=1; same contract as ks_2samp.
+        real(dp), intent(in) :: x(:) !! shape (nx); first sample
+        real(dp), intent(in) :: y(:) !! shape (ny); second sample
         character(len=*), intent(in), optional :: alternative !! alternative hypothesis
         character(len=*), intent(in), optional :: method !! p-value method
         type(kstest_result) :: res
@@ -827,7 +843,9 @@ contains
     end function kstest_two_sample
 
     function cramervonmises(rvs, cdf) result(res)
-        real(dp), intent(in) :: rvs(:) !! observations, at least two
+        !! Compare an empirical CDF with a continuous reference using squared CDF deviations.
+        !! n=size(rvs)>=2; 2*n and sorting indices must fit.
+        real(dp), intent(in) :: rvs(:) !! shape (n); observations, at least two
         procedure(cdf_callback) :: cdf !! reference cumulative distribution function
         type(significance_result) :: res
 
@@ -860,8 +878,11 @@ contains
     end function cramervonmises
 
     function cramervonmises_2samp(x, y, method) result(res)
-        real(dp), intent(in) :: x(:) !! first sample, at least two observations
-        real(dp), intent(in) :: y(:) !! second sample, at least two observations
+        !! Compare independent samples using pooled midranks, independent of input ordering.
+        !! nx=size(x)>=2; ny=size(y)>=2; N=nx+ny; k=nx*ny.
+        !! Default-integer k*N, 4*k*N, N*N and 3*(nx*nx+ny*ny)+2*k must fit.
+        real(dp), intent(in) :: x(:) !! shape (nx); first sample, at least two observations
+        real(dp), intent(in) :: y(:) !! shape (ny); second sample, at least two observations
         character(len=*), intent(in), optional :: method !! auto, exact, or asymptotic
         type(significance_result) :: res
 
@@ -896,6 +917,9 @@ contains
         allocate(pooled(n_total))
         pooled(1:nx) = x
         pooled(nx + 1:) = y
+        ! Within-group ranks are order statistics, regardless of caller ordering.
+        call sort_real(pooled(1:nx))
+        call sort_real(pooled(nx + 1:))
         ranks = rankdata(pooled)
         u = 0.0_dp
         do i = 1, nx
@@ -1360,9 +1384,11 @@ contains
 
     recursive subroutine enumerate_cvm_choices(start, depth, choice, nx, ny, observed_u, &
             count_extreme, total)
+        !! m=size(choice)>=nx>=1; ny>=1; pooled ranks lie in 1:nx+ny.
+        !! Only the first nx work-vector entries are used; extra capacity is ignored.
         integer, intent(in) :: start !! smallest pooled rank available at this recursion level
         integer, intent(in) :: depth !! number of selected first-sample ranks
-        integer, intent(inout) :: choice(:) !! selected pooled ranks
+        integer, intent(inout) :: choice(:) !! shape (m); selected pooled ranks; capacity at least nx
         integer, intent(in) :: nx !! first sample size
         integer, intent(in) :: ny !! second sample size
         real(dp), intent(in) :: observed_u !! observed U threshold
@@ -1390,7 +1416,9 @@ contains
     end subroutine enumerate_cvm_choices
 
     pure function cvm_u_from_choice(choice, nx, ny) result(u)
-        integer, intent(in) :: choice(:) !! sorted pooled ranks assigned to first sample
+        !! m=size(choice)>=nx>=1; ny>=1; pooled ranks lie in 1:nx+ny.
+        !! Only the first nx work-vector entries are used; extra capacity is ignored.
+        integer, intent(in) :: choice(:) !! shape (m); sorted first-sample pooled ranks; capacity at least nx
         integer, intent(in) :: nx !! first sample size
         integer, intent(in) :: ny !! second sample size
         real(dp) :: u

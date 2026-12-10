@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3947 |
+| exports | 3953 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2656 |
+| array_adapters | 2662 |
 | elementwise | 1192 |
-| python | 3854 |
+| python | 3860 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2531,6 +2531,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_hypothesis_bridge | slices_ttest_ind |  |  | scifort_ttest_ind_slices_f64 |  | hypothesis_slices.ttest_ind |
 | scifort_hypothesis_bridge | slices_ttest_ind_from_stats |  |  | scifort_ttest_ind_from_stats_slices_f64 |  | hypothesis_slices.ttest_ind_from_stats |
 | scifort_hypothesis_bridge | slices_ttest_rel |  |  | scifort_ttest_rel_slices_f64 |  | hypothesis_slices.ttest_rel |
+| scifort_hypothesis_edf_bridge | slices_cramervonmises |  |  | scifort_cramervonmises_slices_f64 |  | hypothesis_slices.cramervonmises |
+| scifort_hypothesis_edf_bridge | slices_cramervonmises_2samp |  |  | scifort_cramervonmises_2samp_slices_f64 |  | hypothesis_slices.cramervonmises_2samp |
+| scifort_hypothesis_edf_bridge | slices_goodness_of_fit |  |  | scifort_goodness_of_fit_slices_f64 |  | hypothesis_slices.goodness_of_fit |
+| scifort_hypothesis_edf_bridge | slices_ks_1samp |  |  | scifort_ks_1samp_slices_f64 |  | hypothesis_slices.ks_1samp |
+| scifort_hypothesis_edf_bridge | slices_ks_2samp |  |  | scifort_ks_2samp_slices_f64 |  | hypothesis_slices.ks_2samp |
+| scifort_hypothesis_edf_bridge | slices_obrientransform |  |  | scifort_obrientransform_slices_f64 |  | hypothesis_slices.obrientransform |
 | scifort_hypothesis_extended_bridge | slices_chi2_contingency |  |  | scifort_chi2_contingency_slices_f64 |  | hypothesis_slices.chi2_contingency |
 | scifort_hypothesis_extended_bridge | slices_chisquare |  |  | scifort_chisquare_slices_f64 |  | hypothesis_slices.chisquare |
 | scifort_hypothesis_extended_bridge | slices_fisher_exact |  |  | scifort_fisher_exact_slices_f64 |  | hypothesis_slices.fisher_exact |

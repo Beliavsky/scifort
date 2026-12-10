@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2656,
+    "array_adapters": 2662,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3947,
-    "python": 3854,
+    "exports": 3953,
+    "python": 3860,
     "scalar": 1192
   },
   "procedures": [
@@ -17488,6 +17488,42 @@
       "module": "scifort_hypothesis_bridge",
       "procedure": "slices_ttest_rel",
       "python": "hypothesis_slices.ttest_rel"
+    },
+    {
+      "array_adapter": "scifort_cramervonmises_slices_f64",
+      "module": "scifort_hypothesis_edf_bridge",
+      "procedure": "slices_cramervonmises",
+      "python": "hypothesis_slices.cramervonmises"
+    },
+    {
+      "array_adapter": "scifort_cramervonmises_2samp_slices_f64",
+      "module": "scifort_hypothesis_edf_bridge",
+      "procedure": "slices_cramervonmises_2samp",
+      "python": "hypothesis_slices.cramervonmises_2samp"
+    },
+    {
+      "array_adapter": "scifort_goodness_of_fit_slices_f64",
+      "module": "scifort_hypothesis_edf_bridge",
+      "procedure": "slices_goodness_of_fit",
+      "python": "hypothesis_slices.goodness_of_fit"
+    },
+    {
+      "array_adapter": "scifort_ks_1samp_slices_f64",
+      "module": "scifort_hypothesis_edf_bridge",
+      "procedure": "slices_ks_1samp",
+      "python": "hypothesis_slices.ks_1samp"
+    },
+    {
+      "array_adapter": "scifort_ks_2samp_slices_f64",
+      "module": "scifort_hypothesis_edf_bridge",
+      "procedure": "slices_ks_2samp",
+      "python": "hypothesis_slices.ks_2samp"
+    },
+    {
+      "array_adapter": "scifort_obrientransform_slices_f64",
+      "module": "scifort_hypothesis_edf_bridge",
+      "procedure": "slices_obrientransform",
+      "python": "hypothesis_slices.obrientransform"
     },
     {
       "array_adapter": "scifort_chi2_contingency_slices_f64",

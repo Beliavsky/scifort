@@ -14327,3 +14327,32 @@ in 19 public/private procedures; executable statements/imports and all retained
 notices are unchanged. The reusable generator/runtime remains unchanged;
 structured annotations are confined to six reviewed hypothesis slice bridges.
 See `docs/hypothesis_normality_c_api.md` for contracts and validation scope.
+
+## EDF, OBrien and Monte Carlo hypothesis interfaces
+
+The EDF/OBrien/Monte Carlo bridge, consuming manifest, project-owned Python
+facade mixin and integration tests are original SciFort MIT code calling the
+existing native hypothesis and goodness-of-fit modules. No new numerical
+implementation, coefficients, solver, dependency or RNG is imported. Existing
+BSD-3-Clause notices and numerical provenance for `src/goodness_of_fit.f90`,
+including its Cramer-von Mises kernels, remain authoritative and unchanged.
+Installed SciPy 1.15.3 supplies independent reference outputs; the Monte Carlo
+oracle evaluates EDF definitions and beta-median Filliben quantiles using
+SciPy public functions and the same explicit SciFort uniform stream.
+
+Native two-sample Cramer-von Mises had ranked unsorted within-group observations
+against order-statistic indices. The correction calls the existing native
+sorter on each private pooled sample section before ranking. The corresponding
+sort-before-rank behavior was inspected in installed SciPy 1.15.3's exact
+`scipy/stats/_hypotests.py` source and its accompanying BSD-3-Clause license.
+No upstream implementation lines/constants are copied; the two existing-helper
+calls correct ordering within the existing BSD-licensed module. Native and
+Python reference/permutation/reversal/tie tests cover this bounded correction.
+
+Shape/capacity documentation covers 14 native public/private procedures. Other
+native executable tokens and imports are unchanged. Project policy owns the
+three reference families, enums, pre-omission integer guards, MC parameter
+presence, serialized state, output staging and Python layouts. The existing
+state codec and scalar-defined dimension checks are reused; reusable generator
+and runtime implementation are unchanged. Native method fallbacks, fitters,
+CDF approximations and Monte Carlo calibration remain documented limits.
