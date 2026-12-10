@@ -1,8 +1,9 @@
 # Descriptive-statistics C and Python interfaces
 
-Twenty-eight column-slice adapters expose existing native descriptive statistics:
+Thirty-two column-slice adapters expose existing native descriptive statistics:
 means, dispersion, quantiles, moments, standard scores, trimmed statistics,
-ranking, circular statistics and k-statistics.
+ranking, circular statistics, k-statistics, multi-output summaries and retained
+trimming arrays.
 Python's `api.descriptive` facade supports real numeric arrays of ranks one
 through fifteen. Native numerical formulas and existing C symbols are preserved.
 The generator implementation is unchanged; SciFort policies stay in its bridge,
@@ -10,6 +11,10 @@ manifest and Python facade.
 
 | Method | Default axes | Options |
 | --- | --- | --- |
+| `mode` | `axis=0` | Modal values and integer counts; optional kept dimensions |
+| `describe` | `axis=0` | Seven outputs; `ddof=1`, `bias=True`, optional kept dimensions |
+| `trimboth` | `axis=0` | Sorted retained array; fraction per tail in [0,0.5] |
+| `trim1` | `axis=0` | Sorted retained array; fraction in [0,1], `tail="right"` |
 | `rankdata` | `axis=None` | Five ranking methods; whole-array result flattens in C order |
 | `tiecorrect` | `axis=None` | Native tie correction; optional array axes and kept dimensions |
 | `circmean` | `axis=None` | Finite circular bounds `high=2*pi`, `low=0` |
@@ -39,12 +44,17 @@ manifest and Python facade.
 | `skew` | `axis=0` | Boolean `bias=True` |
 | `kurtosis` | `axis=0` | Boolean `fisher=True`, `bias=True` |
 
-Every method accepts an optional `out={"value": buffer}`. Except for
-`tiecorrect`, methods accept `nan_policy="propagate"`, `"omit"` or `"raise"`.
+Single-output methods accept an optional `out={"value": buffer}`; summaries
+require all their named outputs. Except for `tiecorrect`, `trimboth` and `trim1`,
+methods accept `nan_policy="propagate"`, `"omit"` or `"raise"`.
 Reductions accept `keepdims=False`; score methods preserve score dimensions,
 and `rankdata` follows its own axis-dependent output shape. Results are
-`ArrayResult(status, outputs)` objects, with the statistic in `outputs["value"]`.
+`ArrayResult(status, outputs)` objects, usually with the statistic in `outputs["value"]`.
 Without kept dimensions, whole reductions return an array of scalar shape `()`.
+See the [summary and retained-trimming contract](descriptive_results_c_api.md)
+for integer count buffers, multiple outputs, empty trimming results and the
+existing native rank-15 `-ftrapv` limitation. Validation results below for earlier
+batches retain their original scope and artifact counts.
 
 ```python
 import numpy as np

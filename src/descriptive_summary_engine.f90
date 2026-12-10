@@ -18,9 +18,13 @@ module scifort_descriptive_summary_engine
 contains
 
     pure subroutine mode(x, mode_value, count_value, axis, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations, rank 1 through 15
-        real(dp), allocatable, intent(out) :: mode_value(..) !! modal values after reduction
-        integer, allocatable, intent(out) :: count_value(..) !! counts of modal values
+        !! r=rank(x), extent=shape(x); supported r is 1..15.
+        !! axis defaults to 1; s is extent with axis removed, q=r-1.
+        !! Output arguments have rank q and shape s; q=0 denotes scalar outputs.
+        !! Zero input extents are permitted.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations, rank 1 through 15
+        real(dp), allocatable, intent(out) :: mode_value(..) !! shape (s(1),...,s(q)); modal values after reduction
+        integer, allocatable, intent(out) :: count_value(..) !! shape (s(1),...,s(q)); counts of modal values
         integer, intent(in), optional :: axis !! one-based Fortran axis, default 1
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
 
@@ -40,9 +44,13 @@ contains
     end subroutine mode
 
     pure subroutine mode_keepdims(x, mode_value, count_value, axis, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations, rank 1 through 15
-        real(dp), allocatable, intent(out) :: mode_value(..) !! modal values with reduced axis retained
-        integer, allocatable, intent(out) :: count_value(..) !! counts with reduced axis retained
+        !! r=rank(x), extent=shape(x); supported r is 1..15.
+        !! axis defaults to 1; s=extent with s(axis)=1, q=r.
+        !! Output arguments have rank q and shape s; q=0 denotes scalar outputs.
+        !! Zero input extents are permitted.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations, rank 1 through 15
+        real(dp), allocatable, intent(out) :: mode_value(..) !! shape (s(1),...,s(q)); modal values with reduced axis retained
+        integer, allocatable, intent(out) :: count_value(..) !! shape (s(1),...,s(q)); counts with reduced axis retained
         integer, intent(in), optional :: axis !! one-based Fortran axis, default 1
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
 
@@ -72,7 +80,9 @@ contains
     end subroutine mode_keepdims
 
     pure subroutine mode_all(x, mode_value, count_value, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations, rank 1 through 15
+        !! r=rank(x), extent=shape(x); supported r is 1..15; outputs are scalar.
+        !! Describe requires nonempty input; mode permits zero extents.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations, rank 1 through 15
         real(dp), intent(out) :: mode_value !! modal value of the flattened input
         integer, intent(out) :: count_value !! count of the flattened-input mode
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -87,14 +97,18 @@ contains
 
     pure subroutine describe(x, nobs, minimum_value, maximum_value, mean_value, &
             variance_value, skewness_value, kurtosis_value, axis, ddof, bias, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations, rank 1 through 15
-        integer, allocatable, intent(out) :: nobs(..) !! observations per reduced slice
-        real(dp), allocatable, intent(out) :: minimum_value(..) !! slice minima
-        real(dp), allocatable, intent(out) :: maximum_value(..) !! slice maxima
-        real(dp), allocatable, intent(out) :: mean_value(..) !! slice means
-        real(dp), allocatable, intent(out) :: variance_value(..) !! slice variances
-        real(dp), allocatable, intent(out) :: skewness_value(..) !! slice skewness
-        real(dp), allocatable, intent(out) :: kurtosis_value(..) !! Fisher kurtosis
+        !! r=rank(x), extent=shape(x); supported r is 1..15.
+        !! axis defaults to 1; s is extent with axis removed, q=r-1.
+        !! Output arguments have rank q and shape s; q=0 denotes scalar outputs.
+        !! Empty input is invalid for describe.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations, rank 1 through 15
+        integer, allocatable, intent(out) :: nobs(..) !! shape (s(1),...,s(q)); observations per reduced slice
+        real(dp), allocatable, intent(out) :: minimum_value(..) !! shape (s(1),...,s(q)); selected minimum
+        real(dp), allocatable, intent(out) :: maximum_value(..) !! shape (s(1),...,s(q)); selected maximum
+        real(dp), allocatable, intent(out) :: mean_value(..) !! shape (s(1),...,s(q)); native selected mean
+        real(dp), allocatable, intent(out) :: variance_value(..) !! shape (s(1),...,s(q)); native selected variance
+        real(dp), allocatable, intent(out) :: skewness_value(..) !! shape (s(1),...,s(q)); native selected skewness
+        real(dp), allocatable, intent(out) :: kurtosis_value(..) !! shape (s(1),...,s(q)); native selected Fisher kurtosis
         integer, intent(in), optional :: axis !! one-based Fortran axis, default 1
         integer, intent(in), optional :: ddof !! variance degrees-of-freedom adjustment, default 1
         logical, intent(in), optional :: bias !! use biased skew/kurtosis, default true
@@ -128,14 +142,16 @@ contains
 
     pure subroutine describe_all(x, nobs, minimum_value, maximum_value, mean_value, &
             variance_value, skewness_value, kurtosis_value, ddof, bias, nan_policy)
-        real(dp), intent(in) :: x(..) !! observations, rank 1 through 15
+        !! r=rank(x), extent=shape(x); supported r is 1..15; outputs are scalar.
+        !! Describe requires nonempty input; mode permits zero extents.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations, rank 1 through 15
         integer, intent(out) :: nobs !! number of retained observations
-        real(dp), intent(out) :: minimum_value !! minimum
-        real(dp), intent(out) :: maximum_value !! maximum
-        real(dp), intent(out) :: mean_value !! arithmetic mean
-        real(dp), intent(out) :: variance_value !! variance
-        real(dp), intent(out) :: skewness_value !! skewness
-        real(dp), intent(out) :: kurtosis_value !! Fisher kurtosis
+        real(dp), intent(out) :: minimum_value !! selected minimum
+        real(dp), intent(out) :: maximum_value !! selected maximum
+        real(dp), intent(out) :: mean_value !! native selected mean
+        real(dp), intent(out) :: variance_value !! native selected variance
+        real(dp), intent(out) :: skewness_value !! native selected skewness
+        real(dp), intent(out) :: kurtosis_value !! native selected Fisher kurtosis
         integer, intent(in), optional :: ddof !! variance degrees-of-freedom adjustment, default 1
         logical, intent(in), optional :: bias !! use biased skew/kurtosis, default true
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
@@ -160,12 +176,15 @@ contains
     end subroutine describe_all
 
     pure subroutine mode_reduce_assumed_rank(x, axis, nan_policy, modes, counts, out_shape, ok)
-        real(dp), intent(in) :: x(..) !! observations
+        !! r=rank(x), extent=shape(x); supported r is 1..15.
+        !! q=r-1; s is extent with axis removed; m=product(s), including m=1 for q=0.
+        !! Describe requires nonempty input; mode permits zero extents.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations
         integer, intent(in) :: axis !! one-based reduction axis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
-        real(dp), allocatable, intent(out) :: modes(:) !! flattened modes
-        integer, allocatable, intent(out) :: counts(:) !! flattened counts
-        integer, allocatable, intent(out) :: out_shape(:) !! result extents
+        real(dp), allocatable, intent(out) :: modes(:) !! shape (m); flattened modes
+        integer, allocatable, intent(out) :: counts(:) !! shape (m); flattened counts
+        integer, allocatable, intent(out) :: out_shape(:) !! shape (q); result extents
         logical, intent(out) :: ok !! valid rank and axis
 
         integer :: base_index, coordinate, d, i, linear, n_out, n_reduce, out_dim
@@ -218,15 +237,22 @@ contains
 
     pure subroutine describe_reduce_assumed_rank(x, axis, ddof, bias, nan_policy, nobs, &
             minima, maxima, means, variances, skewness, kurtoses, out_shape, ok)
-        real(dp), intent(in) :: x(..) !! observations
+        !! r=rank(x), extent=shape(x); supported r is 1..15.
+        !! q=r-1; s is extent with axis removed; m=product(s), including m=1 for q=0.
+        !! Describe requires nonempty input; mode permits zero extents.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations
         integer, intent(in) :: axis !! one-based reduction axis
         integer, intent(in), optional :: ddof !! variance adjustment
         logical, intent(in), optional :: bias !! biased skew/kurtosis
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
-        integer, allocatable, intent(out) :: nobs(:) !! flattened counts
-        real(dp), allocatable, intent(out) :: minima(:), maxima(:), means(:), variances(:)
-        real(dp), allocatable, intent(out) :: skewness(:), kurtoses(:)
-        integer, allocatable, intent(out) :: out_shape(:) !! result extents
+        integer, allocatable, intent(out) :: nobs(:) !! shape (m); flattened counts
+        real(dp), allocatable, intent(out) :: minima(:) !! shape (m); slice minima
+        real(dp), allocatable, intent(out) :: maxima(:) !! shape (m); slice maxima
+        real(dp), allocatable, intent(out) :: means(:) !! shape (m); slice means
+        real(dp), allocatable, intent(out) :: variances(:) !! shape (m); slice variances
+        real(dp), allocatable, intent(out) :: skewness(:) !! shape (m); slice skewness
+        real(dp), allocatable, intent(out) :: kurtoses(:) !! shape (m); slice Fisher kurtosis
+        integer, allocatable, intent(out) :: out_shape(:) !! shape (q); result extents
         logical, intent(out) :: ok !! valid rank and axis
 
         integer :: base_index, coordinate, d, i, linear, n_out, n_reduce, out_dim
@@ -293,7 +319,9 @@ contains
     end subroutine describe_reduce_assumed_rank
 
     pure subroutine mode_vector(x, nan_policy, mode_value, count_value)
-        real(dp), intent(in) :: x(:) !! one reduction slice
+        !! n=size(x); n=0 is permitted.
+        !! n < huge(default_integer) is required for the final run-boundary iteration.
+        real(dp), intent(in) :: x(:) !! shape (n); one reduction slice
         character(len=*), intent(in), optional :: nan_policy !! propagate/omit/raise
         real(dp), intent(out) :: mode_value !! modal value
         integer, intent(out) :: count_value !! modal count
@@ -339,14 +367,19 @@ contains
 
     pure subroutine describe_vector(x, ddof, bias, policy, mask_invalid, nobs, minimum_value, &
             maximum_value, mean_value, variance_value, skewness_value, kurtosis_value)
-        real(dp), intent(in) :: x(:) !! one reduction slice
+        !! n=size(x); n=0 is permitted.
+        real(dp), intent(in) :: x(:) !! shape (n); one reduction slice
         integer, intent(in), optional :: ddof !! variance adjustment
         logical, intent(in), optional :: bias !! biased skew/kurtosis
         character(len=*), intent(in) :: policy !! validated nan policy
         logical, intent(in) :: mask_invalid !! SciPy omit path masks NaN and infinities
         integer, intent(out) :: nobs !! retained observations
-        real(dp), intent(out) :: minimum_value, maximum_value, mean_value, variance_value
-        real(dp), intent(out) :: skewness_value, kurtosis_value
+        real(dp), intent(out) :: minimum_value !! selected minimum
+        real(dp), intent(out) :: maximum_value !! selected maximum
+        real(dp), intent(out) :: mean_value !! native selected mean
+        real(dp), intent(out) :: variance_value !! native selected variance
+        real(dp), intent(out) :: skewness_value !! native selected skewness
+        real(dp), intent(out) :: kurtosis_value !! native selected Fisher kurtosis
 
         real(dp), allocatable :: clean(:)
         logical :: use_bias
@@ -392,7 +425,8 @@ contains
     end subroutine describe_vector
 
     pure function describe_variance(x, ddof) result(value)
-        real(dp), intent(in) :: x(:) !! nonempty observations
+        !! n=size(x); n >= 1 is required.
+        real(dp), intent(in) :: x(:) !! shape (n); nonempty observations
         integer, intent(in), optional :: ddof !! divisor adjustment, default 1
         real(dp) :: value
 
@@ -420,7 +454,8 @@ contains
     end function describe_variance
 
     pure function masked_skew(x, bias) result(value)
-        real(dp), intent(in) :: x(:) !! finite retained observations
+        !! n=size(x); n=0 is permitted.
+        real(dp), intent(in) :: x(:) !! shape (n); finite retained observations
         logical, intent(in) :: bias !! use biased estimator
         real(dp) :: value
 
@@ -448,7 +483,8 @@ contains
     end function masked_skew
 
     pure function masked_kurtosis(x, bias) result(value)
-        real(dp), intent(in) :: x(:) !! finite retained observations
+        !! n=size(x); n=0 is permitted.
+        real(dp), intent(in) :: x(:) !! shape (n); finite retained observations
         logical, intent(in) :: bias !! use biased estimator
         real(dp) :: value
 
@@ -478,7 +514,8 @@ contains
     end function masked_kurtosis
 
     pure subroutine sort_values_nan_last(values)
-        real(dp), intent(inout) :: values(:) !! ascending values with NaNs last
+        !! n=size(values); n=0 is permitted.
+        real(dp), intent(inout) :: values(:) !! shape (n); ascending values with NaNs last
         real(dp), allocatable :: temporary(:)
         if (size(values) <= 1) return
         allocate(temporary(size(values)))
@@ -486,8 +523,10 @@ contains
     end subroutine sort_values_nan_last
 
     recursive pure subroutine merge_sort_values_nan_last(values, temporary, left, right)
-        real(dp), intent(inout) :: values(:) !! values being sorted
-        real(dp), intent(inout) :: temporary(:) !! merge workspace
+        !! n=size(values), m=size(temporary); left>=right is a no-op, including empty arrays.
+        !! Active merges require 1 <= left < right <= n and m >= right.
+        real(dp), intent(inout) :: values(:) !! shape (n); values being sorted
+        real(dp), intent(inout) :: temporary(:) !! shape (m); merge workspace
         integer, intent(in) :: left !! first index
         integer, intent(in) :: right !! last index
         integer :: i, j, k, middle
@@ -536,9 +575,11 @@ contains
     end function same_mode_value
 
     pure subroutine assign_real_output(output, flat, dims)
-        real(dp), allocatable, intent(out) :: output(..) !! caller-provided result rank
-        real(dp), intent(in) :: flat(:) !! flattened result
-        integer, intent(in) :: dims(:) !! desired result shape
+        !! q=size(dims)=rank(output), 0 <= q <= 15; dims entries are nonnegative.
+        !! n=size(flat)=product(dims); the product of an empty dims vector is 1.
+        real(dp), allocatable, intent(out) :: output(..) !! shape (dims(1),...,dims(q)); caller-provided result rank
+        real(dp), intent(in) :: flat(:) !! shape (n); flattened result
+        integer, intent(in) :: dims(:) !! shape (q); desired result shape
         select rank (output)
         rank (0)
             if (size(dims) /= 0 .or. size(flat) /= 1) error stop 'scifort: output rank mismatch', quiet=.true.
@@ -614,9 +655,11 @@ contains
     end subroutine assign_real_output
 
     pure subroutine assign_integer_output(output, flat, dims)
-        integer, allocatable, intent(out) :: output(..) !! caller-provided result rank
-        integer, intent(in) :: flat(:) !! flattened result
-        integer, intent(in) :: dims(:) !! desired result shape
+        !! q=size(dims)=rank(output), 0 <= q <= 15; dims entries are nonnegative.
+        !! n=size(flat)=product(dims); the product of an empty dims vector is 1.
+        integer, allocatable, intent(out) :: output(..) !! shape (dims(1),...,dims(q)); caller-provided result rank
+        integer, intent(in) :: flat(:) !! shape (n); flattened result
+        integer, intent(in) :: dims(:) !! shape (q); desired result shape
         select rank (output)
         rank (0)
             if (size(dims) /= 0 .or. size(flat) /= 1) error stop 'scifort: output rank mismatch', quiet=.true.
@@ -692,9 +735,12 @@ contains
     end subroutine assign_integer_output
 
     pure subroutine flatten_assumed_real(x, flat, dims)
-        real(dp), intent(in) :: x(..) !! rank-1 through rank-15 real array
-        real(dp), allocatable, intent(out) :: flat(:) !! Fortran-order flattened values
-        integer, allocatable, intent(out) :: dims(:) !! input shape
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Supported ranks give dims=extent and n=product(extent) flat elements in Fortran order.
+        !! Unsupported ranks give zero-length dims and flat.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); rank-1 through rank-15 real array
+        real(dp), allocatable, intent(out) :: flat(:) !! shape (n) on success; Fortran-order flattened values
+        integer, allocatable, intent(out) :: dims(:) !! shape (r) on success; input shape
         select rank (a => x)
         rank (1)
             dims = shape(a)

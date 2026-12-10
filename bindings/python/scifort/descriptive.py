@@ -65,6 +65,104 @@ class Descriptive:
     def __init__(self, slices):
         self._slices = slices
 
+    def mode(self, x, axis=0, nan_policy='propagate', keepdims=False, out=None):
+        """Modal values and intc counts; NaNs form a category under propagation."""
+        return self._multi_reduce('mode', x, axis, nan_policy, keepdims, out,
+                                  {'mode': 'mode_value', 'count': 'count_value'})
+
+    def describe(self, x, axis=0, ddof=1, bias=True, nan_policy='propagate',
+                 keepdims=False, out=None):
+        """Seven native descriptive outputs, including intc observation counts."""
+        fields = dict(nobs='nobs', minimum='minimum', maximum='maximum', mean='mean_value',
+                      variance='variance', skewness='skewness', kurtosis='kurtosis')
+        return self._multi_reduce('describe', x, axis, nan_policy, keepdims, out, fields,
+                                  ddof=_integer(ddof, 'ddof'), bias=_flag(bias, 'bias'))
+
+    def _multi_reduce(self, method, x, axis, nan_policy, keepdims, out, fields, **options):
+        original = np.asarray(x)
+        if original.dtype.kind not in 'buif':
+            raise TypeError('observations must be real numeric arrays')
+        if not 1 <= original.ndim <= 15:
+            raise ValueError('observations must have rank one through fifteen')
+        if method == 'describe' and not original.size:
+            raise ValueError('describe requires nonempty observations')
+        axes = tuple(sorted(_axes(axis, original.ndim)))
+        retained = tuple(i for i in range(original.ndim) if i not in axes)
+        if not isinstance(keepdims, (bool, np.bool_)):
+            raise TypeError('keepdims must be boolean')
+        policies = {'propagate': 0, 'omit': 1, 'raise': 2}
+        if not isinstance(nan_policy, str) or nan_policy not in policies:
+            raise ValueError('nan_policy must be propagate, omit or raise')
+        shape = (tuple(1 if i in axes else n for i,n in enumerate(original.shape)) if keepdims else
+                 tuple(original.shape[i] for i in retained))
+        rows = math.prod(original.shape[i] for i in axes)
+        columns = math.prod(original.shape[i] for i in retained)
+        if max(rows, columns, original.size) > np.iinfo(np.intc).max:
+            raise ValueError('packed extents and element count must fit a C int')
+        if method == 'mode' and rows == np.iinfo(np.intc).max:
+            raise ValueError('mode requires fewer than the maximum C-int observations per slice')
+        dtypes = {name: np.intc if name in ('nobs','count') else np.float64 for name in fields}
+        buffers = _buffers(out, shape, dtypes, (original,))
+        packed = np.asfortranarray(np.transpose(original, axes+retained).reshape(
+            (rows, columns), order='F'), dtype=np.float64)
+        raw_out = {fields[k]: v.reshape(columns, order='F') for k,v in buffers.items()} if buffers else None
+        result = getattr(self._slices, method)(packed, nan_policy=policies[nan_policy], out=raw_out, **options)
+        if nan_policy == 'raise' and result.status == 2:
+            raise ValueError('observations contain NaN')
+        values = buffers if buffers else {k: result.outputs[v].reshape(shape, order='F') for k,v in fields.items()}
+        return ArrayResult(result.status, values)
+
+    def trimboth(self, x, proportiontocut, axis=0, out=None):
+        """Return sorted observations after removing a fraction from each tail."""
+        return self._trim_array('trimboth', x, proportiontocut, axis, out)
+
+    def trim1(self, x, proportiontocut, tail='right', axis=0, out=None):
+        """Return sorted observations after removing a fraction from one tail."""
+        if not isinstance(tail, str) or tail not in ('left', 'right'):
+            raise ValueError('tail must be left or right')
+        return self._trim_array('trim1', x, proportiontocut, axis, out,
+                                tail_code=1 if tail == 'left' else 2)
+
+    def _trim_array(self, method, x, proportiontocut, axis, out, **options):
+        original = np.asarray(x)
+        if original.dtype.kind not in 'buif':
+            raise TypeError('observations must be real numeric arrays')
+        if not 1 <= original.ndim <= 15:
+            raise ValueError('observations must have rank one through fifteen')
+        fraction = _scalar(proportiontocut, 'proportiontocut')
+        maximum = .5 if method == 'trimboth' else 1.
+        if not 0. <= fraction <= maximum:
+            raise ValueError(f'proportiontocut must be finite and in [0,{maximum}]')
+        if axis is None:
+            moved = original.reshape((original.size,), order='C')
+        else:
+            if isinstance(axis, (bool, np.bool_)):
+                raise TypeError('axis must be an integer or None')
+            selected = _axes(operator.index(axis), original.ndim)[0]
+            moved = np.moveaxis(original, selected, 0)
+        rows, columns = moved.shape[0], math.prod(moved.shape[1:])
+        if max(rows, columns, original.size) > np.iinfo(np.intc).max:
+            raise ValueError('packed extents and element count must fit a C int')
+        cut = int(fraction*rows)
+        kept = rows if not original.size else rows-cut*(2 if method == 'trimboth' else 1)
+        moved_shape = (kept,)+moved.shape[1:]
+        shape = moved_shape
+        if axis is not None:
+            shape = list(original.shape)
+            shape[selected] = kept
+            shape = tuple(shape)
+        buffers = _buffers(out, shape, {'value': np.float64}, (original,))
+        packed = np.array(moved.reshape((rows,columns), order='C'), dtype=np.float64, order='F', copy=True)
+        result = getattr(self._slices, method)(packed, fraction, n_keep=kept, **options)
+        values = result.outputs['value'].reshape(moved_shape, order='C')
+        if axis is not None:
+            values = np.moveaxis(values, 0, selected)
+        if buffers:
+            if result.status == 0:
+                buffers['value'][...] = values
+            return ArrayResult(result.status, buffers)
+        return ArrayResult(result.status, {'value': values})
+
     def rankdata(self, x, method='average', axis=None, nan_policy='propagate', out=None):
         """Stable ranks; axis=None returns a vector flattened in NumPy C order."""
         methods = {'average': 1, 'min': 2, 'max': 3, 'dense': 4, 'ordinal': 5}

@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2627,
+    "array_adapters": 2631,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3918,
-    "python": 3825,
+    "exports": 3922,
+    "python": 3829,
     "scalar": 1192
   },
   "procedures": [
@@ -8454,6 +8454,30 @@
       "module": "scifort_density_batch_bridge",
       "procedure": "density_wishart_pdf",
       "python": "density_batch.wishart_pdf"
+    },
+    {
+      "array_adapter": "scifort_descriptive_describe_slices_f64",
+      "module": "scifort_descriptive_results_bridge",
+      "procedure": "slices_describe",
+      "python": "descriptive_slices.describe"
+    },
+    {
+      "array_adapter": "scifort_descriptive_mode_slices_f64",
+      "module": "scifort_descriptive_results_bridge",
+      "procedure": "slices_mode",
+      "python": "descriptive_slices.mode"
+    },
+    {
+      "array_adapter": "scifort_descriptive_trim1_slices_f64",
+      "module": "scifort_descriptive_results_bridge",
+      "procedure": "slices_trim1",
+      "python": "descriptive_slices.trim1"
+    },
+    {
+      "array_adapter": "scifort_descriptive_trimboth_slices_f64",
+      "module": "scifort_descriptive_results_bridge",
+      "procedure": "slices_trimboth",
+      "python": "descriptive_slices.trimboth"
     },
     {
       "array_adapter": "scifort_descriptive_gmean_slices_f64",

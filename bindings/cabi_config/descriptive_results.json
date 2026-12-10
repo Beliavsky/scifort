@@ -1,0 +1,199 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/descriptive_results_bridge.f90",
+  "module": "scifort_descriptive_results_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_descriptive_results",
+  "header_guard": "SCIFORT_GENERATED_DESCRIPTIVE_RESULTS_H",
+  "functions": {},
+  "subroutines": {
+    "slices_mode": {
+      "symbol": "scifort_descriptive_mode_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "mode_value": [
+          "n_slices"
+        ],
+        "count_value": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "mode_value",
+        "count_value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native mode by column with staged caller outputs."
+    },
+    "slices_describe": {
+      "symbol": "scifort_descriptive_describe_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 1
+        },
+        {
+          "name": "n_slices",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "nobs": [
+          "n_slices"
+        ],
+        "minimum": [
+          "n_slices"
+        ],
+        "maximum": [
+          "n_slices"
+        ],
+        "mean_value": [
+          "n_slices"
+        ],
+        "variance": [
+          "n_slices"
+        ],
+        "skewness": [
+          "n_slices"
+        ],
+        "kurtosis": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "nobs",
+        "minimum",
+        "maximum",
+        "mean_value",
+        "variance",
+        "skewness",
+        "kurtosis"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native describe by column with staged caller outputs."
+    },
+    "slices_trimboth": {
+      "symbol": "scifort_descriptive_trimboth_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_keep",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_keep",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native trimboth by column with staged caller outputs."
+    },
+    "slices_trim1": {
+      "symbol": "scifort_descriptive_trim1_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_obs",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_keep",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_obs",
+          "n_slices"
+        ],
+        "value": [
+          "n_keep",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "value"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native trim1 by column with staged caller outputs."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "x": "shape (n_obs,n_slices); observation columns",
+    "nan_policy": "0 native; 1 omit; 2 reject input NaNs",
+    "status": "0 valid; 1 invalid option/shape; 2 NaN rejected",
+    "ddof": "nonnegative variance divisor adjustment",
+    "bias": "0 corrected skew/kurtosis; 1 biased estimators",
+    "proportiontocut": "fraction removed per selected tail",
+    "tail_code": "1 left tail; 2 right tail",
+    "n_obs": "observations per column",
+    "n_slices": "column count; positive for describe, otherwise nonnegative",
+    "n_keep": "retained observations; exact computed extent required",
+    "value": "sorted retained observations",
+    "mode_value": "modal value; smallest wins a tie",
+    "count_value": "modal count",
+    "nobs": "selected observation count",
+    "minimum": "selected minimum",
+    "maximum": "selected maximum",
+    "mean_value": "native mean",
+    "variance": "native variance",
+    "skewness": "native skewness",
+    "kurtosis": "native Fisher kurtosis"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/descriptive_results_generated.f90",
+    "header": "include/scifort_generated_descriptive_results.h",
+    "coverage": "bindings/cabi_config/descriptive_results_coverage.json",
+    "shape_documentation": "docs/descriptive_results_shapes.md"
+  }
+}

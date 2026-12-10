@@ -22209,11 +22209,19 @@
     "descriptive_slices": {
       "manifests": [
         "bindings/cabi_config/descriptive_slices.json",
-        "bindings/cabi_config/rank_circular_kstat.json"
+        "bindings/cabi_config/rank_circular_kstat.json",
+        "bindings/cabi_config/descriptive_results.json"
       ],
       "prefix": "slices_",
       "defaults": {},
-      "output_dimensions": {}
+      "output_dimensions": {
+        "slices_trimboth": {
+          "n_keep": 0
+        },
+        "slices_trim1": {
+          "n_keep": 0
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -825,6 +825,11 @@
       "src/stats/multivariate_t.f90",
       "src/stats/wishart.f90"
     ],
+    "src/c_api/descriptive_results_bridge.f90": [
+      "src/descriptive_proportion_trim_engine.f90",
+      "src/descriptive_summary_engine.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/descriptive_slices_bridge.f90": [
       "src/descriptive_lowrank.f90",
       "src/descriptive_named_scale_engine.f90",
@@ -1165,6 +1170,10 @@
     ],
     "src/c_api/generated/density_batch_generated.f90": [
       "src/c_api/density_batch_bridge.f90",
+      "src/kinds.f90"
+    ],
+    "src/c_api/generated/descriptive_results_generated.f90": [
+      "src/c_api/descriptive_results_bridge.f90",
       "src/kinds.f90"
     ],
     "src/c_api/generated/descriptive_slices_generated.f90": [
@@ -2541,6 +2550,11 @@
       "src/math.f90"
     ],
     "src/descriptive_standardize_engine.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/descriptive_summary_engine.f90": [
+      "src/descriptive_lowrank.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -4425,6 +4439,7 @@
     "scifort_c_api_generated_cosine": "src/c_api/generated/cosine_generated.f90",
     "scifort_c_api_generated_crystalball": "src/c_api/generated/crystalball_generated.f90",
     "scifort_c_api_generated_density_batch": "src/c_api/generated/density_batch_generated.f90",
+    "scifort_c_api_generated_descriptive_results": "src/c_api/generated/descriptive_results_generated.f90",
     "scifort_c_api_generated_descriptive_slices": "src/c_api/generated/descriptive_slices_generated.f90",
     "scifort_c_api_generated_dgamma": "src/c_api/generated/dgamma_generated.f90",
     "scifort_c_api_generated_dirichlet": "src/c_api/generated/dirichlet_generated.f90",
@@ -4651,8 +4666,10 @@
     "scifort_descriptive_named_scale_engine": "src/descriptive_named_scale_engine.f90",
     "scifort_descriptive_proportion_trim_engine": "src/descriptive_proportion_trim_engine.f90",
     "scifort_descriptive_rank_engine": "src/descriptive_rank_engine.f90",
+    "scifort_descriptive_results_bridge": "src/c_api/descriptive_results_bridge.f90",
     "scifort_descriptive_slices_bridge": "src/c_api/descriptive_slices_bridge.f90",
     "scifort_descriptive_standardize_engine": "src/descriptive_standardize_engine.f90",
+    "scifort_descriptive_summary_engine": "src/descriptive_summary_engine.f90",
     "scifort_descriptive_trimmed_engine": "src/descriptive_trimmed_engine.f90",
     "scifort_dgamma": "src/stats/dgamma.f90",
     "scifort_dgamma_probability_bridge": "src/c_api/dgamma_probability_bridge.f90",
@@ -5176,6 +5193,7 @@
     "src/c_api/cosine_probability_bridge.f90": "7c6a1e8ae772727c22ba57a105228b3e2de5f3fcc66ecd2bb316403ba7d4bef3",
     "src/c_api/crystalball_probability_bridge.f90": "1f3437e6be0b23ffe110f693112d9d62e216caca4b739ef3424a5e3315e19fa4",
     "src/c_api/density_batch_bridge.f90": "8fc6a6f38b6a5467e5ee1de3659bb97aa4321f1e5d5e1a0d79816505cff818c8",
+    "src/c_api/descriptive_results_bridge.f90": "cb506addf2137d2e59f3da58f3aed4b568923db27d717b08cf17d32105a73711",
     "src/c_api/descriptive_slices_bridge.f90": "da9c2489a591c744df4468d97101e4fa6bc8abfae38dd9f0ca5fa1c6a771de7e",
     "src/c_api/dgamma_probability_bridge.f90": "915eaf838af7f74d8bd7fce861e6ce9c3ccec97942f4e59b793fc49eef441b89",
     "src/c_api/discrete_likelihood_bridge.f90": "af41a882db7ac1c124496acbdb8d98460ab98af2ef04cd8cba9615c341d58ded",
@@ -5254,6 +5272,7 @@
     "src/c_api/generated/cosine_generated.f90": "6f7f50e5b8f616ebd1b7115c8f1af40d540faa8fd3b9323a0a186f603c6b0597",
     "src/c_api/generated/crystalball_generated.f90": "b96bb3a221cbbc75f1092c781d4929b93b55cf4f18f72d8ed1e00aee5d55b064",
     "src/c_api/generated/density_batch_generated.f90": "b6f5ad50e3c815f70acbc41c8974a677007ca9553045cf43d835a591d84ce87d",
+    "src/c_api/generated/descriptive_results_generated.f90": "116ed0bc702fab7e081c1f75b3960e404cd8b77f5a2fd37e46b209278d88e66c",
     "src/c_api/generated/descriptive_slices_generated.f90": "4b5bf37b8ef932bb791a5017d15dbb53470eb0d30f2a31612ebe053c12df501d",
     "src/c_api/generated/dgamma_generated.f90": "afc8e8a877da63507cd71abde3fefb6db8fe130450a682e2d0c4124d2f207553",
     "src/c_api/generated/dirichlet_generated.f90": "7f3711eb6237c75805823ca9bceb249326c9c16071c5febb2e5ca30f4407e19a",
@@ -5563,9 +5582,10 @@
     "src/descriptive_kstat_engine.f90": "c8d0028c5f7717e3c7cf09e2cbbd5bcbc7441175da8072b433c9cad85309eeea",
     "src/descriptive_lowrank.f90": "6c53bcee1938a9e9f1806e3b38d86e7c8ab8d2c6e9d72a90b430ce26a65da78b",
     "src/descriptive_named_scale_engine.f90": "1c7be7a0c37a774a51124cdcf2a18153a34df098703aecb25e23e6a1dc6bef88",
-    "src/descriptive_proportion_trim_engine.f90": "62fb0cfe62adac95c481aae9e3b6ab8779bb0c8d12e35267170164e03d9c53b7",
+    "src/descriptive_proportion_trim_engine.f90": "2611e310dbdba3c7d64b5eb7ca3f41ab538c7ff7bedfe44e76c1c79725f6bb66",
     "src/descriptive_rank_engine.f90": "dcbebfa13d4f6661e497a77105ca0726a5ab80dfd6daec46dd7f6884fe98b907",
     "src/descriptive_standardize_engine.f90": "21e56b4ee3b6e88d42a000e8a7be6890cecb4f5188e752f3dffb10c1b2bbe4c5",
+    "src/descriptive_summary_engine.f90": "d91466b8d2a36a7fb67c33571bd629781652085844b9f25ca300bc2357d015e4",
     "src/descriptive_trimmed_engine.f90": "8f1f6b9526b8589eb125daf46c3eec899f911632fbf92c68ce9536b301824186",
     "src/empirical_distribution.f90": "a5415908ceb141d06802b45d05e76dddda3908bc1a629e405d47fe82aab09ea4",
     "src/fit.f90": "f379ac6b7416a426f316db4245fe25841d89cc8e10054753e640eacd12d1bd14",
@@ -6328,9 +6348,12 @@
     "src/stats/multivariate_t.f90",
     "src/c_api/density_batch_bridge.f90",
     "src/c_api/generated/density_batch_generated.f90",
-    "src/descriptive_lowrank.f90",
-    "src/descriptive_named_scale_engine.f90",
     "src/descriptive_proportion_trim_engine.f90",
+    "src/descriptive_lowrank.f90",
+    "src/descriptive_summary_engine.f90",
+    "src/c_api/descriptive_results_bridge.f90",
+    "src/c_api/generated/descriptive_results_generated.f90",
+    "src/descriptive_named_scale_engine.f90",
     "src/descriptive_standardize_engine.f90",
     "src/descriptive_trimmed_engine.f90",
     "src/c_api/descriptive_slices_bridge.f90",

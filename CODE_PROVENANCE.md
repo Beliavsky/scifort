@@ -14233,3 +14233,21 @@ covers 273 native procedures, including private sort and index helpers.
 Structured contracts remain confined to reviewed bridges. Generator/runtime
 implementation is unchanged; the two manifests share the existing Python raw
 group. See `docs/rank_circular_kstat_c_api.md` for validation and limitations.
+
+## Mode, describe and retained trimming interfaces
+
+The descriptive-results bridge, consuming manifest, Python packing and tests
+are original SciFort MIT integration code calling the existing summary and
+proportion-trimming engines. No external implementation, numerical formula,
+coefficient or dependency is imported or adapted. Existing native provenance
+and notices remain authoritative. Installed SciPy 1.15.3 public functions are
+independent references only; sorted order and empty-result differences are
+explicitly documented.
+
+All summary outputs are staged together. Trimming uses exact output dimensions
+and bypasses native error-stop paths for valid empty retained results. Readable
+shape comments cover 79 native procedures; executable tokens are unchanged
+apart from splitting declarations for individual argument documentation.
+Structured contracts apply only to reviewed bridges. Generator/runtime code is
+unchanged. See `docs/descriptive_results_c_api.md` for contracts and validation,
+including the independently reproduced pre-existing rank-15 `-ftrapv` abort.

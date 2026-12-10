@@ -181,12 +181,15 @@ contains
 
     pure subroutine proportion_trim_assumed_rank(x, axis, proportiontocut, trim_mode, &
             trimmed, out_shape, ok)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! out_shape has length r; selected axis is shortened after sorting each slice.
+        !! Empty inputs retain shape(x); trimmed has product(out_shape) elements on success.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations with rank 1 to 15
         integer, intent(in) :: axis !! one-based Fortran axis to trim
         real(dp), intent(in) :: proportiontocut !! fraction removed from selected tail(s)
         integer, intent(in) :: trim_mode !! trim_mode_both/left/right
-        real(dp), allocatable, intent(out) :: trimmed(:) !! flattened trimmed result
-        integer, intent(out) :: out_shape(:) !! result extents
+        real(dp), allocatable, intent(out) :: trimmed(:) !! shape (product(out_shape)) on success; flattened trimmed result
+        integer, intent(out) :: out_shape(:) !! shape (r); result extents
         logical, intent(out) :: ok !! true when inputs are valid
 
         integer :: base_in
@@ -214,7 +217,8 @@ contains
             allocate(trimmed(0))
             out_shape = 0
             return
-        end if
+
+    end if
         if (size(out_shape) /= rank(x)) then
             allocate(trimmed(0))
             out_shape = 0
@@ -317,7 +321,9 @@ contains
     end subroutine proportion_trim_assumed_rank
 
     pure function proportion_trim_all_assumed_rank(x, proportiontocut, trim_mode) result(trimmed)
-        real(dp), intent(in) :: x(..) !! observations with rank 1 to 15
+        !! r=rank(x), extent=shape(x); supported r is 1..15; zero extents are permitted.
+        !! Result length is the retained count after sorting the Fortran-order flattened input.
+        real(dp), intent(in) :: x(..) !! shape (extent(1),...,extent(r)); observations with rank 1 to 15
         real(dp), intent(in) :: proportiontocut !! fraction removed from selected tail(s)
         integer, intent(in) :: trim_mode !! trim_mode_both/left/right
         real(dp), allocatable :: trimmed(:)
@@ -332,7 +338,8 @@ contains
         if (rank(x) < 1 .or. rank(x) > 15) then
             allocate(trimmed(0))
             return
-        end if
+
+    end if
         if (.not. ieee_is_finite(proportiontocut) .or. proportiontocut < 0.0_dp) then
             error stop 'scifort: proportiontocut must be finite and nonnegative', quiet=.true.
         end if

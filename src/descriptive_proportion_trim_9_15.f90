@@ -156,7 +156,10 @@ contains
     end function trim_mean_keepdims_rank9
 
     pure function trimboth_all_rank9(x, proportiontocut) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         real(dp), allocatable :: values(:)
 
@@ -164,7 +167,11 @@ contains
     end function trimboth_all_rank9
 
     pure function trimboth_rank9(x, proportiontocut, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :)
@@ -186,7 +193,10 @@ contains
     end function trimboth_rank9
 
     pure function trim1_all_rank9(x, proportiontocut, tail) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         real(dp), allocatable :: values(:)
@@ -199,7 +209,11 @@ contains
     end function trim1_all_rank9
 
     pure function trim1_rank9(x, proportiontocut, tail, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! observations
+        !! r=9, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
@@ -289,7 +303,10 @@ contains
     end function trim_mean_keepdims_rank10
 
     pure function trimboth_all_rank10(x, proportiontocut) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         real(dp), allocatable :: values(:)
 
@@ -297,7 +314,11 @@ contains
     end function trimboth_all_rank10
 
     pure function trimboth_rank10(x, proportiontocut, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :)
@@ -319,7 +340,10 @@ contains
     end function trimboth_rank10
 
     pure function trim1_all_rank10(x, proportiontocut, tail) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         real(dp), allocatable :: values(:)
@@ -332,7 +356,11 @@ contains
     end function trim1_all_rank10
 
     pure function trim1_rank10(x, proportiontocut, tail, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=10, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
@@ -422,7 +450,10 @@ contains
     end function trim_mean_keepdims_rank11
 
     pure function trimboth_all_rank11(x, proportiontocut) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         real(dp), allocatable :: values(:)
 
@@ -430,7 +461,11 @@ contains
     end function trimboth_all_rank11
 
     pure function trimboth_rank11(x, proportiontocut, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :)
@@ -452,7 +487,10 @@ contains
     end function trimboth_rank11
 
     pure function trim1_all_rank11(x, proportiontocut, tail) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         real(dp), allocatable :: values(:)
@@ -465,7 +503,11 @@ contains
     end function trim1_all_rank11
 
     pure function trim1_rank11(x, proportiontocut, tail, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=11, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
@@ -555,7 +597,10 @@ contains
     end function trim_mean_keepdims_rank12
 
     pure function trimboth_all_rank12(x, proportiontocut) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         real(dp), allocatable :: values(:)
 
@@ -563,7 +608,11 @@ contains
     end function trimboth_all_rank12
 
     pure function trimboth_rank12(x, proportiontocut, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :)
@@ -585,7 +634,10 @@ contains
     end function trimboth_rank12
 
     pure function trim1_all_rank12(x, proportiontocut, tail) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         real(dp), allocatable :: values(:)
@@ -598,7 +650,11 @@ contains
     end function trim1_all_rank12
 
     pure function trim1_rank12(x, proportiontocut, tail, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=12, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
@@ -688,7 +744,10 @@ contains
     end function trim_mean_keepdims_rank13
 
     pure function trimboth_all_rank13(x, proportiontocut) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         real(dp), allocatable :: values(:)
 
@@ -696,7 +755,11 @@ contains
     end function trimboth_all_rank13
 
     pure function trimboth_rank13(x, proportiontocut, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :)
@@ -718,7 +781,10 @@ contains
     end function trimboth_rank13
 
     pure function trim1_all_rank13(x, proportiontocut, tail) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         real(dp), allocatable :: values(:)
@@ -731,7 +797,11 @@ contains
     end function trim1_all_rank13
 
     pure function trim1_rank13(x, proportiontocut, tail, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=13, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
@@ -821,7 +891,10 @@ contains
     end function trim_mean_keepdims_rank14
 
     pure function trimboth_all_rank14(x, proportiontocut) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         real(dp), allocatable :: values(:)
 
@@ -829,7 +902,11 @@ contains
     end function trimboth_all_rank14
 
     pure function trimboth_rank14(x, proportiontocut, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :, :)
@@ -851,7 +928,10 @@ contains
     end function trimboth_rank14
 
     pure function trim1_all_rank14(x, proportiontocut, tail) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         real(dp), allocatable :: values(:)
@@ -864,7 +944,11 @@ contains
     end function trim1_all_rank14
 
     pure function trim1_rank14(x, proportiontocut, tail, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=14, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
@@ -954,7 +1038,10 @@ contains
     end function trim_mean_keepdims_rank15
 
     pure function trimboth_all_rank15(x, proportiontocut) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         real(dp), allocatable :: values(:)
 
@@ -962,7 +1049,11 @@ contains
     end function trimboth_all_rank15
 
     pure function trimboth_rank15(x, proportiontocut, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from each tail
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis
         real(dp), allocatable :: values(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :)
@@ -984,7 +1075,10 @@ contains
     end function trimboth_rank15
 
     pure function trim1_all_rank15(x, proportiontocut, tail) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Flatten in Fortran order, sort, then trim; result is a vector.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         real(dp), allocatable :: values(:)
@@ -997,7 +1091,11 @@ contains
     end function trim1_all_rank15
 
     pure function trim1_rank15(x, proportiontocut, tail, axis) result(values)
-        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! observations
+        !! r=15, extent=shape(x); zero extents are permitted.
+        !! Sort and trim along axis (default 1); other extents retain their original order.
+        !! Empty input arrays retain their input shape; nonempty inputs shorten axis.
+        !! Removed counts use floor(proportiontocut*sample_length) per selected tail.
+        real(dp), intent(in) :: x(:, :, :, :, :, :, :, :, :, :, :, :, :, :, :) !! shape (extent(1),...,extent(r)); observations
         real(dp), intent(in) :: proportiontocut !! fraction removed from one tail
         character(len=*), intent(in), optional :: tail !! 'left' or 'right', default right
         integer, intent(in), optional :: axis !! one-based Fortran trimming axis

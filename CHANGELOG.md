@@ -1,3 +1,18 @@
+## 2026-12-09 - Mode, descriptive summaries and retained trimming arrays
+
+- Add mode, describe, trimboth and trim1 C/Python interfaces; the descriptive
+  facade now exposes 32 methods. Preserve integer counts, multiple-output
+  buffer identities, native summary masking and sorted retained values.
+- Validate options and exact retained lengths before publishing caller outputs;
+  permit valid empty trimming results without entering native error-stop paths.
+- Document shape constraints in 79 native procedures without changing their
+  executable statements. Keep reusable generator/runtime code unchanged.
+- Add focused SciPy/native/C/C++ validation and document empty-array differences
+  and the independently reproduced pre-existing rank-15 native -ftrapv abort.
+  All 19 focused tests pass in checked and optimized Windows builds, with the
+  documented standalone native flag exception; all 1,203 generated artifacts
+  pass their consistency check.
+
 ## 2026-12-09 - Ranking, circular and k-statistic interfaces
 
 - Add rankdata, tiecorrect, circmean, circvar, circstd, kstat and kstatvar

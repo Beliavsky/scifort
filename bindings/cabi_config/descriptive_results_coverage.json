@@ -1,0 +1,287 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "nobs",
+        "minimum",
+        "maximum",
+        "mean_value",
+        "variance",
+        "skewness",
+        "kurtosis"
+      ],
+      "arguments": [
+        "x",
+        "ddof",
+        "bias",
+        "nan_policy",
+        "nobs",
+        "minimum",
+        "maximum",
+        "mean_value",
+        "variance",
+        "skewness",
+        "kurtosis",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 1,
+        "n_slices": 1
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_describe",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 1,
+          "n_slices": 1
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "kurtosis": [
+          "n_slices"
+        ],
+        "maximum": [
+          "n_slices"
+        ],
+        "mean_value": [
+          "n_slices"
+        ],
+        "minimum": [
+          "n_slices"
+        ],
+        "nobs": [
+          "n_slices"
+        ],
+        "skewness": [
+          "n_slices"
+        ],
+        "variance": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_descriptive_describe_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "mode_value",
+        "count_value"
+      ],
+      "arguments": [
+        "x",
+        "nan_policy",
+        "mode_value",
+        "count_value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_mode",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "count_value": [
+          "n_slices"
+        ],
+        "mode_value": [
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_descriptive_mode_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "proportiontocut",
+        "tail_code",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices",
+        "n_keep"
+      ],
+      "dimensions": {
+        "n_keep": 0,
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_trim1",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_keep": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_keep": 0,
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_keep",
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_descriptive_trim1_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "value"
+      ],
+      "arguments": [
+        "x",
+        "proportiontocut",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n_obs",
+        "n_slices",
+        "n_keep"
+      ],
+      "dimensions": {
+        "n_keep": 0,
+        "n_obs": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_trimboth",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_keep": {
+            "argument": "value",
+            "axis": 1
+          },
+          "n_obs": {
+            "argument": "x",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "x",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_keep": 0,
+          "n_obs": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "value": [
+          "n_keep",
+          "n_slices"
+        ],
+        "x": [
+          "n_obs",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_descriptive_trimboth_slices_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/descriptive_results_bridge.f90",
+  "source_sha256": "cb506addf2137d2e59f3da58f3aed4b568923db27d717b08cf17d32105a73711"
+}

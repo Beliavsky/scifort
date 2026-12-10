@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3918 |
+| exports | 3922 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2627 |
+| array_adapters | 2631 |
 | elementwise | 1192 |
-| python | 3825 |
+| python | 3829 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1316,6 +1316,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_density_batch_bridge | density_multivariate_t_pdf |  |  | scifort_multivariate_t_pdf_batch_f64 |  | density_batch.multivariate_t_pdf |
 | scifort_density_batch_bridge | density_wishart_logpdf |  |  | scifort_wishart_logpdf_batch_f64 |  | density_batch.wishart_logpdf |
 | scifort_density_batch_bridge | density_wishart_pdf |  |  | scifort_wishart_pdf_batch_f64 |  | density_batch.wishart_pdf |
+| scifort_descriptive_results_bridge | slices_describe |  |  | scifort_descriptive_describe_slices_f64 |  | descriptive_slices.describe |
+| scifort_descriptive_results_bridge | slices_mode |  |  | scifort_descriptive_mode_slices_f64 |  | descriptive_slices.mode |
+| scifort_descriptive_results_bridge | slices_trim1 |  |  | scifort_descriptive_trim1_slices_f64 |  | descriptive_slices.trim1 |
+| scifort_descriptive_results_bridge | slices_trimboth |  |  | scifort_descriptive_trimboth_slices_f64 |  | descriptive_slices.trimboth |
 | scifort_descriptive_slices_bridge | slices_gmean |  |  | scifort_descriptive_gmean_slices_f64 |  | descriptive_slices.gmean |
 | scifort_descriptive_slices_bridge | slices_gstd |  |  | scifort_descriptive_gstd_slices_f64 |  | descriptive_slices.gstd |
 | scifort_descriptive_slices_bridge | slices_gzscore |  |  | scifort_descriptive_gzscore_slices_f64 |  | descriptive_slices.gzscore |

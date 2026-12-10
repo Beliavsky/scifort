@@ -5583,12 +5583,14 @@ dimensions, are described in the [high-rank interface contract](../../docs/reduc
 `moment`, `skew`, `kurtosis`, `gmean`, `hmean`, `pmean`, `gstd`, `zscore`,
 `gzscore`, `zmap`, `trim_mean`, `tmean`, `tvar`, `tstd`, `tsem`, `tmin` and
 `tmax`, `rankdata`, `tiecorrect`, `circmean`, `circvar`, `circstd`, `kstat` and
-`kstatvar` for real arrays of ranks one through fifteen. The three mean methods accept jointly broadcast
+`kstatvar`, `mode`, `describe`, `trimboth` and `trim1` for real arrays of ranks
+one through fifteen. The three mean methods accept jointly broadcast
 weights; NaN omission removes observation/weight pairs.
-The facade packs observation slices for twenty-eight generated column-major C calls;
+The facade packs observation slices for thirty-two generated column-major C calls;
 the existing native vector kernels perform all numerical work. Integer/tuple/
 negative/all axes, kept dimensions, NaN propagation/omission/rejection, estimator
-options and caller-owned float64 results are supported. IQR/MAD accept numeric
+options and caller-owned float64 results are supported; summary counts use
+native-endian `intc` buffers. IQR/MAD accept numeric
 or normal-reference scales. `api.descriptive_slices` exposes the raw methods.
 
 Empty-axis tuples and MAD kept dimensions are SciFort extensions. Other native
@@ -5609,4 +5611,11 @@ The [ranking/circular/k-statistics contract](../../docs/rank_circular_kstat_c_ap
 describes ordinal tie ordering, circular units and bounds, nonfinite safeguards,
 and order limits. `rankdata(axis=None)` returns a C-order flattened vector;
 integer axes preserve shape. `tiecorrect` retains native NaN handling. The
-existing raw `descriptive_slices` group combines both generated manifests.
+existing raw `descriptive_slices` group combines three generated manifests.
+
+The [summary and retained-trimming contract](../../docs/descriptive_results_c_api.md)
+documents multiple summary outputs, `intc` counts, exact retained output lengths,
+sorted trimming results, empty-array differences and atomic caller-buffer updates.
+Mode and describe accept reduction axes and kept dimensions; trimming accepts
+one integer axis or `None`. See that contract for focused validation commands
+and the pre-existing rank-15 native summary `-ftrapv` limitation.
