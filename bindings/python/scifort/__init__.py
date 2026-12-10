@@ -68,7 +68,8 @@ class Scifort(API):
         self.multiple_comparisons = MultipleComparisons(self.multiple_comparisons_slices)
         self.binned = BinnedStatistics(self.binned_statistics_slices)
         self.plots = ProbabilityPlots(self.plots, self.plot_callbacks)
-        self.integrate = Integration(self.quadrature, self.adaptive_quadrature)
+        self.integrate = Integration(self.quadrature, self.adaptive_quadrature,
+                                     self.multidimensional_integration)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

@@ -185,4 +185,4 @@ def markdown(config, entries):
             lines += [f"Adapter widened sum bound: `sum(abs({arg})) <= {ceiling}`.", '']
         for note in contract['conditions']:
             lines += [f"When `{note['dimension']} == {note['value']}`: {note['description']}", '']
-    return '\n'.join(lines)
+    return '\n'.join(lines).rstrip()+'\n'

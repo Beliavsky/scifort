@@ -54,6 +54,20 @@ class ShapeContractTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate.generate(self.config,self.root)
 
+    def test_scalar_only_report_has_one_terminal_newline(self):
+        import test_scalar_outputs as scalar
+        source=scalar.SOURCE.replace('pair(gain, first, second)', 'pair(gain, first, second, status)')
+        source=source.replace(' first=2', ' integer, intent(out) :: status !! call status\n status=0\n first=2')
+        self.source.write_text(source,encoding='ascii')
+        fixture=scalar.ScalarOutputTests();fixture.setUp();self.addCleanup(fixture.doCleanups)
+        self.config=fixture.config
+        self.config['subroutines']['pair'].pop('synthetic_status')
+        self.config['outputs']['shape_documentation']='shapes.md'
+        output=generate.generate(self.config,self.root)[self.root/'shapes.md']
+        self.assertIn('Scalar native arguments; no array shape constraints.',output)
+        self.assertTrue(output.endswith('\n'))
+        self.assertFalse(output.endswith('\n\n'))
+
     def test_incomplete_and_inconsistent_contracts_are_rejected(self):
         for original,replacement in (('@require nrows >= 1','@require nrows >= 0'),
                                      ('@require nrows >= 1','@require unknown >= 1'),

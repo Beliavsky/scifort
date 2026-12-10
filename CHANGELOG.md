@@ -1,3 +1,19 @@
+## 2026-12-10 - Tanh-sinh, QMC and multidimensional integration interfaces
+
+- Add reusable non-pure point-vector scalar callbacks and point-vector to
+  component-vector callbacks, preserving existing pure reduction contracts.
+- Generate four C/Python interfaces for tanh-sinh, explicit-state scrambled-Halton
+  integration, and scalar/vector cubature, including native rule/point options.
+- Add counter-capacity preflight, Python point-layout conversion, RNG exception
+  rollback/reentry checks and comprehensive public/private constrained-array
+  documentation in the affected native modules. Preserve native numerical bodies.
+- Make the reviewed Halton/RNG paths reentrant under checked concurrent calls;
+  preserve exact streams and retain original RNG/QMC tests.
+- Normalize the final newline in scalar-only shape reports; add a focused
+  generator formatting regression without changing other reports.
+- Add independent checked/optimized callback fixtures, exact native/C/RNG replay,
+  strict C/C++ clients, SciPy/analytic references and retained integration tests.
+
 ## 2026-12-10 - Adaptive quadrature and reusable external inputs
 
 - Generate scalar/vector adaptive quadrature C/Python interfaces, including

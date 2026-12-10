@@ -6,7 +6,7 @@ import vector_output_callbacks
 
 
 def is_fill(rule):
-    return rule['signature'] in ('state_to_real_vector','real_to_real_vector')
+    return rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector')
 
 
 def validate(rule, module, kind, policy):
@@ -49,7 +49,7 @@ def validate(rule, module, kind, policy):
 
 def declaration(signature, function, rule):
     if vector_output_callbacks.is_output(rule):
-        return vector_output_callbacks.declaration(signature,function)
+        return vector_output_callbacks.declaration(signature,function,rule)
     return ['        abstract interface',
             f'            function {signature}(count, state, values, context) result(status) bind(c)',
             '                import c_int, c_int64_t, c_double, c_ptr',

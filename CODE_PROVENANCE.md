@@ -1,3 +1,29 @@
+## Multidimensional integration callback transport and interfaces
+
+The reusable non-pure point-vector callback extensions, independent arithmetic
+fixture, integration bridge, manifests, Python facade additions and tests are
+original MIT code. No integration implementation, coefficients or new third-party
+dependency is imported. The bridge calls existing tanh-sinh, scrambled-Halton QMC
+and scalar/vector cubature procedures; their native provenance and notices remain
+authoritative. The existing cubature MIT/BSD-3-Clause source notices are retained.
+Checked independent Halton calls exposed runtime recursion-guard failures. The
+reviewed Halton path, explicit-state RNG and C codec procedures gain recursion
+attributes; codec procedures inherit module implicit typing rules. Original RNG/
+QMC tests retain reference-stream and numerical assertions. No recurrence,
+coefficients, sequence ordering or global state is changed.
+Native numerical bodies are unchanged; explicit recursion attributes and readable
+shape/capacity comments support reviewed callback paths. Integer preflight bounds
+are derived from native tanh-sinh node counts and QMC count products, not imported
+numerical coefficients.
+
+All C adapters/headers and low-level Python ownership/transport remain generated.
+SciFort RNG serialization, numerical statuses, rule names, bounds/point layouts
+and counter policies are configured in the consuming layer. Installed SciPy
+provides reference integrals; its random streams and adaptive evaluation strategy
+are not claimed as identical. Direct native/C tests compare every new symbol,
+all result fields and QMC state components. See
+`docs/multidimensional_integration_c_api.md` for contracts and validation scope.
+
 ## Adaptive quadrature transport and pinned external build inputs
 
 The generic external-source record/preparer, source-plan integration,

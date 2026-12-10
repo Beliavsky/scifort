@@ -158,6 +158,7 @@
 #include "scifort_generated_maxwell.h"
 #include "scifort_generated_mielke.h"
 #include "scifort_generated_moyal.h"
+#include "scifort_generated_multidimensional_integration.h"
 #include "scifort_generated_multinomial.h"
 #include "scifort_generated_multiple_comparisons.h"
 #include "scifort_generated_multivariate_hypergeom.h"

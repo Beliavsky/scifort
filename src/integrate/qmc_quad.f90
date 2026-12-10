@@ -21,20 +21,22 @@ module scifort_integrate_qmc_quad
 
     abstract interface
         function qmc_integrand(x) result(value)
+            !! d=size(x)>=1 is fixed by the integration caller.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! one point in the integration hyperrectangle
+            real(dp), intent(in) :: x(:) !! shape (d); one point in the integration hyperrectangle
             real(dp) :: value
         end function qmc_integrand
     end interface
 
 contains
 
-    subroutine qmc_quad(f, a, b, result, standard_error, state, n_estimates, n_points, &
+    recursive subroutine qmc_quad(f, a, b, result, standard_error, state, n_estimates, n_points, &
             neval, status)
+        !! d=size(a)>=1 on success; b has d entries; native success requires finite bounds.
         procedure(qmc_integrand) :: f !! scalar integrand callback for one multidimensional point
-        real(dp), intent(in) :: a(:) !! lower integration bounds by dimension
-        real(dp), intent(in) :: b(:) !! upper integration bounds by dimension; reversal is allowed
+        real(dp), intent(in) :: a(:) !! shape (d); lower integration bounds by dimension
+        real(dp), intent(in) :: b(:) !! shape (d); upper integration bounds by dimension; reversal is allowed
         real(dp), intent(out) :: result !! mean of independently scrambled QMC integral estimates
         real(dp), intent(out) :: standard_error !! standard error across independent QMC estimates
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced to scramble each estimate

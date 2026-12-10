@@ -22402,6 +22402,43 @@
           "m": 1
         }
       }
+    },
+    "multidimensional_integration": {
+      "manifests": [
+        "bindings/cabi_config/multidimensional_integration.json"
+      ],
+      "prefix": "integration_",
+      "defaults": {
+        "integration_tanhsinh": {
+          "maxlevel": 10,
+          "minlevel": 2,
+          "atol": 0.0,
+          "rtol": 1.8189894035458565e-12
+        },
+        "integration_qmc_quad": {
+          "n_estimates": 8,
+          "n_points": 1024
+        },
+        "integration_cubature": {
+          "has_points": 0,
+          "rule": 0,
+          "rtol": 1e-08,
+          "atol": 0.0,
+          "max_subdivisions": 10000
+        },
+        "integration_cubature_vec": {
+          "has_points": 0,
+          "rule": 0,
+          "rtol": 1e-08,
+          "atol": 0.0,
+          "max_subdivisions": 10000
+        }
+      },
+      "output_dimensions": {
+        "integration_cubature_vec": {
+          "m": 1
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -29,7 +29,7 @@ module scifort_integrate_tanhsinh
 
 contains
 
-    subroutine tanhsinh(f, a, b, result, abserr, maxlevel, minlevel, atol, rtol, &
+    recursive subroutine tanhsinh(f, a, b, result, abserr, maxlevel, minlevel, atol, rtol, &
             nfev, status)
         procedure(tanhsinh_integrand) :: f !! scalar real integrand callback
         real(dp), intent(in) :: a !! lower integration limit; may be infinite
@@ -179,7 +179,7 @@ contains
         end if
     end subroutine normalize_interval
 
-    subroutine evaluate_level(f, lower, upper, interval_kind, orientation, level, &
+    recursive subroutine evaluate_level(f, lower, upper, interval_kind, orientation, level, &
             value, tail_error, evaluations, status)
         procedure(tanhsinh_integrand) :: f !! scalar integrand callback
         real(dp), intent(in) :: lower !! normalized lower limit

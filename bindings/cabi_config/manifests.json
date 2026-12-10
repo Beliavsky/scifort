@@ -247,5 +247,6 @@
   "hypothesis_cdf.json",
   "probability_plot_callbacks.json",
   "quadrature.json",
-  "adaptive_quadrature.json"
+  "adaptive_quadrature.json",
+  "multidimensional_integration.json"
 ]

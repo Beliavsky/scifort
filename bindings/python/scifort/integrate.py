@@ -10,9 +10,10 @@ class Integration:
     Methods return ArrayResult, preserving native integer status codes. Sample
     axes and broadcasting are not implemented by this initial facade.
     """
-    def __init__(self, raw, adaptive=None):
+    def __init__(self, raw, adaptive=None, multidimensional=None):
         self._raw = raw
         self._adaptive = adaptive
+        self._multidimensional = multidimensional
 
     @staticmethod
     def _coordinates(x):
@@ -98,3 +99,42 @@ class Integration:
         return self._adaptive.quad_vec(func,a,b,() if points is None else points,
             epsabs=epsabs,epsrel=epsrel,limit=limit,has_points=int(points is not None),
             norm=0 if norm=='2' else 1,m=n_components,out=out)
+
+    def tanhsinh(self, func, a, b, *, maxlevel=10, minlevel=2, atol=0.,
+                 rtol=np.finfo(np.float64).eps**.75, out=None):
+        """Native double-exponential integration; error is a refinement estimate."""
+        return self._multidimensional.tanhsinh(func,a,b,maxlevel=maxlevel,minlevel=minlevel,
+                                             atol=atol,rtol=rtol,out=out)
+
+    def qmc_quad(self, func, a, b, state, *, n_estimates=8, n_points=1024, out=None):
+        """Native scrambled-Halton replicates, using an explicit SciFort RNG owner."""
+        return self._multidimensional.qmc_quad(state=state,f=func,a=a,b=b,n_estimates=n_estimates,
+                                              n_points=n_points,out=out)
+
+    _cubature_rules={'gk21':0,'gk15':1,'gauss-kronrod':2,'genz-malik':3}
+
+    @staticmethod
+    def _cubature_points(a,points):
+        bounds=np.asarray(a)
+        if bounds.ndim!=1:raise ValueError('bounds must be one-dimensional')
+        if points is None:return np.empty((bounds.size,0),order='F')
+        data=np.asarray(points)
+        if data.ndim!=2 or data.shape[1]!=bounds.size:
+            raise ValueError('points must have shape (point_count, coordinate_count)')
+        return data.T
+
+    def cubature(self, func, a, b, *, points=None, rule='gk21', rtol=1e-8,
+                 atol=0., max_subdivisions=10000, out=None):
+        """Native scalar cubature; Python avoidance points are rows of coordinates."""
+        if rule not in self._cubature_rules:raise ValueError('unknown cubature rule')
+        return self._multidimensional.cubature(func,a,b,self._cubature_points(a,points),
+            has_points=int(points is not None),rule=self._cubature_rules[rule],rtol=rtol,
+            atol=atol,max_subdivisions=max_subdivisions,out=out)
+
+    def cubature_vec(self, func, a, b, *, n_components, points=None, rule='gk21',
+                     rtol=1e-8, atol=0., max_subdivisions=10000, out=None):
+        """Native shared-evaluation vector cubature; func(point) returns n_components values."""
+        if rule not in self._cubature_rules:raise ValueError('unknown cubature rule')
+        return self._multidimensional.cubature_vec(func,a,b,self._cubature_points(a,points),
+            has_points=int(points is not None),rule=self._cubature_rules[rule],rtol=rtol,
+            atol=atol,max_subdivisions=max_subdivisions,m=n_components,out=out)

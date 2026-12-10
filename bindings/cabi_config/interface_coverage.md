@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4027 |
+| exports | 4031 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2729 |
+| array_adapters | 2733 |
 | elementwise | 1192 |
-| python | 3934 |
+| python | 3938 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2957,6 +2957,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_moyal_probability_bridge | moyal_pdf | scifort_moyal_pdf_f64 | scifort_moyal_pdf_vec_f64 |  | scifort_moyal_pdf_elementwise_f64 | moyal.pdf |
 | scifort_moyal_probability_bridge | moyal_ppf | scifort_moyal_ppf_f64 | scifort_moyal_ppf_vec_f64 |  | scifort_moyal_ppf_elementwise_f64 | moyal.ppf |
 | scifort_moyal_probability_bridge | moyal_sf | scifort_moyal_sf_f64 | scifort_moyal_sf_vec_f64 |  | scifort_moyal_sf_elementwise_f64 | moyal.sf |
+| scifort_multidimensional_integration_bridge | integration_cubature |  |  | scifort_cubature_f64 |  | multidimensional_integration.cubature |
+| scifort_multidimensional_integration_bridge | integration_cubature_vec |  |  | scifort_cubature_vec_f64 |  | multidimensional_integration.cubature_vec |
+| scifort_multidimensional_integration_bridge | integration_qmc_quad |  |  | scifort_qmc_quad_f64 |  | multidimensional_integration.qmc_quad |
+| scifort_multidimensional_integration_bridge | integration_tanhsinh |  |  | scifort_tanhsinh_f64 |  | multidimensional_integration.tanhsinh |
 | scifort_multinomial | multinomial_cov |  |  | scifort_multinomial_cov_f64 |  | multinomial.cov |
 | scifort_multinomial | multinomial_entropy |  |  | scifort_multinomial_entropy_f64 |  | multinomial.entropy |
 | scifort_multinomial | multinomial_logpmf |  |  | scifort_multinomial_logpmf_f64 |  | multinomial.logpmf |

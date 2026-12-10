@@ -215,6 +215,8 @@ class CallbackFrame:
     _scalar_vector_signature = C.CFUNCTYPE(C.c_double, C.c_double, C.c_int,
                                          C.POINTER(C.c_double), C.c_void_p)
 
+    _vector_vector_signature = C.CFUNCTYPE(C.c_int, C.c_int, C.POINTER(C.c_double),
+                                          C.c_int, C.POINTER(C.c_double), C.c_void_p)
     _vector_output_signature = C.CFUNCTYPE(C.c_int, C.c_double, C.c_int,
                                           C.POINTER(C.c_double), C.c_void_p)
 
@@ -225,6 +227,8 @@ class CallbackFrame:
     def wrap(self, function, name, signature='real_vector_to_real', state_length=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature == 'real_vector_to_real_vector':
+            return self._wrap_vector_output(function,name,vector_input=True)
         if signature == 'real_to_real_vector':
             return self._wrap_vector_output(function,name)
         if signature == 'state_to_real_vector':
@@ -234,7 +238,7 @@ class CallbackFrame:
         if signature == 'real_and_vector_to_real':
             return self._wrap_scalar(function, name, with_vector=True)
 
-        vector_count = 1 if signature == 'real_vector_to_real' else 2
+        vector_count = 1 if signature in ('real_vector_to_real','real_vector_to_real_impure') else 2
 
         def invoke(*arguments):
             if self.error is not None:
@@ -287,13 +291,23 @@ class CallbackFrame:
         self.functions.append(callback)
         return callback
 
-    def _wrap_vector_output(self,function,name):
-        def invoke(value,count,pointer,context):
+    def _wrap_vector_output(self,function,name,vector_input=False):
+        def invoke(*arguments):
             if self.error is not None:return 1
             try:
+                if vector_input:
+                    nx,xpointer,count,pointer,context=arguments
+                    if nx<0 or nx and not xpointer:
+                        raise ValueError('native callback supplied invalid input storage')
+                    value=(np.ctypeslib.as_array(xpointer,shape=(nx,)).copy() if nx else
+                           np.empty(0,dtype=np.float64))
+                    value.flags.writeable=False
+                else:
+                    value,count,pointer,context=arguments
+                    value=float(value)
                 if count<0 or count and not pointer:
                     raise ValueError('native callback supplied invalid output storage')
-                result=np.asarray(function(float(value)))
+                result=np.asarray(function(value))
                 if result.shape!=(count,) or result.dtype.kind not in 'biuf':
                     raise TypeError(f'{name} must return a real vector of shape ({count},)')
                 if count:np.copyto(np.ctypeslib.as_array(pointer,shape=(count,)),result)
@@ -301,7 +315,7 @@ class CallbackFrame:
             except BaseException as error:
                 self.error=error
                 return 1
-        callback=self._vector_output_signature(invoke)
+        callback=(self._vector_vector_signature if vector_input else self._vector_output_signature)(invoke)
         self.functions.append(callback)
         return callback
 

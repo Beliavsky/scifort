@@ -1,0 +1,186 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/multidimensional_integration_bridge.f90",
+  "module": "scifort_multidimensional_integration_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_multidimensional_integration",
+  "header_guard": "SCIFORT_GENERATED_MULTIDIMENSIONAL_INTEGRATION_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "d": "coordinate count, positive for native success",
+    "p": "avoidance-point count, nonnegative",
+    "m": "component count, positive for native success",
+    "f": "synchronous caller integrand",
+    "context": "borrowed caller context; may be null",
+    "a": "lower integration bound or bounds",
+    "b": "upper integration bound or bounds",
+    "state": "caller-owned serialized RNG components",
+    "n_estimates": "positive independent estimate count",
+    "n_points": "positive Halton points per estimate",
+    "maxlevel": "maximum tanh-sinh level within integer counter capacity",
+    "minlevel": "earliest convergence level",
+    "atol": "nonnegative absolute tolerance",
+    "rtol": "nonnegative relative tolerance",
+    "value": "native scalar integral estimate",
+    "abserr": "native scalar error estimate",
+    "values": "native component estimates",
+    "errors": "native component errors",
+    "neval": "native callback evaluation count",
+    "standard_error": "standard error across estimates; NaN for one estimate",
+    "points": "avoidance points, one per column",
+    "has_points": "0 omits points; 1 supplies them",
+    "rule": "0 gk21; 1 gk15; 2 gauss-kronrod; 3 genz-malik",
+    "max_subdivisions": "nonnegative maximum adaptive refinements",
+    "subdivisions": "completed adaptive refinements",
+    "status": "native 0..4; 5 invalid RNG encoding; 8 vector callback failure; 9 invalid transport"
+  },
+  "subroutines": {
+    "integration_tanhsinh": {
+      "symbol": "scifort_tanhsinh_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native tanhsinh.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "scalar_integrand",
+          "signature": "real_to_real",
+          "context": "context"
+        }
+      },
+      "scalar_only": true
+    },
+    "integration_qmc_quad": {
+      "symbol": "scifort_qmc_quad_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "d"
+        ],
+        "b": [
+          "d"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native qmc_quad.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "point_integrand",
+          "signature": "real_vector_to_real_impure",
+          "context": "context"
+        }
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 5
+        }
+      }
+    },
+    "integration_cubature": {
+      "symbol": "scifort_cubature_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "d"
+        ],
+        "b": [
+          "d"
+        ],
+        "points": [
+          "d",
+          "p"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native cubature.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "point_integrand",
+          "signature": "real_vector_to_real_impure",
+          "context": "context"
+        }
+      }
+    },
+    "integration_cubature_vec": {
+      "symbol": "scifort_cubature_vec_f64",
+      "dimensions": [
+        {
+          "name": "d",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "a": [
+          "d"
+        ],
+        "b": [
+          "d"
+        ],
+        "points": [
+          "d",
+          "p"
+        ],
+        "values": [
+          "m"
+        ],
+        "errors": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native cubature_vec.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "point_vector_integrand",
+          "signature": "real_vector_to_real_vector",
+          "context": "context",
+          "error_status": 8
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/multidimensional_integration_generated.f90",
+    "header": "include/scifort_generated_multidimensional_integration.h",
+    "coverage": "bindings/cabi_config/multidimensional_integration_coverage.json",
+    "shape_documentation": "docs/multidimensional_integration_shapes.md"
+  }
+}

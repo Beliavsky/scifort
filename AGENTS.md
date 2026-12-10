@@ -140,7 +140,7 @@ Never trade away correctness or provenance merely to add more functions.
   bridge procedures, reviewed empirical-distribution bridge procedures, and reviewed
   censored-likelihood, ordinary continuous/discrete-likelihood, univariate-sampling
   and bounded-fitting bridge procedures, plus reviewed paired real-integral
-  bridge procedures, reviewed sampled/fixed and adaptive quadrature bridge procedures,
+  bridge procedures, reviewed sampled/fixed, adaptive and multidimensional integration bridge procedures,
   reviewed probability-plot bridge procedures, and reviewed
   power-transform bridge procedures and reviewed distribution-summary, density and
   multivariate-sampling batch bridges, reviewed QMC array utility, engine and sampler bridges,

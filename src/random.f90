@@ -39,14 +39,14 @@ module scifort_random
 
 contains
 
-    subroutine rng_seed_default(state, seed)
+    recursive subroutine rng_seed_default(state, seed)
         type(rng_state), intent(out) :: state !! generator state initialized from the seed
         integer, intent(in) :: seed !! deterministic scalar seed; any integer value is accepted
 
         call rng_seed_int64(state, int(seed, int64))
     end subroutine rng_seed_default
 
-    subroutine rng_seed_int64(state, seed)
+    recursive subroutine rng_seed_int64(state, seed)
         type(rng_state), intent(out) :: state !! generator state initialized from the seed
         integer(int64), intent(in) :: seed !! deterministic scalar seed; any int64 value is accepted
 
@@ -58,7 +58,7 @@ contains
         state%s2 = value
     end subroutine rng_seed_int64
 
-    subroutine rng_get_state(state, values)
+    recursive subroutine rng_get_state(state, values)
         type(rng_state), intent(in) :: state !! generator state to serialize
         integer(int64), intent(out) :: values(6) !! six recurrence components in stream order
 
@@ -66,7 +66,7 @@ contains
         values(4:6) = state%s2
     end subroutine rng_get_state
 
-    subroutine rng_set_state(state, values, status)
+    recursive subroutine rng_set_state(state, values, status)
         type(rng_state), intent(inout) :: state !! generator state, unchanged for invalid values
         integer(int64), intent(in) :: values(6) !! six recurrence components to restore
         integer, intent(out) :: status !! zero on success, one if the state vector is invalid
@@ -81,7 +81,7 @@ contains
         status = rng_status_ok
     end subroutine rng_set_state
 
-    function rng_uniform(state) result(u)
+    recursive function rng_uniform(state) result(u)
         type(rng_state), intent(inout) :: state !! explicit generator state advanced by this draw
         real(dp) :: u
 
@@ -98,7 +98,7 @@ contains
         u = scale(real(j, dp), -52) + scale(1.0_dp, -53)
     end function rng_uniform
 
-    subroutine rng_fill_uniform(state, values)
+    recursive subroutine rng_fill_uniform(state, values)
         type(rng_state), intent(inout) :: state !! explicit generator state advanced by the draws
         real(dp), intent(out) :: values(:) !! independent uniforms on the open interval (0, 1)
 
@@ -109,7 +109,7 @@ contains
         end do
     end subroutine rng_fill_uniform
 
-    function next_26_bits(state) result(bits)
+    recursive function next_26_bits(state) result(bits)
         type(rng_state), intent(inout) :: state !! generator state advanced until a word is accepted
         integer(int64) :: bits
 
@@ -122,7 +122,7 @@ contains
         bits = raw / bucket_width26
     end function next_26_bits
 
-    function next_raw(state) result(z)
+    recursive function next_raw(state) result(z)
         type(rng_state), intent(inout) :: state !! MRG32k3a state advanced by one recurrence step
         integer(int64) :: z
 
@@ -143,7 +143,7 @@ contains
         if (z <= 0_int64) z = z + m1
     end function next_raw
 
-    pure function valid_state(values) result(valid)
+    recursive pure function valid_state(values) result(valid)
         integer(int64), intent(in) :: values(6) !! candidate MRG32k3a recurrence state
         logical :: valid
 

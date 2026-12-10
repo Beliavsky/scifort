@@ -2235,3 +2235,43 @@ embedded in this transport. The independent `test_vector_output_callbacks.py`
 fixture compiles checked/optimized C11, C++11 and Python calls, including empty
 vectors, partial C failure, supplied-buffer canaries, invalid results, recovery,
 nested calls and independent concurrency.
+
+
+## Non-pure point-vector callbacks
+
+`real_vector_to_real_impure` wraps a local non-pure abstract function with
+`result(...)`, explicit rank-one assumed-shape real `intent(in)` input and scalar
+real result. Its prefix is empty, matching the reviewed scalar callback subset.
+Configure `interface`, `signature` and `context`. The C signature is
+`double callback(int count, const double *values, void *context)`; native/C
+adapters are non-pure, so caller context may be updated. The existing
+`real_vector_to_real` remains a pure reduction with its original contract.
+Input length is unrestricted, including zero. Oversized native lengths return
+NaN before narrowing to C int or calling foreign code. Python exposes
+`func(owned_readonly_vector) -> real_scalar`, with original deferred exceptions.
+No numerical interpretation of NaN or project status mapping is embedded here.
+
+`real_vector_to_real_vector` wraps a local non-pure abstract subroutine with two
+explicit rank-one assumed-shape real declarations, input `intent(in)` and output
+`intent(out)`. Configure the same three fields plus positive C-int `error_status`.
+The C signature is `int callback(int nx, const double *x, int ny, double *y,
+void *context)`. Input and output lengths are independent and may be zero; both
+are checked before narrowing. C inputs are borrowed/read-only; outputs are
+borrowed/writable for the callback only. Return zero after filling all requested
+entries. The generic vector-output failure flag/staging preserves caller outputs
+on nonzero callback status and skips later foreign code while native execution
+finishes. Python exposes `func(owned_readonly_input_vector) -> real_output_vector`,
+checks exact requested shape/type and defers the original exception.
+
+Contexts must remain live and are never retained. User-context side effects
+cannot be rolled back. Native adapters explicitly permit recursion; consuming
+native callback paths must also support it. The independent
+`tests/test_multidimensional_callbacks.py` fixture compiles both new forms in one
+module, with C11/C++11 contexts, empty/unequal lengths, retained Python copies,
+mutation rejection, invalid results, partial failures, canaries, nesting and
+independent concurrent contexts. Project-specific quadrature, RNG and dimension
+rules remain in consuming manifests/bridges/facades.
+
+Generated shape reports end with exactly one newline, including a final
+scalar-only procedure with no dimension table. The shape-contract tests cover
+this formatting case alongside array reports and documentation drift checks.

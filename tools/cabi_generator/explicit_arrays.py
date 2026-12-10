@@ -848,13 +848,21 @@ def emit(entry, index, config):
         header[-3:-3] = [
             ' * State/output callbacks may update serialized state and generated values; return 0 on success.',
             ' * Nonzero callback status or invalid returned state preserves caller state and all outputs.']
-    if any(r['signature']=='real_to_real_vector' for r in entry.get('callbacks',{}).values()):
-        header=[h for h in header if 'State/output callbacks' not in h
-                and 'invalid returned state' not in h and 'Pure scalar callback contract:' not in h]
+    if any(r['signature'] in ('real_to_real_vector','real_vector_to_real_vector') for r in entry.get('callbacks',{}).values()):
+        has_state_callback=any(r['signature']=='state_to_real_vector'
+                               for r in entry.get('callbacks',{}).values())
+        header=[h for h in header if 'Pure scalar callback contract:' not in h
+                and (has_state_callback or ('State/output callbacks' not in h and 'invalid returned state' not in h))]
         header[-3:-3]=[
-            ' * Scalar/output callbacks fill count writable doubles and return 0 on success.',
+            ' * Vector-output callbacks fill the requested writable doubles and return 0 on success.',
             ' * Output storage is borrowed for the callback only; never retain its pointer.',
             ' * Nonzero callback status preserves caller output buffers and returns configured error status.']
+    if any(r['signature'] in ('real_vector_to_real_impure','real_vector_to_real_vector')
+           for r in entry.get('callbacks',{}).values()):
+        header=[h for h in header if 'Pure callback contract:' not in h
+                and 'Pure scalar callback contract:' not in h]
+        header[-3:-3]=[' * Non-pure vector callbacks may update caller context; input vectors remain read-only.',
+                       ' * Input vectors are borrowed for the callback only; never retain their pointers.']
     if any(callback_support.scalar_callbacks.is_scalar(r) for r in entry.get('callbacks', {}).values()):
         header = [h.replace('Values are borrowed/read-only', 'Vector inputs are borrowed/read-only')
                   .replace('Pure callback contract:', 'Pure vector callback contract:') for h in header]

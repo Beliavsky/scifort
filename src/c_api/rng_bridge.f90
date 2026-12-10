@@ -9,18 +9,16 @@ module scifort_rng_c_bridge
     public :: rng_load_c_state, rng_store_c_state
     public :: scifort_rng_seed_i64, scifort_rng_uniform_f64
 contains
-    subroutine rng_load_c_state(values, state, status)
+    recursive subroutine rng_load_c_state(values, state, status)
         !! Decode and validate the six-component MRG32k3a state; no stream is advanced.
-        implicit none
         integer(c_int64_t), intent(in) :: values(6) !! serialized recurrence components, in native order
         type(rng_state), intent(out) :: state !! decoded native state; unusable when status is nonzero
         integer, intent(out) :: status !! 0 valid; 1 invalid serialized components
         call rng_set_state(state,int(values,int64),status)
     end subroutine rng_load_c_state
 
-    subroutine rng_store_c_state(state, values)
+    recursive subroutine rng_store_c_state(state, values)
         !! Export all six native recurrence components without advancing the stream.
-        implicit none
         type(rng_state), intent(in) :: state !! valid native state to serialize
         integer(c_int64_t), intent(out) :: values(6) !! recurrence components in native order
         integer(int64) :: native_values(6)
@@ -28,9 +26,8 @@ contains
         values=int(native_values,c_int64_t)
     end subroutine rng_store_c_state
 
-    subroutine scifort_rng_seed_i64(seed, values, status) bind(c, name='scifort_rng_seed_i64')
+    recursive subroutine scifort_rng_seed_i64(seed, values, status) bind(c, name='scifort_rng_seed_i64')
         !! Initialize caller-owned serialized state from any signed 64-bit seed.
-        implicit none
         integer(c_int64_t), value, intent(in) :: seed !! deterministic seed; full signed int64 range
         integer(c_int64_t), intent(out) :: values(6) !! initialized MRG32k3a recurrence components
         integer(c_int), intent(out) :: status !! zero on success
@@ -41,11 +38,10 @@ contains
         status=0_c_int
     end subroutine scifort_rng_seed_i64
 
-    subroutine scifort_rng_uniform_f64(n, values, output, status) &
+    recursive subroutine scifort_rng_uniform_f64(n, values, output, status) &
             bind(c, name='scifort_rng_uniform_f64')
         !! Fill caller memory with native uniforms and advance explicit serialized state.
         !! n >= 0; empty output validates state but does not advance it.
-        implicit none
         integer(c_int), value, intent(in) :: n !! requested number of draws, >= 0
         integer(c_int64_t), intent(inout) :: values(6) !! caller-owned recurrence state; valid on entry
         real(c_double), intent(inout) :: output(n) !! shape (n); uniforms in the open interval (0,1)

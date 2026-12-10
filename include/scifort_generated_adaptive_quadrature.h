@@ -38,7 +38,7 @@ void scifort_quad_f64(int arg_p, double (*arg_f)(double, void *), void * arg_con
  * Scalar-statistic inputs are borrowed/read-only for count entries (count may be zero); never retain the pointer.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * f ABI: int callback(double, int, double *, void *).
- * Scalar/output callbacks fill count writable doubles and return 0 on success.
+ * Vector-output callbacks fill the requested writable doubles and return 0 on success.
  * Output storage is borrowed for the callback only; never retain its pointer.
  * Nonzero callback status preserves caller output buffers and returns configured error status.
  * Other status/output behavior is inherited from the native procedure. */

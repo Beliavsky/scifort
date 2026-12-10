@@ -31,17 +31,19 @@ module scifort_integrate_cubature
 
     abstract interface
         function cubature_scalar_integrand(x) result(value)
+            !! d=size(x)>=1 is fixed by the integration caller.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! one multidimensional integration point
+            real(dp), intent(in) :: x(:) !! shape (d); one multidimensional integration point
             real(dp) :: value
         end function cubature_scalar_integrand
 
         subroutine cubature_vector_integrand(x, values)
+            !! d=size(x)>=1 and m=size(values)>=1 are fixed by the integration caller.
             import :: dp
             implicit none
-            real(dp), intent(in) :: x(:) !! one multidimensional integration point
-            real(dp), intent(out) :: values(:) !! integrand output at x
+            real(dp), intent(in) :: x(:) !! shape (d); one multidimensional integration point
+            real(dp), intent(out) :: values(:) !! shape (m); integrand output at x
         end subroutine cubature_vector_integrand
     end interface
 
@@ -134,18 +136,19 @@ module scifort_integrate_cubature
 
 contains
 
-    subroutine cubature_scalar(f, a, b, result, abserr, rule, rtol, atol, &
+    recursive subroutine cubature_scalar(f, a, b, result, abserr, rule, rtol, atol, &
             max_subdivisions, points, neval, subdivisions, status)
+        !! d=size(a)>=1 on success; b has d entries. Optional points has shape (d,p), p>=0.
         procedure(cubature_scalar_integrand) :: f !! scalar integrand callback
-        real(dp), intent(in) :: a(:) !! lower bounds; components may be infinite or reversed
-        real(dp), intent(in) :: b(:) !! upper bounds; components may be infinite or reversed
+        real(dp), intent(in) :: a(:) !! shape (d); lower bounds; components may be infinite or reversed
+        real(dp), intent(in) :: b(:) !! shape (d); upper bounds; components may be infinite or reversed
         real(dp), intent(out) :: result !! cubature estimate
         real(dp), intent(out) :: abserr !! absolute-error estimate
         character(len=*), intent(in), optional :: rule !! gk21, gk15, gauss-kronrod, or genz-malik
         real(dp), intent(in), optional :: rtol !! relative tolerance; default 1e-8
         real(dp), intent(in), optional :: atol !! absolute tolerance; default 0
         integer, intent(in), optional :: max_subdivisions !! adaptive refinements; default 10000
-        real(dp), intent(in), optional :: points(:, :) !! points(dim, npoint) not to evaluate
+        real(dp), intent(in), optional :: points(:, :) !! shape (d,p); points(dim, npoint) not to evaluate
         integer, intent(out), optional :: neval !! total callback evaluations
         integer, intent(out), optional :: subdivisions !! number of adaptive refinements
         integer, intent(out), optional :: status !! integrate_status_* or cubature_status_* result
@@ -168,27 +171,29 @@ contains
 
     contains
 
-        subroutine vector_callback(x, values)
-            real(dp), intent(in) :: x(:) !! one multidimensional integration point
-            real(dp), intent(out) :: values(:) !! one-element output buffer
+        recursive subroutine vector_callback(x, values)
+            !! d=size(x)>=1; values has one entry.
+            real(dp), intent(in) :: x(:) !! shape (d); one multidimensional integration point
+            real(dp), intent(out) :: values(:) !! shape (1); one-element output buffer
 
             values(1) = f(x)
         end subroutine vector_callback
 
     end subroutine cubature_scalar
 
-    subroutine cubature_vector(f, a, b, result, abserr, rule, rtol, atol, &
+    recursive subroutine cubature_vector(f, a, b, result, abserr, rule, rtol, atol, &
             max_subdivisions, points, neval, subdivisions, status)
+        !! d=size(a)>=1, m=size(result)>=1 on success; optional points has shape (d,p), p>=0.
         procedure(cubature_vector_integrand) :: f !! vector-valued integrand callback
-        real(dp), intent(in) :: a(:) !! lower bounds; components may be infinite or reversed
-        real(dp), intent(in) :: b(:) !! upper bounds; components may be infinite or reversed
-        real(dp), intent(out) :: result(:) !! cubature estimate for each output component
-        real(dp), intent(out) :: abserr(:) !! absolute-error estimate for each output component
+        real(dp), intent(in) :: a(:) !! shape (d); lower bounds; components may be infinite or reversed
+        real(dp), intent(in) :: b(:) !! shape (d); upper bounds; components may be infinite or reversed
+        real(dp), intent(out) :: result(:) !! shape (m); cubature estimate for each output component
+        real(dp), intent(out) :: abserr(:) !! shape (m); absolute-error estimate for each output component
         character(len=*), intent(in), optional :: rule !! gk21, gk15, gauss-kronrod, or genz-malik
         real(dp), intent(in), optional :: rtol !! relative tolerance; default 1e-8
         real(dp), intent(in), optional :: atol !! absolute tolerance; default 0
         integer, intent(in), optional :: max_subdivisions !! adaptive refinements; default 10000
-        real(dp), intent(in), optional :: points(:, :) !! points(dim, npoint) not to evaluate
+        real(dp), intent(in), optional :: points(:, :) !! shape (d,p); points(dim, npoint) not to evaluate
         integer, intent(out), optional :: neval !! total callback evaluations
         integer, intent(out), optional :: subdivisions !! number of adaptive refinements
         integer, intent(out), optional :: status !! integrate_status_* or cubature_status_* result
@@ -202,18 +207,19 @@ contains
         end if
     end subroutine cubature_vector
 
-    subroutine cubature_core(f, a, b, result, abserr, rule, rtol, atol, &
+    recursive subroutine cubature_core(f, a, b, result, abserr, rule, rtol, atol, &
             max_subdivisions, points, neval, subdivisions, status)
+        !! d=size(a)>=1, m=size(result)>=1 on success; optional points has shape (d,p), p>=0.
         procedure(cubature_vector_integrand) :: f !! vector-valued integrand callback
-        real(dp), intent(in) :: a(:) !! original lower bounds
-        real(dp), intent(in) :: b(:) !! original upper bounds
-        real(dp), intent(out) :: result(:) !! cubature estimate
-        real(dp), intent(out) :: abserr(:) !! componentwise error estimate
+        real(dp), intent(in) :: a(:) !! shape (d); original lower bounds
+        real(dp), intent(in) :: b(:) !! shape (d); original upper bounds
+        real(dp), intent(out) :: result(:) !! shape (m); cubature estimate
+        real(dp), intent(out) :: abserr(:) !! shape (m); componentwise error estimate
         character(len=*), intent(in), optional :: rule !! selected embedded cubature rule
         real(dp), intent(in), optional :: rtol !! requested relative tolerance
         real(dp), intent(in), optional :: atol !! requested absolute tolerance
         integer, intent(in), optional :: max_subdivisions !! maximum adaptive refinements
-        real(dp), intent(in), optional :: points(:, :) !! physical-space points to avoid
+        real(dp), intent(in), optional :: points(:, :) !! shape (d,p); physical-space points to avoid
         integer, intent(out), optional :: neval !! total callback evaluations
         integer, intent(out), optional :: subdivisions !! completed adaptive refinements
         integer, intent(out), optional :: status !! termination status
@@ -371,8 +377,9 @@ contains
     end function valid_rule
 
     pure logical function converged(estimate, error, atol, rtol) result(ok)
-        real(dp), intent(in) :: estimate(:) !! current global integral estimate
-        real(dp), intent(in) :: error(:) !! current global error estimate
+        !! m=size(estimate)>=1; error has m entries.
+        real(dp), intent(in) :: estimate(:) !! shape (m); current global integral estimate
+        real(dp), intent(in) :: error(:) !! shape (m); current global error estimate
         real(dp), intent(in) :: atol !! requested absolute tolerance
         real(dp), intent(in) :: rtol !! requested relative tolerance
 
@@ -380,10 +387,11 @@ contains
     end function converged
 
     subroutine transformed_bounds(lower, upper, ta, tb, status)
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
-        real(dp), intent(out) :: ta(:) !! transformed finite lower bounds
-        real(dp), intent(out) :: tb(:) !! transformed finite upper bounds
+        !! d=size(lower)>=1; upper, ta and tb each have d entries.
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
+        real(dp), intent(out) :: ta(:) !! shape (d); transformed finite lower bounds
+        real(dp), intent(out) :: tb(:) !! shape (d); transformed finite upper bounds
         integer, intent(out) :: status !! integrate_status_* result
 
         integer :: i
@@ -423,10 +431,11 @@ contains
     end subroutine transformed_bounds
 
     subroutine map_point(lower, upper, point, transformed, usable)
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
-        real(dp), intent(in) :: point(:) !! physical-space point
-        real(dp), intent(out) :: transformed(:) !! transformed point coordinates
+        !! d=size(lower)>=1; upper, point and transformed each have d entries.
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
+        real(dp), intent(in) :: point(:) !! shape (d); physical-space point
+        real(dp), intent(out) :: transformed(:) !! shape (d); transformed point coordinates
         logical, intent(out) :: usable !! true when the point has a finite interior image
 
         integer :: i
@@ -460,12 +469,13 @@ contains
         end do
     end subroutine map_point
 
-    subroutine evaluate_transformed(f, lower, upper, t, values, evaluations, status)
+    recursive subroutine evaluate_transformed(f, lower, upper, t, values, evaluations, status)
+        !! d=size(t)>=1; physical bounds have d entries; m=size(values)>=1 is the component count.
         procedure(cubature_vector_integrand) :: f !! physical-space vector callback
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
-        real(dp), intent(in) :: t(:) !! transformed finite-space evaluation point
-        real(dp), intent(out) :: values(:) !! transformed integrand values
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
+        real(dp), intent(in) :: t(:) !! shape (d); transformed finite-space evaluation point
+        real(dp), intent(out) :: values(:) !! shape (m); transformed integrand values
         integer, intent(inout) :: evaluations !! cumulative callback evaluations
         integer, intent(out) :: status !! integrate_status_* result
 
@@ -521,9 +531,10 @@ contains
     end subroutine evaluate_transformed
 
     subroutine set_empty_region(region, lower, upper, nout)
+        !! d=size(lower)>=1; upper has d entries; nout>=1 fixes allocated estimate/error lengths.
         type(cubature_region), intent(out) :: region !! region object to initialize
-        real(dp), intent(in) :: lower(:) !! transformed region lower corner
-        real(dp), intent(in) :: upper(:) !! transformed region upper corner
+        real(dp), intent(in) :: lower(:) !! shape (d); transformed region lower corner
+        real(dp), intent(in) :: upper(:) !! shape (d); transformed region upper corner
         integer, intent(in) :: nout !! number of callback outputs
 
         allocate(region%lower(size(lower)), region%upper(size(upper)))
@@ -536,10 +547,12 @@ contains
     end subroutine set_empty_region
 
     subroutine append_empty_region(regions, nregions, lower, upper, nout)
-        type(cubature_region), allocatable, intent(inout) :: regions(:) !! active region storage
+        !! d=size(lower)>=1; upper has d entries; nout>=1 fixes each region component count.
+        !! capacity=size(regions) on entry; 0<=nregions<=capacity; storage may grow on return.
+        type(cubature_region), allocatable, intent(inout) :: regions(:) !! shape (capacity); active region storage
         integer, intent(inout) :: nregions !! active region count
-        real(dp), intent(in) :: lower(:) !! transformed region lower corner
-        real(dp), intent(in) :: upper(:) !! transformed region upper corner
+        real(dp), intent(in) :: lower(:) !! shape (d); transformed region lower corner
+        real(dp), intent(in) :: upper(:) !! shape (d); transformed region upper corner
         integer, intent(in) :: nout !! number of callback outputs
 
         type(cubature_region), allocatable :: grown(:)
@@ -558,10 +571,12 @@ contains
     end subroutine append_empty_region
 
     subroutine split_infinite_surfaces(regions, nregions, lower, upper, nout, status)
-        type(cubature_region), allocatable, intent(inout) :: regions(:) !! active initial regions
+        !! d=size(lower)>=1; upper has d entries; active region corners have d entries, estimates nout>=1.
+        !! capacity=size(regions) on entry; 0<=nregions<=capacity; storage may grow on return.
+        type(cubature_region), allocatable, intent(inout) :: regions(:) !! shape (capacity); active initial regions
         integer, intent(inout) :: nregions !! active region count
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
         integer, intent(in) :: nout !! number of callback outputs
         integer, intent(out) :: status !! integrate_status_* result
 
@@ -595,9 +610,10 @@ contains
     end subroutine split_infinite_surfaces
 
     subroutine replace_region_bounds(region, lower, upper, nout)
+        !! d=size(lower)>=1; upper has d entries; output region estimates/errors have nout>=1 entries.
         type(cubature_region), intent(inout) :: region !! region to reset
-        real(dp), intent(in) :: lower(:) !! new transformed lower corner
-        real(dp), intent(in) :: upper(:) !! new transformed upper corner
+        real(dp), intent(in) :: lower(:) !! shape (d); new transformed lower corner
+        real(dp), intent(in) :: upper(:) !! shape (d); new transformed upper corner
         integer, intent(in) :: nout !! number of callback outputs
 
         if (allocated(region%lower)) deallocate(region%lower)
@@ -608,11 +624,13 @@ contains
     end subroutine replace_region_bounds
 
     subroutine split_user_points(regions, nregions, lower, upper, points, nout, status)
-        type(cubature_region), allocatable, intent(inout) :: regions(:) !! active initial regions
+        !! d=size(lower)>=1; upper has d entries; p=size(points,2)>=0; region components number nout>=1.
+        !! capacity=size(regions) on entry; 0<=nregions<=capacity; storage may grow on return.
+        type(cubature_region), allocatable, intent(inout) :: regions(:) !! shape (capacity); active initial regions
         integer, intent(inout) :: nregions !! active region count
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
-        real(dp), intent(in) :: points(:, :) !! physical-space points, one per column
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
+        real(dp), intent(in) :: points(:, :) !! shape (d,p); physical-space points, one per column
         integer, intent(in) :: nout !! number of callback outputs
         integer, intent(out) :: status !! integrate_status_* result
 
@@ -631,9 +649,11 @@ contains
     end subroutine split_user_points
 
     subroutine split_regions_at_point(regions, nregions, point, nout, status)
-        type(cubature_region), allocatable, intent(inout) :: regions(:) !! active initial regions
+        !! d=size(point)>=1; active region corners have d entries and component count nout>=1.
+        !! capacity=size(regions) on entry; 0<=nregions<=capacity; storage may grow on return.
+        type(cubature_region), allocatable, intent(inout) :: regions(:) !! shape (capacity); active initial regions
         integer, intent(inout) :: nregions !! active region count
-        real(dp), intent(in) :: point(:) !! transformed point to place on region boundaries
+        real(dp), intent(in) :: point(:) !! shape (d); transformed point to place on region boundaries
         integer, intent(in) :: nout !! number of callback outputs
         integer, intent(out) :: status !! integrate_status_* result
 
@@ -651,10 +671,12 @@ contains
     end subroutine split_regions_at_point
 
     subroutine split_one_region_at_point(regions, nregions, index, point, nout, status)
-        type(cubature_region), allocatable, intent(inout) :: regions(:) !! active initial regions
+        !! d=size(point)>=1; 1<=index<=nregions; region corners have d entries; nout>=1.
+        !! capacity=size(regions) on entry; 0<=nregions<=capacity; storage may grow on return.
+        type(cubature_region), allocatable, intent(inout) :: regions(:) !! shape (capacity); active initial regions
         integer, intent(inout) :: nregions !! active region count
         integer, intent(in) :: index !! region to split
-        real(dp), intent(in) :: point(:) !! transformed split point
+        real(dp), intent(in) :: point(:) !! shape (d); transformed split point
         integer, intent(in) :: nout !! number of callback outputs
         integer, intent(out) :: status !! integrate_status_* result
 
@@ -706,7 +728,8 @@ contains
     end subroutine split_one_region_at_point
 
     integer function largest_error_region(regions, nregions) result(index)
-        type(cubature_region), intent(in) :: regions(:) !! active regions
+        !! capacity=size(regions)>=nregions>=1; only the active prefix is inspected.
+        type(cubature_region), intent(in) :: regions(:) !! shape (capacity); active regions
         integer, intent(in) :: nregions !! active region count
 
         integer :: i
@@ -722,19 +745,21 @@ contains
         end do
     end function largest_error_region
 
-    subroutine refine_region(f, lower, upper, rule, regions, nregions, selected, nout, &
+    recursive subroutine refine_region(f, lower, upper, rule, regions, nregions, selected, nout, &
             evaluations, total_estimate, total_error, status)
+        !! d=size(lower)>=1; upper has d entries; totals have nout>=1 entries; 1<=selected<=nregions.
+        !! capacity=size(regions) on entry; 0<=nregions<=capacity; storage may grow on return.
         procedure(cubature_vector_integrand) :: f !! physical-space vector callback
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
         character(len=*), intent(in) :: rule !! selected cubature rule
-        type(cubature_region), allocatable, intent(inout) :: regions(:) !! active region storage
+        type(cubature_region), allocatable, intent(inout) :: regions(:) !! shape (capacity); active region storage
         integer, intent(inout) :: nregions !! active region count
         integer, intent(in) :: selected !! active region to replace by children
         integer, intent(in) :: nout !! number of callback outputs
         integer, intent(inout) :: evaluations !! cumulative callback evaluations
-        real(dp), intent(inout) :: total_estimate(:) !! global integral estimate
-        real(dp), intent(inout) :: total_error(:) !! global error estimate
+        real(dp), intent(inout) :: total_estimate(:) !! shape (nout); global integral estimate
+        real(dp), intent(inout) :: total_error(:) !! shape (nout); global error estimate
         integer, intent(out) :: status !! integrate_status_* result
 
         integer :: child
@@ -784,7 +809,9 @@ contains
     end subroutine refine_region
 
     subroutine append_region(regions, nregions, region)
-        type(cubature_region), allocatable, intent(inout) :: regions(:) !! active region storage
+        !! Incoming and active regions share corner/component dimensions; storage may be reallocated.
+        !! capacity=size(regions) on entry; 0<=nregions<=capacity; storage may grow on return.
+        type(cubature_region), allocatable, intent(inout) :: regions(:) !! shape (capacity); active region storage
         integer, intent(inout) :: nregions !! active region count
         type(cubature_region), intent(in) :: region !! evaluated region to append
 
@@ -803,10 +830,11 @@ contains
         regions(nregions) = region
     end subroutine append_region
 
-    subroutine evaluate_region(f, lower, upper, rule, region, evaluations, status)
+    recursive subroutine evaluate_region(f, lower, upper, rule, region, evaluations, status)
+        !! d=size(lower)>=1; upper and region corners have d entries; region outputs have m>=1 entries.
         procedure(cubature_vector_integrand) :: f !! physical-space vector callback
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
         character(len=*), intent(in) :: rule !! selected cubature rule
         type(cubature_region), intent(inout) :: region !! region to evaluate
         integer, intent(inout) :: evaluations !! cumulative callback evaluations
@@ -825,10 +853,11 @@ contains
         if (status == integrate_status_success) region%score = maxval(abs(region%error))
     end subroutine evaluate_region
 
-    subroutine evaluate_region_genz_malik(f, lower, upper, region, evaluations, status)
+    recursive subroutine evaluate_region_genz_malik(f, lower, upper, region, evaluations, status)
+        !! d=size(lower)>=2; upper and region corners have d entries; region outputs have m>=1 entries.
         procedure(cubature_vector_integrand) :: f !! physical-space vector callback
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
         type(cubature_region), intent(inout) :: region !! transformed region and outputs
         integer, intent(inout) :: evaluations !! cumulative callback evaluations
         integer, intent(out) :: status !! integrate_status_* result
@@ -967,10 +996,11 @@ contains
         status = integrate_status_success
     end subroutine evaluate_region_genz_malik
 
-    subroutine evaluate_region_gk(f, lower, upper, region, order, evaluations, status)
+    recursive subroutine evaluate_region_gk(f, lower, upper, region, order, evaluations, status)
+        !! d=size(lower)>=1; upper and region corners have d entries; region outputs have m>=1 entries.
         procedure(cubature_vector_integrand) :: f !! physical-space vector callback
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
         type(cubature_region), intent(inout) :: region !! transformed region and outputs
         integer, intent(in) :: order !! Kronrod order, 15 or 21
         integer, intent(inout) :: evaluations !! cumulative callback evaluations
@@ -1023,16 +1053,17 @@ contains
         status = integrate_status_success
     end subroutine evaluate_region_gk
 
-    subroutine product_rule_sum(f, lower, upper, region_lower, region_upper, nodes, weights, &
+    recursive subroutine product_rule_sum(f, lower, upper, region_lower, region_upper, nodes, weights, &
             estimate, evaluations, status)
+        !! d=size(region_lower)>=1; all bounds have d entries; n=size(nodes)>=1; m=size(estimate)>=1.
         procedure(cubature_vector_integrand) :: f !! physical-space vector callback
-        real(dp), intent(in) :: lower(:) !! normalized physical lower bounds
-        real(dp), intent(in) :: upper(:) !! normalized physical upper bounds
-        real(dp), intent(in) :: region_lower(:) !! transformed region lower corner
-        real(dp), intent(in) :: region_upper(:) !! transformed region upper corner
-        real(dp), intent(in) :: nodes(:) !! one-dimensional fixed-rule nodes on [-1,1]
-        real(dp), intent(in) :: weights(:) !! one-dimensional fixed-rule weights
-        real(dp), intent(out) :: estimate(:) !! product-rule integral estimate
+        real(dp), intent(in) :: lower(:) !! shape (d); normalized physical lower bounds
+        real(dp), intent(in) :: upper(:) !! shape (d); normalized physical upper bounds
+        real(dp), intent(in) :: region_lower(:) !! shape (d); transformed region lower corner
+        real(dp), intent(in) :: region_upper(:) !! shape (d); transformed region upper corner
+        real(dp), intent(in) :: nodes(:) !! shape (n); one-dimensional fixed-rule nodes on [-1,1]
+        real(dp), intent(in) :: weights(:) !! shape (n); one-dimensional fixed-rule weights
+        real(dp), intent(out) :: estimate(:) !! shape (m); product-rule integral estimate
         integer, intent(inout) :: evaluations !! cumulative callback evaluations
         integer, intent(out) :: status !! integrate_status_* result
 

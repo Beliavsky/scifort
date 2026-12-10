@@ -698,7 +698,7 @@ contains
         end do
     end subroutine qmc_van_der_corput
 
-    subroutine qmc_halton_init(engine, d, status, scramble, state, optimization)
+    recursive subroutine qmc_halton_init(engine, d, status, scramble, state, optimization)
         type(qmc_halton), intent(out) :: engine !! initialized Halton engine
         integer, intent(in) :: d !! sequence dimension, at least one
         integer, intent(out) :: status !! qmc_status_* result
@@ -753,12 +753,12 @@ contains
         end do
     end subroutine qmc_halton_init
 
-    subroutine qmc_halton_random(self, n, sample, status, state)
+    recursive subroutine qmc_halton_random(self, n, sample, status, state)
         !! Generate Halton points; d = self%d >= 1; sample shape (n,d).
         !! n >= 0; cumulative count must fit the default integer.
         class(qmc_halton), intent(inout) :: self !! Halton engine advanced by n points
         integer, intent(in) :: n !! number of points to generate
-        real(dp), intent(out) :: sample(:, :) !! generated sample with shape (n,d)
+        real(dp), intent(out) :: sample(:, :) !! shape (n,d); generated Halton points
         integer, intent(out) :: status !! qmc_status_* result
         type(rng_state), intent(inout), optional :: state !! state used by random-CD optimization
 
@@ -1949,7 +1949,7 @@ contains
         end do
     end subroutine oa_lhs
 
-    subroutine first_primes(n, primes)
+    recursive subroutine first_primes(n, primes)
         integer, intent(in) :: n !! number of primes requested
         integer, intent(out) :: primes(n) !! first n primes in increasing order
 
@@ -1967,7 +1967,7 @@ contains
         end do
     end subroutine first_primes
 
-    pure function is_prime(n) result(prime)
+    recursive pure function is_prime(n) result(prime)
         integer, intent(in) :: n !! integer tested for primality
         logical :: prime
 
@@ -2013,7 +2013,7 @@ contains
         end do
     end subroutine shuffle_one_based
 
-    subroutine shuffle_zero_based(state, values)
+    recursive subroutine shuffle_zero_based(state, values)
         type(rng_state), intent(inout) :: state !! explicit RNG state advanced by shuffle draws
         integer, intent(inout) :: values(0:) !! zero-based permutation randomized in place
 
@@ -2039,7 +2039,7 @@ contains
         index = min(n, max(1,index))
     end function random_index
 
-    subroutine parse_optimization(optimization, random_cd, lloyd, status)
+    recursive subroutine parse_optimization(optimization, random_cd, lloyd, status)
         character(len=*), intent(in), optional :: optimization !! 'random-cd', 'lloyd', or 'none'
         logical, intent(out) :: random_cd !! true when random-CD post-processing is requested
         logical, intent(out) :: lloyd !! true when Lloyd post-processing is requested

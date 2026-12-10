@@ -5728,3 +5728,7 @@ Adaptive `api.integrate.quad` and `quad_vec` include weighted/infinite integrati
 and reviewed vector callbacks. A fresh development build needs the explicit
 [QUADPACK preparation step](../../docs/adaptive_quadrature_c_api.md#reproducible-external-dependency-inputs).
 Generation never downloads dependencies automatically.
+
+[Tanh-sinh, QMC and scalar/vector cubature](../../docs/multidimensional_integration_c_api.md)
+are available through `api.integrate`. QMC takes an explicit `api.rng()` owner;
+Python cubature avoidance points are rows, while the C/native layout uses columns.

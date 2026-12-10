@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2729,
+    "array_adapters": 2733,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4027,
-    "python": 3934,
+    "exports": 4031,
+    "python": 3938,
     "scalar": 1192
   },
   "procedures": [
@@ -20999,6 +20999,30 @@
       "python": "moyal.sf",
       "scalar": "scifort_moyal_sf_f64",
       "scalar_generated": true
+    },
+    {
+      "array_adapter": "scifort_cubature_f64",
+      "module": "scifort_multidimensional_integration_bridge",
+      "procedure": "integration_cubature",
+      "python": "multidimensional_integration.cubature"
+    },
+    {
+      "array_adapter": "scifort_cubature_vec_f64",
+      "module": "scifort_multidimensional_integration_bridge",
+      "procedure": "integration_cubature_vec",
+      "python": "multidimensional_integration.cubature_vec"
+    },
+    {
+      "array_adapter": "scifort_qmc_quad_f64",
+      "module": "scifort_multidimensional_integration_bridge",
+      "procedure": "integration_qmc_quad",
+      "python": "multidimensional_integration.qmc_quad"
+    },
+    {
+      "array_adapter": "scifort_tanhsinh_f64",
+      "module": "scifort_multidimensional_integration_bridge",
+      "procedure": "integration_tanhsinh",
+      "python": "multidimensional_integration.tanhsinh"
     },
     {
       "array_adapter": "scifort_multinomial_cov_f64",

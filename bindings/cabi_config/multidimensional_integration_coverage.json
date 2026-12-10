@@ -1,0 +1,279 @@
+{
+  "generated_symbol_count": 4,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "points",
+        "has_points",
+        "rule",
+        "rtol",
+        "atol",
+        "max_subdivisions",
+        "value",
+        "abserr",
+        "neval",
+        "subdivisions",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "interface": "point_integrand",
+          "signature": "real_vector_to_real_impure"
+        }
+      },
+      "dimension_order": [
+        "d",
+        "p"
+      ],
+      "dimensions": {
+        "d": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integration_cubature",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "a",
+            "axis": null
+          },
+          "p": {
+            "argument": "points",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "d"
+        ],
+        "b": [
+          "d"
+        ],
+        "points": [
+          "d",
+          "p"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cubature_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "points",
+        "has_points",
+        "rule",
+        "rtol",
+        "atol",
+        "max_subdivisions",
+        "values",
+        "errors",
+        "neval",
+        "subdivisions",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "error_status": 8,
+          "interface": "point_vector_integrand",
+          "signature": "real_vector_to_real_vector"
+        }
+      },
+      "dimension_order": [
+        "d",
+        "p",
+        "m"
+      ],
+      "dimensions": {
+        "d": 0,
+        "m": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integration_cubature_vec",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "a",
+            "axis": null
+          },
+          "m": {
+            "argument": "values",
+            "axis": null
+          },
+          "p": {
+            "argument": "points",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "d": 0,
+          "m": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "d"
+        ],
+        "b": [
+          "d"
+        ],
+        "errors": [
+          "m"
+        ],
+        "points": [
+          "d",
+          "p"
+        ],
+        "values": [
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cubature_vec_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "state",
+        "n_estimates",
+        "n_points",
+        "value",
+        "standard_error",
+        "neval",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "interface": "point_integrand",
+          "signature": "real_vector_to_real_impure"
+        }
+      },
+      "dimension_order": [
+        "d"
+      ],
+      "dimensions": {
+        "d": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integration_qmc_quad",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "d": {
+            "argument": "a",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "d": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "a": [
+          "d"
+        ],
+        "b": [
+          "d"
+        ]
+      },
+      "state": "generated",
+      "state_codecs": {
+        "state": {
+          "invalid_status": 5,
+          "length": 6,
+          "load": "rng_load_c_state",
+          "module": "scifort_rng_c_bridge",
+          "store": "rng_store_c_state",
+          "type": "rng_state",
+          "type_module": "scifort_random"
+        }
+      },
+      "status_argument": "status",
+      "symbols": [
+        "scifort_qmc_quad_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "maxlevel",
+        "minlevel",
+        "atol",
+        "rtol",
+        "value",
+        "abserr",
+        "neval",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "interface": "scalar_integrand",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "integration_tanhsinh",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_tanhsinh_f64"
+      ]
+    }
+  ],
+  "public_api_count": 4,
+  "source": "src/c_api/multidimensional_integration_bridge.f90",
+  "source_sha256": "60fad2f92bc27d943d64eaa9b6eaa4e6247435aaef26414a232fde63dcec93bc"
+}

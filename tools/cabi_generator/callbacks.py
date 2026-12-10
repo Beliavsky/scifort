@@ -20,11 +20,12 @@ def prepare(policy, node, native_args, identifier, kind):
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
         extra = ({'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
-                 {'error_status'} if rule.get('signature')=='real_to_real_vector' else set())
+                 {'error_status'} if rule.get('signature') in ('real_to_real_vector','real_vector_to_real_vector') else set())
         if (set(rule) != {'interface', 'signature', 'context'} | extra
                 or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real',
                                              'state_to_real_vector', 'real_to_real',
-                                             'real_and_vector_to_real', 'real_to_real_vector')):
+                                             'real_and_vector_to_real', 'real_to_real_vector',
+                                             'real_vector_to_real_impure','real_vector_to_real_vector')):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -58,10 +59,12 @@ def prepare(policy, node, native_args, identifier, kind):
             raise ValueError(f'{arg}: callback interface must be a local abstract function interface')
         body = bodies[0]
         prefix, _, arguments, suffix = body.content[0].items
-        if (prefix is None or [str(p).lower() for p in prefix.items] != ['pure']
+        impure = rule['signature']=='real_vector_to_real_impure'
+        prefix_valid = prefix is None if impure else prefix is not None and [str(p).lower() for p in prefix.items]==['pure']
+        if (not prefix_valid
                 or arguments is None or len(arguments.items) != vector_count(rule) or suffix is None
                 or suffix.items[0] is None or suffix.items[1] is not None):
-            raise ValueError(f'{arg}: callback must be a pure function with the reviewed vector count and result(...)')
+            raise ValueError(f'{arg}: callback purity/input count/result must match the reviewed signature')
         vectors = [str(a).lower() for a in arguments.items]
         result = str(suffix.items[0]).lower()
         declared = {}
@@ -88,12 +91,14 @@ def prepare(policy, node, native_args, identifier, kind):
 def vector_count(rule):
     if fill_callbacks.is_fill(rule) or scalar_callbacks.is_scalar(rule):
         return 0
-    return 1 if rule['signature'] == 'real_vector_to_real' else 2
+    return 1 if rule['signature'] in ('real_vector_to_real','real_vector_to_real_impure') else 2
 
 
 def c_parameters(rule):
     if scalar_callbacks.is_scalar(rule):
         return 'double, int, const double *, void *' if scalar_callbacks.has_vector(rule) else 'double, void *'
+    if rule['signature']=='real_vector_to_real_vector':
+        return 'int, const double *, int, double *, void *'
     if fill_callbacks.is_fill(rule):
         return ('double, int, double *, void *' if rule['signature']=='real_to_real_vector' else
                 'int, int64_t *, double *, void *')
@@ -106,7 +111,8 @@ def local_name(callbacks, arg, role):
     # Distinguish C signatures even when callback ordinals coincide in a module.
     tag = {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
            'state_to_real_vector': 'fill', 'real_to_real': 'scalar',
-           'real_and_vector_to_real': 'scalar_vector', 'real_to_real_vector': 'scalar_output'}[callbacks[arg]['signature']]
+           'real_and_vector_to_real': 'scalar_vector', 'real_to_real_vector': 'scalar_output',
+           'real_vector_to_real_impure':'impure_one','real_vector_to_real_vector':'vector_output'}[callbacks[arg]['signature']]
     return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
 
 
@@ -135,8 +141,9 @@ def declarations(callbacks):
                       '            end function', '        end interface',
                       f'        procedure({signature}), pointer :: {function}']
             continue
+        purity = '' if callbacks[arg]['signature']=='real_vector_to_real_impure' else 'pure '
         lines += ['        abstract interface',
-                  f'            pure function {signature}(count, values, context) &',
+                  f'            {purity}function {signature}(count, values, context) &',
                   '                    result(value) bind(c)',
                   '                import c_int, c_double, c_ptr',
                   '                implicit none',
@@ -154,7 +161,7 @@ def adapters(callbacks, entry=None):
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
-        if rule['signature']=='real_to_real_vector':
+        if rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector'):
             lines += fill_callbacks.adapter(adapter,function,rule)
             continue
         if fill_callbacks.is_fill(rule):
@@ -175,11 +182,16 @@ def adapters(callbacks, entry=None):
                       f"                size(cg_y,kind=c_int), cg_y, {rule['context']})",
                       f'        end function {adapter}']
             continue
-        lines += [f'        recursive pure function {adapter}(cg_values) result(cg_value)',
+        purity = '' if rule['signature']=='real_vector_to_real_impure' else 'pure '
+        lines += [f'        recursive {purity}function {adapter}(cg_values) result(cg_value)',
                   '            !! The vector may be empty; storage is borrowed for this call only.',
                   '            real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length',
-                  '            real(cg_kind) :: cg_value',
-                  f'            cg_value={function}(size(cg_values,kind=c_int), cg_values, &',
+                  '            real(cg_kind) :: cg_value']
+        if not purity:
+            lines += ['            if (size(cg_values,kind=c_size_t) > int(huge(0_c_int),c_size_t)) then',
+                      '                cg_value=ieee_value(0.0_cg_kind,ieee_quiet_nan)',
+                      '                return', '            end if']
+        lines += [f'            cg_value={function}(size(cg_values,kind=c_int), cg_values, &',
                   f"                {rule['context']})",
                   f'        end function {adapter}']
     if any(fill_callbacks.is_fill(r) for r in callbacks.values()):
