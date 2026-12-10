@@ -71,7 +71,9 @@ module scifort_multiple_comparisons
 contains
 
     function alexandergovern(groups) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! two or more independent samples, each size >= 2
+        !! Approximate a heteroscedastic independent-groups mean test.
+        !! k=size(groups)>=2; each allocated groups(i)%values has at least two finite observations.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent samples, each size >= 2
         type(alexandergovern_result) :: result_value
 
         integer :: i
@@ -124,7 +126,10 @@ contains
     end function alexandergovern
 
     function tukey_hsd(groups, equal_var) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! two or more independent samples of size > 1
+        !! Compute all pairwise mean differences and simultaneous adjusted p-values.
+        !! k=size(groups)>=2; each allocated groups(i)%values has at least two finite observations.
+        !! statistic,pvalue,df,stand_err in the result each have shape (k,k).
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent samples of size > 1
         logical, intent(in), optional :: equal_var !! true: Tukey/Tukey-Kramer; false: Games-Howell
         type(tukey_hsd_result) :: result_value
 
@@ -221,6 +226,9 @@ contains
     end function tukey_hsd
 
     function tukey_hsd_confidence_interval(self, confidence_level) result(ci)
+        !! Invert the studentized-range distribution for all pairwise mean differences.
+        !! k=self%ntreatments>=2; self%statistic,df,stand_err must be allocated with shape (k,k).
+        !! The returned low/high matrices have shape (k,k).
         class(tukey_hsd_result), intent(in) :: self !! result returned by tukey_hsd
         real(dp), intent(in), optional :: confidence_level !! simultaneous confidence level, default 0.95
         type(matrix_confidence_interval) :: ci
@@ -252,8 +260,12 @@ contains
     end function tukey_hsd_confidence_interval
 
     function dunnett(groups, control, alternative, maxpts) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! one or more treatment samples
-        real(dp), intent(in) :: control(:) !! control sample
+        !! Compare each treatment mean against a shared control with single-step adjustment.
+        !! k=size(groups)>=1; nc=size(control)>=1; each groups(i)%values is allocated and nonempty.
+        !! Finite observations and sum of all sample sizes > k+1 are required for inference.
+        !! Result vectors have shape (k), rho has shape (k,k).
+        type(sample_group), intent(in) :: groups(:) !! shape (k); treatment samples
+        real(dp), intent(in) :: control(:) !! shape (nc); control sample
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         integer, intent(in), optional :: maxpts !! multivariate-t integration point budget
         type(dunnett_result) :: result_value
@@ -343,6 +355,10 @@ contains
     end function dunnett
 
     function dunnett_confidence_interval(self, confidence_level, maxpts) result(ci)
+        !! Construct simultaneous treatment-control intervals from a valid native summary.
+        !! k=size(self%statistic)>=1; statistic,mean_samples,n_samples must be allocated with shape (k).
+        !! rho must be allocated with shape (k,k); df,n_control and std must be positive.
+        !! The returned low/high vectors have shape (k).
         class(dunnett_result), intent(in) :: self !! result returned by dunnett
         real(dp), intent(in), optional :: confidence_level !! simultaneous confidence level, default 0.95
         integer, intent(in), optional :: maxpts !! multivariate-t integration point budget
@@ -492,7 +508,9 @@ contains
     end function poisson_indicator
 
     function dunnett_adjusted_pvalue(rho, df, statistic, alternative, maxpts) result(pvalue)
-        real(dp), intent(in) :: rho(:, :) !! comparison correlation matrix
+        !! Calibrate a comparison statistic by a multivariate-t box probability.
+        !! k=size(rho,1)>=1; rho must have shape (k,k).
+        real(dp), intent(in) :: rho(:, :) !! shape (k,k); comparison correlation matrix
         real(dp), intent(in) :: df !! residual degrees of freedom
         real(dp), intent(in) :: statistic !! scalar comparison statistic
         character(len=*), intent(in) :: alternative !! validated alternative
@@ -523,7 +541,9 @@ contains
     end function dunnett_adjusted_pvalue
 
     function dunnett_critical_value(rho, df, alternative, alpha, maxpts) result(critical)
-        real(dp), intent(in) :: rho(:, :) !! comparison correlation matrix
+        !! Bisect a simultaneous critical value against native Dunnett tail probabilities.
+        !! k=size(rho,1)>=1; rho must have shape (k,k).
+        real(dp), intent(in) :: rho(:, :) !! shape (k,k); comparison correlation matrix
         real(dp), intent(in) :: df !! residual degrees of freedom
         character(len=*), intent(in) :: alternative !! validated alternative
         real(dp), intent(in) :: alpha !! target familywise tail probability
@@ -605,7 +625,10 @@ contains
     end subroutine invalidate_dunnett
 
     pure logical function valid_groups(groups, minimum_groups) result(ok)
-        type(sample_group), intent(in) :: groups(:) !! sample groups to validate
+        !! Validate allocated finite group samples without changing their contents.
+        !! k=size(groups)>=minimum_groups; each allocated values component needs size>=2.
+        !! Smaller/invalid groups are permitted as inputs and return false.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); sample groups to validate
         integer, intent(in) :: minimum_groups !! required minimum number of groups
         integer :: i
 

@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3987 |
+| exports | 3993 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2696 |
+| array_adapters | 2702 |
 | elementwise | 1192 |
-| python | 3894 |
+| python | 3900 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2956,6 +2956,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_multinomial | multinomial_status_invalid_parameter |  |  |  |  |  |
 | scifort_multinomial | multinomial_status_invalid_shape |  |  |  |  |  |
 | scifort_multinomial | multinomial_status_success |  |  |  |  |  |
+| scifort_multiple_comparisons_bridge | slices_alexandergovern |  |  | scifort_alexandergovern_slices_f64 |  | multiple_comparisons_slices.alexandergovern |
+| scifort_multiple_comparisons_bridge | slices_dunnett |  |  | scifort_dunnett_slices_f64 |  | multiple_comparisons_slices.dunnett |
+| scifort_multiple_comparisons_bridge | slices_dunnett_confidence_interval |  |  | scifort_dunnett_confidence_interval_slices_f64 |  | multiple_comparisons_slices.dunnett_confidence_interval |
+| scifort_multiple_comparisons_bridge | slices_poisson_means_test |  |  | scifort_poisson_means_test_slices_f64 |  | multiple_comparisons_slices.poisson_means_test |
+| scifort_multiple_comparisons_bridge | slices_tukey_hsd |  |  | scifort_tukey_hsd_slices_f64 |  | multiple_comparisons_slices.tukey_hsd |
+| scifort_multiple_comparisons_bridge | slices_tukey_hsd_confidence_interval |  |  | scifort_tukey_hsd_confidence_interval_slices_f64 |  | multiple_comparisons_slices.tukey_hsd_confidence_interval |
 | scifort_multivariate_hypergeom | multivariate_hypergeom_cov |  |  | scifort_multivariate_hypergeom_cov_f64 |  | multivariate_hypergeom.cov |
 | scifort_multivariate_hypergeom | multivariate_hypergeom_logpmf |  |  | scifort_multivariate_hypergeom_logpmf_f64 |  | multivariate_hypergeom.logpmf |
 | scifort_multivariate_hypergeom | multivariate_hypergeom_mean |  |  | scifort_multivariate_hypergeom_mean_f64 |  | multivariate_hypergeom.mean |

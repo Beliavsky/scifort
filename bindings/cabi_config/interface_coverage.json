@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2696,
+    "array_adapters": 2702,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3987,
-    "python": 3894,
+    "exports": 3993,
+    "python": 3900,
     "scalar": 1192
   },
   "procedures": [
@@ -20997,6 +20997,42 @@
       "module": "scifort_multinomial",
       "procedure": "multinomial_status_success",
       "scalar_generated": false
+    },
+    {
+      "array_adapter": "scifort_alexandergovern_slices_f64",
+      "module": "scifort_multiple_comparisons_bridge",
+      "procedure": "slices_alexandergovern",
+      "python": "multiple_comparisons_slices.alexandergovern"
+    },
+    {
+      "array_adapter": "scifort_dunnett_slices_f64",
+      "module": "scifort_multiple_comparisons_bridge",
+      "procedure": "slices_dunnett",
+      "python": "multiple_comparisons_slices.dunnett"
+    },
+    {
+      "array_adapter": "scifort_dunnett_confidence_interval_slices_f64",
+      "module": "scifort_multiple_comparisons_bridge",
+      "procedure": "slices_dunnett_confidence_interval",
+      "python": "multiple_comparisons_slices.dunnett_confidence_interval"
+    },
+    {
+      "array_adapter": "scifort_poisson_means_test_slices_f64",
+      "module": "scifort_multiple_comparisons_bridge",
+      "procedure": "slices_poisson_means_test",
+      "python": "multiple_comparisons_slices.poisson_means_test"
+    },
+    {
+      "array_adapter": "scifort_tukey_hsd_slices_f64",
+      "module": "scifort_multiple_comparisons_bridge",
+      "procedure": "slices_tukey_hsd",
+      "python": "multiple_comparisons_slices.tukey_hsd"
+    },
+    {
+      "array_adapter": "scifort_tukey_hsd_confidence_interval_slices_f64",
+      "module": "scifort_multiple_comparisons_bridge",
+      "procedure": "slices_tukey_hsd_confidence_interval",
+      "python": "multiple_comparisons_slices.tukey_hsd_confidence_interval"
     },
     {
       "array_adapter": "scifort_multivariate_hypergeom_cov_f64",

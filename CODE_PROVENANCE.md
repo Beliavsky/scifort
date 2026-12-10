@@ -14417,3 +14417,24 @@ values; all original native reference assertions are retained alongside new
 regressions. Existing optimizer, conditional-odds bracket, degenerate sample-odds
 interval and tiny Tippett limitations are documented explicitly. See
 `docs/contingency_c_api.md`. The reusable generator/runtime are unchanged.
+
+## Multiple-comparison interfaces
+
+The multiple-comparison bridge, configuration, Python facade and integration
+tests are original SciFort MIT code. They call the existing
+`scifort_multiple_comparisons` implementation, flattening result components and
+reconstructing native metadata for its interval methods. Native executable
+tokens, imports and retained notices remain unchanged. Existing provenance for
+Alexander-Govern, Tukey/Games-Howell, Dunnett and the Poisson means E-test above
+remains authoritative. No external implementation, numerical coefficient,
+dependency or license text is imported. The reusable generator/runtime are
+unchanged; SciFort policies remain in the consuming integration layer.
+
+SciPy 1.15.3 public outputs supply numerical comparisons. Games-Howell checks
+evaluate the existing documented sample-variance/standard-error/degrees-of-
+freedom formulas using NumPy and SciPy's public studentized-range methods;
+SciPy 1.15.3's Tukey entry point lacks the newer unequal-variance option.
+Original native regression assertions and saved SciPy 1.17.0 reference data
+remain intact. Exact native/C comparisons cover all six symbols and all result
+fields; randomized numerical references use tail-appropriate existing Dunnett
+tolerances. See `docs/multiple_comparisons_c_api.md`.

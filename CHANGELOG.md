@@ -1,3 +1,17 @@
+## 2026-12-10 - Multiple-comparison interfaces
+
+- Add six generated C entry points covering all four public multiple-comparison
+  procedures and both type-bound simultaneous-confidence-interval methods.
+  Add `api.multiple_comparisons` with group batches, axes, missing-value rules,
+  parameter grids, saved result summaries and caller-owned output buffers.
+- Preserve native numerical code and existing APIs. Document constrained shapes
+  in six native procedures and component-shape requirements in both interval
+  methods. Guard native integer sums, matrix products and Poisson quantile
+  conversions before evaluation/publication.
+- Add focused checked/optimized numerical, native/C/C++ and original-native
+  regressions; refresh the 1,239-artifact pipeline and full-tree inventory.
+  See `docs/multiple_comparisons_c_api.md` for contracts and numerical limits.
+
 ## 2026-12-10 - Full-tree interface inventory
 
 - Add a SciFort-owned audit driver outside the reusable generator boundary,

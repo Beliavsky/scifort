@@ -22264,6 +22264,13 @@
       ],
       "prefix": "slices_",
       "defaults": {}
+    },
+    "multiple_comparisons_slices": {
+      "manifests": [
+        "bindings/cabi_config/multiple_comparisons.json"
+      ],
+      "prefix": "slices_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

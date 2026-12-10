@@ -1,0 +1,409 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/multiple_comparisons_bridge.f90",
+  "module": "scifort_multiple_comparisons_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_multiple_comparisons",
+  "header_guard": "SCIFORT_GENERATED_MULTIPLE_COMPARISONS_H",
+  "functions": {},
+  "subroutines": {
+    "slices_alexandergovern": {
+      "symbol": "scifort_alexandergovern_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 1
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native alexandergovern with staged caller-owned results."
+    },
+    "slices_tukey_hsd": {
+      "symbol": "scifort_tukey_hsd_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 1
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "statistic": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "df": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "stand_err": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "df",
+        "stand_err",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native tukey_hsd with staged caller-owned results."
+    },
+    "slices_tukey_hsd_confidence_interval": {
+      "symbol": "scifort_tukey_hsd_confidence_interval_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_groups",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "statistic": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "df": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "stand_err": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "low": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "high": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "low",
+        "high",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native tukey_hsd_confidence_interval with staged caller-owned results."
+    },
+    "slices_dunnett": {
+      "symbol": "scifort_dunnett_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 1
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_control",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "control": [
+          "n_control",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_groups",
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_groups",
+          "n_slices"
+        ],
+        "rho": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "mean_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "n_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "residual_df": [
+          "n_slices"
+        ],
+        "n_control_used": [
+          "n_slices"
+        ],
+        "pooled_std": [
+          "n_slices"
+        ],
+        "mean_control": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "rho",
+        "mean_samples",
+        "n_samples",
+        "residual_df",
+        "n_control_used",
+        "pooled_std",
+        "mean_control",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native dunnett with staged caller-owned results."
+    },
+    "slices_dunnett_confidence_interval": {
+      "symbol": "scifort_dunnett_confidence_interval_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_groups",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "statistic": [
+          "n_groups",
+          "n_slices"
+        ],
+        "rho": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "mean_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "n_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "residual_df": [
+          "n_slices"
+        ],
+        "n_control_used": [
+          "n_slices"
+        ],
+        "pooled_std": [
+          "n_slices"
+        ],
+        "mean_control": [
+          "n_slices"
+        ],
+        "low": [
+          "n_groups",
+          "n_slices"
+        ],
+        "high": [
+          "n_groups",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "low",
+        "high",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native dunnett_confidence_interval with staged caller-owned results."
+    },
+    "slices_poisson_means_test": {
+      "symbol": "scifort_poisson_means_test_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "k1": [
+          "n_slices"
+        ],
+        "n1": [
+          "n_slices"
+        ],
+        "k2": [
+          "n_slices"
+        ],
+        "n2": [
+          "n_slices"
+        ],
+        "diff": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "shape_contract": true,
+      "description": "Evaluate native poisson_means_test with staged caller-owned results."
+    }
+  },
+  "argument_docs": {
+    "values": "packed independent samples",
+    "lengths": "nonnegative group lengths summing to n_values",
+    "control": "control samples by batch column",
+    "equal_var": "0 Games-Howell; 1 Tukey/Tukey-Kramer",
+    "nan_policy": "0 propagate; 1 omit within each group; 2 reject NaNs",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "maxpts": "positive multivariate-t integration point budget",
+    "confidence_level": "finite simultaneous confidence level strictly between zero and one",
+    "statistic": "native test statistic",
+    "pvalue": "native test p-value",
+    "native_status": "0 available; 1 undefined/invalid numerical result",
+    "low": "lower simultaneous confidence limits",
+    "high": "upper simultaneous confidence limits",
+    "df": "pairwise reference degrees of freedom",
+    "stand_err": "studentized-range standard errors",
+    "rho": "comparison correlation matrices",
+    "mean_samples": "treatment sample means",
+    "n_samples": "retained treatment sample sizes",
+    "n_control_used": "retained control sample sizes",
+    "residual_df": "pooled residual degrees of freedom",
+    "pooled_std": "pooled residual standard deviation",
+    "mean_control": "control sample means",
+    "k1": "first observed counts; nonnegative",
+    "k2": "second observed counts; nonnegative",
+    "n1": "first exposures; finite and positive",
+    "n2": "second exposures; finite and positive",
+    "diff": "null mean differences; finite and nonnegative",
+    "n_values": "packed observation count; zero permitted",
+    "n_groups": "independent group/comparison count",
+    "n_slices": "independent batch count; zero permitted",
+    "n_control": "control observation count; zero permitted",
+    "status": "0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/multiple_comparisons_generated.f90",
+    "header": "include/scifort_generated_multiple_comparisons.h",
+    "coverage": "bindings/cabi_config/multiple_comparisons_coverage.json",
+    "shape_documentation": "docs/multiple_comparisons_shapes.md"
+  },
+  "excluded": {}
+}

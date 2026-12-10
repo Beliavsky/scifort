@@ -1,0 +1,573 @@
+{
+  "generated_symbol_count": 6,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "arguments": [
+        "values",
+        "lengths",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "native_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values",
+        "n_groups",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_groups": 1,
+        "n_slices": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_alexandergovern",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_groups": {
+            "argument": "lengths",
+            "axis": null
+          },
+          "n_slices": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_groups": 1,
+          "n_slices": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "lengths": [
+          "n_groups"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "values": [
+          "n_values",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_alexandergovern_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "rho",
+        "mean_samples",
+        "n_samples",
+        "residual_df",
+        "n_control_used",
+        "pooled_std",
+        "mean_control",
+        "native_status"
+      ],
+      "arguments": [
+        "values",
+        "lengths",
+        "control",
+        "alternative_code",
+        "maxpts",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "rho",
+        "mean_samples",
+        "n_samples",
+        "residual_df",
+        "n_control_used",
+        "pooled_std",
+        "mean_control",
+        "native_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values",
+        "n_groups",
+        "n_slices",
+        "n_control"
+      ],
+      "dimensions": {
+        "n_control": 0,
+        "n_groups": 1,
+        "n_slices": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_dunnett",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_control": {
+            "argument": "control",
+            "axis": 1
+          },
+          "n_groups": {
+            "argument": "lengths",
+            "axis": null
+          },
+          "n_slices": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_control": 0,
+          "n_groups": 1,
+          "n_slices": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "control": [
+          "n_control",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "mean_control": [
+          "n_slices"
+        ],
+        "mean_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "n_control_used": [
+          "n_slices"
+        ],
+        "n_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "pooled_std": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_groups",
+          "n_slices"
+        ],
+        "residual_df": [
+          "n_slices"
+        ],
+        "rho": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_groups",
+          "n_slices"
+        ],
+        "values": [
+          "n_values",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dunnett_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "low",
+        "high",
+        "native_status"
+      ],
+      "arguments": [
+        "statistic",
+        "rho",
+        "mean_samples",
+        "n_samples",
+        "residual_df",
+        "n_control_used",
+        "pooled_std",
+        "mean_control",
+        "alternative_code",
+        "confidence_level",
+        "maxpts",
+        "low",
+        "high",
+        "native_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n_groups",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_groups": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_dunnett_confidence_interval",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_groups": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "statistic",
+            "axis": 2
+          }
+        },
+        "minimums": {
+          "n_groups": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "high": [
+          "n_groups",
+          "n_slices"
+        ],
+        "low": [
+          "n_groups",
+          "n_slices"
+        ],
+        "mean_control": [
+          "n_slices"
+        ],
+        "mean_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "n_control_used": [
+          "n_slices"
+        ],
+        "n_samples": [
+          "n_groups",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "pooled_std": [
+          "n_slices"
+        ],
+        "residual_df": [
+          "n_slices"
+        ],
+        "rho": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_groups",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_dunnett_confidence_interval_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "native_status"
+      ],
+      "arguments": [
+        "k1",
+        "n1",
+        "k2",
+        "n2",
+        "diff",
+        "alternative_code",
+        "statistic",
+        "pvalue",
+        "native_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_poisson_means_test",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_slices": {
+            "argument": "k1",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "diff": [
+          "n_slices"
+        ],
+        "k1": [
+          "n_slices"
+        ],
+        "k2": [
+          "n_slices"
+        ],
+        "n1": [
+          "n_slices"
+        ],
+        "n2": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_poisson_means_test_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "df",
+        "stand_err",
+        "native_status"
+      ],
+      "arguments": [
+        "values",
+        "lengths",
+        "equal_var",
+        "nan_policy",
+        "statistic",
+        "pvalue",
+        "df",
+        "stand_err",
+        "native_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n_values",
+        "n_groups",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_groups": 1,
+        "n_slices": 0,
+        "n_values": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_tukey_hsd",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_groups": {
+            "argument": "lengths",
+            "axis": null
+          },
+          "n_slices": {
+            "argument": "values",
+            "axis": 2
+          },
+          "n_values": {
+            "argument": "values",
+            "axis": 1
+          }
+        },
+        "minimums": {
+          "n_groups": 1,
+          "n_slices": 0,
+          "n_values": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "stand_err": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "values": [
+          "n_values",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_tukey_hsd_slices_f64"
+      ]
+    },
+    {
+      "allocatable_outputs": [
+        "low",
+        "high",
+        "native_status"
+      ],
+      "arguments": [
+        "statistic",
+        "df",
+        "stand_err",
+        "confidence_level",
+        "low",
+        "high",
+        "native_status",
+        "status"
+      ],
+      "dimension_order": [
+        "n_groups",
+        "n_slices"
+      ],
+      "dimensions": {
+        "n_groups": 0,
+        "n_slices": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "output_error_status": 3,
+      "procedure": "slices_tukey_hsd_confidence_interval",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n_groups": {
+            "argument": "statistic",
+            "axis": 1
+          },
+          "n_slices": {
+            "argument": "statistic",
+            "axis": 3
+          }
+        },
+        "minimums": {
+          "n_groups": 0,
+          "n_slices": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "df": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "high": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "low": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "stand_err": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_groups",
+          "n_groups",
+          "n_slices"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_tukey_hsd_confidence_interval_slices_f64"
+      ]
+    }
+  ],
+  "public_api_count": 6,
+  "source": "src/c_api/multiple_comparisons_bridge.f90",
+  "source_sha256": "883746bd179d06fc6dabe9f87f6935bd2fb4c9f53ff96996c447eb49a5ddde1b"
+}

@@ -29,6 +29,7 @@ from .hypothesis import Hypothesis
 from .resampling import Resampling
 from .association import Association
 from .contingency import Contingency
+from .multiple_comparisons import MultipleComparisons, MultipleComparisonResult
 
 from ._runtime import ArrayResult
 
@@ -60,6 +61,7 @@ class Scifort(API):
         self.resampling = Resampling(self.resampling_slices)
         self.association = Association(self.association_slices)
         self.contingency = Contingency(self.contingency_slices)
+        self.multiple_comparisons = MultipleComparisons(self.multiple_comparisons_slices)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""
@@ -97,6 +99,7 @@ class Scifort(API):
 __all__ = ['Scifort', 'CensoredLikelihoods', 'BoundedFits', 'FitResult', 'BatchFitResult', 'Likelihoods',
            'Sampling', 'Summaries', 'Densities', 'MultivariateSampling', 'Probabilities', 'MultivariateParameters',
            'PoissonBinomialBatch', 'NormalInverseGammaBatch',
-           'Scores', 'PowerTransforms', 'ArrayResult', 'RandomState', 'GaussianKDE', 'QMCEngine',
+           'Scores', 'PowerTransforms', 'ArrayResult', 'MultipleComparisonResult',
+           'RandomState', 'GaussianKDE', 'QMCEngine',
            'QMCMultinomial', 'QMCNormal', 'PoissonDisk',
            'EmpiricalDistributionFunction', 'ECDFResult', 'ECDFConfidenceInterval', 'LogrankResult']

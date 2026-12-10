@@ -158,6 +158,11 @@ exact binomial/Barnard/Boschloo tests, odds ratios, relative risks, independent
 confidence intervals, association, margins, p-value combination and FDR
 adjustment through `api.contingency`.
 
+[Multiple-comparison interfaces](docs/multiple_comparisons_c_api.md) provide
+Alexander-Govern, Tukey/Tukey-Kramer, Games-Howell, Dunnett and Poisson means
+tests through `api.multiple_comparisons`, with simultaneous intervals computed
+from saved summaries.
+
 Other interfaces cover multivariate normal/Student-t densities,
 Dirichlet, Wishart/inverse-Wishart, matrix-normal/matrix-t and discrete
 multivariate distributions, Poisson-binomial methods, empirical CDF/Kaplan-Meier

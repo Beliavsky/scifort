@@ -1,5 +1,10 @@
 # SciFort Python interface
 
+The [multiple-comparison interface](../../docs/multiple_comparisons_c_api.md)
+provides Alexander-Govern, Tukey/Games-Howell, Dunnett and Poisson means tests
+through `api.multiple_comparisons`. Tukey/Dunnett results expose an independent
+`confidence_interval()` method using saved summaries without repeating tests.
+
 The [contingency and meta-analysis interface](../../docs/contingency_c_api.md)
 provides `api.contingency` exact tests, effect estimates and confidence intervals,
 association, margins, combined p-values and FDR adjustment, with array batches.

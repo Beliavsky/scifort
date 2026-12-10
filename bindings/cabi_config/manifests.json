@@ -238,5 +238,6 @@
   "hypothesis_edf.json",
   "resampling.json",
   "association.json",
-  "contingency.json"
+  "contingency.json",
+  "multiple_comparisons.json"
 ]

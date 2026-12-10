@@ -7,8 +7,8 @@ Incomplete: true
 | Classification | Count |
 | --- | ---: |
 | configured | 203 |
-| reachable_from_c | 2245 |
-| candidate | 1845 |
+| reachable_from_c | 2249 |
+| candidate | 1841 |
 | unresolved_export | 5098 |
 | source_errors | 25 |
 | public_exports | 9391 |
@@ -551,10 +551,6 @@ Incomplete: true
 | [src/linalg_trigonometric.f90](../src/linalg_trigonometric.f90) | scifort_linalg_trigonometric | sinm | generic |  |
 | [src/linalg_trigonometric.f90](../src/linalg_trigonometric.f90) | scifort_linalg_trigonometric | tanhm | generic |  |
 | [src/linalg_trigonometric.f90](../src/linalg_trigonometric.f90) | scifort_linalg_trigonometric | tanm | generic |  |
-| [src/multiple_comparisons.f90](../src/multiple_comparisons.f90) | scifort_multiple_comparisons | alexandergovern | function | groups: : |
-| [src/multiple_comparisons.f90](../src/multiple_comparisons.f90) | scifort_multiple_comparisons | dunnett | function | groups: :, control: : |
-| [src/multiple_comparisons.f90](../src/multiple_comparisons.f90) | scifort_multiple_comparisons | poisson_means_test | function |  |
-| [src/multiple_comparisons.f90](../src/multiple_comparisons.f90) | scifort_multiple_comparisons | tukey_hsd | function | groups: : |
 | [src/multiscale_graphcorr.f90](../src/multiscale_graphcorr.f90) | scifort_multiscale_graphcorr | multiscale_graphcorr | generic |  |
 | [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | black_tophat_nd | subroutine | x: .., y: .., sizes: :, footprint: .., structure: .., origin: :, axes: :, modes: : |
 | [src/ndimage.f90](../src/ndimage.f90) | scifort_ndimage | convolve1d_nd | generic |  |
