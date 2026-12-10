@@ -80,6 +80,7 @@
     "qmc",
     "qmc_engine",
     "qmc_sampler",
+    "quadrature",
     "random_correlation",
     "random_table",
     "real_reductions",
@@ -1813,6 +1814,10 @@
       "src/kinds.f90",
       "src/random.f90"
     ],
+    "src/c_api/generated/quadrature_generated.f90": [
+      "src/c_api/quadrature_bridge.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/generated/randint_generated.f90": [
       "src/c_api/randint_probability_bridge.f90",
       "src/kinds.f90"
@@ -2459,6 +2464,10 @@
       "src/random.f90",
       "src/stats/qmc.f90"
     ],
+    "src/c_api/quadrature_bridge.f90": [
+      "src/integrate/quadrature.f90",
+      "src/kinds.f90"
+    ],
     "src/c_api/randint_probability_bridge.f90": [
       "src/kinds.f90",
       "src/stats/randint.f90"
@@ -2980,6 +2989,11 @@
       "src/stats/f_distribution.f90",
       "src/stats/hypergeom.f90",
       "src/stats/normal.f90"
+    ],
+    "src/integrate/quadrature.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/special/orthogonal_roots.f90"
     ],
     "src/kinds.f90": [],
     "src/likelihood.f90": [
@@ -5006,6 +5020,7 @@
     "scifort_c_api_generated_qmc": "src/c_api/generated/qmc_generated.f90",
     "scifort_c_api_generated_qmc_engine": "src/c_api/generated/qmc_engine_generated.f90",
     "scifort_c_api_generated_qmc_sampler": "src/c_api/generated/qmc_sampler_generated.f90",
+    "scifort_c_api_generated_quadrature": "src/c_api/generated/quadrature_generated.f90",
     "scifort_c_api_generated_randint": "src/c_api/generated/randint_generated.f90",
     "scifort_c_api_generated_random_correlation": "src/c_api/generated/random_correlation_generated.f90",
     "scifort_c_api_generated_random_table": "src/c_api/generated/random_table_generated.f90",
@@ -5258,6 +5273,7 @@
     "scifort_integer_sequences": "src/special/integer_sequences.f90",
     "scifort_integer_sequences_bridge": "src/c_api/integer_sequences_bridge.f90",
     "scifort_integrals_bridge": "src/c_api/integrals_bridge.f90",
+    "scifort_integrate_quadrature": "src/integrate/quadrature.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
     "scifort_invgamma_probability_bridge": "src/c_api/invgamma_probability_bridge.f90",
     "scifort_invgauss": "src/stats/invgauss.f90",
@@ -5402,6 +5418,7 @@
     "scifort_qmc_lloyd": "src/stats/qmc_lloyd.f90",
     "scifort_qmc_sampler_bridge": "src/c_api/qmc_sampler_bridge.f90",
     "scifort_qmc_sobol_data": "src/stats/qmc_sobol_data.f90",
+    "scifort_quadrature_bridge": "src/c_api/quadrature_bridge.f90",
     "scifort_randint": "src/stats/randint.f90",
     "scifort_randint_probability_bridge": "src/c_api/randint_probability_bridge.f90",
     "scifort_random": "src/random.f90",
@@ -5909,6 +5926,7 @@
     "src/c_api/generated/qmc_engine_generated.f90": "514cd8788851672c85bce324f4fe693fcf1553d99dbb20df1d9e0368e8074883",
     "src/c_api/generated/qmc_generated.f90": "46370f75a6035a964bfbfc1ebd8db8cc29cd8d824afa997aaea8df09458a1b68",
     "src/c_api/generated/qmc_sampler_generated.f90": "d2048317599593fe6e6a9cf77c5a1025dcd99fd7e97840183f5c2543944fc661",
+    "src/c_api/generated/quadrature_generated.f90": "d184478bd531c331c3c342775c1831f2a102feb6d959cffa9fd0a94aa0301933",
     "src/c_api/generated/randint_generated.f90": "8f6898dcabd883bfd1531e6b5c1961c7735997265d3af35059c3e405c8d2ae71",
     "src/c_api/generated/random_correlation_generated.f90": "3d10bd133c36b38889e12d86a043425b93b2afc36a2968ffe9e968ca67333cc0",
     "src/c_api/generated/random_table_generated.f90": "3ab77e13925e16ac12a9893e6859112e6945b404c34ce7ebe3c2fcfdfd0851cf",
@@ -6054,6 +6072,7 @@
     "src/c_api/qmc_bridge.f90": "f00774c57e77ea09a70683651982b792b4bb6641806fda29abb6ef7a8d9d84a4",
     "src/c_api/qmc_engine_bridge.f90": "5f4d47d5274b64cc10b2d4f39034c18d5fc2f402b385e6251471700c374cbc17",
     "src/c_api/qmc_sampler_bridge.f90": "36575b06c63289e96688e67bb4b7031f7fcd7651aeaac00c5455ea978b442140",
+    "src/c_api/quadrature_bridge.f90": "0f6669d23926032a7068c62c43679060e93677d489d012badefa1cdca16fad70",
     "src/c_api/randint_probability_bridge.f90": "23ad0ee4128851ab5b99ed6982df55c21845934c69f54f4b9719637845880b39",
     "src/c_api/rank_circular_kstat_bridge.f90": "cd3dfe94448b8cda877518bb87097753d5eb10f1870cff76308692890e9348aa",
     "src/c_api/rayleigh_probability_bridge.f90": "c6edd121402a367e6a0173a944f2094d33cb0fc7ca76890042910998bbe29972",
@@ -6147,6 +6166,7 @@
     "src/goodness_of_fit.f90": "259e645e21fede45f5501fb19bbfc70467ee19ef44ce228f59c2818b350a8dbc",
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/hypothesis_extended.f90": "2b97bae1cdafaca5b680f3433331c6107452ae1f6f4210abd2c82a5bcabfcc85",
+    "src/integrate/quadrature.f90": "01b60e65a00b7bf7188173e680f910818f946dc4199b84406db263301188a7aa",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
     "src/linalg.f90": "b149cf757f3620cce4fcb2e8ecdbd705184534d0d81ed5ab908d464cd09d6788",
@@ -7171,6 +7191,9 @@
     "src/c_api/generated/qmc_generated.f90",
     "src/c_api/qmc_sampler_bridge.f90",
     "src/c_api/generated/qmc_sampler_generated.f90",
+    "src/integrate/quadrature.f90",
+    "src/c_api/quadrature_bridge.f90",
+    "src/c_api/generated/quadrature_generated.f90",
     "src/c_api/generated/randint_generated.f90",
     "src/stats/random_correlation.f90",
     "src/c_api/generated/random_correlation_generated.f90",

@@ -43,8 +43,10 @@ module scifort_integrate_quadrature
 contains
 
     function trapezoid(y, x, dx, status) result(value)
-        real(dp), intent(in) :: y(:) !! sampled function values in integration order
-        real(dp), intent(in), optional :: x(:) !! sample coordinates; same size as y
+        !! Integrate samples in their supplied order with the composite trapezoid rule.
+        !! n=size(y)>=0; optional x has shape (n).
+        real(dp), intent(in) :: y(:) !! shape (n); sampled function values in integration order
+        real(dp), intent(in), optional :: x(:) !! shape (n); sample coordinates
         real(dp), intent(in), optional :: dx !! uniform spacing when x is absent; default 1
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input
         real(dp) :: value
@@ -75,8 +77,11 @@ contains
     end function trapezoid
 
     function cumulative_trapezoid(y, x, dx, initial, status) result(values)
-        real(dp), intent(in) :: y(:) !! sampled function values in integration order
-        real(dp), intent(in), optional :: x(:) !! sample coordinates; same size as y
+        !! Return cumulative trapezoid integrals, optionally prepending initial zero.
+        !! n=size(y)>=1 on success; optional x has shape (n); empty samples return shape error.
+        !! Result length is n-1 without initial or n with initial on success.
+        real(dp), intent(in) :: y(:) !! shape (n); sampled function values in integration order
+        real(dp), intent(in), optional :: x(:) !! shape (n); sample coordinates
         real(dp), intent(in), optional :: dx !! uniform spacing when x is absent; default 1
         real(dp), intent(in), optional :: initial !! optional initial value; must be zero
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input
@@ -133,8 +138,10 @@ contains
     end function cumulative_trapezoid
 
     function simpson(y, x, dx, status) result(value)
-        real(dp), intent(in) :: y(:) !! sampled function values in integration order
-        real(dp), intent(in), optional :: x(:) !! sample coordinates; same size as y
+        !! Integrate samples with Simpson panels and the native even-count correction.
+        !! n=size(y)>=0; optional x has shape (n).
+        real(dp), intent(in) :: y(:) !! shape (n); sampled function values in integration order
+        real(dp), intent(in), optional :: x(:) !! shape (n); sample coordinates
         real(dp), intent(in), optional :: dx !! uniform spacing when x is absent; default 1
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input
         real(dp) :: value
@@ -206,8 +213,11 @@ contains
     end function simpson
 
     function cumulative_simpson(y, x, dx, initial, status) result(values)
-        real(dp), intent(in) :: y(:) !! sampled function values in integration order
-        real(dp), intent(in), optional :: x(:) !! strictly increasing coordinates; same size as y
+        !! Return cumulative Simpson integrals, optionally shifted by an initial value.
+        !! n=size(y)>=1 on success; optional x has shape (n); empty samples return shape error.
+        !! Result length is n-1 without initial or n with initial on success.
+        real(dp), intent(in) :: y(:) !! shape (n); sampled function values in integration order
+        real(dp), intent(in), optional :: x(:) !! shape (n); strictly increasing coordinates
         real(dp), intent(in), optional :: dx !! uniform spacing when x is absent; default 1
         real(dp), intent(in), optional :: initial !! optional value prepended and added to all integrals
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid input
@@ -296,7 +306,8 @@ contains
     end function cumulative_simpson
 
     function romb(y, dx, status) result(value)
-        real(dp), intent(in) :: y(:) !! 2**k+1 equally spaced samples
+        !! n=size(y)=2**k+1, k>=0, on success.
+        real(dp), intent(in) :: y(:) !! shape (n); equally spaced samples
         real(dp), intent(in), optional :: dx !! sample spacing; default 1
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid sample count
         real(dp) :: value
@@ -356,7 +367,7 @@ contains
         value = previous(k + 1)
     end function romb
 
-    function fixed_quad(f, a, b, n, status) result(value)
+    recursive function fixed_quad(f, a, b, n, status) result(value)
         procedure(scalar_integrand) :: f !! scalar integrand function
         real(dp), intent(in) :: a !! finite lower integration limit
         real(dp), intent(in) :: b !! finite upper integration limit
@@ -398,7 +409,7 @@ contains
 
     subroutine newton_cotes_order(n, weights, error_coeff, status)
         integer, intent(in) :: n !! rule order; returns n+1 equally spaced weights
-        real(dp), allocatable, intent(out) :: weights(:) !! Newton-Cotes weights on relative nodes 0:n
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n+1) on success; weights on relative nodes 0:n
         real(dp), intent(out) :: error_coeff !! leading derivative error coefficient
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid order
 
@@ -419,8 +430,9 @@ contains
     end subroutine newton_cotes_order
 
     subroutine newton_cotes_nodes(rn, weights, error_coeff, equal, status)
-        real(dp), intent(in) :: rn(:) !! relative sample positions, starting at 0 and ending at n
-        real(dp), allocatable, intent(out) :: weights(:) !! Newton-Cotes weights for rn
+        !! m=size(rn)>=2; n=m-1; allocated weights has shape (m) on success.
+        real(dp), intent(in) :: rn(:) !! shape (m); relative positions, starting at 0 and ending at n
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (m) on success; weights for rn
         real(dp), intent(out) :: error_coeff !! leading derivative error coefficient
         logical, intent(in), optional :: equal !! treat nodes as equally spaced; default false
         integer, intent(out), optional :: status !! zero on success; nonzero for invalid nodes
@@ -437,9 +449,10 @@ contains
     end subroutine newton_cotes_nodes
 
     subroutine newton_cotes_impl(rn, equal, weights, error_coeff, status)
-        real(dp), intent(in) :: rn(:) !! relative sample positions
+        !! m=size(rn)>=2; allocated weights has shape (m) on success.
+        real(dp), intent(in) :: rn(:) !! shape (m); relative sample positions
         logical, intent(in) :: equal !! true when nodes are equally spaced
-        real(dp), allocatable, intent(out) :: weights(:) !! Newton-Cotes weights
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (m) on success; integration weights
         real(dp), intent(out) :: error_coeff !! leading derivative error coefficient
         integer, intent(out), optional :: status !! zero on success; nonzero otherwise
 
@@ -523,9 +536,10 @@ contains
     end subroutine newton_cotes_impl
 
     subroutine add_simpson_panel(i, y, x, spacing, value)
+        !! n=size(y)>=3; 1<=i<=n-2; optional x has shape (n).
         integer, intent(in) :: i !! first index of the three-point panel
-        real(dp), intent(in) :: y(:) !! sampled values
-        real(dp), intent(in), optional :: x(:) !! optional sample coordinates
+        real(dp), intent(in) :: y(:) !! shape (n); sampled values
+        real(dp), intent(in), optional :: x(:) !! shape (n); optional sample coordinates
         real(dp), intent(in) :: spacing !! uniform spacing when x is absent
         real(dp), intent(inout) :: value !! accumulated integral
 
@@ -585,9 +599,10 @@ contains
     end function simpson_subinterval_right
 
     subroutine solve_linear_system(a, b, x, info)
-        real(dp), intent(inout) :: a(:, :) !! square coefficient matrix, overwritten by elimination
-        real(dp), intent(inout) :: b(:) !! right-hand side, overwritten by elimination
-        real(dp), intent(out) :: x(:) !! solution vector
+        !! n=size(b)>=1; a has shape (n,n), and x has shape (n).
+        real(dp), intent(inout) :: a(:, :) !! shape (n,n); coefficient matrix, overwritten by elimination
+        real(dp), intent(inout) :: b(:) !! shape (n); right-hand side, overwritten by elimination
+        real(dp), intent(out) :: x(:) !! shape (n); solution vector
         integer, intent(out) :: info !! zero on success; nonzero for singular system
 
         integer :: i
@@ -642,7 +657,7 @@ contains
 
     subroutine builtin_newton_cotes(n, weights, error_coeff)
         integer, intent(in) :: n !! equally spaced rule order, 1 through 14
-        real(dp), allocatable, intent(out) :: weights(:) !! exact-tabulated Newton-Cotes weights
+        real(dp), allocatable, intent(out) :: weights(:) !! shape (n+1); exact-tabulated Newton-Cotes weights
         real(dp), intent(out) :: error_coeff !! exact-tabulated leading error coefficient
 
         allocate(weights(n + 1))

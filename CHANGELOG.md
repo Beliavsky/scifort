@@ -1,3 +1,16 @@
+## 2026-12-10 - Generated quadrature interfaces
+
+- Fix Python argument generation for output-only procedures; add an independent
+  checked/optimized multi-dimension fixture with empty-buffer cases.
+- Add eight generated C/Python interfaces covering every public method in the
+  sampled/fixed quadrature module, including both Newton-Cotes overloads.
+- Add a Python integration facade for optional coordinates/initial values and
+  integer-order/node-vector rule selection. Reuse generic scalar callback
+  transport; keep numerical formulas and policies outside the generator.
+- Document constrained native and bridge arrays, guard short Newton-Cotes nodes,
+  and permit nested fixed quadrature. Add native/C agreement, SciPy references,
+  strict C/C++ clients and checked/optimized focused tests.
+
 ## 2026-12-10 - Custom PPF plots and PPCC interfaces
 
 - Extend reusable callback generation with scalar inputs and read-only real

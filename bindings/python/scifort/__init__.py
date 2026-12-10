@@ -33,6 +33,7 @@ from .multiple_comparisons import MultipleComparisons, MultipleComparisonResult
 
 from .binned import BinnedStatistics, BinnedStatisticResult
 from .plots import ProbabilityPlots
+from .integrate import Integration
 from ._runtime import ArrayResult
 
 class Scifort(API):
@@ -67,6 +68,7 @@ class Scifort(API):
         self.multiple_comparisons = MultipleComparisons(self.multiple_comparisons_slices)
         self.binned = BinnedStatistics(self.binned_statistics_slices)
         self.plots = ProbabilityPlots(self.plots, self.plot_callbacks)
+        self.integrate = Integration(self.quadrature)
 
     def rng(self, seed=12345):
         """Create a caller-owned native stream bound to this library instance."""

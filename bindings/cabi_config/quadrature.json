@@ -1,0 +1,229 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/quadrature_bridge.f90",
+  "module": "scifort_quadrature_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_quadrature",
+  "header_guard": "SCIFORT_GENERATED_QUADRATURE_H",
+  "functions": {},
+  "argument_docs": {
+    "n": "sample count, nonnegative",
+    "p": "coordinate count, zero or sample count",
+    "m": "output length; see method contract",
+    "y": "sampled function values",
+    "x": "sample coordinates, empty to omit",
+    "dx": "uniform spacing when coordinates omitted",
+    "value": "native integral, possibly NaN",
+    "status": "0 success; 1 shape; 2 argument; 3 numerical failure",
+    "has_initial": "0 omits initial value; 1 supplies it",
+    "initial": "initial value, ignored when omitted",
+    "values": "cumulative integrals",
+    "f": "synchronous scalar integrand callback",
+    "context": "borrowed caller context, may be null",
+    "a": "finite lower bound",
+    "b": "finite upper bound, reversal permitted",
+    "order": "positive Gauss-Legendre quadrature order",
+    "weights": "Newton-Cotes integration weights",
+    "error_coeff": "leading derivative error coefficient",
+    "nodes": "relative node positions from zero to m-1",
+    "equal": "0 auto-detects equal spacing; 1 requests equal-spacing rule"
+  },
+  "subroutines": {
+    "quadrature_trapezoid": {
+      "symbol": "scifort_trapezoid_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n"
+        ],
+        "x": [
+          "p"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native trapezoid with caller-owned outputs.",
+      "shape_contract": true
+    },
+    "quadrature_simpson": {
+      "symbol": "scifort_simpson_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n"
+        ],
+        "x": [
+          "p"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native simpson with caller-owned outputs.",
+      "shape_contract": true
+    },
+    "quadrature_romb": {
+      "symbol": "scifort_romb_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native romb with caller-owned outputs.",
+      "shape_contract": true
+    },
+    "quadrature_cumulative_trapezoid": {
+      "symbol": "scifort_cumulative_trapezoid_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n"
+        ],
+        "x": [
+          "p"
+        ],
+        "values": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native cumulative_trapezoid with caller-owned outputs.",
+      "shape_contract": true
+    },
+    "quadrature_cumulative_simpson": {
+      "symbol": "scifort_cumulative_simpson_f64",
+      "dimensions": [
+        {
+          "name": "n",
+          "minimum": 0
+        },
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "y": [
+          "n"
+        ],
+        "x": [
+          "p"
+        ],
+        "values": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native cumulative_simpson with caller-owned outputs.",
+      "shape_contract": true
+    },
+    "quadrature_fixed_quad": {
+      "symbol": "scifort_fixed_quad_f64",
+      "dimensions": [],
+      "shapes": {},
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native fixed_quad with caller-owned outputs.",
+      "scalar_only": true,
+      "callbacks": {
+        "f": {
+          "interface": "integrand",
+          "signature": "real_to_real",
+          "context": "context"
+        }
+      },
+      "shape_contract": true
+    },
+    "quadrature_newton_cotes_order": {
+      "symbol": "scifort_newton_cotes_order_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "weights": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native newton_cotes_order with caller-owned outputs.",
+      "shape_contract": true
+    },
+    "quadrature_newton_cotes_nodes": {
+      "symbol": "scifort_newton_cotes_nodes_f64",
+      "dimensions": [
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "nodes": [
+          "m"
+        ],
+        "weights": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "description": "Evaluate native newton_cotes_nodes with caller-owned outputs.",
+      "shape_contract": true
+    }
+  },
+  "excluded": {},
+  "outputs": {
+    "fortran": "src/c_api/generated/quadrature_generated.f90",
+    "header": "include/scifort_generated_quadrature.h",
+    "coverage": "bindings/cabi_config/quadrature_coverage.json",
+    "shape_documentation": "docs/quadrature_shapes.md"
+  }
+}

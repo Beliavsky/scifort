@@ -222,9 +222,8 @@ def prepare(policy, root, py_name):
                     if entry['policy'].get(key):
                         spec[key] = entry['policy'][key]
                 specs[name] = spec
-                actuals = ', '.join(f'{a!r}: {a}' for a in inputs)
-                if output_sizes:
-                    actuals += ', ' + ', '.join(f'{d!r}: {d}' for d in output_sizes)
+                actuals = ', '.join([*(f'{a!r}: {a}' for a in inputs),
+                                     *(f'{d!r}: {d}' for d in output_sizes)])
                 function_result = 'result_argument' in entry
                 scalar_result = function_result and not metadata[entry['result_argument']]['rank']
                 keywords = [f'{d}={v}' for d, v in output_sizes.items()]

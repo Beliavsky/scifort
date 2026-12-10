@@ -5718,3 +5718,8 @@ sorted trimming results, empty-array differences and atomic caller-buffer update
 Mode and describe accept reduction axes and kept dimensions; trimming accepts
 one integer axis or `None`. See that contract for focused validation commands
 and the pre-existing rank-15 native summary `-ftrapv` limitation.
+
+Sampled-data integration, fixed scalar-callback Gaussian quadrature and both
+Newton-Cotes forms are available through `api.integrate`; see
+[quadrature interfaces](../../docs/quadrature_c_api.md) for shapes, native status
+codes and focused validation commands.

@@ -1305,6 +1305,15 @@ must still agree with the C policy. Python exposes it as a keyword-only integer
 parameter, validates it before allocation and uses it for caller-owned output
 shape checks. Boolean, negative, oversized, unknown and reserved dimensions are
 rejected. Required input-defined dimensions continue to be inferred normally.
+
+Procedures may have no native inputs at all: output buffers and status alone
+are sufficient. Their generated Python method accepts only keyword output
+dimensions and `out`, for example `api.grid(rows=2, cols=3)`. The independent
+`tests/test_output_only_arrays.py` fixture compiles this case in checked and
+optimized builds, including multiple dimensions, empty extents, supplied buffers
+and invalid extents. No project-specific order or numerical policy is inferred
+from an output length; such interpretation belongs in the consuming bridge.
+
 No dimension is inferred from an unvalidated output buffer or hidden default.
 
 ## Required optional scalar inputs

@@ -280,6 +280,9 @@ The historical notes preserve earlier feature announcements, implementation
 details, and validation reports. They describe the project at the time each
 entry was written; use the current API guides for supported behavior.
 
+The generated [quadrature C/Python interfaces](docs/quadrature_c_api.md) expose
+sampled-data integration, fixed Gaussian quadrature and Newton-Cotes rules.
+
 ## License and provenance
 
 Original SciFort code uses the [MIT License](LICENSE). Adapted third-party

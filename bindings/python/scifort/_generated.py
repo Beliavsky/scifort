@@ -135121,6 +135121,199 @@ class Qmc_sampler(ArrayGroup):
         """Return ArrayResult(status, outputs); retain native failure outputs."""
         return self._invoke('reset', {'handle': handle}, out)
 
+class Quadrature(ArrayGroup):
+    _specs = {'cumulative_simpson': {'arguments': ['y',
+                                          'x',
+                                          'dx',
+                                          'has_initial',
+                                          'initial',
+                                          'values',
+                                          'status'],
+                            'definitions': {'m': {'argument': 'values', 'axis': None},
+                                            'n': {'argument': 'y', 'axis': None},
+                                            'p': {'argument': 'x', 'axis': None}},
+                            'dimensions': ['n', 'p', 'm'],
+                            'inputs': ['y', 'x', 'dx', 'has_initial', 'initial'],
+                            'logical_inputs': {},
+                            'metadata': {'dx': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                         'has_initial': {'category': 'integer',
+                                                         'intent': 'in',
+                                                         'rank': 0},
+                                         'initial': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                         'values': {'category': 'real', 'intent': 'out', 'rank': 1},
+                                         'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                         'y': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                            'minimums': {'m': 0, 'n': 0, 'p': 0},
+                            'output_dimensions': {'m': 0},
+                            'outputs': ['values'],
+                            'shapes': {'values': ['m'], 'x': ['p'], 'y': ['n']},
+                            'status': 'status',
+                            'symbol': 'scifort_cumulative_simpson_f64'},
+     'cumulative_trapezoid': {'arguments': ['y',
+                                            'x',
+                                            'dx',
+                                            'has_initial',
+                                            'initial',
+                                            'values',
+                                            'status'],
+                              'definitions': {'m': {'argument': 'values', 'axis': None},
+                                              'n': {'argument': 'y', 'axis': None},
+                                              'p': {'argument': 'x', 'axis': None}},
+                              'dimensions': ['n', 'p', 'm'],
+                              'inputs': ['y', 'x', 'dx', 'has_initial', 'initial'],
+                              'logical_inputs': {},
+                              'metadata': {'dx': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                           'has_initial': {'category': 'integer',
+                                                           'intent': 'in',
+                                                           'rank': 0},
+                                           'initial': {'category': 'real',
+                                                       'intent': 'in',
+                                                       'rank': 0},
+                                           'values': {'category': 'real',
+                                                      'intent': 'out',
+                                                      'rank': 1},
+                                           'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                           'y': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                              'minimums': {'m': 0, 'n': 0, 'p': 0},
+                              'output_dimensions': {'m': 0},
+                              'outputs': ['values'],
+                              'shapes': {'values': ['m'], 'x': ['p'], 'y': ['n']},
+                              'status': 'status',
+                              'symbol': 'scifort_cumulative_trapezoid_f64'},
+     'fixed_quad': {'arguments': ['f', 'context', 'a', 'b', 'order', 'value', 'status'],
+                    'callbacks': {'f': {'context': 'context',
+                                        'interface': 'integrand',
+                                        'signature': 'real_to_real'}},
+                    'definitions': {},
+                    'dimensions': [],
+                    'inputs': ['f', 'a', 'b', 'order'],
+                    'logical_inputs': {},
+                    'metadata': {'a': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'b': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                 'context': {'category': 'callback_context',
+                                             'intent': 'in',
+                                             'rank': 0},
+                                 'f': {'category': 'callback', 'intent': 'in', 'rank': 0},
+                                 'order': {'category': 'integer', 'intent': 'in', 'rank': 0},
+                                 'value': {'category': 'real', 'intent': 'out', 'rank': 0}},
+                    'minimums': {},
+                    'outputs': ['value'],
+                    'shapes': {},
+                    'status': 'status',
+                    'symbol': 'scifort_fixed_quad_f64'},
+     'newton_cotes_nodes': {'arguments': ['nodes', 'equal', 'weights', 'error_coeff', 'status'],
+                            'definitions': {'m': {'argument': 'nodes', 'axis': None}},
+                            'dimensions': ['m'],
+                            'inputs': ['nodes', 'equal'],
+                            'logical_inputs': {},
+                            'metadata': {'equal': {'category': 'integer',
+                                                   'intent': 'in',
+                                                   'rank': 0},
+                                         'error_coeff': {'category': 'real',
+                                                         'intent': 'out',
+                                                         'rank': 0},
+                                         'nodes': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                         'weights': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1}},
+                            'minimums': {'m': 0},
+                            'outputs': ['weights', 'error_coeff'],
+                            'shapes': {'nodes': ['m'], 'weights': ['m']},
+                            'status': 'status',
+                            'symbol': 'scifort_newton_cotes_nodes_f64'},
+     'newton_cotes_order': {'arguments': ['weights', 'error_coeff', 'status'],
+                            'definitions': {'m': {'argument': 'weights', 'axis': None}},
+                            'dimensions': ['m'],
+                            'inputs': [],
+                            'logical_inputs': {},
+                            'metadata': {'error_coeff': {'category': 'real',
+                                                         'intent': 'out',
+                                                         'rank': 0},
+                                         'weights': {'category': 'real',
+                                                     'intent': 'out',
+                                                     'rank': 1}},
+                            'minimums': {'m': 0},
+                            'output_dimensions': {'m': 2},
+                            'outputs': ['weights', 'error_coeff'],
+                            'shapes': {'weights': ['m']},
+                            'status': 'status',
+                            'symbol': 'scifort_newton_cotes_order_f64'},
+     'romb': {'arguments': ['y', 'dx', 'value', 'status'],
+              'definitions': {'n': {'argument': 'y', 'axis': None}},
+              'dimensions': ['n'],
+              'inputs': ['y', 'dx'],
+              'logical_inputs': {},
+              'metadata': {'dx': {'category': 'real', 'intent': 'in', 'rank': 0},
+                           'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                           'y': {'category': 'real', 'intent': 'in', 'rank': 1}},
+              'minimums': {'n': 0},
+              'outputs': ['value'],
+              'shapes': {'y': ['n']},
+              'status': 'status',
+              'symbol': 'scifort_romb_f64'},
+     'simpson': {'arguments': ['y', 'x', 'dx', 'value', 'status'],
+                 'definitions': {'n': {'argument': 'y', 'axis': None},
+                                 'p': {'argument': 'x', 'axis': None}},
+                 'dimensions': ['n', 'p'],
+                 'inputs': ['y', 'x', 'dx'],
+                 'logical_inputs': {},
+                 'metadata': {'dx': {'category': 'real', 'intent': 'in', 'rank': 0},
+                              'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                              'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                              'y': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                 'minimums': {'n': 0, 'p': 0},
+                 'outputs': ['value'],
+                 'shapes': {'x': ['p'], 'y': ['n']},
+                 'status': 'status',
+                 'symbol': 'scifort_simpson_f64'},
+     'trapezoid': {'arguments': ['y', 'x', 'dx', 'value', 'status'],
+                   'definitions': {'n': {'argument': 'y', 'axis': None},
+                                   'p': {'argument': 'x', 'axis': None}},
+                   'dimensions': ['n', 'p'],
+                   'inputs': ['y', 'x', 'dx'],
+                   'logical_inputs': {},
+                   'metadata': {'dx': {'category': 'real', 'intent': 'in', 'rank': 0},
+                                'value': {'category': 'real', 'intent': 'out', 'rank': 0},
+                                'x': {'category': 'real', 'intent': 'in', 'rank': 1},
+                                'y': {'category': 'real', 'intent': 'in', 'rank': 1}},
+                   'minimums': {'n': 0, 'p': 0},
+                   'outputs': ['value'],
+                   'shapes': {'x': ['p'], 'y': ['n']},
+                   'status': 'status',
+                   'symbol': 'scifort_trapezoid_f64'}}
+
+    def cumulative_simpson(self, y, x, dx=1.0, has_initial=0, initial=0.0, *, m=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cumulative_simpson', {'y': y, 'x': x, 'dx': dx, 'has_initial': has_initial, 'initial': initial, 'm': m}, out)
+
+    def cumulative_trapezoid(self, y, x, dx=1.0, has_initial=0, initial=0.0, *, m=0, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('cumulative_trapezoid', {'y': y, 'x': x, 'dx': dx, 'has_initial': has_initial, 'initial': initial, 'm': m}, out)
+
+    def fixed_quad(self, f, a, b, order=5, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('fixed_quad', {'f': f, 'a': a, 'b': b, 'order': order}, out)
+
+    def newton_cotes_nodes(self, nodes, equal=0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('newton_cotes_nodes', {'nodes': nodes, 'equal': equal}, out)
+
+    def newton_cotes_order(self, *, m=2, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('newton_cotes_order', {'m': m}, out)
+
+    def romb(self, y, dx=1.0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('romb', {'y': y, 'dx': dx}, out)
+
+    def simpson(self, y, x, dx=1.0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('simpson', {'y': y, 'x': x, 'dx': dx}, out)
+
+    def trapezoid(self, y, x, dx=1.0, *, out=None):
+        """Return ArrayResult(status, outputs); retain native failure outputs."""
+        return self._invoke('trapezoid', {'y': y, 'x': x, 'dx': dx}, out)
+
 class Random_correlation(ArrayGroup):
     _specs = {'rvs': {'arguments': ['state', 'eigs', 'sample', 'status', 'tol', 'diag_tol'],
              'definitions': {'n': {'argument': 'eigs', 'axis': None}},
@@ -152868,6 +153061,7 @@ class API(Library):
         self.qmc = Qmc(self._library)
         self.qmc_engine = Qmc_engine(self._library)
         self.qmc_sampler = Qmc_sampler(self._library)
+        self.quadrature = Quadrature(self._library)
         self.random_correlation = Random_correlation(self._library)
         self.random_table = Random_table(self._library)
         self.real_reductions = Real_reductions(self._library)

@@ -1,0 +1,403 @@
+{
+  "generated_symbol_count": 8,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "y",
+        "x",
+        "dx",
+        "has_initial",
+        "initial",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "p",
+        "m"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_cumulative_simpson",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "values",
+            "axis": null
+          },
+          "n": {
+            "argument": "y",
+            "axis": null
+          },
+          "p": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "m"
+        ],
+        "x": [
+          "p"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cumulative_simpson_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "x",
+        "dx",
+        "has_initial",
+        "initial",
+        "values",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "p",
+        "m"
+      ],
+      "dimensions": {
+        "m": 0,
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_cumulative_trapezoid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "values",
+            "axis": null
+          },
+          "n": {
+            "argument": "y",
+            "axis": null
+          },
+          "p": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "values": [
+          "m"
+        ],
+        "x": [
+          "p"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_cumulative_trapezoid_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "order",
+        "value",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "interface": "integrand",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [],
+      "dimensions": {},
+      "interface": "scalar_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_fixed_quad",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {},
+        "minimums": {},
+        "schema_version": 1
+      },
+      "shapes": {},
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_fixed_quad_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "nodes",
+        "equal",
+        "weights",
+        "error_coeff",
+        "status"
+      ],
+      "dimension_order": [
+        "m"
+      ],
+      "dimensions": {
+        "m": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_newton_cotes_nodes",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "nodes",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "m": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "nodes": [
+          "m"
+        ],
+        "weights": [
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_newton_cotes_nodes_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "weights",
+        "error_coeff",
+        "status"
+      ],
+      "dimension_order": [
+        "m"
+      ],
+      "dimensions": {
+        "m": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_newton_cotes_order",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "weights",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "m": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "weights": [
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_newton_cotes_order_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "dx",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n"
+      ],
+      "dimensions": {
+        "n": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_romb",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "y",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "y": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_romb_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "x",
+        "dx",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "p"
+      ],
+      "dimensions": {
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_simpson",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "y",
+            "axis": null
+          },
+          "p": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "p"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_simpson_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "y",
+        "x",
+        "dx",
+        "value",
+        "status"
+      ],
+      "dimension_order": [
+        "n",
+        "p"
+      ],
+      "dimensions": {
+        "n": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "quadrature_trapezoid",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "n": {
+            "argument": "y",
+            "axis": null
+          },
+          "p": {
+            "argument": "x",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "n": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "x": [
+          "p"
+        ],
+        "y": [
+          "n"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_trapezoid_f64"
+      ]
+    }
+  ],
+  "public_api_count": 8,
+  "source": "src/c_api/quadrature_bridge.f90",
+  "source_sha256": "0f6669d23926032a7068c62c43679060e93677d489d012badefa1cdca16fad70"
+}

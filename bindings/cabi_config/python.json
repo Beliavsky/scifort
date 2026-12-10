@@ -22327,6 +22327,50 @@
           "g": 80
         }
       }
+    },
+    "quadrature": {
+      "manifests": [
+        "bindings/cabi_config/quadrature.json"
+      ],
+      "prefix": "quadrature_",
+      "defaults": {
+        "quadrature_trapezoid": {
+          "dx": 1.0
+        },
+        "quadrature_simpson": {
+          "dx": 1.0
+        },
+        "quadrature_romb": {
+          "dx": 1.0
+        },
+        "quadrature_cumulative_trapezoid": {
+          "dx": 1.0,
+          "has_initial": 0,
+          "initial": 0.0
+        },
+        "quadrature_cumulative_simpson": {
+          "dx": 1.0,
+          "has_initial": 0,
+          "initial": 0.0
+        },
+        "quadrature_fixed_quad": {
+          "order": 5
+        },
+        "quadrature_newton_cotes_nodes": {
+          "equal": 0
+        }
+      },
+      "output_dimensions": {
+        "quadrature_cumulative_trapezoid": {
+          "m": 0
+        },
+        "quadrature_cumulative_simpson": {
+          "m": 0
+        },
+        "quadrature_newton_cotes_order": {
+          "m": 2
+        }
+      }
     }
   },
   "reduction_facades": {

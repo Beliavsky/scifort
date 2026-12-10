@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4017 |
+| exports | 4025 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2719 |
+| array_adapters | 2727 |
 | elementwise | 1192 |
-| python | 3924 |
+| python | 3932 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3294,6 +3294,14 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_qmc_sampler_bridge | sampler_normal_create |  |  | scifort_qmc_sampler_normal_create_f64 |  | qmc_sampler.normal_create |
 | scifort_qmc_sampler_bridge | sampler_points |  |  | scifort_qmc_sampler_points_f64 |  | qmc_sampler.points |
 | scifort_qmc_sampler_bridge | sampler_reset |  |  | scifort_qmc_sampler_reset_f64 |  | qmc_sampler.reset |
+| scifort_quadrature_bridge | quadrature_cumulative_simpson |  |  | scifort_cumulative_simpson_f64 |  | quadrature.cumulative_simpson |
+| scifort_quadrature_bridge | quadrature_cumulative_trapezoid |  |  | scifort_cumulative_trapezoid_f64 |  | quadrature.cumulative_trapezoid |
+| scifort_quadrature_bridge | quadrature_fixed_quad |  |  | scifort_fixed_quad_f64 |  | quadrature.fixed_quad |
+| scifort_quadrature_bridge | quadrature_newton_cotes_nodes |  |  | scifort_newton_cotes_nodes_f64 |  | quadrature.newton_cotes_nodes |
+| scifort_quadrature_bridge | quadrature_newton_cotes_order |  |  | scifort_newton_cotes_order_f64 |  | quadrature.newton_cotes_order |
+| scifort_quadrature_bridge | quadrature_romb |  |  | scifort_romb_f64 |  | quadrature.romb |
+| scifort_quadrature_bridge | quadrature_simpson |  |  | scifort_simpson_f64 |  | quadrature.simpson |
+| scifort_quadrature_bridge | quadrature_trapezoid |  |  | scifort_trapezoid_f64 |  | quadrature.trapezoid |
 | scifort_randint_probability_bridge | randint_cdf | scifort_randint_cdf_f64 | scifort_randint_cdf_vec_f64 |  | scifort_randint_cdf_elementwise_f64 | randint.cdf |
 | scifort_randint_probability_bridge | randint_isf | scifort_randint_isf_f64 | scifort_randint_isf_vec_f64 |  | scifort_randint_isf_elementwise_f64 | randint.isf |
 | scifort_randint_probability_bridge | randint_logcdf | scifort_randint_logcdf_f64 | scifort_randint_logcdf_vec_f64 |  | scifort_randint_logcdf_elementwise_f64 | randint.logcdf |

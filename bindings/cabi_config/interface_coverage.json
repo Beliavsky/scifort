@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2719,
+    "array_adapters": 2727,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4017,
-    "python": 3924,
+    "exports": 4025,
+    "python": 3932,
     "scalar": 1192
   },
   "procedures": [
@@ -23586,6 +23586,54 @@
       "module": "scifort_qmc_sampler_bridge",
       "procedure": "sampler_reset",
       "python": "qmc_sampler.reset"
+    },
+    {
+      "array_adapter": "scifort_cumulative_simpson_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_cumulative_simpson",
+      "python": "quadrature.cumulative_simpson"
+    },
+    {
+      "array_adapter": "scifort_cumulative_trapezoid_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_cumulative_trapezoid",
+      "python": "quadrature.cumulative_trapezoid"
+    },
+    {
+      "array_adapter": "scifort_fixed_quad_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_fixed_quad",
+      "python": "quadrature.fixed_quad"
+    },
+    {
+      "array_adapter": "scifort_newton_cotes_nodes_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_newton_cotes_nodes",
+      "python": "quadrature.newton_cotes_nodes"
+    },
+    {
+      "array_adapter": "scifort_newton_cotes_order_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_newton_cotes_order",
+      "python": "quadrature.newton_cotes_order"
+    },
+    {
+      "array_adapter": "scifort_romb_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_romb",
+      "python": "quadrature.romb"
+    },
+    {
+      "array_adapter": "scifort_simpson_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_simpson",
+      "python": "quadrature.simpson"
+    },
+    {
+      "array_adapter": "scifort_trapezoid_f64",
+      "module": "scifort_quadrature_bridge",
+      "procedure": "quadrature_trapezoid",
+      "python": "quadrature.trapezoid"
     },
     {
       "bulk": "scifort_randint_cdf_vec_f64",
