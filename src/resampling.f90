@@ -17,12 +17,14 @@ module scifort_resampling
     abstract interface
         pure function one_sample_statistic(sample) result(value)
             import dp
+            implicit none
             real(dp), intent(in) :: sample(:) !! resampled observations
             real(dp) :: value
         end function one_sample_statistic
 
         pure function two_sample_statistic(sample_x, sample_y) result(value)
             import dp
+            implicit none
             real(dp), intent(in) :: sample_x(:) !! first resampled group
             real(dp), intent(in) :: sample_y(:) !! second resampled group
             real(dp) :: value
@@ -30,18 +32,21 @@ module scifort_resampling
 
         subroutine sample_generator(state, sample)
             import dp, rng_state
+            implicit none
             type(rng_state), intent(inout) :: state !! explicit generator state advanced by sampling
             real(dp), intent(out) :: sample(:) !! generated observations
         end subroutine sample_generator
 
         pure function one_sample_pvalue(sample) result(value)
             import dp
+            implicit none
             real(dp), intent(in) :: sample(:) !! generated sample passed to a hypothesis test
             real(dp) :: value
         end function one_sample_pvalue
 
         pure function two_sample_pvalue(sample_x, sample_y) result(value)
             import dp
+            implicit none
             real(dp), intent(in) :: sample_x(:) !! first generated sample
             real(dp), intent(in) :: sample_y(:) !! second generated sample
             real(dp) :: value
@@ -102,7 +107,7 @@ module scifort_resampling
 
 contains
 
-    function bootstrap_percentile(x, statistic, state, n_resamples, confidence_level) &
+    recursive function bootstrap_percentile(x, statistic, state, n_resamples, confidence_level) &
             result(result_value)
         !! n=size(x)>=1; bootstrap_distribution has n_resamples>=2 elements on success.
         real(dp), intent(in) :: x(:) !! shape (n); original observations, nonempty
@@ -123,7 +128,7 @@ contains
             'two-sided', 'percentile', .true.)
     end function bootstrap_percentile
 
-    function bootstrap_one_sample(x, statistic, state, n_resamples, confidence_level, &
+    recursive function bootstrap_one_sample(x, statistic, state, n_resamples, confidence_level, &
             alternative, method, allow_singleton) result(result_value)
         !! n=size(x); n>=2, or n>=1 when allow_singleton is true.
         !! For valid calls, bootstrap_distribution has n_resamples elements (at least 2).
@@ -134,7 +139,7 @@ contains
         real(dp), intent(in), optional :: confidence_level !! confidence level in (0,1), default 0.95
         character(len=*), intent(in), optional :: alternative !! two-sided, less, or greater
         character(len=*), intent(in), optional :: method !! percentile, basic, or bca
-        logical, intent(in), optional :: allow_singleton !! compatibility flag used by bootstrap_percentile
+        logical, intent(in), optional :: allow_singleton !! SciFort extension: permit singleton samples (default false)
         type(bootstrap_result) :: result_value
 
         character(len=10) :: selected_method
@@ -194,7 +199,7 @@ contains
         result_value%n_resamples = draws
     end function bootstrap_one_sample
 
-    function bootstrap_two_sample(x, y, statistic, state, n_resamples, confidence_level, &
+    recursive function bootstrap_two_sample(x, y, statistic, state, n_resamples, confidence_level, &
             alternative, method, paired) result(result_value)
         !! nx=size(x)>=2, ny=size(y)>=2; paired=true requires nx=ny.
         !! For valid calls, bootstrap_distribution has n_resamples>=2 elements.
@@ -279,7 +284,7 @@ contains
         result_value%n_resamples = draws
     end function bootstrap_two_sample
 
-    subroutine bootstrap_interval_one(x, statistic, distribution, observed, level, &
+    recursive subroutine bootstrap_interval_one(x, statistic, distribution, observed, level, &
             alternative, method, ci_low, ci_high)
         !! n=size(x)>=1; m=size(distribution)>=2; BCa requires n>=2.
         real(dp), intent(in) :: x(:) !! shape (n); original observations
@@ -310,7 +315,7 @@ contains
             alternative, method, ci_low, ci_high)
     end subroutine bootstrap_interval_one
 
-    subroutine bootstrap_interval_two(x, y, statistic, distribution, observed, level, &
+    recursive subroutine bootstrap_interval_two(x, y, statistic, distribution, observed, level, &
             alternative, method, paired, ci_low, ci_high)
         !! nx=size(x)>=2, ny=size(y)>=2, m=size(distribution)>=2.
         !! Paired BCa requires nx=ny; other methods permit independent lengths.
@@ -428,7 +433,7 @@ contains
         end if
     end subroutine bca_probabilities
 
-    function bca_acceleration_one(x, statistic) result(acceleration)
+    recursive function bca_acceleration_one(x, statistic) result(acceleration)
         !! n=size(x)>=2; each leave-one-out sample has n-1 observations.
         real(dp), intent(in) :: x(:) !! shape (n); original observations
         procedure(one_sample_statistic) :: statistic !! statistic used for the bootstrap
@@ -471,7 +476,7 @@ contains
         end if
     end function bca_acceleration_one
 
-    function bca_acceleration_two(x, y, statistic, paired) result(acceleration)
+    recursive function bca_acceleration_two(x, y, statistic, paired) result(acceleration)
         !! nx=size(x)>=2, ny=size(y)>=2; paired=true requires nx=ny.
         real(dp), intent(in) :: x(:) !! shape (nx); first original sample
         real(dp), intent(in) :: y(:) !! shape (ny); second original sample
@@ -495,7 +500,7 @@ contains
         end if
     end function bca_acceleration_two
 
-    subroutine bca_terms_paired(x, y, statistic, numerator, denominator)
+    recursive subroutine bca_terms_paired(x, y, statistic, numerator, denominator)
         !! n=size(x)=size(y)>=2; deletions remove the same index from both samples.
         real(dp), intent(in) :: x(:) !! shape (n); first paired sample
         real(dp), intent(in) :: y(:) !! shape (n); second paired sample
@@ -537,7 +542,7 @@ contains
         denominator = sum(influence**2) / real(size(x), dp)**2
     end subroutine bca_terms_paired
 
-    subroutine bca_terms_unpaired(x, y, statistic, numerator, denominator)
+    recursive subroutine bca_terms_unpaired(x, y, statistic, numerator, denominator)
         !! nx=size(x)>=2, ny=size(y)>=2; deletions occur independently.
         real(dp), intent(in) :: x(:) !! shape (nx); first independent sample
         real(dp), intent(in) :: y(:) !! shape (ny); second independent sample
@@ -556,7 +561,7 @@ contains
         denominator = denominator + denominator_part
     end subroutine bca_terms_unpaired
 
-    subroutine jackknife_terms_first(x, y, statistic, numerator, denominator)
+    recursive subroutine jackknife_terms_first(x, y, statistic, numerator, denominator)
         !! nx=size(x)>=2, ny=size(y)>=2; each first sample has nx-1 elements.
         real(dp), intent(in) :: x(:) !! shape (nx); sample from which observations are deleted
         real(dp), intent(in) :: y(:) !! shape (ny); sample held fixed
@@ -595,7 +600,7 @@ contains
         denominator = sum(influence**2) / real(size(x), dp)**2
     end subroutine jackknife_terms_first
 
-    subroutine jackknife_terms_second(x, y, statistic, numerator, denominator)
+    recursive subroutine jackknife_terms_second(x, y, statistic, numerator, denominator)
         !! nx=size(x)>=2, ny=size(y)>=2; each second sample has ny-1 elements.
         real(dp), intent(in) :: x(:) !! shape (nx); sample held fixed
         real(dp), intent(in) :: y(:) !! shape (ny); sample from which observations are deleted
@@ -634,7 +639,7 @@ contains
         denominator = sum(influence**2) / real(size(y), dp)**2
     end subroutine jackknife_terms_second
 
-    function permutation_test(x, y, statistic, state, n_resamples, alternative, &
+    recursive function permutation_test(x, y, statistic, state, n_resamples, alternative, &
             permutation_type) result(result_value)
         !! nx=size(x)>=1, ny=size(y)>=1; non-independent permutations require nx=ny.
         !! null_distribution has actual n_resamples elements, possibly fewer than requested.
@@ -683,7 +688,7 @@ contains
         call permutation_pvalue(result_value, selected_alternative)
     end function permutation_test
 
-    subroutine permutation_independent(x, y, statistic, state, draws, result_value)
+    recursive subroutine permutation_independent(x, y, statistic, state, draws, result_value)
         !! nx=size(x)>=1, ny=size(y)>=1; result null length is <=draws.
         real(dp), intent(in) :: x(:) !! shape (nx); first sample
         real(dp), intent(in) :: y(:) !! shape (ny); second sample
@@ -729,7 +734,7 @@ contains
         end do
     end subroutine permutation_independent
 
-    subroutine enumerate_independent_exact(x, y, statistic, distribution)
+    recursive subroutine enumerate_independent_exact(x, y, statistic, distribution)
         !! nx=size(x)>=1, ny=size(y)>=1; m=size(distribution)=choose(nx+ny,nx).
         real(dp), intent(in) :: x(:) !! shape (nx); first original sample
         real(dp), intent(in) :: y(:) !! shape (ny); second original sample
@@ -778,7 +783,7 @@ contains
         end do
     end subroutine enumerate_independent_exact
 
-    subroutine permutation_samples(x, y, statistic, state, draws, result_value)
+    recursive subroutine permutation_samples(x, y, statistic, state, draws, result_value)
         !! n=size(x)=size(y)>=1; result null length is <=draws.
         real(dp), intent(in) :: x(:) !! shape (n); first paired sample
         real(dp), intent(in) :: y(:) !! shape (n); second paired sample
@@ -834,7 +839,7 @@ contains
         end do
     end subroutine permutation_samples
 
-    subroutine permutation_pairings(x, y, statistic, state, draws, result_value)
+    recursive subroutine permutation_pairings(x, y, statistic, state, draws, result_value)
         !! n=size(x)=size(y)>=1; result null length is <=draws.
         real(dp), intent(in) :: x(:) !! shape (n); first paired sample
         real(dp), intent(in) :: y(:) !! shape (n); second paired sample
@@ -892,7 +897,7 @@ contains
         end do
     end subroutine permutation_pairings
 
-    subroutine enumerate_pairings_exact(x, y, statistic, distribution)
+    recursive subroutine enumerate_pairings_exact(x, y, statistic, distribution)
         !! n=size(x)=size(y)>=1; m=size(distribution)=(n!)**2.
         real(dp), intent(in) :: x(:) !! shape (n); first paired sample
         real(dp), intent(in) :: y(:) !! shape (n); second paired sample

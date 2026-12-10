@@ -447,7 +447,11 @@ The native dummy must be `procedure(statistic_callback)`, optionally with
 `optional` or `intent(in)`. Its local abstract interface must be a pure function
 with one assumed-shape `real(kind), intent(in)` vector and a scalar `real(kind)`
 result, where `kind` is the manifest's configured real kind. Imported interfaces,
-procedure pointers and other signatures are rejected. Native optional callbacks
+procedure pointers and other signatures are rejected. `two_real_vectors_to_real`
+accepts two independently sized assumed-shape real input vectors with the same
+scalar result. Its C callback arguments are `(int nx, const double *x, int ny,
+const double *y, void *context)`. Both vectors may be empty; their lengths need
+not agree. Native optional callbacks
 are always present through this C interface. Each context name must be a distinct
 new argument, with an entry in `argument_docs`.
 
@@ -481,8 +485,33 @@ The original exception is raised after Fortran returns. Array outputs are staged
 so supplied `out` buffers remain unchanged on a callback exception. This does not
 roll back side effects performed by user Python code.
 
-This initial policy supports subroutines without state codecs, owning handles or
-native `intent(inout)` arguments. It does not yet support asynchronous callbacks,
+Reviewed state codecs can accompany either signature. For Python calls with
+callbacks, serialized state is copied before native execution and published only
+after the callbacks return without an exception. A deferred exception preserves
+both original state bytes and supplied output buffers. This does not change the
+C codec policy: C state is exported after native execution, including native
+numerical-error statuses where configured. Native failures without a callback
+exception preserve their existing state/status semantics.
+
+Generated state calls guard each `StateBuffer` against overlapping use. Reentry
+with an active state, or concurrent reuse of that state, raises `RuntimeError`;
+independent states remain independent. This avoids deadlock and lost updates
+during staged callback calls. Snapshots inside the owning callback see the
+pre-call state; snapshots from another thread during an active call are rejected.
+The consuming project's direct state-mutating methods must use the same
+`state._using()` context. Raw foreign writes and other user Python side effects
+are outside the transaction. The independent compiled state/callback fixture is
+`tests/test_state_callbacks.py`; it also checks native-error advancement, empty
+vectors, C context pointers, owner guards and exception recovery.
+
+Opaque-handle adapters also declare recursion explicitly, so checked compiler
+builds do not confuse concurrent calls on independent owners with recursive
+entry. Per-owner locking still protects close/call lifetime. Native procedures
+must themselves permit concurrent/reentrant execution; the generator cannot
+infer this from handle ownership or add it to the consuming implementation.
+
+This policy supports subroutines without owning handles or non-codec native
+`intent(inout)` arguments. It does not yet support asynchronous callbacks,
 retained callbacks, callback presence flags, callback subroutines, gradients or
 arbitrary callback signatures. The independent compiled regression is
 `tests/test_callbacks.py`; SciFort's numerical bridge integrations are separate.

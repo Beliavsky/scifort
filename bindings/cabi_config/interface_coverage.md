@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3999 |
+| exports | 4003 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2708 |
+| array_adapters | 2712 |
 | elementwise | 1192 |
-| python | 3906 |
+| python | 3910 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3424,6 +3424,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_resampling_bridge | slices_permutation_test |  |  | scifort_permutation_test_slices_f64 |  | resampling_slices.permutation_test |
 | scifort_resampling_bridge | slices_power_one |  |  | scifort_power_one_slices_f64 |  | resampling_slices.power_one |
 | scifort_resampling_bridge | slices_power_two |  |  | scifort_power_two_slices_f64 |  | resampling_slices.power_two |
+| scifort_resampling_callbacks_bridge | callbacks_bootstrap_one |  |  | scifort_bootstrap_one_callback_slices_f64 |  | resampling_callbacks.bootstrap_one |
+| scifort_resampling_callbacks_bridge | callbacks_bootstrap_percentile |  |  | scifort_bootstrap_percentile_callback_slices_f64 |  | resampling_callbacks.bootstrap_percentile |
+| scifort_resampling_callbacks_bridge | callbacks_bootstrap_two |  |  | scifort_bootstrap_two_callback_slices_f64 |  | resampling_callbacks.bootstrap_two |
+| scifort_resampling_callbacks_bridge | callbacks_permutation_test |  |  | scifort_permutation_test_callback_slices_f64 |  | resampling_callbacks.permutation_test |
 | scifort_rice_probability_bridge | rice_cdf | scifort_rice_cdf_f64 | scifort_rice_cdf_vec_f64 |  | scifort_rice_cdf_elementwise_f64 | rice.cdf |
 | scifort_rice_probability_bridge | rice_isf | scifort_rice_isf_f64 | scifort_rice_isf_vec_f64 |  | scifort_rice_isf_elementwise_f64 | rice.isf |
 | scifort_rice_probability_bridge | rice_logcdf | scifort_rice_logcdf_f64 | scifort_rice_logcdf_vec_f64 |  | scifort_rice_logcdf_elementwise_f64 | rice.logcdf |

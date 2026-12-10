@@ -3,6 +3,12 @@
 The reusable implementation is in [tools/cabi_generator](../../tools/cabi_generator/README.md).
 This directory contains SciFort-specific interface and compatibility decisions.
 
+`resampling_callbacks.json` adds four custom-statistic bootstrap/permutation
+adapters using the reusable generator's one-/two-vector callbacks and explicit
+state codecs. Options, NaN selection, native result conversion and Python axes
+remain in SciFort's integration layer. See the
+[contract](../../docs/resampling_callbacks_c_api.md).
+
 `binned_statistic.json` selects six thin adapters for native 1D/2D/DD binned
 statistics: one built-in and one callback entry point per family. They use
 reviewed shape contracts, checked exact capacities and staged allocatable

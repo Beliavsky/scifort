@@ -1,3 +1,18 @@
+## 2026-12-10 - Stateful statistic callbacks and custom resampling
+
+- Extend the project-independent generator with two independently sized real
+  callback vectors and explicit state codecs. Stage state and output buffers
+  for Python callback exceptions; guard overlapping state-owner use.
+- Add four generated C adapters and callable Python statistics for one-/two-sample
+  bootstrap, percentile compatibility bootstrap and permutation tests, including
+  batches, axes, NaN selection, singleton options and native RNG replay.
+- Preserve native numerical tokens; explicitly permit recursion along seventeen
+  active resampling callback paths. Protect direct Python RNG methods with the
+  shared owner guard. Document shapes, C contracts and remaining generator gaps.
+- Correct checked-build ownership concurrency by making generated handle
+  adapters and the independent fixture's native procedures explicitly recursive.
+  See `docs/resampling_callbacks_c_api.md` for validation and numerical scope.
+
 ## 2026-12-10 - Binned-statistic interfaces
 
 - Add six generated C adapters and `api.binned` for all three public native

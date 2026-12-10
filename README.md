@@ -148,6 +148,9 @@ with Python axes, keepdims and all-elements options.
 [Bootstrap, permutation tests, Monte Carlo tests and simulated t-test power](docs/resampling_c_api.md)
 are available through `api.resampling`, with built-in statistics/generators,
 explicit RNG state, array axes and caller-owned results.
+Bootstrap and permutation methods also accept
+[custom statistics through generated callbacks](docs/resampling_callbacks_c_api.md),
+with exception rollback for RNG state and outputs.
 
 [Association and regression interfaces](docs/association_c_api.md) provide
 ordinal correlations, Somers' D, ordinary/robust line fits, Brunner-Munzel

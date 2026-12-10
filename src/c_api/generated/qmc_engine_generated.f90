@@ -24,7 +24,7 @@ module scifort_c_api_generated_qmc_engine
     public :: scifort_qmc_engine_reset_f64
 contains
 
-    subroutine scifort_qmc_engine_count_i64( &
+    recursive subroutine scifort_qmc_engine_count_i64( &
         handle, count, status) &
         bind(c, name="scifort_qmc_engine_count_i64")
         !! Query exact consumed sequence or LHS point count.
@@ -45,7 +45,7 @@ contains
             status=status)
     end subroutine scifort_qmc_engine_count_i64
 
-    subroutine scifort_qmc_engine_create_f64( &
+    recursive subroutine scifort_qmc_engine_create_f64( &
         method, d, scramble, bits, strength, state, handle, status) &
         bind(c, name="scifort_qmc_engine_create_f64")
         !! Owned QMC engine create.
@@ -89,7 +89,7 @@ contains
         call cg_store_state(cg_state_state,state)
     end subroutine scifort_qmc_engine_create_f64
 
-    subroutine scifort_qmc_engine_destroy_f64( &
+    recursive subroutine scifort_qmc_engine_destroy_f64( &
         handle, status) &
         bind(c, name="scifort_qmc_engine_destroy_f64")
         !! Owned QMC engine destroy.
@@ -106,7 +106,7 @@ contains
             status=status)
     end subroutine scifort_qmc_engine_destroy_f64
 
-    subroutine scifort_qmc_engine_fast_forward_f64( &
+    recursive subroutine scifort_qmc_engine_fast_forward_f64( &
         handle, n, status) &
         bind(c, name="scifort_qmc_engine_fast_forward_f64")
         !! Owned QMC engine fast_forward.
@@ -125,7 +125,7 @@ contains
             status=status)
     end subroutine scifort_qmc_engine_fast_forward_f64
 
-    subroutine scifort_qmc_engine_random_f64( &
+    recursive subroutine scifort_qmc_engine_random_f64( &
         n, d, handle, state, m, sample, status) &
         bind(c, name="scifort_qmc_engine_random_f64")
         !! Owned QMC engine random.
@@ -166,7 +166,7 @@ contains
         call cg_store_state(cg_state_state,state)
     end subroutine scifort_qmc_engine_random_f64
 
-    subroutine scifort_qmc_engine_reset_f64( &
+    recursive subroutine scifort_qmc_engine_reset_f64( &
         handle, status) &
         bind(c, name="scifort_qmc_engine_reset_f64")
         !! Owned QMC engine reset.

@@ -20,7 +20,7 @@ module scifort_c_api_generated_ecdf
     public :: scifort_ecdf_values_f64
 contains
 
-    subroutine scifort_ecdf_create_f64( &
+    recursive subroutine scifort_ecdf_create_f64( &
         n, r, uncensored, right, cdf_handle, sf_handle, status) &
         bind(c, name="scifort_ecdf_create_f64")
         !! Create independently owned ordinary or right-censored CDF/SF functions.
@@ -53,7 +53,7 @@ contains
             status=status)
     end subroutine scifort_ecdf_create_f64
 
-    subroutine scifort_ecdf_destroy_f64( &
+    recursive subroutine scifort_ecdf_destroy_f64( &
         handle, status) &
         bind(c, name="scifort_ecdf_destroy_f64")
         !! Destroy an EDF and null its owning slot.
@@ -70,7 +70,7 @@ contains
             status=status)
     end subroutine scifort_ecdf_destroy_f64
 
-    subroutine scifort_ecdf_evaluate_f64( &
+    recursive subroutine scifort_ecdf_evaluate_f64( &
         n, handle, x, values, status) &
         bind(c, name="scifort_ecdf_evaluate_f64")
         !! Evaluate an empirical CDF or SF at a batch of points.
@@ -96,7 +96,7 @@ contains
             status=status)
     end subroutine scifort_ecdf_evaluate_f64
 
-    subroutine scifort_ecdf_info_f64( &
+    recursive subroutine scifort_ecdf_info_f64( &
         handle, count, variance, survival, status) &
         bind(c, name="scifort_ecdf_info_f64")
         !! Query EDF length and variance/survival flags.
@@ -119,7 +119,7 @@ contains
             status=status)
     end subroutine scifort_ecdf_info_f64
 
-    subroutine scifort_ecdf_interval_f64( &
+    recursive subroutine scifort_ecdf_interval_f64( &
         handle, level, method, low_handle, high_handle, status) &
         bind(c, name="scifort_ecdf_interval_f64")
         !! Return independently owned Greenwood confidence-bound functions.
@@ -144,7 +144,7 @@ contains
             status=status)
     end subroutine scifort_ecdf_interval_f64
 
-    subroutine scifort_ecdf_values_f64( &
+    recursive subroutine scifort_ecdf_values_f64( &
         m, handle, quantiles, probabilities, status) &
         bind(c, name="scifort_ecdf_values_f64")
         !! Copy knots and probabilities into exact-length caller buffers.

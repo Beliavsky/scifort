@@ -27,33 +27,35 @@ class RandomState(StateBuffer):
 
     def set_state(self, values):
         """Restore a validated six-component snapshot; invalid input preserves the live stream."""
-        candidate = StateBuffer(self._library,values)._state
-        if candidate.shape != (6,):
-            raise ValueError('state must have six components')
-        scratch = np.empty(1,dtype=np.float64)
-        status = C.c_int(-1)
-        self._uniform(0,candidate.ctypes.data_as(C.c_void_p),scratch.ctypes.data_as(C.c_void_p),C.byref(status))
-        if status.value:
-            raise ValueError('invalid MRG32k3a state components')
-        self._state[:] = candidate
+        with self._using():
+            candidate = StateBuffer(self._library,values)._state
+            if candidate.shape != (6,):
+                raise ValueError('state must have six components')
+            scratch = np.empty(1,dtype=np.float64)
+            status = C.c_int(-1)
+            self._uniform(0,candidate.ctypes.data_as(C.c_void_p),scratch.ctypes.data_as(C.c_void_p),C.byref(status))
+            if status.value:
+                raise ValueError('invalid MRG32k3a state components')
+            self._state[:] = candidate
 
     def uniform(self, n, *, out=None):
         """Draw n values in (0,1); an empty call validates state and does not advance it."""
-        if isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer)):
-            raise TypeError('n must be an integer')
-        n = int(n)
-        if not 0 <= n <= np.iinfo(np.intc).max:
-            raise ValueError('n must be a nonnegative C-int extent')
-        if out is None:
-            out = np.empty(n,dtype=np.float64)
-        if not isinstance(out,np.ndarray) or out.dtype != np.dtype(np.float64):
-            raise TypeError('out must be a native float64 NumPy array')
-        if (out.shape != (n,) or not out.flags.c_contiguous or not out.flags.aligned
-                or not out.flags.writeable or np.may_share_memory(out,self._state)):
-            raise ValueError('out must be aligned, writable, contiguous, disjoint and have shape (n,)')
-        scratch = out if n else np.empty(1,dtype=np.float64)
-        status = C.c_int(-1)
-        self._uniform(n,self._state.ctypes.data_as(C.c_void_p),scratch.ctypes.data_as(C.c_void_p),C.byref(status))
-        if status.value:
-            raise ValueError(f'RNG call failed with status {status.value}')
-        return out
+        with self._using():
+            if isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer)):
+                raise TypeError('n must be an integer')
+            n = int(n)
+            if not 0 <= n <= np.iinfo(np.intc).max:
+                raise ValueError('n must be a nonnegative C-int extent')
+            if out is None:
+                out = np.empty(n,dtype=np.float64)
+            if not isinstance(out,np.ndarray) or out.dtype != np.dtype(np.float64):
+                raise TypeError('out must be a native float64 NumPy array')
+            if (out.shape != (n,) or not out.flags.c_contiguous or not out.flags.aligned
+                    or not out.flags.writeable or np.may_share_memory(out,self._state)):
+                raise ValueError('out must be aligned, writable, contiguous, disjoint and have shape (n,)')
+            scratch = out if n else np.empty(1,dtype=np.float64)
+            status = C.c_int(-1)
+            self._uniform(n,self._state.ctypes.data_as(C.c_void_p),scratch.ctypes.data_as(C.c_void_p),C.byref(status))
+            if status.value:
+                raise ValueError(f'RNG call failed with status {status.value}')
+            return out

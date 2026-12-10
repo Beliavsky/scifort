@@ -40,10 +40,12 @@ class Resampling:
     Statistics are mean, median, sample standard deviation (std) and sample
     variance (var). Two-sample statistics subtract the second from the first.
     Generators are norm, expon and uniform with explicit library-bound state.
-    Arbitrary Python callbacks are not accepted by these built-in interfaces.
+    Bootstrap/permutation methods also accept scalar Python statistics through generated callbacks.
+    Monte Carlo generators and power tests retain the built-in interface.
     """
-    def __init__(self, slices):
+    def __init__(self, slices, callbacks=None):
         self._slices = slices
+        self._callbacks = callbacks
 
     def _state(self, state):
         if not isinstance(state, StateBuffer) or state._library is not self._slices._library:
@@ -51,10 +53,14 @@ class Resampling:
 
     def bootstrap(self, data, statistic='mean', *, state, n_resamples=9999,
                   confidence_level=.95, alternative='two-sided', method='BCa',
-                  paired=False, axis=0, nan_policy='propagate', keepdims=False, out=None):
+                  paired=False, allow_singleton=False, axis=0, nan_policy='propagate', keepdims=False, out=None):
         """Bootstrap one or two samples supplied as a tuple; CI endpoints may be infinite/NaN."""
         if not isinstance(data, (tuple, list)) or len(data) not in (1, 2):
             raise ValueError('data must contain one or two sample arrays')
+        if not isinstance(allow_singleton, (bool, np.bool_)):
+            raise TypeError('allow_singleton must be boolean')
+        if allow_singleton and (len(data) != 1 or not callable(statistic)):
+            raise ValueError('allow_singleton requires a one-sample custom statistic')
         if not isinstance(paired, (bool, np.bool_)):
             raise TypeError('paired must be boolean')
         level = _scalar(confidence_level, 'confidence_level')
@@ -66,10 +72,28 @@ class Resampling:
                       method_code=_choice(method.lower(), {'bca': 0, 'percentile': 1, 'basic': 2}, 'method'))
         if len(data) == 2:
             kwargs['paired'] = int(paired)
+        elif callable(statistic):
+            kwargs['allow_singleton'] = int(allow_singleton)
         return self._samples('bootstrap_two' if len(data) == 2 else 'bootstrap_one', data,
                              statistic, state, n_resamples, alternative, axis, nan_policy,
                              keepdims, out, joint=paired,
                              _extra_inputs=(np.asarray(confidence_level),), **kwargs)
+
+    def bootstrap_percentile(self, x, statistic, *, state, n_resamples=9999,
+                             confidence_level=.95, axis=0, nan_policy='propagate',
+                             keepdims=False, out=None):
+        """Native percentile compatibility method, permitting singleton samples.
+
+        Singleton support is a SciFort extension. statistic must be callable.
+        """
+        if not callable(statistic):
+            raise TypeError('statistic must be callable')
+        level = _scalar(confidence_level, 'confidence_level')
+        if not math.isfinite(level) or not 0 < level < 1:
+            raise ValueError('confidence_level must be strictly between zero and one')
+        return self._samples('bootstrap_percentile', (x,), statistic, state, n_resamples,
+                             'two-sided', axis, nan_policy, keepdims, out, joint=False,
+                             confidence_level=level, _extra_inputs=(np.asarray(confidence_level),))
 
     def permutation_test(self, data, statistic='mean', *, state, n_resamples=9999,
                          alternative='two-sided', permutation_type='independent', axis=0,
@@ -137,10 +161,21 @@ class Resampling:
         buffers = _result_buffers(out, target, fields, widths, (*originals, *extra_inputs, state._state))
         if len(packed) == 2:
             options['y'] = packed[1]
-        result = getattr(self._slices, operation)(x=packed[0], state=state,
-            statistic_code=_choice(statistic, {'mean': 0, 'median': 1, 'std': 2, 'var': 3}, 'statistic'),
-            n_resamples=draws, alternative_code=_alternative(alternative),
-            nan_policy=_choice(nan_policy, {'propagate': 0, 'omit': 1, 'raise': 2}, 'nan_policy'), **options)
+        keywords = dict(x=packed[0], state=state, n_resamples=draws,
+                        nan_policy=_choice(nan_policy, {'propagate': 0, 'omit': 1, 'raise': 2}, 'nan_policy'),
+                        **options)
+        if operation != 'bootstrap_percentile':
+            keywords['alternative_code'] = _alternative(alternative)
+        if callable(statistic):
+            if operation not in ('bootstrap_one', 'bootstrap_two', 'bootstrap_percentile', 'permutation_test'):
+                raise ValueError('custom statistics are currently supported by bootstrap and permutation tests')
+            if self._callbacks is None:
+                raise RuntimeError('custom resampling group is not configured')
+            keywords['stat_func'] = statistic
+            result = getattr(self._callbacks, operation)(**keywords)
+        else:
+            keywords['statistic_code'] = _choice(statistic, {'mean': 0, 'median': 1, 'std': 2, 'var': 3}, 'statistic')
+            result = getattr(self._slices, operation)(**keywords)
         result.outputs[distribution] = result.outputs.pop('distribution')
         return _publish(result, shape, target, widths, buffers)
 

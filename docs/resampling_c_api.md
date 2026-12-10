@@ -7,6 +7,11 @@ The [manifest](../bindings/cabi_config/resampling.json) and
 [reviewed shapes](resampling_shapes.md) define their transport contracts.
 The numerical algorithms remain in [the native module](../src/resampling.f90).
 
+Four additional [custom-statistic interfaces](resampling_callbacks_c_api.md)
+support Python/C callbacks for one-/two-sample bootstrap, singleton-compatible
+percentile bootstrap and permutation tests. They retain the layouts below,
+with generated callback transport and Python exception/RNG rollback.
+
 ## Supported calculations
 
 | Python method | Native operations | Built-in choices |
@@ -22,11 +27,11 @@ sample's summary minus the second's. Consequently, `pairings` cannot change
 these marginal summaries apart from rounding; association statistics and
 arbitrary callbacks remain outside this first built-in interface.
 
-Native Fortran retains its general callback API. The adapters select existing
-native descriptive functions and t tests; Python callbacks, user C function
-pointers, arbitrary generator families, bootstrap continuation and batch-size
-controls are not exposed. The legacy `bootstrap_percentile` singleton extension
-remains native-only; the new bootstrap facade requires at least two observations.
+These seven entry points select existing native descriptive functions and
+t tests. Python/C statistic callbacks and the `bootstrap_percentile` singleton
+extension use the separate interfaces linked above. Arbitrary generator
+families, Monte Carlo/power callbacks, bootstrap continuation and batch-size
+controls remain outside these built-in entry points.
 
 ## Examples
 

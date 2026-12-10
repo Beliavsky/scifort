@@ -16,8 +16,8 @@ def prepare(policy, node, native_args, identifier, kind):
                 'opaque_handles', 'state_codecs', 'integer_kinds', 'allocatable_outputs')):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
         if (not isinstance(rule, dict) or set(rule) != {'interface', 'signature', 'context'}
-                or rule['signature'] != 'real_vector_to_real'):
-            raise ValueError('callbacks require interface, context and signature=real_vector_to_real')
+                or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real')):
+            raise ValueError('callbacks require interface, context and a reviewed real-vector signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
             raise ValueError('callback contexts must be distinct new argument names')
@@ -45,29 +45,38 @@ def prepare(policy, node, native_args, identifier, kind):
         body = bodies[0]
         prefix, _, arguments, suffix = body.content[0].items
         if (prefix is None or [str(p).lower() for p in prefix.items] != ['pure']
-                or arguments is None or len(arguments.items) != 1 or suffix is None
+                or arguments is None or len(arguments.items) != vector_count(rule) or suffix is None
                 or suffix.items[0] is None or suffix.items[1] is not None):
-            raise ValueError(f'{arg}: callback must be a pure one-vector function with result(...)')
-        vector, result = str(arguments.items[0]).lower(), str(suffix.items[0]).lower()
+            raise ValueError(f'{arg}: callback must be a pure function with the reviewed vector count and result(...)')
+        vectors = [str(a).lower() for a in arguments.items]
+        result = str(suffix.items[0]).lower()
         declared = {}
         for declaration in walk(body, F.Type_Declaration_Stmt):
             dtype, attributes, entities = declaration.items
             attrs = {str(a).lower() for a in attributes.items} if attributes else set()
             for entity in entities.items:
                 declared[str(entity.items[0]).lower()] = (dtype, attrs, entity)
-        for name in (vector, result):
+        for name in (*vectors, result):
             if name not in declared:
                 raise ValueError(f'{arg}: explicit callback input and result declarations required')
             dtype, attrs, entity = declared[name]
             shape = entity.items[1]
             if (str(dtype).lower().replace(' ', '') not in (f'real({kind})', f'real(kind={kind})')
-                    or attrs != ({'intent(in)'} if name == vector else set())
+                    or attrs != ({'intent(in)'} if name in vectors else set())
                     or any(entity.items[2:])
-                    or (name == vector and (not isinstance(shape, F.Assumed_Shape_Spec_List)
+                    or (name in vectors and (not isinstance(shape, F.Assumed_Shape_Spec_List)
                                             or len(shape.items) != 1 or str(shape.items[0]) != ':'))
                     or (name == result and shape is not None)):
-                raise ValueError(f'{arg}: callback signature disagrees with real_vector_to_real')
+                raise ValueError(f"{arg}: callback signature disagrees with {rule['signature']}")
     return callbacks, optional
+
+
+def vector_count(rule):
+    return 1 if rule['signature'] == 'real_vector_to_real' else 2
+
+
+def c_parameters(rule):
+    return ', '.join(['int', 'const double *']*vector_count(rule)+['void *'])
 
 
 def local_name(callbacks, arg, role):
@@ -80,6 +89,20 @@ def declarations(callbacks):
     for arg in callbacks:
         signature = local_name(callbacks, arg, 'signature')
         function = local_name(callbacks, arg, 'function')
+        if vector_count(callbacks[arg]) == 2:
+            lines += ['        abstract interface',
+                      f'            pure function {signature}(nx, x, ny, y, context) result(value) bind(c)',
+                      '                import c_int, c_double, c_ptr',
+                      '                implicit none',
+                      '                integer(c_int), value, intent(in) :: nx !! first vector length, >= 0',
+                      '                real(c_double), intent(in) :: x(*) !! borrowed first vector; first nx entries',
+                      '                integer(c_int), value, intent(in) :: ny !! second vector length, >= 0',
+                      '                real(c_double), intent(in) :: y(*) !! borrowed second vector; first ny entries',
+                      '                type(c_ptr), value, intent(in) :: context !! caller context; may be null',
+                      '                real(c_double) :: value',
+                      '            end function', '        end interface',
+                      f'        procedure({signature}), pointer :: {function}']
+            continue
         lines += ['        abstract interface',
                   f'            pure function {signature}(count, values, context) &',
                   '                    result(value) bind(c)',
@@ -99,6 +122,16 @@ def adapters(callbacks):
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
+        if vector_count(rule) == 2:
+            lines += [f'        recursive pure function {adapter}(cg_x, cg_y) result(cg_value)',
+                      '            !! Vectors are independent, may be empty, and are borrowed only for this call.',
+                      '            real(cg_kind), intent(in) :: cg_x(:) !! first vector; unrestricted length',
+                      '            real(cg_kind), intent(in) :: cg_y(:) !! second vector; unrestricted length',
+                      '            real(cg_kind) :: cg_value',
+                      f'            cg_value={function}(size(cg_x,kind=c_int), cg_x, &',
+                      f"                size(cg_y,kind=c_int), cg_y, {rule['context']})",
+                      f'        end function {adapter}']
+            continue
         lines += [f'        recursive pure function {adapter}(cg_values) result(cg_value)',
                   '            !! The vector may be empty; storage is borrowed for this call only.',
                   '            real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length',

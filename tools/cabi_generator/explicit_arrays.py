@@ -88,8 +88,8 @@ def prepare(config, api, identifier, source_lines):
         native_args = args[:]
         callbacks, optional_callbacks = callback_support.prepare(
             policy, node, native_args, identifier, config['kind_name'])
-        if callbacks and (is_function or codecs or policy.get('opaque_handles')):
-            raise ValueError('callbacks currently require subroutines without state codecs or owning handles')
+        if callbacks and (is_function or policy.get('opaque_handles')):
+            raise ValueError('callbacks currently require subroutines without owning handles')
         handles = policy.get('opaque_handles', {})
         if (not isinstance(handles, dict) or ('opaque_handles' in policy and not handles)
                 or set(handles) - set(native_args) or is_function and handles):
@@ -412,7 +412,7 @@ def prepare(config, api, identifier, source_lines):
         entry = dict(name=name, policy=policy, args=args, metadata=metadata,
                      dimensions=dimensions, documentation_review=review)
         if callbacks:
-            if any(m['intent'] == 'inout' for m in metadata.values()):
+            if any(m['intent'] == 'inout' and m['category'] != 'state' for m in metadata.values()):
                 raise ValueError('callbacks currently exclude native inout arguments')
             entry.update(callbacks=callbacks, native_args=native_args)
         if allocated_outputs:
@@ -520,7 +520,7 @@ def emit(entry, index, config):
                 line = "        "
             line += term
         formal_lines.append(line)
-    prefix = "recursive " if entry.get("callbacks") else ""
+    prefix = "recursive " if entry.get("callbacks") or entry.get("opaque_handles") else ""
     lines = [f"    {prefix}subroutine {symbol}( &", *formal_lines,
              f'        bind(c, name="{symbol}")', f"        !! {policy['description']}"]
     state_aliases = entry.get('state_import_aliases', {})
@@ -539,7 +539,7 @@ def emit(entry, index, config):
             value = ", value" if info["rank"] == 0 and intent == "in" else ""
             if info['category'] == 'callback':
                 declaration = 'type(c_funptr), value, intent(in)'
-                cargs.append(f'double (*arg_{arg})(int, const double *, void *)')
+                cargs.append(f"double (*arg_{arg})({callback_support.c_parameters(entry['callbacks'][arg])})")
                 ctype = None
             elif info['category'] == 'callback_context':
                 declaration = 'type(c_ptr), value, intent(in)'
@@ -807,6 +807,10 @@ def emit(entry, index, config):
             ' * Values are borrowed/read-only for count entries (count may be zero); never retain the pointer.',
             ' * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.',
             ' * Pure callback contract: no mutation of inputs, context, or external/global state.']
+        if any(callback_support.vector_count(r) == 2 for r in entry['callbacks'].values()):
+            header = [h for h in header if 'Callback ABI:' not in h]
+            header[-3:-3] = [f" * {a} ABI: double callback({callback_support.c_parameters(r)})."
+                             for a, r in entry['callbacks'].items()]
     if complex_args:
         record['complex_arrays'] = record_complex
     if entry.get('opaque_handles'):

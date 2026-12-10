@@ -30,7 +30,7 @@ module scifort_c_api_generated_qmc_sampler
     public :: scifort_qmc_sampler_reset_f64
 contains
 
-    subroutine scifort_qmc_sampler_counts_f64( &
+    recursive subroutine scifort_qmc_sampler_counts_f64( &
         n, d, handle, counts, status) &
         bind(c, name="scifort_qmc_sampler_counts_f64")
         !! QMC sampler counts.
@@ -59,7 +59,7 @@ contains
             status=status)
     end subroutine scifort_qmc_sampler_counts_f64
 
-    subroutine scifort_qmc_sampler_destroy_f64( &
+    recursive subroutine scifort_qmc_sampler_destroy_f64( &
         handle, status) &
         bind(c, name="scifort_qmc_sampler_destroy_f64")
         !! QMC sampler destroy.
@@ -76,7 +76,7 @@ contains
             status=status)
     end subroutine scifort_qmc_sampler_destroy_f64
 
-    subroutine scifort_qmc_sampler_disk_create_f64( &
+    recursive subroutine scifort_qmc_sampler_disk_create_f64( &
         d, lower, upper, radius, surface, ncandidates, handle, status) &
         bind(c, name="scifort_qmc_sampler_disk_create_f64")
         !! QMC sampler disk create.
@@ -205,7 +205,7 @@ contains
             status=status)
     end subroutine scifort_qmc_sampler_integers_i64
 
-    subroutine scifort_qmc_sampler_multinomial_create_f64( &
+    recursive subroutine scifort_qmc_sampler_multinomial_create_f64( &
         d, pvals, n_trials, scramble, bits, state, handle, status) &
         bind(c, name="scifort_qmc_sampler_multinomial_create_f64")
         !! QMC sampler multinomial create.
@@ -252,7 +252,7 @@ contains
         call cg_store_state(cg_state_state,state)
     end subroutine scifort_qmc_sampler_multinomial_create_f64
 
-    subroutine scifort_qmc_sampler_normal_create_f64( &
+    recursive subroutine scifort_qmc_sampler_normal_create_f64( &
         d, mean, matrix, mode, inv_transform, scramble, bits, state, handle, status) &
         bind(c, name="scifort_qmc_sampler_normal_create_f64")
         !! QMC sampler normal create.
@@ -310,7 +310,7 @@ contains
         call cg_store_state(cg_state_state,state)
     end subroutine scifort_qmc_sampler_normal_create_f64
 
-    subroutine scifort_qmc_sampler_points_f64( &
+    recursive subroutine scifort_qmc_sampler_points_f64( &
         n, d, handle, state, sample, n_drawn, status) &
         bind(c, name="scifort_qmc_sampler_points_f64")
         !! QMC sampler points.
@@ -351,7 +351,7 @@ contains
         call cg_store_state(cg_state_state,state)
     end subroutine scifort_qmc_sampler_points_f64
 
-    subroutine scifort_qmc_sampler_reset_f64( &
+    recursive subroutine scifort_qmc_sampler_reset_f64( &
         handle, status) &
         bind(c, name="scifort_qmc_sampler_reset_f64")
         !! QMC sampler reset.

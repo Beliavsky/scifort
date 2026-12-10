@@ -17,7 +17,7 @@ type :: counter
  real(c_double) :: value
 end type
 contains
-subroutine make(x,handle,status)
+recursive subroutine make(x,handle,status)
  !! @dimension n = size(x)
  !! @require n >= 1
  real(c_double),intent(in) :: x(:) !! shape (n); values to sum
@@ -32,7 +32,7 @@ subroutine make(x,handle,status)
  handle=c_loc(object)
  status=0
 end subroutine
-subroutine read(handle,x,y,status)
+recursive subroutine read(handle,x,y,status)
  !! @dimension n = size(x)
  !! @require n >= 0
  type(c_ptr),intent(in) :: handle !! live counter
@@ -47,7 +47,7 @@ subroutine read(handle,x,y,status)
  y=x+object%value
  status=0
 end subroutine
-subroutine combine(handle,other,child,status)
+recursive subroutine combine(handle,other,child,status)
  type(c_ptr),intent(in) :: handle !! first live counter
  type(c_ptr),intent(in) :: other !! second live counter, possibly identical
  type(c_ptr),intent(out) :: child !! independently owning result
@@ -63,7 +63,7 @@ subroutine combine(handle,other,child,status)
  child=c_loc(result)
  status=0
 end subroutine
-subroutine release(handle,status)
+recursive subroutine release(handle,status)
  type(c_ptr),intent(inout) :: handle !! owning slot, nulled on release
  integer,intent(out) :: status !! call status
  type(counter),pointer :: object

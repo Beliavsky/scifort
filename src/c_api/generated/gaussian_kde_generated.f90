@@ -39,7 +39,7 @@ module scifort_c_api_generated_gaussian_kde
     public :: scifort_gaussian_kde_set_bandwidth_f64
 contains
 
-    subroutine scifort_gaussian_kde_covariance_f64( &
+    recursive subroutine scifort_gaussian_kde_covariance_f64( &
         d, handle, matrix, status) &
         bind(c, name="scifort_gaussian_kde_covariance_f64")
         !! Copy kernel covariance into caller-owned memory.
@@ -63,7 +63,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_covariance_f64
 
-    subroutine scifort_gaussian_kde_create_f64( &
+    recursive subroutine scifort_gaussian_kde_create_f64( &
         d, n, dataset, weights, bandwidth, factor, handle, status) &
         bind(c, name="scifort_gaussian_kde_create_f64")
         !! Create an owning Gaussian KDE handle; data are copied.
@@ -98,7 +98,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_create_f64
 
-    subroutine scifort_gaussian_kde_destroy_f64( &
+    recursive subroutine scifort_gaussian_kde_destroy_f64( &
         handle, status) &
         bind(c, name="scifort_gaussian_kde_destroy_f64")
         !! Destroy an owning Gaussian KDE handle and null its slot.
@@ -115,7 +115,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_destroy_f64
 
-    subroutine scifort_gaussian_kde_info_f64( &
+    recursive subroutine scifort_gaussian_kde_info_f64( &
         handle, d, n, neff, factor, scott, silverman, status) &
         bind(c, name="scifort_gaussian_kde_info_f64")
         !! Read Gaussian KDE dimensions and bandwidth information.
@@ -144,7 +144,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_info_f64
 
-    subroutine scifort_gaussian_kde_integrate_box_f64( &
+    recursive subroutine scifort_gaussian_kde_integrate_box_f64( &
         d, handle, low, high, maxpts, state, value, status) &
         bind(c, name="scifort_gaussian_kde_integrate_box_f64")
         !! Integrate a KDE over a box with explicit QMC state.
@@ -184,7 +184,7 @@ contains
         call cg_store_state(cg_state_state,state)
     end subroutine scifort_gaussian_kde_integrate_box_f64
 
-    subroutine scifort_gaussian_kde_integrate_box_1d_f64( &
+    recursive subroutine scifort_gaussian_kde_integrate_box_1d_f64( &
         handle, low, high, value, status) &
         bind(c, name="scifort_gaussian_kde_integrate_box_1d_f64")
         !! Integrate a univariate KDE over signed interval limits.
@@ -207,7 +207,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_integrate_box_1d_f64
 
-    subroutine scifort_gaussian_kde_integrate_gaussian_f64( &
+    recursive subroutine scifort_gaussian_kde_integrate_gaussian_f64( &
         d, handle, mean, cov, value, status) &
         bind(c, name="scifort_gaussian_kde_integrate_gaussian_f64")
         !! Integrate a KDE times a Gaussian density.
@@ -235,7 +235,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_integrate_gaussian_f64
 
-    subroutine scifort_gaussian_kde_integrate_kde_f64( &
+    recursive subroutine scifort_gaussian_kde_integrate_kde_f64( &
         handle, other, value, status) &
         bind(c, name="scifort_gaussian_kde_integrate_kde_f64")
         !! Integrate the product of two KDEs of matching dimension.
@@ -256,7 +256,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_integrate_kde_f64
 
-    subroutine scifort_gaussian_kde_inv_cov_f64( &
+    recursive subroutine scifort_gaussian_kde_inv_cov_f64( &
         d, handle, matrix, status) &
         bind(c, name="scifort_gaussian_kde_inv_cov_f64")
         !! Copy inverse kernel covariance into caller-owned memory.
@@ -280,7 +280,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_inv_cov_f64
 
-    subroutine scifort_gaussian_kde_logpdf_f64( &
+    recursive subroutine scifort_gaussian_kde_logpdf_f64( &
         d, m, handle, points, values, status) &
         bind(c, name="scifort_gaussian_kde_logpdf_f64")
         !! Evaluate a batch of Gaussian KDE log densities.
@@ -311,7 +311,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_logpdf_f64
 
-    subroutine scifort_gaussian_kde_marginal_f64( &
+    recursive subroutine scifort_gaussian_kde_marginal_f64( &
         k, handle, dimensions, marginal_handle, status) &
         bind(c, name="scifort_gaussian_kde_marginal_f64")
         !! Create an independently owned marginal with one-based C coordinates.
@@ -337,7 +337,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_marginal_f64
 
-    subroutine scifort_gaussian_kde_pdf_f64( &
+    recursive subroutine scifort_gaussian_kde_pdf_f64( &
         d, m, handle, points, values, status) &
         bind(c, name="scifort_gaussian_kde_pdf_f64")
         !! Evaluate a batch of Gaussian KDE densities.
@@ -368,7 +368,7 @@ contains
             status=status)
     end subroutine scifort_gaussian_kde_pdf_f64
 
-    subroutine scifort_gaussian_kde_resample_f64( &
+    recursive subroutine scifort_gaussian_kde_resample_f64( &
         d, n_samples, handle, state, samples, status) &
         bind(c, name="scifort_gaussian_kde_resample_f64")
         !! Resample a KDE into caller-owned columns with explicit RNG state.
@@ -407,7 +407,7 @@ contains
         call cg_store_state(cg_state_state,state)
     end subroutine scifort_gaussian_kde_resample_f64
 
-    subroutine scifort_gaussian_kde_set_bandwidth_f64( &
+    recursive subroutine scifort_gaussian_kde_set_bandwidth_f64( &
         handle, bandwidth, factor, status) &
         bind(c, name="scifort_gaussian_kde_set_bandwidth_f64")
         !! Transactionally update the bandwidth; failures preserve the estimator.

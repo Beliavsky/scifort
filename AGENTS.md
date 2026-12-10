@@ -159,7 +159,7 @@ Never trade away correctness or provenance merely to add more functions.
   kept-dimension and explicit-axis-list methods.
   Reviewed paired incomplete-beta value/inverse bridges also opt into the prototype.
   Reviewed descriptive-statistics slice bridges also opt into the prototype.
-  Reviewed hypothesis-test, built-in resampling, association/regression and contingency/meta-analysis bridges
+  Reviewed hypothesis-test, built-in/custom-statistic resampling, association/regression and contingency/meta-analysis bridges
   also opt into the prototype. Reviewed multiple-comparison and simultaneous-interval
   bridges also opt into the prototype. Reviewed binned-statistic bridges also opt in.
   Keep readable shape comments

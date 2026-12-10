@@ -59,7 +59,7 @@ class Scifort(API):
         self.reductions = Reductions(self.real_reductions, self.complex_reductions)
         self.descriptive = Descriptive(self.descriptive_slices)
         self.hypothesis = Hypothesis(self.hypothesis_slices)
-        self.resampling = Resampling(self.resampling_slices)
+        self.resampling = Resampling(self.resampling_slices, self.resampling_callbacks)
         self.association = Association(self.association_slices)
         self.contingency = Contingency(self.contingency_slices)
         self.multiple_comparisons = MultipleComparisons(self.multiple_comparisons_slices)

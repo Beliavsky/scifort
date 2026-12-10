@@ -22278,6 +22278,13 @@
       ],
       "prefix": "",
       "defaults": {}
+    },
+    "resampling_callbacks": {
+      "manifests": [
+        "bindings/cabi_config/resampling_callbacks.json"
+      ],
+      "prefix": "callbacks_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

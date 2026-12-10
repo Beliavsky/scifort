@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import ctypes as C
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from collections.abc import Mapping
 from typing import NamedTuple
 import os
@@ -174,36 +174,67 @@ class StateBuffer:
             raise ValueError('serialized state components must fit signed int64')
         self._library = library
         self._state = np.array(array, dtype=np.int64, copy=True)
+        self._lock = RLock()
+        self._active = False
+
+    @contextmanager
+    def _using(self):
+        """Reject overlapping native calls, including callback reentry, without deadlock."""
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError('state is already in use by another native call')
+        try:
+            if self._active:
+                raise RuntimeError('state cannot be reused during an active native call')
+            self._active = True
+            try:
+                yield
+            finally:
+                self._active = False
+        finally:
+            self._lock.release()
 
     @property
     def state(self):
         """Return an independent snapshot; mutations do not change the live stream."""
-        return self._state.copy()
+        if not self._lock.acquire(blocking=False):
+            raise RuntimeError('state is already in use by another native call')
+        try:
+            return self._state.copy()
+        finally:
+            self._lock.release()
 
 
 class CallbackFrame:
     """Own synchronous ctypes callbacks and defer exceptions until Fortran returns."""
     _signature = C.CFUNCTYPE(C.c_double, C.c_int, C.POINTER(C.c_double), C.c_void_p)
+    _two_signature = C.CFUNCTYPE(C.c_double, C.c_int, C.POINTER(C.c_double),
+                                C.c_int, C.POINTER(C.c_double), C.c_void_p)
 
     def __init__(self):
         self.functions = []
         self.error = None
 
-    def wrap(self, function, name):
+    def wrap(self, function, name, signature='real_vector_to_real'):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
 
-        def invoke(count, pointer, context):
+        vector_count = 1 if signature == 'real_vector_to_real' else 2
+
+        def invoke(*arguments):
             if self.error is not None:
                 return float('nan')
             try:
-                if count < 0 or count and not pointer:
-                    raise ValueError('native callback supplied an invalid vector')
-                # A callback may retain its argument: never expose borrowed scratch storage.
-                vector = (np.ctypeslib.as_array(pointer, shape=(count,)).copy()
-                          if count else np.empty(0, dtype=np.float64))
-                vector.flags.writeable = False
-                result = np.asarray(function(vector))
+                vectors = []
+                for index in range(vector_count):
+                    count, pointer = arguments[2*index:2*index+2]
+                    if count < 0 or count and not pointer:
+                        raise ValueError('native callback supplied an invalid vector')
+                    # Callbacks may retain arguments: never expose native scratch storage.
+                    vector = (np.ctypeslib.as_array(pointer, shape=(count,)).copy()
+                              if count else np.empty(0, dtype=np.float64))
+                    vector.flags.writeable = False
+                    vectors.append(vector)
+                result = np.asarray(function(*vectors))
                 if result.ndim or result.dtype.kind not in 'biuf':
                     raise TypeError(f'{name} must return one real scalar')
                 return float(result)
@@ -211,7 +242,7 @@ class CallbackFrame:
                 self.error = error
                 return float('nan')
 
-        callback = self._signature(invoke)
+        callback = (self._signature if vector_count == 1 else self._two_signature)(invoke)
         self.functions.append(callback)
         return callback
 
@@ -278,25 +309,26 @@ class ArrayGroup:
             self._functions[name] = function
 
     def _invoke(self, name, inputs, out):
-        if not self._specs[name].get('opaque_handles'):
+        if not (self._specs[name].get('opaque_handles') or self._specs[name].get('state_codecs')):
             return self._invoke_locked(name, inputs, out)
         # ctypes releases the GIL: serialize close against every native handle call.
-        handles = [inputs[a] for a in self._specs[name]['inputs']
-                   if self._specs[name]['metadata'][a]['category'] == 'handle'
-                   and isinstance(inputs[a], OwnedHandle)]
+        resources = [inputs[a] for a in self._specs[name]['inputs']
+                     if self._specs[name]['metadata'][a]['category'] in ('handle', 'state')
+                     and isinstance(inputs[a], (OwnedHandle, StateBuffer))]
         with ExitStack() as stack:
-            for handle in sorted({id(h): h for h in handles}.values(), key=id):
-                stack.enter_context(handle._lock)
+            for resource in sorted({id(r): r for r in resources}.values(), key=id):
+                stack.enter_context(resource._using() if isinstance(resource, StateBuffer) else resource._lock)
             return self._invoke_locked(name, inputs, out)
 
     def _invoke_locked(self, name, inputs, out):
         spec = self._specs[name]
         originals, values = {}, {}
+        staged_states = {}
         callback_frame = CallbackFrame() if spec.get('callbacks') else None
         for arg in spec['inputs']:
             info, value = spec['metadata'][arg], inputs[arg]
             if info['category'] == 'callback':
-                values[arg] = callback_frame.wrap(value, arg)
+                values[arg] = callback_frame.wrap(value, arg, spec['callbacks'][arg]['signature'])
                 values[spec['callbacks'][arg]['context']] = None
                 continue
             if info['category'] == 'handle':
@@ -317,6 +349,9 @@ class ArrayGroup:
                         or not array.flags.c_contiguous or not array.flags.aligned or not array.flags.writeable):
                     raise ValueError(f'{arg} has invalid serialized state storage')
                 originals[arg] = array
+                if callback_frame is not None:
+                    staged_states[arg] = array.copy()
+                    array = staged_states[arg]
                 values[arg] = array.ctypes.data_as(C.c_void_p)
                 continue
             if arg in spec.get('optional_arrays', {}):
@@ -474,6 +509,8 @@ class ArrayGroup:
                               *(values[a] for a in spec['arguments']))
         if callback_frame is not None:
             callback_frame.raise_if_failed()
+            for arg, array in staged_states.items():
+                np.copyto(originals[arg], array)
             for arg, array in outputs.items():
                 if array.size:
                     np.copyto(array, buffers[arg])

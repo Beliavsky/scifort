@@ -14461,3 +14461,31 @@ are retained. Direct native/C checks cover every symbol/result field. The
 documented native right-edge, NaN-minimum and empty-callback differences are
 preserved rather than hidden by reference tolerances. See
 `docs/binned_statistic_c_api.md` for validation commands and contracts.
+
+## Custom-statistic resampling and stateful callback generation
+
+The reusable callback/state transport, independent counter fixtures and consuming
+resampling integration are original SciFort MIT code. No upstream numerical
+implementation, coefficient, dependency or license text is imported. One-/two-vector
+function pointer conversion and serialized-state transactions are mechanical
+transport. The consuming project retains RNG/NaN/option policies and Python
+layouts; no SciFort numerical convention is embedded in reusable generation.
+
+The new bridge reuses SciFort's existing built-in resampling bridge conventions
+and calls the existing native bootstrap, bootstrap-percentile and permutation
+procedures. Native numerical tokens, imports and argument lists are preserved;
+seventeen active callback paths gain explicit recursion and abstract interfaces
+gain explicit implicit typing rules. Existing resampling provenance above and
+all applicable notices remain authoritative. Custom callbacks receive native
+observations after selected NaN omission; no replacement resampling algorithm
+is implemented in Python or the bridge.
+
+SciPy 1.15.3 public results provide saved-replicate interval and permutation
+references. Original native programs retain their assertions in build copies
+with narrowed umbrella imports. Direct native/C tests cover all four symbols,
+all returned fields and RNG snapshots. Tiny near-zero differences between
+NumPy summation and native online means use an explicit absolute comparison;
+native/C comparisons remain exact. Explicit recursion in generated handle
+adapters and independent native ownership fixtures fixes checked-compiler
+concurrency diagnostics without changing their ABI or numerical behavior.
+See `docs/resampling_callbacks_c_api.md` for contracts and validation scope.
