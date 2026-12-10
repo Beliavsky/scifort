@@ -358,7 +358,8 @@ Adapters accept explicit real scalars and assumed-shape arrays declared on the
 entity, for example `real(dp), intent(in) :: a(:,:)`, plus default-integer scalar
 `intent(out)` results (C `int *`). A native status argument must be
 default-integer `intent(out)`. Default-integer scalar/rank-one/two array inputs
-are also supported. Allocatable, pointer and callback arguments remain unsupported.
+are also supported. Reviewed allocatable outputs and synchronous callbacks have
+opt-in policies below; arbitrary pointer and callback signatures remain unsupported.
 
 An optional `logical_inputs` object explicitly maps native scalar `logical,
 intent(in)` arguments to distinct integer `false` and `true` codes. For example,
@@ -427,6 +428,78 @@ a whole-project scanner or a full Fortran semantic resolver. Default-public
 modules are rejected because complete reexport discovery needs more analysis.
 Python scalar/elemental and selected explicit-array binding generation are
 described below. Other interface patterns remain unsupported.
+
+### Synchronous vector callbacks
+
+A subroutine can opt into a reviewed callback signature:
+
+```json
+"callbacks": {
+  "stat_func": {
+    "interface": "statistic_callback",
+    "signature": "real_vector_to_real",
+    "context": "statistic_context"
+  }
+}
+```
+
+The native dummy must be `procedure(statistic_callback)`, optionally with
+`optional` or `intent(in)`. Its local abstract interface must be a pure function
+with one assumed-shape `real(kind), intent(in)` vector and a scalar `real(kind)`
+result, where `kind` is the manifest's configured real kind. Imported interfaces,
+procedure pointers and other signatures are rejected. Native optional callbacks
+are always present through this C interface. Each context name must be a distinct
+new argument, with an entry in `argument_docs`.
+
+The generated C arguments are a function pointer followed by a context pointer:
+
+```c
+double (*stat_func)(int count, const double *values, void *context),
+void *statistic_context
+```
+
+Callbacks are synchronous and never retained. Their vector is borrowed,
+read-only and valid only during the callback; `count` may be zero. The native
+procedure must supply vectors whose lengths fit a C `int`. Context may be null;
+otherwise its storage must remain valid throughout the call. Callbacks must obey
+the native pure-function contract: no mutation of borrowed inputs, context or
+external state, and no exception unwinding through Fortran. A null function
+pointer returns `invalid_status` before native execution or output publication.
+Conversion uses standard `c_f_procpointer` and a generated internal procedure;
+no compiler descriptors, name mangling or process-global callback slots cross C.
+Compiler support for internal procedure callbacks is required. Adapters are
+recursive; reentry additionally requires the selected native implementation and
+its dependencies to support recursion.
+
+Generated Python methods accept a callable in place of the native procedure
+argument. Context transport is internal to the generated runtime. Each invocation
+owns its ctypes callbacks until the native call returns, and each callback gets
+an independent, read-only NumPy vector it can safely retain. The return must be
+one real scalar. Exceptions, including `BaseException` subclasses, are caught
+inside the callback; subsequent invocations return NaN without calling user code.
+The original exception is raised after Fortran returns. Array outputs are staged
+so supplied `out` buffers remain unchanged on a callback exception. This does not
+roll back side effects performed by user Python code.
+
+This initial policy supports subroutines without state codecs, owning handles or
+native `intent(inout)` arguments. It does not yet support asynchronous callbacks,
+retained callbacks, callback presence flags, callback subroutines, gradients or
+arbitrary callback signatures. The independent compiled regression is
+`tests/test_callbacks.py`; SciFort's numerical bridge integrations are separate.
+
+The callback fixture compiles with `-std=f2018 -fimplicit-none
+-Werror=implicit-interface`, using both `-O0 -g -fcheck=all -fbacktrace` and
+`-O3`. C11 and C++11 clients use `-Wall -Wextra -Werror`. Local callback
+validation used GNU Fortran 17.0.0 20261129 (experimental) on Windows; this is
+validation evidence, not a minimum compiler requirement or a macOS/Linux claim.
+In a SciFort checkout with the documented generator environment, CMD commands are:
+
+```text
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -p test_callbacks.py -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s tools/cabi_generator/tests -v
+build\cabi-generator-venv\Scripts\python.exe -m unittest discover -s bindings/cabi_config/tests -v
+build\cabi-generator-venv\Scripts\python.exe tools/cabi_generator/pipeline.py bindings/cabi_config/pipeline.json --check --timing
+```
 
 ## Checks
 

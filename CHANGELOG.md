@@ -1,3 +1,14 @@
+## 2026-12-10 - Reusable synchronous callback generation
+
+- Add a reviewed real-vector-to-real callback policy to the reusable generator.
+  Generate C function/context arguments, standard Fortran procedure conversion,
+  native-interface validation and coverage metadata without handwritten C adapters.
+- Generate Python callable transport with per-call lifetimes, owned input copies,
+  deferred exceptions and staged output buffers. Add independent C/C++/Python
+  checked and optimized tests, including empty vectors, context pointers,
+  recursion, concurrent calls and exception recovery.
+- This adds generator capability; binned-statistic integration remains pending.
+
 ## 2026-12-10 - Multiple-comparison interfaces
 
 - Add six generated C entry points covering all four public multiple-comparison

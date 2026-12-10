@@ -254,6 +254,8 @@ def _generate(config, root):
         lines[3:5] = ["    use, intrinsic :: iso_c_binding, only : c_double, c_int, c_size_t"]
         if any(entry.get('opaque_handles') for entry in array_entries):
             lines[3] += ', c_ptr'
+    if any(entry.get('callbacks') for entry in array_entries):
+        lines.append('    use, intrinsic :: iso_c_binding, only : c_funptr, c_ptr, c_associated, c_f_procpointer')
     for index, (name, _, _, _) in enumerate(entries):
         lines.append(f"    use {config['module']}, only : cg_native_{index} => {name}")
     for index, entry in enumerate(array_entries, start=len(entries)):

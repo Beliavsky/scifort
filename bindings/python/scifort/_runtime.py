@@ -181,6 +181,45 @@ class StateBuffer:
         return self._state.copy()
 
 
+class CallbackFrame:
+    """Own synchronous ctypes callbacks and defer exceptions until Fortran returns."""
+    _signature = C.CFUNCTYPE(C.c_double, C.c_int, C.POINTER(C.c_double), C.c_void_p)
+
+    def __init__(self):
+        self.functions = []
+        self.error = None
+
+    def wrap(self, function, name):
+        if not callable(function):
+            raise TypeError(f'{name} must be callable')
+
+        def invoke(count, pointer, context):
+            if self.error is not None:
+                return float('nan')
+            try:
+                if count < 0 or count and not pointer:
+                    raise ValueError('native callback supplied an invalid vector')
+                # A callback may retain its argument: never expose borrowed scratch storage.
+                vector = (np.ctypeslib.as_array(pointer, shape=(count,)).copy()
+                          if count else np.empty(0, dtype=np.float64))
+                vector.flags.writeable = False
+                result = np.asarray(function(vector))
+                if result.ndim or result.dtype.kind not in 'biuf':
+                    raise TypeError(f'{name} must return one real scalar')
+                return float(result)
+            except BaseException as error:
+                self.error = error
+                return float('nan')
+
+        callback = self._signature(invoke)
+        self.functions.append(callback)
+        return callback
+
+    def raise_if_failed(self):
+        if self.error is not None:
+            raise self.error
+
+
 class ArrayGroup:
     """Typed, descriptor-free C array calls driven by reviewed shape metadata."""
     _specs = {}
@@ -222,7 +261,9 @@ class ArrayGroup:
                     types.append(C.POINTER(C.c_int))
                     continue
                 info = spec['metadata'][arg]
-                if info['category'] == 'state':
+                if info['category'] in ('callback', 'callback_context'):
+                    types.append(C.c_void_p)
+                elif info['category'] == 'state':
                     types.append(C.c_void_p)
                 elif info['category'] == 'handle':
                     types.append(C.c_void_p if info['intent'] == 'in' else C.POINTER(C.c_void_p))
@@ -251,8 +292,13 @@ class ArrayGroup:
     def _invoke_locked(self, name, inputs, out):
         spec = self._specs[name]
         originals, values = {}, {}
+        callback_frame = CallbackFrame() if spec.get('callbacks') else None
         for arg in spec['inputs']:
             info, value = spec['metadata'][arg], inputs[arg]
+            if info['category'] == 'callback':
+                values[arg] = callback_frame.wrap(value, arg)
+                values[spec['callbacks'][arg]['context']] = None
+                continue
             if info['category'] == 'handle':
                 if not isinstance(value, OwnedHandle):
                     raise TypeError(f'{arg} must be an owned native handle')
@@ -417,12 +463,20 @@ class ArrayGroup:
                                 if original.size else np.empty(1, dtype=dtype))
                 values[arg] = buffers[arg].ctypes.data_as(C.c_void_p)
         for arg, array in outputs.items():
-            buffers[arg] = array if array.size else np.empty(1, dtype=array.dtype)
+            # Foreign callbacks cannot propagate exceptions through Fortran. Stage
+            # caller outputs so a deferred Python exception cannot publish partial data.
+            buffers[arg] = (np.array(array, copy=True, order='F') if array.size and spec.get('callbacks')
+                            else array if array.size else np.empty(1, dtype=array.dtype))
             values[arg] = buffers[arg].ctypes.data_as(C.c_void_p)
         status = C.c_int(-1)
         values[spec['status']] = C.byref(status)
         self._functions[name](*(dimensions[d] for d in spec['dimensions']),
                               *(values[a] for a in spec['arguments']))
+        if callback_frame is not None:
+            callback_frame.raise_if_failed()
+            for arg, array in outputs.items():
+                if array.size:
+                    np.copyto(array, buffers[arg])
         for arg, scalar in scalars.items():
             outputs[arg] = (OwnedHandle(self._library, scalar, spec['opaque_handles'][arg])
                             if spec['metadata'][arg]['category'] == 'handle' and scalar.value

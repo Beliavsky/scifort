@@ -1,0 +1,109 @@
+# SPDX-License-Identifier: MIT
+"""Reviewed synchronous callback signatures; no project-specific numerical policy."""
+from fparser.two import Fortran2003 as F
+from fparser.two.utils import walk
+
+
+def prepare(policy, node, native_args, identifier, kind):
+    callbacks = policy.get('callbacks', {})
+    if (not isinstance(callbacks, dict) or ('callbacks' in policy and not callbacks)
+            or set(callbacks) - set(native_args)):
+        raise ValueError('callbacks must map native procedure arguments')
+    contexts, optional = set(), set()
+    for arg, rule in callbacks.items():
+        if arg == policy['status_argument'] or any(arg in policy.get(key, {}) for key in (
+                'logical_inputs', 'optional_arrays', 'required_optional_scalars',
+                'opaque_handles', 'state_codecs', 'integer_kinds', 'allocatable_outputs')):
+            raise ValueError(f'{arg}: callback cannot also have another argument policy')
+        if (not isinstance(rule, dict) or set(rule) != {'interface', 'signature', 'context'}
+                or rule['signature'] != 'real_vector_to_real'):
+            raise ValueError('callbacks require interface, context and signature=real_vector_to_real')
+        interface, context = identifier(rule['interface']), identifier(rule['context'])
+        if context in native_args or context in contexts or context.startswith('cg_'):
+            raise ValueError('callback contexts must be distinct new argument names')
+        contexts.add(context)
+        spec = next(n for n in node.content if isinstance(n, F.Specification_Part))
+        declarations = [d for d in walk(spec, F.Procedure_Declaration_Stmt)
+                        if arg in [str(a).lower() for a in d.items[2].items]]
+        if len(declarations) != 1:
+            raise ValueError(f'{arg}: callback requires a procedure declaration')
+        decl = declarations[0]
+        attrs = {str(a).lower().replace(' ', '') for a in decl.items[1].items} if decl.items[1] else set()
+        if str(decl.items[0]).lower() != interface or attrs - {'optional', 'intent(in)'}:
+            raise ValueError(f'{arg}: callback needs its reviewed interface, without pointer attributes')
+        if 'optional' in attrs:
+            optional.add(arg)
+        module = node
+        while module is not None and not isinstance(module, F.Module):
+            module = module.parent
+        bodies = [body for block in walk(module, F.Interface_Block)
+                  if str(block.content[0]).lower() == 'abstract interface'
+                  for body in block.content if isinstance(body, F.Function_Body)
+                  and str(body.content[0].items[1]).lower() == interface]
+        if len(bodies) != 1:
+            raise ValueError(f'{arg}: callback interface must be a local abstract function interface')
+        body = bodies[0]
+        prefix, _, arguments, suffix = body.content[0].items
+        if (prefix is None or [str(p).lower() for p in prefix.items] != ['pure']
+                or arguments is None or len(arguments.items) != 1 or suffix is None
+                or suffix.items[0] is None or suffix.items[1] is not None):
+            raise ValueError(f'{arg}: callback must be a pure one-vector function with result(...)')
+        vector, result = str(arguments.items[0]).lower(), str(suffix.items[0]).lower()
+        declared = {}
+        for declaration in walk(body, F.Type_Declaration_Stmt):
+            dtype, attributes, entities = declaration.items
+            attrs = {str(a).lower() for a in attributes.items} if attributes else set()
+            for entity in entities.items:
+                declared[str(entity.items[0]).lower()] = (dtype, attrs, entity)
+        for name in (vector, result):
+            if name not in declared:
+                raise ValueError(f'{arg}: explicit callback input and result declarations required')
+            dtype, attrs, entity = declared[name]
+            shape = entity.items[1]
+            if (str(dtype).lower().replace(' ', '') not in (f'real({kind})', f'real(kind={kind})')
+                    or attrs != ({'intent(in)'} if name == vector else set())
+                    or any(entity.items[2:])
+                    or (name == vector and (not isinstance(shape, F.Assumed_Shape_Spec_List)
+                                            or len(shape.items) != 1 or str(shape.items[0]) != ':'))
+                    or (name == result and shape is not None)):
+                raise ValueError(f'{arg}: callback signature disagrees with real_vector_to_real')
+    return callbacks, optional
+
+
+def local_name(callbacks, arg, role):
+    """Reserve short internal names independently of native identifier lengths."""
+    return f'cg_{role}_{list(callbacks).index(arg)}'
+
+
+def declarations(callbacks):
+    lines = []
+    for arg in callbacks:
+        signature = local_name(callbacks, arg, 'signature')
+        function = local_name(callbacks, arg, 'function')
+        lines += ['        abstract interface',
+                  f'            pure function {signature}(count, values, context) &',
+                  '                    result(value) bind(c)',
+                  '                import c_int, c_double, c_ptr',
+                  '                implicit none',
+                  '                integer(c_int), value, intent(in) :: count !! vector length, >= 0',
+                  '                real(c_double), intent(in) :: values(*) !! borrowed vector; first count entries',
+                  '                type(c_ptr), value, intent(in) :: context !! caller context; may be null',
+                  '                real(c_double) :: value',
+                  '            end function', '        end interface',
+                  f'        procedure({signature}), pointer :: {function}']
+    return lines
+
+
+def adapters(callbacks):
+    lines = ['    contains'] if callbacks else []
+    for arg, rule in callbacks.items():
+        adapter = local_name(callbacks, arg, 'callback')
+        function = local_name(callbacks, arg, 'function')
+        lines += [f'        recursive pure function {adapter}(cg_values) result(cg_value)',
+                  '            !! The vector may be empty; storage is borrowed for this call only.',
+                  '            real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length',
+                  '            real(cg_kind) :: cg_value',
+                  f'            cg_value={function}(size(cg_values,kind=c_int), cg_values, &',
+                  f"                {rule['context']})",
+                  f'        end function {adapter}']
+    return lines

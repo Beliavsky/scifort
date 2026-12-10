@@ -3,6 +3,7 @@
 import re
 
 import shape_contracts
+import callbacks as callback_support
 
 from fparser.two import Fortran2003 as F
 
@@ -20,7 +21,7 @@ def prepare(config, api, identifier, source_lines):
                            'integer_limits', 'integer_sums', 'synthetic_status', 'optional_arrays',
                            'state_codecs', 'optional_status', 'required_optional_scalars', 'scalar_only',
                            'opaque_handles', 'integer_kinds', 'allocatable_outputs',
-                           'output_error_status', 'dimension_inputs'}
+                           'output_error_status', 'dimension_inputs', 'callbacks'}
         if not isinstance(policy, dict) or set(policy) - optional_fields != fields:
             raise ValueError(f"{name}: subroutine policy requires {sorted(fields)}")
         allocated_outputs = policy.get('allocatable_outputs', [])
@@ -85,6 +86,10 @@ def prepare(config, api, identifier, source_lines):
             raise ValueError(f"{name}: expected a directly defined non-bind(c) subroutine")
         args = [identifier(str(a).lower()) for a in node.content[0].items[2].items]
         native_args = args[:]
+        callbacks, optional_callbacks = callback_support.prepare(
+            policy, node, native_args, identifier, config['kind_name'])
+        if callbacks and (is_function or codecs or policy.get('opaque_handles')):
+            raise ValueError('callbacks currently require subroutines without state codecs or owning handles')
         handles = policy.get('opaque_handles', {})
         if (not isinstance(handles, dict) or ('opaque_handles' in policy and not handles)
                 or set(handles) - set(native_args) or is_function and handles):
@@ -116,6 +121,11 @@ def prepare(config, api, identifier, source_lines):
             flags.append(flag)
         args = [item for arg in args for item in
                 ([optional_arrays[arg], arg] if arg in optional_arrays else [arg])]
+        contexts = {r['context'] for r in callbacks.values()}
+        if contexts & set(args + flags):
+            raise ValueError('callback contexts conflict with presence flags')
+        args = [item for arg in args for item in
+                ([arg, callbacks[arg]['context']] if arg in callbacks else [arg])]
         if synthetic_status:
             status = identifier(policy['status_argument'])
             if status in args:
@@ -173,6 +183,12 @@ def prepare(config, api, identifier, source_lines):
                            for v in mapping.values()) or mapping['false'] == mapping['true']):
                 raise ValueError(f"{name}: logical mapping needs distinct C int false/true values")
         metadata = {}
+        for arg in callbacks:
+            metadata[arg] = dict(intent='in', rank=0, category='callback')
+            if arg in optional_callbacks:
+                metadata[arg]['optional'] = True
+        for context in contexts:
+            metadata[context] = dict(intent='in', rank=0, category='callback_context')
         for flag in flags:
             metadata[flag] = dict(intent='in', rank=0, category='integer')
         status = policy["status_argument"]
@@ -197,7 +213,7 @@ def prepare(config, api, identifier, source_lines):
                                     category='real')
             declarations[result] = declarations[native_result]
         for arg in args:
-            if arg in flags:
+            if arg in flags or arg in callbacks or arg in contexts:
                 continue
             if (is_function and arg in (result, status)) or (synthetic_status and arg == status):
                 continue
@@ -395,6 +411,10 @@ def prepare(config, api, identifier, source_lines):
                                    else 'documented shape differs from wrapper policy'))
         entry = dict(name=name, policy=policy, args=args, metadata=metadata,
                      dimensions=dimensions, documentation_review=review)
+        if callbacks:
+            if any(m['intent'] == 'inout' for m in metadata.values()):
+                raise ValueError('callbacks currently exclude native inout arguments')
+            entry.update(callbacks=callbacks, native_args=native_args)
         if allocated_outputs:
             entry['allocatable_outputs'] = allocated_outputs
         if dimension_inputs:
@@ -500,7 +520,8 @@ def emit(entry, index, config):
                 line = "        "
             line += term
         formal_lines.append(line)
-    lines = [f"    subroutine {symbol}( &", *formal_lines,
+    prefix = "recursive " if entry.get("callbacks") else ""
+    lines = [f"    {prefix}subroutine {symbol}( &", *formal_lines,
              f'        bind(c, name="{symbol}")', f"        !! {policy['description']}"]
     state_aliases = entry.get('state_import_aliases', {})
     cargs = []
@@ -516,7 +537,14 @@ def emit(entry, index, config):
             # Preserve output on adapter validation errors; native calls retain native intent.
             intent = "in" if info["intent"] == "in" else "inout"
             value = ", value" if info["rank"] == 0 and intent == "in" else ""
-            if info['category'] == 'state':
+            if info['category'] == 'callback':
+                declaration = 'type(c_funptr), value, intent(in)'
+                cargs.append(f'double (*arg_{arg})(int, const double *, void *)')
+                ctype = None
+            elif info['category'] == 'callback_context':
+                declaration = 'type(c_ptr), value, intent(in)'
+                ctype = 'void *'
+            elif info['category'] == 'state':
                 declaration = 'integer(c_int64_t), intent(inout)'
                 ctype = 'int64_t *'
             elif info['category'] == 'handle':
@@ -534,7 +562,8 @@ def emit(entry, index, config):
             else:
                 declaration = f"real(c_double){value}, intent({intent})"
                 ctype = "double" if value else ("const double *" if intent == "in" else "double *")
-            cargs.append(f"{ctype} arg_{arg}")
+            if ctype is not None:
+                cargs.append(f"{ctype} arg_{arg}")
         shape = "(" + ",".join(shapes[arg]) + ")" if arg in shapes else ""
         if metadata.get(arg, {}).get('category') == 'complex':
             shape = ('(*)' if metadata[arg]['rank'] == 15 else
@@ -551,6 +580,7 @@ def emit(entry, index, config):
             lines += [f"        {declaration} :: &", f"            {arg}{shape} !! {doc}"]
         else:
             lines.append(line)
+    lines += callback_support.declarations(entry.get('callbacks', {}))
     allocated_outputs = entry.get('allocatable_outputs', [])
     for arg in allocated_outputs:
         info = metadata[arg]
@@ -588,6 +618,11 @@ def emit(entry, index, config):
         marker = lines.index('        ! Reject invalid extents before calling the native procedure.')
         lines[marker:marker] = [f'        integer, parameter :: cg_fixed_kind_{number}= &',
                                f'            1/merge(1,0,{alias} == c_int{bits}_t)']
+    for arg in entry.get('callbacks', {}):
+        function = callback_support.local_name(entry['callbacks'], arg, 'function')
+        lines += [f'        if (.not. c_associated({arg})) then',
+                  f"            {status}={policy['invalid_status']}_c_int", '            return', '        end if',
+                  f'        call c_f_procpointer({arg},{function})']
     for dim, minimum in dimensions.items():
         lines += [f"        if ({dim} < {minimum}_c_int) then",
                   f"            {status}={policy['invalid_status']}_c_int", "            return", "        end if"]
@@ -683,6 +718,8 @@ def emit(entry, index, config):
             actual = f'cg_complex_{arg}'
         if arg in allocated_outputs:
             actual = f'cg_allocated_{arg}'
+        if arg in entry.get('callbacks', {}):
+            actual = callback_support.local_name(entry['callbacks'], arg, 'callback')
         lines.append(f"            {arg}={actual}" + (", &" if i < len(native_args)-1 else ")"))
     for arg in entry.get('state_codecs', {}):
         lines.append(f"        call {state_aliases[arg]['store']}(cg_state_{arg},{arg})")
@@ -726,6 +763,7 @@ def emit(entry, index, config):
                 lines += [f'            {arg}(1,{section})=real(cg_complex_{arg},c_double)',
                           f'            {arg}(2,{section})=aimag(cg_complex_{arg})']
         lines.append('        end if')
+    lines += callback_support.adapters(entry.get('callbacks', {}))
     lines += [f"    end subroutine {symbol}", ""]
     header = [f"/* {policy['description']}",
               " * Explicit-shape arrays: contiguous column-major storage; no overlap.",
@@ -761,6 +799,14 @@ def emit(entry, index, config):
                                                 and a not in entry.get('optional_arrays', {})],
                   arguments=args,
                   native_shape_documentation_review=entry["documentation_review"])
+    if entry.get('callbacks'):
+        record['callbacks'] = entry['callbacks']
+        header[-3:-3] = [
+            ' * Callbacks are required, synchronous, and never retained; NULL returns invalid status.',
+            ' * Callback ABI: double callback(int count, const double *values, void *context).',
+            ' * Values are borrowed/read-only for count entries (count may be zero); never retain the pointer.',
+            ' * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.',
+            ' * Pure callback contract: no mutation of inputs, context, or external/global state.']
     if complex_args:
         record['complex_arrays'] = record_complex
     if entry.get('opaque_handles'):
