@@ -282,6 +282,8 @@ entry was written; use the current API guides for supported behavior.
 
 The generated [quadrature C/Python interfaces](docs/quadrature_c_api.md) expose
 sampled-data integration, fixed Gaussian quadrature and Newton-Cotes rules.
+[Adaptive scalar/vector interfaces](docs/adaptive_quadrature_c_api.md) add native
+weighted and infinite-interval integration, with explicit external build inputs.
 
 ## License and provenance
 

@@ -33,5 +33,45 @@ end program response_test
             self.assertEqual(output.strip(), 'response file compiled')
 
 
+    @unittest.skipUnless(shutil.which('gfortran'), 'gfortran required')
+    def test_flagged_source_dependency_closure_and_include_hashes(self):
+        import hashlib
+        import json
+        from unittest.mock import patch
+        import build_library as builder
+        with tempfile.TemporaryDirectory(prefix='scifort external build ') as temporary:
+            root=Path(temporary)
+            texts={
+                'support.f90':'module support\nimplicit none\ninteger,parameter :: base=2\nend module\n',
+                'external.F90':'module external_values\nuse support\nimplicit none\ncontains\n#include "body.inc"\nend module\n',
+                'body.inc':('integer function iterate(n) result(value)\ninteger,intent(in) :: n\n'
+                    'if(n==0) then\nvalue=0\nelse\nvalue=iterate(n-1)+base\nend if\nend function\n'),
+                'caller.f90':('module caller\nuse iso_c_binding,only:c_int\nuse external_values\nimplicit none\n'
+                    'contains\nfunction invoke(n) result(value) bind(c)\n'
+                    'integer(c_int),value :: n\ninteger(c_int) :: value\nvalue=iterate(n)\nend function\nend module\n'),
+                'LICENSE':'Fixture license\n'}
+            for name,text in texts.items():(root/name).write_text(text)
+            sources=['support.f90','external.F90','caller.f90']
+            plan=dict(schema_version=1,sources=sources,families=[],
+                source_sha256={name:hashlib.sha256(texts[name].encode()).hexdigest() for name in sources},
+                extra_input_sha256={name:hashlib.sha256(texts[name].encode()).hexdigest()
+                                    for name in ('body.inc','LICENSE')},
+                source_flags={'external.F90':['-frecursive']},
+                dependencies={'support.f90':[],'external.F90':['support.f90'],'caller.f90':['external.F90']})
+            plan_path=root/'plan.json';plan_path.write_text(json.dumps(plan))
+            with patch.multiple(builder,ROOT=root,PLAN=plan,PLAN_PATH=plan_path,SOURCES=tuple(sources)):
+                for checked in (True,False):
+                    library,meta=builder.build(checked=checked)
+                    code=("import ctypes as C,os,sys;from pathlib import Path;"
+                          "handle=os.add_dll_directory(sys.argv[2]) if os.name=='nt' else None;"
+                          "lib=C.CDLL(sys.argv[1]);lib.invoke.argtypes=[C.c_int];"
+                          "lib.invoke.restype=C.c_int;assert lib.invoke(7)==14")
+                    subprocess.run([sys.executable,'-c',code,str(library),
+                                    str(Path(meta['compiler_path']).parent)],check=True)
+                (root/'body.inc').write_text(texts['body.inc']+'! modified\n')
+                with self.assertRaisesRegex(RuntimeError,'external dependency input hash mismatch'):
+                    builder.build(checked=True)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -18,21 +18,24 @@ module scifort_integrate_quad_vec
 
     abstract interface
         subroutine vector_integrand(x, values)
+            !! m=size(values); the integration caller fixes this requested component count.
             import :: dp
             implicit none
             real(dp), intent(in) :: x !! scalar integration coordinate
-            real(dp), intent(out) :: values(:) !! vector-valued integrand at x
+            real(dp), intent(out) :: values(:) !! shape (m); component values; m is fixed by the calling integration
         end subroutine vector_integrand
     end interface
 
 contains
 
-    subroutine quad_vec(f, a, b, result, abserr, epsabs, epsrel, limit, points, norm, &
+    recursive subroutine quad_vec(f, a, b, result, abserr, epsabs, epsrel, limit, points, norm, &
             neval, status)
+        !! m=size(result)>=1; every callback output has m entries.
+        !! Optional points length is unrestricted; scalar quadrature validates positions/capacity.
         procedure(vector_integrand) :: f !! vector-valued integrand callback
         real(dp), intent(in) :: a !! lower integration limit; may be infinite
         real(dp), intent(in) :: b !! upper integration limit; may be infinite
-        real(dp), intent(out) :: result(:) !! integral of each callback component
+        real(dp), intent(out) :: result(:) !! shape (m); integral of each callback component
         real(dp), intent(out) :: abserr !! norm of componentwise absolute-error estimates
         real(dp), intent(in), optional :: epsabs !! vector absolute tolerance; default 1e-200
         real(dp), intent(in), optional :: epsrel !! vector relative tolerance; default 1e-8
@@ -110,7 +113,7 @@ contains
 
     contains
 
-        function component_integrand(x) result(value)
+        recursive function component_integrand(x) result(value)
             real(dp), intent(in) :: x !! scalar coordinate supplied by QUADPACK
             real(dp) :: value
 

@@ -4,7 +4,7 @@
 ! SciPy-style adaptive one-dimensional integration facade over the external
 ! BSD-3-Clause modern QUADPACK package by Jacob Williams and contributors.
 ! The QUADPACK implementation is not copied into SciFort; fpm resolves it as
-! the pinned dependency documented in fpm.toml and CODE_PROVENANCE.md.
+! the branch-based dependency documented in fpm.toml and CODE_PROVENANCE.md.
 
 module scifort_integrate_quadpack
     use, intrinsic :: ieee_arithmetic, only : ieee_is_finite, ieee_is_nan
@@ -238,14 +238,14 @@ contains
 
     contains
 
-        function reflected_cos_integrand(x) result(value)
+        recursive function reflected_cos_integrand(x) result(value)
             real(dp), intent(in) :: x !! reflected nonnegative integration coordinate
             real(dp) :: value
 
             value = f(-x)
         end function reflected_cos_integrand
 
-        function reflected_sin_integrand(x) result(value)
+        recursive function reflected_sin_integrand(x) result(value)
             real(dp), intent(in) :: x !! reflected nonnegative integration coordinate
             real(dp) :: value
 
@@ -255,10 +255,12 @@ contains
     end subroutine quad
 
     subroutine prepare_break_points(points, lower, upper, prepared)
+        !! u is the number of unique points strictly inside (lower,upper).
+        !! Allocated prepared has shape (u+2); the last two entries are workspace slots.
         real(dp), intent(in) :: points(:) !! user-provided break points including optional endpoints
         real(dp), intent(in) :: lower !! normalized finite lower integration limit
         real(dp), intent(in) :: upper !! normalized finite upper integration limit
-        real(dp), allocatable, intent(out) :: prepared(:) !! sorted unique interior points plus two work slots
+        real(dp), allocatable, intent(out) :: prepared(:) !! shape (u+2); sorted unique interior points plus two work slots
 
         integer :: i
         integer :: j

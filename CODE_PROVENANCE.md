@@ -1,3 +1,28 @@
+## Adaptive quadrature transport and pinned external build inputs
+
+The generic external-source record/preparer, source-plan integration,
+scalar-to-vector callback transport, independent fixtures, SciFort bridge,
+configuration, Python facade and integration tests are original MIT code.
+No quadrature implementation or coefficients are copied into the generator.
+
+The C/Python development build selects Jacob Williams and contributors' modern
+QUADPACK at commit `ab42d50794280a8e7996f2ee4cda1f8753dfde5b`, verified in a fresh
+checkout of https://github.com/jacobwilliams/quadpack.git. Inspected sources are
+`src/quadpack.F90`, `quadpack_single.F90`, `quadpack_double.F90`, `quadpack_quad.F90`
+and included `quadpack_generic.F90`. They are compiled unmodified in an ignored
+checkout; `bindings/cabi_config/external_sources.json` records normalized text
+hashes, module dependencies and GNU `-frecursive` options for reentry, plus
+`-std=gnu` for the upstream declaration-order extension. The exact
+upstream BSD-3-Clause LICENSE, including its final SLATEC historical statement,
+is retained in `LICENSES/quadpack.BSD-3-Clause.txt`. Existing upstream copyright
+and source notices remain intact. This configuration pins the ABI build;
+`fpm.toml` still follows the previously configured branch and is unchanged.
+
+Native scalar/vector facade bodies are unchanged; explicit recursion attributes
+and shape comments support reviewed callback paths. Tests compare exact native/C
+results and installed SciPy values, without importing SciPy implementation code.
+See `docs/adaptive_quadrature_c_api.md` for contracts, limitations and checks.
+
 ## Quadrature ABI and Python integration
 
 The quadrature bridge, manifest, Python facade and interface tests are original

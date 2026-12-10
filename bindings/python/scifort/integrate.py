@@ -10,8 +10,9 @@ class Integration:
     Methods return ArrayResult, preserving native integer status codes. Sample
     axes and broadcasting are not implemented by this initial facade.
     """
-    def __init__(self, raw):
+    def __init__(self, raw, adaptive=None):
         self._raw = raw
+        self._adaptive = adaptive
 
     @staticmethod
     def _coordinates(x):
@@ -61,3 +62,39 @@ class Integration:
                 raise ValueError('rule order must be nonnegative')
             return self._raw.newton_cotes_order(m=order+1,out=out)
         return self._raw.newton_cotes_nodes(rn,equal=int(equal) if isinstance(equal,(bool,np.bool_)) else equal,out=out)
+
+    _weights = {None:0, 'cos':1, 'sin':2, 'alg':3, 'alg-loga':4,
+                'alg-logb':5, 'alg-log':6, 'cauchy':7}
+
+    def quad(self, func, a, b, *, epsabs=1.49e-8, epsrel=1.49e-8, limit=50,
+             points=None, weight=None, wvar=None, limlst=50, maxp1=50, out=None):
+        """Native QUADPACK estimate/error/evaluation count, with optional weights.
+
+        Algebraic weights use wvar=(alpha,beta); other weights use one scalar.
+        points=None omits breakpoints; points=[] supplies an empty vector.
+        """
+        if weight not in self._weights:
+            raise ValueError('unknown quadrature weight')
+        mode=self._weights[weight]
+        first=second=np.nan
+        if wvar is not None:
+            if mode in (3,4,5,6):
+                parameters=np.asarray(wvar)
+                if parameters.shape!=(2,):raise ValueError('algebraic wvar must have two entries')
+                first,second=parameters
+            else:first=wvar
+        return self._adaptive.quad(func,a,b,() if points is None else points,
+            epsabs=epsabs,epsrel=epsrel,limit=limit,has_points=int(points is not None),
+            weight=mode,wvar=first,wvar2=second,limlst=limlst,maxp1=maxp1,out=out)
+
+    def quad_vec(self, func, a, b, *, n_components, epsabs=1.e-200, epsrel=1.e-8,
+                 limit=10000, points=None, norm='2', out=None):
+        """Native componentwise adaptive integration; func(x) returns n_components values.
+
+        The native implementation integrates components separately, rather than
+        sharing SciPy's adaptive vector-evaluation strategy.
+        """
+        if norm not in ('2','max'):raise ValueError('norm must be 2 or max')
+        return self._adaptive.quad_vec(func,a,b,() if points is None else points,
+            epsabs=epsabs,epsrel=epsrel,limit=limit,has_points=int(points is not None),
+            norm=0 if norm=='2' else 1,m=n_components,out=out)

@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/adaptive_quadrature_bridge.f90",
+  "module": "scifort_adaptive_quadrature_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_adaptive_quadrature",
+  "header_guard": "SCIFORT_GENERATED_ADAPTIVE_QUADRATURE_H",
+  "functions": {},
+  "excluded": {},
+  "argument_docs": {
+    "p": "breakpoint count, nonnegative",
+    "m": "integrand component count, positive for native success",
+    "f": "synchronous caller integrand",
+    "context": "borrowed caller context; may be null",
+    "a": "lower integration bound, possibly infinite",
+    "b": "upper integration bound, possibly infinite",
+    "epsabs": "native absolute error tolerance",
+    "epsrel": "native relative error tolerance",
+    "limit": "maximum subinterval count; workspace lengths must fit C int",
+    "points": "breakpoint coordinates",
+    "has_points": "0 omits breakpoints; 1 supplies them, including empty",
+    "weight": "0 none; 1 cos; 2 sin; 3 alg; 4 alg-loga; 5 alg-logb; 6 alg-log; 7 cauchy",
+    "wvar": "frequency, alpha or pole",
+    "wvar2": "beta for algebraic weights",
+    "limlst": "maximum infinite Fourier cycles",
+    "maxp1": "Chebyshev-moment capacity",
+    "value": "scalar adaptive estimate",
+    "values": "component adaptive estimates",
+    "abserr": "native absolute-error estimate or vector error norm",
+    "neval": "integrand evaluation count",
+    "status": "native 0..7; 8 vector callback failure; 9 invalid transport",
+    "norm": "0 Euclidean norm; 1 maximum component norm"
+  },
+  "subroutines": {
+    "adaptive_quad": {
+      "symbol": "scifort_quad_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "p"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native adaptive quad.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "scalar_integrand",
+          "signature": "real_to_real",
+          "context": "context"
+        }
+      }
+    },
+    "adaptive_quad_vec": {
+      "symbol": "scifort_quad_vec_f64",
+      "dimensions": [
+        {
+          "name": "p",
+          "minimum": 0
+        },
+        {
+          "name": "m",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "points": [
+          "p"
+        ],
+        "values": [
+          "m"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 9,
+      "description": "Evaluate native adaptive quad_vec.",
+      "shape_contract": true,
+      "callbacks": {
+        "f": {
+          "interface": "vector_integrand",
+          "signature": "real_to_real_vector",
+          "context": "context",
+          "error_status": 8
+        }
+      }
+    }
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/adaptive_quadrature_generated.f90",
+    "header": "include/scifort_generated_adaptive_quadrature.h",
+    "coverage": "bindings/cabi_config/adaptive_quadrature_coverage.json",
+    "shape_documentation": "docs/adaptive_quadrature_shapes.md"
+  }
+}

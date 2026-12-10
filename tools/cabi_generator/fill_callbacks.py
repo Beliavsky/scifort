@@ -2,13 +2,16 @@
 """Reviewed explicit-state, vector-output callback transport."""
 from fparser.two import Fortran2003 as F
 from fparser.two.utils import walk
+import vector_output_callbacks
 
 
 def is_fill(rule):
-    return rule['signature'] == 'state_to_real_vector'
+    return rule['signature'] in ('state_to_real_vector','real_to_real_vector')
 
 
 def validate(rule, module, kind, policy):
+    if vector_output_callbacks.is_output(rule):
+        return vector_output_callbacks.validate(rule,module,kind)
     reference = rule['state_codec']
     codec = policy.get('state_codecs', {}).get(reference) if isinstance(reference, str) else None
     if codec is None or type(rule['error_status']) is not int or not 1 <= rule['error_status'] <= 2147483647:
@@ -44,7 +47,9 @@ def validate(rule, module, kind, policy):
             raise ValueError('stateful callback declaration disagrees with its reviewed codec/output vector')
 
 
-def declaration(signature, function):
+def declaration(signature, function, rule):
+    if vector_output_callbacks.is_output(rule):
+        return vector_output_callbacks.declaration(signature,function)
     return ['        abstract interface',
             f'            function {signature}(count, state, values, context) result(status) bind(c)',
             '                import c_int, c_int64_t, c_double, c_ptr',
@@ -58,7 +63,9 @@ def declaration(signature, function):
             f'        procedure({signature}), pointer :: {function}']
 
 
-def adapter(name, function, rule, codec, aliases):
+def adapter(name, function, rule, codec=None, aliases=None):
+    if vector_output_callbacks.is_output(rule):
+        return vector_output_callbacks.adapter(name,function,rule)
     failure = str(rule['error_status'])+'_c_int'
     return [f'        recursive subroutine {name}(cg_state, cg_values)',
             '            !! Output length is unrestricted, including zero; state uses the reviewed codec.',

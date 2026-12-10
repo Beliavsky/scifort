@@ -1,13 +1,25 @@
 {
   "counts": {
-    "array_adapters": 2727,
+    "array_adapters": 2729,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4025,
-    "python": 3932,
+    "exports": 4027,
+    "python": 3934,
     "scalar": 1192
   },
   "procedures": [
+    {
+      "array_adapter": "scifort_quad_f64",
+      "module": "scifort_adaptive_quadrature_bridge",
+      "procedure": "adaptive_quad",
+      "python": "adaptive_quadrature.quad"
+    },
+    {
+      "array_adapter": "scifort_quad_vec_f64",
+      "module": "scifort_adaptive_quadrature_bridge",
+      "procedure": "adaptive_quad_vec",
+      "python": "adaptive_quadrature.quad_vec"
+    },
     {
       "array_adapter": "scifort_ai_zeros_f64",
       "module": "scifort_airy",

@@ -19,6 +19,7 @@ from fparser.two.utils import NoMatchError
 import generate
 import generate_python
 import generation_cache
+import external_sources
 
 INTRINSIC_MODULES = {'iso_c_binding', 'iso_fortran_env', 'ieee_arithmetic',
                      'ieee_exceptions', 'ieee_features'}
@@ -137,11 +138,17 @@ def contains_include(text):
     return False
 
 
-def build_plan(roots, source_directories, root, overlay):
+def build_plan(roots, source_directories, root, overlay, external=None):
     """Resolve a deterministic file-level module closure; never guess a provider from its filename."""
     # The fparser statement classes must be initialized before indexing statements.
     ParserFactory().create(std='f2008')
     index, indexed = providers(source_directories, root, overlay)
+    registered, extra_inputs, dependency_records = external or ({}, {}, [])
+    for path, record in registered.items():
+        for name in record['modules']:
+            candidates=index.setdefault(name, [])
+            if path not in candidates:candidates.append(path)
+        indexed.add(path)
     ordered, edges, definitions, visiting, visited, hashes = [], {}, {}, [], set(), {}
 
     def visit(path):
@@ -154,12 +161,13 @@ def build_plan(roots, source_directories, root, overlay):
         visiting.append(path)
         text = read(path, overlay)
         # INCLUDE and preprocessing need separately tracked inputs; do not silently omit them.
-        if any(line.lstrip().startswith('#') for line in text.splitlines()):
+        if path not in registered and any(line.lstrip().startswith('#') for line in text.splitlines()):
             raise ValueError(f'{relative(path, root)}: preprocessing is not supported by this build planner')
-        if generation_cache.memo('contains-include', text, lambda: contains_include(text)):
+        if path not in registered and generation_cache.memo('contains-include', text, lambda: contains_include(text)):
             raise ValueError(f'{relative(path, root)}: INCLUDE inputs need explicit build-planner support')
         try:
-            modules = dependency_modules(text)
+            modules = ([(name, [F.Use_Stmt('use '+u) for u in registered[path]['uses']])
+                        for name in registered[path]['modules']] if path in registered else dependency_modules(text))
         except (NoMatchError, ValueError) as error:
             raise ValueError(f'cannot inspect dependency source {relative(path, root)}: {error}') from error
         if not modules:
@@ -200,8 +208,15 @@ def build_plan(roots, source_directories, root, overlay):
 
     for path in sorted(set(roots)):
         visit(path)
-    return dict(schema_version=1, sources=ordered, dependencies=edges,
-                modules=dict(sorted(definitions.items())), source_sha256=hashes), indexed
+    plan=dict(schema_version=1, sources=ordered, dependencies=edges,
+              modules=dict(sorted(definitions.items())), source_sha256=hashes)
+    if registered:
+        plan['extra_input_sha256']={relative(p,root):sha for p,sha in sorted(extra_inputs.items())
+                                    if relative(p,root) not in hashes}
+        plan['external_dependencies']=dependency_records
+        plan['source_flags']={relative(p,root):r['flags'] for p,r in registered.items()
+                              if r['flags'] and relative(p,root) in hashes}
+    return plan, indexed
 
 
 def coverage(configs, python, root):
@@ -265,7 +280,7 @@ def artifacts(config_path, root, *, check=False):
     config = json.loads(config_path.read_text(encoding='utf-8'))
     fields = {'schema_version','c_manifests','python_policy','source_directories','build_manifest',
               'coverage_report','aggregate_header','aggregate_header_guard'}
-    if not isinstance(config, dict) or set(config) != fields or type(config['schema_version']) is not int or config['schema_version'] != 1:
+    if not isinstance(config, dict) or set(config)-{'external_sources'} != fields or type(config['schema_version']) is not int or config['schema_version'] != 1:
         raise ValueError('pipeline requires schema_version=1 and explicit C/Python/build/coverage/header settings')
     if (not isinstance(config['source_directories'], list) or not config['source_directories']
             or not all(isinstance(p, str) for p in config['source_directories'])):
@@ -274,6 +289,10 @@ def artifacts(config_path, root, *, check=False):
         raise ValueError('pipeline paths and header guard must be strings')
     paths = {k:(root/config[k]).resolve() for k in
              ('c_manifests','python_policy','build_manifest','coverage_report','aggregate_header')}
+    external=None
+    if 'external_sources' in config:
+        if not isinstance(config['external_sources'],str):raise ValueError('external_sources must name a config')
+        external=external_sources.load((root/config['external_sources']).resolve(),root)
     results = generate.collect(paths['c_manifests'], root, True)
     batch = json.loads(paths['c_manifests'].read_text(encoding='utf-8'))
     configs_paths = [(paths['c_manifests'].parent/p).resolve() for p in batch]
@@ -298,7 +317,7 @@ def artifacts(config_path, root, *, check=False):
                 raise ValueError('each Python array manifest must appear in the C batch')
             native = json.loads(path.read_text(encoding='utf-8'))
             roots.append((root/native['outputs']['fortran']).resolve())
-    plan, indexed = build_plan(roots, config['source_directories'], root, results)
+    plan, indexed = build_plan(roots, config['source_directories'], root, results, external)
     plan.update(families=sorted(python['groups']), pipeline_config=relative(config_path, root))
     if python.get('array_groups'):
         plan['array_groups'] = sorted(python['array_groups'])
@@ -328,6 +347,9 @@ def artifacts(config_path, root, *, check=False):
                       'generate_summary_facades.py', 'python_summary_facades.py'))
     protected.update(p.resolve() for p in Path(__file__).parent.glob('*.py'))
     protected.add(Path(__file__).with_name('requirements.txt').resolve())
+    if external is not None:
+        protected.update(external[1])
+        protected.add((root/config['external_sources']).resolve())
     # Original Fortran files discovered in the source roots must never become outputs.
     protected.update(path for path in indexed if path not in results)
     for path in indexed:

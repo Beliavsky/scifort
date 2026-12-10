@@ -19,11 +19,12 @@ def prepare(policy, node, native_args, identifier, kind):
             raise ValueError(f'{arg}: callback cannot also have another argument policy')
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
-        extra = {'state_codec', 'error_status'} if rule.get('signature') == 'state_to_real_vector' else set()
+        extra = ({'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
+                 {'error_status'} if rule.get('signature')=='real_to_real_vector' else set())
         if (set(rule) != {'interface', 'signature', 'context'} | extra
                 or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real',
                                              'state_to_real_vector', 'real_to_real',
-                                             'real_and_vector_to_real')):
+                                             'real_and_vector_to_real', 'real_to_real_vector')):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -94,7 +95,8 @@ def c_parameters(rule):
     if scalar_callbacks.is_scalar(rule):
         return 'double, int, const double *, void *' if scalar_callbacks.has_vector(rule) else 'double, void *'
     if fill_callbacks.is_fill(rule):
-        return 'int, int64_t *, double *, void *'
+        return ('double, int, double *, void *' if rule['signature']=='real_to_real_vector' else
+                'int, int64_t *, double *, void *')
     return ', '.join(['int', 'const double *']*vector_count(rule)+['void *'])
 
 
@@ -104,7 +106,7 @@ def local_name(callbacks, arg, role):
     # Distinguish C signatures even when callback ordinals coincide in a module.
     tag = {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
            'state_to_real_vector': 'fill', 'real_to_real': 'scalar',
-           'real_and_vector_to_real': 'scalar_vector'}[callbacks[arg]['signature']]
+           'real_and_vector_to_real': 'scalar_vector', 'real_to_real_vector': 'scalar_output'}[callbacks[arg]['signature']]
     return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
 
 
@@ -114,7 +116,7 @@ def declarations(callbacks):
         signature = local_name(callbacks, arg, 'signature')
         function = local_name(callbacks, arg, 'function')
         if fill_callbacks.is_fill(callbacks[arg]):
-            lines += fill_callbacks.declaration(signature, function)
+            lines += fill_callbacks.declaration(signature, function, callbacks[arg])
             continue
         if scalar_callbacks.is_scalar(callbacks[arg]):
             lines += scalar_callbacks.declaration(signature, function, callbacks[arg])
@@ -152,6 +154,9 @@ def adapters(callbacks, entry=None):
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
+        if rule['signature']=='real_to_real_vector':
+            lines += fill_callbacks.adapter(adapter,function,rule)
+            continue
         if fill_callbacks.is_fill(rule):
             reference = rule['state_codec']
             lines += fill_callbacks.adapter(adapter, function, rule, entry['state_codecs'][reference],

@@ -25,12 +25,14 @@ def run(command, **kwargs):
 
 
 class QuadratureTests(unittest.TestCase):
+    roots=('src/c_api/generated/quadrature_generated.f90',)
+    build_label='quadrature'
     @classmethod
     def setUpClass(cls):
         cls.compiler=shutil.which(os.environ.get('FC','gfortran'))
         if not cls.compiler:raise unittest.SkipTest('gfortran required')
         checked=os.environ.get('SCIFORT_QUADRATURE_CHECKED','1')!='0'
-        cls.folder=ROOT/'build'/('quadrature-checked' if checked else 'quadrature-optimized')
+        cls.folder=ROOT/'build'/(cls.build_label+('-checked' if checked else '-optimized'))
         cls.folder.mkdir(exist_ok=True)
         cls.flags=(['-O0','-g','-fcheck=all','-fbacktrace','-ftrapv'] if checked else ['-O3'])
         cls.flags+=['-std=f2018','-fimplicit-none','-Werror=implicit-interface']
@@ -39,7 +41,7 @@ class QuadratureTests(unittest.TestCase):
             if source in needed:return
             needed.add(source)
             for dep in PLAN['dependencies'][source]:visit(dep)
-        visit('src/c_api/generated/quadrature_generated.f90')
+        for source in cls.roots:visit(source)
         sources=[s for s in PLAN['sources'] if s in needed]
         cls.objects=[]
         version=run([cls.compiler,'--version'])
@@ -48,14 +50,21 @@ class QuadratureTests(unittest.TestCase):
         previous=json.loads(cache.read_text()) if cache.exists() else {}
         fingerprints={};changed=False
         for source in sources:
-            digest=hashlib.sha256(key.encode()+(ROOT/source).read_bytes())
+            options=PLAN.get('source_flags',{}).get(source,[])
+            digest=hashlib.sha256((key+repr(options)).encode()+(ROOT/source).read_bytes())
+            for name,expected in PLAN.get('extra_input_sha256',{}).items():
+                if Path(name).parent==Path(source).parent:
+                    text=(ROOT/name).read_text(encoding='utf-8').encode('utf-8')
+                    actual=hashlib.sha256(text).hexdigest()
+                    if actual!=expected:raise RuntimeError('external include hash mismatch: '+name)
+                    digest.update(actual.encode())
             for dep in PLAN['dependencies'][source]:digest.update(fingerprints[dep].encode())
             fingerprint=digest.hexdigest();fingerprints[source]=fingerprint
             obj=cls.folder/(hashlib.sha256(source.encode()).hexdigest()[:16]+'.o')
             modules=[name for name,provider in PLAN['modules'].items() if provider==source]
             if (previous.get(source)!=fingerprint or not obj.exists() or
                 any(not (cls.folder/(name.lower()+'.mod')).exists() for name in modules)):
-                run([cls.compiler,*cls.flags,'-fPIC','-I',cls.folder,'-J',cls.folder,
+                run([cls.compiler,*cls.flags,*options,'-fPIC','-I',cls.folder,'-J',cls.folder,
                      '-c',ROOT/source,'-o',obj],cwd=cls.folder)
                 changed=True
             cls.objects.append(obj)

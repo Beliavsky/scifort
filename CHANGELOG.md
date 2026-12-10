@@ -1,3 +1,16 @@
+## 2026-12-10 - Adaptive quadrature and reusable external inputs
+
+- Generate scalar/vector adaptive quadrature C/Python interfaces, including
+  finite/infinite limits, breakpoints, all native weights and vector error norms.
+- Add reusable scalar-to-vector output callbacks with C error status, deferred
+  Python errors and preservation of caller outputs after callback failure.
+- Add explicit external-source records, pinned Git preparation, source/include/
+  license hashes and per-source compiler options. Keep QUADPACK configuration and
+  numerical policies in SciFort; preserve upstream sources and license notices.
+- Extend the development builder to honor source options and validate included
+  inputs. Add independent planner/preparer/builder checks and focused native,
+  C/C++/Python, numerical, reentry and concurrency tests.
+
 ## 2026-12-10 - Generated quadrature interfaces
 
 - Fix Python argument generation for output-only procedures; add an independent

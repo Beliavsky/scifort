@@ -547,6 +547,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Quadpack2 / modern QUADPACK
 
+The C/Python development build separately pins commit
+`ab42d50794280a8e7996f2ee4cda1f8753dfde5b`; its exact upstream LICENSE is also
+retained in [LICENSES/quadpack.BSD-3-Clause.txt](LICENSES/quadpack.BSD-3-Clause.txt).
+
+
 SciFort depends through FPM on `https://github.com/jacobwilliams/quadpack.git`,
 following its `master` branch as of 2026-09-30. The dependency is not vendored in
 this repository. Its BSD-3-Clause license is reproduced here because

@@ -246,5 +246,6 @@
   "resampling_helpers.json",
   "hypothesis_cdf.json",
   "probability_plot_callbacks.json",
-  "quadrature.json"
+  "quadrature.json",
+  "adaptive_quadrature.json"
 ]

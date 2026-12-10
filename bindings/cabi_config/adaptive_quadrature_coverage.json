@@ -1,0 +1,140 @@
+{
+  "generated_symbol_count": 2,
+  "generator_version": "0.3.0",
+  "procedures": [
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "points",
+        "epsabs",
+        "epsrel",
+        "limit",
+        "has_points",
+        "weight",
+        "wvar",
+        "wvar2",
+        "limlst",
+        "maxp1",
+        "value",
+        "abserr",
+        "neval",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "interface": "scalar_integrand",
+          "signature": "real_to_real"
+        }
+      },
+      "dimension_order": [
+        "p"
+      ],
+      "dimensions": {
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "adaptive_quad",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "p": {
+            "argument": "points",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "points": [
+          "p"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_quad_f64"
+      ]
+    },
+    {
+      "arguments": [
+        "f",
+        "context",
+        "a",
+        "b",
+        "points",
+        "epsabs",
+        "epsrel",
+        "limit",
+        "has_points",
+        "norm",
+        "values",
+        "abserr",
+        "neval",
+        "status"
+      ],
+      "callbacks": {
+        "f": {
+          "context": "context",
+          "error_status": 8,
+          "interface": "vector_integrand",
+          "signature": "real_to_real_vector"
+        }
+      },
+      "dimension_order": [
+        "p",
+        "m"
+      ],
+      "dimensions": {
+        "m": 0,
+        "p": 0
+      },
+      "interface": "explicit_shape_subroutine",
+      "native_shape_documentation_review": [],
+      "optional_promoted_to_required": [],
+      "procedure": "adaptive_quad_vec",
+      "shape_contract": {
+        "conditions": [],
+        "definitions": {
+          "m": {
+            "argument": "values",
+            "axis": null
+          },
+          "p": {
+            "argument": "points",
+            "axis": null
+          }
+        },
+        "minimums": {
+          "m": 0,
+          "p": 0
+        },
+        "schema_version": 1
+      },
+      "shapes": {
+        "points": [
+          "p"
+        ],
+        "values": [
+          "m"
+        ]
+      },
+      "state": "generated",
+      "status_argument": "status",
+      "symbols": [
+        "scifort_quad_vec_f64"
+      ]
+    }
+  ],
+  "public_api_count": 2,
+  "source": "src/c_api/adaptive_quadrature_bridge.f90",
+  "source_sha256": "ef73d1a5e8bb91d3aff064d0300230117139c6a3ff90d4b2cc8027713952ff5b"
+}

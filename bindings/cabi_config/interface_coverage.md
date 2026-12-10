@@ -4,15 +4,17 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4025 |
+| exports | 4027 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2727 |
+| array_adapters | 2729 |
 | elementwise | 1192 |
-| python | 3932 |
+| python | 3934 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
+| scifort_adaptive_quadrature_bridge | adaptive_quad |  |  | scifort_quad_f64 |  | adaptive_quadrature.quad |
+| scifort_adaptive_quadrature_bridge | adaptive_quad_vec |  |  | scifort_quad_vec_f64 |  | adaptive_quadrature.quad_vec |
 | scifort_airy | ai_zeros |  |  | scifort_ai_zeros_f64 |  | airy_zeros.ai_zeros |
 | scifort_airy | airy |  |  |  |  |  |
 | scifort_airy | airy_status_invalid_argument |  |  |  |  |  |

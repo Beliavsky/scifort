@@ -22371,6 +22371,37 @@
           "m": 2
         }
       }
+    },
+    "adaptive_quadrature": {
+      "manifests": [
+        "bindings/cabi_config/adaptive_quadrature.json"
+      ],
+      "prefix": "adaptive_",
+      "defaults": {
+        "adaptive_quad": {
+          "epsabs": 1.49e-08,
+          "epsrel": 1.49e-08,
+          "limit": 50,
+          "has_points": 0,
+          "weight": 0,
+          "wvar": 0.0,
+          "wvar2": 0.0,
+          "limlst": 50,
+          "maxp1": 50
+        },
+        "adaptive_quad_vec": {
+          "epsabs": 1e-200,
+          "epsrel": 1e-08,
+          "limit": 10000,
+          "has_points": 0,
+          "norm": 0
+        }
+      },
+      "output_dimensions": {
+        "adaptive_quad_vec": {
+          "m": 1
+        }
+      }
     }
   },
   "reduction_facades": {

@@ -215,6 +215,9 @@ class CallbackFrame:
     _scalar_vector_signature = C.CFUNCTYPE(C.c_double, C.c_double, C.c_int,
                                          C.POINTER(C.c_double), C.c_void_p)
 
+    _vector_output_signature = C.CFUNCTYPE(C.c_int, C.c_double, C.c_int,
+                                          C.POINTER(C.c_double), C.c_void_p)
+
     def __init__(self):
         self.functions = []
         self.error = None
@@ -222,6 +225,8 @@ class CallbackFrame:
     def wrap(self, function, name, signature='real_vector_to_real', state_length=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature == 'real_to_real_vector':
+            return self._wrap_vector_output(function,name)
         if signature == 'state_to_real_vector':
             return self._wrap_fill(function, name, state_length)
         if signature == 'real_to_real':
@@ -279,6 +284,24 @@ class CallbackFrame:
                 self.error = error
                 return float('nan')
         callback = (self._scalar_vector_signature if with_vector else self._scalar_signature)(invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_vector_output(self,function,name):
+        def invoke(value,count,pointer,context):
+            if self.error is not None:return 1
+            try:
+                if count<0 or count and not pointer:
+                    raise ValueError('native callback supplied invalid output storage')
+                result=np.asarray(function(float(value)))
+                if result.shape!=(count,) or result.dtype.kind not in 'biuf':
+                    raise TypeError(f'{name} must return a real vector of shape ({count},)')
+                if count:np.copyto(np.ctypeslib.as_array(pointer,shape=(count,)),result)
+                return 0
+            except BaseException as error:
+                self.error=error
+                return 1
+        callback=self._vector_output_signature(invoke)
         self.functions.append(callback)
         return callback
 

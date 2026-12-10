@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "dependencies": [
+    {
+      "name": "quadpack",
+      "url": "https://github.com/jacobwilliams/quadpack.git",
+      "revision": "ab42d50794280a8e7996f2ee4cda1f8753dfde5b",
+      "directory": "build/cabi-dependencies/quadpack",
+      "license_file": "LICENSE",
+      "license_sha256": "f38966793afb5b11d5cc07398324bf866fff4fb88bb41c26c5b1f896b7a69be9",
+      "files": {
+        "src/quadpack.F90": {
+          "sha256": "dcc28dbacb0dc0030b52eba6d8adcc01b27ee063a49d600faaf2f7062f1f5654",
+          "modules": [
+            "quadpack"
+          ],
+          "uses": [
+            "quadpack_single",
+            "quadpack_double",
+            "quadpack_quad"
+          ],
+          "includes": [],
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ]
+        },
+        "src/quadpack_single.F90": {
+          "sha256": "26b88a2c02fa994b127b6313aa3080c921fbf0ea2b278ae34e94fe70037deb18",
+          "modules": [
+            "quadpack_single"
+          ],
+          "uses": [
+            "iso_fortran_env"
+          ],
+          "includes": [
+            "src/quadpack_generic.F90"
+          ],
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ]
+        },
+        "src/quadpack_double.F90": {
+          "sha256": "5c01c420405b15aa3dac881671644b62857a33353b4d0f18cc9d6fb948b1d10d",
+          "modules": [
+            "quadpack_double"
+          ],
+          "uses": [
+            "iso_fortran_env"
+          ],
+          "includes": [
+            "src/quadpack_generic.F90"
+          ],
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ]
+        },
+        "src/quadpack_quad.F90": {
+          "sha256": "b43f71d197cd5f5d3d857466131fd1e6b6e88aa44890c291da21333b6a156e91",
+          "modules": [
+            "quadpack_quad"
+          ],
+          "uses": [
+            "iso_fortran_env"
+          ],
+          "includes": [
+            "src/quadpack_generic.F90"
+          ],
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ]
+        },
+        "src/quadpack_generic.F90": {
+          "sha256": "c99ab78b9639e4c66c82ae3acd56efcd53a50026d3b8993ce4737fbaa91e88e8",
+          "modules": [],
+          "uses": [],
+          "includes": [],
+          "flags": []
+        }
+      }
+    }
+  ]
+}

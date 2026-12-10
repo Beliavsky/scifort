@@ -48,10 +48,20 @@ def build(compiler='gfortran', checked=False, directory=None):
     digest.update(PLAN_PATH.read_bytes())
     for source in SOURCES:
         path = ROOT / source
+        if not path.is_file():
+            raise RuntimeError(f'{source} missing; run build_library.py --prepare-dependencies before building')
         normalized = path.read_text(encoding='utf-8').encode('utf-8')
         if hashlib.sha256(normalized).hexdigest() != PLAN['source_sha256'][source]:
             raise RuntimeError(f'{source} changed; regenerate the reviewed interface pipeline before building')
         digest.update(path.read_bytes())
+    for name, expected in PLAN.get('extra_input_sha256', {}).items():
+        path=ROOT/name
+        if not path.is_file():
+            raise RuntimeError(f'{name} missing; prepare declared external dependencies first')
+        normalized=path.read_text(encoding='utf-8').encode('utf-8')
+        if hashlib.sha256(normalized).hexdigest()!=expected:
+            raise RuntimeError(f'{name} changed; external dependency input hash mismatch')
+        digest.update(normalized)
     directory = Path(directory) if directory else ROOT / 'build/python-bindings' / digest.hexdigest()[:16]
     directory = directory.resolve()
     directory.mkdir(parents=True, exist_ok=True)
@@ -65,9 +75,24 @@ def build(compiler='gfortran', checked=False, directory=None):
         # Keep the final basename in the DLL import table while publishing atomically.
         with tempfile.TemporaryDirectory(prefix='link-', dir=directory) as staging:
             temporary = Path(staging) / library.name
+            prebuilt=set()
+            def visit(source):
+                if source in prebuilt:return
+                prebuilt.add(source)
+                for dependency in PLAN['dependencies'][source]:visit(dependency)
+            for source in PLAN.get('source_flags',{}):visit(source)
+            objects=[]
+            compile_flags=[f for f in flags if f!='-shared']
+            for source in SOURCES:
+                if source not in prebuilt:continue
+                obj=Path(staging)/(hashlib.sha256(source.encode()).hexdigest()[:16]+'.o')
+                run_compiler(compiler,[*compile_flags,*PLAN.get('source_flags',{}).get(source,[]),
+                    '-J',str(directory),'-I',str(directory),'-c',str(ROOT/source),'-o',str(obj)],
+                    cwd=directory,staging=staging)
+                objects.append(str(obj))
             run_compiler(compiler, [*flags, '-J', str(directory), '-I', str(directory),
-                                   *[str(ROOT / p) for p in SOURCES], '-o', str(temporary)],
-                         cwd=directory, staging=staging)
+                                   *objects,*[str(ROOT / p) for p in SOURCES if p not in prebuilt],
+                                   '-o', str(temporary)], cwd=directory, staging=staging)
             temporary.replace(library)
             cache.write_text(json.dumps(metadata, indent=2)+'\n', encoding='utf-8')
     return library, metadata
@@ -77,8 +102,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--compiler', default=os.environ.get('FC', 'gfortran'))
     parser.add_argument('--checked', action='store_true')
+    parser.add_argument('--prepare-dependencies', action='store_true')
     parser.add_argument('--directory', type=Path)
     args = parser.parse_args()
+    if args.prepare_dependencies:
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('cabi_external_sources',
+            ROOT/'tools/cabi_generator/external_sources.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        module.prepare(ROOT/'bindings/cabi_config/external_sources.json',ROOT)
     library, _ = build(args.compiler, args.checked, args.directory)
     print(library)
 

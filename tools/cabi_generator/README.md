@@ -2171,3 +2171,67 @@ with C11/C++11/Python clients, nondefault lower bounds, missing/wrong allocation
 empty axes, negative extents and unchanged buffers on error. A separate compiled
 rank-fifteen complex fixture covers nonallocatable outputs and oversized counts.
 SciFort's consuming policies remain in its manifests, bridges and Python facade.
+
+
+## Explicit external source inputs
+
+A pipeline may name an `external_sources` JSON configuration in addition to its
+ordinary `source_directories`. This is opt-in support for reviewed dependencies
+that use preprocessing/includes. Generation never runs a preprocessor or guesses
+conditional module dependencies. Each external file records its normalized UTF-8
+text SHA-256, explicit module providers/uses, included inputs and compiler flags.
+The consuming project reviews those declarations against its exact selected
+upstream revision. Unknown or modified inputs are errors, not auto-updated hashes.
+
+The external configuration has `schema_version: 1` and a nonempty `dependencies`
+list. Each dependency requires `name`, `url`, full 40-hex `revision`, a relative
+checkout `directory`, `license_file`, `license_sha256`, and a `files` mapping.
+Every file record requires `sha256`, `modules`, `uses`, `includes` and `flags`.
+Names in `includes` reference other declared files in that dependency; included
+files have an empty module list. Module/USE names are lowercase identifiers.
+Flags are separate compiler arguments; no shell expansion is performed. Paths
+must stay inside the declared checkout, which must stay inside the project root.
+Source roots still reject implicit preprocessing/INCLUDE inputs without these
+explicit records.
+
+`external_sources.py CONFIG --prepare --root PROJECT` is an explicit standard-
+library-only Git preparer. It validates source/license content before publishing
+new checkouts, checks existing revisions and refuses to reset or overwrite
+modified recorded files. Without `--prepare` it only verifies files. Generator
+and `--check` modes never clone dependencies. Origin, pin, license and numerical
+validation remain the consuming project's responsibility; a verified hash alone
+does not establish numerical quality or a compatible license.
+
+The generated build plan records `external_dependencies`, `extra_input_sha256`
+for includes/licenses and `source_flags` for selected source files. Consumers
+must verify these hashes and include them in build keys. When compiling flagged
+sources separately, build their full module dependency closure first; normal
+sources depending on them must find the resulting module files. Compiler options
+are consumer/compiler-specific configuration, never hardcoded package policy in
+the generator. The independent `test_external_sources.py` fixture checks module
+ordering, real CPP compilation, changed/missing inputs, local pinned Git cloning
+and preservation of user modifications. The consuming project's builder tests
+cover option-specific compilation and include invalidation.
+
+## Scalar-input/vector-output callbacks
+
+The reviewed signature `real_to_real_vector` wraps a local non-pure abstract
+`subroutine mapping(x, values)` with scalar `real(kind), intent(in)` and rank-one
+assumed-shape `real(kind), intent(out)` declarations. Configure `interface`,
+`signature`, `context` and a positive C-int `error_status`. Its C signature is
+`int mapping(double x, int count, double *values, void *context)`. Context is
+borrowed and may be null. Fill all requested entries and return zero; never retain
+scratch storage or unwind exceptions across Fortran. Count may be zero. A count
+exceeding C int range fails before narrowing or invoking foreign code.
+
+A nonzero C callback status sets the configured call-level failure, skips later
+foreign callbacks in that call and supplies NaNs while native execution finishes.
+All ordinary output buffers/scalars are staged and preserved on callback failure.
+Python exposes `func(float_point) -> real_vector`; it validates exact requested
+shape and numeric type, copies into native scratch, and defers the original
+`BaseException` until native return. User-context side effects are outside buffer
+rollback. No integration-specific statuses, dimensions or stopping rules are
+embedded in this transport. The independent `test_vector_output_callbacks.py`
+fixture compiles checked/optimized C11, C++11 and Python calls, including empty
+vectors, partial C failure, supplied-buffer canaries, invalid results, recovery,
+nested calls and independent concurrency.

@@ -5723,3 +5723,8 @@ Sampled-data integration, fixed scalar-callback Gaussian quadrature and both
 Newton-Cotes forms are available through `api.integrate`; see
 [quadrature interfaces](../../docs/quadrature_c_api.md) for shapes, native status
 codes and focused validation commands.
+
+Adaptive `api.integrate.quad` and `quad_vec` include weighted/infinite integration
+and reviewed vector callbacks. A fresh development build needs the explicit
+[QUADPACK preparation step](../../docs/adaptive_quadrature_c_api.md#reproducible-external-dependency-inputs).
+Generation never downloads dependencies automatically.

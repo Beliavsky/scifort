@@ -1,5 +1,6 @@
 {
   "array_groups": [
+    "adaptive_quadrature",
     "airy_values",
     "airy_zeros",
     "associated_legendre_values",
@@ -631,6 +632,14 @@
       "src/c_api/zipfian_probability_bridge.f90",
       "src/kinds.f90"
     ],
+    "build/cabi-dependencies/quadpack/src/quadpack.F90": [
+      "build/cabi-dependencies/quadpack/src/quadpack_double.F90",
+      "build/cabi-dependencies/quadpack/src/quadpack_quad.F90",
+      "build/cabi-dependencies/quadpack/src/quadpack_single.F90"
+    ],
+    "build/cabi-dependencies/quadpack/src/quadpack_double.F90": [],
+    "build/cabi-dependencies/quadpack/src/quadpack_quad.F90": [],
+    "build/cabi-dependencies/quadpack/src/quadpack_single.F90": [],
     "src/association_extended.f90": [
       "src/descriptive.f90",
       "src/kinds.f90",
@@ -640,6 +649,12 @@
       "src/stats/student_t.f90"
     ],
     "src/binned_statistic.f90": [
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/c_api/adaptive_quadrature_bridge.f90": [
+      "src/integrate/quad_vec.f90",
+      "src/integrate/quadpack_wrapper.f90",
       "src/kinds.f90",
       "src/math.f90"
     ],
@@ -999,6 +1014,10 @@
       "src/math.f90",
       "src/random.f90",
       "src/stats/gaussian_kde.f90"
+    ],
+    "src/c_api/generated/adaptive_quadrature_generated.f90": [
+      "src/c_api/adaptive_quadrature_bridge.f90",
+      "src/kinds.f90"
     ],
     "src/c_api/generated/airy_values_generated.f90": [
       "src/c_api/airy_values_bridge.f90",
@@ -2990,6 +3009,16 @@
       "src/stats/hypergeom.f90",
       "src/stats/normal.f90"
     ],
+    "src/integrate/quad_vec.f90": [
+      "src/integrate/quadpack_wrapper.f90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
+    "src/integrate/quadpack_wrapper.f90": [
+      "build/cabi-dependencies/quadpack/src/quadpack.F90",
+      "src/kinds.f90",
+      "src/math.f90"
+    ],
     "src/integrate/quadrature.f90": [
       "src/kinds.f90",
       "src/math.f90",
@@ -4510,6 +4539,93 @@
       "src/math.f90"
     ]
   },
+  "external_dependencies": [
+    {
+      "directory": "build/cabi-dependencies/quadpack",
+      "files": {
+        "src/quadpack.F90": {
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ],
+          "includes": [],
+          "modules": [
+            "quadpack"
+          ],
+          "sha256": "dcc28dbacb0dc0030b52eba6d8adcc01b27ee063a49d600faaf2f7062f1f5654",
+          "uses": [
+            "quadpack_single",
+            "quadpack_double",
+            "quadpack_quad"
+          ]
+        },
+        "src/quadpack_double.F90": {
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ],
+          "includes": [
+            "src/quadpack_generic.F90"
+          ],
+          "modules": [
+            "quadpack_double"
+          ],
+          "sha256": "5c01c420405b15aa3dac881671644b62857a33353b4d0f18cc9d6fb948b1d10d",
+          "uses": [
+            "iso_fortran_env"
+          ]
+        },
+        "src/quadpack_generic.F90": {
+          "flags": [],
+          "includes": [],
+          "modules": [],
+          "sha256": "c99ab78b9639e4c66c82ae3acd56efcd53a50026d3b8993ce4737fbaa91e88e8",
+          "uses": []
+        },
+        "src/quadpack_quad.F90": {
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ],
+          "includes": [
+            "src/quadpack_generic.F90"
+          ],
+          "modules": [
+            "quadpack_quad"
+          ],
+          "sha256": "b43f71d197cd5f5d3d857466131fd1e6b6e88aa44890c291da21333b6a156e91",
+          "uses": [
+            "iso_fortran_env"
+          ]
+        },
+        "src/quadpack_single.F90": {
+          "flags": [
+            "-frecursive",
+            "-std=gnu"
+          ],
+          "includes": [
+            "src/quadpack_generic.F90"
+          ],
+          "modules": [
+            "quadpack_single"
+          ],
+          "sha256": "26b88a2c02fa994b127b6313aa3080c921fbf0ea2b278ae34e94fe70037deb18",
+          "uses": [
+            "iso_fortran_env"
+          ]
+        }
+      },
+      "license_file": "LICENSE",
+      "license_sha256": "f38966793afb5b11d5cc07398324bf866fff4fb88bb41c26c5b1f896b7a69be9",
+      "name": "quadpack",
+      "revision": "ab42d50794280a8e7996f2ee4cda1f8753dfde5b",
+      "url": "https://github.com/jacobwilliams/quadpack.git"
+    }
+  ],
+  "extra_input_sha256": {
+    "build/cabi-dependencies/quadpack/LICENSE": "f38966793afb5b11d5cc07398324bf866fff4fb88bb41c26c5b1f896b7a69be9",
+    "build/cabi-dependencies/quadpack/src/quadpack_generic.F90": "c99ab78b9639e4c66c82ae3acd56efcd53a50026d3b8993ce4737fbaa91e88e8"
+  },
   "families": [
     "alpha",
     "anglit",
@@ -4777,6 +4893,11 @@
     "cg_python_yulesimon_compat": "bindings/python/native/yulesimon_compat.f90",
     "cg_python_zipf_compat": "bindings/python/native/zipf_compat.f90",
     "cg_python_zipfian_compat": "bindings/python/native/zipfian_compat.f90",
+    "quadpack": "build/cabi-dependencies/quadpack/src/quadpack.F90",
+    "quadpack_double": "build/cabi-dependencies/quadpack/src/quadpack_double.F90",
+    "quadpack_quad": "build/cabi-dependencies/quadpack/src/quadpack_quad.F90",
+    "quadpack_single": "build/cabi-dependencies/quadpack/src/quadpack_single.F90",
+    "scifort_adaptive_quadrature_bridge": "src/c_api/adaptive_quadrature_bridge.f90",
     "scifort_airy": "src/special/airy.f90",
     "scifort_airy_values_bridge": "src/c_api/airy_values_bridge.f90",
     "scifort_alpha": "src/stats/alpha.f90",
@@ -4826,6 +4947,7 @@
     "scifort_burr12": "src/stats/burr12.f90",
     "scifort_burr12_probability_bridge": "src/c_api/burr12_probability_bridge.f90",
     "scifort_burr_probability_bridge": "src/c_api/burr_probability_bridge.f90",
+    "scifort_c_api_generated_adaptive_quadrature": "src/c_api/generated/adaptive_quadrature_generated.f90",
     "scifort_c_api_generated_airy_values": "src/c_api/generated/airy_values_generated.f90",
     "scifort_c_api_generated_airy_zeros": "src/c_api/generated/airy_zeros_generated.f90",
     "scifort_c_api_generated_alpha": "src/c_api/generated/alpha_generated.f90",
@@ -5273,6 +5395,8 @@
     "scifort_integer_sequences": "src/special/integer_sequences.f90",
     "scifort_integer_sequences_bridge": "src/c_api/integer_sequences_bridge.f90",
     "scifort_integrals_bridge": "src/c_api/integrals_bridge.f90",
+    "scifort_integrate_quad_vec": "src/integrate/quad_vec.f90",
+    "scifort_integrate_quadpack": "src/integrate/quadpack_wrapper.f90",
     "scifort_integrate_quadrature": "src/integrate/quadrature.f90",
     "scifort_invgamma": "src/stats/invgamma.f90",
     "scifort_invgamma_probability_bridge": "src/c_api/invgamma_probability_bridge.f90",
@@ -5521,6 +5645,24 @@
   },
   "pipeline_config": "bindings/cabi_config/pipeline.json",
   "schema_version": 1,
+  "source_flags": {
+    "build/cabi-dependencies/quadpack/src/quadpack.F90": [
+      "-frecursive",
+      "-std=gnu"
+    ],
+    "build/cabi-dependencies/quadpack/src/quadpack_double.F90": [
+      "-frecursive",
+      "-std=gnu"
+    ],
+    "build/cabi-dependencies/quadpack/src/quadpack_quad.F90": [
+      "-frecursive",
+      "-std=gnu"
+    ],
+    "build/cabi-dependencies/quadpack/src/quadpack_single.F90": [
+      "-frecursive",
+      "-std=gnu"
+    ]
+  },
   "source_sha256": {
     "bindings/python/native/alpha_compat.f90": "5c6c78550205ed4f0f3e35e926f7687c98221dc8214400c038c42b8a9156107f",
     "bindings/python/native/anglit_compat.f90": "66582ba4135bb5b7f439180ca69d624a5ec871c2adbe3cb44ed05570f2b9c968",
@@ -5654,8 +5796,13 @@
     "bindings/python/native/yulesimon_compat.f90": "7b061591cf5fd0669ce276d20ec6192a82cc8e3624b840d4b59eb0571c08215d",
     "bindings/python/native/zipf_compat.f90": "0f451348f5aad4f393002fdaeb3d59718a9a03de8a1233656c24a749c0bbe7ea",
     "bindings/python/native/zipfian_compat.f90": "5b8a32bbc2035817257e56c7cdc821af850bc7bb75b35842f66107511229f7b4",
+    "build/cabi-dependencies/quadpack/src/quadpack.F90": "dcc28dbacb0dc0030b52eba6d8adcc01b27ee063a49d600faaf2f7062f1f5654",
+    "build/cabi-dependencies/quadpack/src/quadpack_double.F90": "5c01c420405b15aa3dac881671644b62857a33353b4d0f18cc9d6fb948b1d10d",
+    "build/cabi-dependencies/quadpack/src/quadpack_quad.F90": "b43f71d197cd5f5d3d857466131fd1e6b6e88aa44890c291da21333b6a156e91",
+    "build/cabi-dependencies/quadpack/src/quadpack_single.F90": "26b88a2c02fa994b127b6313aa3080c921fbf0ea2b278ae34e94fe70037deb18",
     "src/association_extended.f90": "27e3bf32e76f5387eae2781def97f9658253d147e0c1b3c37cc0e6614105a924",
     "src/binned_statistic.f90": "2dfd0e986356ed6cc88fcfd9579a17a8c230043a759e13e8211ce931a7718ffd",
+    "src/c_api/adaptive_quadrature_bridge.f90": "ef73d1a5e8bb91d3aff064d0300230117139c6a3ff90d4b2cc8027713952ff5b",
     "src/c_api/airy_values_bridge.f90": "8ebeb28173a4a8bad85ace333e2d8e2aa491471b66d211322f1a1a8cbfe3e396",
     "src/c_api/alpha_probability_bridge.f90": "427df81a6fdf88aeda2be182019b2d47198c4cbafb40f3115ac1362f140493dc",
     "src/c_api/anglit_probability_bridge.f90": "e606ebe699e7d94c1de2b4f8b10537928cc8fc7bf62cb85884fbea91de1f1a92",
@@ -5732,6 +5879,7 @@
     "src/c_api/foldnorm_probability_bridge.f90": "af28298eb14ddfd15781e5eca85bf03577075a362efeb2ab9fae8d421abf2e35",
     "src/c_api/gausshyper_probability_bridge.f90": "27ad9fbbb53af6db37462c93226d63aef09da553636bc68db6a7f5e77cc04a80",
     "src/c_api/gaussian_kde_bridge.f90": "f1649edbafd3f5b327210d46a371c0f6c7e329348dfb0080fc78983fc8edda5e",
+    "src/c_api/generated/adaptive_quadrature_generated.f90": "526654aded2e8dfdf61e054c2ec9830a096099ee4065a3eaf5281adf62b0788d",
     "src/c_api/generated/airy_values_generated.f90": "d8ecfb5f234b265c2561738963e372f0ebf2635dde1e1c3f7040694b3d000a82",
     "src/c_api/generated/airy_zeros_generated.f90": "d20d390b157e85159da9fa84a5820f7e0b2e903485f19301f8d03d0ef18f27dc",
     "src/c_api/generated/alpha_generated.f90": "ef55e9050c8e149a8dab05b6c7b17821b877e023d439dba217783375adbc2b46",
@@ -6166,6 +6314,8 @@
     "src/goodness_of_fit.f90": "259e645e21fede45f5501fb19bbfc70467ee19ef44ce228f59c2818b350a8dbc",
     "src/hypothesis.f90": "58107db0ba87b8e789756c754ce40a98e4dd96f7c3d298c376719fedfbd90fb4",
     "src/hypothesis_extended.f90": "2b97bae1cdafaca5b680f3433331c6107452ae1f6f4210abd2c82a5bcabfcc85",
+    "src/integrate/quad_vec.f90": "6f512aa8dda3803c8c9048d870cca950706122ae03f2d2378cae0d81e5773b1b",
+    "src/integrate/quadpack_wrapper.f90": "1d7e2d7fe87dd5bf7762a747e1f2cff099a441f1b293acecdc120edb0a70ea9d",
     "src/integrate/quadrature.f90": "01b60e65a00b7bf7188173e680f910818f946dc4199b84406db263301188a7aa",
     "src/kinds.f90": "afbca1b088e17f5c0ff7930c693e9ae9e0b699b31a826cb25bc139597fe66f46",
     "src/likelihood.f90": "2003f16a1d1e43e66b098df49e88c75ce4fbf4fb05150d3c01b76e4144f92a73",
@@ -6789,6 +6939,14 @@
     "src/stats/zipfian.f90",
     "src/c_api/zipfian_probability_bridge.f90",
     "bindings/python/native/zipfian_compat.f90",
+    "build/cabi-dependencies/quadpack/src/quadpack_double.F90",
+    "build/cabi-dependencies/quadpack/src/quadpack_quad.F90",
+    "build/cabi-dependencies/quadpack/src/quadpack_single.F90",
+    "build/cabi-dependencies/quadpack/src/quadpack.F90",
+    "src/integrate/quadpack_wrapper.f90",
+    "src/integrate/quad_vec.f90",
+    "src/c_api/adaptive_quadrature_bridge.f90",
+    "src/c_api/generated/adaptive_quadrature_generated.f90",
     "src/special/bessel_jy.f90",
     "src/special/bessel_i.f90",
     "src/special/bessel_order.f90",
