@@ -1,3 +1,19 @@
+## 2026-12-09 - Multi-sample hypothesis interfaces
+
+- Add classical/Welch ANOVA, Bartlett, Levene, Fligner, Kruskal-Wallis and
+  Friedman C/Python interfaces; the hypothesis facade now provides 19 methods.
+- Pack independently sized groups without padding; preserve paired subject
+  coordinates for Friedman, axis reductions, broadcasting and NaN omission.
+  Validate native integer products and stage all caller-owned outputs.
+- Document shape/size constraints in six native tests and four private group
+  helpers. Preserve numerical statements and shared generator/runtime code.
+  Document native trimmed-center and degenerate-variance compatibility limits.
+- Add independent SciPy/formula references and native/C/C++ callers, extending
+  the cached focused fixture with the two group adapters. Validation details
+  and exact commands are in `docs/hypothesis_groups_c_api.md`.
+- All 26 focused tests pass in checked and optimized Windows builds; all 1,215
+  generated artifacts pass consistency checking.
+
 ## 2026-12-09 - Rank and categorical hypothesis interfaces
 
 - Add ranksums, Wilcoxon, chi-square, power-divergence, Fisher exact and

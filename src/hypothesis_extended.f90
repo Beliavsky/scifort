@@ -209,7 +209,10 @@ contains
     end function ranksums
 
     function kruskal(groups) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! two or more independent samples
+        !! k=size(groups)>=2; each group owns an allocated, nonempty values vector.
+        !! n_i=size(groups(i)%values); total=sum(n_i) must fit a default integer.
+        !! Tie multiplicity cubed and twice total must fit a default integer.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent sample groups
         type(kruskal_result) :: result_value
 
         integer :: i
@@ -269,7 +272,10 @@ contains
     end function kruskal
 
     function friedmanchisquare(samples) result(result_value)
-        real(dp), intent(in) :: samples(:, :) !! rows are repeated samples; columns are subjects/blocks
+        !! k=size(samples,1)>=3; n=size(samples,2)>=1 for valid results.
+        !! Native integer products k*(k*k-1)*n and k*n*(k+1) must fit.
+        !! Rows are conditions; columns are paired subjects/blocks.
+        real(dp), intent(in) :: samples(:, :) !! shape (k,n); paired repeated samples
         type(friedmanchisquare_result) :: result_value
 
         integer :: i
@@ -732,7 +738,10 @@ contains
     end function chi2_contingency
 
     function f_oneway(groups, equal_var) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! two or more independent samples
+        !! k=size(groups)>=2; each group owns an allocated, nonempty values vector.
+        !! n_i=size(groups(i)%values); total=sum(n_i) must fit a default integer.
+        !! Welch requires every n_i>=2 and k*k-1 to fit a default integer.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent sample groups
         logical, intent(in), optional :: equal_var !! pooled ANOVA when true, Welch when false
         type(f_oneway_result) :: result_value
 
@@ -841,7 +850,10 @@ contains
     end function f_oneway
 
     function bartlett(groups) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! two or more independent samples
+        !! k=size(groups)>=2; each group owns an allocated, nonempty values vector.
+        !! n_i=size(groups(i)%values); total=sum(n_i) must fit a default integer.
+        !! Every n_i>=2 with finite positive variance for valid results.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent sample groups
         type(bartlett_result) :: result_value
 
         integer :: i
@@ -888,9 +900,12 @@ contains
     end function bartlett
 
     function levene(groups, center, proportiontocut) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! two or more independent samples
-        character(len=*), intent(in), optional :: center !! median, mean, or trimmed
-        real(dp), intent(in), optional :: proportiontocut !! trim fraction per tail, default 0.05
+        !! k=size(groups)>=2; each group owns an allocated, nonempty values vector.
+        !! n_i=size(groups(i)%values); total=sum(n_i) must fit a default integer.
+        !! Trimming discards tail observations for the center only, then uses all deviations.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent sample groups
+        character(len=*), intent(in), optional :: center !! median (default), mean, or trimmed
+        real(dp), intent(in), optional :: proportiontocut !! per-tail center trim in [0,0.5), default 0.05
         type(levene_result) :: result_value
 
         character(len=7) :: selected_center
@@ -946,9 +961,13 @@ contains
     end function levene
 
     function fligner(groups, center, proportiontocut) result(result_value)
-        type(sample_group), intent(in) :: groups(:) !! two or more independent samples
-        character(len=*), intent(in), optional :: center !! median, mean, or trimmed
-        real(dp), intent(in), optional :: proportiontocut !! trim fraction per tail, default 0.05
+        !! k=size(groups)>=2; each group owns an allocated, nonempty values vector.
+        !! n_i=size(groups(i)%values); total=sum(n_i) must fit a default integer.
+        !! Twice total must fit a default integer for pooled average ranks.
+        !! Trimming discards tail observations for the center only, then uses all deviations.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); independent sample groups
+        character(len=*), intent(in), optional :: center !! median (default), mean, or trimmed
+        real(dp), intent(in), optional :: proportiontocut !! per-tail center trim in [0,0.5), default 0.05
         type(fligner_result) :: result_value
 
         character(len=7) :: selected_center
@@ -1400,7 +1419,8 @@ contains
     end function valid_center
 
     function valid_groups(groups, min_groups, allow_singletons) result(valid)
-        type(sample_group), intent(in) :: groups(:) !! group collection to validate
+        !! k=size(groups)>=0; unallocated and empty components are invalid.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); sample groups
         integer, intent(in) :: min_groups !! minimum number of groups
         logical, intent(in) :: allow_singletons !! whether one-observation groups are valid
         logical :: valid
@@ -1426,7 +1446,9 @@ contains
     end function valid_groups
 
     pure function total_group_size(groups) result(total)
-        type(sample_group), intent(in) :: groups(:) !! allocated sample groups
+        !! k=size(groups); each values component must be allocated.
+        !! k>=0; the sum of component lengths must fit a default integer.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); sample groups
         integer :: total
 
         integer :: i
@@ -1438,7 +1460,9 @@ contains
     end function total_group_size
 
     function all_groups_constant(groups) result(all_constant)
-        type(sample_group), intent(in) :: groups(:) !! allocated sample groups
+        !! k=size(groups); each values component must be allocated.
+        !! k>=0; each existing component is nonempty; an empty collection returns true.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); sample groups
         logical :: all_constant
 
         integer :: i
@@ -1453,7 +1477,9 @@ contains
     end function all_groups_constant
 
     function all_group_constants_equal(groups) result(all_equal)
-        type(sample_group), intent(in) :: groups(:) !! constant sample groups
+        !! k=size(groups); each values component must be allocated.
+        !! k>=0; each existing component is nonempty; an empty collection returns true.
+        type(sample_group), intent(in) :: groups(:) !! shape (k); sample groups
         logical :: all_equal
 
         integer :: i

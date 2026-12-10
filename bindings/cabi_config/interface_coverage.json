@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2644,
+    "array_adapters": 2650,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 3935,
-    "python": 3842,
+    "exports": 3941,
+    "python": 3848,
     "scalar": 1192
   },
   "procedures": [
@@ -17524,6 +17524,42 @@
       "module": "scifort_hypothesis_extended_bridge",
       "procedure": "slices_wilcoxon",
       "python": "hypothesis_slices.wilcoxon"
+    },
+    {
+      "array_adapter": "scifort_bartlett_slices_f64",
+      "module": "scifort_hypothesis_groups_bridge",
+      "procedure": "slices_bartlett",
+      "python": "hypothesis_slices.bartlett"
+    },
+    {
+      "array_adapter": "scifort_f_oneway_slices_f64",
+      "module": "scifort_hypothesis_groups_bridge",
+      "procedure": "slices_f_oneway",
+      "python": "hypothesis_slices.f_oneway"
+    },
+    {
+      "array_adapter": "scifort_fligner_slices_f64",
+      "module": "scifort_hypothesis_groups_bridge",
+      "procedure": "slices_fligner",
+      "python": "hypothesis_slices.fligner"
+    },
+    {
+      "array_adapter": "scifort_friedmanchisquare_slices_f64",
+      "module": "scifort_hypothesis_groups_bridge",
+      "procedure": "slices_friedmanchisquare",
+      "python": "hypothesis_slices.friedmanchisquare"
+    },
+    {
+      "array_adapter": "scifort_kruskal_slices_f64",
+      "module": "scifort_hypothesis_groups_bridge",
+      "procedure": "slices_kruskal",
+      "python": "hypothesis_slices.kruskal"
+    },
+    {
+      "array_adapter": "scifort_levene_slices_f64",
+      "module": "scifort_hypothesis_groups_bridge",
+      "procedure": "slices_levene",
+      "python": "hypothesis_slices.levene"
     },
     {
       "bulk": "scifort_hypsecant_cdf_vec_f64",

@@ -22226,7 +22226,8 @@
     "hypothesis_slices": {
       "manifests": [
         "bindings/cabi_config/hypothesis.json",
-        "bindings/cabi_config/hypothesis_extended.json"
+        "bindings/cabi_config/hypothesis_extended.json",
+        "bindings/cabi_config/hypothesis_groups.json"
       ],
       "prefix": "slices_",
       "defaults": {}

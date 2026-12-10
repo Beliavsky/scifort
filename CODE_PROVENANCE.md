@@ -14289,3 +14289,22 @@ native executable tokens and imports are unchanged. Structured contracts are
 confined to six reviewed bridge procedures. Generator/runtime implementation
 and production build scripts are unchanged. See
 `docs/hypothesis_extended_c_api.md` for contracts and validation.
+
+## Multi-sample hypothesis interfaces
+
+The packed-group bridge, consuming manifest, Python facade additions and tests
+are original SciFort MIT integration code. They call the existing six numerical
+tests in `scifort_hypothesis_extended`; its numerical provenance and retained
+notices remain authoritative. No upstream implementation, coefficients or new
+dependencies are imported or adapted. Installed SciPy 1.15.3 public functions
+serve as independent test references; the Welch and trimmed-center checks
+evaluate the existing native mathematical formulas independently in Python.
+
+Numeric buffers cross the ABI, while native derived-type sample groups are
+constructed inside Fortran. Integer-product bounds, enum validation, omission,
+batch packing and output staging belong to the SciFort integration layer.
+The reusable generator and runtime are unchanged. Readable shape documentation
+covers six native tests and four private group helpers; native executable
+statements and imports are unchanged. Structured annotations remain confined
+to the six reviewed bridge entry points. The adapters preserve and document
+the native trimmed-center and zero-variance behavior.

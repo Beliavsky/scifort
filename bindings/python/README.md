@@ -5603,6 +5603,15 @@ returned for contingency tests. See the
 [rank and categorical contract](../../docs/hypothesis_extended_c_api.md) for
 native integer limits, method differences, layouts and focused checks.
 
+Six multi-sample methods bring this facade to nineteen methods: `f_oneway`
+(classical and Welch), `bartlett`, `levene`, `fligner`, `kruskal` and
+`friedmanchisquare`. Independent groups may have different sample lengths;
+paired Friedman conditions share subject coordinates and omit subjects together.
+All accept axes, retained-coordinate broadcasting, NaN policies and caller-owned
+outputs. See the [multi-sample contract](../../docs/hypothesis_groups_c_api.md)
+for packed ragged C layouts, integer safety limits, trimmed-center differences
+and focused validation commands.
+
 ## Descriptive statistics over array axes
 
 `api.descriptive` provides `sem`, `variation`, `iqr`, `median_abs_deviation`,

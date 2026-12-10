@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 3935 |
+| exports | 3941 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2644 |
+| array_adapters | 2650 |
 | elementwise | 1192 |
-| python | 3842 |
+| python | 3848 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2537,6 +2537,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_hypothesis_extended_bridge | slices_power_divergence |  |  | scifort_power_divergence_slices_f64 |  | hypothesis_slices.power_divergence |
 | scifort_hypothesis_extended_bridge | slices_ranksums |  |  | scifort_ranksums_slices_f64 |  | hypothesis_slices.ranksums |
 | scifort_hypothesis_extended_bridge | slices_wilcoxon |  |  | scifort_wilcoxon_slices_f64 |  | hypothesis_slices.wilcoxon |
+| scifort_hypothesis_groups_bridge | slices_bartlett |  |  | scifort_bartlett_slices_f64 |  | hypothesis_slices.bartlett |
+| scifort_hypothesis_groups_bridge | slices_f_oneway |  |  | scifort_f_oneway_slices_f64 |  | hypothesis_slices.f_oneway |
+| scifort_hypothesis_groups_bridge | slices_fligner |  |  | scifort_fligner_slices_f64 |  | hypothesis_slices.fligner |
+| scifort_hypothesis_groups_bridge | slices_friedmanchisquare |  |  | scifort_friedmanchisquare_slices_f64 |  | hypothesis_slices.friedmanchisquare |
+| scifort_hypothesis_groups_bridge | slices_kruskal |  |  | scifort_kruskal_slices_f64 |  | hypothesis_slices.kruskal |
+| scifort_hypothesis_groups_bridge | slices_levene |  |  | scifort_levene_slices_f64 |  | hypothesis_slices.levene |
 | scifort_hypsecant_probability_bridge | hypsecant_cdf | scifort_hypsecant_cdf_f64 | scifort_hypsecant_cdf_vec_f64 |  | scifort_hypsecant_cdf_elementwise_f64 | hypsecant.cdf |
 | scifort_hypsecant_probability_bridge | hypsecant_isf | scifort_hypsecant_isf_f64 | scifort_hypsecant_isf_vec_f64 |  | scifort_hypsecant_isf_elementwise_f64 | hypsecant.isf |
 | scifort_hypsecant_probability_bridge | hypsecant_logcdf | scifort_hypsecant_logcdf_f64 | scifort_hypsecant_logcdf_vec_f64 |  | scifort_hypsecant_logcdf_elementwise_f64 | hypsecant.logcdf |

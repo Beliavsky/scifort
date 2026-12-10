@@ -18,6 +18,9 @@ from scifort import _generated
 from scifort.hypothesis import Hypothesis
 
 class ExtendedTests(base.HypothesisTests):
+    roots = ('src/c_api/generated/hypothesis_generated.f90',
+             'src/c_api/generated/hypothesis_extended_generated.f90')
+
     @classmethod
     def setUpClass(cls):
         cls.compiler = shutil.which(os.environ.get('FC','gfortran'))
@@ -32,8 +35,8 @@ class ExtendedTests(base.HypothesisTests):
             if source in needed:return
             needed.add(source)
             for dep in PLAN['dependencies'][source]:visit(dep)
-        visit('src/c_api/generated/hypothesis_generated.f90')
-        visit('src/c_api/generated/hypothesis_extended_generated.f90')
+        for source in cls.roots:
+            visit(source)
         sources = [s for s in PLAN['sources'] if s in needed]
         version = base.run([cls.compiler,'--version'])
         key = cls.compiler+version+repr(cls.flags)

@@ -232,5 +232,6 @@
   "rank_circular_kstat.json",
   "descriptive_results.json",
   "hypothesis.json",
-  "hypothesis_extended.json"
+  "hypothesis_extended.json",
+  "hypothesis_groups.json"
 ]

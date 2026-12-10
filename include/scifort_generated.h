@@ -107,6 +107,7 @@
 #include "scifort_generated_hypergeom.h"
 #include "scifort_generated_hypothesis.h"
 #include "scifort_generated_hypothesis_extended.h"
+#include "scifort_generated_hypothesis_groups.h"
 #include "scifort_generated_hypsecant.h"
 #include "scifort_generated_integer_sequences.h"
 #include "scifort_generated_integrals.h"

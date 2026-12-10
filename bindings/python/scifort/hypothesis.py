@@ -55,6 +55,104 @@ class Hypothesis:
     def __init__(self, slices):
         self._slices = slices
 
+    def f_oneway(self, *samples, axis=0, equal_var=True, nan_policy='propagate',
+                 keepdims=False, out=None):
+        """Classical or Welch ANOVA over independently sized sample axes."""
+        return self._groups('f_oneway', samples, axis, nan_policy, keepdims, out,
+                            equal_var=_flag(equal_var, 'equal_var'))
+
+    def bartlett(self, *samples, axis=0, nan_policy='propagate', keepdims=False, out=None):
+        """Bartlett variance-homogeneity tests."""
+        return self._groups('bartlett', samples, axis, nan_policy, keepdims, out)
+
+    def levene(self, *samples, center='median', proportiontocut=.05, axis=0,
+               nan_policy='propagate', keepdims=False, out=None):
+        """Levene tests; trimming affects the center only (see the contract)."""
+        return self._centered_groups('levene', samples, center, proportiontocut,
+                                     axis, nan_policy, keepdims, out)
+
+    def fligner(self, *samples, center='median', proportiontocut=.05, axis=0,
+                nan_policy='propagate', keepdims=False, out=None):
+        """Fligner tests; trimming affects the center only (see the contract)."""
+        return self._centered_groups('fligner', samples, center, proportiontocut,
+                                     axis, nan_policy, keepdims, out)
+
+    def kruskal(self, *samples, axis=0, nan_policy='propagate', keepdims=False, out=None):
+        """Tie-corrected Kruskal-Wallis tests (packed length at most 1290)."""
+        return self._groups('kruskal', samples, axis, nan_policy, keepdims, out)
+
+    def friedmanchisquare(self, *samples, axis=0, nan_policy='propagate',
+                          keepdims=False, out=None):
+        """Paired conditions; omission removes a subject from every condition."""
+        return self._groups('friedmanchisquare', samples, axis, nan_policy, keepdims, out)
+
+    def _centered_groups(self, method, samples, center, proportiontocut, axis,
+                         nan_policy, keepdims, out):
+        centers = {'median': 0, 'mean': 1, 'trimmed': 2}
+        if not isinstance(center, str) or center not in centers:
+            raise ValueError('center must be median, mean or trimmed')
+        proportiontocut = _scalar(proportiontocut, 'proportiontocut')
+        if not math.isfinite(proportiontocut) or not 0 <= proportiontocut < .5:
+            raise ValueError('proportiontocut must be finite and in [0,0.5)')
+        return self._groups(method, samples, axis, nan_policy, keepdims, out,
+                            center_code=centers[center], proportiontocut=proportiontocut)
+
+    def _groups(self, method, samples, axis, nan_policy, keepdims, out, **options):
+        paired = method == 'friedmanchisquare'
+        if len(samples) < (3 if paired else 2):
+            raise ValueError('at least three paired conditions or two independent groups required')
+        originals = [_real(a) for a in samples]
+        if any(not 1 <= a.ndim <= 15 for a in originals):
+            raise ValueError('samples must have rank one through fifteen')
+        rank = max(a.ndim for a in originals)
+        arrays = [a.reshape((1,)*(rank-a.ndim)+a.shape) for a in originals]
+        axes = tuple(sorted(_axes(axis, rank)))
+        retained = tuple(i for i in range(rank) if i not in axes)
+        shape = np.broadcast_shapes(*(tuple(a.shape[i] for i in retained) for a in arrays))
+        rows = [math.prod(a.shape[i] for i in axes) for a in arrays]
+        if paired and any(any(a.shape[i] != arrays[0].shape[i] for i in axes) for a in arrays):
+            raise ValueError('paired conditions require identical reduced extents')
+        if not isinstance(keepdims, (bool, np.bool_)):
+            raise TypeError('keepdims must be boolean')
+        policies = {'propagate': 0, 'omit': 1, 'raise': 2}
+        if not isinstance(nan_policy, str) or nan_policy not in policies:
+            raise ValueError('nan_policy must be propagate, omit or raise')
+        columns = math.prod(shape)
+        total, k = sum(rows), len(arrays)
+        maximum = np.iinfo(np.intc).max
+        if max(k, columns, total, total*columns) > maximum or total > maximum//2:
+            raise ValueError('packed counts and native rank indices exceed the C-int range')
+        if method == 'kruskal' and total > 1290:
+            raise ValueError('native Kruskal tie products require packed length at most 1290')
+        if method == 'f_oneway' and not options['equal_var'] and k*k > maximum:
+            raise ValueError('native Welch group-count product exceeds the C-int range')
+        if paired and (k > 1290 or k*(k*k-1)*rows[0] > maximum):
+            raise ValueError('native Friedman integer products exceed the C-int range')
+        target = shape
+        if keepdims:
+            sizes = iter(shape)
+            target = tuple(1 if i in axes else next(sizes) for i in range(rank))
+        buffers = _buffers(out, target, dict.fromkeys(('statistic', 'pvalue'), np.float64), originals)
+        packed = []
+        for a, n in zip(arrays, rows):
+            expanded = list(a.shape)
+            for i, extent in zip(retained, shape): expanded[i] = extent
+            packed.append(np.array(np.transpose(np.broadcast_to(a, expanded), axes+retained).reshape(
+                (n, columns), order='F'), dtype=np.float64, order='F', copy=True))
+        if paired:
+            values = np.asfortranarray(np.stack(packed, axis=0))
+        else:
+            values = np.asfortranarray(np.concatenate(packed, axis=0))
+            options['lengths'] = np.asarray(rows, dtype=np.intc)
+        raw_out = {key: value.reshape(columns, order='F') for key, value in buffers.items()} if buffers else None
+        result = getattr(self._slices, method)(values, nan_policy=policies[nan_policy],
+                                              out=raw_out, **options)
+        if result.status == 2:
+            raise ValueError('observations contain NaN')
+        outputs = buffers if buffers else {key: value.reshape(target, order='F')
+                                          for key, value in result.outputs.items()}
+        return ArrayResult(result.status, outputs)
+
     def ranksums(self, x, y, alternative='two-sided', axis=0, nan_policy='propagate',
                   keepdims=False, out=None):
         """Normal rank-sum approximation without tie correction."""

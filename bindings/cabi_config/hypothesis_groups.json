@@ -1,0 +1,279 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/hypothesis_groups_bridge.f90",
+  "module": "scifort_hypothesis_groups_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_hypothesis_groups",
+  "header_guard": "SCIFORT_GENERATED_HYPOTHESIS_GROUPS_H",
+  "functions": {},
+  "subroutines": {
+    "slices_f_oneway": {
+      "symbol": "scifort_f_oneway_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 2
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native f_oneway over packed ragged groups with staged outputs."
+    },
+    "slices_bartlett": {
+      "symbol": "scifort_bartlett_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 2
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native bartlett over packed ragged groups with staged outputs."
+    },
+    "slices_levene": {
+      "symbol": "scifort_levene_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 2
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native levene over packed ragged groups with staged outputs."
+    },
+    "slices_fligner": {
+      "symbol": "scifort_fligner_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 2
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native fligner over packed ragged groups with staged outputs."
+    },
+    "slices_kruskal": {
+      "symbol": "scifort_kruskal_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_values",
+          "minimum": 0
+        },
+        {
+          "name": "n_groups",
+          "minimum": 2
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "values": [
+          "n_values",
+          "n_slices"
+        ],
+        "lengths": [
+          "n_groups"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native kruskal over packed ragged groups with staged outputs."
+    },
+    "slices_friedmanchisquare": {
+      "symbol": "scifort_friedmanchisquare_slices_f64",
+      "dimensions": [
+        {
+          "name": "n_groups",
+          "minimum": 3
+        },
+        {
+          "name": "n_subjects",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        }
+      ],
+      "shapes": {
+        "samples": [
+          "n_groups",
+          "n_subjects",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue"
+      ],
+      "output_error_status": 3,
+      "shape_contract": true,
+      "description": "Evaluate native Friedman tests over paired conditions and subjects."
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "values": "concatenated independent groups by column",
+    "lengths": "nonnegative group lengths summing to n_values",
+    "nan_policy": "0 propagate; 1 omit; 2 reject NaNs",
+    "statistic": "native test statistic",
+    "pvalue": "native upper-tail p-value",
+    "status": "0 success; 1 invalid call; 2 rejected NaN; 3 staged result mismatch",
+    "equal_var": "0 Welch ANOVA; 1 classical ANOVA",
+    "center_code": "0 median; 1 mean; 2 trimmed center",
+    "proportiontocut": "finite fraction trimmed from each tail of center calculation, in [0,0.5)",
+    "samples": "condition by subject by batch observations",
+    "n_groups": "number of groups or conditions",
+    "n_values": "packed observations per column",
+    "n_slices": "independent batch columns; zero permitted",
+    "n_subjects": "paired subjects per condition; zero permitted"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/hypothesis_groups_generated.f90",
+    "header": "include/scifort_generated_hypothesis_groups.h",
+    "coverage": "bindings/cabi_config/hypothesis_groups_coverage.json",
+    "shape_documentation": "docs/hypothesis_groups_shapes.md"
+  }
+}
