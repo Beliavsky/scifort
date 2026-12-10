@@ -26,7 +26,7 @@ extern "C" {
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * cdf_func ABI: double callback(double, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_cramervonmises_cdf_callback_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, double (*arg_cdf_func)(double, void *), void * arg_cdf_context, int arg_nan_policy, double * arg_statistic, double * arg_pvalue, int *arg_status);
@@ -41,7 +41,7 @@ void scifort_cramervonmises_cdf_callback_slices_f64(int arg_n_obs, int arg_n_sli
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * cdf_func ABI: double callback(double, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_ks_1samp_cdf_callback_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, double (*arg_cdf_func)(double, void *), void * arg_cdf_context, int arg_alternative_code, int arg_method_code, int arg_nan_policy, double * arg_statistic, double * arg_pvalue, double * arg_statistic_location, int * arg_statistic_sign, int *arg_status);
@@ -56,7 +56,7 @@ void scifort_ks_1samp_cdf_callback_slices_f64(int arg_n_obs, int arg_n_slices, c
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * cdf_func ABI: double callback(double, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_kstest_cdf_callback_slices_f64(int arg_n_obs, int arg_n_slices, const double * arg_x, double (*arg_cdf_func)(double, void *), void * arg_cdf_context, int arg_alternative_code, int arg_method_code, int arg_nan_policy, double * arg_statistic, double * arg_pvalue, double * arg_statistic_location, int * arg_statistic_sign, int *arg_status);

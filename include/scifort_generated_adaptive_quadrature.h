@@ -24,7 +24,7 @@ extern "C" {
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * f ABI: double callback(double, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_quad_f64(int arg_p, double (*arg_f)(double, void *), void * arg_context, double arg_a, double arg_b, const double * arg_points, double arg_epsabs, double arg_epsrel, int arg_limit, int arg_has_points, int arg_weight, double arg_wvar, double arg_wvar2, int arg_limlst, int arg_maxp1, double * arg_value, double * arg_abserr, int * arg_neval, int *arg_status);

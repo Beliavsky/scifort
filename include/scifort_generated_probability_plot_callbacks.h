@@ -24,7 +24,7 @@ extern "C" {
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * ppf_func ABI: double callback(double, int, const double *, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Scalar/vector callbacks borrow read-only parameter arrays; count may be zero.
  * Native parameter counts exceeding C int range return NaN without invoking the callback.
@@ -39,7 +39,7 @@ void scifort_ppcc_max_callback_f64(int arg_n, int arg_b, const double * arg_x, c
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * ppf_func ABI: double callback(double, int, const double *, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Scalar/vector callbacks borrow read-only parameter arrays; count may be zero.
  * Native parameter counts exceeding C int range return NaN without invoking the callback.
@@ -54,7 +54,7 @@ void scifort_ppcc_plot_callback_f64(int arg_n, int arg_g, const double * arg_x, 
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * ppf_func ABI: double callback(double, int, const double *, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Scalar/vector callbacks borrow read-only parameter arrays; count may be zero.
  * Native parameter counts exceeding C int range return NaN without invoking the callback.

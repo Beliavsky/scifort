@@ -5,7 +5,7 @@ from fparser.two.utils import walk
 
 
 def is_scalar(rule):
-    return rule['signature'] in ('real_to_real', 'real_and_vector_to_real')
+    return rule['signature'] in ('real_to_real', 'real_and_vector_to_real', 'reals_to_real')
 
 
 def has_vector(rule):
@@ -21,7 +21,11 @@ def validate(rule, module, kind):
         raise ValueError('scalar callbacks need a local abstract function interface')
     body = bodies[0]
     prefix, _, arguments, suffix = body.content[0].items
-    count = 2 if has_vector(rule) else 1
+    count = rule.get('arity') if rule['signature']=='reals_to_real' else 2 if has_vector(rule) else 1
+    if type(count) is not int or count not in (1,2,3):
+        raise ValueError('scalar callbacks support reviewed arities 1, 2 or 3')
+    if rule['signature']=='reals_to_real' and count not in (2,3):
+        raise ValueError('reals_to_real requires arity 2 or 3')
     if (prefix is not None or arguments is None or len(arguments.items) != count
             or suffix is None or suffix.items[0] is None or suffix.items[1] is not None):
         raise ValueError('scalar callbacks require the reviewed inputs and non-pure result(...)')
@@ -48,6 +52,16 @@ def validate(rule, module, kind):
 
 
 def declaration(signature, function, rule):
+    if rule['signature']=='reals_to_real':
+        args=[f'x{i+1}' for i in range(rule['arity'])]
+        return ['        abstract interface',
+                f"            function {signature}({', '.join(args)},context) result(value) bind(c)",
+                '                import c_double, c_ptr','                implicit none',
+                *[f'                real(c_double), value, intent(in) :: {a} !! scalar input {i+1}'
+                  for i,a in enumerate(args)],
+                '                type(c_ptr), value, intent(in) :: context !! borrowed context; may be null',
+                '                real(c_double) :: value','            end function','        end interface',
+                f'        procedure({signature}), pointer :: {function}']
     if has_vector(rule):
         return ['        abstract interface',
                 f'            function {signature}(x, count, params, context) result(value) bind(c)',
@@ -72,6 +86,14 @@ def declaration(signature, function, rule):
 
 
 def adapter(name, function, rule):
+    if rule['signature']=='reals_to_real':
+        args=[f'cg_x{i+1}' for i in range(rule['arity'])]
+        return [f"        recursive function {name}({', '.join(args)}) result(cg_value)",
+                *[f'            real(cg_kind), intent(in) :: {a} !! scalar input {i+1}'
+                  for i,a in enumerate(args)],
+                '            real(cg_kind) :: cg_value',
+                f"            cg_value={function}({', '.join(args)}, {rule['context']})",
+                f'        end function {name}']
     if has_vector(rule):
         return [f'        recursive function {name}(cg_x, cg_params) result(cg_value)',
                 '            real(cg_kind), intent(in) :: cg_x !! scalar input',

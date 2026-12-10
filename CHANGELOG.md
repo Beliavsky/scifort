@@ -1,3 +1,12 @@
+## 2026-12-10 - Reusable nested-callback transport
+
+- Extend the project-independent generator with two/three-scalar callbacks and
+  integer/vector callbacks producing two real scalar outputs with C status.
+- Generate C declarations, recursive Fortran adapters and Python callback
+  transport, including deferred exceptions and output preservation on failure.
+- Add independent checked/optimized C11, C++11 and Python integration fixtures;
+  retain existing callback contracts and keep numerical policies in consumers.
+
 ## 2026-12-10 - Tanh-sinh, QMC and multidimensional integration interfaces
 
 - Add reusable non-pure point-vector scalar callbacks and point-vector to

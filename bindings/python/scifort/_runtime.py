@@ -215,6 +215,10 @@ class CallbackFrame:
     _scalar_vector_signature = C.CFUNCTYPE(C.c_double, C.c_double, C.c_int,
                                          C.POINTER(C.c_double), C.c_void_p)
 
+    _multi_scalar_signatures = {
+        n:C.CFUNCTYPE(C.c_double,*([C.c_double]*n),C.c_void_p) for n in (2,3)}
+    _pair_output_signature = C.CFUNCTYPE(C.c_int,C.c_int,C.c_int,C.POINTER(C.c_double),
+                                       C.POINTER(C.c_double),C.POINTER(C.c_double),C.c_void_p)
     _vector_vector_signature = C.CFUNCTYPE(C.c_int, C.c_int, C.POINTER(C.c_double),
                                           C.c_int, C.POINTER(C.c_double), C.c_void_p)
     _vector_output_signature = C.CFUNCTYPE(C.c_int, C.c_double, C.c_int,
@@ -224,9 +228,13 @@ class CallbackFrame:
         self.functions = []
         self.error = None
 
-    def wrap(self, function, name, signature='real_vector_to_real', state_length=None):
+    def wrap(self, function, name, signature='real_vector_to_real', state_length=None, arity=None):
         if not callable(function):
             raise TypeError(f'{name} must be callable')
+        if signature == 'reals_to_real':
+            return self._wrap_reals(function,name,arity)
+        if signature == 'integer_and_vector_to_real_pair':
+            return self._wrap_pair(function,name)
         if signature == 'real_vector_to_real_vector':
             return self._wrap_vector_output(function,name,vector_input=True)
         if signature == 'real_to_real_vector':
@@ -288,6 +296,44 @@ class CallbackFrame:
                 self.error = error
                 return float('nan')
         callback = (self._scalar_vector_signature if with_vector else self._scalar_signature)(invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_reals(self,function,name,arity):
+        if type(arity) is not int or arity not in self._multi_scalar_signatures:
+            raise ValueError('multi-scalar callback arity must be 2 or 3')
+        def invoke(*arguments):
+            if self.error is not None:return float('nan')
+            try:
+                result=np.asarray(function(*(float(a) for a in arguments[:-1])))
+                if result.ndim or result.dtype.kind not in 'biuf':
+                    raise TypeError(f'{name} must return one real scalar')
+                return float(result)
+            except BaseException as error:
+                self.error=error
+                return float('nan')
+        callback=self._multi_scalar_signatures[arity](invoke)
+        self.functions.append(callback)
+        return callback
+
+    def _wrap_pair(self,function,name):
+        def invoke(index,count,pointer,first,second,context):
+            if self.error is not None:return 1
+            try:
+                if count<0 or count and not pointer or not first or not second:
+                    raise ValueError('native callback supplied invalid paired-output buffers')
+                vector=(np.ctypeslib.as_array(pointer,shape=(count,)).copy() if count else
+                        np.empty(0,dtype=np.float64))
+                vector.flags.writeable=False
+                result=np.asarray(function(int(index),vector))
+                if result.shape!=(2,) or result.dtype.kind not in 'biuf':
+                    raise TypeError(f'{name} must return a real pair')
+                first[0],second[0]=float(result[0]),float(result[1])
+                return 0
+            except BaseException as error:
+                self.error=error
+                return 1
+        callback=self._pair_output_signature(invoke)
         self.functions.append(callback)
         return callback
 
@@ -435,7 +481,7 @@ class ArrayGroup:
             if info['category'] == 'callback':
                 rule = spec['callbacks'][arg]
                 length = spec['state_codecs'][rule['state_codec']]['length'] if rule['signature'] == 'state_to_real_vector' else None
-                values[arg] = callback_frame.wrap(value, arg, rule['signature'], length)
+                values[arg] = callback_frame.wrap(value, arg, rule['signature'], length, rule.get('arity'))
                 values[rule['context']] = None
                 continue
             if info['category'] == 'handle':

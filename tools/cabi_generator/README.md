@@ -2275,3 +2275,44 @@ rules remain in consuming manifests/bridges/facades.
 Generated shape reports end with exactly one newline, including a final
 scalar-only procedure with no dimension table. The shape-contract tests cover
 this formatting case alongside array reports and documentation drift checks.
+
+## Multiple scalar inputs and paired scalar outputs
+
+`reals_to_real` supports a local non-pure abstract function with `result(...)`,
+two or three scalar `real(kind), intent(in)` inputs and a scalar real result.
+Configure `interface`, `signature`, `context` and integer `arity` (2 or 3),
+matching the native declaration. C receives the inputs as doubles by value,
+in declaration order, followed by the borrowed `void *context`; it returns a
+double. Python exposes `func(first, second[, third]) -> real_scalar`. Exceptions
+are deferred until native return, preserving the original exception object.
+The existing `real_to_real` signature retains its one-input contract.
+
+`integer_and_vector_to_real_pair` supports a local non-pure abstract subroutine
+with four arguments: default-integer scalar input, rank-one assumed-shape real
+input and two real scalar outputs. Configure `interface`, `signature`, `context`
+and positive C-int `error_status`. Its C callback signature is:
+
+```c
+int callback(int index, int count, const double *values,
+             double *first, double *second, void *context);
+```
+
+The integer is passed unchanged; the generator imposes no indexing convention
+or numerical meaning. Vector length may be zero. Oversized lengths or integer
+inputs outside C-int range fail before narrowing. Inputs are borrowed/read-only;
+write both scalar outputs and return zero. Do not retain pointers or unwind
+exceptions through Fortran. A nonzero callback status sets the configured
+failure, skips subsequent foreign callbacks in that call, and supplies NaNs
+while native execution finishes. Ordinary caller output buffers/scalars remain
+unchanged on this callback failure. Context side effects cannot be rolled back.
+
+Python exposes `func(integer, owned_readonly_vector) -> real_pair`, validates
+exact result shape `(2,)` and numeric type, and defers the original exception.
+Native adapters permit recursion; consuming native paths must also support it.
+The independent `tests/test_nested_callbacks.py` fixture compiles mixed arities
+and paired outputs in one module with checked/optimized Fortran, strict C11 and
+C++11 clients, and Python calls. It covers context separation, empty vectors,
+integer inputs, partial C failure, output canaries, invalid declarations/results,
+exception identity, nesting and independent concurrent calls. Numerical bounds,
+axis ordering and integration policies belong in consuming project bridges and
+facades. These protocols do not themselves add a new SciFort integration API.

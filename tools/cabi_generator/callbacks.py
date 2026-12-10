@@ -20,12 +20,14 @@ def prepare(policy, node, native_args, identifier, kind):
         if not isinstance(rule, dict):
             raise ValueError('callback rules must be objects')
         extra = ({'state_codec','error_status'} if rule.get('signature')=='state_to_real_vector' else
-                 {'error_status'} if rule.get('signature') in ('real_to_real_vector','real_vector_to_real_vector') else set())
+                 {'error_status'} if rule.get('signature') in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair') else
+                 {'arity'} if rule.get('signature')=='reals_to_real' else set())
         if (set(rule) != {'interface', 'signature', 'context'} | extra
                 or rule['signature'] not in ('real_vector_to_real', 'two_real_vectors_to_real',
                                              'state_to_real_vector', 'real_to_real',
                                              'real_and_vector_to_real', 'real_to_real_vector',
-                                             'real_vector_to_real_impure','real_vector_to_real_vector')):
+                                             'real_vector_to_real_impure','real_vector_to_real_vector',
+                                             'reals_to_real','integer_and_vector_to_real_pair')):
             raise ValueError('callbacks require interface, context and a reviewed signature')
         interface, context = identifier(rule['interface']), identifier(rule['context'])
         if context in native_args or context in contexts or context.startswith('cg_'):
@@ -95,6 +97,10 @@ def vector_count(rule):
 
 
 def c_parameters(rule):
+    if rule['signature']=='reals_to_real':
+        return ', '.join(['double']*rule['arity']+['void *'])
+    if rule['signature']=='integer_and_vector_to_real_pair':
+        return 'int, int, const double *, double *, double *, void *'
     if scalar_callbacks.is_scalar(rule):
         return 'double, int, const double *, void *' if scalar_callbacks.has_vector(rule) else 'double, void *'
     if rule['signature']=='real_vector_to_real_vector':
@@ -109,10 +115,10 @@ def local_name(callbacks, arg, role):
     """Reserve short internal names independently of native identifier lengths."""
     # Some compilers compare C-binding procedure-pointer names across host scopes.
     # Distinguish C signatures even when callback ordinals coincide in a module.
-    tag = {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
+    tag = 'reals'+str(callbacks[arg]['arity']) if callbacks[arg]['signature']=='reals_to_real' else {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
            'state_to_real_vector': 'fill', 'real_to_real': 'scalar',
            'real_and_vector_to_real': 'scalar_vector', 'real_to_real_vector': 'scalar_output',
-           'real_vector_to_real_impure':'impure_one','real_vector_to_real_vector':'vector_output'}[callbacks[arg]['signature']]
+           'real_vector_to_real_impure':'impure_one','real_vector_to_real_vector':'vector_output','integer_and_vector_to_real_pair':'pair_output'}[callbacks[arg]['signature']]
     return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
 
 
@@ -161,7 +167,7 @@ def adapters(callbacks, entry=None):
     for arg, rule in callbacks.items():
         adapter = local_name(callbacks, arg, 'callback')
         function = local_name(callbacks, arg, 'function')
-        if rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector'):
+        if rule['signature'] in ('real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair'):
             lines += fill_callbacks.adapter(adapter,function,rule)
             continue
         if fill_callbacks.is_fill(rule):

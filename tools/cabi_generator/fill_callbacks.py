@@ -3,13 +3,16 @@
 from fparser.two import Fortran2003 as F
 from fparser.two.utils import walk
 import vector_output_callbacks
+import pair_output_callbacks
 
 
 def is_fill(rule):
-    return rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector')
+    return rule['signature'] in ('state_to_real_vector','real_to_real_vector','real_vector_to_real_vector','integer_and_vector_to_real_pair')
 
 
 def validate(rule, module, kind, policy):
+    if pair_output_callbacks.is_pair(rule):
+        return pair_output_callbacks.validate(rule,module,kind)
     if vector_output_callbacks.is_output(rule):
         return vector_output_callbacks.validate(rule,module,kind)
     reference = rule['state_codec']
@@ -48,6 +51,8 @@ def validate(rule, module, kind, policy):
 
 
 def declaration(signature, function, rule):
+    if pair_output_callbacks.is_pair(rule):
+        return pair_output_callbacks.declaration(signature,function)
     if vector_output_callbacks.is_output(rule):
         return vector_output_callbacks.declaration(signature,function,rule)
     return ['        abstract interface',
@@ -64,6 +69,8 @@ def declaration(signature, function, rule):
 
 
 def adapter(name, function, rule, codec=None, aliases=None):
+    if pair_output_callbacks.is_pair(rule):
+        return pair_output_callbacks.adapter(name,function,rule)
     if vector_output_callbacks.is_output(rule):
         return vector_output_callbacks.adapter(name,function,rule)
     failure = str(rule['error_status'])+'_c_int'

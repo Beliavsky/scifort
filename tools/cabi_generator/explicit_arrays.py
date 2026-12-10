@@ -845,9 +845,10 @@ def emit(entry, index, config):
         header = [h.replace('Pure callback contract:', 'Pure scalar callback contract:') for h in header]
         header = [h.replace('Values are borrowed/read-only', 'Scalar-statistic inputs are borrowed/read-only')
                   for h in header]
-        header[-3:-3] = [
-            ' * State/output callbacks may update serialized state and generated values; return 0 on success.',
-            ' * Nonzero callback status or invalid returned state preserves caller state and all outputs.']
+        if any(r['signature']=='state_to_real_vector' for r in entry.get('callbacks',{}).values()):
+            header[-3:-3] = [
+                ' * State/output callbacks may update serialized state and generated values; return 0 on success.',
+                ' * Nonzero callback status or invalid returned state preserves caller state and all outputs.']
     if any(r['signature'] in ('real_to_real_vector','real_vector_to_real_vector') for r in entry.get('callbacks',{}).values()):
         has_state_callback=any(r['signature']=='state_to_real_vector'
                                for r in entry.get('callbacks',{}).values())
@@ -863,6 +864,12 @@ def emit(entry, index, config):
                 and 'Pure scalar callback contract:' not in h]
         header[-3:-3]=[' * Non-pure vector callbacks may update caller context; input vectors remain read-only.',
                        ' * Input vectors are borrowed for the callback only; never retain their pointers.']
+    if any(r['signature']=='integer_and_vector_to_real_pair' for r in entry.get('callbacks',{}).values()):
+        header=[h for h in header if 'Pure scalar callback contract:' not in h]
+        header[-3:-3]=[
+            ' * Integer/vector callbacks borrow read-only inputs and write two real scalar outputs.',
+            ' * Return 0 on success; nonzero status preserves caller outputs and returns configured error status.',
+            ' * Neither input nor output pointers may be retained; context side effects are not rolled back.']
     if any(callback_support.scalar_callbacks.is_scalar(r) for r in entry.get('callbacks', {}).values()):
         header = [h.replace('Values are borrowed/read-only', 'Vector inputs are borrowed/read-only')
                   .replace('Pure callback contract:', 'Pure vector callback contract:') for h in header]
@@ -870,7 +877,7 @@ def emit(entry, index, config):
             header = [h for h in header if 'Vector inputs are borrowed/read-only' not in h
                       and 'Pure vector callback contract:' not in h]
         header[-3:-3] = [
-            ' * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.',
+            ' * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.',
             ' * Callback side effects outside result buffers are not rolled back.']
         if any(callback_support.scalar_callbacks.has_vector(r) for r in entry['callbacks'].values()):
             header[-3:-3] = [

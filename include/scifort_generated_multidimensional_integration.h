@@ -69,7 +69,7 @@ void scifort_qmc_quad_f64(int arg_d, double (*arg_f)(int, const double *, void *
  * Callbacks are required, synchronous, and never retained; NULL returns invalid status.
  * Context may be NULL; its lifetime covers the call. Do not unwind exceptions through Fortran.
  * f ABI: double callback(double, void *).
- * Scalar callbacks receive one double by value; context changes follow the native non-pure contract.
+ * Scalar callback inputs are passed by value; context changes follow the native non-pure contract.
  * Callback side effects outside result buffers are not rolled back.
  * Other status/output behavior is inherited from the native procedure. */
 void scifort_tanhsinh_f64(double (*arg_f)(double, void *), void * arg_context, double arg_a, double arg_b, int arg_maxlevel, int arg_minlevel, double arg_atol, double arg_rtol, double * arg_value, double * arg_abserr, int * arg_neval, int *arg_status);
