@@ -1,10 +1,10 @@
 {
   "counts": {
-    "array_adapters": 2712,
+    "array_adapters": 2716,
     "bulk": 1192,
     "elementwise": 1192,
-    "exports": 4003,
-    "python": 3910,
+    "exports": 4007,
+    "python": 3914,
     "scalar": 1192
   },
   "procedures": [
@@ -24558,6 +24558,30 @@
       "module": "scifort_resampling_callbacks_bridge",
       "procedure": "callbacks_permutation_test",
       "python": "resampling_callbacks.permutation_test"
+    },
+    {
+      "array_adapter": "scifort_monte_carlo_one_callbacks_f64",
+      "module": "scifort_resampling_simulation_bridge",
+      "procedure": "simulation_monte_carlo_one",
+      "python": "resampling_simulation_callbacks.monte_carlo_one"
+    },
+    {
+      "array_adapter": "scifort_monte_carlo_two_callbacks_f64",
+      "module": "scifort_resampling_simulation_bridge",
+      "procedure": "simulation_monte_carlo_two",
+      "python": "resampling_simulation_callbacks.monte_carlo_two"
+    },
+    {
+      "array_adapter": "scifort_power_one_callbacks_f64",
+      "module": "scifort_resampling_simulation_bridge",
+      "procedure": "simulation_power_one",
+      "python": "resampling_simulation_callbacks.power_one"
+    },
+    {
+      "array_adapter": "scifort_power_two_callbacks_f64",
+      "module": "scifort_resampling_simulation_bridge",
+      "procedure": "simulation_power_two",
+      "python": "resampling_simulation_callbacks.power_two"
     },
     {
       "bulk": "scifort_rice_cdf_vec_f64",

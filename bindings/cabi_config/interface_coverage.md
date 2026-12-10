@@ -4,12 +4,12 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 
 | Interface | Count |
 | --- | ---: |
-| exports | 4003 |
+| exports | 4007 |
 | scalar | 1192 |
 | bulk | 1192 |
-| array_adapters | 2712 |
+| array_adapters | 2716 |
 | elementwise | 1192 |
-| python | 3910 |
+| python | 3914 |
 
 | Module | Export | Scalar C | Bulk C | Array adapter | Elementwise C | Python |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -3428,6 +3428,10 @@ Reviewed C batch and Python policy only; not a whole-project inventory.
 | scifort_resampling_callbacks_bridge | callbacks_bootstrap_percentile |  |  | scifort_bootstrap_percentile_callback_slices_f64 |  | resampling_callbacks.bootstrap_percentile |
 | scifort_resampling_callbacks_bridge | callbacks_bootstrap_two |  |  | scifort_bootstrap_two_callback_slices_f64 |  | resampling_callbacks.bootstrap_two |
 | scifort_resampling_callbacks_bridge | callbacks_permutation_test |  |  | scifort_permutation_test_callback_slices_f64 |  | resampling_callbacks.permutation_test |
+| scifort_resampling_simulation_bridge | simulation_monte_carlo_one |  |  | scifort_monte_carlo_one_callbacks_f64 |  | resampling_simulation_callbacks.monte_carlo_one |
+| scifort_resampling_simulation_bridge | simulation_monte_carlo_two |  |  | scifort_monte_carlo_two_callbacks_f64 |  | resampling_simulation_callbacks.monte_carlo_two |
+| scifort_resampling_simulation_bridge | simulation_power_one |  |  | scifort_power_one_callbacks_f64 |  | resampling_simulation_callbacks.power_one |
+| scifort_resampling_simulation_bridge | simulation_power_two |  |  | scifort_power_two_callbacks_f64 |  | resampling_simulation_callbacks.power_two |
 | scifort_rice_probability_bridge | rice_cdf | scifort_rice_cdf_f64 | scifort_rice_cdf_vec_f64 |  | scifort_rice_cdf_elementwise_f64 | rice.cdf |
 | scifort_rice_probability_bridge | rice_isf | scifort_rice_isf_f64 | scifort_rice_isf_vec_f64 |  | scifort_rice_isf_elementwise_f64 | rice.isf |
 | scifort_rice_probability_bridge | rice_logcdf | scifort_rice_logcdf_f64 | scifort_rice_logcdf_vec_f64 |  | scifort_rice_logcdf_elementwise_f64 | rice.logcdf |

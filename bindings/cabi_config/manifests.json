@@ -241,5 +241,6 @@
   "contingency.json",
   "multiple_comparisons.json",
   "binned_statistic.json",
-  "resampling_callbacks.json"
+  "resampling_callbacks.json",
+  "resampling_simulation.json"
 ]

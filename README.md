@@ -151,6 +151,9 @@ explicit RNG state, array axes and caller-owned results.
 Bootstrap and permutation methods also accept
 [custom statistics through generated callbacks](docs/resampling_callbacks_c_api.md),
 with exception rollback for RNG state and outputs.
+Four additional [generated simulation interfaces](docs/resampling_simulation_c_api.md)
+expose custom sample generators and statistic/test callbacks for Monte Carlo
+tests and power, through C and `api.resampling_simulation_callbacks`.
 
 [Association and regression interfaces](docs/association_c_api.md) provide
 ordinal correlations, Somers' D, ordinary/robust line fits, Brunner-Munzel

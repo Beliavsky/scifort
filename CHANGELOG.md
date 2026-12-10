@@ -1,3 +1,16 @@
+## 2026-12-10 - Custom Monte Carlo and power interfaces
+
+- Add four generated C and low-level Python interfaces for one-/two-sample
+  Monte Carlo tests and power with custom stateful sample generators and scalar
+  statistic/p-value callbacks. Support sample columns, NaN selection and
+  independent sample-size grids; document constrained assumed-shape arrays.
+- Preserve native numerical statements; explicitly permit recursion in the four
+  active native entry points. Validate transport with native replay, C/C++ clients
+  and Python callback/state failure tests. See `docs/resampling_simulation_c_api.md`.
+- Distinguish generated callback helper names by signature so mixed C return
+  types do not share an implicit C-binding name across host procedures. Add an
+  independent compiled regression with reversed callback ordering.
+
 ## 2026-12-10 - Generated explicit-state sample callbacks
 
 - Extend the reusable generator with reviewed state/vector-output subroutine

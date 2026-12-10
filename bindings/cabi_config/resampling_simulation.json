@@ -1,0 +1,390 @@
+{
+  "schema_version": 2,
+  "source": "src/c_api/resampling_simulation_bridge.f90",
+  "module": "scifort_resampling_simulation_bridge",
+  "kind_module": "scifort_kinds",
+  "kind_name": "dp",
+  "wrapper_module": "scifort_c_api_generated_resampling_simulation",
+  "header_guard": "SCIFORT_GENERATED_RESAMPLING_SIMULATION_H",
+  "functions": {},
+  "subroutines": {
+    "simulation_monte_carlo_one": {
+      "symbol": "scifort_monte_carlo_one_callbacks_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_draws",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "count": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "distribution": [
+          "n_draws",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "count",
+        "native_status",
+        "distribution"
+      ],
+      "shape_contract": true,
+      "dimension_inputs": {
+        "n_draws": "n_resamples"
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "description": "Evaluate native monte_carlo_one with caller generators and scalar callback.",
+      "callbacks": {
+        "rvs": {
+          "interface": "callback_generator",
+          "signature": "state_to_real_vector",
+          "context": "rvs_context",
+          "state_codec": "state",
+          "error_status": 5
+        },
+        "stat_func": {
+          "interface": "callback_one",
+          "signature": "real_vector_to_real",
+          "context": "stat_func_context"
+        }
+      }
+    },
+    "simulation_monte_carlo_two": {
+      "symbol": "scifort_monte_carlo_two_callbacks_f64",
+      "dimensions": [
+        {
+          "name": "n_x",
+          "minimum": 0
+        },
+        {
+          "name": "n_y",
+          "minimum": 0
+        },
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_draws",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "x": [
+          "n_x",
+          "n_slices"
+        ],
+        "y": [
+          "n_y",
+          "n_slices"
+        ],
+        "statistic": [
+          "n_slices"
+        ],
+        "pvalue": [
+          "n_slices"
+        ],
+        "count": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "distribution": [
+          "n_draws",
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "statistic",
+        "pvalue",
+        "count",
+        "native_status",
+        "distribution"
+      ],
+      "shape_contract": true,
+      "dimension_inputs": {
+        "n_draws": "n_resamples"
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "description": "Evaluate native monte_carlo_two with caller generators and scalar callback.",
+      "callbacks": {
+        "rvs": {
+          "interface": "callback_generator",
+          "signature": "state_to_real_vector",
+          "context": "rvs_context",
+          "state_codec": "state",
+          "error_status": 5
+        },
+        "rvs_y": {
+          "interface": "callback_generator",
+          "signature": "state_to_real_vector",
+          "context": "rvs_y_context",
+          "state_codec": "state",
+          "error_status": 5
+        },
+        "stat_func": {
+          "interface": "callback_two",
+          "signature": "two_real_vectors_to_real",
+          "context": "stat_func_context"
+        }
+      }
+    },
+    "simulation_power_one": {
+      "symbol": "scifort_power_one_callbacks_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_draws",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "power": [
+          "n_slices"
+        ],
+        "count": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "distribution": [
+          "n_draws",
+          "n_slices"
+        ],
+        "n_observations": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "power",
+        "count",
+        "native_status",
+        "distribution"
+      ],
+      "shape_contract": true,
+      "dimension_inputs": {
+        "n_draws": "n_resamples"
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "description": "Evaluate native power_one with caller generators and scalar callback.",
+      "callbacks": {
+        "rvs": {
+          "interface": "callback_generator",
+          "signature": "state_to_real_vector",
+          "context": "rvs_context",
+          "state_codec": "state",
+          "error_status": 5
+        },
+        "test_func": {
+          "interface": "callback_one",
+          "signature": "real_vector_to_real",
+          "context": "test_func_context"
+        }
+      }
+    },
+    "simulation_power_two": {
+      "symbol": "scifort_power_two_callbacks_f64",
+      "dimensions": [
+        {
+          "name": "n_slices",
+          "minimum": 0
+        },
+        {
+          "name": "n_draws",
+          "minimum": 1
+        }
+      ],
+      "shapes": {
+        "power": [
+          "n_slices"
+        ],
+        "count": [
+          "n_slices"
+        ],
+        "native_status": [
+          "n_slices"
+        ],
+        "distribution": [
+          "n_draws",
+          "n_slices"
+        ],
+        "n_observations": [
+          "n_slices"
+        ],
+        "n_observations_y": [
+          "n_slices"
+        ]
+      },
+      "status_argument": "status",
+      "invalid_status": 1,
+      "output_error_status": 3,
+      "allocatable_outputs": [
+        "power",
+        "count",
+        "native_status",
+        "distribution"
+      ],
+      "shape_contract": true,
+      "dimension_inputs": {
+        "n_draws": "n_resamples"
+      },
+      "state_codecs": {
+        "state": {
+          "module": "scifort_rng_c_bridge",
+          "type_module": "scifort_random",
+          "type": "rng_state",
+          "load": "rng_load_c_state",
+          "store": "rng_store_c_state",
+          "length": 6,
+          "invalid_status": 4
+        }
+      },
+      "description": "Evaluate native power_two with caller generators and scalar callback.",
+      "callbacks": {
+        "rvs": {
+          "interface": "callback_generator",
+          "signature": "state_to_real_vector",
+          "context": "rvs_context",
+          "state_codec": "state",
+          "error_status": 5
+        },
+        "rvs_y": {
+          "interface": "callback_generator",
+          "signature": "state_to_real_vector",
+          "context": "rvs_y_context",
+          "state_codec": "state",
+          "error_status": 5
+        },
+        "test_func": {
+          "interface": "callback_two",
+          "signature": "two_real_vectors_to_real",
+          "context": "test_func_context"
+        }
+      }
+    }
+  },
+  "excluded": {},
+  "argument_docs": {
+    "state": "caller-owned int64 RNG components",
+    "x": "first observation columns",
+    "y": "second observation columns",
+    "n_resamples": "requested replicates, 1 through INT_MAX/2",
+    "confidence_level": "confidence level strictly between 0 and 1",
+    "alternative_code": "0 two-sided; 1 less; 2 greater",
+    "method_code": "0 BCa; 1 percentile; 2 basic",
+    "paired": "0 independent; 1 paired observations",
+    "permutation_code": "0 independent; 1 samples; 2 pairings",
+    "nan_policy": "0 propagate; 1 omit; 2 reject NaNs",
+    "generator_code": "0 norm; 1 expon; 2 uniform",
+    "generator_y_code": "second family: 0 norm; 1 expon; 2 uniform",
+    "loc": "finite generator location",
+    "scale": "finite positive generator scale",
+    "loc_y": "finite second generator location",
+    "scale_y": "finite positive second generator scale",
+    "n_observations": "first generated sample sizes, >= 1",
+    "n_observations_y": "independent second sample sizes, >= 1",
+    "significance": "rejection threshold in [0,1]; native test uses strict p < significance",
+    "popmean": "finite null population mean for the one-sample t test",
+    "test_code": "0 pooled t; 1 Welch t; 2 paired t",
+    "statistic": "observed native statistic",
+    "standard_error": "sample SD of bootstrap replicates",
+    "confidence_low": "lower confidence endpoint",
+    "confidence_high": "upper confidence endpoint",
+    "pvalue": "plus-one Monte Carlo p-value",
+    "power": "fraction with p < significance",
+    "count": "actual replicate count; zero for numerical failure",
+    "exact": "1 exact enumeration; 0 randomized or invalid",
+    "native_status": "0 valid; 1 undefined numerical result",
+    "distribution": "replicates; unused capacity is NaN",
+    "status": "0 success; 1 invalid; 2 rejected NaN; 3 result mismatch; 4 invalid RNG; 5 callback failure",
+    "n_x": "first observation count; zero permitted",
+    "n_y": "second observation count; zero permitted",
+    "n_slices": "independent column count; zero permitted",
+    "n_draws": "replicate capacity; equals n_resamples",
+    "stat_func": "custom scalar statistic of one or two sample vectors",
+    "callback_context": "borrowed callback context, may be null",
+    "allow_singleton": "0 require two observations; 1 permit one (one-sample only)",
+    "rvs": "first explicit-state sample generator",
+    "rvs_y": "second explicit-state sample generator",
+    "rvs_context": "borrowed first generator context",
+    "rvs_y_context": "borrowed second generator context",
+    "test_func": "one- or two-sample p-value callback",
+    "stat_func_context": "borrowed statistic context",
+    "test_func_context": "borrowed p-value context"
+  },
+  "outputs": {
+    "fortran": "src/c_api/generated/resampling_simulation_generated.f90",
+    "header": "include/scifort_generated_resampling_simulation.h",
+    "coverage": "bindings/cabi_config/resampling_simulation_coverage.json",
+    "shape_documentation": "docs/resampling_simulation_shapes.md"
+  }
+}

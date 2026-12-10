@@ -48,7 +48,7 @@ contains
         real(c_double), intent(inout) :: distribution(n_draws,n_slices) !! replicates; unused capacity is NaN
         integer(c_int), intent(out) :: status !! 0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch; 4 invalid RNG
         abstract interface
-            pure function cg_signature_0(count, values, context) &
+            pure function cg_signature_one_0(count, values, context) &
                     result(value) bind(c)
                 import c_int, c_double, c_ptr
                 implicit none
@@ -58,7 +58,7 @@ contains
                 real(c_double) :: value
             end function
         end interface
-        procedure(cg_signature_0), pointer :: cg_function_0
+        procedure(cg_signature_one_0), pointer :: cg_function_one_0
         real(cg_kind), allocatable :: cg_allocated_statistic(:)
         real(cg_kind), allocatable :: cg_allocated_standard_error(:)
         real(cg_kind), allocatable :: cg_allocated_confidence_low(:)
@@ -77,7 +77,7 @@ contains
             status=1_c_int
             return
         end if
-        call c_f_procpointer(stat_func,cg_function_0)
+        call c_f_procpointer(stat_func,cg_function_one_0)
         if (n_x < 0_c_int) then
             status=1_c_int
             return
@@ -103,7 +103,7 @@ contains
         call cg_native_0( &
             x=x, &
             state=cg_state_state, &
-            stat_func=cg_callback_0, &
+            stat_func=cg_callback_one_0, &
             n_resamples=n_resamples, &
             alternative_code=alternative_code, &
             confidence_level=confidence_level, &
@@ -185,13 +185,13 @@ contains
         native_status=cg_allocated_native_status
         distribution=cg_allocated_distribution
     contains
-        recursive pure function cg_callback_0(cg_values) result(cg_value)
+        recursive pure function cg_callback_one_0(cg_values) result(cg_value)
             !! The vector may be empty; storage is borrowed for this call only.
             real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length
             real(cg_kind) :: cg_value
-            cg_value=cg_function_0(size(cg_values,kind=c_int), cg_values, &
+            cg_value=cg_function_one_0(size(cg_values,kind=c_int), cg_values, &
                 callback_context)
-        end function cg_callback_0
+        end function cg_callback_one_0
     end subroutine scifort_bootstrap_one_callback_slices_f64
 
     recursive subroutine scifort_bootstrap_percentile_callback_slices_f64( &
@@ -218,7 +218,7 @@ contains
         real(c_double), intent(inout) :: distribution(n_draws,n_slices) !! replicates; unused capacity is NaN
         integer(c_int), intent(out) :: status !! 0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch; 4 invalid RNG
         abstract interface
-            pure function cg_signature_0(count, values, context) &
+            pure function cg_signature_one_0(count, values, context) &
                     result(value) bind(c)
                 import c_int, c_double, c_ptr
                 implicit none
@@ -228,7 +228,7 @@ contains
                 real(c_double) :: value
             end function
         end interface
-        procedure(cg_signature_0), pointer :: cg_function_0
+        procedure(cg_signature_one_0), pointer :: cg_function_one_0
         real(cg_kind), allocatable :: cg_allocated_statistic(:)
         real(cg_kind), allocatable :: cg_allocated_standard_error(:)
         real(cg_kind), allocatable :: cg_allocated_confidence_low(:)
@@ -247,7 +247,7 @@ contains
             status=1_c_int
             return
         end if
-        call c_f_procpointer(stat_func,cg_function_0)
+        call c_f_procpointer(stat_func,cg_function_one_0)
         if (n_x < 0_c_int) then
             status=1_c_int
             return
@@ -273,7 +273,7 @@ contains
         call cg_native_1( &
             x=x, &
             state=cg_state_state, &
-            stat_func=cg_callback_0, &
+            stat_func=cg_callback_one_0, &
             n_resamples=n_resamples, &
             confidence_level=confidence_level, &
             nan_policy=nan_policy, &
@@ -352,13 +352,13 @@ contains
         native_status=cg_allocated_native_status
         distribution=cg_allocated_distribution
     contains
-        recursive pure function cg_callback_0(cg_values) result(cg_value)
+        recursive pure function cg_callback_one_0(cg_values) result(cg_value)
             !! The vector may be empty; storage is borrowed for this call only.
             real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length
             real(cg_kind) :: cg_value
-            cg_value=cg_function_0(size(cg_values,kind=c_int), cg_values, &
+            cg_value=cg_function_one_0(size(cg_values,kind=c_int), cg_values, &
                 callback_context)
-        end function cg_callback_0
+        end function cg_callback_one_0
     end subroutine scifort_bootstrap_percentile_callback_slices_f64
 
     recursive subroutine scifort_bootstrap_two_callback_slices_f64( &
@@ -391,7 +391,7 @@ contains
         real(c_double), intent(inout) :: distribution(n_draws,n_slices) !! replicates; unused capacity is NaN
         integer(c_int), intent(out) :: status !! 0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch; 4 invalid RNG
         abstract interface
-            pure function cg_signature_0(nx, x, ny, y, context) result(value) bind(c)
+            pure function cg_signature_two_0(nx, x, ny, y, context) result(value) bind(c)
                 import c_int, c_double, c_ptr
                 implicit none
                 integer(c_int), value, intent(in) :: nx !! first vector length, >= 0
@@ -402,7 +402,7 @@ contains
                 real(c_double) :: value
             end function
         end interface
-        procedure(cg_signature_0), pointer :: cg_function_0
+        procedure(cg_signature_two_0), pointer :: cg_function_two_0
         real(cg_kind), allocatable :: cg_allocated_statistic(:)
         real(cg_kind), allocatable :: cg_allocated_standard_error(:)
         real(cg_kind), allocatable :: cg_allocated_confidence_low(:)
@@ -421,7 +421,7 @@ contains
             status=1_c_int
             return
         end if
-        call c_f_procpointer(stat_func,cg_function_0)
+        call c_f_procpointer(stat_func,cg_function_two_0)
         if (n_x < 0_c_int) then
             status=1_c_int
             return
@@ -452,7 +452,7 @@ contains
             x=x, &
             y=y, &
             state=cg_state_state, &
-            stat_func=cg_callback_0, &
+            stat_func=cg_callback_two_0, &
             n_resamples=n_resamples, &
             alternative_code=alternative_code, &
             confidence_level=confidence_level, &
@@ -534,14 +534,14 @@ contains
         native_status=cg_allocated_native_status
         distribution=cg_allocated_distribution
     contains
-        recursive pure function cg_callback_0(cg_x, cg_y) result(cg_value)
+        recursive pure function cg_callback_two_0(cg_x, cg_y) result(cg_value)
             !! Vectors are independent, may be empty, and are borrowed only for this call.
             real(cg_kind), intent(in) :: cg_x(:) !! first vector; unrestricted length
             real(cg_kind), intent(in) :: cg_y(:) !! second vector; unrestricted length
             real(cg_kind) :: cg_value
-            cg_value=cg_function_0(size(cg_x,kind=c_int), cg_x, &
+            cg_value=cg_function_two_0(size(cg_x,kind=c_int), cg_x, &
                 size(cg_y,kind=c_int), cg_y, callback_context)
-        end function cg_callback_0
+        end function cg_callback_two_0
     end subroutine scifort_bootstrap_two_callback_slices_f64
 
     recursive subroutine scifort_permutation_test_callback_slices_f64( &
@@ -570,7 +570,7 @@ contains
         real(c_double), intent(inout) :: distribution(n_draws,n_slices) !! replicates; unused capacity is NaN
         integer(c_int), intent(out) :: status !! 0 success; 1 invalid call; 2 rejected NaN; 3 staged mismatch; 4 invalid RNG
         abstract interface
-            pure function cg_signature_0(nx, x, ny, y, context) result(value) bind(c)
+            pure function cg_signature_two_0(nx, x, ny, y, context) result(value) bind(c)
                 import c_int, c_double, c_ptr
                 implicit none
                 integer(c_int), value, intent(in) :: nx !! first vector length, >= 0
@@ -581,7 +581,7 @@ contains
                 real(c_double) :: value
             end function
         end interface
-        procedure(cg_signature_0), pointer :: cg_function_0
+        procedure(cg_signature_two_0), pointer :: cg_function_two_0
         real(cg_kind), allocatable :: cg_allocated_statistic(:)
         real(cg_kind), allocatable :: cg_allocated_pvalue(:)
         integer, allocatable :: cg_allocated_count(:)
@@ -599,7 +599,7 @@ contains
             status=1_c_int
             return
         end if
-        call c_f_procpointer(stat_func,cg_function_0)
+        call c_f_procpointer(stat_func,cg_function_two_0)
         if (n_x < 0_c_int) then
             status=1_c_int
             return
@@ -630,7 +630,7 @@ contains
             x=x, &
             y=y, &
             state=cg_state_state, &
-            stat_func=cg_callback_0, &
+            stat_func=cg_callback_two_0, &
             n_resamples=n_resamples, &
             alternative_code=alternative_code, &
             permutation_code=permutation_code, &
@@ -700,14 +700,14 @@ contains
         exact=cg_allocated_exact
         distribution=cg_allocated_distribution
     contains
-        recursive pure function cg_callback_0(cg_x, cg_y) result(cg_value)
+        recursive pure function cg_callback_two_0(cg_x, cg_y) result(cg_value)
             !! Vectors are independent, may be empty, and are borrowed only for this call.
             real(cg_kind), intent(in) :: cg_x(:) !! first vector; unrestricted length
             real(cg_kind), intent(in) :: cg_y(:) !! second vector; unrestricted length
             real(cg_kind) :: cg_value
-            cg_value=cg_function_0(size(cg_x,kind=c_int), cg_x, &
+            cg_value=cg_function_two_0(size(cg_x,kind=c_int), cg_x, &
                 size(cg_y,kind=c_int), cg_y, callback_context)
-        end function cg_callback_0
+        end function cg_callback_two_0
     end subroutine scifort_permutation_test_callback_slices_f64
 
 end module scifort_c_api_generated_resampling_callbacks

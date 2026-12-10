@@ -230,7 +230,7 @@ contains
         integer(c_int), intent(inout) :: native_status(n_series) !! native status; empty-bin NaNs are valid
         integer(c_int), intent(out) :: status !! 0 success; 1 invalid call; 3 result-shape mismatch
         abstract interface
-            pure function cg_signature_0(count, values, context) &
+            pure function cg_signature_one_0(count, values, context) &
                     result(value) bind(c)
                 import c_int, c_double, c_ptr
                 implicit none
@@ -240,7 +240,7 @@ contains
                 real(c_double) :: value
             end function
         end interface
-        procedure(cg_signature_0), pointer :: cg_function_0
+        procedure(cg_signature_one_0), pointer :: cg_function_one_0
         real(cg_kind), allocatable :: cg_allocated_statistic(:,:)
         real(cg_kind), allocatable :: cg_allocated_bin_edges(:,:)
         integer, allocatable :: cg_allocated_edge_counts(:)
@@ -257,7 +257,7 @@ contains
             status=1_c_int
             return
         end if
-        call c_f_procpointer(stat_func,cg_function_0)
+        call c_f_procpointer(stat_func,cg_function_one_0)
         if (n_obs < 0_c_int) then
             status=1_c_int
             return
@@ -310,7 +310,7 @@ contains
             edge_flags=edge_flags, &
             requested_core=requested_core, &
             requested_edges=requested_edges, &
-            stat_func=cg_callback_0, &
+            stat_func=cg_callback_one_0, &
             statistic=cg_allocated_statistic, &
             bin_edges=cg_allocated_bin_edges, &
             edge_counts=cg_allocated_edge_counts, &
@@ -385,13 +385,13 @@ contains
         expanded=cg_allocated_expanded
         native_status=cg_allocated_native_status
     contains
-        recursive pure function cg_callback_0(cg_values) result(cg_value)
+        recursive pure function cg_callback_one_0(cg_values) result(cg_value)
             !! The vector may be empty; storage is borrowed for this call only.
             real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length
             real(cg_kind) :: cg_value
-            cg_value=cg_function_0(size(cg_values,kind=c_int), cg_values, &
+            cg_value=cg_function_one_0(size(cg_values,kind=c_int), cg_values, &
                 callback_context)
-        end function cg_callback_0
+        end function cg_callback_one_0
     end subroutine scifort_binned_statistic_1d_callback_f64
 
     subroutine scifort_binned_statistic_2d_f64( &
@@ -603,7 +603,7 @@ contains
         integer(c_int), intent(inout) :: native_status(n_series) !! native status; empty-bin NaNs are valid
         integer(c_int), intent(out) :: status !! 0 success; 1 invalid call; 3 result-shape mismatch
         abstract interface
-            pure function cg_signature_0(count, values, context) &
+            pure function cg_signature_one_0(count, values, context) &
                     result(value) bind(c)
                 import c_int, c_double, c_ptr
                 implicit none
@@ -613,7 +613,7 @@ contains
                 real(c_double) :: value
             end function
         end interface
-        procedure(cg_signature_0), pointer :: cg_function_0
+        procedure(cg_signature_one_0), pointer :: cg_function_one_0
         real(cg_kind), allocatable :: cg_allocated_statistic(:,:)
         real(cg_kind), allocatable :: cg_allocated_bin_edges(:,:)
         integer, allocatable :: cg_allocated_edge_counts(:)
@@ -630,7 +630,7 @@ contains
             status=1_c_int
             return
         end if
-        call c_f_procpointer(stat_func,cg_function_0)
+        call c_f_procpointer(stat_func,cg_function_one_0)
         if (n_obs < 0_c_int) then
             status=1_c_int
             return
@@ -683,7 +683,7 @@ contains
             edge_flags=edge_flags, &
             requested_core=requested_core, &
             requested_edges=requested_edges, &
-            stat_func=cg_callback_0, &
+            stat_func=cg_callback_one_0, &
             statistic=cg_allocated_statistic, &
             bin_edges=cg_allocated_bin_edges, &
             edge_counts=cg_allocated_edge_counts, &
@@ -758,13 +758,13 @@ contains
         expanded=cg_allocated_expanded
         native_status=cg_allocated_native_status
     contains
-        recursive pure function cg_callback_0(cg_values) result(cg_value)
+        recursive pure function cg_callback_one_0(cg_values) result(cg_value)
             !! The vector may be empty; storage is borrowed for this call only.
             real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length
             real(cg_kind) :: cg_value
-            cg_value=cg_function_0(size(cg_values,kind=c_int), cg_values, &
+            cg_value=cg_function_one_0(size(cg_values,kind=c_int), cg_values, &
                 callback_context)
-        end function cg_callback_0
+        end function cg_callback_one_0
     end subroutine scifort_binned_statistic_2d_callback_f64
 
     subroutine scifort_binned_statistic_dd_f64( &
@@ -976,7 +976,7 @@ contains
         integer(c_int), intent(inout) :: native_status(n_series) !! native status; empty-bin NaNs are valid
         integer(c_int), intent(out) :: status !! 0 success; 1 invalid call; 3 result-shape mismatch
         abstract interface
-            pure function cg_signature_0(count, values, context) &
+            pure function cg_signature_one_0(count, values, context) &
                     result(value) bind(c)
                 import c_int, c_double, c_ptr
                 implicit none
@@ -986,7 +986,7 @@ contains
                 real(c_double) :: value
             end function
         end interface
-        procedure(cg_signature_0), pointer :: cg_function_0
+        procedure(cg_signature_one_0), pointer :: cg_function_one_0
         real(cg_kind), allocatable :: cg_allocated_statistic(:,:)
         real(cg_kind), allocatable :: cg_allocated_bin_edges(:,:)
         integer, allocatable :: cg_allocated_edge_counts(:)
@@ -1003,7 +1003,7 @@ contains
             status=1_c_int
             return
         end if
-        call c_f_procpointer(stat_func,cg_function_0)
+        call c_f_procpointer(stat_func,cg_function_one_0)
         if (n_obs < 0_c_int) then
             status=1_c_int
             return
@@ -1056,7 +1056,7 @@ contains
             edge_flags=edge_flags, &
             requested_core=requested_core, &
             requested_edges=requested_edges, &
-            stat_func=cg_callback_0, &
+            stat_func=cg_callback_one_0, &
             statistic=cg_allocated_statistic, &
             bin_edges=cg_allocated_bin_edges, &
             edge_counts=cg_allocated_edge_counts, &
@@ -1131,13 +1131,13 @@ contains
         expanded=cg_allocated_expanded
         native_status=cg_allocated_native_status
     contains
-        recursive pure function cg_callback_0(cg_values) result(cg_value)
+        recursive pure function cg_callback_one_0(cg_values) result(cg_value)
             !! The vector may be empty; storage is borrowed for this call only.
             real(cg_kind), intent(in) :: cg_values(:) !! values to summarize; unrestricted length
             real(cg_kind) :: cg_value
-            cg_value=cg_function_0(size(cg_values,kind=c_int), cg_values, &
+            cg_value=cg_function_one_0(size(cg_values,kind=c_int), cg_values, &
                 callback_context)
-        end function cg_callback_0
+        end function cg_callback_one_0
     end subroutine scifort_binned_statistic_dd_callback_f64
 
 end module scifort_c_api_generated_binned_statistic

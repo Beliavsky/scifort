@@ -32,6 +32,10 @@ Bootstrap and permutation methods also accept scalar Python callables through
 `bootstrap_percentile` and one-sample `allow_singleton` expose singleton
 compatibility as SciFort extensions. Callback exceptions preserve the original
 RNG snapshot and supplied outputs; active RNG owners cannot be reused.
+The lower-level `api.resampling_simulation_callbacks` group exposes custom
+Monte Carlo generators/statistics and power generators/tests through
+[four generated methods](../../docs/resampling_simulation_c_api.md).
+Generators fill owned serialized-state and output arrays; no hidden RNG is used.
 
 Additional reviewed groups expose elementary functions and historical statistical
 helpers (`api.elementary`, `api.statistical_legacy`) and paired incomplete-beta

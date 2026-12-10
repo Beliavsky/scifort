@@ -1,3 +1,23 @@
+## Explicit-state simulation callback transport
+
+The reusable vector-output callback generator, independent counter fixture,
+SciFort simulation bridge, manifests and integration tests are original MIT
+SciFort code. No third-party implementation, numerical coefficient, dependency
+or license text is imported. The bridge reuses SciFort's existing built-in
+resampling bridge conventions and calls the native Monte Carlo and power
+procedures. Existing numerical provenance and notices remain authoritative.
+Only the recursive attribute is added to four native entry points; their
+numerical statements, imports and argument lists are preserved.
+
+All C adapters, headers and low-level Python transport are generated. State
+serialization/validation, RNG semantics, shape/NaN/capacity policies and column
+layouts remain in the consuming project. The reusable tool has no SciFort RNG
+or numerical algorithm embedded in it. Independent native/C comparisons and
+Python replay of native uniform draws check summaries, complete distributions,
+counts and state snapshots. No replacement Monte Carlo or power algorithm is
+implemented in Python. See `docs/resampling_simulation_c_api.md` for contracts,
+limitations and validation commands.
+
 ## 2026-12-06 - Orthogonal-polynomial transport
 
 The real/complex evaluator bridges, generation manifests and ABI integration

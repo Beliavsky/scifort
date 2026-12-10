@@ -82,6 +82,7 @@
     "random_table",
     "real_reductions",
     "resampling_callbacks",
+    "resampling_simulation_callbacks",
     "resampling_slices",
     "riccati_bessel",
     "sampling_bridge",
@@ -1853,6 +1854,12 @@
       "src/kinds.f90",
       "src/random.f90"
     ],
+    "src/c_api/generated/resampling_simulation_generated.f90": [
+      "src/c_api/resampling_simulation_bridge.f90",
+      "src/c_api/rng_bridge.f90",
+      "src/kinds.f90",
+      "src/random.f90"
+    ],
     "src/c_api/generated/riccati_bessel_generated.f90": [
       "src/kinds.f90",
       "src/special/spherical_bessel.f90"
@@ -2473,6 +2480,12 @@
       "src/stats/uniform.f90"
     ],
     "src/c_api/resampling_callbacks_bridge.f90": [
+      "src/kinds.f90",
+      "src/math.f90",
+      "src/random.f90",
+      "src/resampling.f90"
+    ],
+    "src/c_api/resampling_simulation_bridge.f90": [
       "src/kinds.f90",
       "src/math.f90",
       "src/random.f90",
@@ -4976,6 +4989,7 @@
     "scifort_c_api_generated_rel_breitwigner": "src/c_api/generated/rel_breitwigner_generated.f90",
     "scifort_c_api_generated_resampling": "src/c_api/generated/resampling_generated.f90",
     "scifort_c_api_generated_resampling_callbacks": "src/c_api/generated/resampling_callbacks_generated.f90",
+    "scifort_c_api_generated_resampling_simulation": "src/c_api/generated/resampling_simulation_generated.f90",
     "scifort_c_api_generated_riccati_bessel": "src/c_api/generated/riccati_bessel_generated.f90",
     "scifort_c_api_generated_rice": "src/c_api/generated/rice_generated.f90",
     "scifort_c_api_generated_sampling": "src/c_api/generated/sampling_generated.f90",
@@ -5377,6 +5391,7 @@
     "scifort_resampling": "src/resampling.f90",
     "scifort_resampling_bridge": "src/c_api/resampling_bridge.f90",
     "scifort_resampling_callbacks_bridge": "src/c_api/resampling_callbacks_bridge.f90",
+    "scifort_resampling_simulation_bridge": "src/c_api/resampling_simulation_bridge.f90",
     "scifort_rice": "src/stats/rice.f90",
     "scifort_rice_probability_bridge": "src/c_api/rice_probability_bridge.f90",
     "scifort_rng_c_bridge": "src/c_api/rng_bridge.f90",
@@ -5687,7 +5702,7 @@
     "src/c_api/generated/betabinom_generated.f90": "e3239579bac2e100cace977a782156cd221c9b8f40b121a3b1e526efdd8a61c2",
     "src/c_api/generated/betanbinom_generated.f90": "c5d9eda9e2d374e1df11fbbd435f4948053692b6274b2aec2f7e6c0eb5db77be",
     "src/c_api/generated/betaprime_generated.f90": "e46612c8c565d17c7b95f83e03bc3139b727886aa2acb1d09a3d1e3f3ba5ff42",
-    "src/c_api/generated/binned_statistic_generated.f90": "ff1485374851b7e44dd53c9be132116da1506bd1c86a1d3e51008fe76a6886af",
+    "src/c_api/generated/binned_statistic_generated.f90": "e5e8897eaf7531c678aeb6dc07583c511b4fbbca01f51d664bd2cb38e1355962",
     "src/c_api/generated/binomial_generated.f90": "b187c98fa321a98caebcc9dd5a96b67b7c6e11d0f8027cba6f0e73fdbf160c6d",
     "src/c_api/generated/boltzmann_generated.f90": "88dd1b11b1c3f1a6f65e726ac5d4a612bc873cc238a93de5e1664f163cd92f4c",
     "src/c_api/generated/bradford_generated.f90": "bbc5efa579e63e975f1bf93281c9ac0e3174a8a8a991c1fec54b477d39d17253",
@@ -5870,8 +5885,9 @@
     "src/c_api/generated/real_reductions_generated.f90": "2649ad015097504490ca4505f90b5e99debd67179daf3d2d585461f9694adee0",
     "src/c_api/generated/recipinvgauss_generated.f90": "e0cb232f574ac18d9247cec7f25be4f36408c305f09e1046d61fa2571c90b722",
     "src/c_api/generated/rel_breitwigner_generated.f90": "fd0dff49e74d1d8bad8423995d1f26e9202620b99e71af6c4073ac82d685530e",
-    "src/c_api/generated/resampling_callbacks_generated.f90": "3ebdc03a7787c0b6878de0f0ea182ef7393d9be62e9f46985a0070cd3ba3325f",
+    "src/c_api/generated/resampling_callbacks_generated.f90": "45394e6126c568c60136e88600c07649782681c77b031c40c35157262213a5d0",
     "src/c_api/generated/resampling_generated.f90": "1c9b5bd955d7f18330c515badc6d522303f67074c17d8cbbec30927f71f9c8ef",
+    "src/c_api/generated/resampling_simulation_generated.f90": "204d03bdd27b409a7491de2abe00150ec96256163832413d9ce2e24968e92d16",
     "src/c_api/generated/riccati_bessel_generated.f90": "dc819f74b64a78cb5b29fe40f20d5bfd3a5a05f911f6aa6a30870f24eb192acb",
     "src/c_api/generated/rice_generated.f90": "40aa5c6159d17fb35b397b90329eb968f8d8aa4fb0992e2156b6a59c443c9a8e",
     "src/c_api/generated/sampling_generated.f90": "91236bc734ce318d95382f987453a8fd2d1188377b2f5c31b926ab5e5e1cc604",
@@ -6011,6 +6027,7 @@
     "src/c_api/rel_breitwigner_probability_bridge.f90": "7882830c576ac2ea1ec7c1d4c6e6b1d625de179d9286aea32d6d455425231271",
     "src/c_api/resampling_bridge.f90": "b9d07f0552d9e0badadb29d13a9da314e7da4fc758fa0760a4a159347c3a12d8",
     "src/c_api/resampling_callbacks_bridge.f90": "dc4d06ebe468b2670c3a257544fb39723a4d303e7d6b0ad5947136f02b568ef6",
+    "src/c_api/resampling_simulation_bridge.f90": "a48ffdeb43c0c9cf15d3ccb38bafcaf04bfb7673554c3c0447bbfefacbdd7bf5",
     "src/c_api/rice_probability_bridge.f90": "6b639e1d931869532efac3729520bb77e46cd0ed19c14d44b0b1f97d8f1163a9",
     "src/c_api/rng_bridge.f90": "964d64258685671cb15562c4bd10b48b7cb21d04f3936f1dd10f14753d799565",
     "src/c_api/sampling_bridge.f90": "f6aae65be51a6188f29fb66efb770c2e966a6d43247e9226d1005eed5c0447ec",
@@ -6101,7 +6118,7 @@
     "src/multiple_comparisons.f90": "881f1bc2645b7ca990c9727398963800de564e670226afe3e083ecd447dfd6c8",
     "src/random.f90": "47d6780213372febbbaabea82cf8acb52acb5425e9eced867f4750a8d6a3d098",
     "src/random_variates.f90": "67969c55e7a5fc0edf2e7deb8155c235b1cde643022059f4f414f48f97c75692",
-    "src/resampling.f90": "c474c5f0a6057c7c4396dbafb173ad651a8bca03264d7a674c5e4d62d3ae380b",
+    "src/resampling.f90": "09b3a85d5428fc3d48d90ad2675e934095be53afb57f0e680c00e8b498c0e099",
     "src/special/airy.f90": "a147d06bba060853ec41a456e96803a4a79dc854606f8c17303a98d74e1cb5cf",
     "src/special/associated_legendre.f90": "99d275466e5d92fd14aecb8664040fc3eb8b57e2af9dc7265f93f014e213331a",
     "src/special/bessel_classic.f90": "f1c19c9df03960ddba259fe66ee6aaf8fa1879cbaa745e126eea10817a1fb2bd",
@@ -7131,6 +7148,8 @@
     "src/c_api/generated/resampling_callbacks_generated.f90",
     "src/c_api/resampling_bridge.f90",
     "src/c_api/generated/resampling_generated.f90",
+    "src/c_api/resampling_simulation_bridge.f90",
+    "src/c_api/generated/resampling_simulation_generated.f90",
     "src/c_api/generated/riccati_bessel_generated.f90",
     "src/c_api/generated/rice_generated.f90",
     "src/c_api/sampling_bridge.f90",

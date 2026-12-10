@@ -22285,6 +22285,13 @@
       ],
       "prefix": "callbacks_",
       "defaults": {}
+    },
+    "resampling_simulation_callbacks": {
+      "manifests": [
+        "bindings/cabi_config/resampling_simulation.json"
+      ],
+      "prefix": "simulation_",
+      "defaults": {}
     }
   },
   "reduction_facades": {

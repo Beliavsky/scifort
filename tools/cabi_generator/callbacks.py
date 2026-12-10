@@ -92,7 +92,11 @@ def c_parameters(rule):
 
 def local_name(callbacks, arg, role):
     """Reserve short internal names independently of native identifier lengths."""
-    return f'cg_{role}_{list(callbacks).index(arg)}'
+    # Some compilers compare C-binding procedure-pointer names across host scopes.
+    # Distinguish C signatures even when callback ordinals coincide in a module.
+    tag = {'real_vector_to_real': 'one', 'two_real_vectors_to_real': 'two',
+           'state_to_real_vector': 'fill'}[callbacks[arg]['signature']]
+    return f'cg_{role}_{tag}_{list(callbacks).index(arg)}'
 
 
 def declarations(callbacks):

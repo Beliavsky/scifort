@@ -967,7 +967,7 @@ contains
         end select
     end subroutine permutation_pvalue
 
-    function monte_carlo_test_one_sample(x, rvs, statistic, state, n_resamples, &
+    recursive function monte_carlo_test_one_sample(x, rvs, statistic, state, n_resamples, &
             alternative) result(result_value)
         !! n=size(x)>=1; null_distribution has n_resamples>=1 elements on success.
         real(dp), intent(in) :: x(:) !! shape (n); observed sample
@@ -1006,7 +1006,7 @@ contains
         call monte_carlo_pvalue(result_value, selected_alternative)
     end function monte_carlo_test_one_sample
 
-    function monte_carlo_test_two_sample(x, y, rvs_x, rvs_y, statistic, state, &
+    recursive function monte_carlo_test_two_sample(x, y, rvs_x, rvs_y, statistic, state, &
             n_resamples, alternative) result(result_value)
         !! nx=size(x)>=1, ny=size(y)>=1; lengths are independent.
         !! null_distribution has n_resamples>=1 elements on success.
@@ -1081,7 +1081,7 @@ contains
         end select
     end subroutine monte_carlo_pvalue
 
-    function power_one_sample(rvs, test, n_observations, state, significance, &
+    recursive function power_one_sample(rvs, test, n_observations, state, significance, &
             n_resamples) result(result_value)
         procedure(sample_generator) :: rvs !! alternative generator for one sample
         procedure(one_sample_pvalue) :: test !! hypothesis test returning a p-value
@@ -1123,7 +1123,7 @@ contains
         result_value%power = real(significant, dp) / real(draws, dp)
     end function power_one_sample
 
-    function power_two_sample(rvs_x, rvs_y, test, n_observations_x, n_observations_y, &
+    recursive function power_two_sample(rvs_x, rvs_y, test, n_observations_x, n_observations_y, &
             state, significance, n_resamples) result(result_value)
         procedure(sample_generator) :: rvs_x !! alternative generator for the first sample
         procedure(sample_generator) :: rvs_y !! alternative generator for the second sample

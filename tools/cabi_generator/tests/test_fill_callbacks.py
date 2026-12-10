@@ -55,6 +55,13 @@ end subroutine
 end module
 '''
 
+# Compile two entry points with opposite callback ordinals in the same module.
+# Their procedure-pointer C binding names must not conflate int/double results.
+_body = SOURCE[SOURCE.index('recursive subroutine produce('):SOURCE.rindex('end subroutine')]
+_body += 'end subroutine\n'
+SOURCE = SOURCE.replace('public :: produce', 'public :: produce,produce_reordered')
+SOURCE = SOURCE.rsplit('end module', 1)[0]+_body.replace('produce(', 'produce_reordered(')+'end module\n'
+
 
 class FillCallbackTests(unittest.TestCase):
     setup_fixture = _Fixture.setUp
@@ -75,6 +82,10 @@ class FillCallbackTests(unittest.TestCase):
             callbacks=dict(rvs=dict(interface='generator', signature='state_to_real_vector',
                 context='generator_context', state_codec='state', error_status=5),
                 statistic=dict(interface='reducer', signature='real_vector_to_real', context='statistic_context'))))
+        reordered = copy.deepcopy(self.config['subroutines']['produce'])
+        reordered['symbol'] = 'example_produce_reordered'
+        reordered['callbacks'] = dict(reversed(list(reordered['callbacks'].items())))
+        self.config['subroutines']['produce_reordered'] = reordered
 
     def test_policy_and_native_signature_validation(self):
         outputs = generate.generate(self.config, self.root)
@@ -150,6 +161,9 @@ assert r.status==0
 np.testing.assert_array_equal(r.outputs['result'],[127,128,129,130])
 np.testing.assert_array_equal(s.state,[18,19])
 np.testing.assert_array_equal(saved[1],[11,12,13,14])
+reordered=api.produce_reordered(owner(),[0.]*4,generator,np.sum)
+np.testing.assert_array_equal(reordered.outputs['result'],[127,128,129,130])
+assert reordered.status==0
 s=owner();out=np.full(4,-99.);ordinary=np.full(4,-99.);calls=[]
 class Failure(BaseException):pass
 error=Failure('generator failed')
